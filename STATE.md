@@ -116,8 +116,9 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (7→1 of 8) not high-deletion caps (6/8 remain), TF cond EOS crosses at true end in 64% — hybrid
   direct+indirect mechanism, no serving change. B2-B completion preregistered (§24.1: cosine LR arm vs
   CTRL-11, seed-11 first), smoke queued, Neon validation bundle launched.
-- **Next actions in order:** (1) B2-B smoke read → Neon validation → launch B2B-11 train + evals → D2 reading
-  vs CTRL-11 (schedule falsified/confirmed); (2) CFG Stage-2 arms (coupled 1.35/1.6, FX3-4k@1.5 falsifier,
+- **Next actions in order:** (1) B2B-11 TRAIN RUNNING on dgx (started 17:37 UTC; Neon PASS-WITH-FIXES
+  applied to §24.1 pre-launch, decay verified at step 6, baseline CTRL RAW@4k 0.182 recorded) + evals queued
+  → D2 reading vs CTRL-11 (schedule implicated / falsified / partial→CTRL@2k conditional); (2) CFG Stage-2 arms (coupled 1.35/1.6, FX3-4k@1.5 falsifier,
   decoupled best) gated on §23 criteria; (3) split-loss full runs across B1 checkpoints (100→4k slices);
   (4) identity-calib rescoring of existing PXZS/K0 audio (CPU); (5) R49 E1 fix implementation from the
   subagent design (teacher forcing seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its

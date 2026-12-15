@@ -1,0 +1,1506 @@
+{
+  "counts_per_status": {
+    "candidate": 25,
+    "excluded": 14,
+    "verified": 3
+  },
+  "datasets": [
+    {
+      "commercial_use": "conditional",
+      "commercial_use_basis": "cc-by-4.0 permits commercial use with attribution; HF gated:auto terms acceptance is required and must be recorded in the receipt.",
+      "gaps": [
+        "gated terms text must be pinned and recorded at acquisition"
+      ],
+      "gaps_filled": [
+        "2:ejective/implosive/breathy",
+        "5:retroflex",
+        "6:nasal-vowels"
+      ],
+      "hours_or_rows": "23.7K hours total (read 8% / extempore 76% / conversational 15%), 11.2K hours transcribed (Dec-2025 card update); train examples gujarati 216,331, hindi 445,160, malayalam 339,508, tamil 422,963",
+      "id": "ai4bharat_indicvoices",
+      "languages": [
+        "gujarati",
+        "hindi",
+        "malayalam",
+        "tamil"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "ai4bharat/IndicVoices",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 3. Spontaneous/extempore majority: QC with STIT instruments at receipt and expect to filter. Languages listed are the relevant configs named in the report, not the full 22.",
+      "revision": "c96f9088f138cf89d419da7e8e643e1f05c00a87",
+      "sha256": "c96f9088f138cf89d419da7e8e643e1f05c00a87",
+      "source_url": "https://huggingface.co/datasets/ai4bharat/IndicVoices",
+      "speakers": "51K speakers (card total over 22 languages)",
+      "split": [
+        "train",
+        "valid"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "conditional",
+      "commercial_use_basis": "cc-by-4.0 permits commercial use with attribution; HF gated:auto terms acceptance is required and must be recorded in the receipt.",
+      "gaps": [
+        "gated terms text must be pinned and recorded at acquisition"
+      ],
+      "gaps_filled": [
+        "5:retroflex",
+        "6:nasal-vowels"
+      ],
+      "hours_or_rows": "1,704 hours (card); train examples Tamil 39,292, Malayalam 31,106, Hindi 26,318, Gujarati 1,129",
+      "id": "ai4bharat_indicvoices_r",
+      "languages": [
+        "Gujarati",
+        "Hindi",
+        "Malayalam",
+        "Tamil"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "ai4bharat/indicvoices_r",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 4: cleaned read subset of IndicVoices; redundant with it, do not acquire both by default. For Gujarati breathy coverage use IndicVoices proper (only 1,129 Gujarati train examples here).",
+      "revision": "5f4495c91d500742a58d1be2ab07d77f73c0acf8",
+      "sha256": "5f4495c91d500742a58d1be2ab07d77f73c0acf8",
+      "source_url": "https://huggingface.co/datasets/ai4bharat/indicvoices_r",
+      "speakers": "10,496 speakers (card total over 22 languages)",
+      "split": [
+        "test",
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "Non-commercial licence in API record excludes commercial training.",
+      "gaps": [
+        "speaker count not stated in report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "15 h MSA (report rejecting fact)",
+      "id": "arabic_news_speech_corpus",
+      "languages": [
+        "arabic"
+      ],
+      "licence_exact": "cc-by-nc-4.0",
+      "local_locations": [],
+      "name": "IbrahimSalah/The_Arabic_News_speech_Corpus_Dataset",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "Gated prompt states use it for research only, which excludes commercial training.",
+      "gaps": [
+        "speaker count not stated in report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "7,732,647 clips / ~11,920 h (report rejecting fact)",
+      "id": "arabic_stt_kejue_common_voice",
+      "languages": [
+        "arabic (21 dialect configs)"
+      ],
+      "licence_exact": "other",
+      "local_locations": [],
+      "name": "Arabic-STT/kejue-common-voice",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: licence other, gated manual, research-only gated prompt.",
+      "revision": null,
+      "sha256": null,
+      "source_url": "https://huggingface.co/api/datasets/Arabic-STT/kejue-common-voice",
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "README itself says licences are only typically CC0/CC-BY and users should verify specific licences for commercial purposes; card-level CC0 is not a clean provenance claim.",
+      "gaps": [
+        "no splits",
+        "per-utterance source, licence and synthetic status not established"
+      ],
+      "gaps_filled": [
+        "1:pharyngealized/uvular (only if cleared by audit)"
+      ],
+      "hours_or_rows": "59,462 utterances, ~38-45 h (~40 h on card)",
+      "id": "boffire_kabyle_ljspeech",
+      "languages": [
+        "kabyle"
+      ],
+      "licence_exact": "cc0-1.0 (card tag; README states sources are typically CC0 1.0 or CC-BY 4.0 and users should verify)",
+      "local_locations": [],
+      "name": "boffire/kabyle-ljspeech-22khz",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 11 (DOWNGRADED/not shortlisted): sources stated as Mozilla Common Voice and Tatoeba, audio may be synthetic or cleaned; any synthetic subset would pollute a real-speech backbone. Excluded unless a per-utterance source/licence/synthetic audit separates verified real CV speech, which would make it largely redundant with Common Voice kab.",
+      "revision": "f090699d05791ce3f0d9cbd744fc7521fbbd977e",
+      "sha256": "f090699d05791ce3f0d9cbd744fc7521fbbd977e",
+      "source_url": "https://huggingface.co/datasets/boffire/kabyle-ljspeech-22khz",
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "conditional",
+      "commercial_use_basis": "CC BY-SA 4.0 ShareAlike encumbers redistribution of adapted corpus material; keep quarantined and settle model-weight implications before any training-data release.",
+      "gaps": [
+        "per-split counts not stated in API dataset_info"
+      ],
+      "gaps_filled": [
+        "2:ejective/implosive/breathy"
+      ],
+      "hours_or_rows": "101.5 hours, 43,405 clips (card); per-split counts not in API dataset_info",
+      "id": "clear_global_bibletts_hausa",
+      "languages": [
+        "hausa"
+      ],
+      "licence_exact": "cc-by-sa-4.0",
+      "local_locations": [],
+      "name": "CLEAR-Global/BibleTTS-Hausa",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 8 (conditional/SA-quarantined). Bible-narration domain; two speakers cap backbone value. Older mirror vpetukhov/bible_tts_hausa is superseded by this release per report.",
+      "revision": "8b0c54c3e313437ce786e83979866f85c9025a31",
+      "sha256": "8b0c54c3e313437ce786e83979866f85c9025a31",
+      "source_url": "https://huggingface.co/datasets/CLEAR-Global/BibleTTS-Hausa",
+      "speakers": "two speakers only",
+      "split": [
+        "dev",
+        "other",
+        "test",
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "conditional",
+      "commercial_use_basis": "Mirror card is CC0, but official HF repos were withdrawn Oct 2025; authoritative acquisition and terms via Mozilla Data Collective must be pinned at download.",
+      "gaps": [
+        "Data Collective terms replacing the withdrawn HF repos not yet pinned",
+        "per-language validated hours not stated in fetched README; must be read from the pinned release at acquisition"
+      ],
+      "gaps_filled": [
+        "1:pharyngealized/uvular",
+        "2:ejective/implosive/breathy",
+        "4:tone",
+        "5:retroflex",
+        "6:nasal-vowels",
+        "7:front-rounded-vowels",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": null,
+      "id": "common_voice_22_mirror",
+      "languages": [
+        "am",
+        "ar",
+        "da",
+        "de",
+        "fi",
+        "fr",
+        "ha",
+        "he",
+        "hi",
+        "ig",
+        "it",
+        "ja",
+        "ka",
+        "kab",
+        "ml",
+        "pt",
+        "quy",
+        "ta",
+        "th",
+        "tr",
+        "vi",
+        "yo",
+        "zgh",
+        "zh"
+      ],
+      "licence_exact": "cc0-1.0 (mirror card tag; README frontmatter license: cc0-1.0)",
+      "local_locations": [],
+      "name": "Mozilla Common Voice 22.0 (fsicoli mirror locator)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 2: the fsicoli repo is an unofficial mirror and only a locator, not the authority. zu and gu absent from the card list. README text mentions Swedish while frontmatter omits sv; resolve at receipt. Corpus recordings are never redistributed as public voice prompts.",
+      "revision": "ae911de250fe9375d08e2daa2105b671d659d446",
+      "sha256": "ae911de250fe9375d08e2daa2105b671d659d446",
+      "source_url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "Component corpus licences are recorded in SOURCE_CATALOG.json, but a per-row licence receipt for the full data_N manifest is not in the supplied sources.",
+      "gaps": [
+        "languages and splits for the full manifest not enumerated in supplied sources",
+        "per-row licence receipt not in supplied sources",
+        "speaker count not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "469,352 lines (SOURCE_CATALOG pool_manifest); 537M stated in coordinator DGX inventory (disk size, not hours)",
+      "id": "data_n_mixed23_manifest",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "pilot_xhsn/data_N/train_ipa.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "pilot_xhsn/data_N/train_ipa.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "Mixed23 data_N manifest (pilot_xhsn/data_N/train_ipa.jsonl)",
+      "profile": null,
+      "restrictions_notes": "Candidate: coordinator DGX inventory records data_N 469352 rows 537M on both workers. Language list, splits and per-row licences for the full manifest are not enumerated in the supplied sources and are not inferred here.",
+      "revision": null,
+      "sha256": "cf7192b17b8df2b5a76222a70c2759fa9a1d4c23217c406ed528f958de50abf2",
+      "source_url": "pilot_xhsn/data_N/train_ipa.jsonl",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": [
+        "IPA labels already present in the original manifest; G1 recovery did not regenerate IPA (SOURCE_CATALOG.json)",
+        "historical path pilot_xhsn/data_N/train_ipa.jsonl joined to the selected G1 pool"
+      ]
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for eval_clean in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "dgx-only asymmetry",
+        "languages, hours/rows, speakers not stated",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "17G stated jointly for eval_clean/eval_open in coordinator inventory (disk size; allocation between the two not stated)",
+      "id": "eval_clean_pool",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "eval_clean",
+          "worker": "dgx"
+        }
+      ],
+      "name": "eval_clean (DGX inventory, dgx only)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory: eval_clean/eval_open dgx only. Single-worker asymmetry recorded explicitly; symmetric deployment requires the same code/data environment on dgx2 or an explicit recorded exception.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for eval_open in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "dgx-only asymmetry",
+        "languages, hours/rows, speakers not stated",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "17G stated jointly for eval_clean/eval_open in coordinator inventory (disk size; allocation between the two not stated)",
+      "id": "eval_open_pool",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "eval_open",
+          "worker": "dgx"
+        }
+      ],
+      "name": "eval_open (DGX inventory, dgx only)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory: eval_clean/eval_open dgx only. Single-worker asymmetry recorded explicitly; symmetric deployment requires the same code/data environment on dgx2 or an explicit recorded exception.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "cc-by-4.0 permits commercial use with attribution (report verified 2026-12-15 via HF API).",
+      "gaps": [
+        "total speaker count not stated in report"
+      ],
+      "gaps_filled": [
+        "6:nasal-vowels",
+        "7:front-rounded-vowels",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "train examples german 469,942, french 258,213, portuguese 37,533, italian 59,623, dutch 374,287 (API dataset_info)",
+      "id": "facebook_mls_upstream",
+      "languages": [
+        "dutch",
+        "french",
+        "german",
+        "italian",
+        "portuguese"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "facebook/multilingual_librispeech (upstream)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 5. LibriVox read audiobooks; speaker_id/chapter_id present but speaker total not stated in report. The G1-original Italian slice is recorded separately as g1_mls_slice.",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+      "sha256": "2e83e61823b4c47dcbcb1980bb88601274127609",
+      "source_url": "https://huggingface.co/datasets/facebook/multilingual_librispeech",
+      "speakers": null,
+      "split": [
+        "1-hour sub-split",
+        "9-hour sub-split",
+        "dev",
+        "test",
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "Non-commercial licence excludes commercial training.",
+      "gaps": [
+        "language list not enumerated in supplied report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "facebook_mms_family",
+      "languages": [],
+      "licence_exact": "cc-by-nc-4.0 (model API licence tag; lab dataset API returned 401 gated in this check)",
+      "local_locations": [],
+      "name": "facebook/mms_lab / MMS family (incl. facebook/mms-1b-all)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: would cover Kabyle, Quechua, Zulu, Hebrew and most gap languages at once, but NC licence (and gated lab API) make it excluded for commercial training. Full language list not enumerated in report excerpt.",
+      "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+      "sha256": null,
+      "source_url": "https://huggingface.co/api/models/facebook/mms-1b-all",
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence, revision or checksum for the cache contents is stated in the supplied sources; the pinned google/fleurs revision is not assumed to describe this cache.",
+      "gaps": [
+        "contents/languages not enumerated in coordinator inventory",
+        "licence_exact, revision, sha256 for cache contents not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "21-22G (coordinator inventory disk size range; not hours or rows)",
+      "id": "fleurs_cache",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "fleurs_cache",
+          "worker": "dgx"
+        },
+        {
+          "path": "fleurs_cache",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "fleurs_cache (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: fleurs_cache (21-22G) held on both workers. Recorded path is the inventory label. Contents must be receipted against a pinned upstream revision before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "MLS-French licence CC BY 4.0 recorded in its worker receipt (SUPERVISED_TRACK section 22.2; STATE.md) permits commercial use with attribution.",
+      "gaps": [
+        "speaker count not stated",
+        "split label for R3 not stated in supplied receipt excerpt",
+        "upstream MLS archive revision for this slice not stated in supplied receipt"
+      ],
+      "gaps_filled": [
+        "6:nasal-vowels"
+      ],
+      "hours_or_rows": "722 rows (R3.jsonl)",
+      "id": "fr_donor_mls_french_r3",
+      "languages": [
+        "fr"
+      ],
+      "licence_exact": "CC BY 4.0",
+      "local_locations": [
+        {
+          "path": "fr_dose/R3.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "fr_dose/R3.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "French donor fr_dose/R3.jsonl (MLS-French)",
+      "profile": null,
+      "restrictions_notes": "Verified donor receipt: R3.jsonl SHA-256 c9a10496...bd52bbed35 (722 rows); dev manifest SHA-256 89beaaf0eedd1def6c50f4d5748e3d5ecd0150ea69c3aed967b9462b54e3aa9b. PHONETIC_COVERAGE_G1_20261215.md: French donor adds +2 base segments and +3 (base,modifier) combos over G1. Corpus speakers are not public voice prompts.",
+      "revision": null,
+      "sha256": "c9a10496b976b409b8a22460462eab9842ed1dc2986f551a9f1832bd52bbed35",
+      "source_url": "fr_dose/R3.jsonl (worker receipt locator; upstream facebook/multilingual_librispeech)",
+      "speakers": null,
+      "split": null,
+      "status": "verified",
+      "transforms": [
+        "MLS-French donor manifest fr_dose/R3.jsonl used identically in FX3/FX3b arms (SUPERVISED_TRACK section 22.2)"
+      ]
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "CC0 as recorded in SOURCE_CATALOG.json/DATA_LICENCES.md permits commercial use; Mozilla asks not to try to identify speakers.",
+      "gaps": [
+        "historical archive revision and archive hash not recovered",
+        "rows not looked up in corpus metadata",
+        "speakers not identified"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "2,583 rows (cs 945; sw 1,638)",
+      "id": "g1_cv17_slice",
+      "languages": [
+        "cs",
+        "sw"
+      ],
+      "licence_exact": "CC0",
+      "local_locations": [
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "G1-original Common Voice 17 slice (cs/sw, by filename)",
+      "profile": null,
+      "restrictions_notes": "Candidate, not verified: SOURCE_CATALOG historical_archive_sha256 is null and the exact historical archive revision/hash were not recovered; preview.2 README records this as an explicit reproducibility limitation. Row identity is by filename only.",
+      "revision": "17 (historical filename-convention join)",
+      "sha256": null,
+      "source_url": "https://commonvoice.mozilla.org/en/datasets",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": [
+        "joined historically by the corpus filename convention (common_voice_<lang>_<n>); rows NOT looked up in Common Voice metadata (DATA_LICENCES.md)"
+      ]
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "CC BY 4.0 as recorded in SOURCE_CATALOG.json/DATA_LICENCES.md permits commercial use with attribution.",
+      "gaps": [
+        "speakers not identified in FLEURS rows"
+      ],
+      "gaps_filled": [
+        "3:clicks (xh)",
+        "4:tone",
+        "6:nasal-vowels",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "7,621 rows (cs 1,046; en 1,816; hi 1,518; it 792; sw 362; xh 348; yo 1,739)",
+      "id": "g1_fleurs_slice",
+      "languages": [
+        "cs",
+        "en",
+        "hi",
+        "it",
+        "sw",
+        "xh",
+        "yo"
+      ],
+      "licence_exact": "CC BY 4.0",
+      "local_locations": [
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "G1-original FLEURS train slice (actually used)",
+      "profile": null,
+      "restrictions_notes": "SOURCE_CATALOG.json + DATA_LICENCES.md: row check found all rows in the TRAIN split, none in dev/test, none unmatched. Split-metadata SHA-256 per language recorded in SOURCE_CATALOG.json. Speakers per recording are not identified, so no per-speaker cap can be stated. Attribution required.",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "sha256": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "source_url": "https://huggingface.co/datasets/google/fleurs",
+      "speakers": null,
+      "split": [
+        "train"
+      ],
+      "status": "verified",
+      "transforms": [
+        "train split matched on the split-metadata filename column; every row looked up in downloaded split metadata (2026-12-13 row check)",
+        "IPA labels inherited unchanged from the Mixed23 data_N manifest; recovery did not regenerate IPA"
+      ]
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "CC BY 4.0 as recorded in SOURCE_CATALOG.json/DATA_LICENCES.md permits commercial use with attribution.",
+      "gaps": [
+        "historical archive revision and archive hash not recovered",
+        "rows not looked up in corpus metadata",
+        "speaker count not stated in supplied G1 receipts"
+      ],
+      "gaps_filled": [
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "1,208 rows (it)",
+      "id": "g1_mls_slice",
+      "languages": [
+        "it"
+      ],
+      "licence_exact": "CC BY 4.0",
+      "local_locations": [
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "G1-original Multilingual LibriSpeech slice (it, by filename)",
+      "profile": null,
+      "restrictions_notes": "Candidate, not verified: SOURCE_CATALOG historical_archive_sha256 is null and the exact historical archive revision/hash were not recovered; preview.2 README records this as an explicit reproducibility limitation. Row identity is by filename only.",
+      "revision": "OpenSLR 94 (historical filename-convention join)",
+      "sha256": null,
+      "source_url": "https://www.openslr.org/94",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": [
+        "joined historically by filename convention (<reader>_<book>_<utterance>); rows NOT looked up in MLS metadata (DATA_LICENCES.md)"
+      ]
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "All three component corpora (CC BY 4.0 / CC0 as recorded in DATA_LICENCES.md) permit commercial use, CC BY with attribution.",
+      "gaps": [
+        "historical Common Voice 17 archive revision and hash not recovered (SOURCE_CATALOG missing_for_clean_room)",
+        "historical MLS archive revision and hash not recovered",
+        "per-row historical IPA generation receipt for pre-existing data_N lines not proved",
+        "speakers per recording not identified"
+      ],
+      "gaps_filled": [
+        "3:clicks (xh hosts present in coverage)",
+        "4:tone",
+        "6:nasal-vowels",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "11,412 rows; 22.3 h (DATA_LICENCES.md)",
+      "id": "g1_original_pool_r9pool7s",
+      "languages": [
+        "cs",
+        "en",
+        "hi",
+        "it",
+        "sw",
+        "xh",
+        "yo"
+      ],
+      "licence_exact": "Mixed by component: google/fleurs CC BY 4.0 (7,621 rows); Common Voice 17 CC0 (2,583 rows); Multilingual LibriSpeech CC BY 4.0 (1,208 rows)",
+      "local_locations": [
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx"
+        },
+        {
+          "path": "data/r9pool7s/train.jsonl",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "G1-original pool r9pool7s (11,412 rows)",
+      "profile": null,
+      "restrictions_notes": "SOURCE_CATALOG.json lineage: data/r9pool7/pool_audit.json then v3_060/data_a70/train_ipa.jsonl. PHONETIC_COVERAGE_G1_20261215.md: 70 base segments, 70 (base,modifier) combos, 12 modifier names over 11,412 usable rows; pharyngealized tokens 0 (absent). Corpus speakers are not public voice-prompt material.",
+      "revision": "G1-original",
+      "sha256": "44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09",
+      "source_url": "releases/v0.2.0-preview.1/SOURCE_CATALOG.json",
+      "speakers": null,
+      "split": [
+        "train"
+      ],
+      "status": "verified",
+      "transforms": [
+        "Historical IPA joined from pilot_xhsn/data_N/train_ipa.jsonl (pool_manifest SHA-256 cf7192b17b8df2b5a76222a70c2759fa9a1d4c23217c406ed528f958de50abf2, 469,352 lines)",
+        "Frontend 2 snapshot 6e074bb (phon-v2), eSpeak-ng 1.51, keep_stress=true; backend_by_language in catalog receipt: yo=rules, sw=espeak, xh=espeak; other historical routes not inferred (docs/IPA_FRONTEND.md)"
+      ]
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "cc-by-4.0 permits commercial use with attribution (report verified 2026-12-15 via HF API).",
+      "gaps": [
+        "per-config hours and speaker counts for zu_za/ka_ge/he_il not stated in report (API gives examples, not hours)",
+        "speaker count not stated; no speaker_id feature"
+      ],
+      "gaps_filled": [
+        "1:pharyngealized/uvular",
+        "2:ejective/implosive/breathy",
+        "3:clicks",
+        "4:tone",
+        "5:retroflex",
+        "6:nasal-vowels",
+        "7:front-rounded-vowels",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "all config train 271,798 / validation 34,452 / test 77,810 examples; per-config train ~2,100-3,400 examples; card states training sets have around 10 hours of supervision",
+      "id": "google_fleurs_upstream",
+      "languages": [
+        "am_et",
+        "ar_eg",
+        "cmn_hans_cn",
+        "da_dk",
+        "de_de",
+        "fi_fi",
+        "fr_fr",
+        "gu_in",
+        "he_il",
+        "hi_in",
+        "ig_ng",
+        "it_it",
+        "ja_jp",
+        "ka_ge",
+        "ml_in",
+        "pt_br",
+        "sv_se",
+        "ta_in",
+        "th_th",
+        "tr_tr",
+        "vi_vn",
+        "yo_ng",
+        "yue_hant_hk",
+        "zu_za"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "google/fleurs (upstream gap acquisition)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 1. No speaker_id feature (gender only): speaker-disjointness of a custom split cannot be recovered from metadata alone; hold validation/test out as eval. Zulu clicks are lexical-frequency driven, not click-balanced; count click tokens at receipt. G1-original uses only the receipted train slice; see g1_fleurs_slice.",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "sha256": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "source_url": "https://huggingface.co/datasets/google/fleurs",
+      "speakers": null,
+      "split": [
+        "test",
+        "train",
+        "validation"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "cc-by-4.0 permits commercial use with attribution (report verified 2026-12-15 via HF API).",
+      "gaps": [
+        "hours not stated on card",
+        "single speaker caps speaker-generality"
+      ],
+      "gaps_filled": [
+        "1:pharyngealized/uvular",
+        "8:length/gemination"
+      ],
+      "hours_or_rows": "train 1,813 / test 100 utterances; hours not stated on card",
+      "id": "halabi_arabic_speech_corpus",
+      "languages": [
+        "arabic"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "halabi2016/arabic_speech_corpus",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 6. Card records written agreement for speech-technology use while staying anonymous; do not attempt speaker identification and never use this voice as a public prompt/clone. Diphone-greedy selected, includes generated non-sense utterances. Features include phonetic and orthographic transcriptions.",
+      "revision": "a66b1d6ba1c5cc79570bffcd4d83b9ce566db2b4",
+      "sha256": "a66b1d6ba1c5cc79570bffcd4d83b9ce566db2b4",
+      "source_url": "https://huggingface.co/datasets/halabi2016/arabic_speech_corpus",
+      "speakers": "one anonymous voice talent (Damascus/formal Arabic)",
+      "split": [
+        "test",
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence tag returned by the API and no consent/provenance chain in the report; commercial terms cannot be established.",
+      "gaps": [
+        "amount is a card claim, not verified",
+        "no licence tag or consent/provenance chain"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "152 h claimed for the campus set in its card (report rejecting fact; not a verified amount)",
+      "id": "hebrew_scraped_sets",
+      "languages": [
+        "hebrew"
+      ],
+      "licence_exact": null,
+      "local_locations": [],
+      "name": "Hebrew scraped sets (imvladikon/hebrew_speech_kan, _coursera, _campus)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: subtitles scraped/alignment provenance without licence or consent chain. FLEURS he_il is the clean Hebrew route.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "mit licence tag on the card permits commercial use (report verified 2026-12-15 via HF API).",
+      "gaps": [
+        "consent/speaker metadata not stated on card",
+        "splits and speaker counts not stated on card"
+      ],
+      "gaps_filled": [
+        "7:front-rounded-vowels"
+      ],
+      "hours_or_rows": "218.2 hours, 186,171 utterances (card)",
+      "id": "issai_turkish_speech_corpus",
+      "languages": [
+        "turkish"
+      ],
+      "licence_exact": "mit",
+      "local_locations": [],
+      "name": "issai/Turkish_Speech_Corpus",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 10: single tarball; no splits, speaker counts, or consent/speaker metadata stated on the card, so a receipt audit must establish speaker-disjointness before any eval use.",
+      "revision": "d79ea01392882322e8f46657cb635236af25b6d4",
+      "sha256": "d79ea01392882322e8f46657cb635236af25b6d4",
+      "source_url": "https://huggingface.co/datasets/issai/Turkish_Speech_Corpus",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "HF re-uploads carry inconsistent tags (apache-2.0 on some CSS10 re-packs vs cc-by-nc-nd-4.0 on the combined mirror); no single primary licence verified.",
+      "gaps": [
+        "no single primary licence verified"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "japanese_length_mirrors",
+      "languages": [
+        "japanese"
+      ],
+      "licence_exact": null,
+      "local_locations": [],
+      "name": "Japanese length sets JSUT/JSSS/CSS10/JVS mirrors",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: combined mirror vumichien/common_voice_large_jsut_jsss_css10 cited as the inconsistent-tag example; its sha string as printed in the report is not a well-formed 40/64-char checksum, so sha256 is null here rather than corrected by guesswork. Gap 8 for Japanese is covered cleanly by FLEURS ja_jp + CV ja.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "Kabyle CV17 recorded as CC0 in coordinator summary; CC0 permits commercial use.",
+      "gaps": [
+        "CV17 tarball hash/revision for kab1b not stated in supplied sources (tarball-hash gap)",
+        "speaker count not stated in supplied sources for this registry",
+        "upstream receipt still missing per STATE.md"
+      ],
+      "gaps_filled": [
+        "1:pharyngealized/uvular"
+      ],
+      "hours_or_rows": "9,793 rows (coordinator DGX inventory; kab_train.jsonl in coverage report)",
+      "id": "kab1b_kabyle_cv17_pool",
+      "languages": [
+        "kab"
+      ],
+      "licence_exact": "CC0",
+      "local_locations": [
+        {
+          "path": "kab1b",
+          "worker": "dgx"
+        },
+        {
+          "path": "kab1b",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "Kabyle pool kab1b (CV17)",
+      "profile": null,
+      "restrictions_notes": "Candidate, not verified: coordinator summary records a CV17 tarball-hash gap and STATE.md states KAB upstream receipts are still missing and required before any new training pool becomes authoritative. Coverage report: +5 base segments (ç ħ ʕ ʝ β), +20 (base,modifier) combos, pharyngealized gains on r/s/t/z/ð and long on 15 hosts including q.",
+      "revision": null,
+      "sha256": null,
+      "source_url": "run/kab1b (coordinator inventory label; upstream Common Voice 17 kab per PHONETIC_COVERAGE_G1_20261215.md)",
+      "speakers": null,
+      "split": [
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": [
+        "Kabyle donor kab_train.jsonl (CV17) compared against the G1 base in PHONETIC_COVERAGE_G1_20261215.md"
+      ]
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for kab_realign in the supplied sources or coordinator inventory; none is inferred from the kab1b donor record.",
+      "gaps": [
+        "dgx-only asymmetry",
+        "hours/rows and speakers not stated",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "kab_realign_pool",
+      "languages": [
+        "kab"
+      ],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "kab_realign",
+          "worker": "dgx"
+        }
+      ],
+      "name": "kab_realign (DGX inventory, dgx only)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory: kab_realign dgx only. Language tag recorded is the pool-name label only; contents, counts and checksum not stated in supplied sources.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "Candidate MIT frontend lineage/licence review remains open (preview.2 README; docs/IPA_FRONTEND.md) and a GPL phonemizer component does not automatically determine label/model rights; component-level review required.",
+      "gaps": [
+        "dgx2-only asymmetry",
+        "full language coverage of the relabel not stated in supplied sources",
+        "licence_exact/table lineage not reviewed in supplied sources",
+        "revision, sha256, hours/rows, speakers not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "mixed23_data_n_mit_relabels",
+      "languages": [
+        "sw",
+        "xh",
+        "yo"
+      ],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "mixed23_data_N_mit",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "mixed23_data_N_mit relabels (DGX inventory, dgx2 only)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory: mixed23_data_N_mit relabels dgx2 only. Candidate-clean execution status proves execution/row-contract checks only, never table lineage, licensing or training authority. Full relabel language coverage beyond the recovered candidate tables is not stated in supplied sources.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": [
+        "MIT relabel of Mixed23 data_N candidate frontend route; NOT part of G1-original genealogy (docs/IPA_FRONTEND.md)",
+        "candidate MIT tables recovered for sw/xh/yo; cs/en/hi/it have no recovered MIT table and remain explicit historical-route controls in the planned three-route comparison"
+      ]
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for mls23clean in the supplied sources or coordinator inventory; none is inferred from the name.",
+      "gaps": [
+        "languages and speakers not stated",
+        "licence_exact not stated in supplied sources",
+        "revision not stated",
+        "sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "7,612 train rows (coordinator DGX inventory)",
+      "id": "mls23clean_pool",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "mls23clean",
+          "worker": "dgx"
+        },
+        {
+          "path": "mls23clean",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "mls23clean pool (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: both workers hold mls23clean (7612 train). Path recorded is the inventory label, not a full filesystem path. Licence, revision, checksum, languages and speakers must be receipted before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": [
+        "train"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence-verifiable public corpus was located, so no commercial assessment exists.",
+      "gaps": [
+        "no licence-verifiable public corpus located"
+      ],
+      "gaps_filled": [
+        "3:clicks (open gap; no corpus recorded)"
+      ],
+      "hours_or_rows": null,
+      "id": "naro_clicks_no_public_corpus",
+      "languages": [
+        "!Xóõ",
+        "naro"
+      ],
+      "licence_exact": null,
+      "local_locations": [],
+      "name": "!Xoo / Naro clicks (no licence-verifiable public corpus located)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: HF API search for naro returns only unrelated Japanese Narou text corpora. Gap 3 beyond Zulu remains open; closing it needs commissioned/partnership collection with explicit community consent and licensing, not a download.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "NonCommercial-NoDerivs licence excludes commercial training.",
+      "gaps": [
+        "hours and speakers not stated in report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "openslr_slr100_tedx",
+      "languages": [
+        "arabic",
+        "french",
+        "german",
+        "italian",
+        "portuguese"
+      ],
+      "licence_exact": "Creative Commons Attribution-NonCommercial-NoDerivs 4.0 (CC BY-NC-ND 4.0) (page)",
+      "local_locations": [],
+      "name": "OpenSLR SLR100 Multilingual TEDx",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list (fr/pt/de/ar/it at scale on paper, NC-ND on the page).",
+      "revision": null,
+      "sha256": null,
+      "source_url": "https://www.openslr.org/100/",
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "Same Apache-vs-academic-use ambiguity as AISHELL-1; commercial terms unresolved.",
+      "gaps": [
+        "commercial terms ambiguity unresolved",
+        "languages/hours/speakers not stated in supplied report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "openslr_slr18_thchs30",
+      "languages": [],
+      "licence_exact": "Apache License v.2.0 (page label; page states totally free to academic users)",
+      "local_locations": [],
+      "name": "THCHS-30 (OpenSLR SLR18)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: downgraded for the identical licence pattern as AISHELL-1. Language inventory, hours and speakers are not stated in the supplied report excerpt and are not recorded here.",
+      "revision": null,
+      "sha256": null,
+      "source_url": "https://www.openslr.org/18/",
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "Apache label contradicted by academic-use text on the same page; commercial-use terms are an unresolved ambiguity.",
+      "gaps": [
+        "commercial terms ambiguity unresolved",
+        "hours not stated on fetched page",
+        "splits must be taken from corpus resources at download"
+      ],
+      "gaps_filled": [
+        "4:tone (not cleared for commercial use)"
+      ],
+      "hours_or_rows": null,
+      "id": "openslr_slr33_aishell1",
+      "languages": [
+        "mandarin"
+      ],
+      "licence_exact": "Apache License v.2.0 (page label; same page states the data is free for academic use)",
+      "local_locations": [],
+      "name": "AISHELL-1 (OpenSLR SLR33)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 12 (DOWNGRADED): do not acquire for commercial training until the rights holder terms are clarified in writing. FLEURS cmn_hans_cn + CV zh already cover gap 4. Hours not stated on fetched page.",
+      "revision": null,
+      "sha256": null,
+      "source_url": "https://www.openslr.org/33/",
+      "speakers": "400 recording participants (page)",
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "conditional",
+      "commercial_use_basis": "CC BY-SA 4.0 ShareAlike requires quarantine of adapted material, as for BibleTTS-Hausa.",
+      "gaps": [
+        "no official splits",
+        "utterance and speaker counts not stated on OpenSLR page"
+      ],
+      "gaps_filled": [
+        "4:tone"
+      ],
+      "hours_or_rows": null,
+      "id": "openslr_slr86_yoruba",
+      "languages": [
+        "yoruba"
+      ],
+      "licence_exact": "Attribution-ShareAlike 4.0 International (OpenSLR page; CC BY-SA 4.0)",
+      "local_locations": [],
+      "name": "OpenSLR SLR86 Yoruba (Google volunteer corpus)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 9: page lists yo_ng_female.zip [462M] and yo_ng_male.zip [445M]; utterance/speaker counts are not stated on the OpenSLR page (a 2026 HF mirror claim is unverified and not recorded as fact here). No official splits; build a speaker-disjoint split at receipt.",
+      "revision": null,
+      "sha256": null,
+      "source_url": "https://www.openslr.org/86/",
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No verifiable per-source licence map; pooled hours inherit the most restrictive upstream licence, so commercial terms cannot be established from headline tags.",
+      "gaps": [
+        "no per-source licence map published",
+        "verified hours/speakers not established"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "pooled_2026_repackagings",
+      "languages": [
+        "hausa",
+        "igbo",
+        "yoruba"
+      ],
+      "licence_exact": null,
+      "local_locations": [],
+      "name": "Pooled 2026 repackagings (Professor/*, michsethowusu, suleiman2003 unified-hausa)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: Professor/yoruba-speech-data, igbo-speech-data and hausa-speech-data carry licence other with no per-source map; michsethowusu/yoruba-speech-text-parallel and suleiman2003/unified-hausa-speech likewise lack a verifiable per-source chain. Headline hours in the report are not recorded here as verified amounts.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "Cards state audio licensed commercially / proprietary under contract and not hosted publicly; terms and price are not public, so no public-source commercial assessment is possible.",
+      "gaps": [
+        "hours/speakers not stated in report excerpt",
+        "terms/price not public"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "proprietary_conversational_sets",
+      "languages": [
+        "finnish",
+        "igbo",
+        "swedish"
+      ],
+      "licence_exact": null,
+      "local_locations": [],
+      "name": "labari-voice/igbo-speech-nigeria and SpeechDataAI/*-conversational-speech (sv/fi)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: procurement routes only, not public datasets; excluded from a public-source shortlist.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence, revision or checksum is stated for this pool in the supplied sources; component licences of r9pool7s are not assumed to transfer to this derived pool.",
+      "gaps": [
+        "dgx2-only asymmetry",
+        "hours/rows, derivation and speakers not stated",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "r9pool7s_xhbal_pool",
+      "languages": [
+        "xh"
+      ],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "r9pool7s_xhbal",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "r9pool7s_xhbal (DGX inventory, dgx2 only)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory: r9pool7s_xhbal dgx2 only. Language tag recorded is the pool-name label only; row count, derivation recipe and checksum are not stated in the supplied sources.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for recipe_africa contents in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "contents/languages not enumerated in coordinator inventory",
+        "hours/rows and speakers not stated (disk size only)",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "23G (coordinator inventory disk size; not hours or rows)",
+      "id": "recipe_africa_source_audio",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "recipe_africa",
+          "worker": "dgx"
+        },
+        {
+          "path": "recipe_africa",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "recipe_africa source audio (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: recipe_africa (23G) source audio held on both workers. Contents, languages and per-corpus licences must be receipted before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for recipe_eu contents in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "contents/languages not enumerated in coordinator inventory",
+        "hours/rows and speakers not stated (disk size only)",
+        "licence_exact, revision, sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "22G (coordinator inventory disk size; not hours or rows)",
+      "id": "recipe_eu_source_audio",
+      "languages": [],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "recipe_eu",
+          "worker": "dgx"
+        },
+        {
+          "path": "recipe_eu",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "recipe_eu source audio (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: recipe_eu (22G) source audio held on both workers. Contents, languages and per-corpus licences must be receipted before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "Non-commercial licence tags exclude commercial training.",
+      "gaps": [
+        "speaker counts not stated in report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "<=0.53 h each (report rejecting fact)",
+      "id": "silencionetwork_transcribed",
+      "languages": [
+        "ha",
+        "ig",
+        "yo"
+      ],
+      "licence_exact": "cc-by-nc-4.0",
+      "local_locations": [],
+      "name": "SilencioNetwork/*-speech-transcribed (ha/yo/ig)",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list: NC plus negligible volume.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "compatible",
+      "commercial_use_basis": "README states Audio: CC BY 4.0, which permits commercial use with attribution (report verified 2026-12-15).",
+      "gaps": [
+        "receipt provenance audit still required"
+      ],
+      "gaps_filled": [
+        "2:ejective/implosive/breathy"
+      ],
+      "hours_or_rows": "51.547 hours, 16,866 clips, 15,443 prompts; train 13,792 clips/42.126 h, validation 1,526 clips, test 1,548 clips",
+      "id": "snapwre_amharic_speech",
+      "languages": [
+        "amharic"
+      ],
+      "licence_exact": "cc-by-4.0",
+      "local_locations": [],
+      "name": "snapwre/amharic-speech",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 section 7: splits are speaker-disjoint and prompt-disjoint; explicit open-dataset consent, salted speaker IDs, k-anonymity >=5. Provenance audit still required at receipt (2026 release). Stated biases: 68.6% male clips, 78.2% age 18-24, Addis-Ababa-heavy, Telegram-Opus origin, read speech.",
+      "revision": "4861d6445842ad365e8a3cd29025bb401b7b37e7",
+      "sha256": "4861d6445842ad365e8a3cd29025bb401b7b37e7",
+      "source_url": "https://huggingface.co/datasets/snapwre/amharic-speech",
+      "speakers": "493 speakers (train 360, validation 28, test 105)",
+      "split": [
+        "test",
+        "train",
+        "validation"
+      ],
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "incompatible",
+      "commercial_use_basis": "NC-ND licence excludes commercial training.",
+      "gaps": [
+        "speaker counts not stated in report excerpt"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": "Swedish 162 h, Finnish 181 h (report rejecting facts)",
+      "id": "speechdata_sv_fi_ncnd",
+      "languages": [
+        "finnish",
+        "swedish"
+      ],
+      "licence_exact": "cc-by-nc-nd-4.0",
+      "local_locations": [],
+      "name": "Speech-data/Swedish-Speech-Dataset and Finnish-Speech-Dataset",
+      "profile": null,
+      "restrictions_notes": "Report 2026-12-15 rejected list.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "excluded",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for ta2 in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "hours/rows and speakers not stated in coordinator inventory",
+        "licence_exact not stated in supplied sources",
+        "revision and sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "ta2_pool",
+      "languages": [
+        "ta"
+      ],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "ta2",
+          "worker": "dgx"
+        },
+        {
+          "path": "ta2",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "ta2 pool (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: ta2/ta3 pools held on both workers, no counts stated there. Language tag recorded is the pool-name label only. Licence, revision, checksum and counts must be receipted before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    },
+    {
+      "commercial_use": "unknown",
+      "commercial_use_basis": "No licence is stated for ta3 in the supplied sources or coordinator inventory; none is inferred.",
+      "gaps": [
+        "hours/rows and speakers not stated in coordinator inventory",
+        "licence_exact not stated in supplied sources",
+        "revision and sha256 not stated"
+      ],
+      "gaps_filled": [],
+      "hours_or_rows": null,
+      "id": "ta3_pool",
+      "languages": [
+        "ta"
+      ],
+      "licence_exact": null,
+      "local_locations": [
+        {
+          "path": "ta3",
+          "worker": "dgx"
+        },
+        {
+          "path": "ta3",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "ta3 pool (DGX inventory)",
+      "profile": null,
+      "restrictions_notes": "Coordinator inventory only: ta2/ta3 pools held on both workers, no counts stated there. Language tag recorded is the pool-name label only. Licence, revision, checksum and counts must be receipted before authoritative use.",
+      "revision": null,
+      "sha256": null,
+      "source_url": null,
+      "speakers": null,
+      "split": null,
+      "status": "candidate",
+      "transforms": []
+    }
+  ],
+  "schema": "upb-dataset-registry/1",
+  "sources_schema": "upb-dataset-sources/1",
+  "total": 42,
+  "worker_asymmetries": [
+    {
+      "id": "eval_clean_pool",
+      "locations": [
+        {
+          "path": "eval_clean",
+          "worker": "dgx"
+        }
+      ],
+      "name": "eval_clean (DGX inventory, dgx only)",
+      "status": "candidate",
+      "workers": [
+        "dgx"
+      ]
+    },
+    {
+      "id": "eval_open_pool",
+      "locations": [
+        {
+          "path": "eval_open",
+          "worker": "dgx"
+        }
+      ],
+      "name": "eval_open (DGX inventory, dgx only)",
+      "status": "candidate",
+      "workers": [
+        "dgx"
+      ]
+    },
+    {
+      "id": "kab_realign_pool",
+      "locations": [
+        {
+          "path": "kab_realign",
+          "worker": "dgx"
+        }
+      ],
+      "name": "kab_realign (DGX inventory, dgx only)",
+      "status": "candidate",
+      "workers": [
+        "dgx"
+      ]
+    },
+    {
+      "id": "mixed23_data_n_mit_relabels",
+      "locations": [
+        {
+          "path": "mixed23_data_N_mit",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "mixed23_data_N_mit relabels (DGX inventory, dgx2 only)",
+      "status": "candidate",
+      "workers": [
+        "dgx2"
+      ]
+    },
+    {
+      "id": "r9pool7s_xhbal_pool",
+      "locations": [
+        {
+          "path": "r9pool7s_xhbal",
+          "worker": "dgx2"
+        }
+      ],
+      "name": "r9pool7s_xhbal (DGX inventory, dgx2 only)",
+      "status": "candidate",
+      "workers": [
+        "dgx2"
+      ]
+    }
+  ]
+}

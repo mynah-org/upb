@@ -1398,18 +1398,41 @@ CTRL-11 (same parent, donor R3 722 rows, replay subset 3000, donor-share
 100/250/500/1k/2k/4k) except `--lr-min-ratio 0.1` (trainer cosine decay
 after warmup 100, `upbn/train.py:165`). Paired control = existing CTRL-11
 checkpoints, so the comparison is rescue-vs-identical-baseline at equal
-seed and exposure. One seed first (adaptive): if B2B-11 holds French
-4k−500 ΔPER CI-upper ≤+0.015 (both bases) with retention macro within gate
-and caps within gate, the schedule is implicated and a second seed confirms
-before any method change; if B2B-11 degrades like CTRL-11, schedule is
-falsified at this dose and the next variable is donor-share/EOS (new
-preregistration, not a silent extension). Budget: smoke 0.05 + train 1.3 +
-evals (FR EMA 500/4k/1k + RAW 4k + PV 500/4k ≈ 1.8) ≈ 3.2 GPU-h charged;
-hard ceiling for B2-B as constituted here: 6 GPU-h including a possible
-seed-23 confirmation. Gates: §22.4 as amended, evaluated with
+seed and exposure. One seed first (adaptive; Neon-validated 2026-12-15,
+PASS-WITH-FIXES — fixes applied here before launch). **D2 is a three-way
+rule** (panel_test8 macro CIs straddle the +0.015 bound at n=60 even for a
+clean rescue, so the direct paired contrast carries the decision):
+- *Implicated → seed-23 confirmation:* FR 4k−500 passes on RAW+EMA (point
+  ≤+0.005, CI-upper ≤+0.015) AND direct paired B2B−CTRL @4k improves FR
+  (CI-upper <0) AND PV4000 macro point ≤+0.008 without FAIL (vs-W2
+  INCONCLUSIVE acceptable only with direct paired B2B−CTRL PV4000 point
+  ≤−0.010 and CI-upper <0; optionally a second panel_test8 seed first) AND
+  @4k caps pass. Seed-23 then confirms **within-arm gates** (no CTRL-23
+  exists — stated explicitly, no paired claim).
+- *Falsified at this dose → stop B2-B:* FR 4k−500 degrades (CI-lower >0 or
+  point ≥+0.020 on RAW or EMA) with B2B−CTRL @4k CI crossing 0, OR PV4000
+  retention macro still FAILs (CI-lower >0, point >+0.015). Next variable
+  is donor-share/EOS under a new preregistration, not a silent extension.
+- *Partial:* conditional CTRL-11@2k evaluation (FR EMA + PV EMA, 0.45 GPU-h,
+  checkpoint already on disk) separates LR-integral shrinkage (B2B@4k
+  integrated LR 2,196 ≈ CTRL@2k 1,951 peak-step units) from terminal
+  annealing (B2B@4k ≫ CTRL@2k), and brackets onset if 1k is intact but 4k
+  degraded. D2 gates on **@4k caps**; PV500 caps are logged as trajectory
+  only (at 500 steps B2B LR is 99.2% of CTRL — it cannot fix PV500 caps).
+Budget: smoke 0.05 + train 1.3 + evals (FR EMA 500/4k + FR RAW 500/4k +
+PV EMA 500/4k = 1.50 charged; FR EMA 1k only if bracketing is needed)
+≈ 3.1 GPU-h for seed 11; hard ceiling for B2-B: **8.0 GPU-h** (seed-11
+sub-cap 4.0), covering the conditional seed-23 confirmation + CTRL@2k
+evaluation. Gates: §22.4 as amended, evaluated with
 `retention_curves.py` against W2 (FR) and W2-PV parents, plus the direct
 paired B2B−CTRL contrast at 4k (the decision statistic). Status:
 NON-PROMOTABLE diagnostics (FR donor receipt closed on workers, KB/TA
 receipts still open; B2-B trains on FR donor only). Launch requires:
-this section committed (done), 6-step smoke read, Neon validation of this
-completion. No other B2 branch runs in parallel.
+this section committed (done), 6-step smoke read **with the decay branch
+actually exercised** (`run.sh smoke` appends `--warmup 2`, so lr_min_ratio
+bites within the 6 steps; verified directly on a 6-step run_train.sh probe
+by inspecting `optimizer.param_groups` — backbone lr ≈1e-6, encoder ≈2e-5
+at step 6 — while the 4,000-step entry keeps warmup 100), the exact
+CTRL-11 RAW@4k and PV4000 cap baselines recorded from Stage-1 receipts,
+and Neon validation of this completion (PASS-WITH-FIXES 2026-12-15, fixes
+applied in this amendment). No other B2 branch runs in parallel.
