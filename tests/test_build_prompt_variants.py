@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import soundfile as sf
 
 from experiments.prosody.build_prompt_variants import build
@@ -74,6 +75,60 @@ def test_untrimmed_prompt_is_byte_identical_and_singleton_swap_is_skipped(tmp_pa
     assert swap_meta["speaker_relation"] == "not_applicable"
     assert swap_meta["speaker_confounded"] is None
     assert receipt["variants"]["swap"]["eligible"] == 0
+
+
+@pytest.mark.parametrize("subtype,dtype", [("PCM_16", "int16"), ("PCM_24", "int32")])
+def test_flac_prompt_is_preserved_losslessly_with_flac_output_suffix(tmp_path: Path, subtype: str, dtype: str):
+    prompt, target = tmp_path / "prompt.flac", tmp_path / "target.wav"
+    sr = 16_000
+    audio = np.zeros(int(sr * 4.0), dtype=np.float32)
+    audio[int(sr * 0.5):int(sr * 3.5)] = 0.2 * np.sin(
+        2 * np.pi * 220 * np.arange(int(sr * 3.0)) / sr
+    )
+    sf.write(prompt, audio, sr, format="FLAC", subtype=subtype)
+    _write(target, 0.0, 0.7, 0.1, sr=sr)
+    source = tmp_path / "panel.jsonl"
+    source.write_text(json.dumps({"filename": "flac", "language": "it", "speaker": "s1",
+                                  "audio": str(target), "prompt_audio": str(prompt), "ipa": "a"}) + "\n")
+
+    receipt = build(source, tmp_path / "out", safety_s=0.25)
+    row = json.loads((tmp_path / "out/trim/manifest.jsonl").read_text())
+    metadata = json.loads((tmp_path / "out/trim/metadata.jsonl").read_text())
+    output = Path(row["prompt_audio"])
+    assert output.suffix == ".flac"
+    assert sf.info(str(output)).format == "FLAC"
+    assert sf.info(str(output)).subtype == subtype
+    assert sf.info(str(output)).samplerate == sr
+    assert metadata["trimmed"] is True
+    assert receipt["variants"]["trim"]["trimmed"] == 1
+    assert metadata["source_format"] == "FLAC"
+    assert metadata["output_format"] == "FLAC"
+    assert metadata["output_subtype"] == subtype
+    source_pcm, source_sr = sf.read(str(prompt), dtype=dtype, always_2d=True)
+    output_pcm, output_sr = sf.read(str(output), dtype=dtype, always_2d=True)
+    assert source_sr == output_sr == sr
+    assert metadata["output_samples"] < metadata["source_samples"]
+    assert np.array_equal(output_pcm, source_pcm[metadata["start_sample"]:metadata["stop_sample"]])
+    assert receipt["variants"]["trim"]["rows"] == 1
+
+
+def test_untrimmed_flac_prompt_is_byte_identical(tmp_path: Path):
+    prompt, target = tmp_path / "prompt.flac", tmp_path / "target.wav"
+    _write(prompt, 0.0, 0.8, 0.0)
+    # This target is irrelevant to prompt trimming but keeps the source row valid.
+    _write(target, 0.0, 0.7, 0.1)
+    source = tmp_path / "panel.jsonl"
+    source.write_text(json.dumps({"filename": "flac-raw", "language": "it", "speaker": "s1",
+                                  "audio": str(target), "prompt_audio": str(prompt), "ipa": "a"}) + "\n")
+
+    receipt = build(source, tmp_path / "out", safety_s=0.25)
+    row = json.loads((tmp_path / "out/trim/manifest.jsonl").read_text())
+    metadata = json.loads((tmp_path / "out/trim/metadata.jsonl").read_text())
+    output = Path(row["prompt_audio"])
+    assert output.suffix == ".flac"
+    assert metadata["trimmed"] is False
+    assert output.read_bytes() == prompt.read_bytes()
+    assert receipt["variants"]["trim"]["trimmed"] == 0
 
 
 def test_path_traversal_and_partial_failure_leave_no_output(tmp_path: Path):

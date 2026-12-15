@@ -92,12 +92,20 @@ def _trim_prompt(source: Path, destination: Path, safety_s: float) -> dict[str, 
     estimate, audio, sample_rate, info = _measure_audio(source)
     if not estimate.get("valid") or not sample_rate or not len(audio):
         raise ValueError(f"cannot derive prompt bounds for {source}")
-    if info.format not in {"WAV", "WAVEX", "RF64"} or info.subtype not in {"PCM_16", "PCM_24", "PCM_32", "FLOAT", "DOUBLE"}:
-        raise ValueError(f"source subtype unavailable for {source}")
+    allowed_subtypes = {
+        "WAV": {"PCM_16", "PCM_24", "PCM_32", "FLOAT", "DOUBLE"},
+        "WAVEX": {"PCM_16", "PCM_24", "PCM_32", "FLOAT", "DOUBLE"},
+        "RF64": {"PCM_16", "PCM_24", "PCM_32", "FLOAT", "DOUBLE"},
+        "FLAC": {"PCM_16", "PCM_24"},
+    }
+    if info.format not in allowed_subtypes or info.subtype not in allowed_subtypes[info.format]:
+        raise ValueError(f"unsupported prompt format/subtype ({info.format}, {info.subtype}) for {source}")
     first, last, hop = int(estimate["first_frame"]), int(estimate["last_frame"]), int(estimate["hop"])
     safety_samples = int(round(safety_s * sample_rate))
     start = max(0, first * hop - safety_samples)
     stop = min(len(audio), (last + 1) * hop + safety_samples)
+    if stop <= start:
+        raise ValueError(f"empty prompt bounds for {source}")
     trimmed = start != 0 or stop != len(audio)
     peak = float(np.max(np.abs(audio))) if len(audio) else 0.0
     left_ratio, right_ratio = _edge_rms(audio, start, stop, peak)
@@ -105,10 +113,27 @@ def _trim_prompt(source: Path, destination: Path, safety_s: float) -> dict[str, 
     if not trimmed:
         shutil.copyfile(source, destination)
     else:
-        sf.write(str(destination), audio[start:stop], sample_rate, format=info.format, subtype=info.subtype)
+        if info.subtype == "PCM_16":
+            pcm_dtype = "int16"
+        elif info.subtype in {"PCM_24", "PCM_32"}:
+            pcm_dtype = "int32"
+        else:
+            pcm_dtype = "float64"
+        pcm_audio, pcm_sample_rate = sf.read(str(source), dtype=pcm_dtype, always_2d=True)
+        if int(pcm_sample_rate) != sample_rate or len(pcm_audio) != len(audio):
+            raise ValueError(f"source changed while reading prompt {source}")
+        sf.write(str(destination), pcm_audio[start:stop], sample_rate, format=info.format, subtype=info.subtype)
+    output_info = sf.info(str(destination))
+    expected_frames = stop - start
+    observed = (output_info.format, output_info.subtype, int(output_info.samplerate),
+                int(output_info.channels), int(output_info.frames))
+    expected = (info.format, info.subtype, sample_rate, int(info.channels), expected_frames)
+    if observed != expected:
+        raise ValueError(f"prompt output format mismatch for {source}: expected {expected}, got {observed}")
     return {
         "source_sha256": sha256(source), "output_sha256": sha256(destination),
-        "source_subtype": info.subtype, "output_subtype": sf.info(str(destination)).subtype,
+        "source_format": info.format, "output_format": output_info.format,
+        "source_subtype": info.subtype, "output_subtype": output_info.subtype,
         "sample_rate": sample_rate, "source_samples": int(len(audio)), "output_samples": int(stop - start),
         "start_sample": start, "stop_sample": stop, "trimmed": trimmed,
         "trimmed_leading_s": start / sample_rate, "trimmed_trailing_s": (len(audio) - stop) / sample_rate,
@@ -170,8 +195,9 @@ def build(source: Path, out_dir: Path, *, safety_s: float = 0.25, make_swap: boo
         trim_rows, trim_meta = [], []
         for index, row in enumerate(rows):
             source_prompt = Path(row["prompt_audio"]).resolve()
-            temp_prompt = staging / "trim" / "audio" / f"{index:04d}__{row['filename']}.wav"
-            final_prompt = out_dir / "trim" / "audio" / f"{index:04d}__{row['filename']}.wav"
+            suffix = ".flac" if prompt_metrics[index]["source_format"] == "FLAC" else ".wav"
+            temp_prompt = staging / "trim" / "audio" / f"{index:04d}__{row['filename']}{suffix}"
+            final_prompt = out_dir / "trim" / "audio" / f"{index:04d}__{row['filename']}{suffix}"
             info = _trim_prompt(source_prompt, temp_prompt, safety_s)
             out = dict(row)
             out.update({"prompt_audio": str(final_prompt), "prompt_variant": "trim",
