@@ -91,15 +91,19 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Rule-2 French contrasts, per-language retention + EOS gates; NON-PROMOTABLE until FR/KAB upstream receipts
   close) is the adopted next training design — preregister it only on Gate-0 readout; B2 (SEQ-FR-KAB or
   SCHEDULE-EOS-FIX) strictly on B1 trigger. K0X/K0Xb@4000 gens PASS, probe scoring running at patch time.
-- **Next actions in order:** (1) Gate-0 readouts: RAW French curve + parent-panel retention tables (worker CPU,
-  paired vs W2) → B1 preregistration (`docs/SUPERVISED_TRACK.md` entry, committed before any run) + Neon review
-  of that preregistration; (2) Probe P2 + identity-calib rescoring on dgx2 CPU (pin panel/checkpoints first);
-  (3) Tamil B11 stratification; (4) R49 E1 fix implementation from the subagent design (teacher forcing seed-0
-  sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests; (5) K0X@4000 q/k readout appended
-  to the retention receipt. No training without B1 GO + Neon validation.
+- **Next actions in order:** (1) Gate-0 READOUTS DONE (RAW curve + retention tables + K0X@4000 q/k in the
+  retention receipt; Probe P2 done — encoder retains base at `out` after projection in W2+PXZS1–4, collapse is
+  downstream); B1 preregistered (`docs/SUPERVISED_TRACK.md` §22, committed `2250f5c3`) and both 6-step smokes
+  PASS (outputs read, weights cleaned); Neon preregistration review launched — **training launches only on its
+  PASS/PASS-WITH-FIXES**. (2) Identity-calib rescoring of existing PXZS/K0 audio (CPU). (3) Tamil B11
+  stratification (generation artifacts located only as LoRA model dir so far; gen results under `cum_tk3` to
+  pin before any claim). (4) R49 E1 fix implementation from the subagent design (teacher forcing seed-0
+  sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests. (5) Activation-patching
+  discriminator (encoder adequate → backbone localisation) as a small CPU/GPU diagnostic after P2.
   Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
-  revisions unrecovered — labelled gaps); FR/KAB/TA continuation pools have no upstream dataset receipt yet —
-  required before any new training pool becomes authoritative (`AGENTS.md`, dataset section).
+  revisions unrecovered — labelled gaps); FR donor receipt exists on workers (MLS-French CC BY recorded,
+  SHA `c9a10496…`); KAB/TA upstream receipts still missing — required before any new training pool becomes
+  authoritative (`AGENTS.md`, dataset section).
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

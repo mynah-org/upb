@@ -98,6 +98,26 @@ overexposure correlate. Clip fraction is 0 everywhere. Worker receipts:
 `fr_forensics_dgx.json` / `fr_forensics_dgx2.json` under
 `readout-input-r0r5/` on each worker.
 
+## Probe P2 — where the base lives in the encoder (CPU, PXZS1–4 + W2, Kabyle panel)
+
+`encoder_context_probe.py` (identical script SHA on both workers), RAW
+weights at 2k, frozen Kabyle panel. At the encoder `out` layer, for every
+checkpoint (W2 parent included): plain base readback 1.00; marked-segment
+base recovery raw 0.00 but **projected 1.00 for zˤ in all five checkpoints**
+(PXZS1–4 and W2). The modifier sweep at `out` collapses raw recovery by
+scale 0.75 in all checkpoints identically. Small mid-layer differences exist
+(e.g. PXZS1 tˤ ctx1 raw 0.62 vs W2 1.00; PXZS1 zˤ ctx1 projected 0.09 vs W2
+0.64) but no wholesale encoder information loss at acquisition.
+
+Reading (PROVISIONAL): the encoder output retains base identity linearly
+once the modifier direction is removed, in the parent and in every acquired
+checkpoint alike. The strength>1.0 base collapse heard in audio is therefore
+**not** encoder information loss at `out`; it is downstream interpretation
+(backbone conditioning / dose geometry). The discriminating next step is
+activation patching (encoder outputs are already adequate; patch backbone
+blocks between PXZS and W2), not encoder retraining. Worker receipts:
+`p2_probe_dgx.json`, `p2_probe_dgx2.json` under `readout-input-r0r5/`.
+
 ## Not verified here
 
 Parent-language retention under the current contract, codec round-trip
