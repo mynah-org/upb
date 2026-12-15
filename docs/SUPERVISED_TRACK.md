@@ -1634,3 +1634,87 @@ and smoke-read (CPU) before D2/D4 scoring relies on it; D3 capture runner
 one-entry smoke read before the measured run; panel manifests hashed and
 recorded. FR remains a testbed throughout: no diagnostic here promotes a
 checkpoint, a language, or a serving change.
+
+### 26.1 Amendments after Neon validation + Stage A0 (2026-12-16; supersedes Stage-A ordering above)
+
+Neon verdict on §26 as first written: **FAIL for GPU stages** (A0 PASS-WITH-FIXES);
+on §27: PASS-WITH-FIXES (`reviews/20261216_measurers/NEON_EOS27_RAW_20261216.txt`
++ reconciliation). Stage A0 is complete (zero GPU) and changes the design:
+
+- **Two phenomena, separated.** PV500 caps (23–24/188 every arm, 18 items
+  identical across CTRL/B2B/B3, hyp/ref≈1, tail_ins≈0: clean-ending caps,
+  EOS did not fire) are the EOS target — tested at **500 steps** (B3@500:
+  caps 10 vs 2 calibrated, macro clean, minimal seam drift), not @4000
+  (caps 3 vs 2, no power). PV4000 macro failure (+0.025) decomposes
+  (A0 receipt) into interior substitutions/deletions/insertions
+  (B3@4000 vs W2: sub +102, ins +95, del +79; sw del +48 with tail_del −2)
+  with tail deletions a minority (+40 tokens) — EOS-head grafts on @4000
+  are **not** the primary macro-PER test.
+- **F1 A0 hard gate (done):** decomposition, cap taxonomy + cross-arm
+  overlap, weight trajectories incl. targeted `out_eos` tensors (rel-delta
+  0.0094 @4k vs encoder group 0.151 — head barely moved), per-language
+  replay passes (epoch-cycled sampler ⇒ passes are uniform across
+  languages within an arm; the sw/xh smaller-pool hypothesis is refuted
+  for unstratified CTRL/B3 subsets). RAW-vs-EMA PV500 caps remain
+  unmeasured (no RAW PV generations exist — a Stage-A candidate, §26 A1b).
+- **F2 targets:** PV500 caps → B3@500 (+CTRL@500 control); PV4000 macro →
+  B3@4000 via cross-trajectory audit (below), not head grafts. Duplicate
+  CTRL@4000 grafts dropped.
+- **F3 seam controls (mandatory before any transplant reading):** S1
+  CTRL@2000 seam-compatibility control (graft W2 head/encoder into the
+  PV-clean CTRL@2k; degradation there measures seam penalty directly);
+  S2 reverse transplant (W2 + child head must reproduce the child failure
+  polarity); S3 zero-seam H1 tests first — scalar EOS-bias shift Δb and
+  affine logit calibration at inference, plus Procrustes-aligned frozen
+  probe `H_p(R·h_c)`. Module boundaries verified in checkpoint keys:
+  `cpe.*` encoder (36), `model.flow_lm.transformer.*` backbone (192),
+  `model.flow_lm.flow_net.*` flow head (66), `out_eos` (2), `out_norm` (2);
+  conditioning is prefix self-attention (objective3 assemble), so routing
+  capture (§27 D3) targets prefix-attention mass. A rescue failure without
+  S1–S3 controls is uninterpretable and must not be read as H3.
+- **F4 cross-trajectory audit replaces naive A3:** teacher-force both
+  models (W2, child) on {GT, Y_W2, Y_child} PV trajectories: EOS logits
+  ℓ_p/ℓ_c on all three + parent flow-loss OOD score ℒ_p(·) (timing-invariant).
+  Reading: ℓ_c broken on GT/Y_p ⇒ H1/H2; ℓ_p also fails on Y_c ⇒ H4;
+  only ℓ_c(Y_c) fails ⇒ pure H3. Prefix-rollout (end-anchored Δ∈{1,3,8,20,T},
+  paired noise) secondary, with dual nulls W2 **and CTRL@2000**, statistics
+  = stop-time error, ℒ_p growth, norm/cursor growth; H3 falsifiers:
+  zero-horizon failure at Δ=1, or failure already at 5-frame horizon.
+- **Revised budget:** A0 0; S3 bias scan + A1@500 grafts+controls ≈0.5;
+  cross-trajectory (TF evals, cheap) ≈0.3; rollout if needed ≈0.4;
+  **≤1.5 GPU-h unchanged**, DGX1. Stage B (§28) still follows the locus.
+
+### 27.1 Amendments after Neon validation (2026-12-16)
+
+- **F5 D1 three regimes + tiers:** Real→Real, Real→Codec (real-calibrated
+  probe on roundtripped), Codec→Codec (codec-calibrated, speaker-disjoint).
+  Codec path must be the exact inference Mimi path (verify continuous vs
+  RVQ at smoke). Gates: AUC ≥0.90, BA ≥0.85, target recall ≥0.80, twin
+  FA ≤0.15 (ΔFA ≤+0.05), ΔAUC ≥−0.05, alignment coverage ≥95%.
+  Tiers: `QUOTABLE` (Real→Codec passes) / `CODEC_CALIBRATED` (only
+  Codec→Codec) / `CODEC_FRAGILE` (excluded from confirmatory gates).
+- **F6 D2 disentangling:** conditions read as seen-donor-speaker (donor),
+  unseen-donor-speaker, unseen-parent-speaker (parent, cross-language);
+  per-condition caps/duration/coverage reported beside PER. A
+  **speaker-leakage check** (sim(gen,prompt) vs sim(gen, donor voices)) is
+  required before any voice-invariance claim — no packaged speaker
+  evaluator exists in STIT/UPB today, so D2 readouts stay descriptive
+  (PER-by-condition) until that instrument is built; covert
+  voice-switching would otherwise pass a prompt-gap test. W2 baseline
+  generation deferred (descriptive first pass).
+- **F7 D3 attention routing from the start:** capture per-frame attention
+  cursor (center-of-mass over prefix positions), entropy, final-token
+  mass, and target-token mass/value-norm (prefix self-attention verified
+  in `upbn/objective3` assemble) alongside layer activations; capture both
+  TF and free-running trajectories on A0 failing-vs-clean PV500 cap items;
+  patching (when reached) validates same-checkpoint counterfactuals before
+  cross-checkpoint grafts. D3 runs parallel to D1 (no D1 dependency).
+- **F8 D4 union check:** unseen-combo absence verified against the union
+  of parent+donor training manifests (fail-closed file construction);
+  combos without a D1-closed joint probe are `DIAGNOSTIC/EXPLORATORY`
+  only — no composition verdict. Trait-general priorities (Neon Q7):
+  nasalization first (French/Portuguese-type panels, oral twins excluding
+  nasal-adjacent contexts, coda-insertion guard), quantity/gemination
+  second (split vowel/consonant, rate-normalized, phrase-position
+  stratified), both gated through D1; PER/marking-only claims forbidden
+  meanwhile (§27 D4 readouts are atlas evidence rows, not verdicts).
