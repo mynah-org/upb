@@ -73,12 +73,21 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Owner hypotheses recorded (unverified):** Swahili possible initial-segment error; Xhosa possibly missing
   clicks; Italian prosody improvement; EOS mechanisms. None is a diagnosis; each needs its discriminating check
   (acoustic inspection / calibrated cells) before any claim.
-- **Next actions in order:** (1) Neon T1-design consultation on the assembled parent bundle (launched at
-  takeover; prompt+answer+reconciliation under `reviews/20261215_research/` when returned) → one pre-registered
-  training block inside the 380 envelope, or an explicit stop; (2) Probe P2 + identity-calib rescoring on dgx2
-  CPU (pin panel/checkpoints first); (3) Tamil B11 stratification; (4) R49 E1 fix (teacher forcing + cond/uncond
-  EOS + seed 47; minimal design already written by subagent review) as a bounded code ticket; (5) RAW
-  continuation discriminator cells only as designed by (1). No training without its GO + Neon validation.
+- **Neon T1 design returned + reconciled (`NEON_T1_DESIGN_20261215.md`, `NEON_T1_RECONCILIATION_20261215.md`):**
+  verdict CONDITIONALLY READY FOR GATE-0 → B1. **Gate-0 is queued** on both workers (2.7 GPU-h estimates):
+  FX3/FX3b RAW 500/2k/4k French gen+score, parent-panel EMA retention (W2, FX3-500/2k/4k, FX3b-500, K0L-2k).
+  CPU forensics done (see retention receipt addendum): generations run *faster* than real speech, RMS drifts up
+  with exposure, parent trail 1.09 s improves to 0.58–0.82 s in continuations. **B1-REPLAY-TITRATION** (≤30 GPU-h:
+  CTRL vs BAL-50/50, 2 seeds, to 4k, checkpoints 100–4000 RAW+EMA, equal-steps *and* equal-exposure comparisons,
+  Rule-2 French contrasts, per-language retention + EOS gates; NON-PROMOTABLE until FR/KAB upstream receipts
+  close) is the adopted next training design — preregister it only on Gate-0 readout; B2 (SEQ-FR-KAB or
+  SCHEDULE-EOS-FIX) strictly on B1 trigger. K0X/K0Xb@4000 gens PASS, probe scoring running at patch time.
+- **Next actions in order:** (1) Gate-0 readouts: RAW French curve + parent-panel retention tables (worker CPU,
+  paired vs W2) → B1 preregistration (`docs/SUPERVISED_TRACK.md` entry, committed before any run) + Neon review
+  of that preregistration; (2) Probe P2 + identity-calib rescoring on dgx2 CPU (pin panel/checkpoints first);
+  (3) Tamil B11 stratification; (4) R49 E1 fix implementation from the subagent design (teacher forcing seed-0
+  sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests; (5) K0X@4000 q/k readout appended
+  to the retention receipt. No training without B1 GO + Neon validation.
   Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
   revisions unrecovered — labelled gaps); FR/KAB/TA continuation pools have no upstream dataset receipt yet —
   required before any new training pool becomes authoritative (`AGENTS.md`, dataset section).

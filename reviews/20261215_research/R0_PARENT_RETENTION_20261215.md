@@ -76,6 +76,28 @@ Acquisition over parent ≈ +0.455 q-recall at unchanged false alarm.
 Parent probe rescored artifacts: dgx `R0P7-W2-KAB-EMA` probe/tokens
 (2026-12-15, manual `run.sh score`, rc=0).
 
+## Gate-0 CPU forensics (STIT pinned `8b9631f`, existing WAVs, 0 GPU-h)
+
+Energy-estimate instruments (`stit.speech_bounds` + `stit.acoustic`, not
+calibrated VAD), same 100-item French panel and references:
+
+| arm | effective speech mean (s) | trail mean (s) | phones/active s⁻¹ | RMS dBFS mean |
+|---|---:|---:|---:|---:|
+| Real FR | 11.43 | 0.42 | 8.27 | −26.18 |
+| W2 EMA parent | 8.77 | 1.09 | 10.85 | −27.58 |
+| FX3 500 / 2k / 4k | 8.67 / 9.06 / 9.24 | 0.58 / 0.68 / 0.68 | 10.92 / 10.49 / 10.34 | −27.13 / −25.79 / −23.45 |
+| FX3b 500 / 2k / 4k | 8.78 / 9.01 / 9.41 | 0.70 / 0.82 / 0.69 | 10.78 / 10.51 / 10.23 | −27.25 / −26.08 / −23.40 |
+
+Readings (hypotheses, pending core-vs-tail edit split): generated speech
+is *faster* than real (phones/active ≈10.2–10.9 vs 8.27), so the
+sub-floor PER is not slow hyper-articulation; effective-speech ratio
+gen/real is 0.76–0.82. Trail improves from parent (1.09 s) to continuations
+(0.58–0.82 s) but stays above real (0.42 s). RMS level drifts upward with
+exposure (−27.1 dBFS at 500 → −23.4 at 4k, both seeds), a concrete
+overexposure correlate. Clip fraction is 0 everywhere. Worker receipts:
+`fr_forensics_dgx.json` / `fr_forensics_dgx2.json` under
+`readout-input-r0r5/` on each worker.
+
 ## Not verified here
 
 Parent-language retention under the current contract, codec round-trip
