@@ -207,3 +207,24 @@ fluent-wrong-phones is the failure mode triage must catch.
 (→ claim narrows to spreading modifiers, §13.4); cost curve flat vs hosts
 (→ §3 refuted); G-ctl = opaque codes (→ Stage B never opens); EOS survives
 fixes (→ Stage C critical path). Negatives narrow mechanism, never §0 goal (§0.5–6).
+
+## Addendum — Neon mission review (2026-12-15, `reviews/20261215_research/NEON_MISSION_RECONCILIATION_20261215.md`)
+
+- **Stage B arrow inverted:** train the articulatory-feature ASR on *real*,
+  receipt-clean speech mapped to `schema_v3` features first (never primarily
+  on UPB synthesis — echo-chamber risk); it doubles as the calibrated
+  evaluator that unblinds STIT cells. Soft feature posteriors + constrained
+  prosodic residual replace the hard-IPA bottleneck (competing dual-stream
+  design retained, §2D alternatives).
+- **Pre-anchor battery (~10–14 GPU-h, zero anchor retraining):** vowel-cell
+  causal audit (2×2 squares + dose sweep on G1's 20 valid cells) → activation
+  patching + norm-ratio intervention (1.75× modifier norm dilution is now a
+  named hypothesis) → two-hop retention (B1/B2) → trait-stratified titration
+  cost curves. Continue/new-anchor/stop-and-fix decided by that matrix (§4),
+  with kill criteria both ways. Measured motivator: pharyngealized has
+  0 hosts/0 tokens in the G1 pool (`PHONETIC_COVERAGE_G1_20261215.md`).
+- **Selection objective upgraded:** host count ≥3 is insufficient under
+  collinearity; target is D-optimal orthogonal coverage (logdet over the
+  modifier design matrix) + minimal pairs + phonotactic/prosodic/speaker
+  terms under hard STIT QC, retrospectively validated before prospective
+  micro-pools. The shipped coverage tool measures the naive layer only.
