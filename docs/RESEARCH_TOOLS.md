@@ -1,0 +1,636 @@
+# Research tools — verified guide
+
+How UPB's research instruments (`experiments/prosody/`, `experiments/nc1/`) work,
+how to run them, what they emit, and where they stop being evidence. Every flag
+was verified from source + `--help` on the development machine; every quickstart
+command was executed on synthetic fixtures made for this document. Receipt
+numbers are quoted from the cited files, not recomputed.
+
+Labels: **Stable-in-UPB-use** (exercised in receipts / normal workflow),
+**Experimental** (pure core tested; GPU path smoke-validated only),
+**Diagnostic-only** (exploratory input to a judgement elsewhere, never a gate).
+
+| Tool | Status | One line |
+|---|---|---|
+| `phonetic_coverage.py` | Stable | Inventory/hosts/combos of a pool; greedy gain of candidates over a base |
+| `dataset_profile.py` | Stable | Reproducible pool card: provenance, gap vs base, context, scenarios, exposure |
+| `dataset_selection.py` | Stable | Minute-budgeted micro-pool by five deterministic strategies |
+| `dataset_registry.py` | Stable | Fail-closed licence/dataset registry from `sources.json` |
+| `weight_delta.py` | Diagnostic-only | Group deltas, task-vector cosines, merges; numbers only, no verdict |
+| `retention_curves.py` | Stable | Paired retention/acquisition tables + pre-registered fail-closed gates |
+| `eos_offline_roc.py` | Diagnostic-only | EOS-stop triggers replayed on logged traces; no model run |
+| `cfg_tomography.py` | Experimental | Decoupled `cfg_flow`/`cfg_eos` passes; GPU path smoke-validated |
+| `split_loss_eval.py` | Experimental | Teacher-forced flow/EOS split losses + pattern classifier; GPU smoke only |
+| `stage0_audio.py` | Diagnostic-only | Exploratory energy audit of target audio (`vad_ground_truth=false`) |
+| `paired_recognition.py`, `preserve_score.sh` | Stable | Paired PER/cap comparison (STIT core); preservation scoring workflow |
+| `run.sh` (nc1) | Stable | Queue steps: `smoke/train/gen/read/score/preserve/...` |
+
+Linked, not restated: `AGENTS.md` (rules; symmetric deployment §11), `STATE.md`,
+`PLAN.md`, `docs/SUPERVISED_TRACK.md` (track + gates), `docs/STANDALONE.md`
+(worker queues/launchers), `docs/testing.md` (pure vs torch tests).
+
+## Where tools sit in the workflow
+
+```
+discovery    dataset_registry.py      sources -> registry.json / REGISTRY.md
+audit        phonetic_coverage.py     inventory, hosts, greedy gain
+             dataset_profile.py       card, gap vs base, context, scenarios, exposure
+selection    dataset_selection.py     charged-minute micro-pool; --holdout-combo split
+training     run.sh smoke|train       gated continuations (sampler realises exposure;
+                                      the profile estimate does not)
+evaluation   run.sh gen|preserve -> preserve_score.sh -> recognition.json
+             paired_recognition.py    paired PER + cap counts (STIT core)
+             retention_curves.py      tables + gates file -> verdicts
+mechanism    weight_delta.py          where weights moved
+diagnostics  eos_offline_roc.py       would another EOS trigger have stopped?
+             cfg_tomography.py        flow-CFG vs EOS-CFG decoupling
+             split_loss_eval.py       memorisation vs drift vs replay failure
+             stage0_audio.py          was target audio/contract well-formed?
+```
+
+Coverage/profile/selection measure **annotated** manifest coverage only.
+Competence is measured solely by generation + recognition + probes on a trained model.
+
+## Quickstart (synthetic fixtures, actually executed)
+
+From a directory holding `base.jsonl` (4 rows it/en), `donor.jsonl` (4 rows fr,
+one `tˤaka`), `pool.jsonl` (base+donor+2), rows with
+`filename/language/ipa/speaker/duration(s)/text`. Run as
+`python3 experiments/prosody/...` from the checkout root (= what was run with
+the checkout path prefix):
+
+```bash
+python3 experiments/prosody/phonetic_coverage.py base.jsonl donor.jsonl > coverage_summary.json
+# base: 7 bases, 0 combos; donor: 8 bases, 1 combo (t, pharyngealized)
+python3 experiments/prosody/phonetic_coverage.py --base base.jsonl --candidates donor.jsonl > coverage_greedy.json
+# gain: +3 bases (y,z,ø), +1 combo (t,pharyngealized)
+python3 experiments/prosody/dataset_profile.py donor.jsonl --base base.jsonl \
+  --exposure-steps 500 --batch-size 32 --donor-share 0.5 \
+  --source-name "demo donor fixture" --licence cc-by-4.0 --diagnose-trait ˤ \
+  --out-json profile_donor.json --out-md profile_donor.md --out-csv profile_donor.csv
+python3 experiments/prosody/dataset_profile.py --scenarios base.jsonl donor.jsonl \
+  --out-json profile_scenarios.json
+python3 experiments/prosody/dataset_selection.py pool.jsonl --strategy coverage_greedy \
+  --budget-minutes 0.2 --out selected_greedy.jsonl --report report_greedy.json
+# selected fr3,fr5,it1,en1,it2 (0.158 min, 10 segments, 0 combos); report has all strategies
+python3 experiments/prosody/dataset_selection.py pool.jsonl --strategy coverage_greedy \
+  --budget-minutes 0.35 --holdout-combo "t|pharyngealized" --no-compare-all \
+  --report report_holdout.json
+# without holdout at 0.35 min, fr4.wav (tˤaka) is selected; with it, it is eval-only
+```
+
+Also verified on fixtures (details per tool): `dataset_registry.py` on a synthetic
+`sources.json`; `weight_delta.py --base base.npz --arms a1=arm1.npz --arms
+a2=arm2.npz --weights ema`; `eos_offline_roc.py eos_traces.jsonl --reference
+eos_ref.json --trigger all`; `stage0_audio.py` on two synthetic WAVs;
+`paired_recognition.py --boot 200 --condition upb_true_cfg2 ARM500=rec_arm.json:rec_parent.json`
+(production default `--boot 10000`); `retention_curves.py` with a demo gates file.
+`cfg_tomography.py`/`split_loss_eval.py` verified via `--help` + pure-helper imports only.
+
+## Checkpoint-evaluation recipe (B1 pattern)
+
+Authoritative queue/launch rules: `docs/STANDALONE.md`, `AGENTS.md`. This is the tool-level pattern.
+
+1. **Gen and score are separate entries.** `run.sh gen` (GPU, where the checkpoint
+   is), `run.sh score` (probe scoring of an existing dir), `run.sh read` (both).
+   Parent preservation: `run.sh preserve` (generates `panel_test8`, 12/lang,
+   seed 29, into `ARM/gen_pv`; panel SHA-256 checked in `run.sh`) then
+   `preserve_score.sh` on the scoring machine (CPU via `cpu.sh`).
+2. **One entry first.** A never-run wrapper is released as ONE entry; read its
+   output files before releasing the rest — exit 0 is not a pass. Hash-verify
+   deployed scripts before queueing (AGENTS.md rule 10).
+3. **EMA discipline enforced by `run.sh`:** raw weights by default;
+   `UPB_GEN_WEIGHTS=ema` only with an arm named `*-EMA`; each generation dir's
+   `results.json` must record the expected `weights` or the step refuses it.
+4. **`{{ }}` brace rule.** The worker interpolates entry commands with
+   `str.format(**ctx)` (`standalone/queue_worker.py:interpolate`). `{run_dir}`
+   single-braced is the intended placeholder (`result_file: {run_dir}/results.json`).
+   Any *literal* brace (e.g. inline `python3 -c '{"status":...}'`) must be
+   doubled `{{"status":...}}` or `format` fails/substitutes wrongly.
+   `experiments/nc1/entries.py` writes `{{run_dir}}` in its f-string, yielding
+   single braces in emitted JSON — hand-written entries must apply the rule.
+5. **Completion is a file, with artifact checks.** `run.sh` writes `RESULT.json`
+   (`COMPLETE|FAILED`, rc, commit, log tail). Dependents use
+   `depends`+`allow_dependency_status:["PASS"]`, and `expect` should assert
+   producer artifacts (generation `results.json`, audio count, markers), not
+   only the status mirror (see `reviews/20261215_research/NEON_R0_RETRY_REVIEW_20261215.md`).
+6. **Readout:** candidate+parent `recognition.json` → `retention_curves.py` with a
+   gates file written *before* results are read (thresholds only from the file).
+   Direct arm-vs-arm: `paired_recognition.py`. Floor gate: parent real-speech
+   floor PER ≤ `--calibrated-floor-max` (default 0.40, read from the file).
+
+Template (fill in arm/checkpoint/panel/rev; not runnable as-is):
+
+```bash
+UPB_STAGE_ESTIMATE_H=0.3 UPB_GEN_WEIGHTS=ema \
+  bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json <ARM>-EMA \
+  $HOME/upb-runtime/exp/nc1/<ARM>/train/checkpoint_000500.pt <PANEL_NAME> <PANEL.jsonl> <REV>
+```
+
+## 1. `phonetic_coverage.py` — pool coverage + greedy gain — Stable
+
+**Problem.** Hours don't say what a pool teaches. Count annotated segments,
+modifier hosts and combos per manifest, and rank candidates by marginal gain.
+
+**How.** Pure CPU (stdlib + torch-free `upbn.phonetics_v2/schema_v3`).
+Segmenter: `stress="attach", keep_punctuation=True, feature_version=2`.
+Inventory keys stress-stripped; tied tokens (`t͡ʃ`, U+0361-joined) are one base;
+punctuation/unknown counted in inventory, never bases. Modifiers = spacing +
+non-tone combining markers (`ᵑ`→`click_nasal` before a click else
+`prenasalized`; `ᶢ`→`voiced_diacritic`); stress/tone excluded from hosts/combos.
+Greedy (`--base/--candidates`): each round picks best remaining candidate
+lexicographically by **(new bases, new (base,modifier) combos, new (modifier
+char,host) pairs)**, ties by label then input order; zero-gain pools still
+ranked last. Third criterion is character-level (`ˁ` vs `ˤ` on a known host
+gains there, not at name level). Bad rows skipped with reason codes, never
+fatal; row usable iff some token parses to base/unknown; `duration` only exact
+key, non-bool finite ≥0; blank lines counted separately.
+
+**Usage.** `phonetic_coverage.py POOL.jsonl [...]` → JSON stdout;
+`--base B --candidates A B ...` → greedy rounds; `--help`.
+
+**I/O.** In: JSONL with `ipa,language` (+`speaker,duration`). Out: schema
+`upb-phonetic-coverage/1`, sorted keys; summary `{pools:[{rows_used,
+rows_skipped, skipped_reasons, languages, pooled:{...}}]}` or greedy
+`{base, rounds:[{selected,gain,new_*,cumulative,gain_table}], selected_order}`.
+
+**Limits.** Symbolic **host-count proxy, not orthogonal rank**: collinear hosts
+count like orthogonal ones (D-optimality is `mpi_lite`'s job). Host count ≠
+token mass (1 host × 13k tokens vs 3 hosts × 20 tokens). Counts follow IPA
+labels, recogniser-blind in both directions; upstream G2P errors pass through.
+
+**Tests.** `python3 -m pytest -q tests/test_phonetic_coverage.py` (19).
+
+**Example.** `reviews/20261215_research/PHONETIC_COVERAGE_G1_20261215.md`: G1
+11,412 rows, 70 bases/70 combos, **pharyngealized 0 hosts/0 tokens**, ≥3-host
+fails for 6/13 modifiers; greedy ranks Kabyle (+5 bases, +20 combos) over French
+(+2, +3). **Place:** discovery/audit, before profiling/selection.
+
+## 2. `dataset_profile.py` — per-pool dataset card — Stable
+
+**Problem.** A reproducible card per pool: provenance, quality, inventory, gap
+vs base, context — keeping coverage layers apart so none reads as another.
+
+**How.** Pure; imports sibling `phonetic_coverage` by path. Four layers
+(`coverage_layers`): `theoretical` (segmenter vocabulary, 106 bases/31 modifiers
+— *not* a per-language inventory), `annotated` (measured from used rows),
+`expected_exposure` (below), `demonstrated_competence` (always null here —
+needs calibrated model evaluation). Inventory/gaps reuse coverage tool + within-word
+biphone/triphone counts; single-host traits listed. Context: nearest-vowel
+(prev/next, same word; height/backness of first base) per consonant, tone-marker
+inventory per language, phonotactic `onset/intervocalic/coda/final/other` and
+segment positions (definitions emitted in `context_coverage.definitions`;
+word-final post-vocalic = `final`, not `coda`). Scenarios
+(`--scenarios BASE P1 P2...` or comma `--base`): merged **in given order,
+never reordered**; per stage cumulative-vs-original-base + incremental gain;
+merge dedups by `filename` (first wins, incl. within-manifest repeats; no-filename
+rows kept, counted) — ordinary gap does not dedup. **Exposure** (only if steps+
+batch+donor-share all given, else error):
+
+```
+expected(item) = steps * batch_size * donor_share * token_count(item)/total_tokens
+```
+
+`--diagnose-trait T`: why-absent counts per language (raw, stress-stripped,
+surviving-as-base vs unknown) — **manifest-only**, cannot see G2P/tokenizer/filter
+effects. Provenance flags verbatim; missing = `null` + `provenance.missing`.
+Effective speakers = exp(Shannon entropy of token shares) (+ row analogue).
+
+**Usage.** `dataset_profile.py POOL [--base B] [provenance flags]
+[--exposure-steps N --batch-size B --donor-share S] [--diagnose-trait T]
+[--out-json F --out-csv F --out-md F]`; `--scenarios ...` replaces positional/`--base`.
+No `--out-json` → JSON to stdout. `--help` verified.
+
+**I/O.** Schema `upb-dataset-profile/1`: `provenance, size_quality,
+phonetic_inventory, gap_vs_base, context_coverage, coverage_layers,
+cumulative_scenarios, exposure, trait_diagnosis`. CSV rows `kind,name,pool_count,base_count,new`.
+
+**Limits.** **Exposure is expected, not realised**: uniform-token assumption;
+real sampler (rows, caching, cropping, replay, prompts, length weighting)
+differs — caveat embedded in every block. Theoretical layer ≠ language phonology.
+
+**Tests.** `tests/test_dataset_profile.py` (29).
+
+**Example.** `reviews/20261215_research/DATASET_CUMULATIVE_SCENARIOS_20261215.md`:
+G1→FR→Kabyle→Tamil cumulative new segments 2→7→16; 473 duplicate filenames
+dropped at Tamil merge; G1 effective speakers ≈5,157 (10,256 ids). **Place:**
+pool audit/training-exposure receipt feeding selection.
+
+## 3. `dataset_selection.py` — minute-budgeted micro-pool — Stable
+
+**Problem.** Buy phonetic information per charged minute, not per hour, and
+compare strategies at identical budget.
+
+**How.** CPU/no-torch (numpy for `mpi_lite`); reuses coverage segmentation.
+Charge `duration/60` min; invalid/missing duration = `--default-duration`
+(default 10 s), never free. Budgets `--budget-minutes/--max-rows/
+--max-per-speaker` bind all strategies; ties filename→index. Strategies:
+`random_matched` (control: `sha256("<seed>\x00<filename>")` shuffle, skip
+infeasible); `coverage_greedy` (max marginal bases/combos/char-hosts **per
+minute**, stop at zero gain); `host_balanced` (maximin: raise minimum host
+count across modifiers, then #minimal modifiers gaining a host, then gain/min);
+`contrast_dense` (static co-occurrence score: combo with plain/different-modifier
+counterpart in pool +1, plain base with modified counterpart +1, per minute —
+explicitly *not* same-context minimal pairs); `mpi_lite` (miniature D-optimal:
+per modifier `A_m=I+X_mᵀX_m` over token axis vectors, gain factor
+`1+xᵀA_m⁻¹x` via determinant lemma, α=1,W=I; + log-saturated combo term
+`log(1+(n+1)/τ)−log(1+n/τ)`, τ=1; summed over modifier tokens ÷ minutes; plain
+segments gain 0). `mpi_lite` drops QC/phonotactic/speaker/anti-Zipf terms of
+full MPI (`reviews/20261215_research/NEON_MISSION_20261215.md` Q2) — a scorer,
+not the objective; collinear hosts gain ≪ orthogonal ones.
+`--holdout-combo BASE|MODIFIER` (repeatable; name or unambiguous glyph)
+removes those rows from eligibility = eval-only compositionality split; pool
+stats computed on eligible pool only.
+
+**Usage.** `dataset_selection.py POOL --strategy NAME --budget-minutes M
+[--max-rows/--max-per-speaker/--seed/--default-duration] [--holdout-combo ...]
+[--out selected.jsonl --report report.json]` (`--no-compare-all` to skip the
+all-strategy block). Aliases `--pool/--input`, `--max-minutes`, `--output` verified.
+
+**I/O.** `--out`: selected rows verbatim, sorted keys, selection order,
+byte-deterministic. Report `upb-dataset-selection/1` (stdout default): budget,
+pool stats, selected coverage incl. per-modifier hosts + minimum,
+`holdout_combos`, `stats_by_strategy` for all five at same budget. No timestamps.
+
+**Limits.** Combo space saturates in ~minutes at pool scale; beyond that
+strategies differ on depth, not combos — compare small budgets/depth metrics.
+`mpi_lite` is the expensive strategy at full scale (receipt: 8m47s wall).
+
+**Tests.** `tests/test_dataset_selection.py` (29 collected).
+
+**Example.** `DATASET_CUMULATIVE_SCENARIOS_20261215.md` (G1, 30 min):
+`coverage_greedy` saturates 3.43 min/49 rows, `host_balanced` 3.39/44,
+`mpi_lite` full 30 min/341 rows on depth; `contrast_dense` 683 rows/44 combos,
+`random_matched` 274/47. **Place:** pool → trainable micro-pool / eval split.
+
+## 4. `dataset_registry.py` — dataset/licence registry — Stable
+
+**Problem.** One reviewed record of what may be used, under which licence/revision,
+with gaps stated — never re-derived per session, never invented.
+
+**How.** Pure stdlib/offline. Validates `data/datasets/sources.json`
+(`upb-dataset-sources/1`) fail-closed; optional `--profiles DIR` merges
+`<id>.json` (unknown id/non-object/non-dir ⇒ fail). Records carry exactly:
+`id,name,status,source_url,revision,licence_exact,commercial_use,
+commercial_use_basis,sha256,split,transforms,languages,hours_or_rows,speakers,
+restrictions_notes,gaps_filled,gaps,local_locations`. Rules: status
+`verified|candidate|excluded`; use `compatible|conditional|incompatible|unknown`
++ basis always; `verified` needs licence+compatible/conditional; `candidate`
+≠ incompatible; `sha256` 64-hex or 40-char HF revision sha as stated (never
+padded); dup ids/items rejected; workers `dgx|dgx2`. Unknown facts `null`+`gaps`.
+
+**Usage.** `dataset_registry.py [--sources F --profiles DIR --out-json F --out-md F]`
+(defaults: `data/datasets/sources.json`, `data/datasets/registry.json`,
+`docs/datasets/REGISTRY.md`); exit 2 on validation error.
+
+**I/O.** `registry.json` (`upb-dataset-registry/1`: counts, sorted datasets with
+`profile: null|{file,data}`, `worker_asymmetries` = single-worker datasets);
+`REGISTRY.md` grouped verified→candidate→excluded→asymmetries. No timestamps/paths.
+
+**Limits.** Records assessments/stated checksums; does not fetch or re-verify
+licences live — acquisition receipt does. `candidate` listing ≠ cleared for training.
+
+**Tests.** `tests/test_dataset_registry.py` (20, synthetic only).
+
+**Example.** Generated `data/datasets/registry.json`/`docs/datasets/REGISTRY.md`:
+3 verified/25 candidate/14 excluded (42); verified incl. `g1_fleurs_slice`,
+`fr_donor_mls_french_r3`. **Place:** discovery gate before profiling/selection.
+
+## 5. `weight_delta.py` — weight-space diagnostics — Diagnostic-only
+
+**Problem.** Where did acquisition/degradation move weights, and are two task
+vectors mergeable? Numbers only — no capability verdict (by design).
+
+**How.** Pure numpy core over `dict[str,ndarray]`. `group_deltas`: per-tensor
+‖Δ‖, relative ‖Δ‖/‖base‖, cosine; group = prefix before first `.`; aggregates
+over *compared* tensors only. Structural diffs (`only_in_base/other`,
+`shape_mismatch`, e.g. grown vocab) reported and excluded from both sides —
+never mixed into a norm; nothing comparable ⇒ `ValueError`; zero denominator ⇒
+`null`, not 0. `make_task_vector` = Δ over compared tensors.
+`task_vector_cosines`: pairwise per-group+overall cosine of caller vectors.
+`merge(base, deltas)`: `base+Σw·δ` (map/pairs/triples; sparse δ = 0-fill;
+absent/shape-mismatched key ⇒ fail closed; dtype cast back, non-float base may
+return float64). `norm_ratio_report`: sorted norms + group/conditioning summary.
+Torch loader (torch inside function): flat `model.`/`cpe.` float32 dict;
+`ema` overlays `ck["ema"]["<group>.<name>"]` on raw (acquire3 `weights_of`
+semantics, stricter: unknown group/absent/shape-mismatch ⇒ error);
+`mmap=True`, only model/cpe(/ema) touched; `weights_only=False` ⇒ trusted
+checkpoints only; int/bool buffers become 0.0/1.0 floats. `.npz` CLI path =
+synthetic fixture only (`--weights` ignored, `weights_applied: null`).
+
+**Usage.** `weight_delta.py --base CKPT --arms NAME=CKPT [...] [--weights ema|raw]
+[--top-n 10] --out OUT.json` (arms repeatable/comma-list; names unique, checked pre-load).
+
+**I/O.** `upb-weight-delta/1`, atomic write only on full success: per arm
+`overall,groups,top10_tensors_by_relative_delta,only_in_*,shape_mismatch,
+tensors_compared` + `task_vector_cosines.pairs`.
+
+**Limits.** Movement ≠ capability (large benign drift, small decisive Δ both
+possible); cosine mergeability ≠ merged model works. Torch loader validated via
+`.npz`/injected loaders in tests + one worker smoke below.
+
+**Tests.** `tests/test_weight_delta.py` (27).
+
+**Example.** `DATASET_CUMULATIVE_SCENARIOS_20261215.md` smoke: cos(FX4000−W2,
+FX500−W2)=0.549 (model .580/cpe .526), ‖Δ‖ 20.13 vs 5.24 (×3.8), 314 tensors,
+no mismatches — "no architectural conclusion from the smoke alone." **Place:**
+post-training mechanism audit, never a promotion gate.
+
+## 6. `retention_curves.py` — retention/acquisition + gates — Stable
+
+**Problem.** One fail-closed report over parent+arm readouts replacing hand B1/Gate-0 tables.
+
+**How.** Pure; paired math via STIT through `nc1/paired_recognition.py`
+(imported by path; `UPB_PAIRED_RECOGNITION_PATH` overrides; STIT importable or
+stub injected). Inputs: `score_recognition.py` `recognition.json` (items with
+edits/ref_len/hit_max_frames, `by_condition_language`, `real_speech_floor`).
+Per arm/lang: corpus PER (Σedits/Σref_len) + caps; paired Δ vs parent (mean,
+95% CI, sign p over sentences) from `stit.paired.compare` via
+`paired_recognition.pair` — not reimplemented. Calibrated set = parent floor
+≤ `--calibrated-floor-max` (0.40; file-read, never hardcoded); aggregate =
+`pair()` restricted to it (unit lang+sentence, genuine interval) + descriptive
+macro point without fabricated CI. **Gates file** (all thresholds from file;
+aliases echoed canonically; unknown keys ⇒ one INCONCLUSIVE):
+
+```json
+{"acquisition":[{"arm":"A","language":"fr","point_max":-0.18,"ci_upper_max":-0.15}],
+ "retention_macro":[{"arm":"A","point_max":0.008,"ci_upper_max":0.015}],
+ "retention_per_language":[{"arm":"A","languages":["cs"],"point_max":0.025,"ci_lower_max":0.010}],
+ "cap":[{"arm":"A","scope":"calibrated","count_delta_max":2}]}
+```
+
+Pass requires point+bound met; FAIL on point breach or interval wholly beyond;
+straddle/missing ⇒ INCONCLUSIVE. Per-language retention uses CI *lower* (+
+`significant_degradation_flag`). Probes: `cells MODEL|pair|phone|pos|novelty`,
+marked=recall/plain=FA; unvalidated cells (`rate_not_for_conclusions`) never enter rates.
+Exits: 0 pass/no-gates, 1 gate FAIL/INCONCLUSIVE, 3 STIT missing (nothing written),
+4 incomplete input (report still written), 2 usage.
+
+**Usage.** `retention_curves.py OUT.json --parent N=F --arms N=F [...] [--probe N=F]
+[--gates gates.json --md OUT.md --boot 10000 --condition C --calibrated-floor-max 0.40]`.
+
+**I/O.** `upb-retention-curves/1`: `parent,arms,calibrated_languages,gates[thresholds,
+observed,verdict],gates_summary,probes,errors,unusable_pairs`; `--md` table.
+
+**Limits.** CI containing 0 ≠ equivalence; INCONCLUSIVE ≠ pass (12 units/lang
+straddles by design). Corpus PER (length-weighted) ≠ paired mean (sentence-weighted).
+Quote calibrated sets with threshold+languages. PER gates ≠ full acquisition
+where contrast cells are also pre-registered.
+
+**Tests.** `tests/test_retention_curves.py` (9, fake STIT injected).
+
+**Example.** `reviews/20261215_research/B1_D1_READOUT_20261215.md`: FR paired
+−0.2476/−0.2426 @500 (PER gates PASS); retention @500 INCONCLUSIVE both arms,
+caps FAIL (+9 CTRL/+6 BAL); @4k macro FAIL both — drives D1. **Place:** verdict stage.
+
+## 7. `eos_offline_roc.py` — offline EOS-trigger ROC — Diagnostic-only
+
+**Problem.** On logged traces only: would another stop trigger have fired correctly?
+
+**How.** No model/torch (numpy only `.npz` loader). Inputs: tomography `.npz`
+or evaluator `eos_traces.jsonl` (`eos` guided logit aliased to `eos_cond` if no
+cond trace — only signal present). Triggers: `crossing` (`eos[t]>thr`, strict);
+`running_median` (`eos[t]−median(history W, strictly before t)>δ`);
+`energy_gated` (median-δ AND `x_lat_step_norm` below abs ceiling and/or trace
+quantile — quantile is whole-trace/offline, abs is causal; **no step norms ⇒
+falls back ungated**). Reference: `--reference` map > `speech_end_frame` >
+`primary_stop_frame` (−1 capped ⇒ none). Detected `|t−ref|≤tol` (3), premature
+>5 early, miss/late/early-off-window taxonomy; no-reference items counted.
+Timing error over detected + all-triggered both reported.
+
+**Usage.** `eos_offline_roc.py TRACE... --reference REF.json [--trigger all|crossing|
+running_median|energy_gated --thresholds=-1,-2 | --threshold X ... --field/--window/
+--energy-thr/--energy-quantile/--tol/--premature-frames --include-items]`.
+Defaults: crossing −1…−6, delta 1…6. Exit 2 if no item has a reference.
+
+**I/O.** `upb-eos-offline-roc/1` stdout: per trigger/threshold detection,
+premature, miss, late rates + timing errors (+items with `--include-items`).
+
+**Limits.** **Reference moves with trajectory**: cfg=1 traces vs cfg=2 stops is
+counterfactual — failure there neither proves nor refutes in-loop usefulness
+(motivates tomography). Quantile gate non-causal; don't quote as R=1 trigger.
+
+**Tests.** `tests/test_eos_offline_roc.py` (12).
+
+**Example.** Stage-0 in `PHONETIC_COVERAGE_G1_20261215.md`: 100 cfg=1 items,
+crossing detects 0–1% ±3f (miss 54%→8% as thr −1→−6, ≈50f error), median-delta
+premature-dominated, energy gate inactive on jsonl. **Place:** pre-change EOS diagnostic.
+
+## 8. `cfg_tomography.py` — decoupled CFG tomography — Experimental
+
+**Problem.** cfg=2 stops, cfg=1 caps: is EOS guidance load-bearing (direct) or
+does flow guidance keep trajectories in-distribution (indirect)? Coupled cfg can't say.
+
+**How.** Five matched passes/item: **TF** (teacher-forced real Mimi latents,
+training-normalised, no decode/countdown), **C22, C11** (1/1, R=2 forced for
+logging), **C21** (flow2/eos1), **C12** (flow1/eos2). Affine algebra (exact to
+rounding): `z_flow=z_uncond+cfg_flow·Δz` feeds flow; `eos_eos=eos_uncond+
+cfg_eos·Δeos` stops; `eos_flow` logged only (`eos_decompose`). **Shadow
+frames** (+8 past primary crossing): logged in `.npz` only, never alter kept
+latents/waveform/record; primary decided by prefix (`shadow_stop`). **Parity
+guard:** pinned evaluator loaded unmodified, only `generate` replaced; its
+contract+journal+cfg=2 parity probe (coupled, no shadow/`.npz`, unrecorded)
+run first. Schedule mode: sentinel cfg 9001–9005 via evaluator `--cfg` list
+(distinct journal/wav names). `rows_for`: R=2 iff either cfg≠1 or forced —
+decoupling never saves the R=2 cost. Per-frame logs: `eos_cond/eos_uncond`
+(R=1: alias, NaN norms), `eos_flow/eos_eos/delta_eos`, z norms/cos,
+`x_lat(_step)_norm`, latents, stop/kept/logged frames (`FIELD_DESCRIPTIONS`).
+
+**Usage.** `cfg_tomography.py --checkpoint CKPT --panel PANEL.jsonl --items ITEMS.json|inline
+--passes TF,C22,C11,C21,C12 --out-dir DIR --model-dir/--pocket-root/--phoneme-root DIR
+[--evaluator/--cpe-root/--seed 11/--shadow-frames 8/--temp/--eos-threshold/--eos-countdown/
+--max-frames/--voice-sec/--lang-mode/--weights/--unknown-language/--device]`.
+
+**I/O.** `<out>/panel_items.jsonl`, per item/pass `.npz`, `instrument.json`
+(SHA-256s, specs+sentinels, field/shadow/teacher semantics), `<out>/evaluator/`.
+
+**Limits (honest).** GPU loop smoke-validated at Stage-1 scale only (below);
+new checkpoint/panel/boundary mode = new smoke. Fragile/unverified generally:
+prompt-ID (`CAPTURE`/IPA index; ambiguous IPA dropped, unidentifiable schedule
+pass refuses), `boundary_events` encoder rejection, TF resample 16k→codec-rate
+path, R=1 NaN-norm aliasing. **TF caps=0 is structural**, not a result. C11 cost
+is logging-forced, not cfg=1 serving cost.
+
+**Tests.** `tests/test_cfg_tomography.py` (12 pure: specs, affine identity,
+shadow/countdown, rows, teacher indexing).
+
+**Example.** `reviews/20261215_research/CFG_TOMOGRAPHY_READOUT_20261215.md`:
+FX3-500 EMA, 28 FR items×5 passes, caps TF 0*/C22 0/C11 16/C21 1/C12 8; TF
+`eos_cond` @true-end mean +1.099, crossed 64.3%. Hybrid reading (direct boost
++ drift); Stage-2 = coupled frontier first. **Place:** stopping-mechanism diagnostic;
+its `.npz` feed §7. **GPU path: smoke-validated only — say so wherever cited.**
+
+## 9. `split_loss_eval.py` — teacher-forced split losses — Experimental
+
+**Problem.** Separate donor memorisation vs generation drift vs replay failure
+from frozen-slice losses, without trainer changes (Neon Q6).
+
+**How.** Reuses real loss path (`upbn.objective3.native_loss3` flow/EOS terms,
+dropout 0, `fbm` default 4 = acquire3 eval reporting, `fix_flow_weight`,
+eval RNG discipline, row-weighted means); model/encoder mirror acquire3 eval
+construction; EMA overlay replicated (unknown group ⇒ fail). Slices
+`--slices train=/dev=` + `--per-language-parent` by `language` (+ optional
+`--slice-language` exact filter). `--max-rows` hash-caps every slice pre-prompt
+(stated deviation from acquire3's dev head-slice); prompts per slice, realpath guard.
+Missing/empty slice fails **before torch import/output**. **Parent-results
+semantics:** `--parent-results` deltas require identical `train/dev` slice names,
+identical parent language set, and identical row counts per slice/language, else
+error (composition confound). Parent = macro mean over languages. **fr-encoder
+limitation:** featurizes `unknown_language="error"` and does not reproduce
+acquire3 step-0 `add_language` — a checkpoint whose encoder lacks a slice
+language fails closed; usable baseline = encoder already knows all slice
+languages (e.g. same-run step 0). **Classifier:** band `max(0.005,0.05|base|)`,
+<20 rows/non-finite ⇒ INCONCLUSIVE; flow precedence T↓D↑→`DONOR_MEMORISATION`,
+T↓D↓→`GENERATION_DRIFT_PATTERN` (needs external PER-up too), P↑→
+`PARENT_RETENTION_LOSS`, T↓D=P=flat→`RETENTION_PRESERVED_ACQUISITION`, else
+`NO_CLEAR_PATTERN`; EOS never overrides. Constants stated, **not calibrated**.
+
+**Usage.** `split_loss_eval.py --checkpoint CKPT [--weights raw|ema] --slices train=F
+--slices dev=F --per-language-parent F [--parent-results F] --model-dir MD
+--pocket-root PR --out F [--max-rows/--batch-size/--seed/--eval-seed/--eos-weight/
+--fbm/--max-seconds/--prompt-seconds/--device]`. Verified pure demo: Δflow
+train −0.2/dev +0.2 (100 rows) → `DONOR_MEMORISATION`; 5-row train → INCONCLUSIVE.
+
+**I/O.** `upb-split-loss-eval/1`: per-slice/lang flow+EOS means/counts; with
+parent-results, deltas + verdict/flags.
+
+**Limits.** Docstring unverified list governs: real-checkpoint eval-model
+reproduction, batch-size harmlessness, classifier constants vs slice noise,
+`progress.jsonl` agreement (needs identical grouping/batching). Teacher-forced
+losses miss autoregressive/cfg feedback by construction. **GPU smoke only.**
+
+**Tests.** `tests/test_split_loss_eval.py` (33 collected, faked loss; CLI fails pre-torch).
+
+**Example.** None as finding: `B1_D1_READOUT_20261215.md` lists split-loss smoke
+as queued/not verified — claim no numbers from this tool yet. **Place:** mechanism
+discriminator before designing next arm; pattern label, not a gate.
+
+## 10. `stage0_audio.py` — exploratory audio audit — Diagnostic-only
+
+**Problem.** Cheap receipt check of target audio + G1 continuation contract fields.
+
+**How.** 20 ms RMS frames, thr `max(0.05·peakRMS,1e-4)`; active/leading/trailing
+estimates, internal pauses ≥40 ms; invalid (silent/short/non-finite) counted,
+means over valid only. Contract: `self_prompt` bool-or-null (fraction over
+*known* rows; unknown≠false); `split` structured-dict/legacy-string/null/missing
+all counted (`split_formats`); `boundary_events` list-or-null counted by name;
+bad types raise naming the row. Paths relative to manifest dir. Via worker `cpu.sh`.
+
+**Usage.** `stage0_audio.py --manifest F --out F`.
+
+**I/O.** `upb-prosody-stage0/2`, `status:EXPLORATORY`, `instrument:energy_20ms_peak5pct`,
+**`vad_ground_truth:false` hardcoded**, manifest SHA, self-prompt/boundary counts,
+overall+by-language aggregates, records.
+
+**Limits.** Peak-relative energy ≠ calibrated VAD/completeness (quiet finals read
+as silence). For calibrated QC use STIT instruments (AGENTS.md §dataset-selection)
+and state calibration per instrument. Low self-prompt fraction over few known
+rows = annotation gap.
+
+**Tests.** `tests/test_stage0_audio.py` (4).
+
+**Example.** Verified synthetic: 2 WAVs (structured+legacy split) →
+`self_prompt_fraction=1.0` (known rows), both split formats counted. **Place:** stage-0 receipt check, gates nothing alone.
+
+## 11. `paired_recognition.py` + `preserve_score.sh` — scoring — Stable
+
+**Problem.** Compare same-panel readouts per sentence (not corpus PERs), and score
+preservation generations reproducibly with unforgeable completion markers.
+
+**How — paired.** Needs importable `stit.paired` (no local copy; exit 3 otherwise,
+6 if output exists). Per pair/lang + `ALL` (+`ALL_CALIBRATED`): items/units,
+mean Δ per-sentence error (candidate−baseline, + = worse) with bootstrap
+(≥30 sentences) else t interval, sign test; same for at-cap binary (two-sided;
+STIT one-sided `verdict` unused). Discipline: multi-condition readout requires
+`--condition`; missing `hit_max_frames`/dup keys error; `PARTIAL` readouts
+mark floor-failing languages uncalibrated (`*`, excluded from ALL_CALIBRATED).
+No margin declared — verdicts are pre-registration's. Exit 4 = no paired item
+(output still written). **How — preserve_score.** `preserve_score.sh ARM|ARM@DIR|NAME=DIR...`
+(tmux): fetch peer `gen_pv` if needed; campaign prep+scorer unchanged (hashes
+recorded, CPU, `--max-real-per 0.40`, condition `$UPB_PRESERVE_CONDITION`
+default `upb_true_cfg2`); **one condition only** tabled; scorer JSON must have
+finite PER for every input language in that condition or arm fails.
+**Markers:** reuse only if `recognition.complete` binds condition/CTC snapshot/
+max_real/input+results SHA **and** `source_hashes.sha256` matches prep/scorer/
+results **and** JSONs re-validate; else stale output → `recognition.partial.<stamp>`
+(kept, never reused), rescore staged, atomic commits, marker last; `flock`
+per dir. Table prints own-readout floors; floor mismatch >0.01 ⇒ NOTE "not one panel".
+
+**Usage.** `PYTHONPATH=<stit>/src paired_recognition.py OUT NAME=CAND.json:BASE.json [...] [--boot 10000 --condition C]`;
+`bash experiments/nc1/preserve_score.sh ARM [...]` (worker/tmux).
+
+**I/O.** Paired `upb-paired-recognition/2 {pairs:{lang:{per,at_cap,only_*,
+recogniser_calibrated}},unusable_pairs}`. Preserve per arm:
+`recognition_input.json, recognition.json, recognition.complete,
+source_hashes.sha256, *.log` + stdout table (PER + floor + cap counts).
+
+**Limits.** Paired Δ over paired items only (one-sided counts shown); per-item
+mean ≠ length-weighted corpus PER. `ALL` mixes uncalibrated langs when PARTIAL —
+quote ALL_CALIBRATED. Script exit ≠ table verdict: read NOTEs/markers.
+
+**Tests.** `tests/test_nc1_paired_recognition.py` (9, skips w/o STIT);
+`test_nc1_run_weights.py`, `test_nc1_paired_weights.py` for queue side.
+
+**Example.** B1 direct BAL−CTRL: FR500 +0.0050[−0.004,+0.014] ns, PV500 calibrated
+−0.0006[−0.012,+0.011] ns (`B1_D1_READOUT_20261215.md`). Verified synthetic paired
+run: fr −0.1, it 0, ALL −0.05[−0.107,+0.007]. **Place:** scoring backbone; retention_curves reuses `items_of/pair`.
+
+## 12. `run.sh` (nc1) — gated queue steps — Stable
+
+**Problem.** One auditable command per train/eval step: gated, panel/weights-checked, one result file.
+
+**How.** `run.sh STEP RESULT.json ARGS...`; all under `$UPB_RUNTIME/exp/nc1/ARM`;
+`RESULT.json{status:COMPLETE|FAILED,rc,commit,log_tail}` + `.log`. Steps needed
+for B1/Gate-0: `smoke ARM PARENT` (6-step, no gate, weights removed after),
+`train ARM PARENT` (fresh ledger gate `$UPB_GATE_STAGE` default NC1 → train;
+requires COMPLETE train results), `gen ARM CKPT PANEL_NAME PANEL [REV]`
+(generation only, reuses complete dir subject to recorded-weights check),
+`read` (gen+score), `score ARM PANEL_NAME`, `preserve ARM CKPT [REV]`
+(panel_test8 SHA-checked, 12/lang seed29 → `gen_pv`), `gen-lang`, `retain/cleanup`.
+Header also lists diagnostic `chimera/modscale/merge/infer-parity/matched/export-parity`.
+CFG fixed 2; evaluator REV default = deployed commit (record it — mixed revs ≠ one panel).
+EMA: `UPB_GEN_WEIGHTS=ema` ⇔ arm `*-EMA`, checkpoint by path; recorded
+`contract.checkpoint.weights` must match. Entries generated by
+`experiments/nc1/entries.py SPEC.json` (SA- ids, deps, estimates).
+
+**Limits.** `gen` reuse: verify producing ckpt/weights/rev in dir's `results.json`,
+not the pointing entry. Train gate fresh only at dispatch. COMPLETE mirrors exit
+code — artifact `expect` checks are the entry's job (recipe point 5).
+
+**Tests.** `tests/test_nc1_entries_env.py`, `test_nc1_queue_final.py`,
+`test_nc1_run_weights.py`, `test_nc1_paired_weights.py` (synthetic; real validation = one-entry-first).
+
+**Example.** B1 trains/evals PASS via queue, one manual-score recovery after known
+template bug (`B1_D1_READOUT_20261215.md`) — recover by preserving artifacts +
+retrying failed stage only (AGENTS.md rule 10). **Place:** sole sanctioned door to GPU work in this lane.
+
+## Developer guide
+
+**Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
+importable), pure cores of 8–9. Worker/queue: `cfg_tomography` GPU loop,
+`split_loss_eval._run_gpu`, real-checkpoint torch loading in 5, all `run.sh` work.
+Run tests by file (`docs/testing.md`, never bare pytest on dev):
+
+```bash
+python3 -m pytest -q tests/test_phonetic_coverage.py tests/test_dataset_profile.py \
+  tests/test_dataset_selection.py tests/test_dataset_registry.py tests/test_weight_delta.py \
+  tests/test_retention_curves.py tests/test_eos_offline_roc.py tests/test_cfg_tomography.py \
+  tests/test_split_loss_eval.py tests/test_stage0_audio.py tests/test_nc1_paired_recognition.py
+```
+
+**Conventions.** Docstring-first (contract, formulas, deviations, unverified list
+in docstring+`--help`; update here in same commit). Deterministic sorted output,
+no timestamps/host paths; fail closed (reason codes, `null`≠0, INCONCLUSIVE≠pass).
+Reuse: sibling coverage segmentation, STIT paired core, `objective3` loss, pinned
+evaluator monkeypatched never edited. Synthetic fixtures first (`.npz`, fake
+loss/STIT, tiny manifests/WAVs); real weights/audio on workers only via queues.
+
+**Deploy.** Symmetric deployment + hash/fingerprint verification + idle-tree rule:
+AGENTS.md §11/`docs/STANDALONE.md` (linked, not restated). Versioned specs live in
+`reviews/<date>_.../`; first worker run of any wrapper = ONE entry, read outputs.
+
+**Change a tool:** docstring contract → code → tests failing on defective form →
+verify flags by `--help`, examples by running → update this file (label, how,
+usage, schemas, limits, tests, quoted receipt example, place) in same commit.
+Plans elsewhere (`PLAN.md`/`STATE.md`); substantive trainer/evaluator/selection
+changes need independent source-reading review (`docs/REVIEW_POLICY.md`).

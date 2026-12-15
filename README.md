@@ -79,6 +79,7 @@ Everything that loads weights, audio or data runs on the lab machines through jo
 | `PLAN.md` | prioritised research milestones |
 | `FINDINGS.md` | established results, limits, open questions |
 | `docs/INDEX.md` | all detailed documentation |
+| `docs/RESEARCH_TOOLS.md` | research tools guide: coverage, profiling, selection, registry, evaluation and diagnostics |
 
 ## Related projects
 - No weights, audio or datasets are in this repository (`docs/reproducibility.md`).
