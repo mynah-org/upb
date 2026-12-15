@@ -124,7 +124,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (`CFG_STAGE2_READOUT_20261215.md`): 1.35 caps 10 + ΔPER CI-upper +0.025; 1.60 caps 3 (PER passes);
   FX3-4k@1.5 falsifier negative (ΔPER ns, caps 5). Stop coupled sweeps per §23. Remaining Stage-2 arm =
   decoupled (1.5,2) READ OUT: C15E2 caps 1/100 PASS but ΔPER CI-upper +0.0161 and tail-del +8 FAIL
-  §23 (`CFG_STAGE2_READOUT_20261215.md` addendum) — Stage-2 complete, no arm passes, Stage-3 not reached;
+  §23 (`CFG_STAGE2_READOUT_20261215.md` addendum) — Stage-2 complete, no arm passes, Stage-3 not reached.
+  §26 AMENDED per Neon FAIL-as-written + A0 (`E1_STAGE_A0_20261216.md`: PV4000 interior-dominated,
+  PV500 caps clean-ending shared items, EOS head barely moved vs encoder drift): zero-seam Δb scan
+  QUEUED on dgx 23:45 UTC (B3@500 PV thresholds −2/−3 × seeds 11/29 + FR@−2 guard) → caps locus read;
+  transplants/cross-trajectory after seam controls (§26.1);
   (2) donor-share titration
   §25 B3 AMENDED per Neon PASS-WITH-FIXES F1–F6 (`NEON_B3_RECONCILIATION_20261215.md`): Stage-0
   CTRL@2k evals PASS on dgx (FR EMA 0.1053 clean, RAW 0.1195 already degrading, split-loss
