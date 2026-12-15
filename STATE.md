@@ -132,7 +132,8 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   option diffs). **D3 DECIDED — B3 falsified at this dose** (`B3_D3_READOUT_20261215.md`): PV4000
   macro FAIL +0.0250 (identical to CTRL/B2B) while CTRL@2k PV is clean; FR@4k ≈ CTRL@2k (dose-delay);
   RAW 4k−1k degrades; TF memorisation pattern absent at half dose yet free-running PV still fails →
-  long-horizon drift tracks steps, exposure line STOPPED, seed-23 not run. **Immediate next:** EOS-side
+  dose reduction insufficient (step/replay/TF-mismatch/EOS candidates still confounded — causal scope
+  corrected 2026-12-16 in the D3 receipt), exposure line STOPPED, seed-23 not run. **Immediate next:** EOS-side
   design as new §26 (training-side EOS calibration / stop-head sensitivity + PV500 caps mechanism —
   PV500 caps fail in every arm, blocking any operating point); dgx idle blocker = §26 design + Neon
   validation, nothing authorised to run there yet. (3) scientific

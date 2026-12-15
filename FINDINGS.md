@@ -289,9 +289,12 @@ capabilities; no ACQUISITION arm is a release candidate (`docs/GENEALOGY_AND_REL
   CTRL@2k is clean (+0.0007), FR@4k merely mirrors CTRL@2k (dose-delay), RAW
   4k−1k degrades (+0.0215 [+0.010,+0.035]), and the TF memorisation pattern
   disappears without rescuing free-running retention. Across CTRL/B2B/B3 the
-  PV4000 failure is invariant to replay composition, LR schedule and donor
-  dose (≈+0.020…+0.025 at 4k, clean at 2k): long-horizon parent drift tracks
-  steps/free-running exposure, not donor memorisation. PV500 caps fail in
+  PV4000 failure (≈+0.020…+0.025 at 4k, clean at 2k) is invariant to replay
+  composition, LR schedule and donor dose: reducing dose is **insufficient**,
+  and the TF memorisation pattern is not necessary for the free-running
+  failure — but step-count, replay-overexposure, TF/free-running mismatch and
+  EOS-drift candidates remain confounded, not isolated (causal scope corrected
+  2026-12-16). PV500 caps fail in
   every arm (Δ+6…+9), so t*=500 remains unverified as an operating point
   (`reviews/20261215_research/B3_D3_READOUT_20261215.md`).
 - Cosine LR decay to `lr_min_ratio=0.1` over 4,000 steps (B2-B seed 11 vs CTRL-11):
