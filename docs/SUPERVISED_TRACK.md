@@ -1524,3 +1524,113 @@ config and smoke-vs-CTRL config diff = donor_share only; donor/replay
 manifest hashes identical to B1's; budget guard COMPLETE. No other training
 branch runs in parallel; CFG Stage-2 (§23, inference-only) may complete
 alongside since it trains nothing.
+
+## 26. Block E1-EOS-CAUSAL: locate the free-running EOS/retention drift before any new loss (DESIGN 2026-12-16, HELD pending Neon validation; DGX1)
+
+**Phenomenon to explain (measured across B1/B2-B/B3).** Parent-panel (PV)
+free-running retention degrades by 4k steps (macro ≈+0.020…+0.025 FAIL)
+while teacher-forced parent loss improves or stays flat; PV500 caps fail
+in every arm at 500 steps (Δ+6…+9 calibrated caps vs W2) even where PV500
+PER passes; French acquisition is real by 500 steps. Halving donor dose
+removes the TF memorisation pattern without rescuing PV4000 (D3, causal
+scope corrected). Four candidate loci, deliberately separated here:
+- **H1 stop-head alteration:** the EOS head (`out_eos`) itself drifts with
+  steps, shifting logit calibration on otherwise intact inputs.
+- **H2 input-representation drift:** encoder/backbone conditioning (z)
+  drifts in norm/direction, so an intact head reads out-of-distribution
+  inputs (the tomography ‖Δz‖/norm-inflation observations live here).
+- **H3 TF/free-running mismatch (exposure bias):** teacher-forced metrics
+  are blind to autoregressive compounding; identical TF behaviour coexists
+  with diverging free-running trajectories.
+- **H4 acoustic-trajectory deterioration:** flow sampling itself degrades
+  (duration/RMS/phone-density drift) independently of the stop decision.
+
+**Stage A0 — reuse first (CPU, zero GPU).** `artifact_index.py` inventories
+(both workers, done 2026-12-16: dgx 572 runs/282 recognitions, dgx2 274/36);
+`eos_temporal_stress.py` over existing PV500/PV4000 recognitions (CTRL/B2B/B3
++ CTRL@2k); `weight_delta.py` parent→child per arm grouped (EOS head /
+encoder / backbone norms and cosines at 500/2k/4k); `exposure_replay.py`
+expected passes per arm from saved configs. No generation in A0; its output
+selects which Stage-A arms are worth GPU time.
+
+**Stage A1 — EOS-head transplant (H1).** Derived copy of CTRL@4000 (and
+B3@4000) with the parent W2 `out_eos` head weights transplanted (donor
+checkpoint never modified; derived file + parity control: identity
+transplant child→child must reproduce the child readout). Generate PV4000
+(+PV500) panels, score caps/PER/macro vs W2. Restoration ⇒ H1 supported.
+**Stage A2 — conditioning transplant (H2).** Mixed checkpoints: child
+backbone+head with parent encoder, and parent backbone+head with child
+encoder (weight mixing via the existing derive/merge tooling, construction
+recorded verbatim). Same PV panels. The 2×2 (head × conditioning source)
+with A1 separates H1 from H2.
+**Stage A3 — prefix-rollout probe (H3).** Force k ground-truth Mimi frames
+from real PV targets, release free-running for m frames; measure EOS-logit
+and latent divergence vs horizon m for parent vs child. Divergence growth
+from an identical TF start ⇒ H3 component quantified. Runner is new code:
+pure tests + one smoke entry read before the measured run (pattern of
+`cfg_tomography.py`).
+**Stage A4 — TF EOS audit.** Per-language teacher-forced EOS loss/margin on
+PV-slice items (existing split-loss slices extended to PV languages),
+parent vs child at 500/2k/4k. H1/H2 predict TF-EOS degradation somewhere;
+H3 predicts TF-EOS intact while A3 diverges.
+
+**Decision table (primary: PV4000 macro + caps; guard: FR PER regression
+≤+0.01 vs the unmodified child).** Head transplant rescues caps/macro →
+H1 locus. Encoder-swap rescues → H2. Neither rescues but A3 diverges from
+identical prefixes → H3 dominant. TF-EOS (A4) degrades in the rescued
+configuration's locus → corroborates. Mixed outcomes are reported as
+mixed; no single-cause claim without its intervention. **Stage B**
+(training-side EOS calibration / stop-head regularisation / scheduled
+sampling — choice follows the locus) is a separate preregistration (§28)
+written only after Stage A readout. Budget Stage A: A0 CPU 0; A1/A2 ≈0.6
+GPU-h; A3 smoke+run ≈0.5; A4 CPU/GPU-minutes ≈0.1; **total ≤1.5 GPU-h**,
+DGX1, under the 380 envelope (guard COMPLETE before queueing). Launch
+requires: this section Neon-validated, each new runner smoke-read on ONE
+entry first, derived checkpoints as new files with equality/parity proofs,
+no parent checkpoint ever overwritten.
+
+## 27. Block D1-DIAG: complementary diagnostics on DGX2 (DESIGN 2026-12-16, HELD pending Neon validation; zero training)
+
+Four inference/CPU diagnostics that unblock measurement for §26 and for
+composition claims, each independently gated; none trains anything.
+
+- **D1 codec ceiling (CPU, 0 GPU-h).** Real panel audio → Mimi
+  encode/decode → roundtripped WAVs (`codec_ceiling.py`); `identity_calib`
+  calibrate on real vs roundtripped (FR donor + PV subsets); report
+  threshold/AUC/balanced-accuracy deltas per symbol. Closes the
+  "real recordings only (no codec condition)" limit before any probe is
+  trusted on generated (codec-passed) audio. Fail-closed: a symbol whose
+  calibrated rule does not survive the codec is marked codec-fragile and
+  excluded from later gates.
+- **D2 voice-invariance panels (GPU ≈0.5).** `challenge_generator.py
+  prompt_pairs`: French donor contrast rows × {donor-language,
+  parent-language, unseen-speaker} prompts (unseen speakers disjoint by
+  construction, fail-closed). Generate + score on dgx2; report per-contrast
+  prompt gap (donor-prompt vs parent-prompt recall, twin FA) via the
+  calibrated identity readout where D1 permits, else PER-by-condition
+  descriptive. This is the control that separates a reusable phonetic
+  representation from donor-speaker/prompt entanglement.
+- **D3 activation capture → patching (GPU ≈0.6, staged).** Observational
+  capture first (`activation_capture.py`: encoder output, conditioning,
+  backbone layers × flow timesteps, pre-EOS; matched host/mod pairs,
+  parent vs child) analysed with `activation_analysis.py` contrast-Δ
+  alignment (including Δ-vs-host angles). Causal patching (backbone sites,
+  `intervene.py` marker/quarantine pattern extended beyond the encoder)
+  only if capture discriminates a locus; patching runner is separate code
+  + smoke + review. Feeds §26 H2/H3 localisation as its DGX2 complement.
+- **D4 zero-shot compositional holdout (GPU ≈0.4).** Existing checkpoints
+  only (W2, CTRL/B3@500/1k, K0L): `unseen_combos` panels (host×modifier
+  combos absent from a stated training manifest) + synthetic-IPA strata
+  labelled diagnostic-only. Read per-combo recall/FA into
+  `capability_atlas.py` rows (evidence grades, not verdicts) to measure
+  current compositional transfer before any composition training design.
+  Trait-general measurer gaps (which traits have calibrated joint probes
+  beyond pharyngealisation) are inventoried in
+  `reviews/20261216_measurers/` and reviewed with Neon alongside §26.
+
+Budget DGX2: **≤1.5 GPU-h** total (D1 CPU-only), guard COMPLETE per stage.
+Launch requires: this section Neon-validated; D1 runner deployed symmetric
+and smoke-read (CPU) before D2/D4 scoring relies on it; D3 capture runner
+one-entry smoke read before the measured run; panel manifests hashed and
+recorded. FR remains a testbed throughout: no diagnostic here promotes a
+checkpoint, a language, or a serving change.
