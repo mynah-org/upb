@@ -1,0 +1,193 @@
+I can see the `END OF INPUT` marker and all **6** inlined files: `docs/RESEARCH_TOOLS.md`, `experiments/r9/next/exposure_audit2.py`, `experiments/r9/next/identity_calib.py`, `experiments/r9/next/intervene.py`, `experiments/r9/next/build_twin_panel.py`, and `experiments/nc1/verdicts.py`.
+
+---
+
+## Epistemic Audit of Context Claims (Before Answering Q1–Q8)
+
+- **MEASURED (in inlined receipts quoted by `docs/RESEARCH_TOOLS.md`):**
+  - B1 @500 FR paired PER `-0.2476` / `-0.2426` (PER gates PASS); retention @500 `INCONCLUSIVE` on both arms (`12 units/lang` straddles by design); caps `FAIL` (`+9` CTRL / `+6` BAL); @4k macro retention `FAIL` both arms; direct `BAL - CTRL` @500 non-significant (`FR +0.0050 [-0.004, +0.014]`, `PV calibrated -0.0006 [-0.012, +0.011]`) (§6, §11).
+  - `CFG_TOMOGRAPHY_READOUT_20261215.md` (FX3-500 EMA, 28 FR items × 5 passes): caps `TF 0* / C22 0 / C11 16 / C21 1 / C12 8`, TF `eos_cond` @true-end mean `+1.099`, crossed `64.3%`; GPU path explicitly labeled **smoke-validated only** (§8).
+  - G1 coverage (`PHONETIC_COVERAGE_G1_20261215.md`): 11,412 rows, 70 bases / 70 combos, pharyngealized `0` hosts / `0` tokens, ≥3-host fails 6/13 modifiers; greedy ranks Kabyle over French (§1).
+  - `weight_delta.py` smoke: `cos(FX4000-W2, FX500-W2) = 0.549`, `‖Δ‖` 20.13 vs 5.24 (×3.8), 314 tensors (§5).
+- **UNVERIFIED IN THIS BUNDLE (asserted in prompt context, not inlined or contradicted by inlined docs):**
+  - **Split-loss finding (`4k = donor memorisation`, `parent TF loss improves`):** `docs/RESEARCH_TOOLS.md` §9 marks `split_loss_eval.py` **Experimental / GPU smoke only**, states its classifier constants (`max(0.005, 0.05|base|)`) are **uncalibrated** and real-checkpoint eval parity is unverified, and records *"None as finding... claim no numbers from this tool yet."* Either a newer receipt exists outside this bundle or the conclusion rests on an uncalibrated smoke tool. Treat the mechanistic interpretation (*"retention PER loss is free-running drift"*) as **HYPOTHESIS** until `split_loss_eval.py`'s docstring unverified list (eval-model reproduction, slice noise vs band) is closed.
+  - **Probe P2 (`encoder retains base; collapse is downstream`):** Receipt not inlined; treated as **UNVERIFIED IN BUNDLE** (used as stated premise for Q6).
+  - **STIT pinned modules (`atlas`, `inventory`, `coverage_loss`, `eos_margin`, `ctc_tail`, `gross`, `content`) and `upbn/acquire3.py` sampler internals:** Source files are **not inlined**. Claims about STIT overlap and `acquire3.py` internals below are explicitly tagged **HYPOTHESIS (verify against pinned checkout)**.
+
+---
+
+## Q1 — Gap Map Critique & Duplication Check Against STIT / Existing Code
+
+### What is right vs wrong in the gap map
+1. **#1 Capability Atlas — Real join gap, but proposed formulation REGRESSES behind existing UPB gates.**
+   - **MEASURED (`experiments/nc1/verdicts.py`):** `verdicts.py` (`upb-cycle-verdicts/2`) *already* implements fail-closed evaluator controls (`evaluator_status` → `UNSUPPORTED`), joint `marked_and_identity` gating, `coverage_min`, `twin_false_alarm_max`, and `twin_preserved_min` (`TWIN_DAMAGED` vs `OK` vs `NOT_MEASURED`). `retention_curves.py` (`docs/RESEARCH_TOOLS.md` §6) *already* reads both `recognition.json` and `--probe` cells (excluding `rate_not_for_conclusions`). `dataset_profile.py` (§2) *already* separates `theoretical`, `annotated`, `expected_exposure`, and `demonstrated_competence: null`.
+   - **Attack:** The proposed Atlas formulation (`recall, false_alarm, Wilson CIs, coverage_min`) silently drops **three** hard-won UPB invariants: (i) joint `marked_and_identity`, (ii) `twin_preserved_min`, and (iii) control-arm evaluator validity (`UNSUPPORTED`).
+   - **STIT overlap (HYPOTHESIS — verify at pin):** If pinned STIT already provides `stit.atlas`, `stit.inventory`, and `stit.coverage_loss`, building a parallel UPB inventory/atlas schema duplicates STIT. Per `AGENTS.md`, generic inventory/coverage-loss/atlas aggregation belongs in STIT; UPB should build only a **thin UPB join adapter** binding `upbn.phonetics_v2`/`schema_v3` host×modifier keys, `ema`/`raw` checkpoint identity, and `verdicts.py` joint gates.
+2. **#2 Phonetic Transfer Matrix — Not a separate instrument.**
+   - **MEASURED:** Every input comes from #1 (plus parent checkpoints). Building a standalone tool now is premature while calibrated cross-host/cross-language cells are sparse.
+3. **#3 Acquisition Cost Profiler — Real, high-value gap.**
+   - **MEASURED (`docs/RESEARCH_TOOLS.md` §2, §6, §12):** `retention_curves.py` checks gates per checkpoint, `dataset_profile.py` computes expected exposure, and `run.sh`/`standalone.json` track durations, but no tool joins `{unique_donor_minutes, donor_passes, steps, train_gpu_s, eval_gpu_s}` with the full gate vector across a checkpoint series.
+4. **#4 Phonetic Challenge Generator — Real gap, over-scoped formulation.**
+   - **MEASURED (`experiments/r9/next/build_twin_panel.py`):** `build_twin_panel.py` is hardcoded to `EMPHASIS = "ˤ"` (L19) and emits single-plain-segment panels only. `dataset_selection.py --holdout-combo` (§3) filters training eligibility rather than emitting structured eval panels.
+   - **Attack:** Bundling 6 disparate strata (including `SYNTHETIC_IPA` minimal pairs, OOD phonotactics, pause/stress) into one generator before calibrated evaluators exist for them creates unscoreable panels and synthetic phonotactic garbage.
+5. **#5 Activation & Intervention Toolkit — Wrong abstraction for the stated problem.**
+   - **MEASURED (`experiments/r9/next/intervene.py`):** Encoder interventions are *already* mature (`front` features/lanes/gate/random_vector + `forward` output `out_patch` slerp + `language` override + `INTERVENED.json` marker + `QUARANTINE` + `standard_readout_guard`).
+   - **Attack:** `intervene.py` stops at `UPBEncoder`. If collapse is downstream of the encoder (Probe P2 premise), a CPU library doing token-mean CKA/Procrustes over `.npz` files does not localize or discriminate downstream flow-backbone/cross-attention/EOS-head failure modes (see Q6).
+6. **#6 Training Exposure Auditor — Real gap, plus an unnoted bug in `exposure_audit2.py`.**
+   - **MEASURED (`experiments/r9/next/exposure_audit2.py` L29–46):** `exposure_audit2.py` is static AND its `spellings()` alt-spelling expansion is **hardcoded to pharyngealisation** (`CANON = "ˤ"`, `MARKS`, `SEQUENCE = ("ʕ",)` — returns `{}` for every other modifier!). Realised exposure is genuinely missing (`dataset_profile.py` §2 explicitly warns its exposure block is uniform-token *expected* exposure only).
+7. **#7 Evaluation Artifact Store (read-only JSONL indexer) — Real, high-leverage foundation gap.**
+   - **MEASURED (`docs/RESEARCH_TOOLS.md` §11–12; `intervene.py` L236–240):** Provenance is scattered across `results.json`, `results.intervened.json`, `INTERVENED.json`, `evaluator_output.unlabelled.json`, `recognition.json`, `recognition.complete`, `source_hashes.sha256`, and `RESULT.json`. A pure-Python read-only indexer eliminates fragile ad-hoc path parsing across #1, #3, rescoring, and listening packs — **provided** it mirrors `intervene.py:standard_readout_guard` so intervened/quarantined directories can never silently contaminate standard readouts.
+8. **#8 EOS & Temporal Stress Suite — High duplication risk with STIT + weak identifiability from `recognition.json` alone.**
+   - **MEASURED (`docs/RESEARCH_TOOLS.md` §6–8, §11; `AGENTS.md`):** `paired_recognition.py` already compares `hit_max_frames` caps via `stit.paired.compare`; `eos_offline_roc.py` replays logged EOS traces; `AGENTS.md` lists `stit.eos_margin`, `stit.speech_bounds`, `stit.recognition` (and prompt lists `stit.ctc_tail`, `stit.gross`, `stit.content`). Re-implementing weaker text-only temporal heuristics in UPB duplicates STIT (see Q7).
+
+---
+
+## Q2 — Atlas Evidence Grades: Why Wilson-CI + Coverage Gate Fails
+
+**Attack on the proposed rule (MEASURED defects + statistical flaws):**
+1. **Wilson CIs are anti-conservative (wrong sampling unit):** Tokens in speech are clustered within **utterances** and **speakers** (`build_twin_panel.py` explicitly emits `twin_tokens` per utterance and `speakers` count; `dataset_profile.py` computes `effective_speakers`). Token-level Wilson CIs assume i.i.d. Bernoulli draws and underestimate uncertainty when few speakers or repeated words dominate a segment's token count.
+   - **Alternative:** Compute **speaker-cluster bootstrap CIs** (falling back to utterance-cluster bootstrap only when `n_speakers < 10`, tagging `cluster_unit`), always report `(n_speakers, n_utterances, n_tokens)`, and gate on the **wider** of cluster CI and exact/Wilson CI.
+2. **Coverage `< 1.0` introduces non-random missingness bias (`AGENTS.md` Rule 2):** Aligned/scored drop-outs are disproportionately deleted or distorted segments. Passing `coverage >= 0.90` still leaves a `0.10` worst-case swing. Report **Manski missing-sample bounds** `[k / n_read, (k + n_unscored) / n_read]` alongside observed `k / n_scored` and require the lower bound (or explicit sensitivity check) to be visible.
+3. **Missing instrument-validity & joint-capability dimensions (MEASURED in `identity_calib.py` and `verdicts.py`):**
+   - `identity_calib.py` L97 explicitly records `"limits": "real recordings only (no codec condition)"` and L142 uses `x[1][0] > 0` (silently taking only the **first** pair probe if multiple exist for a segment!).
+   - `verdicts.py` distinguishes **instrument failure** (`UNSUPPORTED` when `absent_arm` fails coverage or absence ceiling) from **sample insufficiency** (`INCONCLUSIVE`) and **twin damage** (`TWIN_DAMAGED` when `twin_false_alarm > max` OR `twin_preserved < min`).
+4. **Do NOT use a Bayesian posterior** (priors on novel contrasts invite subjective tuning and break consistency with `retention_curves.py` / `verdicts.py`). Use **two orthogonal, fail-closed fields**:
+   - **`evidence_grade`** (4-valued epistemic state):
+     1. `NO_EVIDENCE` (no artifact or 0 scored tokens)
+     2. `UNSUPPORTED_INSTRUMENT` (`identity_calib` not `validated`, recogniser real-speech floor > ceiling, or `verdicts.py` control arm failed)
+     3. `INCONCLUSIVE_SAMPLE_OR_COVERAGE` (instrument valid, but `coverage < coverage_min`, `n_speakers` or `n_tokens` below floor, cluster CI straddles gate, or Manski bounds cross gate)
+     4. `MEASURED_CALIBRATED` (must additionally carry `calibration_domain: "real_only" | "codec_verified"`)
+   - **`capability_verdict`**: strictly inherits `verdicts.py` / `retention_curves.py` joint semantics (`ACQUIRED / RETAINED / PASS / FAIL / TWIN_DAMAGED / INCONCLUSIVE / UNSUPPORTED`), keeping symbolic coverage and exposure inside a separate `"exposure_context"` block so they can never be coerced into competence.
+
+---
+
+## Q3 — Transfer Matrix: Forward-Transfer Definition & Anchor-Score Abuse Risks
+
+**Attack on the proposed forward-transfer definition:**
+1. **No parent-baseline subtraction (HYPOTHESIS → major confounder):** Post-acquisition recall on an untrained host cannot be called *forward transfer* without subtracting the **parent checkpoint's** recall on that same host (`paired Δrecall = child - parent`). Otherwise, pretraining leakage, phonological proximity, or recogniser bias masquerades as transfer.
+2. **Missing joint identity & twin preservation (`AGENTS.md` Rule 2):** Modifier recall with `twin FA <= gate` still misses base-segment collapse (`marked_and_identity`) and twin destruction (`twin_preserved`).
+3. **Missing donor-acquired floor (`AGENTS.md` Rule 3):** Even when reporting `donor_recall - host_recall`, a small gap caused by weak donor recall (e.g., `0.50` vs `0.45`) is not transfer independence. Require `donor_status == ACQUIRED` (donor recall ≥ floor) before interpreting the gap; otherwise tag `DONOR_NOT_ACQUIRED`.
+4. **Conflation of three distinct transfer axes:** A single `(trait, recipient language/host)` cell conflates:
+   - `host_composition`: same language, unseen `host × modifier` (requires `exposure_audit2` zero-hit receipt + explicit `not_audited` base caveat),
+   - `cross_language`: trained segment/contrast evaluated in another language's phonotactics/FiLM tag,
+   - `cross_speaker`: trained segment evaluated with an unseen or parent-language voice prompt.
+   Keep `transfer_axis` as a primary key; never pool across axes.
+
+**Attack on `anchor_score = empirical mean forward transfer over held traits` (4 abuse risks):**
+1. **Unmatched-subset selection bias:** Anchor A evaluated on 2 easy calibrated traits vs Anchor B on 6 harder traits makes the raw mean non-comparable and rewards missingness.
+2. **Collinear-host inflation:** Transfer across near-identical hosts (`tˤ → dˤ`, voicing-only) inflates the mean compared to cross-place/manner hosts (`tˤ → zˤ`). Without stratifying by `upbn.schema_v3` feature distance, anchor scores reward trivial splits.
+3. **Ignores backward transfer (retention) and twin damage:** A destructive donor can rank high on mean forward transfer while failing parent retention or damaging twins.
+4. **Small-`n` variance treated as a ranking:** Averaging `n = 2..4` held traits turns noise into a donor-selection policy.
+
+**Alternative:** **Do NOT emit a scalar `anchor_score`.** Emit a **matched-trait Pareto summary** computed strictly over the **intersection** of calibrated traits shared by the compared anchors: `(matched_n, transfer_axis, feature_distance_bin, min_forward_Δ, median_forward_Δ, worst_backward_retention_Δ, twin_damaged_cells)`.
+
+---
+
+## Q4 — Cost Profiler: Is `first_pass` With All Gates Too Strict or Too Lax?
+
+**It is BOTH — too strict for screening and too lax for promotion/cheapness:**
+
+1. **Too strict for screening (MEASURED in `docs/RESEARCH_TOOLS.md` §6):** On B1 @500, `panel_test8` (`12 units/lang`) makes retention `INCONCLUSIVE` *by design*, while donor PER passes (`-0.2476`). Under a single `first_pass` requiring all gates simultaneously on screening panels, `first_pass_step` will be `null` across almost every cheap sweep, hiding the candidate operating point `t*`.
+   - **Fix (without weakening any gate):** Report **two** explicitly labelled milestones:
+     - `first_candidate_step` (screening / Pareto knee — **explicitly NOT a pass**): acquisition `PASS` + zero `FAIL` on retention/caps/twins (`INCONCLUSIVE` allowed *only* when tagged `underpowered_screening_panel`, triggering a confirmation-panel run).
+     - `first_promotion_pass_step` (strict fail-closed): ALL pre-registered gates `PASS` (acquisition CI + retention macro/per-lang + caps + contrast twin/joint gates), **zero `INCONCLUSIVE`**, on a powered confirmation panel.
+2. **Too lax on three axes essential to cheap incremental acquisition:**
+   - **No stability window:** A single checkpoint passing at 500 while 750 or raw-vs-EMA collapses is brittle. Report **pass-window width** (contiguous passing steps and EMA/raw agreement).
+   - **Omits over-pass ratio (memorisation axis) and eval compute:** Unique donor minutes and steps are insufficient without `donor_passes = exposure_rows / unique_donor_rows` (directly tracks the memorisation regime seen between 500 and 4k) and **evaluation GPU-seconds** (which can dominate 500-step training cost!).
+   - **Avoid hardcoded EUR cost:** Store physical units (`steps`, `unique_donor_minutes`, `unique_donor_rows`, `unique_donor_speakers`, `donor_passes`, `train_gpu_s`, `eval_gpu_s`) and keep any €/GPU-h conversion as a pure display flag.
+
+---
+
+## Q5 — Training Exposure Auditor: (a) Replay vs (b) Trainer Counters vs Bounds-Only
+
+*(Note: `upbn/acquire3.py` is not inlined; sampler claims rely on the prompt description and are marked HYPOTHESIS until verified in source.)*
+
+- **(a) Offline RNG/sampler replay — REJECT as a "realised" exposure source.**
+  - Fragile to any code edit, Python version, resume boundary, dynamic row filtering, or `--max-seconds` cropping; silent drift from actual training draws is undetectable without logged batch hashes.
+- **For existing finished runs — Use exact epoch-coverage bounds (honest label):**
+  - From saved sampler state `{passes: k, pos: p, order}` + manifest eligibility/token counts, every eligible row was drawn at least `k` and at most `k+1` times (and if `order` is saved for the active epoch, `order[:p]` tightens the current partial epoch).
+  - Label strictly as **`exposure_kind: "epoch_bounds_from_checkpoint_state"`** (never `"realised"`), and explicitly flag cropping/skipping uncertainty if `max_seconds` truncates audio/tokens.
+- **(b) Minimal trainer counters — ENDORSE, but log `row_draw_counts` rather than only segment counts:**
+  - Instead of summing encoder tokens inside the training loop, maintain a tiny `dict[row_id, int]` split by `donor` vs `replay` (plus `cropped_draws` / `skipped_draws` counts) behind an opt-in flag (`--log-exposure`, default off initially; verify bit-identical weights/RNG via a torch parity test + independent source review per `AGENTS.md` Rule 7, then make default-on).
+  - **Why `row_draw_counts` beats segment counters:** Overhead is **O(batch_size)** (essentially zero), storage is <200 KB per checkpoint, and paired with `manifest_sha256` you can derive **exact realised exposure offline for ANY future phonetic decomposition** (segments, host×modifier, biphones, speakers, duration, context) without ever touching the trainer again. (If rows are randomly cropped per draw, log the crop interval or token slice count for cropped rows only.)
+- **Immediate side-fix (MEASURED in `exposure_audit2.py` L29–46):** Generalize `exposure_audit2.py`'s `CANON = "ˤ"` / `MARKS` / `SEQUENCE` table to be modifier-driven (e.g., ejectives, nasalization, aspiration, palatalization, length) so static holdout audits work beyond pharyngealisation.
+
+---
+
+## Q6 — Activation Similarity (CKA vs Procrustes vs RSA) & Discriminating P2 Downstream Collapse
+
+**Attack on CKA / Procrustes / token-mean cosine (HYPOTHESIS grounded in geometry):**
+- **Linear CKA** is invariant to isotropic scaling and dominated by high-variance PCs (speaker, pitch, energy, coarse phone identity). A downstream layer can completely collapse a low-variance 1-D modifier subspace while keeping **CKA > 0.99**.
+- **Token-mean cosine** across checkpoints is gauge-invalid under basis rotation (and `weight_delta.py` smoke already MEASURED substantial movement `‖Δ‖ = 20.13`, `cos = 0.549` between FX500 and FX4000).
+- **Orthogonal Procrustes residual** is better than both (rotation-invariant, scale-sensitive), and **RSA** over **matched contrast pairs** beats global CKA — **but global token-mean similarity still averages away the exact subspace that collapses.**
+- **Also note (MEASURED in `intervene.py`):** `intervene.py` only hooks `UPBEncoder` (`front`, `forward` output, `language`). It does **not** touch the Pocket TTS backbone, cross-attention, flow timesteps, or EOS head.
+
+**What would ACTUALLY discriminate the P2 downstream-collapse claim (and 4k free-running drift):**
+1. **Layer × Flow-Timestep Contrast-Subspace Probes (observational first):**
+   - Capture activations on matched minimal/paired texts (`z` vs `zˤ`, trained vs held-out host) across: (i) encoder output, (ii) conditioning projection / cross-attention K & V, (iii) backbone layers `1..L` evaluated at **multiple flow timesteps** `t ∈ {0.1, 0.5, 0.9}` (in flow matching, coarse phonetic identity vs fine acoustic realization separate across `t`), and (iv) pre-EOS state.
+   - Measure **speaker-split linear-probe AUC for BOTH base identity and modifier** at every `(layer, t)` AND **Procrustes alignment specifically on contrast difference vectors `Δh(host, mod) = h(host+mod) - h(host)`** across trained vs unseen hosts (tests whether the modifier vector stays orthogonal to base identity or rotates onto the base axis!). Bootstrap CIs by **speaker/utterance**, never bare tokens.
+2. **Cross-Attention Routing Audit:**
+   - Check attention mass and value norms onto the target segment token (trained vs held-out host; W2 vs 500 vs 4000). Distinguishes *"backbone failed to attend to OOD combo token"* from *"backbone read the token but synthesized the wrong acoustics."*
+3. **Backbone Causal Patching (separate preregistered GPU diagnostic):**
+   - Reuse `intervene.py`'s marker (`INTERVENED.json`), `QUARANTINE`, schema-rename, and null-parity architecture, extended to **backbone sites**:
+     - Patch trained-host `Δh` into unseen-host activations at layer `l` → localizes whether downstream collapse is at conditioning input vs mid-flow layers.
+     - Patch parent `W2` → `4k` at conditioning vs flow blocks vs EOS head during free-running generation → localizes 4k retention/cap drift.
+
+---
+
+## Q7 — EOS & Temporal Stress Suite: Decidability Audit From `recognition.json` Alone
+
+**MEASURED (`docs/RESEARCH_TOOLS.md` §6, §11):** `recognition.json` reliably carries per-item `edits`, `ref_len`, `hit_max_frames`, `by_condition_language`, and `real_speech_floor`; it is **NOT** verified in the inlined files that `recognition.json` always stores aligned `ref`/`hyp` token sequences or audio/reference frame lengths.
+
+| Category | Decidable from `recognition.json` (+ gen `results.json`) alone? | Concrete defect / confounder |
+|---|---|---|
+| **Cap hit (`at_cap`)** | **YES** (already in `paired_recognition.py` / `retention_curves.py`) | Already implemented; no new tool needed. |
+| **Premature stop** | **NO with scalar counts; PARTIAL only if `ref`/`hyp` alignment + frame lengths exist** | **Bug in proposed definition:** prompt says *"premature stop (cap with tail deletions)"* — a premature EOS does **NOT** hit the cap (`hit_max_frames == False`, short duration, trailing deletions)! `hit_max_frames == True` + tail deletions is **budget truncation / slow stalling**, the opposite mechanism! |
+| **Missing stop** | **PARTIAL** (requires `ref`/`hyp` alignment) | `hit_max_frames == True` + low trailing deletions shows content finished without EOS, but cannot say *what* filled the tail. |
+| **Spoken tail** | **PARTIAL** (requires `ref`/`hyp` alignment) | Trailing insertions after `ref` end; confounded by CTC hallucinating phones on noise or missing garbled speech. |
+| **Silent tail** | **NO — ALWAYS ABSTAIN without audio** | CTC outputs blank on both silence and non-speech noise/hum. Needs `stit.speech_bounds` / `stit.ctc_tail` / audio energy. |
+| **Repetition** | **PARTIAL** (requires `ref` & `hyp` token sequences) | Must measure *excess* n-gram repetition (`hyp_repeats - ref_repeats`) to avoid flagging genuine lexical reduplication. |
+| **Duration drift** | **CONDITIONAL** (needs `kept_frames` in gen manifest + ref `duration` in panel) | Confounded by prompt speaking rate; only meaningful as **paired Δ vs parent** on identical prompts. |
+
+**Bottom line:** Only `at_cap` (already built) and metadata-level `duration_drift` (paired vs parent) are cleanly decidable without audio/aligned hypotheses. Everything else either duplicates pinned STIT (`stit.eos_margin`, `stit.ctc_tail`, `stit.speech_bounds`, `stit.gross`, `stit.content` — **verify at pin**) or requires abstaining so often it adds little value.
+
+---
+
+## Q8 — What Is Missing for Cheap Incremental Acquisition (Not on the List)?
+
+1. **Cross-Speaker & Cross-Language Voice-Prompt Invariance Protocol (Voice-Independence Suite) — CRITICAL GAP:**
+   - **Why missing matters (MEASURED in `build_twin_panel.py`, `AGENTS.md` Rule 3):** `build_twin_panel.py` selects same-language prompts and tags `emphatic_in_prompt`, acknowledging prompt leakage. In 100–500 step acquisition from small donor pools, a model can "pass" donor-panel recall purely by **donor-speaker/prompt entanglement** (the contrast only works with donor-language prompts, or leaks donor timbre into parent languages). Nothing currently tests matched `{donor-language prompt, parent-language prompt, unseen-speaker prompt}` pairs with paired `(donor_prompt_recall, parent_prompt_recall, prompt_gap, twin_FA, twin_preserved, speaker_similarity)`.
+2. **Mimi Codec-Ceiling Calibration (`codec_calib`) — CRITICAL VALIDITY CONTROL:**
+   - **MEASURED (`identity_calib.py` L97):** Calibration explicitly runs on `"real recordings only (no codec condition)"`. Running `real audio → Mimi encode/decode → recogniser + identity_calib` once per panel establishes the **codec upper bound** and checks whether Mimi shifts probe thresholds — preventing false blame on the backbone when the codec itself attenuates a novel contrast.
+3. **Data-Budget Titration Harness (2D `unique_minutes × steps` iso-capability frontier):**
+   - `dataset_selection.py` builds minute-budgeted micro-pools across 5 strategies, and #3 profiles step trajectories, but nothing ties `(budget_minutes, strategy, donor_speakers)` × `steps` into one sample-efficiency readout. (Best folded directly into **#3 Cost Profiler** as a grouping dimension.)
+4. **Cumulative Multi-Hop Drift Tracker (`G1 → +L1 → +L2 → ...`):**
+   - `retention_curves.py` compares each arm against one `--parent`. A `+0.005` per-hop PER drift or `+2` caps/hop that is `INCONCLUSIVE` on one hop compounds silently over 4–5 incremental hops. Needs a longitudinal view tracking BOTH **delta from immediate parent** and **cumulative delta from root anchor** (also cleanly hosted inside #3 / #1).
+5. **Prefix-Rollout Free-Running Drift Probe (GPU diagnostic, build later):**
+   - Directly tests the open mechanistic hypothesis from today (teacher-forced parent loss improves while free-running parent PER degrades): force ground-truth Mimi latents for `k` frames, release free-running for `m` frames, and measure latent divergence + EOS shift vs rollout horizon `m`.
+
+---
+
+## Clear Verdict
+
+### 1. BUILD NOW (CPU, high value — ranked by value / cost / reuse)
+1. **#7 Read-Only Evaluation Artifact Indexer (`eval_index.py`)** — Pure Python, deterministic sorted JSONL over runtime roots, `--hash-large` default off. **Mandatory guard:** mirror `intervene.py:standard_readout_guard` to classify `standard | intervened | quarantined` runs, record `weights` (`raw`/`ema`), evaluator SHA, and `recognition.complete` / `source_hashes.sha256` validity. Unblocks #3, #1, rescoring, and listening packs.
+2. **#3 Acquisition Cost & Gate-Trajectory Profiler (`cost_profiler.py`)** — Pure compositor over `retention_curves.py` + `dataset_profile.py` + queue logs. Include: (a) two distinct milestones (`first_candidate_step` screening vs strict fail-closed `first_promotion_pass_step`), (b) pass-window stability width, (c) physical cost vector (`unique_donor_minutes`, `unique_donor_speakers`, `donor_passes`, `steps`, `train_gpu_s`, `eval_gpu_s`, no hardcoded EUR), and (d) grouping keys for **data-budget titration** and **multi-hop root+parent cumulative drift**.
+3. **#6 Training Exposure Auditor (2 small parts):**
+   - *Now (pure CPU):* (i) checkpoint-state **epoch-coverage bounds** calculator (strictly labelled `epoch_bounds_from_checkpoint_state`, never `"realised"`), and (ii) generalize `exposure_audit2.py` alt-spelling tables beyond hardcoded `CANON = "ˤ"`.
+   - *Now (preregister + review before worker deploy):* opt-in `--log-exposure` in `upbn/acquire3.py` recording **`row_draw_counts`** (`donor`/`replay` + `cropped`/`skipped` counts — O(batch_size), schema-future-proof), gated by a bit-parity torch test and independent source review (`AGENTS.md` Rule 7).
+4. **#1 Capability Atlas — CONDITIONAL BUILD NOW (only AFTER verifying pinned STIT `atlas`/`inventory`/`coverage_loss` to prevent duplication):** Build strictly as a thin UPB join layer over #7 + `verdicts.py` + `retention_curves.py` + `dataset_profile.py`. Must enforce: joint `marked_and_identity`, `twin_preserved`, evaluator-control `UNSUPPORTED`, speaker/utterance cluster-bootstrap CIs + Manski missingness bounds, `calibration_domain` (`real_only` vs `codec_verified`), and hard separation of `exposure_context` from `competence`.
+
+### 2. BUILD LATER
+- **#4 Phonetic Challenge Generator:** Start later by generalizing `build_twin_panel.py` (remove hardcoded `EMPHASIS = "ˤ"`, add REAL-row unseen `host×modifier` holdout panels and cross-speaker/cross-language prompt-pair panels). Defer `SYNTHETIC_IPA` minimal-pair / OOD-phonotactics / pause-stress generation until calibrated evaluators and phonotactic filters exist for them.
+- **#2 Phonetic Transfer Matrix:** Build later as a thin pivot/view over #1 once ≥3–4 calibrated cross-host/cross-language cells exist; enforce paired Δ vs parent, explicit `transfer_axis`, donor-acquired floor, and matched-trait Pareto vectors (no scalar `anchor_score`).
+- **#5 Activation & Intervention Toolkit (REDESIGN FIRST):** Hold until preregistered around **backbone Layer × Flow-Timestep contrast-vector probes + cross-attention routing audit + backbone causal patching** (extending `intervene.py`'s marker/quarantine/null-parity pattern beyond `UPBEncoder`). Pair with the **Prefix-Rollout Free-Running Drift Probe** for 4k drift localization.
+
+### 3. DO NOT BUILD (duplication / flawed formulation)
+- **#8 Standalone UPB EOS & Temporal Stress Classifier from `recognition.json` alone:** Duplicates pinned STIT (`eos_margin`, `ctc_tail`, `speech_bounds`, `gross`, `content`) with lower identifiability (`silent_tail` undecidable; `premature_stop` conflated with `at_cap` budget truncation; `at_cap` already in `paired_recognition.py`). Inspect pinned STIT first; write at most a thin UPB→STIT adapter if needed.
+- **#6(a) Offline RNG-Replay Exposure Reconstructor:** Too brittle to code/resume/cropping drift; use exact epoch bounds on old checkpoints and `row_draw_counts` (#6b) on new runs.
+- **Scalar `anchor_score` in #2:** Vulnerable to unmatched-trait selection bias, collinear-host inflation, and retention-blindness.
+- **Generic token-mean CKA library in #5:** Scale-invariant and dominated by non-phonetic high-variance PCs; cannot reliably discriminate 1-D modifier collapse downstream.
+
+### 4. Single Most Valuable Missing Instrument (Not in the List)
+- **Cross-Speaker & Cross-Language Voice-Prompt Invariance Protocol (Voice-Independence Harness):** A standardized panel builder + paired readout that evaluates every acquired phonetic contrast under matched `{donor-language prompt, parent-language prompt, unseen-speaker prompt}` conditions and reports `(donor_prompt_recall, parent_prompt_recall, prompt_gap, twin_FA, twin_preserved, speaker_similarity_leakage)`. Without it, cheap 100–500 step acquisition cannot distinguish a genuinely reusable shared phonetic representation from donor-speaker/prompt entanglement. *(Pair closely with a one-time-per-panel **Mimi Codec-Ceiling Calibration** pass to close the `"real recordings only (no codec condition)"` gap documented in `identity_calib.py`.)*

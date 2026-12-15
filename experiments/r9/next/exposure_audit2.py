@@ -39,14 +39,53 @@ def keys(ipa: str) -> list[str]:
     return [v2.base_segment_key(t.text).replace("ː", "") for w in str(ipa).split() for t in v2.segment_utterance(w, cfg)]
 
 
+def _modifier_equivalence_classes() -> dict[str, list[str]]:
+    """Modifier name -> sorted glyphs, from upbn.phonetics_v2's declared tables.
+
+    Only SPACING_MODIFIERS and COMBINING glyphs are grouped: PREFIX_MODIFIERS_V2 (ᵑ/ᶢ) are
+    written BEFORE the base, so substituting one in place would invent a spelling position;
+    tone marks are suprasegmentals, not segment modifiers, and are likewise excluded.
+    A class with a single glyph declares no equivalent and yields no spellings."""
+    from upbn import phonetics_v2 as v2
+    classes: dict[str, list[str]] = {}
+    for glyph, name in {**v2.SPACING_MODIFIERS, **v2.COMBINING}.items():
+        classes.setdefault(name, []).append(glyph)
+    return {name: sorted(glyphs) for name, glyphs in sorted(classes.items())}
+
+
 def spellings(seg: str) -> dict[str, str]:
-    """Equivalent raw spellings of a marked segment -> the name they are counted under. A segment without the
-    canonical mark has none (its exposure is its own key)."""
-    if CANON not in seg:
-        return {}
-    base = seg.replace(CANON, "")
-    out = {base + m: f"{seg} spelled with {name}" for m, name in MARKS.items()}
-    out.update({base + s: f"{seg} spelled as the sequence {base}{s}" for s in SEQUENCE})
+    """Equivalent raw spellings of a marked segment -> the name they are counted under.
+
+    Pharyngealisation with the canonical ˤ keeps its historical map byte-identical (MARKS
+    alternates + the ʕ sequence spelling) -- the regression oracle. For any other segment, a
+    spelling is produced only where phonetics_v2 declares the carried modifier glyph part of
+    an equivalence class (same modifier name, another glyph: e.g. velarized ˠ ~ combining
+    U+0334): the alt spelling replaces that one glyph, in place, by each other class glyph.
+    Where v2 declares no equivalent for every modifier the segment carries, {} is returned
+    (documented limitation -- no equivalence is invented here). Conservative direction kept:
+    any alt-spelling hit counts as exposure of the audited segment."""
+    if CANON in seg:
+        base = seg.replace(CANON, "")
+        out = {base + m: f"{seg} spelled with {name}" for m, name in MARKS.items()}
+        out.update({base + s: f"{seg} spelled as the sequence {base}{s}" for s in SEQUENCE})
+        return out
+    classes = _modifier_equivalence_classes()
+    glyph_name = {glyph: name for name, glyphs in classes.items() for glyph in glyphs}
+    decomposed = unicodedata.normalize("NFD", seg)   # a precomposed vowel (ä) still exposes its modifier glyphs
+    out: dict[str, str] = {}
+    seen_glyphs: list[str] = []
+    for glyph in decomposed:
+        if glyph in seen_glyphs:
+            continue
+        seen_glyphs.append(glyph)
+        name = glyph_name.get(glyph)
+        if name is None:
+            continue
+        for alt in classes.get(name, []):
+            if alt == glyph:
+                continue
+            out[decomposed.replace(glyph, alt, 1)] = (
+                f"{seg} spelled with {name} written as U+{ord(alt):04X}")
     return out
 
 

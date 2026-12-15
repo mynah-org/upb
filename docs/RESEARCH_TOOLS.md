@@ -20,10 +20,18 @@ Labels: **Stable-in-UPB-use** (exercised in receipts / normal workflow),
 | `retention_curves.py` | Stable | Paired retention/acquisition tables + pre-registered fail-closed gates |
 | `eos_offline_roc.py` | Diagnostic-only | EOS-stop triggers replayed on logged traces; no model run |
 | `cfg_tomography.py` | Experimental | Decoupled `cfg_flow`/`cfg_eos` passes; GPU path smoke-validated |
-| `split_loss_eval.py` | Experimental | Teacher-forced flow/EOS split losses + pattern classifier; GPU smoke only |
+| `split_loss_eval.py` | Experimental | Teacher-forced flow/EOS split losses + pattern classifier; full-chain runs done, constants uncalibrated |
 | `stage0_audio.py` | Diagnostic-only | Exploratory energy audit of target audio (`vad_ground_truth=false`) |
 | `paired_recognition.py`, `preserve_score.sh` | Stable | Paired PER/cap comparison (STIT core); preservation scoring workflow |
 | `run.sh` (nc1) | Stable | Queue steps: `smoke/train/gen/read/score/preserve/...` |
+| `capability_atlas.py` | Stable | Per-checkpoint evidence join: coverage + exposure + recall/FA with CIs + Manski bounds + grade |
+| `transfer_matrix.py` | Experimental | Forward/backward trait transfer vs parent; matched-trait Pareto (no scalar anchor) |
+| `acquisition_cost.py` | Stable | Cost curves + first candidate vs first promotion pass over a checkpoint series |
+| `exposure_replay.py` | Stable | Offline expected/bounded realised-exposure audit (never relabelled realised) |
+| `challenge_generator.py` | Experimental | Labelled challenge panels: minimal pairs, unseen combos, prompt pairs; synthetic IPA partitioned |
+| `eos_temporal_stress.py` | Experimental | Temporal failure classification from recognition artifacts (abstains without audio/decomposition) |
+| `artifact_index.py` | Stable | Read-only deterministic index over a runtime root; standard/intervened classification |
+| `activation_analysis.py` | Diagnostic-only | Saved-activation geometry incl. contrast-Δ alignment; no causal claim |
 
 Linked, not restated: `AGENTS.md` (rules; symmetric deployment §11), `STATE.md`,
 `PLAN.md`, `docs/SUPERVISED_TRACK.md` (track + gates), `docs/STANDALONE.md`
@@ -41,7 +49,15 @@ training     run.sh smoke|train       gated continuations (sampler realises expo
 evaluation   run.sh gen|preserve -> preserve_score.sh -> recognition.json
              paired_recognition.py    paired PER + cap counts (STIT core)
              retention_curves.py      tables + gates file -> verdicts
+             capability_atlas.py      per-checkpoint evidence grades (join)
+             transfer_matrix.py       forward/backward trait transfer (Pareto)
+             acquisition_cost.py      cost curves, first candidate/promotion
+             artifact_index.py        runtime-root index for rescoring/packs
+             challenge_generator.py   labelled panels incl. prompt pairs
+             eos_temporal_stress.py   temporal failure modes (abstaining)
 mechanism    weight_delta.py          where weights moved
+             activation_analysis.py   contrast-Δ geometry on saved captures
+             exposure_replay.py       expected/bounded exposure audit
 diagnostics  eos_offline_roc.py       would another EOS trigger have stopped?
              cfg_tomography.py        flow-CFG vs EOS-CFG decoupling
              split_loss_eval.py       memorisation vs drift vs replay failure
@@ -497,13 +513,18 @@ parent-results, deltas + verdict/flags.
 **Limits.** Docstring unverified list governs: real-checkpoint eval-model
 reproduction, batch-size harmlessness, classifier constants vs slice noise,
 `progress.jsonl` agreement (needs identical grouping/batching). Teacher-forced
-losses miss autoregressive/cfg feedback by construction. **GPU smoke only.**
+losses miss autoregressive/cfg feedback by construction. GPU path now exercised
+on full checkpoint chains (BAL + CTRL, 2026-12-15); numbers are pattern labels,
+not gates.
 
 **Tests.** `tests/test_split_loss_eval.py` (33 collected, faked loss; CLI fails pre-torch).
 
-**Example.** None as finding: `B1_D1_READOUT_20261215.md` lists split-loss smoke
-as queued/not verified — claim no numbers from this tool yet. **Place:** mechanism
-discriminator before designing next arm; pattern label, not a gate.
+**Example.** BAL full chain (2026-12-15): BAL-500 `RETENTION_PRESERVED_ACQUISITION`;
+BAL-4000 `DONOR_MEMORISATION` (train flow 0.2881→0.1909, dev 0.2890→0.3378,
+parent macro flow down 0.2479→0.2258) — addendum in `B1_D1_READOUT_20261215.md`.
+Classifier constants remain uncalibrated; quote the JSON magnitudes, treat the
+label as pattern-classified. **Place:** mechanism discriminator before designing
+next arm; pattern label, not a gate.
 
 ## 10. `stage0_audio.py` — exploratory audio audit — Diagnostic-only
 
@@ -604,6 +625,251 @@ code — artifact `expect` checks are the entry's job (recipe point 5).
 template bug (`B1_D1_READOUT_20261215.md`) — recover by preserving artifacts +
 retrying failed stage only (AGENTS.md rule 10). **Place:** sole sanctioned door to GPU work in this lane.
 
+## 13. `capability_atlas.py` — per-checkpoint capability evidence — Stable
+
+**Problem.** Competence evidence for one checkpoint was scattered across
+coverage cards, identity-calibration outputs, joint verdict tables and
+receipts, with symbolic coverage repeatedly at risk of being read as skill.
+
+**How.** Joins four layers that are never merged into one number: (a) symbolic
+coverage from `phonetic_coverage`/`dataset_profile` JSON, (b) exposure with a
+mandatory `kind` (`expected|realised|unknown` — expected is never relabelled),
+(c) target recall and (d) twin false alarm, each with Wilson 95% CI plus
+Manski missing-sample bounds `[hit/read, (hit+unscored)/read]` when read-counts
+exist. Grades fail-closed: `MEASURED` / `INCONCLUSIVE_SAMPLE` /
+`UNSUPPORTED_INSTRUMENT` (cell explicitly `calibrated: false`) /
+`NO_EVIDENCE` (coverage or exposure present, no cell). Optional gates:
+`--coverage-min-fraction 0.9`, `--coverage-min-count 20`, `--min-speakers`,
+`--twin-preserved-min` (from optional `twin_preserved_hit` cells).
+
+**Usage.** `capability_atlas.py --cells CELLS.jsonl --coverage COV.json \
+[--profile CARD.json] [--exposure EXP.json] --checkpoint LABEL(u) --out atlas.jsonl [--summary S.json]`.
+Cells schema (JSON/JSONL): required `checkpoint,segment,language,target_scored,
+target_hit,twin_scored,twin_marked`; optional `host,modifier,context,trait,
+calibrated,target_read,twin_read,n_speakers,n_utterances,prompt_speaker_kind`.
+`marked_and_identity` is the only accepted joint hit definition (marking-only
+refused); an `identity_calib apply` adapter exists and is lossy by design
+(never MEASURED: no twin/language fields).
+
+**Limits.** Wilson intervals assume iid tokens and *understate* uncertainty
+under speaker/utterance clustering (cluster bootstrap needs token-level rows;
+not fabricated). `MEASURED` is an evidence grade, not a capability verdict —
+verdicts stay with `verdicts.py`/`retention_curves.py`. Coverage never
+fabricates competence: segments with coverage but no cell read `NO_EVIDENCE`.
+
+**Tests.** `tests/test_capability_atlas.py`. **Example.** Kabyle-shaped smoke:
+16 rows (MEASURED=4, INCONCLUSIVE_SAMPLE=1, NO_EVIDENCE=11). Gap analysis +
+Neon reconciliation: `reviews/20261215_infra/`. **Place:** the join between
+pool cards (§§1–4), identity/joint readouts (§11) and transfer/cost tools.
+
+## 14. `transfer_matrix.py` — trait transfer matrix — Experimental
+
+**Problem.** Forward/backward transfer was implicit in receipts; a smaller
+donor–host gap caused by worse donor performance could be misread as
+voice/language independence (AGENTS rule 3).
+
+**How.** Pivots atlas rows into per-(stage, trait, recipient) rows with
+`transfer_axis` (`host_composition` | `cross_language` | `cross_speaker`,
+never pooled), `donor_host_recall` beside every `gap`, and optional
+backward rows from `retention_curves` paired deltas. With
+`--parent-checkpoint`, forward rows carry `delta_vs_parent` and MEASURED
+requires a parent row (else `INCONCLUSIVE_FORWARD`); without a designated
+parent, forward rows are descriptive only — do not read them as transfer.
+`--donor-floor` tags `DONOR_NOT_ACQUIRED` (gap interpretation forbidden).
+`--anchor-scores` emits a matched-trait Pareto summary over the trait
+intersection across compared checkpoints (min/median Δ, worst backward,
+twin-damaged cells) — deliberately **no scalar anchor score** (unmatched
+subsets, collinear hosts and small-n make one unsafe; Neon Q3).
+
+**Usage.** `transfer_matrix.py ATLAS.jsonl [--parent-checkpoint L] \
+[--donor-floor F] [--retention R.json] --out M.jsonl [--anchor-scores A.json]`.
+
+**Limits.** Sparse calibrated cross-host cells today: most summaries are
+small-n and labelled as such. Axes are descriptive keys, not causal channels.
+
+**Tests.** `tests/test_transfer_matrix.py`. **Place:** donor/anchor choice for
+future acquisitions, retrospective over §13 atlases.
+
+## 15. `acquisition_cost.py` — acquisition cost profiler — Stable
+
+**Problem.** `retention_curves` checks gates per checkpoint and profiles
+estimate exposure, but nothing joined quality/retention/caps to *cost*, or
+named the first checkpoint that is actually usable — minimum PER is not it.
+
+**How.** One arm's checkpoint series (JSONL: `arm,checkpoint,step,
+unique_donor_minutes,exposure_rows,gpu_seconds`, optional `unique_donor_rows,
+eval_gpu_s,budget_minutes,strategy,queue_id`, retention pointers) joined to
+`retention_curves` reports; gates evaluated **only** through
+`retention_curves.evaluate_gates` with the same gates-file format. Two
+milestones, never conflated: `first_candidate_step` (screening knee:
+acquisition PASS + zero FAIL, INCONCLUSIVE tagged
+`underpowered_screening_panel`, explicitly not a pass) and
+`first_promotion_pass_step` (all gates PASS, zero INCONCLUSIVE), plus the
+contiguous `promotion_pass_window`, `donor_passes =
+exposure_rows/unique_donor_rows` (the memorisation axis: B1 4k ≈ 22 passes),
+cumulative train+eval GPU-seconds, marginals between adjacent checkpoints.
+Physical units only; no currency conversion.
+
+**Usage.** `acquisition_cost.py --series S.jsonl --retention R.json(u) \
+--gates G.json --out C.json [--md C.md]` (exit 0 = promotion pass exists).
+
+**Limits.** Queue-derived durations are wall-clock, not metered GPU-seconds
+(series `gpu_seconds` wins when present). Missing report/cell ⇒ INCONCLUSIVE
+⇒ blocks promotion (fail-closed).
+
+**Tests.** `tests/test_acquisition_cost.py` (B1-shaped: candidate @100,
+promotion @500, FAIL again @4k). **Place:** titration readouts (§22-style
+arms) — "cheapest checkpoint that passes", with the screening/promotion
+split kept honest.
+
+## 16. `exposure_replay.py` — offline exposure auditor — Stable
+
+**Problem.** `dataset_profile` exposure is *expected* (uniform-token formula);
+`exposure_audit2` audits static manifests. What a finished run actually
+sampled per segment was unrecorded — and offline RNG replay cannot recover it
+honestly (fragile to code/resume/cropping drift; Neon Q5).
+
+**How.** Imports `exposure_audit2` counting by path (encoder segments, every
+phone field; its spelling table is now modifier-driven from
+`upbn.phonetics_v2` equivalence classes, pharyngealisation behaviour
+unchanged). From trainer `--config` + donor/replay manifests it computes
+EXPECTED draws (`round(batch×share)` donor rows/step à la `acquire3`), and
+BOUNDS labelled `epoch_bounds_from_checkpoint_state` from an extracted
+sampler state (`passes`/`pos`: each eligible row drawn k..k+1 times).
+REALISED values are emitted **only** from a validated counter dump
+(`upb-exposure-realised-segments/1` / `-rows/1`; anything else refused) —
+the word never appears otherwise. Row dumps yield ESS `(Σc)²/Σc²` + repeat
+histogram. Cropping uncertainty flagged when config carries
+`max_seconds`/`prompt_seconds`.
+
+**Usage.** `exposure_replay.py --config CONFIG.json --donor NAME=F \
+[--replay NAME=F] [--sampler-state S.json] [--realised R.json] --out O.json`.
+Sampler-state extraction one-liner (worker, checkpoint `acq_sampler`) is in
+the docstring.
+
+**Limits.** Bounds are subset-extremes (the sampler `order` list is not
+trusted offline: pool-index identity unverifiable). Contrast pool is modelled
+from config markers, flagged as such. Future trainer counters
+(`row_draw_counts`, opt-in flag) are specified in
+`reviews/20261215_infra/NEON_INFRA_RECONCILIATION_20261215.md`, not built.
+
+**Tests.** `tests/test_exposure_replay.py`, `tests/test_exposure_audit2.py`.
+**Place:** holdout/exposure receipts for every acquisition arm, beside §2.
+
+## 17. `challenge_generator.py` — phonetic challenge panels — Experimental
+
+**Problem.** Twin/combo panels existed as one-off builders with hardcoded
+pharyngealisation; there was no general, reliability-labelled panel source.
+
+**How.** From manifest(s) (encoder-segment IPA via `upbn.phonetics_v2`):
+`minimal_pairs` (real rows differing in exactly one segment),
+`unseen_combos` (`--holdout-combo BASE|MODIFIER` absent from an exclusion
+manifest — fail-closed exit 3 if present there), `prompt_pairs`
+(contrast row × donor/parent/unseen-speaker prompt pools; unseen speakers
+disjoint from contrast speakers, fail-closed; prompt fields per
+`build_prompt_variants.py`/`select_prompt` conventions), and `synthetic_ipa`
+(Experimental: substitution/graft/phonotactic-OOD/stress-insertion strings,
+written to a **separate** file labelled `SYNTHETIC_IPA_DIAGNOSTIC_ONLY`,
+scoreable only where a calibrated evaluator exists for the stratum).
+Every row carries `stratum`, `reliability`, length bucket, stress stratum;
+deterministic seeded sampling; refuses overwrite.
+
+**Usage.** `challenge_generator.py MANIFEST.jsonl --mode minimal_pairs \
+--out P.jsonl [--exclude-manifest M] [--holdout-combo t|pharyngealized] \
+[--prompt-pool donor=F parent=F unseen=F] [--max-per-stratum N] [--report R.json]`.
+
+**Limits.** REAL_ROW rows are real audio+IPA selected by rule (ground-truth
+adjacent); synthetic rows have no audio claim. Prompt donor cleanliness is
+not verified (no audio read; flagged in report).
+
+**Tests.** `tests/test_challenge_generator.py`. **Place:** eval panels for
+§13 cells and the Gate-0/B1 contrast batteries; prompt_pairs feeds the
+voice-invariance protocol (designed, generation rides the queue).
+
+## 18. `eos_temporal_stress.py` — EOS/temporal failure protocol — Experimental
+
+**Problem.** EOS failures were read per-receipt from cap counts and traces;
+categories (premature vs missing stop, truncation, repetition) were conflated
+— in particular cap+tail-deletions is budget truncation, *not* premature stop.
+
+**How.** Classifies per item from existing `recognition.json` artifacts only
+(no audio, no model): `cap_hit`, `premature_stop` (non-cap + deletions
+dominate — needs an edits decomposition), `budget_truncation_suspect`
+(cap + deletions dominate), `missing_stop` (cap + not deletions-dominate),
+`truncation` (recognised-length deficit, needs hyp fields), `repetition`
+(excess over reference repeats when `ref` tokens exist, absolute fallback
+labelled), `duration_drift` (needs reference frames). `silent_tail` /
+`spoken_tail` **always ABSTAIN** here (audio measures live in STIT
+`speech_bounds`/`ctc_tail`). Aggregation over decided items only; optional
+`--compare A=B` restricts to common `(language,filename,seed)` keys via
+`paired_recognition.items_of` (no paired statistics reimplemented).
+
+**Usage.** `eos_temporal_stress.py REC.json(u) [--compare NAME=A:B] \
+[--reference-frames F] --out O.json`.
+
+**Limits.** Current in-repo scorers emit no edits decomposition and usually
+no hyp tokens: most temporal categories abstain on today's readouts. That is
+the honest output, not a gap to paper over. Generic measures stay in STIT.
+
+**Tests.** `tests/test_eos_temporal_stress.py`. **Place:** §23 CFG/EOS battery
+readouts beside `eos_offline_roc.py` (§7) and `cfg_tomography.py` (§8).
+
+## 19. `artifact_index.py` — evaluation artifact index — Stable
+
+**Problem.** Run provenance/metrics were scattered over per-arm directories;
+rescoring, comparisons and listening packs each re-derived paths ad hoc.
+
+**How.** Read-only walk of caller-given roots: run dirs (`gen_*` ∪
+recognition parents), recognition files (status, valid languages, conditions,
+n_items, streamed sha256 always), provenance direct-children (allowlist
+captured verbatim, missing→null), checkpoints (stat always; sha256 only with
+`--hash-checkpoints`, streamed). Runs are classified
+`standard|intervened` mirroring `intervene.standard_readout_guard` marker
+names (the index records; the guard raises) with a `quarantined` subset flag,
+plus `recognition.complete`/`source_hashes.sha256` presence. Optional
+`--queue` joins entry status/`gpu_h`/expected artifacts. Deterministic
+sorted JSONL, byte-identical reruns, no audio ever read, no timestamps.
+
+**Usage.** `artifact_index.py ROOT(u) [--queue Q.json] [--hash-checkpoints] \
+--out INDEX.jsonl [--summary S.json]`.
+
+**Limits.** Index records what files declare; it validates nothing (scoring
+validity is `paired_recognition`/`retention_curves` + status fields).
+Provenance keys not in the allowlist are inventoried (`present_keys`) but not
+captured — extend `--provenance-keys` deliberately.
+
+**Tests.** `tests/test_artifact_index.py`. **Place:** rescoring and
+listening-pack assembly (§11) without GPU regeneration; feeds §§13–15.
+
+## 20. `activation_analysis.py` — saved-activation geometry — Diagnostic-only
+
+**Problem.** Probe P2 (encoder output retains the base after modifier
+projection) localises collapse downstream, but the available similarity
+tools were weight-space (§5) or single-condition.
+
+**How.** Pure numpy over saved captures (`.npz`, token-aligned matrices):
+centred linear CKA (seeded token bootstrap), orthogonal Procrustes residual
+(scale penalised by default), per-token cosine summaries; unmatched/skipped
+arrays are reported, never dropped; differing token hashes refuse metrics.
+`--contrast A_HOST A_MOD B_HOST B_MOD` computes tokenwise
+Δ = host+mod − host alignment between captures (Procrustes on Δ matrices,
+mean-Δ cosine with gauge caveat, Δ norm ratio) — the measurement that
+discriminates "modifier direction preserved" from "rotated onto the base
+axis" where global CKA (>0.99 possible) cannot.
+
+**Usage.** `activation_analysis.py A.npz B.npz --out O.json [--boot 200] \
+[--contrast KH KMH KB KMB] [--tokens-equal]`.
+
+**Limits.** Geometry ≠ causation: informative PCs dominate global metrics;
+token bootstrap treats correlated in-utterance tokens as independent
+(descriptive CIs). Causal localisation is the preregistered GPU diagnostic
+(backbone layer × flow-timestep probes, cross-attention routing audit,
+backbone patching beyond `intervene.py`'s encoder hooks) — designed in
+`reviews/20261215_infra/`, not implemented or queued here.
+
+**Tests.** `tests/test_activation_analysis.py`. **Place:** P2 follow-up
+mechanism work beside §§5, 8, 9; diagnostic only, never a gate.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
@@ -615,7 +881,10 @@ Run tests by file (`docs/testing.md`, never bare pytest on dev):
 python3 -m pytest -q tests/test_phonetic_coverage.py tests/test_dataset_profile.py \
   tests/test_dataset_selection.py tests/test_dataset_registry.py tests/test_weight_delta.py \
   tests/test_retention_curves.py tests/test_eos_offline_roc.py tests/test_cfg_tomography.py \
-  tests/test_split_loss_eval.py tests/test_stage0_audio.py tests/test_nc1_paired_recognition.py
+  tests/test_split_loss_eval.py tests/test_stage0_audio.py tests/test_nc1_paired_recognition.py \
+  tests/test_capability_atlas.py tests/test_transfer_matrix.py tests/test_acquisition_cost.py \
+  tests/test_exposure_replay.py tests/test_exposure_audit2.py tests/test_challenge_generator.py \
+  tests/test_eos_temporal_stress.py tests/test_artifact_index.py tests/test_activation_analysis.py
 ```
 
 **Conventions.** Docstring-first (contract, formulas, deviations, unverified list

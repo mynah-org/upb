@@ -96,6 +96,43 @@ def test_a_decomposed_orthographic_letter_is_one_equivalent_and_no_corpus_is_not
     assert ea.audit({}, ["zˤ"])["complete"] is False
 
 
+def test_pharyngealisation_spellings_are_byte_identical_after_generalisation():
+    # the regression oracle: canonical ˤ keeps MARKS + sequence, nothing added by the general path
+    assert ea.spellings("zˤ") == {
+        "zˁ": "zˤ spelled with reversed glottal stop modifier",
+        "zˠ": "zˤ spelled with velarised",
+        "z̴": "zˤ spelled with tilde overlay",
+        "ẓ": "zˤ spelled with dot below",
+        "z̙": "zˤ spelled with retracted tongue root",
+        "zʕ": "zˤ spelled as the sequence zʕ",
+    }
+    assert ea.spellings("sˤ")["sʕ"] == "sˤ spelled as the sequence sʕ"
+
+
+def test_velarised_spelling_from_the_v2_equivalence_class_counts_as_exposure():
+    # v2: ˠ (spacing) and U+0334 (combining) are both "velarized" -- t + U+0334 exposes tˠ
+    sp = ea.spellings("tˠ")
+    assert list(sp) == ["t\u0334"]
+    assert "velarized" in sp["t\u0334"]
+    r = one([{"ipa": "a t\u0334 a"}], segs=("tˠ",))
+    assert r["hits"]["tˠ"] == 1 and r["rows_with_a_hit"] == 1
+    # and the other direction: the class is symmetric
+    assert list(ea.spellings("t\u0334")) == ["tˠ"]
+
+
+def test_other_v2_equivalence_classes_and_the_documented_empty_case():
+    # syllabic: U+0329 ~ U+030D in COMBINING
+    assert list(ea.spellings("a\u0329")) == ["a\u030d"]
+    # breathy: ʱ ~ U+0324
+    assert list(ea.spellings("bʱ")) == ["b\u0324"]
+    # devoiced: U+0325 ~ U+030A
+    assert list(ea.spellings("z\u0325")) == ["z\u030a"]
+    # modifiers with a single glyph in v2 declare no equivalent: {} (documented limitation)
+    assert ea.spellings("tʰ") == {}          # aspirated: spacing only
+    assert ea.spellings("a\u0303") == {}     # nasalized: combining only (prefix ᵑ excluded: position differs)
+    assert ea.spellings("z") == {}           # unmarked segment: its own key only
+
+
 def test_cli_refuses_repeated_or_malformed_corpora_and_an_unknown_kept_name(tmp_path):
     m = tmp_path / "m.jsonl"; m.write_text('{"ipa": "a"}\n', encoding="utf-8")
     assert ea.main(["zˤ", str(tmp_path / "o1.json"), f"a={m}", f"a={m}"]) == 2
