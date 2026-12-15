@@ -29,23 +29,31 @@ The optional evaluation workflow uses [STIT (Speech Training Integrity Toolkit)]
 for model-independent speech integrity checks, regression diagnostics and evaluator calibration. STIT is not a
 runtime dependency of UPB.
 
-## Current UPB-native preview (recommended starting point)
+## G1.1 — official UPB-native release on `main` (recommended starting point)
+
+G1.1 is the current reference release of the UPB-native line and lives at the root of this repository's `main`
+branch. It is a **frontend consolidation, not a retraining**: the weights are the verified A0/A1 exports first
+published in `v0.2.0-preview.2-rev3` (identical hashes, see `RELEASE.json`/`SHA256SUMS`); what G1.1 adds is the
+declared per-language frontend — MIT rule tables for `sw/xh/yo` (in `frontend/`), explicit historical eSpeak-ng
+routes for `cs/en/hi/it` — with its derivation and serving evidence. Status remains *research preview*.
 
 | release | use | link |
 |---|---|---|
-| `v0.2.0-preview.2-rev3` / **A0** | **recommended** conservative preview/default (ordinary no-boundary contract) | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3) |
-| `v0.2.0-preview.2-rev3` / **A1** | experimental typed-boundary research variant (requires complete typed boundary sidecars; fails closed without them) | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3/variants/a1) |
+| **G1.1 / A0** (this folder, `main`) | **recommended** conservative preview/default (ordinary no-boundary contract) | files at repository root |
+| **G1.1 / A1** (`variants/a1`, `main`) | experimental typed-boundary research variant (requires complete typed boundary sidecars; fails closed without them) | [`variants/a1`](https://huggingface.co/gabrione/pocket-tts-upb/tree/main/variants/a1) |
+| `v0.2.0-preview.2-rev3` | previous official UPB-native release (same A0/A1 weights), immutable tag | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3) |
 | `v0.2.0-preview.1` / **G1-original** | immutable reference anchor (W2-HYBRID step 8,000), unchanged | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.1/v0.2.0-preview.1) |
 | `v0.2.0-preview.1-repro.1` | G1 reproducibility companion (metadata/hashes; historical reconstruction limits stated there) | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.1-repro.1/reproducibility/v0.2.0-preview.1-repro.1) |
+| `v0.1.0` | historical generation-0 release (Mixed23 encoders), immutable tag | [files](https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.1.0) |
 
 ```bash
-hf download gabrione/pocket-tts-upb --revision v0.2.0-preview.2-rev3 \
-  --include 'v0.2.0-preview.2-rev3/**' --local-dir ./upb-hf
-python inference/upb_tts.py --release ./upb-hf/v0.2.0-preview.2-rev3 \
+hf download gabrione/pocket-tts-upb --revision main --local-dir ./upb-g11
+python ./upb-g11/inference/upb_tts.py --release ./upb-g11 \
   --foundation /path/to/english24l --device cpu \
   --ipa '...' --language it --voice /path/to/consented_voice.wav \
   --out ./upb-a0.wav --seed 11
-# A1 additionally requires --boundary-events JSON list and --boundary-known JSON list (one entry per IPA word).
+# A1: --release ./upb-g11/variants/a1 and additionally --boundary-events JSON list
+#     and --boundary-known JSON list (one entry per IPA word).
 ```
 
 Use only consented voice prompts. Dataset training rights are not blanket consent to clone corpus speakers.
@@ -57,18 +65,27 @@ pause-relocation test was negative for the tested form), reliable stopping, univ
 acquisition. A0 is recommended as the conservative preview on the simpler, no-boundary recipe; G1-original
 remains the immutable reference.
 
-### MIT frontend inference compatibility (diagnostic bundle, no retraining)
+### G1.1 frontend: MIT tables for sw/xh/yo, explicit historical routes for cs/en/hi/it
 
-The candidate MIT IPA tables for `sw/xh/yo` were evaluated **inference-only** against the published G1, A0 and
-A1 checkpoints: [bundle](https://huggingface.co/gabrione/pocket-tts-upb/tree/main/mit-inference-compat-20261215)
-(sidecar derivation report, unsafe-row audit, panel receipt and strict-IPA serving records; no audio or voice
-prompts redistributed). Current-table route counts over the 11,412-row pool: 3,681
-`CANDIDATE_RULE_EXECUTION_CLEAN`, 23 transform-non-identity, 381 unsafe (quarantined), 2 word-alignment failures
-(quarantined), 7,325 historical-route rows for cs/en/hi/it. Serving passed with zero unknown symbols
-(G1/A0 32/32 renders, A1 12/12). These rows are **not** MIT-verified training labels: table lineage verification
-is still open, and frame-count agreement does not establish acoustic equivalence. If matched adjudication
-confirms equivalence, the MIT tables are the preferred frontend for future derivations on independence and
-maintainability grounds; no silent fallback to another frontend is used anywhere.
+The `frontend/` folder at the root of this repository ships the G1.1 per-language frontend declaration: MIT
+rule tables (`sw.csv`, `sw.rewrites.json`, `xh.csv`, `yo.csv`, `yo.pre.json`) for Swahili, Xhosa and Yoruba,
+and the explicit historical eSpeak-ng routes for Czech, English, Hindi and Italian (no MIT tables exist for
+those languages; no eSpeak code or data is redistributed — inference input here is IPA, see `frontend/PROVENANCE.md`).
+There is no silent fallback between routes.
+
+Lineage (coordinator-verified 2026-12-15, receipt in `frontend/PROVENANCE.md`): the tables originate from this
+project's G2P v2 work — Yoruba is an independent clean-room pack (integrated 2026-12-04, per-rule sources
+documented), Swahili/Xhosa were written for this repository with review fixes; all are licensed MIT like the
+repository. File hashes are pinned in the derivation report and match the repository copies byte-for-byte, and
+the 11,412-row sidecar derivation reproduced byte-identically in two independent builds.
+
+Route counts over the G1 pool with these tables: 3,681 candidate-clean, 23 transform-non-identity, 381 unsafe
+and 2 word-alignment failures (**quarantined** — never silently repaired or dropped into training), 7,325
+historical-route rows for cs/en/hi/it. Strict-IPA serving of the admitted panel passed on G1 (16/16), A0 (16/16)
+and A1 (12/12) with zero unknown symbols. Frame-count agreement is a serving observation only: it does not
+establish acoustic equivalence, and no prosodic improvement is claimed for the frontend change. The weights are
+unchanged from `v0.2.0-preview.2-rev3`; acoustic/phonetic adjudication of the remaining rows is ongoing
+research, and future training candidates will start from this G1.1 base.
 
 ### Sources, licences and reproducibility (current line)
 
