@@ -1,0 +1,11 @@
+[
+  {
+    "id": "SA-R0R2-SMOKE-FR-FX3B",
+    "status": "PENDING",
+    "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen $HOME/upb-runtime/exp/nc1/R0R2-FX3B-SMOKE.result.json R0R2-FX3B-SMOKE-EMA $HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_000500.pt fr_fx3b $HOME/upb-runtime/exp/nc1/FX3b-EMA/gen_fr4000/eval_manifest.jsonl e58f996",
+    "result_file": "$HOME/upb-runtime/exp/nc1/R0R2-FX3B-SMOKE.result.json",
+    "pass_statuses": ["COMPLETE"],
+    "timeout_s": 7200,
+    "gpu_h": 0.3
+  }
+]
