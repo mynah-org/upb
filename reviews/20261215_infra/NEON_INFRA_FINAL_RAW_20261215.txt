@@ -1,0 +1,73 @@
+I can see the `END OF INPUT` marker and both inlined files (file count: 2 — `docs/RESEARCH_TOOLS.md` and `experiments/prosody/capability_atlas.py`).
+
+**Scope & evidence basis (facts vs. unverified):**
+- **Directly verified from source:** `experiments/prosody/capability_atlas.py` (full source inlined) and `docs/RESEARCH_TOOLS.md` §§1–20.
+- **Formulation-only (unverified against code):** Tools 2–8 (`transfer_matrix.py`, `acquisition_cost.py`, `exposure_replay.py`, `challenge_generator.py`, `eos_temporal_stress.py`, `artifact_index.py`, `activation_analysis.py`) are checked strictly from their documented contracts in `docs/RESEARCH_TOOLS.md` and the prompt summary; code conformance for those 7 tools is not verified here.
+
+---
+
+### Specific Questions (a)–(d)
+
+**(a) Transfer without parent still `MEASURED`-labelled?**
+- **Yes — `BLOCKING` quotability defect.** In §14 / summary #2, omitting `--parent-checkpoint` leaves forward rows carrying `evidence_grade: "MEASURED"` (from the atlas) alongside `transfer_axis` and `gap`, relying only on prose ("descriptive only — do not read them as transfer"). Any table builder, script, or reader filtering `MEASURED` rows in a `transfer_matrix` output can quote a single-checkpoint level (which could be 100% pre-existing parent skill) as *measured transfer*.
+- **Fix:** Separate `atlas_evidence_grade` from `transfer_grade` (or downgrade the emitted row grade to `DESCRIPTIVE_NO_PARENT` / `INCONCLUSIVE_NO_PARENT` whenever `--parent-checkpoint` is unset). Fail-closed lives in the output schema, not only in docs.
+
+**(b) Does `first_candidate_step` ("acquisition PASS + no FAIL") risk being quoted as a pass?**
+- **Yes — `NEW-PROBLEM` on missing-gate conflation (beyond mere naming risk).**
+  1. In §6 + §15, `retention_curves.evaluate_gates` maps **both** genuine CI-straddling on small panels **and** missing reports/cells/uncalibrated languages/unknown gate keys to `INCONCLUSIVE` (not `FAIL`). Under "acquisition PASS + zero FAIL", a checkpoint whose retention or cap evaluation was never run (or failed to parse/match) still qualifies for `first_candidate_step` — and its missing-data `INCONCLUSIVE`s are mislabelled `underpowered_screening_panel`.
+  2. Even with complete inputs, tagging `first_candidate_step` as screening is defensible *only* if (i) every non-acquisition gate was actually evaluated (no missing-input/schema `INCONCLUSIVE`s; only CI-straddle `INCONCLUSIVE`s allowed) and (ii) missing-data `INCONCLUSIVE`s are tagged distinctly rather than `underpowered_screening_panel`.
+
+**(c) Can symbolic coverage masquerade as competence in the atlas grade semantics?**
+- **Direct coverage → competence leak: No.** Verified in `capability_atlas.py`: `grade_cell()` never inspects `symbolic_coverage` or `exposure`, and coverage/exposure-only universe rows are hardcoded to `evidence_grade = "NO_EVIDENCE"` with null recall/FA.
+- **Two subtler leaks found in `capability_atlas.py` source (`NEW-PROBLEM`):**
+  1. **Non-joint hits reaching `MEASURED`:** `normalize_cell()` accepts `judged_positive` (`judged_positive_identity_rule`) and opaque `target_hit` (`target_hit_as_supplied`), and `grade_cell()` grades them `MEASURED` whenever `calibrated=True` and twin counts pass. This diverges from the summary ("joint `marked_and_identity` only") and lets identity-only or unverified hit definitions mix silently with `marked_and_identity_joint` in any consumer filtering `evidence_grade == "MEASURED"` (including `transfer_matrix.py`).
+  2. **Unscoped `dataset_profile` exposure bleeding across languages and checkpoints:** `profile_exposure_entries()` emits unscoped entries (`checkpoint=None, language=None, host=None`), which `exposure_lookup()` matches to *every* row with that segment. Thus a held-out language cell or an untrained parent checkpoint cell gets `exposure_present: true` and a non-zero `exposure_count` (distinguished only by `exposure_scope: "segment_only"`), letting donor-pool exposure masquerade as target-language or parent exposure if a reader quotes `exposure_count`/`exposure_present`.
+- **Minor label tension (`ACCEPTED-WITH-LABEL`):** Routing `calibrated: None` to `INCONCLUSIVE_SAMPLE` is safely fail-closed (never `MEASURED`, and `grade_reasons` records `calibrated_missing_or_not_true`), though the grade name implies "collect more samples" rather than "calibrate instrument".
+
+**(d) Single most important residual gap for cheap incremental acquisition after these eight:**
+- **Calibrated, trait-general measurement frontends (joint `marked_and_identity` + `twin_preserved` across new phonetic traits/hosts/languages, emitting token/speaker-level outputs for cluster-robust CIs and edits decompositions).**
+  Right now the accounting scaffolding (atlas, transfer matrix, cost curves, challenge panels, EOS stress) is built ahead of the instruments that feed it: without calibrated probes beyond pharyngealisation, the atlas is mostly `NO_EVIDENCE`, transfer matrices are empty/small-n, challenge panels are unscoreable, and cost curves can only track coarse language PER rather than cheap trait acquisition or cross-host transfer. *(Tight #2: trainer-side realised post-crop exposure counters in `acquire3` so sample-efficiency curves reflect seen tokens rather than pre-crop expected/epoch bounds.)*
+
+---
+
+### Per-Tool Check
+
+1. **Atlas (`capability_atlas.py`, §13) — `PROBLEM`**
+   - **`NEW-PROBLEM` (code-verified):** (i) `judged_positive` and opaque `target_hit_as_supplied` can reach `MEASURED` alongside `marked_and_identity_joint`, risking silent metric mixing downstream; (ii) unscoped `dataset_profile` exposure entries attach `exposure_present: true` and donor `exposure_count` onto held-out language and parent checkpoint rows (only soft-guarded by `exposure_scope: "segment_only"`).
+   - **`ACCEPTED-WITH-LABEL`:** iid Wilson CIs understate uncertainty under speaker/utterance clustering (`--min-speakers 0` default); `--twin-preserved-min None` default; `MEASURED` is an evidence grade, not a capability verdict; `calibrated: None` → `INCONCLUSIVE_SAMPLE` (with explicit reason code).
+
+2. **Transfer (`transfer_matrix.py`, §14) — `PROBLEM`**
+   - **`BLOCKING`:** Without `--parent-checkpoint`, forward rows keep `MEASURED` from the atlas in output while relying on docs to say "descriptive only", invalidating any quote that treats `MEASURED` rows from a transfer matrix as measured transfer.
+   - **`NEW-PROBLEM` (moderate):** `--donor-floor` defaults to unset, leaving AGENTS rule 3 (`gap ≈ 0` via failed donor acquisition) unguarded by default; at minimum emit an explicit `donor_floor_applied: null` flag per row/summary so untagged rows cannot be read as floor-cleared. Also ensure `transfer_matrix` does not mix differing `target_hit_definition` rows from the atlas.
+   - **`ACCEPTED-WITH-LABEL`:** Sparse calibrated cells / small-n; axes descriptive, not causal; no scalar anchor score.
+
+3. **Cost (`acquisition_cost.py`, §15) — `PROBLEM`**
+   - **`NEW-PROBLEM`:** `first_candidate_step` ("acquisition PASS + zero FAIL") admits checkpoints whose retention/cap gates are `INCONCLUSIVE` due to *missing reports/cells/uncalibrated floors*, and mislabels those as `underpowered_screening_panel`. This invalidates quoting `first_candidate_step` as a screened candidate when retention was never measured.
+   - **`ACCEPTED-WITH-LABEL`:** Queue durations are wall-clock (not metered GPU-seconds); `donor_passes` is a pool-mean ratio (`exposure_rows / unique_donor_rows`) that hides skew/cropping until paired with realised ESS.
+
+4. **Exposure (`exposure_replay.py`, §16) — `OK`**
+   - **`ACCEPTED-WITH-LABEL`:** No trainer counter dumps exist yet (so `REALISED` is currently unused, never fabricated); RNG replay properly rejected; cropping uncertainty flagged when `max_seconds`/`prompt_seconds` are set (note: strong positional bias of a rare segment can still push true post-crop exposure below `k..k+1` epoch bounds, which the flag covers honestly).
+
+5. **Challenge (`challenge_generator.py`, §17) — `OK`**
+   - **`ACCEPTED-WITH-LABEL`:** Clean real-row vs. quarantined `SYNTHETIC_IPA_DIAGNOSTIC_ONLY` separation; fail-closed holdout exclusion and unseen-speaker disjointness; prompt audio cleanliness unverified and flagged; scoreability gated on a calibrated evaluator.
+
+6. **EOS stress (`eos_temporal_stress.py`, §18) — `OK`**
+   - **`ACCEPTED-WITH-LABEL`:** Correctly separates `premature_stop` from `budget_truncation_suspect`; honestly abstains without edits decomposition / hyp tokens and defers `silent_tail`/`spoken_tail` to STIT. *(Operational check once partial scorers land: ensure decided-only aggregates always emit `n_decided / n_total` and abstention rate beside rates to prevent selection-bias quoting.)*
+
+7. **Artifact index (`artifact_index.py`, §19) — `OK`**
+   - **`ACCEPTED-WITH-LABEL`:** Deterministic read-only provenance inventory mirroring `standard_readout_guard` markers; explicitly records declared metadata/presence without claiming validation (stale/tampered marker verification stays with scoring/readout validators).
+
+8. **Activation (`activation_analysis.py`, §20) — `OK`**
+   - **`ACCEPTED-WITH-LABEL`:** Diagnostic-only; contrast-Δ Procrustes is much better than global CKA; mean-Δ cosine gauge caveat and iid token-bootstrap caveat are honestly stated; causal localisation properly deferred to a preregistered GPU diagnostic. *(Minor note: Procrustes on `Δ` alone tests preservation of the modifier-shift subspace up to rotation, not whether `Δ` rotated onto the `host` base subspace — testing that requires the within-checkpoint angle/projection between `Δ` and `host`.)*
+
+---
+
+### Per-Tool Verdict Lines
+1. `capability_atlas.py`: **PROBLEM** (`NEW-PROBLEM` — non-joint `judged_positive`/`target_hit_as_supplied` can reach `MEASURED`, and unscoped `dataset_profile` exposure bleeds onto held-out languages/parent checkpoints; clustering/defaults are `ACCEPTED-WITH-LABEL`).
+2. `transfer_matrix.py`: **PROBLEM** (`BLOCKING` — no-parent forward rows keep `MEASURED` grade in output; unset `--donor-floor` default is `NEW-PROBLEM`; sparsity/Pareto are `ACCEPTED-WITH-LABEL`).
+3. `acquisition_cost.py`: **PROBLEM** (`NEW-PROBLEM` — missing/unrun retention or cap gates map to `INCONCLUSIVE` and can qualify for `first_candidate_step` mislabelled `underpowered_screening_panel`; wall-clock/pool-mean `donor_passes` are `ACCEPTED-WITH-LABEL`).
+4. `exposure_replay.py`: **OK** (`ACCEPTED-WITH-LABEL` — expected/epoch-bounds honesty and cropping flag hold; trainer counters unbuilt).
+5. `challenge_generator.py`: **OK** (`ACCEPTED-WITH-LABEL` — real-row and partitioned synthetic contracts are sound; audio QC/evaluator calibration limits stated).
+6. `eos_temporal_stress.py`: **OK** (`ACCEPTED-WITH-LABEL` — cap/premature split and abstentions are honest; keep `n_decided/n_total` beside rates once scorers emit partial decompositions).
+7. `artifact_index.py`: **OK** (`ACCEPTED-WITH-LABEL` — declared-provenance inventory with explicit non-validation boundary).
+8. `activation_analysis.py`: **OK** (`ACCEPTED-WITH-LABEL` — diagnostic-only contrast-Δ geometry with gauge/bootstrap/causal limits stated).

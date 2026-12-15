@@ -126,6 +126,52 @@ def test_first_pass_is_first_all_gates_checkpoint_not_min_per(tmp_path):
     assert rep["cost_to_first_pass"]["cumulative_eval_gpu_seconds"] == 180.0
 
 
+def test_candidate_identified_under_retention_arm_remap(tmp_path):
+    # Regression (e2e-found): series arm "K1" with retention_arm "CTRL" in the
+    # reports and gates -- acquisition identification must follow the effective
+    # (report) arm, else first_candidate is null despite a screening pass.
+    r100 = _report(tmp_path, "r100.json", fr_mean=-0.20, fr_ci=(-0.22, -0.18),
+                   macro_mean=0.002, macro_ci=(-0.01, 0.020))
+    r500 = _report(tmp_path, "r500.json", fr_mean=-0.25, fr_ci=(-0.27, -0.23),
+                   macro_mean=0.001, macro_ci=(-0.01, 0.010))
+    rows = [
+        {"arm": "K1", "checkpoint": "k100.pt", "step": 100, "gpu_seconds": 100.0,
+         "retention": r100, "retention_arm": "CTRL"},
+        {"arm": "K1", "checkpoint": "k500.pt", "step": 500, "gpu_seconds": 400.0,
+         "retention": r500, "retention_arm": "CTRL"},
+    ]
+    code, rep, _ = _run(tmp_path, rows, extra_args=["--arm", "K1"])
+    assert code == 0
+    assert rep["first_candidate_step"] == 100
+    assert rep["first_candidate"]["screening_tag"] == "underpowered_screening_panel"
+    assert rep["first_promotion_pass_step"] == 500
+
+
+def test_candidate_blocked_by_missing_evaluation_not_straddle(tmp_path):
+    # Regression (Neon final forms): retention never evaluated (no aggregate
+    # in the report) must NOT qualify as a screening candidate, and must not
+    # be labelled underpowered_screening_panel.
+    doc = {"schema": "upb-retention-curves/1",
+           "parent": {"name": "W2", "status": "OK", "calibrated_languages": ["fr"]},
+           "calibrated_languages": ["fr"],
+           "arms": {"CTRL": {"status": "OK", "path": "synthetic",
+                             "languages": {"fr": {"corpus_per": 0.10,
+                                                  "paired": _paired(-0.25, -0.27, -0.23)}},
+                             "all": None}},
+           "gates": [], "gates_summary": {"verdict": "NOT_EVALUATED"}}
+    rp = tmp_path / "r100.json"
+    rp.write_text(json.dumps(doc))
+    rows = [{"arm": "CTRL", "checkpoint": "c100.pt", "step": 100, "gpu_seconds": 100.0,
+             "retention": str(rp)}]
+    code, rep, _ = _run(tmp_path, rows)
+    assert code == 1
+    assert rep["first_candidate"] is None
+    c0 = rep["checkpoints"][0]
+    assert c0["is_candidate"] is False and c0["screening_tag"] is None
+    assert "retention_macro:CTRL" in c0["inconclusive_missing_evaluation_gates"]
+    assert "never evaluated" in rep["first_candidate_reason"]
+
+
 def test_missing_retention_blocks_first_pass_fail_closed(tmp_path):
     r500 = _report(tmp_path, "r500.json", fr_mean=-0.25, fr_ci=(-0.27, -0.23),
                    macro_mean=0.001, macro_ci=(-0.01, 0.010))

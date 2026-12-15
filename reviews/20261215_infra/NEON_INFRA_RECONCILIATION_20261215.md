@@ -116,6 +116,36 @@ approval; implementation follows the patches below, verified by tests.
    cost profiler; cumulative-vs-root deltas join when a ≥3-hop chain is
    measured (retention reports are parent-relative today).
 
+## Final formulations check (2026-12-15 evening, `NEON_INFRA_FINAL_RAW_20261215.txt`)
+
+Neon re-checked the final documented formulations (atlas source inlined;
+tools 2–8 from their contracts). Five tools OK; three PROBLEM findings,
+all fixed before commit with regression tests (206 infra tests green):
+
+- **Transfer (BLOCKING)**: no-parent forward rows kept `MEASURED`.
+  Fixed in schema: `evidence_grade` vs `transfer_grade` split,
+  `DESCRIPTIVE_NO_PARENT` without `--parent-checkpoint`,
+  `donor_floor_applied` per row.
+- **Cost**: `first_candidate` admitted never-evaluated gates as screening
+  straddles. Fixed: missing-evaluation INCONCLUSIVEs disqualify the
+  candidate and are listed separately; only evaluated straddles earn the
+  `underpowered_screening_panel` tag.
+- **Atlas**: opaque `target_hit_as_supplied`/identity-rule hits could reach
+  `MEASURED`, and segment-only profile exposure attached scoped counts to
+  every language/checkpoint. Fixed: MEASURED requires a joint hit
+  definition (generic-schema contract or explicit joint); segment-only
+  exposure now records `exposure_segment_in_pool` with present=false,
+  count=null.
+
+Neon's most important residual gap (Qd): **calibrated, trait-general
+measurement frontends** — joint marked+identity probes with twin-preserved
+beyond pharyngealisation, emitting token/speaker-level rows (cluster-robust
+CIs, edit decompositions). The accounting now exists ahead of the
+instruments; building those probes is the next infrastructure step after
+the donor-share design (STATE next actions), paired with trainer-side
+realised counters. Minor activation note also adopted (mean-Δ-vs-host
+cosines in `contrast_alignment`).
+
 ## Not verified by this consultation
 
 Any GPU path (none built), STIT-side changes (none), trainer counters

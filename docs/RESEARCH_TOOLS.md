@@ -10,6 +10,22 @@ Labels: **Stable-in-UPB-use** (exercised in receipts / normal workflow),
 **Experimental** (pure core tested; GPU path smoke-validated only),
 **Diagnostic-only** (exploratory input to a judgement elsewhere, never a gate).
 
+**Concepts in 60 seconds** (for readers new to UPB). A *segment* is one encoder
+IPA unit; a *host* is a base segment and a *modifier* (e.g. pharyngealized ˤ)
+turns it into a marked segment (`t` → `tˤ`). The *twin* of a marked segment is
+its plain counterpart (`t`): acquiring a capability means producing the marked
+sound on demand **and** not producing it on the twin (recall + false alarm,
+always reported together). *Symbolic coverage* counts segments/combos present
+in training labels; *exposure* counts how often rows were actually drawn in
+training; *competence* is only ever measured by generating speech from a
+trained checkpoint and scoring it with a calibrated recogniser/probe.
+*PER* is phone error rate (lower is better); a generation stopped by the frame
+cap instead of the EOS (stop) head is a *cap*. A cell is *calibrated* for a
+language when the recogniser's error on real speech there is low enough for
+its verdicts to mean anything; uncalibrated cells are INCONCLUSIVE, never
+passes. STIT (pinned separately, see `docs/INDEX.md`) supplies the generic
+statistics (paired bootstrap core) — UPB tools never reimplement them.
+
 | Tool | Status | One line |
 |---|---|---|
 | `phonetic_coverage.py` | Stable | Inventory/hosts/combos of a pool; greedy gain of candidates over a base |
@@ -656,6 +672,13 @@ under speaker/utterance clustering (cluster bootstrap needs token-level rows;
 not fabricated). `MEASURED` is an evidence grade, not a capability verdict —
 verdicts stay with `verdicts.py`/`retention_curves.py`. Coverage never
 fabricates competence: segments with coverage but no cell read `NO_EVIDENCE`.
+Two schema guards (Neon final check): a cell reaches `MEASURED` only with a
+joint hit definition (`marked_and_identity_joint`, or the generic-schema
+contract; an explicit opaque `target_hit_as_supplied` or identity-rule hits
+cap at `INCONCLUSIVE_SAMPLE`), and segment-only exposure (e.g. a profile
+exposure block) records `exposure_segment_in_pool` with `exposure_present`
+false and count null — it never masquerades as scoped checkpoint/language
+exposure.
 
 **Tests.** `tests/test_capability_atlas.py`. **Example.** Kabyle-shaped smoke:
 16 rows (MEASURED=4, INCONCLUSIVE_SAMPLE=1, NO_EVIDENCE=11). Gap analysis +
@@ -671,10 +694,14 @@ voice/language independence (AGENTS rule 3).
 **How.** Pivots atlas rows into per-(stage, trait, recipient) rows with
 `transfer_axis` (`host_composition` | `cross_language` | `cross_speaker`,
 never pooled), `donor_host_recall` beside every `gap`, and optional
-backward rows from `retention_curves` paired deltas. With
-`--parent-checkpoint`, forward rows carry `delta_vs_parent` and MEASURED
-requires a parent row (else `INCONCLUSIVE_FORWARD`); without a designated
-parent, forward rows are descriptive only — do not read them as transfer.
+backward rows from `retention_curves` paired deltas. Output rows split
+`evidence_grade` (atlas) from `transfer_grade` (`grade` is its alias):
+with `--parent-checkpoint`, forward rows carry `delta_vs_parent` and
+MEASURED requires a parent row (else `INCONCLUSIVE_FORWARD`); without a
+designated parent they are emitted as `DESCRIPTIVE_NO_PARENT` — the schema
+itself refuses the transfer reading, not just the prose. Every row also
+carries `donor_floor_applied` (null when unset, so rows cannot be read as
+floor-cleared by default) and the atlas `target_hit_definition`.
 `--donor-floor` tags `DONOR_NOT_ACQUIRED` (gap interpretation forbidden).
 `--anchor-scores` emits a matched-trait Pareto summary over the trait
 intersection across compared checkpoints (min/median Δ, worst backward,
@@ -702,8 +729,10 @@ eval_gpu_s,budget_minutes,strategy,queue_id`, retention pointers) joined to
 `retention_curves` reports; gates evaluated **only** through
 `retention_curves.evaluate_gates` with the same gates-file format. Two
 milestones, never conflated: `first_candidate_step` (screening knee:
-acquisition PASS + zero FAIL, INCONCLUSIVE tagged
-`underpowered_screening_panel`, explicitly not a pass) and
+acquisition PASS + zero FAIL + no gate missing its evaluation — an
+INCONCLUSIVE from a never-run report/cell disqualifies and is listed under
+`inconclusive_missing_evaluation_gates`; only evaluated CI straddles earn
+the `underpowered_screening_panel` tag; explicitly not a pass) and
 `first_promotion_pass_step` (all gates PASS, zero INCONCLUSIVE), plus the
 contiguous `promotion_pass_window`, `donor_passes =
 exposure_rows/unique_donor_rows` (the memorisation axis: B1 4k ≈ 22 passes),
@@ -853,7 +882,8 @@ centred linear CKA (seeded token bootstrap), orthogonal Procrustes residual
 arrays are reported, never dropped; differing token hashes refuse metrics.
 `--contrast A_HOST A_MOD B_HOST B_MOD` computes tokenwise
 Δ = host+mod − host alignment between captures (Procrustes on Δ matrices,
-mean-Δ cosine with gauge caveat, Δ norm ratio) — the measurement that
+mean-Δ cosine with gauge caveat, Δ norm ratio, and within-capture
+mean-Δ-vs-host-mean cosines — whether Δ rotated onto the host subspace) — the measurement that
 discriminates "modifier direction preserved" from "rotated onto the base
 axis" where global CKA (>0.99 possible) cannot.
 
@@ -869,6 +899,88 @@ backbone patching beyond `intervene.py`'s encoder hooks) — designed in
 
 **Tests.** `tests/test_activation_analysis.py`. **Place:** P2 follow-up
 mechanism work beside §§5, 8, 9; diagnostic only, never a gate.
+
+**Status of the eight infrastructure tools (§§13–20).** Complete = the
+documented behaviour is implemented, pure-tested and smoke-run on real
+artifacts; Partial = a designed subset works and the rest abstains by design;
+Planned = specified here/receipts, deliberately not built yet.
+
+| Tool | Status | Planned (not built) |
+|---|---|---|
+| `capability_atlas.py` | Complete (pure) | speaker-cluster bootstrap CIs (needs token-level rows) |
+| `transfer_matrix.py` | Complete pivot, Experimental | anchor policy once ≥3–4 calibrated cross cells exist |
+| `acquisition_cost.py` | Complete | cumulative-vs-root deltas for multi-hop chains |
+| `exposure_replay.py` | Complete offline | trainer `row_draw_counts` (opt-in; preregistration + parity test + review first) |
+| `challenge_generator.py` | Complete incl. `prompt_pairs` | running prompt-pair panels through generation (own preregistration) |
+| `eos_temporal_stress.py` | Partial by design | decidable categories only until scorers emit edit decompositions |
+| `artifact_index.py` | Complete | — |
+| `activation_analysis.py` | Partial (pure Δ geometry) | backbone layer×timestep probes + patching (preregistered GPU diagnostic) |
+
+Design rationale, Neon High critique and reconciliation:
+`reviews/20261215_infra/GAP_ANALYSIS_20261215.md`,
+`NEON_INFRA_RECONCILIATION_20261215.md`.
+
+## 21. End-to-end: guiding one new capability acquisition
+
+A complete miniature of the intended workflow on synthetic fixtures (8 base
+rows en/it, 8 donor rows with `q` and pharyngealised hosts; every command
+below was executed, outputs quoted). The question: *does the donor add
+anything, what would we train on, what exposure would that buy, and how would
+we prove acquisition + transfer + cheapest passing checkpoint?*
+
+```bash
+# fixtures (python): base.jsonl, donor.jsonl, pool.jsonl (base+donor),
+# config.json {steps:500,batch_size:32,donor_share:0.5,contrast_batch:4,twin_weight:0,max_seconds:20},
+# cells.jsonl (parent W2 / child K1 probe cells incl. a zero-shot fr cell for q),
+# parent_fr.json / arm500_fr.json / arm4000_fr.json (30-item recognition readouts),
+# gates.json (acquisition fr point_max -0.18 ci_upper_max -0.15; cap delta <=1),
+# series.jsonl (K1 steps 500/4000 with retention_arm pointers),
+# exposure_scoped.json {"kind":"expected","entries":[{segment,count,language:"kab"}...]}
+```
+
+1. **Profile + coverage — what does the donor add?**
+   `dataset_profile.py donor.jsonl --base base.jsonl --exposure-steps 500 --batch-size 32 --donor-share 0.5`
+   → new segment `q`, new trait `pharyngealized`;
+   `phonetic_coverage.py --base base.jsonl --candidates donor.jsonl`
+   → gain **+1 base segment, +2 combos [(d,pharyngealized),(t,pharyngealized)], +2 hosts**.
+2. **Select — cheapest informative pool, with a composition holdout.**
+   `dataset_selection.py pool.jsonl --strategy coverage_greedy --budget-minutes 0.2`
+   → 6 rows incl. `kb7` (the `dˤ` donor row); adding
+   `--budget-minutes 0.35 --holdout-combo "t|pharyngealized"` → 7 rows and
+   **no `tˤ` row** (the held-out combo stays eval-only for a composition test).
+3. **Exposure audit — what would 500 steps actually sample?**
+   `exposure_replay.py --config config.json --donor kab=donor.jsonl`
+   → donor EXPECTED 8,000 draws (500 × 32 × 0.5); output contains no REALISED
+   label (no counter dump exists) and flags cropping uncertainty (`max_seconds`).
+4. **Retention curves — did a checkpoint pass, at what PER?**
+   `retention_curves.py retention.json --parent W2=parent_fr.json \
+     --arms K1_500=arm500_fr.json --arms K1_4000=arm4000_fr.json --gates gates.json`
+   → calibrated Δ −0.250 (500) / −0.210 (4000), gates PASS 4/4
+   (uniform synthetic edits ⇒ collapsed intervals; real panels do not).
+5. **Atlas — join coverage/exposure/competence per checkpoint.**
+   `capability_atlas.py --cells cells.jsonl --profile profile_donor.json \
+     --exposure exposure_scoped.json --checkpoint W2 --checkpoint K1`
+   → 28 rows: MEASURED=6 (incl. zero-shot `q` in fr for both checkpoints),
+   NO_EVIDENCE=22. Coverage alone never upgrades a row.
+6. **Transfer — is the fr `q` gain transfer or pretraining leakage?**
+   `transfer_matrix.py atlas.jsonl --parent-checkpoint W2 --donor-floor 0.5 \
+     --twin-fa-max 0.15 --retention retention.json --anchor-scores anchors.json`
+   → forward MEASURED on axis `cross_language`: K1 `q`@fr
+   **Δvs parent +0.364**, donor-host recall 0.515 (`DONOR_MEETS_FLOOR`),
+   gap +0.061 read beside the donor value; matched-trait Pareto
+   `matched_n=1` (no scalar anchor score).
+7. **Cost — cheapest checkpoint that passes everything.**
+   `acquisition_cost.py --series series.jsonl --retention retention.json --gates gates.json`
+   → first candidate = first promotion pass = **step 500** (300 train-s +
+   60 eval-s cumulative; donor_passes at 4000 = 8,000 because this fixture
+   donor has only 8 unique rows — a real 722-row pool at B1's batch 8 /
+   share 0.5 reads ≈22 passes at 4k steps, the memorisation regime of §9/§15).
+
+Reading the chain: steps 1–3 decide *whether and on what* to train before any
+GPU hour is spent; steps 4–7 prove (or refute) acquisition, transfer and the
+operating point afterwards, each tool abstaining loudly where its inputs run
+out. On real pools the same commands consume the worker receipts
+(`profile_*.json`, `b1_d1_*.json`, `recognition.json` trees — §19 indexes them).
 
 ## Developer guide
 

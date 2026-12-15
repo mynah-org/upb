@@ -83,7 +83,12 @@ def test_forward_decidable_when_not_in_exposure_join(tmp_path):
     fwd = find(matrix, trait="pharyngealized", kind="forward")
     assert len(fwd) == 1
     row = fwd[0]
-    assert row["grade"] == "MEASURED"
+    # No designated parent: descriptive only, never MEASURED transfer
+    # (Neon final-forms BLOCKING fix); the atlas grade travels separately.
+    assert row["grade"] == "DESCRIPTIVE_NO_PARENT"
+    assert row["transfer_grade"] == "DESCRIPTIVE_NO_PARENT"
+    assert row["evidence_grade"] == "MEASURED"
+    assert row["donor_floor_applied"] is None
     assert row["recall"] == 0.7 and row["false_alarm"] == 0.025
     assert row["donor_host_recall"] == 0.9 and row["donor_n"] == 1
     assert row["gap"] == pytest.approx(0.2)
@@ -92,7 +97,7 @@ def test_forward_decidable_when_not_in_exposure_join(tmp_path):
     assert row["delta_vs_parent"] is None and row["donor_status"] == "donor_floor_not_set"
     assert summary["omitted_in_exposure"] == 1  # the donor row itself is not transfer
     assert "counts_by_kind_grade" not in summary  # axes are never pooled in summaries
-    assert summary["counts_by_axis_kind_grade"]["cross_language"]["forward"]["MEASURED"] == 1
+    assert summary["counts_by_axis_kind_grade"]["cross_language"]["forward"]["DESCRIPTIVE_NO_PARENT"] == 1
 
 
 def test_unknown_exposure_kind_is_inconclusive_forward(tmp_path):
@@ -121,7 +126,8 @@ def test_scoped_exposure_language_novelty_and_in_exposure(tmp_path):
     fwd_row = atlas_row(exposure_present=True, exposure_languages=["kab"],
                         exposure_hosts=["t", "z"])
     matrix, _ = matrix_for(tmp_path, [fwd_row])
-    assert find(matrix, kind="forward")[0]["grade"] == "MEASURED"
+    fwd = find(matrix, kind="forward")[0]
+    assert fwd["grade"] == "DESCRIPTIVE_NO_PARENT" and fwd["evidence_grade"] == "MEASURED"
     # Same segment measured in kab (inside the exposed set) -> omitted, not forward.
     in_row = atlas_row(language="kab", exposure_present=True,
                        exposure_languages=["kab"], exposure_hosts=["t", "z"])
@@ -131,8 +137,13 @@ def test_scoped_exposure_language_novelty_and_in_exposure(tmp_path):
 
 
 def test_inconclusive_atlas_grade_stays_inconclusive(tmp_path):
-    matrix, _ = matrix_for(tmp_path, [atlas_row(evidence_grade="INCONCLUSIVE")])
-    assert find(matrix, kind="forward")[0]["grade"] == "INCONCLUSIVE"
+    row = atlas_row(evidence_grade="INCONCLUSIVE")
+    matrix, _ = matrix_for(tmp_path, [row])
+    fwd = find(matrix, kind="forward")[0]
+    # Without a designated parent the transfer grade is descriptive; the
+    # atlas inconclusive grade is preserved separately, never MEASURED.
+    assert fwd["grade"] == "DESCRIPTIVE_NO_PARENT"
+    assert fwd["evidence_grade"] == "INCONCLUSIVE"
 
 
 def test_no_evidence_rows_are_omitted_not_zero(tmp_path):
@@ -200,11 +211,12 @@ def test_parent_checkpoint_required_for_forward_measured(tmp_path):
     assert "parent_missing" in fwd_s["reasons"] and fwd_s["delta_vs_parent"] is None
     back = find(matrix, segment="k", kind="backward")
     assert back[0]["grade"] == "MEASURED" and back[0]["delta_vs_parent"] is None
-    # Without a designated parent, the old behaviour is unchanged.
+    # Without a designated parent: descriptive rows only (schema fail-closed).
     matrix2, _ = matrix_for(tmp_path, rows, name="atlas2.jsonl")
     s2 = [r for r in find(matrix2, segment="sˤ", kind="forward")
           if r["checkpoint"] == "ck1"][0]
-    assert s2["grade"] == "MEASURED" and s2["delta_vs_parent"] is None
+    assert s2["grade"] == "DESCRIPTIVE_NO_PARENT" and s2["delta_vs_parent"] is None
+    assert s2["evidence_grade"] == "MEASURED"
 
 
 def test_transfer_axes(tmp_path):
@@ -257,22 +269,27 @@ def test_pareto_matched_intersection_fallback_and_worst_backward(tmp_path):
                   trait=None, target_recall=0.9),                           # y: ck2 only, unmatched
     ]
     rows[4]["target_recall"] = 0.6
+    # Parent P rows make forward transfer MEASURED (delta basis, not recall
+    # fallback): t/fr recall 0.2, s/fr recall 0.1.
+    rows.append(atlas_row(checkpoint="P", target_recall=0.2))
+    rows.append(atlas_row(checkpoint="P", segment="sˤ", host="s", target_recall=0.1))
     loaded = tm.load_atlas(write_atlas(tmp_path, rows))
     retention = {"arms": {"ck1": {"status": "OK", "languages": {
         "kab": {"paired": {"mean_change": 0.02, "interval95": [0.0, 0.04],
                            "items_paired": 12}},
         "cs": {"paired": {"mean_change": -0.01, "interval95": [-0.03, 0.01],
                           "items_paired": 12}}}}}}
-    matrix, _ = tm.build_matrix(loaded, retention)
-    anchors = tm.anchor_scores(matrix, checkpoints=["ck1", "ck2"], twin_fa_max=0.15)
+    matrix, _ = tm.build_matrix(loaded, retention, parent_checkpoint="P")
+    anchors = tm.anchor_scores(matrix, checkpoints=["ck1", "ck2", "P"],
+                               parent_checkpoint="P", twin_fa_max=0.15)
     assert anchors["status"] == "COMPUTED"
     assert anchors["matched_traits"] == [{"trait": "pharyngealized",
                                           "trait_kind": "modifier"}]
     cell = _pareto(anchors, "ck1", "cross_language")
     assert cell["matched_n"] == 2
-    assert cell["min_delta_vs_parent"] == pytest.approx(0.5)
-    assert cell["median_delta_vs_parent"] == pytest.approx(0.6)
-    assert cell["delta_basis"] == "recall_fallback_labelled_not_delta"
+    assert cell["min_delta_vs_parent"] == pytest.approx(0.4)
+    assert cell["median_delta_vs_parent"] == pytest.approx(0.45)
+    assert cell["delta_basis"] == "delta_vs_parent"
     assert cell["twin_damaged_cells"] == 1
     assert cell["worst_backward_delta"] is None  # retention rows sit on host_composition
     host_cell = _pareto(anchors, "ck1", "host_composition")
@@ -280,7 +297,7 @@ def test_pareto_matched_intersection_fallback_and_worst_backward(tmp_path):
     assert host_cell["worst_backward_delta"] == pytest.approx(0.02)
     assert host_cell["twin_damaged_cells"] == 0
     ck2_cell = _pareto(anchors, "ck2", "cross_language")
-    assert ck2_cell["matched_n"] == 1 and ck2_cell["median_delta_vs_parent"] == pytest.approx(0.6)
+    assert ck2_cell["matched_n"] == 1 and ck2_cell["median_delta_vs_parent"] == pytest.approx(0.4)
     assert ck2_cell["worst_backward_delta"] is None
     blob = json.dumps(anchors, ensure_ascii=False)
     assert "mean_forward_recall" not in blob and "anchors" not in anchors
@@ -396,12 +413,13 @@ def test_cli_determinism_anchor_and_summary(tmp_path, capsys):
     summary = json.loads(blobs[0][2])
     assert "smaller donor-host gap caused by worse donor performance is not " \
            "independence" in summary["abuse_warning"]
-    assert summary["counts_by_axis_kind_grade"]["cross_language"]["forward"]["MEASURED"] == 1
-    assert summary["measured_forward_by_axis"]["cross_language"] == 1
+    # No --parent-checkpoint in this CLI run: forward is descriptive only and
+    # no anchor trait can match (schema fail-closed, Neon final forms).
+    assert summary["counts_by_axis_kind_grade"]["cross_language"]["forward"]["DESCRIPTIVE_NO_PARENT"] == 1
+    assert summary["measured_forward_by_axis"]["cross_language"] == 0
     anchors_doc = json.loads(blobs[0][1])
     assert anchors_doc["schema"] == "upb-transfer-anchor-scores/2"
-    assert anchors_doc["matched_traits"] == [{"trait": "pharyngealized",
-                                              "trait_kind": "modifier"}]
+    assert anchors_doc["matched_traits"] == []
     assert "mean_forward_recall" not in json.dumps(anchors_doc)
     err = capsys.readouterr().err
     assert "wrote " in err and "donor-host gap" in err
@@ -433,6 +451,8 @@ def test_integration_atlas_to_transfer(tmp_path):
              target_hit=36),
         cell(segment="tˤ", language="fr", host="t", modifier="pharyngealized",
              target_hit=28),
+        cell(checkpoint="P", segment="tˤ", language="fr", host="t",
+             modifier="pharyngealized", target_hit=8),
     ]
     cells_path = tmp_path / "cells.jsonl"
     cells_path.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in cells),
@@ -447,10 +467,12 @@ def test_integration_atlas_to_transfer(tmp_path):
                     "--out", str(atlas_path)]) == 0
 
     loaded = tm.load_atlas(atlas_path)
-    matrix, _summary = tm.build_matrix(loaded)
-    fwd = find(matrix, trait="pharyngealized", kind="forward")
+    matrix, _summary = tm.build_matrix(loaded, parent_checkpoint="P")
+    fwd = [r for r in find(matrix, trait="pharyngealized", kind="forward")
+           if r["checkpoint"] == "ck1"]
     assert len(fwd) == 1
     assert fwd[0]["segment"] == "tˤ" and fwd[0]["grade"] == "MEASURED"
+    assert fwd[0]["delta_vs_parent"] == pytest.approx(0.5)
     assert fwd[0]["donor_host_recall"] == pytest.approx(0.9)
     assert fwd[0]["gap"] == pytest.approx(0.2)
     assert fwd[0]["transfer_axis"] == "cross_language"

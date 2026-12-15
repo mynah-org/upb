@@ -744,14 +744,36 @@ def build_cost_report(*, rows, arm, gates_spec, pool, step_map, single_report, q
         donor_passes = (_round6(exposure_rows / unique_rows)
                         if exposure_rows is not None and unique_rows else None)
         # --- two milestones per checkpoint
-        acq_ids = acquisition_gate_ids(gates, details, arm, gates_spec)
+        # acquisition identification follows the EFFECTIVE arm (retention_arm
+        # when the series arm differs from the name inside the report);
+        # identifying against the series arm alone misses every gate.
+        effective_arm = str(row.get("retention_arm") or arm)
+        acq_ids = acquisition_gate_ids(gates, details, effective_arm, gates_spec)
         acquisition_gates = {g: gates[g] for g in acq_ids}
         inconclusive_ids = sorted(g for g, v in gates.items() if v == "INCONCLUSIVE")
         fail_ids = sorted(g for g, v in gates.items() if v == "FAIL")
         acq_all_pass = bool(acq_ids) and all(v == "PASS" for v in acquisition_gates.values())
-        is_candidate = bool(acq_all_pass and not fail_ids)
+        # Neon final-forms fix: an INCONCLUSIVE from a MISSING evaluation
+        # (arm/report/cell absent, no threshold) is not a CI straddle on a
+        # screening panel. retention_curves details carry the observed
+        # values: an evaluated gate has a detail with measured observed
+        # values; a missing-input gate has none. Only evaluated straddles
+        # may qualify a screening candidate.
+        details_by_id = {str(d.get("id")): d for d in (details or [])
+                         if isinstance(d, dict) and d.get("id") is not None}
+        def _evaluated(gid):
+            d = details_by_id.get(gid)
+            if d is None:
+                return False
+            observed = d.get("observed") or {}
+            if not any(v is not None for v in observed.values()):
+                return False
+            return "no threshold" not in str(d.get("detail") or "")
+        inconclusive_evaluated = [g for g in inconclusive_ids if _evaluated(g)]
+        inconclusive_missing = [g for g in inconclusive_ids if not _evaluated(g)]
+        is_candidate = bool(acq_all_pass and not fail_ids and not inconclusive_missing)
         screening_tag = ("underpowered_screening_panel"
-                         if is_candidate and inconclusive_ids else None)
+                         if is_candidate and inconclusive_evaluated else None)
         checkpoints.append({
             "step": row["step"],
             "checkpoint": row.get("checkpoint"),
@@ -774,6 +796,8 @@ def build_cost_report(*, rows, arm, gates_spec, pool, step_map, single_report, q
             "screening_tag": screening_tag,
             "acquisition_gates": acquisition_gates,
             "inconclusive_gates": inconclusive_ids,
+            "inconclusive_evaluated_gates": inconclusive_evaluated,
+            "inconclusive_missing_evaluation_gates": inconclusive_missing,
             "fail_gates": fail_ids,
             "calibrated_languages": calibrated,
             "retention_sources": sources,
@@ -848,9 +872,16 @@ def build_cost_report(*, rows, arm, gates_spec, pool, step_map, single_report, q
                            and all(v == "PASS" for v in c["acquisition_gates"].values())]
             if acq_passing:
                 c0 = acq_passing[0]
-                candidate_reason = (
-                    f"no screening candidate: step {c0['step']} passes all acquisition gates but is "
-                    f"blocked by FAIL gates {c0['fail_gates']}")
+                if c0["inconclusive_missing_evaluation_gates"]:
+                    candidate_reason = (
+                        f"no screening candidate: step {c0['step']} passes all acquisition gates but "
+                        f"gates {c0['inconclusive_missing_evaluation_gates']} were never evaluated "
+                        f"(missing report/cell/threshold) -- missing evaluation is not a "
+                        f"screening-panel straddle and qualifies nothing")
+                else:
+                    candidate_reason = (
+                        f"no screening candidate: step {c0['step']} passes all acquisition gates but is "
+                        f"blocked by FAIL gates {c0['fail_gates']}")
             else:
                 def acq_blocking(c):
                     return sorted(g for g, v in c["acquisition_gates"].items() if v != "PASS")

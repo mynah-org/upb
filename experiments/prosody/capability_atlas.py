@@ -420,6 +420,11 @@ def _as_calibrated(raw: dict[str, Any], where: str) -> bool | None:
 
 # --------------------------------------------------------------------- cell normalisation
 
+_HIT_DEFINITIONS = frozenset({
+    "marked_and_identity_joint", "generic_schema_joint",
+    "judged_positive_identity_rule", "target_hit_as_supplied"})
+
+
 def normalize_cell(raw: Any, where: str, *, source_kind: str = "generic",
                    adapter: bool = False) -> dict[str, Any]:
     """Validate one generic/adapter cell into a canonical internal dict."""
@@ -434,12 +439,24 @@ def normalize_cell(raw: Any, where: str, *, source_kind: str = "generic",
 
     hit_raw, hit_name = _pick(
         raw, ("target_hit", "n_target_hit", "marked_and_identity", "judged_positive"), where)
-    if hit_name == "marked_and_identity":
+    explicit_def = raw.get("target_hit_definition")
+    if explicit_def is not None:
+        if explicit_def not in _HIT_DEFINITIONS:
+            raise ValueError(f"{_ctx(where, 'target_hit_definition')}: unknown "
+                             f"definition {explicit_def!r}; known: {sorted(_HIT_DEFINITIONS)}")
+        if hit_name == "judged_positive" and explicit_def != "judged_positive_identity_rule":
+            raise ValueError(f"{_ctx(where, 'target_hit_definition')}: contradicts "
+                             "the judged_positive hit field")
+        hit_definition = explicit_def
+    elif hit_name == "marked_and_identity":
         hit_definition = "marked_and_identity_joint"
     elif hit_name == "judged_positive":
         hit_definition = "judged_positive_identity_rule"
     else:
-        hit_definition = "target_hit_as_supplied"
+        # Generic schema contract: target_hit IS the joint count. An explicit
+        # target_hit_definition="target_hit_as_supplied" declares an opaque
+        # definition instead and cannot reach MEASURED (grade_cell).
+        hit_definition = "generic_schema_joint"
     target_scored_raw, _ = _pick(raw, ("target_scored", "n_target_scored"), where)
     twin_scored_raw, _ = _pick(raw, ("twin_scored", "n_twin_scored"), where)
     twin_marked_raw, _ = _pick(raw, ("twin_marked", "n_twin_marked"), where)
@@ -1011,12 +1028,24 @@ def exposure_lookup(entries: list[dict[str, Any]], has_join: bool,
         scoped = [f for f in ("checkpoint", "language", "host", "modifier")
                   if best[f] is not None]
         scope = "+".join([*scoped, "segment"]) if scoped else "segment_only"
+        if scope == "segment_only":
+            # An unscoped (segment-only) count -- e.g. a dataset_profile
+            # exposure block -- proves the segment exists in SOME pool; it
+            # must not masquerade as this checkpoint/language/host exposure.
+            # present/count stay false/null for scoped readers; the pool
+            # presence is recorded separately as segment_in_pool.
+            return {"count": None, "kind": best["kind"], "present": False,
+                    "segment_in_pool": True,
+                    "scope": scope, "languages": languages, "hosts": hosts,
+                    "checkpoints": checkpoints}
         return {"count": best["count"], "kind": best["kind"], "present": True,
+                "segment_in_pool": True,
                 "scope": scope, "languages": languages, "hosts": hosts,
                 "checkpoints": checkpoints}
     return {"count": None,
             "kind": (joint_kind if has_join else None),
             "present": False if has_join else None,
+            "segment_in_pool": False,
             "scope": None, "languages": languages, "hosts": hosts,
             "checkpoints": checkpoints}
 
@@ -1027,6 +1056,8 @@ def grade_cell(cell: dict[str, Any], coverage_min_fraction: float,
                coverage_min_count: int, *, min_speakers: int = 0,
                twin_preserved_min: float | None = None) -> tuple[str, list[str]]:
     reasons: list[str] = []
+    if cell.get("hit_definition") not in ("marked_and_identity_joint", "generic_schema_joint"):
+        reasons.append("hit_definition_not_joint")
     if cell["calibrated"] is False:
         reasons.append("calibrated_explicitly_false")
     elif cell["calibrated"] is not True:
@@ -1136,9 +1167,11 @@ def build_atlas(cells: list[dict[str, Any]], *, coverage_index: dict[str, Any] |
             "donor_language": cell.get("donor_language"),
             "symbolic_coverage": symbolic_coverage(index, cell),
             "exposure": {"count": exposure["count"], "kind": exposure["kind"],
-                         "present": exposure["present"], "scope": exposure["scope"]},
+                         "present": exposure["present"], "scope": exposure["scope"],
+                         "segment_in_pool": exposure.get("segment_in_pool", False)},
             "exposure_count": exposure["count"], "exposure_kind": exposure["kind"],
             "exposure_present": exposure["present"], "exposure_scope": exposure["scope"],
+            "exposure_segment_in_pool": exposure.get("segment_in_pool", False),
             "exposure_languages": exposure["languages"],
             "exposure_hosts": exposure["hosts"],
             "exposure_checkpoints": exposure["checkpoints"],

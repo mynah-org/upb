@@ -1436,3 +1436,57 @@ at step 6 — while the 4,000-step entry keeps warmup 100), the exact
 CTRL-11 RAW@4k and PV4000 cap baselines recorded from Stage-1 receipts,
 and Neon validation of this completion (PASS-WITH-FIXES 2026-12-15, fixes
 applied in this amendment). No other B2 branch runs in parallel.
+
+## 25. Block B3-DONORSHARE: donor dose as the remaining exposure variable (DESIGN 2026-12-15, HELD — not launched; requires Neon validation of this section first)
+
+**Why this variable, why now.** B1 falsified replay composition; B2-B falsified
+cosine decay to 0.1 at 4,000 steps (§24.1, D2 readout
+`reviews/20261215_research/B2B_D2_READOUT_20261215.md`). Split-loss on both B1
+arms shows the surviving mechanism in loss space: at 500 steps
+`RETENTION_PRESERVED_ACQUISITION`, at 4,000 `DONOR_MEMORISATION` (train flow
+≈0.29→0.19 down, dev flow ≈0.29→0.34 up) with parent teacher-forced loss
+improving — i.e. the 722-row donor pool is memorised (≈22 donor passes at
+batch 8 / share 0.5 / 4,000 steps) while free-running retention degrades.
+Donor dose is the last untested exposure variable in the §24.1 named fallback.
+
+**Arm (single variable vs CTRL-11).** `B3-DONOR25-11`: byte-identical to
+CTRL-11 (parent, donor R3 722 rows, replay subset 3000 stratified, seed 11,
+batch 8, constant LR lr_min_ratio=1.0, 4,000 steps, saves 100/250/500/1k/2k/4k)
+except `--donor-share 0.25` (2 donor + 6 replay rows/step instead of 4+4).
+Stated confound, not hidden: replay draws per step rise by half, so the
+comparison is equal-steps (primary) and equal-donor-exposure (secondary:
+B3@4000 draws 8,000 donor rows = CTRL@2000's donor draws; the saved CTRL-11
+2k checkpoint exists on disk and its conditional evaluation below separates
+dose from step count). One seed first (adaptive, as B1/B2-B).
+
+**Evals (seed 11).** FR EMA 500/4k, PV EMA 500/4k (retention_curves vs W2 /
+W2-PV, §22.4 gates as amended, arm names B3PV500/B3PV4000/B3_500E/B3_4000E);
+direct paired B3−CTRL @4k FR EMA and PV4000 (decision statistics);
+within-arm FR 4k−500 EMA. RAW arms only if the EMA reading is partial.
+
+**D3 three-way rule** (mirrors §24.1 D2 thresholds):
+- *Implicated → seed-23 confirmation (within-arm gates only; no CTRL-23
+  exists):* FR 4k−500 EMA passes (point ≤+0.005, CI-upper ≤+0.015) AND direct
+  paired B3−CTRL @4k FR CI-upper <0 AND PV4000 macro point ≤+0.008 without
+  FAIL (vs-W2 INCONCLUSIVE acceptable only with direct paired PV4000 point
+  ≤−0.010 and CI-upper <0) AND @4k caps pass (FR Δ≤+1, PV calibrated Δ≤+2).
+- *Falsified at this dose → stop the exposure line:* FR 4k−500 degrades
+  (CI-lower >0 or point ≥+0.020) with B3−CTRL @4k CI crossing 0, OR PV4000
+  macro still FAILs (CI-lower >0, point >+0.015). Next variable is then
+  EOS-side (CFG Stage-2/3 line, §23) under its own design — not more dose
+  sweeping. If halving dose only delays the same curve, t*=500 stands as the
+  operating point and acquisition effort moves to data-side titration
+  (unique minutes × steps frontier, `acquisition_cost.py` grouping fields).
+- *Partial:* conditional CTRL-11@2k evaluation (FR EMA + PV EMA, checkpoint
+  on disk, ≈0.45 GPU-h) separates donor-dose from step-count: B3@4k ≈ CTRL@2k
+  (dose) vs B3@4k ≫ CTRL@2k at equal donor draws (steps/replay-driven).
+
+**Budget:** smoke 0.05 + train ≈1.3 + evals ≈1.0 ≈ **2.5 GPU-h** seed-11;
+hard ceiling for B3: **5.0 GPU-h** (covers conditional CTRL@2k + seed-23
+within-arm confirmation). Status: NON-PROMOTABLE diagnostics (FR donor only,
+as B2-B). **Launch requires:** this section committed (done at write), Neon
+validation of this design (PASS-WITH-FIXES or better, fixes applied here),
+config-parity preflight (smoke-vs-CTRL config diff = donor_share only;
+donor/replay manifest hashes identical to B1's), budget guard COMPLETE.
+No other training branch runs in parallel; CFG Stage-2 (§23, inference-only)
+may complete alongside since it trains nothing.

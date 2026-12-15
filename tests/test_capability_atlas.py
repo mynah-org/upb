@@ -312,11 +312,32 @@ def test_expected_exposure_never_relabelled_realised(tmp_path):
                                                               modifier=None)],
                     exposure={"kind": "expected", "counts": {"zˤ": 42.0}})
     z = row_for(rows, "zˤ")
-    assert z["exposure_kind"] == "expected" and z["exposure_present"] is True
-    assert z["exposure_count"] == 42.0
+    # segment-only (unscoped) counts prove pool presence, never scoped exposure:
+    # present/count stay false/null (Neon final-forms leak fix).
+    assert z["exposure_kind"] == "expected" and z["exposure_present"] is False
+    assert z["exposure_count"] is None and z["exposure_segment_in_pool"] is True
+    assert z["exposure_scope"] == "segment_only"
     assert z["exposure"]["kind"] == "expected"
     q = row_for(rows, "q")
     assert q["exposure_present"] is False and q["exposure_kind"] == "expected"
+
+
+def test_opaque_hit_definition_cannot_reach_measured(tmp_path):
+    # Regression (Neon final forms): an explicitly opaque target_hit definition
+    # must never grade MEASURED alongside joint counts.
+    rows, _ = build(tmp_path, [measured_cell(target_hit_definition="target_hit_as_supplied")])
+    row = row_for(rows, "zˤ")
+    assert row["evidence_grade"] == "INCONCLUSIVE_SAMPLE"
+    assert "hit_definition_not_joint" in row["grade_reasons"]
+
+
+def test_scoped_exposure_matches_language(tmp_path):
+    rows, _ = build(tmp_path, [measured_cell()],
+                    exposure={"kind": "expected", "entries": [
+                        {"segment": "zˤ", "count": 7, "language": "kab"}]})
+    row = row_for(rows, "zˤ")
+    assert row["exposure_present"] is True and row["exposure_count"] == 7
+    assert row["exposure_scope"] == "language+segment"
 
 
 def test_exposure_kind_is_mandatory_and_label_refusal(tmp_path):
@@ -339,7 +360,10 @@ def test_exposure_lookup_explicit_beats_profile_derived():
          "modifier": None, "count": 99.0, "kind": "realised", "priority": 1},
     ]
     got = ca.exposure_lookup(entries, True, "realised", "q", "ck1", "kab", None, None)
-    assert got["kind"] == "realised" and got["count"] == 99.0
+    # Priority still selects the explicit entry (kind realised), but both
+    # entries are segment-only, so no scoped count is exposed (leak fix).
+    assert got["kind"] == "realised" and got["count"] is None
+    assert got["present"] is False and got["segment_in_pool"] is True
 
 
 def test_scoped_exposure_entries(tmp_path):

@@ -407,8 +407,18 @@ def contrast_alignment(A_host, A_mod, B_host, B_mod, *, scale: bool = False) -> 
         mean_cos = max(-1.0, min(1.0, mean_cos))
     else:
         mean_cos = None
+    def _vs_host(delta_mean, host):
+        host_mean = host.mean(axis=0)
+        hn = math.sqrt(_frob_sq(host_mean))
+        dn = math.sqrt(_frob_sq(delta_mean))
+        if hn > 0.0 and dn > 0.0:
+            return max(-1.0, min(1.0, float(np.dot(delta_mean, host_mean)) / (dn * hn)))
+        return None
+
     return {"procrustes_residual": procrustes_residual(delta_a, delta_b, scale=scale),
             "procrustes_scale": bool(scale),
+            "mean_delta_vs_host_cosine_a": _vs_host(mean_a, ah),
+            "mean_delta_vs_host_cosine_b": _vs_host(mean_b, bh),
             "mean_delta_cosine": mean_cos,
             "mean_delta_norm_a": float(mean_norm_a),
             "mean_delta_norm_b": float(mean_norm_b),

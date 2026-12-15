@@ -120,11 +120,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   rescue 4k (FR 4k−500 EMA +0.0292/RAW +0.0329 both CI>0; B2B−CTRL EMA @4k CI crosses 0; PV4000 macro
   FAIL +0.0239). Seed-23 not run; CTRL@2k conditional not triggered (both falsified clauses fire).
   Split-loss CTRL chain mirrors BAL (500 preserved, 4k memorisation — arm-independent, exposure-driven).
-  **Next actions in order:** (1) CFG Stage-2 coupled arms QUEUED on dgx 19:24 UTC (FX3-500 @1.35/1.6,
-  FX3-4k @1.5 falsifier; GEN+SCORE each, §23 acceptance) → readout vs cfg=2 (caps ≤2/100, ΔPER CI-upper
-  ≤+0.015); decoupled arm BLOCKED exactly on: `cfg_tomography` pass set has no (1.5,2) pass — extension
-  + tests needed before queueing; (2) donor-share (0.25) titration PREREGISTRATION design (the §24.1 named
-  next variable; new section in SUPERVISED_TRACK + Neon validation before any launch); (3) scientific
+  **Next actions in order:** (1) CFG Stage-2 coupled arms READ OUT — all FAIL §23 acceptance
+  (`CFG_STAGE2_READOUT_20261215.md`): 1.35 caps 10 + ΔPER CI-upper +0.025; 1.60 caps 3 (PER passes);
+  FX3-4k@1.5 falsifier negative (ΔPER ns, caps 5). Stop coupled sweeps per §23. Remaining Stage-2 arm =
+  decoupled (1.5,2), BLOCKED exactly on: `cfg_tomography` pass set has no (1.5,2) pass — extension +
+  pure tests + symmetric deploy, then ONE queue entry (full panel) first; (2) donor-share titration
+  DESIGNED as §25 B3 (HELD): Neon validation of §25 required before any launch, then config-parity
+  preflight + guard; (3) scientific
   infrastructure shipped 2026-12-15 evening (`reviews/20261215_infra/`: capability atlas, transfer matrix,
   acquisition cost, exposure replay, challenge generator incl. prompt_pairs, EOS temporal stress, artifact
   index, activation Δ-analysis; deployed symmetric both workers, hashes verified; real smokes on dgx2:

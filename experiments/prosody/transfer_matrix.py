@@ -97,8 +97,13 @@ counted in the summary; they are never emitted as zero-recall rows):
    Grade of a decidable forward row: ``MEASURED`` iff the atlas row's
    ``evidence_grade`` is MEASURED, else ``INCONCLUSIVE``.
    ``INCONCLUSIVE_FORWARD`` takes precedence over the atlas grade.
-   Parent baseline (``--parent-checkpoint LABEL``; unset = no parent
-   requirement and ``delta_vs_parent`` null everywhere): when a label
+   Output rows split the two notions: ``evidence_grade`` is the atlas
+   grade, ``transfer_grade`` is this tool's grade, and ``grade`` is an
+   alias of ``transfer_grade``. Parent baseline
+   (``--parent-checkpoint LABEL``; unset = no parent designated and
+   ``delta_vs_parent`` null everywhere): without a designated parent a
+   decidable forward row is ``DESCRIPTIVE_NO_PARENT``, never MEASURED --
+   a single-checkpoint level may be pre-existing parent skill. When a label
    is given, a forward row's ``delta_vs_parent = recall - parent
    recall`` is computed from the parent checkpoint's atlas row for
    the same trait + recipient language + recipient host (a
@@ -185,7 +190,9 @@ Output matrix: JSONL rows (stdout, or ``--out FILE``), schema
 ``recall_ci95``, ``donor_host_recall``, ``donor_host_recalls``
 (sorted contributing donor recalls), ``donor_n``, ``donor_status``,
 ``gap``,
-``grade`` (``MEASURED|INCONCLUSIVE|INCONCLUSIVE_FORWARD``),
+``evidence_grade`` (atlas grade), ``transfer_grade`` and its alias
+``grade`` (``MEASURED|INCONCLUSIVE|INCONCLUSIVE_FORWARD|DESCRIPTIVE_NO_PARENT``),
+``donor_floor_applied``, ``target_hit_definition``,
 ``exposure_kind``, ``exposure_present``, ``paired_delta_per``,
 ``interval95``, ``items_paired``, ``corpus_per``,
 ``parent_corpus_per``, ``source`` (``atlas|retention_curves``),
@@ -392,6 +399,8 @@ def normalize_atlas_row(raw: Any, where: str) -> dict[str, Any]:
         "trait_kind": "modifier" if modifier is not None else "segment",
         "cell_kind": cell_kind.lower() if cell_kind else None,
         "grade": grade.upper() if grade else None,
+        "target_hit_definition": _opt_str(raw.get("target_hit_definition"),
+                                          "target_hit_definition", where),
         "recall": recall, "false_alarm": false_alarm,
         "recall_ci95": _interval(raw.get("target_recall_ci95", raw.get("interval95"))),
         "exposure_kind": exposure_kind, "exposure_present": present,
@@ -458,6 +467,10 @@ def retention_rows(data: Any, where: str = "<retention>",
                 "donor_status": ("donor_floor_not_set" if donor_floor is None
                                  else "donor_missing"),
                 "grade": "MEASURED" if measured else "INCONCLUSIVE",
+                "evidence_grade": None,
+                "transfer_grade": "MEASURED" if measured else "INCONCLUSIVE",
+                "donor_floor_applied": donor_floor,
+                "target_hit_definition": None,
                 "exposure_kind": None, "exposure_present": None,
                 "paired_delta_per": _round6(float(delta)) if _is_number(delta) else None,
                 "interval95": _interval(paired.get("interval95")) if paired else None,
@@ -622,6 +635,12 @@ def build_matrix(atlas_rows: list[dict[str, Any]],
                 reasons.append("parent_missing")
             if verdict == "undecidable" or parent_missing:
                 grade = "INCONCLUSIVE_FORWARD"
+            elif parent_checkpoint is None:
+                # No designated parent: a single-checkpoint level is NOT
+                # measured transfer (it may be pre-existing parent skill).
+                # Fail-closed lives in the schema, not only in prose.
+                grade = "DESCRIPTIVE_NO_PARENT"
+                reasons.append("parent_not_designated_descriptive_only")
             else:
                 grade = "MEASURED" if row["grade"] == "MEASURED" else "INCONCLUSIVE"
         matrix.append({
@@ -638,6 +657,9 @@ def build_matrix(atlas_rows: list[dict[str, Any]],
             "donor_host_recall": donor_mean,
             "donor_host_recalls": list(values), "donor_n": len(values),
             "donor_status": donor_status,
+            "donor_floor_applied": donor_floor,
+            "target_hit_definition": row.get("target_hit_definition"),
+            "evidence_grade": row["grade"], "transfer_grade": grade,
             "gap": gap, "grade": grade,
             "exposure_kind": row["exposure_kind"],
             "exposure_present": row["exposure_present"],
