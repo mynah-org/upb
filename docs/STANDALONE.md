@@ -26,11 +26,13 @@ python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json
 ```
 - Training: `standalone/run_train.sh RUN_DIR PARENT [acquire3 options]` (same contract as the campaign's launcher:
   admitted replay pool, donor receipt, source hashes; records the commit).
-- Generation with the pinned evaluator: `standalone/run_generate.sh OUT CHECKPOINT PANEL CFG`. It rebuilds the
-  campaign's evaluator bundle out of git history (evaluator of commit `0e369e6`, sha256 `e1108354…`, beside the
-  `upbn` package of `UPB_EVAL_UPBN_REV`, default `16ceef2` = the encoder every R9 / R10 checkpoint records). For a
-  checkpoint trained from this checkout set `UPB_EVAL_UPBN_REV` to the training commit. The evaluator's own contract
-  check decides; it refused both wrong pairings during validation.
+- Generation with the pinned evaluator: `standalone/run_generate.sh OUT CHECKPOINT PANEL CFG`. It materialises an
+  atomic, hash-checked evaluator bundle from git history (evaluator commit `0e369e6`, sha256 `e1108354…`, beside the
+  `upbn` package of `UPB_EVAL_UPBN_REV`, default `e58f996` = the encoder source recorded by the historical R9/R10
+  checkpoints). For a checkpoint trained from another revision set `UPB_EVAL_UPBN_REV` to that training commit. A
+  non-default evaluator additionally requires `UPB_EVAL_NATIVE_SHA256`; the evaluator's contract check remains the
+  final authority. Set `UPB_GENERATE_LANGUAGES` explicitly for a panel's language; the default is the historical
+  `kab` compatibility value. Bundle completion and every deployed executable hash are recorded before generation.
 - An entry is a JSON object with `id`, `command`, `result_file`, `pass_statuses`, `timeout_s`, `depends`; the command
   must write a result file with a `status`. Pattern: `standalone/validation/make_entries.py` and `run.sh`.
 - Bounded retention: a smoke or validation directory is cleaned with `standalone/validation/cleanup.py DIR OUT.json`
@@ -80,8 +82,9 @@ the launchers: "Execution contract" below); what is still open is listed at the 
   of THIS machine, the peer's lane snapshot and the peer's standalone queue fetched at that moment, and the owner's
   authorisation file; its command-line ceiling is 0, so without that file nothing runs. The ceiling and the last
   reading are in `STATE.md` ("Trainer, gates, budget"); read the live figure on a worker with
-  `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json` (the environment file must be
-  sourced first: without it the tool stops on a missing variable).
+  `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 -` (the environment file must be sourced first:
+  without it the tool stops on a missing variable). `-` is a read-only diagnostic output; launcher records still use
+  an atomic JSON file under the run's guard directory.
 - **Ledger gate**: a training of more than 10 steps (a fixed cap, not read from the environment) needs `UPB_GATE_STAGE`
   (the stage it is for) and `UPB_GATE_RESULT`, the output of
   `experiments/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
