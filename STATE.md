@@ -16,7 +16,9 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   `cleanenv.matched` and the rev3 release staging tree (dgx only) — deploy there before assigning any task that
   needs them. `preserve_score.sh`, `paired_recognition.py` (HEAD `d34bebee…`), A1-check and queue-add scripts
   are mirrored with equal SHA on both workers.
-- **Budget live at takeover:** 116.79 GPU-h used, 63.21 remaining (hard cap 180). R0 accounting has two records:
+- **Budget live at takeover:** 116.79 GPU-h used under the then-180 cap; the owner-authorised +200 phase
+  envelope was then recorded in both workers' guard files (ceiling 380, soft checkpoint 180, backups kept):
+  guard-confirmed 116.935 used / 263.065 remaining, identical on both workers. See "Budget rule" below. R0 accounting has two records:
   entry-realised 4.2 GPU-h across both queues vs the declared charge 4.8 + R0R5 1.8 = 6.6/7.0; the parent
   baseline below (+0.6) was ordered by the owner's P3 completion instruction. No further R0 GPU spend without
   re-reading the guard. Global ceiling unchanged; no new training authorised.
@@ -28,9 +30,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   exposure degrades. Parent retention still pending (below).
 - **Parent baseline running (R0P7, dgx):** first attempt R0P6 failed closed on encoder contract — W2-HYBRID was
   trained under `16ceef2` (source `6e078808…`), FX/K0 continuations under `e58f996` (`e01aa348…`): encoder pin
-  is per-checkpoint. R0P7 re-queued with `16ceef2`: `SA-R0P7-DGX-FR-W2-8000` RUNNING at takeover + dependent
-  SCORE, then KAB pair. RAW state verified present in checkpoints (`model` + `ema` keys, mmap check on
-  FX3-500): RAW cells are feasible later, not queued yet. K0X@4000 blocker resolved on paper: use the frozen
+  is per-checkpoint. R0P7 re-queued with `16ceef2` (FR gen started 13:31 UTC on dgx): `SA-R0P7-DGX-FR-W2-8000`
+  + dependent SCORE, then the KAB pair. RAW state verified present in checkpoints (`model` + `ema` keys, mmap
+  check on FX3-500); the parent RAW French cell is queued on dgx2 in parallel (`SA-R0P7-DGX2-FR-W2RAW-8000`,
+  peer checkpoint, hash `0eedf70c…`, deployed scripts verified identical to HEAD on both workers).
+  **Retention readout (PROVISIONAL, receipt `R0_PARENT_RETENTION_20261215.md`):** parent FR PER 0.351 vs FX3
+  500/2k/4k 0.104/0.109/0.144 (paired Δ500−parent −0.247, CI [−0.262,−0.232]); parent RAW FR 0.368, cap 6/100;
+  Kabyle parent q 0.121 [0.029,0.242] / k-FA 0.024 vs K0L/K0Lb q 0.576 / FA 0.000–0.024 (33 q / 41 k tokens).
+  Queue SCORE entries for R0P7 did not execute (dependency BLOCKED / worker exception); scoring was completed
+  manually with the same validated wrappers — no generation repeated. K0X@4000 blocker resolved on paper: use the frozen
   Kabyle panel manifest (K0L = K0Lb, SHA `2b27382d…`) instead of historical K0X manifests; queue only after
   parent readout + budget decision.
 - **MIT discrepancy closed:** 612 unsafe was the v45a derivation (old Yoruba table, R3 audit 05:51); 381 unsafe
@@ -39,14 +47,19 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   2 alignment / 7,325 no-table. `table_lineage_verified: false` in the v2 REPORT — rows stay
   `CANDIDATE_RULE_EXECUTION_CLEAN`, not MIT-verified. Receipt:
   `reviews/20261215_research/MIT_COUNT_RECONCILIATION_20261215.md`.
-- **A1 MIT serving PASS:** 12/12 strict-IPA renders (6 MIT rows × HIST/MIT), 0 unknown, 0 cap, 4/6 frame-equal;
-  G1/A0 earlier 32/32, 12/12. Owner listening suggests equivalence — hypothesis, not measurement; clicks are
-  invisible to the CTC recogniser, so Xhosa needs acoustic checks. Bundle prepared and checksum-verified at
-  `releases/mit-inference-compat-20261215/` (SHA256SUMS generated last, `shasum -c` OK), **upload blocked**:
-  local `hf` token role is `read` (403 on preupload). Owner action: provide a write token / `hf auth login`
-  with write role, then upload the bundle folder to `mit-inference-compat-20261215/` and the prepared main
-  README draft (`reviews/20261215_research/HF_MAIN_README_DRAFT_20261215.md`), then verify remote hashes.
-  Published releases untouched; nothing re-uploaded.
+- **A1 MIT serving PASS + G1.1 PUBLISHED on HF `main` (2026-12-15):** A1 12/12 strict-IPA renders (6 MIT
+  rows × HIST/MIT), 0 unknown, 0 cap, 4/6 frame-equal; G1/A0 earlier 32/32, 12/12. Owner listening suggests
+  equivalence — hypothesis, not measurement; clicks are invisible to the CTC recogniser, so Xhosa needs
+  acoustic checks. Per owner consolidation instruction, the separate evidence bundle was superseded by the
+  official **G1.1 release at the root of HF `main`**: rev3 A0/A1 weights unchanged (hashes identical), MIT
+  tables `sw/xh/yo` in `frontend/` with lineage receipt (origin MIT/clean-room + repo-written, hashes pinned,
+  two-build byte-identical derivation — `table_lineage_verified` resolved by coordinator verification, acoustic
+  validation still open and stated), explicit eSpeak routes for cs/en/hi/it, updated main README (two distinct
+  lines, direct tag links, sources/licences/limits), `SHA256SUMS` generated last over the final tree (26 files,
+  remote hash `b84ad7fe…` verified identical post-upload; tags `v0.1.0`/`v0.2.0-preview.1`/`rev3` untouched).
+  Upload ran from dgx with the write token injected from `~/.hf_token.rw` (path/procedure in `AGENTS.md`;
+  value never copied). The earlier `releases/mit-inference-compat-20261215/` evidence folder in git is retained
+  as the pre-consolidation receipt set.
 - **STIT inventory done at the pin (`8b9631f…`):** loudness/level, silence bounds, EOS, ASR/IPA, identity
   calibration, paired stats, QC and scan already exist (`audio.level_stats`, `acoustic`, `prompt_quality`,
   `speech_bounds`, `eos_margin`, `recognition`, `identity.calibrate`). Gaps: no speaker-embedding evaluator;
@@ -55,10 +68,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Owner hypotheses recorded (unverified):** Swahili possible initial-segment error; Xhosa possibly missing
   clicks; Italian prosody improvement; EOS mechanisms. None is a diagnosis; each needs its discriminating check
   (acoustic inspection / calibrated cells) before any claim.
-- **Next actions in order:** (1) R0P7 parent FR/KAB readouts + paired retention vs FX/K0L (worker CPU);
-  (2) HF upload when write token exists; (3) Probe P2 + identity-calib rescoring on dgx2 CPU (pin panel/
-  checkpoints first); (4) Tamil B11 stratification; (5) R49 E1 fix (teacher forcing + cond/uncond EOS) as a
-  bounded code ticket; (6) Neon once, on the assembled parent+Gate-2 bundle. No training without separate GO.
+- **Next actions in order:** (1) Neon T1-design consultation on the assembled parent bundle (launched at
+  takeover; prompt+answer+reconciliation under `reviews/20261215_research/` when returned) → one pre-registered
+  training block inside the 380 envelope, or an explicit stop; (2) Probe P2 + identity-calib rescoring on dgx2
+  CPU (pin panel/checkpoints first); (3) Tamil B11 stratification; (4) R49 E1 fix (teacher forcing + cond/uncond
+  EOS + seed 47; minimal design already written by subagent review) as a bounded code ticket; (5) RAW
+  continuation discriminator cells only as designed by (1). No training without its GO + Neon validation.
+  Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
+  revisions unrecovered — labelled gaps); FR/KAB/TA continuation pools have no upstream dataset receipt yet —
+  required before any new training pool becomes authoritative (`AGENTS.md`, dataset section).
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
@@ -473,14 +491,18 @@ Cold-start test, phase 2 (a fresh read-only agent on an export of this repositor
 — its first fix is this table; its other four are in checklist H.
 
 
-## Budget rule (owner's decision of 13 December; supersedes the 140-hour ceiling wherever it is written below)
-- **Hard cap 180 GPU-hours, cumulative, everything already consumed included**: enforced by the budget guard through
-  `~/fable-upb-staging/regression/upb_native_r9/audit/budget_ceiling.json` on each worker (`ceiling_h: 180`).
-- **Soft cap 140**: the guard does NOT enforce it (it knows one ceiling). Rule for the coordinator: before queueing,
-  compute consumed + committed (below); a block that would take the total above 140 is admitted only as a use of the
-  **scientific reserve** — a follow-up motivated by a result, an independent confirmation, a discriminating
-  ablation or a promising new hypothesis — and its pre-registration says so in one sentence ("reserve: …"), with
-  the review and the gates unchanged. The reserve is a maximum, not a target: no experiment is added to use it.
+## Budget rule (owner's decisions of 13 and 15 December; supersedes every earlier ceiling wherever written below)
+- **Hard cap 380 GPU-hours, cumulative, everything already consumed included**: 180 original (13 December) +
+  200 additional authorised 2026-12-15 for the new research phase. Enforced by the budget guard through
+  `~/fable-upb-staging/regression/upb_native_r9/audit/budget_ceiling.json` on each worker (`ceiling_h: 380`,
+  updated symmetrically at takeover with `.bak-20261215T1345xxZ` backups; prior accounting preserved —
+  116.935 GPU-h used at the update, guard-confirmed identical on both workers).
+- **Soft checkpoint 180** (the former hard cap; `soft_cap_h: 180` in the guard): the guard does NOT enforce it.
+  Rule for the coordinator: before queueing, compute consumed + committed (below) and report both; a block that
+  would take the total above 180 is admitted only under the new-phase envelope — pre-registration states
+  "reserve: …" in one sentence (result-motivated follow-up, independent confirmation, discriminating ablation
+  or promising new hypothesis) and training additionally requires Neon High scientific validation. The envelope
+  is a maximum, not a target: no experiment is added to use it, and publications/uploads remain owner-GO.
 - **Report both numbers every time**: CONSUMED = `standalone/budget.py 0 OUT.json` on a worker (`used_h`);
   COMMITTED = the sum of `UPB_STAGE_ESTIMATE_H` over the PENDING and RUNNING entries of both standalone queues
   (an upper bound: generations have taken a third to a half of their estimates, trainings about their estimate):

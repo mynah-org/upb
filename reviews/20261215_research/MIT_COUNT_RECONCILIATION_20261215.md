@@ -49,3 +49,39 @@ derived later (09:31) with the clean-room Yoruba v2 table.
   not diagnoses): Swahili initial segment, missing Xhosa clicks (note: the
   CTC recogniser inventory cannot emit clicks, so PER readouts are blind
   there — acoustic inspection required).
+
+## Lineage addendum — coordinator verification for G1.1 (2026-12-15)
+
+`table_lineage_verified: false` in the derivation REPORT is the compare
+script's internal flag (it does not itself verify lineage). The coordinator
+verification for the G1.1 release, from repository records only:
+
+- **Origin:** G2P tables v2 provenance (`g2p/v2/PROVENANCE.md`, snapshot in
+  `reviews/20261205_overnight/evidence/workerB/g2p_microtrain/code-g2p-3cab5b8/`):
+  yo is an independent clean-room pack integrated 2026-12-04 from public
+  spelling conventions (per-rule sources in `packs/yo/PROVENANCE.md`,
+  licence stated there: MIT, original work, no third-party table used);
+  sw/xh are "written for this repository + review fixes", structurally
+  validated and phonologically reviewed. The v2 README states the tables
+  are licensed MIT like the repository. Third-party label sets were used
+  only to measure, never copied into the tables.
+- **Commit:** the table files entered this repository in commit `6f0e8569`
+  as the `code-g2p-3cab5b8` evidence snapshot; byte-identical copies are
+  also in the derivation tool tree. No table file changed after that commit
+  (hashes below match in all three locations).
+- **Hash:** `sw.csv 1db853aa…7307`, `sw.rewrites.json 4fac5a66…228a`,
+  `xh.csv ad106235…bd579`, `yo.csv 54611ac8…6791bf`, `yo.pre.json
+  c434e708…c0c4` — identical in repo evidence, deployed tool tree, and
+  REPORT_v2 `tool_files_sha256`.
+- **Reproducibility:** two independent derivations of sidecar-v2 (dgx
+  09:31 and dgx2 rerun 14:45 with HEAD compare script `95633515…`, HEAD
+  `upbn` schema/phonetics `da6406bb…`/`de73c8d7…`, same pool/source/table
+  hashes) are byte-identical: sidecar `cd14ecae…`, REPORT `e8495a15…`.
+- **Licence compatibility for the G1.1 declaration:** tables MIT (above);
+  weights CC BY 4.0; foundation Kyutai CC BY 4.0; training corpora
+  FLEURS CC BY 4.0 / Common Voice CC0 / MLS CC BY 4.0 (attribution in
+  release catalogues); code MIT. The cs/en/hi/it routes remain the declared
+  historical eSpeak-ng routes: no eSpeak code or data is redistributed in
+  the release (inference input is IPA; users supply their own frontend for
+  those languages), and no silent fallback exists. Acoustic validation of
+  the tables remains open (serving PASS only) and is stated as such.

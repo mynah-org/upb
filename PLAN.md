@@ -8,7 +8,9 @@ repeated here, so that they cannot drift). The plan of 12 December is kept in `d
 
 Rules that every step below obeys: a block is pre-registered and reviewed before it is queued; a result is read only
 from entries the execution audit says are VERIFIED; a failed gate is never weakened (a re-based criterion is a
-second, labelled verdict); budget — hard cap 180 GPU-hours, soft cap 140 (`STATE.md`, "Budget rule"); G1 is an
+second, labelled verdict); budget — hard cap 380 GPU-hours cumulative (180 original + 200 authorised
+2026-12-15 for the new research phase; soft checkpoint 180; training requires pre-registration and Neon High
+validation, publications remain owner-GO) (`STATE.md`, "Budget rule"); G1 is an
 immutable anchor; nothing is uploaded without the owner's approval.
 
 **Permanent Dataset Reproducibility Contract and release requirement (owner, 2026-12-14).** The binding schema,
