@@ -113,6 +113,29 @@ negative; training rights are not assumed to include redistribution or speaker v
 unrebuildable subsets are preserved and labelled, never silently reconstructed. Keep `G1-original`, `G1-recovered`
 and `G1-enhanced` separate; provenance recovery never edits the original pool.
 
+## Dataset selection, licences and audio quality (binding)
+
+- **Public, licence-clean sources first:** use publicly retrievable datasets whose licences are compatible with
+  the intended commercial use of the resulting models. For every language, pool and training run, record in the
+  dataset receipt: dataset name, original URL, revision/version, licence, split, selection rules and every
+  transformation needed to reproduce the work. A source whose revision or licence cannot be stated is labelled
+  with that exact gap — never silently upgraded.
+- **Selection by phonetic capacity, not volume:** pools are chosen for phonetic features, contrasts, feature
+  combinations, contexts and acoustic diversity (and measured retention/transfer), not by hours or language
+  count. Short continuations (100–500 steps) and cumulative acquisition are preferred when the capability is
+  already present; a "lightweight language profile" suffices for learned capabilities, backbone training is for
+  genuinely missing ones.
+- **Audio quality with existing tools:** before writing any new QC code, reuse STIT (pinned) and UPB instruments
+  (`stit.audio` level/clip, `stit.acoustic`, `stit.prompt_quality`, `stit.speech_bounds`, `stit.eos_margin`,
+  `stit.recognition`, `stit.asrtext`, `stit.scan`) for training pools, evaluation panels and listening packs:
+  loudness/RMS, clipping, noise, silences, speech bounds, duration, EOS, ASR/IPA and completeness where each
+  instrument is calibrated for that use — and say where it is not.
+- **Listening packs:** demonstrative packs contain no near-inaudible references, unusable voice prompts or
+  broken players, and no level normalisation that hides defects of the original audio. Problematic cases are
+  preserved in separate diagnostic panels, clearly distinguished. Every pack row carries text, effective IPA
+  and route, voice prompt, human reference, TTS audio and its measures/warnings; file integrity is verified
+  before delivery. Corpus recordings are never redistributed as public voice prompts.
+
 ## Where things are
 - **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
   launchers, queue, what was validated). Models and their status: `docs/MODEL_REGISTRY.md`; strategy and release
@@ -171,8 +194,15 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
   a worker every CPU Python job goes through `$STAGE/cpu.sh` (unified memory: a large load can freeze the machine).
   The development machine holds code, notes and pure tests: never run bare `pytest` there, name the pure files.
 - GPU work goes only through the queues, the budget guard and the ledger gate: one GPU job per machine, a GPU-hour
-  ceiling set by the owner (`docs/dgx.md`; never edit it). Never bypass a gate or run a workload only to occupy a
+  ceiling set by the owner (`docs/dgx.md`; never edit it to raise it — the owner raised the authorised envelope
+  on 2026-12-15 by +200 GPU-h to 380 cumulative, recorded in both workers' `budget_ceiling.json` guard files and
+  in `STATE.md`; any further change needs the same explicit owner GO, recorded the same way, with prior
+  accounting preserved). Never bypass a gate or run a workload only to occupy a
   GPU. A wrapper never run before is released ONE entry first; read its output files (exit code 0 is not a pass).
+- Hugging Face write access: the write token for `gabrione/pocket-tts-upb` is stored only on the DGX workers at
+  `~/.hf_token.rw` (identical path on both). Record the path and procedure, never the value: never print it,
+  copy it into the repository, chat, logs or manifests. Inject it at runtime on the worker
+  (`HF_TOKEN=$(cat ~/.hf_token.rw) hf …`) and verify the remote state after every upload.
 - Never kill by pattern (exact PID only). No busy polling: background waiters at intervals of 10 minutes or more.
 - Do not modify files used by a running experiment (the workers' deployed trees are pinned by hash).
 - Disk: keep at least 100 GB free on each worker.
