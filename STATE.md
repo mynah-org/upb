@@ -9,6 +9,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
+- **Prompt-tail / prompt-identity diagnostics — 2026-12-15**: the owner-authorised A0/A1 generation-only chain
+  completed on both DGX workers. Build, FLAC loader smoke, trim, swap and STAGE0 readout passed in the final lanes;
+  the paired summary covers 127/127 rows per arm with zero invalid rows (`reviews/20261215_research/
+  PROMPT_VARIANTS_READOUT_20261215.md`, paired SHA `962c0a9d…4b92ba`). Prompt trim reduced exploratory output
+  trailing estimates by 0.290 s (A0) and 0.215 s (A1), while swap produced larger but speaker-confounded shifts
+  (-0.857/-0.824 s trailing, +0.455/+0.418 s active envelope; 120/127 swap rows confounded). The historical
+  11,412-row target pool has exploratory trailing estimates median 0.624 s, p90 1.597 s, p95 2.156 s, with
+  Yoruba p95 3.16 s; this supports target-tail as a hypothesis but is not calibrated VAD evidence. Neon High's
+  independent disposition is **HOLD C0/P1 / NONE for release promotion**. G1-original remains the only confirmed
+  release candidate; no training or upload was started. Next minimum work is calibrated VAD/alignment + ASR
+  completeness, target-tail/prompt-dose audit, matched G1/A0/A1 second seed and EOS/CFG tomography.
+
 - **Prosody A0/A1 milestone — 21:50 UTC**: the owner-authorised 8,000-step A0/A1 runs and raw/EMA matched
   readouts completed PASS on the two workers. Both arms use the same 11,412-row train population, 142-row dev
   population and 127-row matched panel. The preregistered raw counterfactual shows a typed-boundary waveform/timing
