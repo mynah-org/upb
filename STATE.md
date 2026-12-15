@@ -129,9 +129,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   §25 B3 AMENDED per Neon PASS-WITH-FIXES F1–F6 (`NEON_B3_RECONCILIATION_20261215.md`): Stage-0
   CTRL@2k evals PASS on dgx (FR EMA 0.1053 clean, RAW 0.1195 already degrading, split-loss
   RETENTION_PRESERVED — `B3_STAGE0_SMOKE_20261215.md`); smoke preflight PASS (2+6 rows/step, zero
-  option diffs); B3 TRAIN + evals + split-loss QUEUED on dgx 20:42 UTC (17 entries,
-  `SA-B3-DGX-TRAIN` first; sub-cap 4.0 / ceiling 7.0 GPU-h) → D3 readout vs Stage-0 cell
-  (dose-delay vs genuine stabilisation) when the chain completes; (3) scientific
+  option diffs). **D3 DECIDED — B3 falsified at this dose** (`B3_D3_READOUT_20261215.md`): PV4000
+  macro FAIL +0.0250 (identical to CTRL/B2B) while CTRL@2k PV is clean; FR@4k ≈ CTRL@2k (dose-delay);
+  RAW 4k−1k degrades; TF memorisation pattern absent at half dose yet free-running PV still fails →
+  long-horizon drift tracks steps, exposure line STOPPED, seed-23 not run. **Immediate next:** EOS-side
+  design as new §26 (training-side EOS calibration / stop-head sensitivity + PV500 caps mechanism —
+  PV500 caps fail in every arm, blocking any operating point); dgx idle blocker = §26 design + Neon
+  validation, nothing authorised to run there yet. (3) scientific
   infrastructure shipped 2026-12-15 evening (`reviews/20261215_infra/`: capability atlas, transfer matrix,
   acquisition cost, exposure replay, challenge generator incl. prompt_pairs, EOS temporal stress, artifact
   index, activation Δ-analysis; deployed symmetric both workers, hashes verified; real smokes on dgx2:

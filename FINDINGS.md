@@ -284,6 +284,16 @@ capabilities; no ACQUISITION arm is a release candidate (`docs/GENEALOGY_AND_REL
 - **GPU-dependent code of 2026-12-11 is unverified**: read by three review rounds, never executed on a worker.
 
 ## Negative, for the tested form only
+- Donor-share 0.25 over 4,000 steps (B3 seed 11, §25): falsified as 4k rescue —
+  PV4000 retention macro FAILs identically (+0.0250 [+0.005,+0.046]) while
+  CTRL@2k is clean (+0.0007), FR@4k merely mirrors CTRL@2k (dose-delay), RAW
+  4k−1k degrades (+0.0215 [+0.010,+0.035]), and the TF memorisation pattern
+  disappears without rescuing free-running retention. Across CTRL/B2B/B3 the
+  PV4000 failure is invariant to replay composition, LR schedule and donor
+  dose (≈+0.020…+0.025 at 4k, clean at 2k): long-horizon parent drift tracks
+  steps/free-running exposure, not donor memorisation. PV500 caps fail in
+  every arm (Δ+6…+9), so t*=500 remains unverified as an operating point
+  (`reviews/20261215_research/B3_D3_READOUT_20261215.md`).
 - Cosine LR decay to `lr_min_ratio=0.1` over 4,000 steps (B2-B seed 11 vs CTRL-11):
   falsified as rescue at this dose — FR 4k−500 still degrades (EMA +0.0292
   [+0.018,+0.041], RAW +0.0329 [+0.021,+0.046]), direct B2B−CTRL EMA @4k CI crosses
