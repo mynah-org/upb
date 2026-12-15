@@ -143,6 +143,12 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
    second model is available the change stays HELD and unverified.
 8. Mutation tests must break a real failure mode; a mutation that survives is a missing test.
 9. Reuse existing measurement code (STIT first, then `experiments/r9`, `scripts/`) before writing a new evaluator.
+10. **Remote milestone integrity:** before queueing any remote pipeline, verify and record the SHA-256 of every
+    executable script actually deployed on each worker against the locally tested and approved revision. The
+    monitor follows the whole dependency chain (generation → scoring → readout → interpretation → report), not
+    only the first GPU stage. If a recoverable operational failure occurs, preserve valid artifacts, repair the
+    deployment or dependency, and retry only the failed stage within the authorised budget; do not silently leave a
+    downstream stage idle. Reuse the existing keeper/queue monitors and record the failed attempt and recovery.
 
 ## Safety and authorisation (hard)
 - This repository is PUBLIC. Reviewed routine commits and pushes to it are authorised; model or checkpoint

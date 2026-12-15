@@ -1,6 +1,6 @@
 # UPB state — the single operational source (state, budget, checklist; nothing else)
 
-Last rewritten: 2026-12-14 (three-level evidence split, E1 timing exploration, completion calibration and listening packs). **What this file holds**: the live state table, the budget rule, the day's
+Last rewritten: 2026-12-15 (three-level evidence split, E1 timing exploration, completion calibration, listening packs and completed EMA causal readout). **What this file holds**: the live state table, the budget rule, the day's
 incident, the cumulative checklist of open work, the owner's pending decisions. **What it does not**: the science
 (`PLAN.md`: hypotheses, evidence, decision trees), the established results (`FINDINGS.md`), the rules of each
 experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/PINS.md`). Earlier snapshots of this
@@ -17,18 +17,23 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   ASR or human-listening confirmation; A1 is not promoted over G1-original. Neon High's independent disposition is
   in `reviews/20261214_prosody/NEON_MILESTONE_REVIEW.md`. The three-level readout is
   `reviews/20261214_prosody/MILESTONE_READOUT_20261214.md`.
-- **EMA causal generation suite — 22:15 UTC**: the owner-authorised generation-only block is preregistered and
-  Neon High returned **NO MATERIAL BLOCKER / READY TO QUEUE** after five source-and-test review rounds. The
-  deterministic 127-row variant receipt is on `dgx2` at
+- **EMA causal generation suite — completed 2026-12-15**: the owner-authorised generation-only block is
+  `EXPLORATORY_COMPLETE` with `control_failures=[]`. The deterministic 127-row variant receipt is on `dgx2` at
   `~/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/receipt.json`, source SHA-256
   `0fff869052cf463b05e090838ec3ca10729ed6400abc1067964595f44d353707`, receipt SHA-256
   `7730c7ab649a8bc2c04330696dd6c2446cddab883469688ce9c6d135ea9056fb`, with 18/18 shifts applied and all 48
-  no-event rows already `boundary_known=false` (identity controls). `dgx2` completed `shifted_position` and is
-  running `type_swap`; `unknown_boundary`, `null_known_true`, the local multi-seed control and the dependent
-  readout are pending. The first worker-one seed attempt is preserved as `NO_RESULT` because its A1 checkpoint and
-  panel were absent; after a verified copy (checkpoint SHA `0d516746…5adeb5`, panel SHA `0fff8690…d353707`) its
-  identical retry is running. No training or release upload is involved. Code/prereg/review commits are
-  `f6e2af2`, `01b1a67` and `39911e3`; no readout result exists yet.
+  no-event rows already `boundary_known=false` (identity controls). All five generation arms and the multi-seed
+  baseline completed; all six STIT reports returned PASS. The first dependent readout attempt remains preserved as
+  `NO_RESULT` because it used a stale worker script and rejected the valid no-event contract. After deployment of
+  the locally tested readout SHA `bbdd10ce2bc1f7a7b87e16f1dc59576131babbbf90a727ba6b67f971b1593d16`, the retry
+  completed at `dgx2` with readout SHA `095501bf113382c8c7931f193afdaa10640b20a783a345a566f94179ff0c9bee`.
+  The exploratory result shows boundary-presence sensitivity in RMS pause diagnostics, but no directed relocation,
+  type-specific effect or boundary-knownness conclusion; seed/EOS variation is larger for aggregate timing. No
+  checkpoint promotion, training or release upload is involved. Results and Neon review are in
+  `reviews/20261214_prosody/CAUSAL_EMA_RESULTS_20261215.md` and
+  `reviews/20261214_prosody/NEON_CAUSAL_RESULTS_REVIEW_20261215.md`. The follow-up CPU audit verified exact
+  seed-11 identity on 127/127 rows; frame-cap counts are 0/127 at seed 11, 10/127 at seed 29 and 8/127 at seed 47,
+  so the EOS anomaly is real in the saved outputs rather than a seed-11 staging mismatch.
 - **Prosody artifacts — 21:50 UTC**: the offline worker-local listening pack has 17 deterministic samples and 119
   verified audio players, with named G1/A0/A1 EMA variants, blind A/B reveal and an explicit held G1.1 section.
   ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214_v2.zip`, SHA-256
@@ -180,18 +185,19 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 22:15 UTC
+## LIVE NIGHT CHECK — 2026-12-15 05:10 UTC
 
 - `dgx`: `spark-950f`, aarch64, 681 GB free; the first causal seed entry is preserved as `NO_RESULT` (missing A1
-  inputs), and the verified-input retry is `RUNNING`. The checkpoint and panel were copied from `dgx2` with exact
-  SHA matches; keeper remains healthy and no legacy process was interrupted.
-- `dgx2`: `edgexpert-944a`, aarch64, 793 GB free; `shifted_position` is PASS, `type_swap` is RUNNING, and the
-  remaining three generation/readout entries are PENDING behind explicit dependencies. The canonical STIT package
-  exists and the worker has at least 100 GB free. Pre-existing tmux sessions and legacy persistent queue files were
-  left untouched.
-- Budget guard on both workers: latest `used_h=115.006`, `stage_estimate_h=0`, `remaining_after_stage_h=64.994`
-  against the cumulative hard cap 180 h (soft cap 140 h). The new bounded generation entries each carry a 0.30 h
-  estimate; no training was submitted. Readout and Neon result interpretation are still pending.
+  inputs), and its verified-input retry completed PASS after an exact checkpoint/panel copy from `dgx2`. The
+  standalone worker is currently absent after the terminal queue drained; there are no PENDING/RUNNING/HELD
+  entries, and pre-existing legacy keepers remain untouched.
+- `dgx2`: `edgexpert-944a`, aarch64, 793 GB free; all generation, STIT and readout entries are terminal, with the
+  corrected readout retry PASS/`EXPLORATORY_COMPLETE`. The canonical STIT package exists and the worker has at
+  least 100 GB free. Pre-existing tmux sessions and legacy persistent queue files were left untouched.
+- The local readout script and the deployed `dgx2` copy both hash to
+  `bbdd10ce2bc1f7a7b87e16f1dc59576131babbbf90a727ba6b67f971b1593d16`; this exact comparison is now a permanent
+  pre-queue policy in `AGENTS.md`. Budget and GPU-idle status must be rechecked from the live queue before the next
+  work order; no training was submitted.
 - `qstat.py` is readable only through `python3` on the workers (direct execution returned Permission denied); this is
   an operational permission quirk, not a queue failure.
 
