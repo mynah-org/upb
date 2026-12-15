@@ -8,10 +8,15 @@
 set -euo pipefail
 S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
 X="$UPB_RUNTIME/exp/nc1"; . "$(dirname "$0")/fetch.sh"; COND=${UPB_PRESERVE_CONDITION:-upb_true_cfg2}; MAX_REAL_PER=0.40; PREP="$UPB_STAGE/regression/upb_native/prepare_recognition_input.py"; SCORE="$UPB_STAGE/fable-experiments/bin/score_recognition.py"
-CTC=$(find "$HOME/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots" -mindepth 1 -maxdepth 1 -type d -print -quit)
-[[ -n "$CTC" && -d "$CTC" ]] || { echo "no pinned CTC snapshot" >&2; exit 2; }
+CTC_ROOT="$HOME/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots"
+CTC_CANDIDATES=()
+for d in "$CTC_ROOT"/*; do
+  if [[ -d "$d" && -s "$d/preprocessor_config.json" && -s "$d/config.json" && -s "$d/vocab.json" ]]; then CTC_CANDIDATES+=("$d"); fi
+done
+[[ ${#CTC_CANDIDATES[@]} -eq 1 ]] || { echo "expected exactly one complete CTC snapshot, found ${#CTC_CANDIDATES[@]}" >&2; exit 2; }
+CTC=${CTC_CANDIDATES[0]}
 [[ -s "$PREP" && -s "$SCORE" && -x "$UPB_STAGE/cpu.sh" ]] || { echo "scoring tools or cpu wrapper missing" >&2; exit 2; }
-DIRS=(); FAILED=0; declare -A SEEN_NAMES=(); TMP_FILES=()
+DIRS=(); FAILED=0; pyrc=0; declare -A SEEN_NAMES=(); TMP_FILES=()
 cleanup_tmp() { local f; for f in ${TMP_FILES[@]+"${TMP_FILES[@]}"}; do if [[ -d "$f" ]]; then rm -rf -- "$f" || true; elif [[ -e "$f" || -L "$f" ]]; then rm -f -- "$f" || true; fi; done; }
 trap cleanup_tmp EXIT
 trap 'exit 130' INT

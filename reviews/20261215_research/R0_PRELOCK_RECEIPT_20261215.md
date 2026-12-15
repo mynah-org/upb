@@ -99,3 +99,31 @@ The queue was observed with the first generation entry RUNNING on each worker
 and its dependent scoring entries still PENDING. The monitor must treat the
 milestone as unfinished until every score result, CPU readout and Neon result
 is recorded.
+
+## Recovery addendum — 2026-12-15
+
+The first R0 chain and smoke attempts are retained as technical failures or
+inconclusive artifacts; none is scientific evidence. The corrected French
+smoke4 pair completed generation-only on both workers with the locally tested
+runner and `e58f996` encoder. Its evaluator contracts passed for 100/100 rows.
+
+The historical `16ceef2` value above is preserved as the original failed-plan
+pin. The recovered worker-valid encoder is
+`e58f996bf14dcca6486fed1dcf2f507a47853f05`, with `upbn/encoder.py` SHA-256
+`e01aa3485a91c457f1dbce4fffade6b959c37a22c7b098a23123228896ce3e6d`.
+R0R5 uses this pin for both French and Kabyle matched generation.
+
+The full 4.2 GPU-h retry was not queued: the live R0 accounting is 4.8 GPU-h
+including prior technical attempts/smokes, leaving 2.2 GPU-h under the owner
+ceiling. The reduced R0R5 chain contains six new 0.3 GPU-h generations (1.8
+GPU-h total), with dependent CPU scoring and artifact checks. K0X/K0Xb are
+deferred rather than using unverified manifests; the frozen K0L/K0Lb panels
+are used for the matched K0L/K0Lb rows.
+
+The scoring wrapper was independently reviewed by Neon High (R3/R4 PASS),
+then deployed with SHA-256
+`d23ad76b42d34103a0726f25768272e6e76aca769c6816283f253ef243bc7606`.
+The first CPU smoke exposed an incomplete CTC cache snapshot; the wrapper now
+selects exactly one complete snapshot containing preprocessor, config and vocab
+files and fails closed on ambiguity. The scorer smoke is being retried; its
+outcome is operational validation only.
