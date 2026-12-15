@@ -73,6 +73,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Owner hypotheses recorded (unverified):** Swahili possible initial-segment error; Xhosa possibly missing
   clicks; Italian prosody improvement; EOS mechanisms. None is a diagnosis; each needs its discriminating check
   (acoustic inspection / calibrated cells) before any claim.
+- **Gate-0 readout complete (2026-12-15, PROVISIONAL):** RAW French ≈ EMA ≤2k, RAW worse at 4k (FX3 Δ
+  +0.039 sign p≈1.7e-5; FX3b-2k Δ +0.0135 CI>0) → overexposure in weights, EMA lag secondary. Parent-panel
+  retention (seed 29, 12 units/lang): FX3-500 calibrated Δ −0.0094 CI [−0.0226,+0.0030] intact; FX3-4k
+  +0.0207 CI [+0.0066,+0.0340] outside the +0.015 bound; K0L-2k PER intact but caps 20 vs parent 10. Kabyle
+  4k (R0P8, frozen panels): K0X q 0.848 [0.727,0.968] FA 0.000; K0Xb q 0.727 [0.576,0.879] FA 0.049 (33 q /
+  41 k tokens) — consolidation unlike French. Gate-0 SCORE queue entries died on a coordinator template bug
+  (unescaped braces vs worker `{run_dir}` formatting → WORKER_EXCEPTION, empty run dirs); all scoring was
+  completed manually with the same validated wrappers, no generation repeated. B1 Arm-B LR-swap trigger
+  evaluated: does NOT fire (retention clause fails), BAL stays identical-LR replay composition.
 - **Neon T1 design returned + reconciled (`NEON_T1_DESIGN_20261215.md`, `NEON_T1_RECONCILIATION_20261215.md`):**
   verdict CONDITIONALLY READY FOR GATE-0 → B1. **Gate-0 is queued** on both workers (2.7 GPU-h estimates):
   FX3/FX3b RAW 500/2k/4k French gen+score, parent-panel EMA retention (W2, FX3-500/2k/4k, FX3b-500, K0L-2k).
