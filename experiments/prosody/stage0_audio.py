@@ -14,13 +14,11 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def measure(path: str) -> dict:
+def frame_bounds(x, sr: int) -> dict:
+    """Return the existing exploratory 20-ms energy bounds in sample-safe form."""
     import numpy as np
-    import soundfile as sf
 
-    x, sr = sf.read(path, dtype="float32", always_2d=True)
-    x = x.mean(axis=1)
-    total = len(x) / float(sr)
+    total = len(x) / float(sr) if sr else 0.0
     hop = max(1, int(round(0.02 * sr)))
     n = len(x) // hop
     peak = float(np.max(np.abs(x))) if len(x) else 0.0
@@ -50,7 +48,15 @@ def measure(path: str) -> dict:
     return {"total_s": total, "active_s_est": (last - first + 1) * hop / sr,
             "leading_s_est": first * hop / sr, "trailing_s_est": max(0.0, total - (last + 1) * hop / sr),
             "internal_pause_s_est": sum(g for g in gaps if g >= 0.04),
-            "internal_pause_count_est": sum(g >= 0.04 for g in gaps), "valid": True}
+            "internal_pause_count_est": sum(g >= 0.04 for g in gaps),
+            "first_frame": first, "last_frame": last, "hop": hop, "valid": True}
+
+
+def measure(path: str) -> dict:
+    import soundfile as sf
+
+    x, sr = sf.read(path, dtype="float32", always_2d=True)
+    return frame_bounds(x.mean(axis=1), sr)
 
 
 def aggregate(records: list[dict]) -> dict:
