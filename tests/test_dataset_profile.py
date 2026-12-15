@@ -721,3 +721,453 @@ def test_cli_script_invocation_from_other_cwd(tmp_path):
         check=False,
     )
     assert bad.returncode == 2
+
+
+# ---------------------------------------------------------------- cumulative scenarios
+
+def _scenario_fixture(tmp_path):
+    base = write_pool(
+        tmp_path, "g1.jsonl",
+        [{"ipa": "kata", "language": "en", "filename": "g1.wav"}],
+    )
+    pool1 = write_pool(
+        tmp_path, "fr.jsonl",
+        [{"ipa": "pata dˤa", "language": "fr", "filename": "fr1.wav"}],
+    )
+    # First pool2 row reuses pool1's filename: it must be dropped as a
+    # duplicate (its ʃa must NOT enter the cumulative merge). The second
+    # row only repeats segments/combos pool1 already added.
+    pool2 = write_pool(
+        tmp_path, "kab.jsonl",
+        [
+            {"ipa": "ʃa", "language": "kab", "filename": "fr1.wav"},
+            {"ipa": "pata dˤa", "language": "kab", "filename": "kab1.wav"},
+        ],
+    )
+    return base, pool1, pool2
+
+
+def test_cumulative_scenarios_pool2_adds_nothing_after_pool1(tmp_path):
+    base, pool1, pool2 = _scenario_fixture(tmp_path)
+    block = dp.build_scenario_gaps(base, [pool1, pool2])
+    assert block["status"] == "computed"
+    assert block["original_base_path"] == str(base)
+    assert block["pool_paths_in_order"] == [str(base), str(pool1), str(pool2)]
+    stages = block["stages"]
+    assert len(stages) == 3
+    # Stage 0: the original base; nothing new vs itself, no incremental gain.
+    assert stages[0]["added_pool_path"] is None
+    assert stages[0]["new_segments_vs_original_base"] == []
+    assert stages[0]["incremental_new_segments"] == []
+    assert stages[0]["base_segment_count_cumulative"] == 3  # k, a, t
+    assert stages[0]["rows_used_cumulative"] == 1
+    # Stage 1 (+FR): p and d are new segments, d|pharyngealized a new combo/host.
+    s1 = stages[1]
+    assert s1["added_pool_path"] == str(pool1)
+    assert s1["new_segments_vs_original_base"] == ["d", "p"]
+    assert s1["cumulative_new_segments"] == ["d", "p"]
+    assert s1["incremental_new_segments"] == ["d", "p"]
+    assert s1["new_combos_vs_original_base"] == [["d", "pharyngealized"]]
+    assert s1["incremental_new_combos"] == [["d", "pharyngealized"]]
+    assert s1["new_modifier_hosts_vs_original_base"] == [["pharyngealized", "d"]]
+    assert s1["incremental_new_modifier_hosts"] == [["pharyngealized", "d"]]
+    assert s1["merge_stage"]["duplicate_filename_rows_dropped"] == 0
+    # Stage 2 (+KAB): pool2 adds NOTHING given pool1 (its ʃa row was a
+    # duplicate filename and was dropped, not counted).
+    s2 = stages[2]
+    assert s2["added_pool_path"] == str(pool2)
+    assert s2["incremental_new_segments"] == []
+    assert s2["incremental_new_segment_count"] == 0
+    assert s2["incremental_new_combos"] == []
+    assert s2["incremental_new_modifier_hosts"] == []
+    assert s2["new_segments_vs_original_base"] == ["d", "p"]
+    assert "ʃ" not in s2["new_segments_vs_original_base"]
+    assert s2["merge_stage"]["duplicate_filename_rows_dropped"] == 1
+    assert s2["merge_stage"]["duplicate_filenames"] == ["fr1.wav"]
+    assert s2["merge_cumulative"]["duplicate_filename_rows_dropped"] == 1
+    assert s2["merge_cumulative"]["duplicate_filenames"] == ["fr1.wav"]
+    assert block["dedup"]["duplicate_filename_rows_dropped"] == 1
+    assert block["final_cumulative"]["new_segment_count_vs_original_base"] == 2
+    assert block["final_cumulative"]["new_combo_count_vs_original_base"] == 1
+    assert block["final_cumulative"]["new_modifier_host_count_vs_original_base"] == 1
+
+    # The same block rides on a normal profile (additive key), and the
+    # annotated coverage layer summarises it without changing its keys.
+    profile = load_profile(pool2, base, scenarios=[pool1, pool2])
+    assert profile["cumulative_scenarios"] == block
+    layers = profile["coverage_layers"]
+    assert set(layers) == {
+        "theoretical", "annotated", "expected_exposure", "demonstrated_competence",
+    }
+    summary = layers["annotated"]["cumulative_scenarios"]
+    assert summary["status"] == "computed"
+    assert summary["stage_count"] == 3
+    assert summary["final_new_segment_count_vs_original_base"] == 2
+    assert summary["duplicate_filename_rows_dropped"] == 1
+    assert layers["demonstrated_competence"]["status"] == "not_measured_by_this_tool"
+    # Deterministic: rebuilding gives an identical block.
+    assert dp.build_scenario_gaps(base, [pool1, pool2]) == block
+    # Scenarios require a base.
+    with pytest.raises(ValueError):
+        load_profile(pool2, scenarios=[pool1])
+
+
+def test_merge_manifest_rows_dedup_counting(tmp_path):
+    first = write_pool(
+        tmp_path, "a.jsonl",
+        [
+            {"ipa": "kata", "language": "en", "filename": "one.wav"},
+            {"ipa": "tata", "language": "en", "filename": "  one.wav  "},
+            {"ipa": "pata", "language": "en"},  # no filename: always kept
+            {"ipa": "lata", "language": "en", "filename": ""},  # unusable: kept
+        ],
+    )
+    second = write_pool(
+        tmp_path, "b.jsonl",
+        [
+            {"ipa": "ʃa", "language": "fr", "filename": "one.wav"},  # dup across files
+            {"ipa": "dala", "language": "fr", "filename": "two.wav"},
+        ],
+    )
+    merged = dp.merge_manifest_rows([first, second])
+    assert merged["paths"] == [str(first), str(second)]
+    # Kept: one.wav (first), pata, lata, two.wav. Dropped: the within-file
+    # repeat of one.wav and the cross-file one.wav.
+    assert [row["ipa"] for row in merged["rows"]] == ["kata", "pata", "lata", "dala"]
+    dedup = merged["dedup"]
+    assert dedup["duplicate_filename_rows_dropped"] == 2
+    assert dedup["duplicate_filenames"] == ["one.wav"]
+    assert dedup["rows_without_usable_filename_kept"] == 2
+    assert dedup["rows_with_filename_kept"] == 2
+    assert merged["per_pool"][0]["duplicate_filename_rows_dropped"] == 1
+    assert merged["per_pool"][1]["duplicate_filename_rows_dropped"] == 1
+    assert merged["per_pool"][1]["duplicate_filenames"] == ["one.wav"]
+    assert dp.filename_dedup_key({"filename": " x.wav "}) == "x.wav"
+    assert dp.filename_dedup_key({"filename": ""}) is None
+    assert dp.filename_dedup_key({"filename": 7}) is None
+    assert dp.filename_dedup_key({}) is None
+    assert dp.filename_dedup_key("not-a-row") is None
+
+
+# ---------------------------------------------------------------- context coverage
+
+def test_vowel_context_classification_toy_ipa():
+    assert dp.vowel_class_for_base("i") == {
+        "base": "i", "height": "close", "backness": "front",
+        "label": "close/front", "source": "BASES_V2",
+    }
+    assert dp.vowel_class_for_base("a")["label"] == "open/front"
+    assert dp.vowel_class_for_base("o")["label"] == "close_mid/back"
+    assert dp.vowel_class_for_base("k") is None
+    assert dp.vowel_class_for_base("") is None
+
+    kata = dp.vowel_contexts_for_ipa("kata")
+    assert [(e["segment"], e["prev_vowel_label"], e["next_vowel_label"]) for e in kata] == [
+        ("k", "none", "open/front"),
+        ("t", "open/front", "open/front"),
+    ]
+    assert kata[0]["prev_vowel"] is None
+    assert kata[0]["next_vowel"] == {
+        "segment": "a", "base": "a", "height": "open",
+        "backness": "front", "label": "open/front",
+    }
+    pito = dp.vowel_contexts_for_ipa("pito")
+    assert [(e["segment"], e["prev_vowel_label"], e["next_vowel_label"]) for e in pito] == [
+        ("p", "none", "close/front"),
+        ("t", "close/front", "close_mid/back"),
+    ]
+    # Nearest vowel within the word: in "akta" the t's prev vowel is a
+    # (skipping the k), and acluster members still find vowels each side.
+    akta = {e["segment"]: e for e in dp.vowel_contexts_for_ipa("akta")}
+    assert akta["k"]["prev_vowel_label"] == "open/front"
+    assert akta["k"]["next_vowel_label"] == "open/front"
+    assert akta["t"]["prev_vowel_label"] == "open/front"
+    # Word boundaries block the search: p in the second word has no prev vowel.
+    two_words = dp.vowel_contexts_for_ipa("ka pa")
+    assert [(e["segment"], e["prev_vowel_label"]) for e in two_words] == [
+        ("k", "none"), ("p", "none"),
+    ]
+    # Height/backness separate counters on the pure helper.
+    ctx = dp.context_coverage_for_ipa("pito")
+    assert ctx["prev_vowel_context_counts"] == {"close/front": 1, "none": 1}
+    assert ctx["next_vowel_height_counts"] == {"close": 1, "close_mid": 1}
+    assert ctx["consonant_token_count"] == 2
+    assert ctx["vowel_token_count"] == 2
+
+
+def test_phonotactic_positions_and_segment_positions(tmp_path):
+    def positions(ipa):
+        return {
+            entry["segment"]: entry["phonotactic_position"]
+            for entry in dp.phonotactic_positions_for_ipa(ipa)
+            if entry["kind"] == "consonant"
+        }
+
+    assert positions("ta") == {"t": "onset"}
+    assert positions("ata") == {"t": "intervocalic"}
+    # k is post-vocalic pre-consonantal (coda); t is a medial cluster
+    # member after a consonant before a vowel (other).
+    assert positions("akta") == {"k": "coda", "t": "other"}
+    # Word-final post-vocalic consonant is final (precedence over coda).
+    assert positions("kat") == {"k": "onset", "t": "final"}
+    # Singleton consonant word is final.
+    assert positions("t") == {"t": "final"}
+    # Vowels carry no phonotactic position.
+    assert all(
+        entry["phonotactic_position"] is None
+        for entry in dp.phonotactic_positions_for_ipa("kata")
+        if entry["kind"] == "vowel"
+    )
+    seg = dp.context_coverage_for_ipa("kata")
+    assert seg["segment_position_counts"] == {
+        "singleton": 0, "word_initial": 1, "word_final": 1, "medial": 2,
+    }
+    assert seg["phonotactic_position_counts"] == {
+        "onset": 1, "intervocalic": 1, "coda": 0, "final": 0, "other": 0,
+    }
+    assert dp.context_coverage_for_ipa("t")["segment_position_counts"]["singleton"] == 1
+
+    pool = write_pool(
+        tmp_path,
+        "phon.jsonl",
+        [{"ipa": "kata akta kat", "language": "en"}],
+    )
+    ctx = load_profile(pool)["context_coverage"]["pooled"]
+    # kata: onset+intervocalic; akta: coda+other; kat: onset+final.
+    assert ctx["phonotactic_position_counts"] == {
+        "onset": 2, "intervocalic": 1, "coda": 1, "final": 1, "other": 1,
+    }
+    assert ctx["consonant_token_count"] == 6
+
+
+def test_tone_inventory_per_language(tmp_path):
+    pure = dp.tone_inventory_counts("ta˥˧")
+    assert pure["counts"] == {"˥": 1, "˧": 1}
+    assert pure["markers"][0]["name"] == "tone_level_5"
+    assert pure["markers"][0]["kind"] == "tone_letter"
+    assert pure["markers"][0]["level"] == 5
+
+    pool = write_pool(
+        tmp_path,
+        "tones.jsonl",
+        [
+            {"ipa": "ta˥˧", "language": "vi"},
+            {"ipa": "ká", "language": "yo"},  # combining acute = tone_high
+            {"ipa": "kata", "language": "en"},
+        ],
+    )
+    profile = load_profile(pool)
+    ctx = profile["context_coverage"]
+    assert ctx["tone_inventory"]["pooled"]["counts"] == {"˥": 1, "˧": 1, "́": 1}
+    assert ctx["tone_inventory"]["pooled"]["total_marker_count"] == 3
+    by_lang = ctx["tone_inventory"]["by_language"]
+    assert by_lang["vi"]["counts"] == {"˥": 1, "˧": 1}
+    assert by_lang["en"]["counts"] == {}
+    assert by_lang["en"]["distinct_marker_count"] == 0
+    yo_marker = by_lang["yo"]["markers"][0]
+    assert yo_marker["character"] == "́"
+    assert yo_marker["name"] == "tone_high"
+    assert yo_marker["kind"] == "combining_tone_mark"
+    assert yo_marker["levels"] == [5]
+    # Also reachable per language through phonetic_inventory.
+    assert profile["phonetic_inventory"]["languages"]["vi"]["tone_inventory"]["counts"] == {
+        "˥": 1, "˧": 1,
+    }
+    assert profile["phonetic_inventory"]["context_coverage"] is ctx
+    assert ctx["by_language"]["vi"]["tone_inventory"]["counts"] == {"˥": 1, "˧": 1}
+    info = dp.tone_marker_info()
+    assert info["˩"]["level"] == 1
+    assert info["̀"]["name"] == "tone_low"
+
+
+def test_context_coverage_in_profile_per_language(tmp_path):
+    pool = write_pool(
+        tmp_path,
+        "ctx2.jsonl",
+        [
+            {"ipa": "kata", "language": "en"},
+            {"ipa": "pito", "language": "fr"},
+        ],
+    )
+    profile = load_profile(pool)
+    ctx = profile["context_coverage"]
+    assert ctx["pooled"]["consonant_token_count"] == 4
+    assert ctx["pooled"]["prev_vowel_context_counts"] == {
+        "close/front": 1, "none": 2, "open/front": 1,
+    }
+    assert ctx["by_language"]["fr"]["next_vowel_context_counts"] == {
+        "close/front": 1, "close_mid/back": 1,
+    }
+    en = profile["phonetic_inventory"]["languages"]["en"]
+    assert en["context_coverage"]["phonotactic_position_counts"]["onset"] == 1
+    assert en["tone_inventory"]["counts"] == {}
+    # Additive only: pre-existing keys are untouched.
+    assert profile["phonetic_inventory"]["biphones"]["distinct_count"] == 6
+    assert profile["gap_vs_base"] is None
+    assert profile["cumulative_scenarios"] is None
+    assert profile["trait_diagnosis"] is None
+
+
+# ---------------------------------------------------------------- diagnose trait
+
+def _diagnose_fixture(tmp_path):
+    return write_pool(
+        tmp_path,
+        "diag.jsonl",
+        [
+            {"ipa": "tˤa dˤa", "language": "ar"},
+            {"ipa": "↹ˤa", "language": "zz"},  # unknown symbol carrying ˤ
+            {"ipa": "kata", "language": "en"},
+        ],
+    )
+
+
+def test_diagnose_trait_layers(tmp_path):
+    pool = _diagnose_fixture(tmp_path)
+    diag = dp.diagnose_trait_in_pool(pool, "ˤ")
+    assert diag["trait"] == "ˤ"
+    assert diag["scope"] == "manifest_only"
+    assert "cannot see" in diag["caveat"]
+    assert "G2P" in diag["caveat"]
+    pooled = diag["pooled"]
+    assert pooled["rows_with_ipa_and_language"] == 3
+    assert pooled["raw_substring_occurrences"] == 3
+    assert pooled["raw_character_occurrences"] == 3
+    assert pooled["after_stress_strip_substring_occurrences"] == 3
+    assert pooled["tokens_containing_trait_in_segment_key"] == 3
+    assert pooled["tokens_matching_trait"] == 3
+    assert pooled["tokens_surviving_as_base"] == 2
+    assert pooled["tokens_unknown"] == 1
+    assert pooled["tokens_non_base_other"] == 0
+    assert pooled["modifier_character_tokens"] == 2
+    assert pooled["summary"]["survives_as_base"] is True
+    assert pooled["summary"]["present_in_raw_manifest_ipa"] is True
+    by_key = {e["segment_key"]: e for e in pooled["matching_segment_keys"]}
+    assert by_key["tˤ"] == {
+        "segment_key": "tˤ", "count": 1,
+        "surviving_as_base_count": 1, "unknown_count": 0,
+    }
+    assert by_key["↹ˤ"]["unknown_count"] == 1
+    # Per language.
+    assert diag["by_language"]["ar"]["tokens_surviving_as_base"] == 2
+    assert diag["by_language"]["ar"]["tokens_unknown"] == 0
+    assert diag["by_language"]["zz"]["tokens_surviving_as_base"] == 0
+    assert diag["by_language"]["zz"]["tokens_unknown"] == 1
+    assert diag["by_language"]["zz"]["summary"]["appears_only_as_unknown"] is True
+    assert diag["by_language"]["en"]["raw_substring_occurrences"] == 0
+    assert diag["by_language"]["en"]["tokens_matching_trait"] == 0
+
+    # A base-letter trait and a modifier-name trait take the same layers.
+    q_diag = dp.diagnose_trait_in_pool(pool, "q")
+    assert q_diag["pooled"]["raw_substring_occurrences"] == 0
+    assert q_diag["pooled"]["tokens_surviving_as_base"] == 0
+    assert q_diag["pooled"]["summary"]["present_in_manifest_layers"] is False
+    name_diag = dp.diagnose_trait_in_pool(pool, "pharyngealized")
+    assert name_diag["pooled"]["raw_substring_occurrences"] == 0
+    assert name_diag["pooled"]["raw_character_occurrences"] == 0
+    assert name_diag["pooled"]["modifier_name_tokens"] == 2
+    assert name_diag["pooled"]["tokens_surviving_as_base"] == 2
+    assert name_diag["pooled"]["summary"]["present_in_raw_manifest_ipa"] is False
+    assert name_diag["pooled"]["summary"]["present_in_manifest_layers"] is True
+
+    # Integrated into the profile; invalid traits fail closed.
+    profile = load_profile(pool, diagnose_trait="ˤ")
+    assert profile["trait_diagnosis"] == diag
+    with pytest.raises(ValueError):
+        dp.diagnose_trait_in_pool(pool, "  ")
+    with pytest.raises(ValueError):
+        dp.diagnose_trait_in_pool(pool, "a b")
+    with pytest.raises(ValueError):
+        load_profile(pool, diagnose_trait="")
+
+
+# ---------------------------------------------------------------- markdown / CLI additions
+
+def test_markdown_sections_context_scenarios_and_diagnosis(tmp_path):
+    base, pool1, pool2 = _scenario_fixture(tmp_path)
+    pool = write_pool(
+        tmp_path,
+        "md.jsonl",
+        [{"ipa": "tˤa kata˥", "language": "ar", "filename": "md.wav"}],
+    )
+    profile = load_profile(
+        pool, base, scenarios=[pool1, pool2], diagnose_trait="ˤ",
+        exposure_steps=10, batch_size=10, donor_share=1.0,
+    )
+    md = dp.render_markdown(profile)
+    for needle in [
+        "## Coverage layers",
+        "Theoretically representable",
+        "Annotated in this pool",
+        "Expected exposure",
+        "EXPECTED exposure under uniform sampling",
+        "Demonstrated competence",
+        "not_measured_by_this_tool",
+        "Cumulative scenarios across the annotated layer",
+        "final cumulative gains are 2 new segments",
+        "## Cumulative scenarios",
+        "New segments vs original base",
+        "Duplicate filenames dropped (cum.)",
+        "## Context coverage",
+        "Vowel contexts for consonant tokens (pooled)",
+        "Phonotactic positions (consonant tokens, pooled)",
+        "| onset |",
+        "## Why-absent diagnostics",
+        "cannot see G2P",
+        "Tokens surviving as base",
+        "Tone inventory",
+    ]:
+        assert needle in md, needle
+    assert "## Tone inventory" in md or "### Tone inventory" in md
+
+    # Without scenarios/trait the sections are still present, honestly empty.
+    plain_md = dp.render_markdown(load_profile(pool))
+    assert "## Cumulative scenarios" in plain_md
+    assert "No cumulative scenarios supplied" in plain_md
+    assert "## Context coverage" in plain_md
+    assert "## Why-absent diagnostics" in plain_md
+    assert "No trait diagnosis requested" in plain_md
+
+
+def test_cli_scenarios_mode_and_comma_base(tmp_path, capsys):
+    base, pool1, pool2 = _scenario_fixture(tmp_path)
+    out_json = tmp_path / "scenario-card.json"
+    assert dp.main(
+        [
+            "--scenarios", str(base), str(pool1), str(pool2),
+            "--diagnose-trait", "ˤ",
+            "--out-json", str(out_json),
+        ]
+    ) == 0
+    loaded = json.loads(out_json.read_text(encoding="utf-8"))
+    # Main card profiles the last scenario pool against the base pool.
+    assert loaded["pool_path"] == str(pool2)
+    assert loaded["base_pool_path"] == str(base)
+    block = loaded["cumulative_scenarios"]
+    assert [s["stage"] for s in block["stages"]] == [0, 1, 2]
+    assert block["stages"][2]["incremental_new_segments"] == []
+    assert loaded["trait_diagnosis"]["trait"] == "ˤ"
+    assert loaded["trait_diagnosis"]["scope"] == "manifest_only"
+
+    # --scenarios with a positional pool is rejected.
+    with pytest.raises(SystemExit):
+        dp.main([str(pool2), "--scenarios", str(base), str(pool1)])
+
+    # Comma-separated --base merges BASE,POOL1,... in order after the base.
+    out2 = tmp_path / "comma-card.json"
+    assert dp.main(
+        [
+            str(pool2),
+            "--base", f"{base},{pool1}",
+            "--out-json", str(out2),
+        ]
+    ) == 0
+    loaded2 = json.loads(out2.read_text(encoding="utf-8"))
+    assert loaded2["base_pool_path"] == str(base)
+    assert [s["stage"] for s in loaded2["cumulative_scenarios"]["stages"]] == [0, 1]
+    assert loaded2["cumulative_scenarios"]["stages"][1]["added_pool_path"] == str(pool1)
+
+    # Invalid trait fails closed with exit code 2 via the ValueError path.
+    assert dp.main([str(pool2), "--diagnose-trait", " "]) == 2
+    capsys.readouterr()
+
