@@ -34,6 +34,41 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   `reviews/20261214_prosody/NEON_CAUSAL_RESULTS_REVIEW_20261215.md`. The follow-up CPU audit verified exact
   seed-11 identity on 127/127 rows; frame-cap counts are 0/127 at seed 11, 10/127 at seed 29 and 8/127 at seed 47,
   so the EOS anomaly is real in the saved outputs rather than a seed-11 staging mismatch.
+- **Next-block CPU diagnostics — 04:34 UTC**: Neon High's independent next-block review is preserved in
+  `reviews/20261215_research/NEON_NEXT_BLOCK_REVIEW_20261215.md`. Its code follow-up for the new waveform helper is
+  `NEON_CAP_FORENSICS_CODE_REVIEW_20261215.md` (PASS for provisional use after three fix rounds). The worker CPU
+  forensics audited all 18 cap waveforms and all 18 seed-11 twins with verified script SHA
+  `2ac12e631cb7c2384e8f25b86a5f2ea3c5c5fe5bfe2f2483371d6b9580ebd454`; it found no missing audio, but the
+  descriptors remain uncalibrated and do not classify silence, babble or completion. The immutable JSON is
+  `reviews/20261215_research/CAP_WAVEFORM_FORENSICS_20261215.json` (SHA
+  `f14ca88a0f6813672ac0a28de9cbb67dfcd88f035f42dbb7f2cb5b587117f462`). The MIT unsafe receipt is now also
+  preserved as `MIT_UNSAFE_AUDIT_20261215_R3.json`; its 75 combining-mark drops are correctly scoped to the 612
+  unsafe rows, while the two extra drops in the historical 77 count belong to the two quarantined Yoruba
+  alignment failures. Training remains held; the next discriminating actions are calibrated/forced-alignment EOS
+  forensics and the pre-registered codec/G-ctl gates, not an EOS threshold change or a MIT repair by fiat.
+- **Target/prompt forensic split — 06:02 UTC**: the existing 127-row target panel was measured through the
+  worker CPU wrapper with the verified `stage0_audio.py` SHA
+  `d53212567e32078b0a33b067b9e85da15e84aaa02d604573ea39810a03b06322`; the A0, A1 and G1 target receipts are
+  byte-identical because they reference the same human audio. A separate three-item prompt receipt was measured
+  for the listened Czech and Italian cases (`PROMPT_AUDIO_A1_3ITEMS_20261215.json`, SHA
+  `b122700ce2210d04db4cbf53d3895341b6dd42a0f474a6ea6605be0fa69c2064`). It confirms that the Czech prompt has
+  2.20 s leading low-energy span in a 4.10 s file, while the two Italian prompts are independent speaker-mate
+  recordings. The comparison remains an energy heuristic, not calibrated VAD or alignment. Neon therefore holds
+  training and G1.1-MIT, and recommends one bounded generation-only/CPU block before any new anchor; its review is
+  `reviews/20261215_research/NEON_NEXT_CHECKPOINT_REVIEW_20261215.md` and the proposed decision block is
+  `GO_PROPOSAL_NEXT_CHECKPOINT_20261215.md`.
+- **Human listening update — 2026-12-15**: the owner reports excellent voice cloning and understandable Italian;
+  A0/A1 sound slightly better than G1-original for rhythm, pauses and implicit prosody, while the reference keeps
+  stronger emphasis. On `cs__10360961202165515166`, the informal estimate is reference ≈7 s with ≈2 s final
+  silence, G1 speech ending near 3 s before its 19.2 s cap, and A0/A1 speech continuing near 5 s without the cap.
+  On `it__1725_1298_000029` and especially `it__1725_1298_000067`, A0/A1 sound more natural; the latter has G1
+  132 frames versus A0/A1 148 frames, close to the estimated reference. This is `HUMAN_EXPLORATORY`, not a
+  promotion: the required next readout separates effective speech duration, internal pause position, pre-boundary
+  lengthening, vocalic duration, trailing silence, EOS latency, and prompt-side versus target-side tails. Details:
+  `reviews/20261215_research/HUMAN_LISTENING_OBSERVATIONS_20261215.md`.
+  The manifest check shows the Czech item is annotated (one minor internal and one final major event), while both
+  Italian items are explicitly `unannotated` with `boundary_known=false`; their apparent improvement therefore
+  cannot be credited to A1 boundary conditioning alone.
 - **Prosody artifacts — 21:50 UTC**: the offline worker-local listening pack has 17 deterministic samples and 119
   verified audio players, with named G1/A0/A1 EMA variants, blind A/B reveal and an explicit held G1.1 section.
   ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214_v2.zip`, SHA-256
