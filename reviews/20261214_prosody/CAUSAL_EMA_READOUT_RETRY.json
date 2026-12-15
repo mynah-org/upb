@@ -1,0 +1,19 @@
+[
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-READOUT-W2-R1-20261215",
+    "status": "PENDING",
+    "depends": [
+      "SA-PROSODY-EMA-CAUSAL-SHIFT-20261214",
+      "SA-PROSODY-EMA-CAUSAL-TYPE-20261214",
+      "SA-PROSODY-EMA-CAUSAL-UNKNOWN-20261214",
+      "SA-PROSODY-EMA-CAUSAL-NULL-20261214",
+      "SA-PROSODY-EMA-CAUSAL-SEEDS-W2-20261214"
+    ],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STIT_PACKAGE=/home/gabriele/upb-runtime/tools/stit-canonical-dbc3e51 /home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/upb-runtime/exp/prosody/causal-suite-src-feb7464/run_causal_readout.py --baseline /home/gabriele/upb-runtime/exp/prosody/A1-ema-matched-20261214 --arm shifted_position=/home/gabriele/upb-runtime/exp/prosody/A1-causal-shift-feb7464a --arm type_swap=/home/gabriele/upb-runtime/exp/prosody/A1-causal-type-feb7464a --arm unknown_boundary=/home/gabriele/upb-runtime/exp/prosody/A1-causal-unknown-feb7464a --arm null_known_true=/home/gabriele/upb-runtime/exp/prosody/A1-causal-null-feb7464a --arm baseline_seeds=/home/gabriele/upb-runtime/exp/prosody/A1-ema-seeds-20261214-w2 --metadata shifted_position=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/shifted_position.metadata.jsonl --metadata type_swap=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/type_swap.metadata.jsonl --metadata unknown_boundary=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/unknown_boundary.metadata.jsonl --metadata null_known_true=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/null_known_true.metadata.jsonl --out /home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a-r1/readout.json --stit-root /home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a-r1/stit",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a-r1/readout.json",
+    "pass_statuses": ["EXPLORATORY_COMPLETE"],
+    "fail_statuses": ["CONTROL_IDENTITY_FAILED", "FAILED", "FAIL"],
+    "timeout_s": 7200
+  }
+]
