@@ -38,7 +38,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   500/2k/4k 0.104/0.109/0.144 (paired Δ500−parent −0.247, CI [−0.262,−0.232]); parent RAW FR 0.368, cap 6/100;
   Kabyle parent q 0.121 [0.029,0.242] / k-FA 0.024 vs K0L/K0Lb q 0.576 / FA 0.000–0.024 (33 q / 41 k tokens).
   Queue SCORE entries for R0P7 did not execute (dependency BLOCKED / worker exception); scoring was completed
-  manually with the same validated wrappers — no generation repeated. K0X@4000 blocker resolved on paper: use the frozen
+  manually with the same validated wrappers — no generation repeated. (Root cause found later: the R0P7
+  SCORE entries still depended on the failed R0P6 generations — coordinator entry bug, patched in the queue
+  with backup; the worker's BLOCKED was correct.)
+- **Kabyle 4k cells queued (R0P8):** K0X@4000 on dgx2 and K0Xb@4000 on dgx, EMA, frozen Kabyle panel
+  manifests (K0L/K0Lb SHA `2b27382d…`), GEN→SCORE interleaved, RUNNING at patch time. Readout pending;
+  K0X/K0Xb remain diagnostics, not promoted parents. K0X@4000 blocker resolved on paper: use the frozen
   Kabyle panel manifest (K0L = K0Lb, SHA `2b27382d…`) instead of historical K0X manifests; queue only after
   parent readout + budget decision.
 - **MIT discrepancy closed:** 612 unsafe was the v45a derivation (old Yoruba table, R3 audit 05:51); 381 unsafe
