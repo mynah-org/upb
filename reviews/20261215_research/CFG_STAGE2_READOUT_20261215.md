@@ -49,13 +49,28 @@ Levenshtein `cfg_decomp.py`, so treat ±1–2 items as method noise.
   guidance-margin defect.
 
 Decision per §23 stop rule: **no coupled arm passes → stop coupled sweeps;
-do not tune further by sweep.** Remaining Stage-2 arm is the decoupled
-best (`cfg_flow≈1.5, cfg_eos=2`), still blocked exactly on implementing
-that pass in `cfg_tomography.py` (pass set is TF/C22/C11/C21/C12 today)
-with pure tests + symmetric deploy before queueing. Stage-1 tomography
-remains the mechanistic basis (C21 rescued clean caps 7→1 of 8; high-
-deletion caps 6/8 remain under every pass) — if the decoupled full-panel
-arm also fails caps, escalate to training-side EOS calibration design per
-§23, with donor-dose (§25 B3) as the parallel training-side variable.
-Not verified: tail_del by the original Levenshtein script, multi-seed or
-cross-language robustness (Stage 3, only on a Stage-2 pass — not reached).
+do not tune further by sweep.** The remaining Stage-2 arm is the decoupled
+best (`cfg_flow≈1.5, cfg_eos=2`) — implemented and read out below;
+Stage-1 tomography remains the mechanistic basis (C21 rescued clean caps
+7→1 of 8; high-deletion caps 6/8 remain under every pass).
+
+**Decoupled arm C15E2 (cfg_flow 1.5, cfg_eos 2.0), added after the coupled
+readout.** Pass implemented in `cfg_tomography.py` (opt-in `C15E2`, sentinel
+9006; Stage-1 five-pass schedule unchanged), deployed symmetric, one entry
+(`SA-CFG2-DGX-FX3500-C15E2-TOMO`) PASS on dgx; scored by the same manual
+preserve recovery (`UPB_PRESERVE_CONDITION=upb_true_cfg9006`; instrument.json
+records the pass spec, evaluator config temp/EOS/seed identical). Result on
+FX3-500 full panel: **PER 0.112, caps 1/100**; paired vs cfg2 ΔPER
+**+0.0089 [+0.0019,+0.0161]** (CI-upper > +0.015, sign p=0.0375);
+tail-del items 18 vs 11 baseline by the SequenceMatcher method
+(added premature 8, removed 1). §23 acceptance: caps PASS, PER component
+FAIL (marginal), tail component FAIL — **C15E2 does not pass either**.
+Mechanistically the decoupled arm fully rescues caps (flow guidance 1.5
+suffices for trajectory, EOS guidance 2.0 for stopping) at a real PER/tail
+cost, consistent with the Stage-1 hybrid reading.
+
+**Stage-2 conclusion:** all arms fail acceptance → stop per §23; escalate to
+training-side EOS calibration / donor-dose design (§25 B3, Neon-validated
+PASS-WITH-FIXES). Stage 3 is not reached — no arm won. Not verified:
+tail_del by the original Levenshtein script (method noise ±1–2 items; the
++8 margin exceeds it), any serving change (none authorised).

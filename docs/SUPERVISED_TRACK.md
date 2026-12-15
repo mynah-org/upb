@@ -1450,43 +1450,77 @@ batch 8 / share 0.5 / 4,000 steps) while free-running retention degrades.
 Donor dose is the last untested exposure variable in the §24.1 named fallback.
 
 **Arm (single variable vs CTRL-11).** `B3-DONOR25-11`: byte-identical to
-CTRL-11 (parent, donor R3 722 rows, replay subset 3000 stratified, seed 11,
-batch 8, constant LR lr_min_ratio=1.0, 4,000 steps, saves 100/250/500/1k/2k/4k)
-except `--donor-share 0.25` (2 donor + 6 replay rows/step instead of 4+4).
-Stated confound, not hidden: replay draws per step rise by half, so the
-comparison is equal-steps (primary) and equal-donor-exposure (secondary:
-B3@4000 draws 8,000 donor rows = CTRL@2000's donor draws; the saved CTRL-11
-2k checkpoint exists on disk and its conditional evaluation below separates
-dose from step count). One seed first (adaptive, as B1/B2-B).
+CTRL-11 except `--donor-share 0.25`. Invariants (Neon F1/F6, verified against
+the CTRL-11 train config on dgx): parent W2-HYBRID EMA `0eedf70c…`, encoder
+`e01aa348…`, donor R3 722 rows (`c9a10496…`), replay subset 3000
+**unstratified** (filename-hash order, 2,997 rows, `44005561…` — CTRL-11 never
+used `--replay-stratified`; only BAL-11 did), `--scope joint --twin-weight 0
+--parent-weights ema --flow-batch-multiplier 4 --max-donor-rows 100000
+--max-replay-rows 3000`, seed 11, batch 8, constant LR (backbone 1e-5 /
+encoder 2e-4, warmup 100, EMA 0.999), 4,000 steps, saves
+100/250/500/1k/2k/4k. At share 0.25 the sampler draws exactly 2 donor + 6
+replay rows/step (`n_donor = round(8×0.25)`, `upbn/acquire3.py`), and the
+flow loss is a flat mean over masked frames of all batch rows
+(`vec.mean()`, `upbn/objective3.py`), so donor gradient weight falls to its
+frame share (~25%) — recorded here per Neon F6. Honest scope (Neon Q1): B3@4k
+tests **3:1 replay:donor at 11.1 donor passes** against equal steps
+(CTRL@4k, 22.2 passes) and equal donor draws (CTRL@2k, 11.1 passes, 1:1);
+it does not test rescue of 22 passes. One seed first (adaptive, as B1/B2-B).
 
-**Evals (seed 11).** FR EMA 500/4k, PV EMA 500/4k (retention_curves vs W2 /
-W2-PV, §22.4 gates as amended, arm names B3PV500/B3PV4000/B3_500E/B3_4000E);
+**Stage 0 (unconditional, before/alongside B3-11; Neon F2).** CTRL-11@2k —
+already on disk, 8,000 donor draws = B3@4k's dose — evaluated on FR EMA,
+FR RAW, PV EMA + split-loss (EMA). This fixes the 11.1-pass baseline so a
+B3@4k result cannot be a trivial half-clock delay (Gate-0 FX3@2k was already
+clean vs W2 on FR PER).
+**Evals (seed 11).** FR EMA 500/**1000**/4k, FR RAW at t_min and 4k
+(mandatory before *Implicated* can fire; Neon F3 — §22.4 requires RAW+EMA),
+PV EMA 500/4k (retention_curves vs W2 / W2-PV, §22.4 gates as amended);
 direct paired B3−CTRL @4k FR EMA and PV4000 (decision statistics);
-within-arm FR 4k−500 EMA. RAW arms only if the EMA reading is partial.
+within-arm FR stability vs the trough `t_min = argmin_{500,1000}` (Neon F3);
+split-loss on B3@{500,1000,4000} + CTRL@2k (Neon F4 — the mechanism readout
+motivating this block must be measured on the arm itself).
 
-**D3 three-way rule** (mirrors §24.1 D2 thresholds):
+**D3 three-way rule** (D2 thresholds, anchor fixed per Neon F2/F3):
 - *Implicated → seed-23 confirmation (within-arm gates only; no CTRL-23
-  exists):* FR 4k−500 EMA passes (point ≤+0.005, CI-upper ≤+0.015) AND direct
-  paired B3−CTRL @4k FR CI-upper <0 AND PV4000 macro point ≤+0.008 without
-  FAIL (vs-W2 INCONCLUSIVE acceptable only with direct paired PV4000 point
-  ≤−0.010 and CI-upper <0) AND @4k caps pass (FR Δ≤+1, PV calibrated Δ≤+2).
-- *Falsified at this dose → stop the exposure line:* FR 4k−500 degrades
-  (CI-lower >0 or point ≥+0.020) with B3−CTRL @4k CI crossing 0, OR PV4000
-  macro still FAILs (CI-lower >0, point >+0.015). Next variable is then
-  EOS-side (CFG Stage-2/3 line, §23) under its own design — not more dose
-  sweeping. If halving dose only delays the same curve, t*=500 stands as the
-  operating point and acquisition effort moves to data-side titration
-  (unique minutes × steps frontier, `acquisition_cost.py` grouping fields).
-- *Partial:* conditional CTRL-11@2k evaluation (FR EMA + PV EMA, checkpoint
-  on disk, ≈0.45 GPU-h) separates donor-dose from step-count: B3@4k ≈ CTRL@2k
-  (dose) vs B3@4k ≫ CTRL@2k at equal donor draws (steps/replay-driven).
+  exists; any direct paired claim stays n=1 seed):* FR(4k)−FR(t_min) passes
+  (point ≤+0.005, CI-upper ≤+0.015) on EMA **and** RAW, with acquisition at
+  t_min itself non-inferior to CTRL@500 (paired point ≤+0.015 — a trough
+  that was never acquired cannot pass stability); direct paired B3−CTRL @4k
+  FR CI-upper <0; B3@4k must **beat CTRL@2k** (Stage-0), not merely mirror a
+  clean CTRL@2k — mirroring it is *dose-delay only* (skip seed-23; stopping
+  CTRL at 2k matches B3@4k at half the cost); PV4000 macro point ≤+0.008
+  without FAIL (vs-W2 INCONCLUSIVE acceptable only with direct paired
+  PV4000 point ≤−0.010 and CI-upper <0; borderline PV4000 may run a second
+  panel_test8 seed first); @4k caps pass (FR Δ≤+1, PV calibrated Δ≤+2).
+- *Falsified at this dose → stop the exposure line:* FR(4k)−FR(t_min)
+  degrades (CI-lower >0 or point ≥+0.020) with B3−CTRL @4k CI crossing 0,
+  OR PV4000 macro still FAILs (CI-lower >0, point >+0.015), OR both B3@4k
+  and CTRL@2k fail their stability/retention gates (11 passes already
+  fails). Caps-only PV4000 failure (PER passes, caps Δ>+2) routes to the
+  EOS side and never triggers seed-23. Next variable is then EOS-side
+  (CFG line §23 / training-side EOS calibration) under its own design —
+  not more dose sweeping. If halving dose only delays the same curve,
+  t*=500 stands and effort moves to data-side titration (unique
+  minutes × steps frontier, `acquisition_cost.py` grouping fields).
+- *Partial:* everything else (including PV4000 point >+0.015 with
+  CI-lower ≤0 — power-limited; resolve with a second panel_test8 seed
+  before any *Implicated* reading). Stage-0 CTRL@2k is already measured
+  unconditionally, so *Partial* reads dose-vs-steps from the Stage-0 cell:
+  B3@4k fails while CTRL@2k passes → step-count/replay-overexposure drift.
 
-**Budget:** smoke 0.05 + train ≈1.3 + evals ≈1.0 ≈ **2.5 GPU-h** seed-11;
-hard ceiling for B3: **5.0 GPU-h** (covers conditional CTRL@2k + seed-23
-within-arm confirmation). Status: NON-PROMOTABLE diagnostics (FR donor only,
-as B2-B). **Launch requires:** this section committed (done at write), Neon
-validation of this design (PASS-WITH-FIXES or better, fixes applied here),
-config-parity preflight (smoke-vs-CTRL config diff = donor_share only;
-donor/replay manifest hashes identical to B1's), budget guard COMPLETE.
-No other training branch runs in parallel; CFG Stage-2 (§23, inference-only)
-may complete alongside since it trains nothing.
+**Budget (Neon F5):** Stage-0 (CTRL@2k FR EMA/RAW + PV EMA + split-loss
+≈0.75) + seed-11 (smoke 0.05 + train 1.30 + FR EMA 500/1k/4k 0.90 + FR RAW
+t_min/4k 0.60 + PV EMA 500/4k 0.30 + split-loss ~0.10 ≈ 3.5–3.7 total);
+Stage-0+seed-11 sub-cap **4.0 GPU-h**; hard B3 ceiling **7.0 GPU-h**
+(conditional seed-23 within-arm confirmation ≈2.8). Status: NON-PROMOTABLE
+diagnostics, PROVISIONAL PER-only (Rule-2 contrast cells and codec closure
+still open, as B1/B2-B). Recorded baselines: CTRL-11 PV4000 calibrated caps
+= **2** (vs W2 2) from `b1_d1_pv.json`. **Launch requires:** this section
+committed with Neon PASS-WITH-FIXES applied (done — fixes F1–F6 above);
+preflight read in source: sampler 2+6 split, flat frame-mean loss, wrapper
+`--donor-share` passthrough (verified 2026-12-15 evening); 6-step smoke
+read with actual `donor_rows_per_step=2` / `replay_rows_per_step=6` in its
+config and smoke-vs-CTRL config diff = donor_share only; donor/replay
+manifest hashes identical to B1's; budget guard COMPLETE. No other training
+branch runs in parallel; CFG Stage-2 (§23, inference-only) may complete
+alongside since it trains nothing.
