@@ -1,0 +1,597 @@
+[
+ {
+  "id": "SA-B3-DGX-TRAIN",
+  "command": "UPB_GATE_STAGE=R6P UPB_DONOR_MANIFEST=/home/gabriele/upb-runtime/exp/s1/fr_dose/R3.jsonl UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/exp/s1/fr_dose/dev.jsonl UPB_DONOR_LANGUAGE=fr UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/exp/s1/fr_dose/R3.receipt.json UPB_STAGE_ESTIMATE_H=1.3 bash /home/gabriele/upb/experiments/nc1/run.sh train {run_dir}/results.json B3DONOR25-11 /home/gabriele/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt --scope joint --max-donor-rows 100000 --max-replay-rows 3000 --donor-share 0.25 --flow-batch-multiplier 4 --seed 11 --twin-weight 0 --parent-weights ema --steps 4000 --save-every 100,250,500,1000,2000,4000 --no-initial-save",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "gpu_h": 1.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-11/train/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "ckpts",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_*.pt",
+     "count": 6
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR500E-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json B3DONOR25-500-EMA $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_000500.pt fr500e $HOME/upb-runtime/exp/nc1/FX3-EMA/gen_fr4000/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/gen_fr500e/results.json",
+     "status": "COMPLETE",
+     "records": 100
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/gen_fr500e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/gen_fr500e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR500E-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25-500-EMA@$HOME/upb-runtime/exp/nc1/B3DONOR25-500-EMA/gen_fr500e > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-FR500E-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/B3DONOR25-500-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/B3DONOR25-500-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/B3DONOR25-500-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-500-EMA/B3DONOR25-500-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR1000E-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json B3DONOR25-1000-EMA $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_001000.pt fr1000e $HOME/upb-runtime/exp/nc1/FX3-EMA/gen_fr4000/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/gen_fr1000e/results.json",
+     "status": "COMPLETE",
+     "records": 100
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/gen_fr1000e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/gen_fr1000e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR1000E-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25-1000-EMA@$HOME/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/gen_fr1000e > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-FR1000E-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/B3DONOR25-1000-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/B3DONOR25-1000-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/B3DONOR25-1000-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-1000-EMA/B3DONOR25-1000-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR4000E-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json B3DONOR25-4000-EMA $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt fr4000e $HOME/upb-runtime/exp/nc1/FX3-EMA/gen_fr4000/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/gen_fr4000e/results.json",
+     "status": "COMPLETE",
+     "records": 100
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/gen_fr4000e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/gen_fr4000e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR4000E-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25-4000-EMA@$HOME/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/gen_fr4000e > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-FR4000E-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/B3DONOR25-4000-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/B3DONOR25-4000-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/B3DONOR25-4000-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-EMA/B3DONOR25-4000-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR4000R-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json B3DONOR25-4000-RAW $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt fr4000r $HOME/upb-runtime/exp/nc1/FX3-EMA/gen_fr4000/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/gen_fr4000r/results.json",
+     "status": "COMPLETE",
+     "records": 100
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/gen_fr4000r/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/gen_fr4000r/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-FR4000R-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25-4000-RAW@$HOME/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/gen_fr4000r > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-FR4000R-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/B3DONOR25-4000-RAW_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/B3DONOR25-4000-RAW_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/B3DONOR25-4000-RAW_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25-4000-RAW/B3DONOR25-4000-RAW_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-PV500-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json B3DONOR25PV500-EMA $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_000500.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-PV500-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25PV500-EMA@$HOME/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-PV500-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/B3DONOR25PV500-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/B3DONOR25PV500-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/B3DONOR25PV500-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV500-EMA/B3DONOR25PV500-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-PV4000-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json B3DONOR25PV4000-EMA $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-PV4000-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh B3DONOR25PV4000-EMA@$HOME/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-B3-DGX-PV4000-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/B3DONOR25PV4000-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/B3DONOR25PV4000-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/B3DONOR25PV4000-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/B3DONOR25PV4000-EMA/B3DONOR25PV4000-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-SPLITLOSS100",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 /home/gabriele/upb-env/bin/python $HOME/upb/experiments/prosody/split_loss_eval.py --checkpoint $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_000100.pt --weights ema --slices train=$HOME/upb-runtime/exp/s1/fr_dose/R3.jsonl --slices dev=$HOME/upb-runtime/exp/s1/fr_dose/dev.jsonl --per-language-parent $HOME/fable-upb-staging/data/r9pool7s/train.jsonl --max-rows 200 --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --out $HOME/upb-runtime/readout-input-r0r5/splitloss_b3100.json  > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "out",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/readout-input-r0r5/splitloss_b3100.json"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING",
+  "depends": [
+   "SA-B3-DGX-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ]
+ },
+ {
+  "id": "SA-B3-DGX-SPLITLOSS500",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 /home/gabriele/upb-env/bin/python $HOME/upb/experiments/prosody/split_loss_eval.py --checkpoint $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_000500.pt --weights ema --slices train=$HOME/upb-runtime/exp/s1/fr_dose/R3.jsonl --slices dev=$HOME/upb-runtime/exp/s1/fr_dose/dev.jsonl --per-language-parent $HOME/fable-upb-staging/data/r9pool7s/train.jsonl --max-rows 200 --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --out $HOME/upb-runtime/readout-input-r0r5/splitloss_b3500.json  --parent-results $HOME/upb-runtime/readout-input-r0r5/splitloss_b3100.json > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "out",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/readout-input-r0r5/splitloss_b3500.json"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "depends": [
+   "SA-B3-DGX-SPLITLOSS100"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-SPLITLOSS1000",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 /home/gabriele/upb-env/bin/python $HOME/upb/experiments/prosody/split_loss_eval.py --checkpoint $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_001000.pt --weights ema --slices train=$HOME/upb-runtime/exp/s1/fr_dose/R3.jsonl --slices dev=$HOME/upb-runtime/exp/s1/fr_dose/dev.jsonl --per-language-parent $HOME/fable-upb-staging/data/r9pool7s/train.jsonl --max-rows 200 --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --out $HOME/upb-runtime/readout-input-r0r5/splitloss_b31000.json  --parent-results $HOME/upb-runtime/readout-input-r0r5/splitloss_b3100.json > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "out",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/readout-input-r0r5/splitloss_b31000.json"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "depends": [
+   "SA-B3-DGX-SPLITLOSS100"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-B3-DGX-SPLITLOSS4000",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 /home/gabriele/upb-env/bin/python $HOME/upb/experiments/prosody/split_loss_eval.py --checkpoint $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt --weights ema --slices train=$HOME/upb-runtime/exp/s1/fr_dose/R3.jsonl --slices dev=$HOME/upb-runtime/exp/s1/fr_dose/dev.jsonl --per-language-parent $HOME/fable-upb-staging/data/r9pool7s/train.jsonl --max-rows 200 --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --out $HOME/upb-runtime/readout-input-r0r5/splitloss_b34000.json  --parent-results $HOME/upb-runtime/readout-input-r0r5/splitloss_b3100.json > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "out",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/readout-input-r0r5/splitloss_b34000.json"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "depends": [
+   "SA-B3-DGX-SPLITLOSS100"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "status": "PENDING"
+ }
+]

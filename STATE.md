@@ -127,10 +127,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   §23 (`CFG_STAGE2_READOUT_20261215.md` addendum) — Stage-2 complete, no arm passes, Stage-3 not reached;
   (2) donor-share titration
   §25 B3 AMENDED per Neon PASS-WITH-FIXES F1–F6 (`NEON_B3_RECONCILIATION_20261215.md`): Stage-0
-  CTRL@2k evals QUEUED+RUNNING on dgx from 20:15 UTC (FR EMA/RAW + PV + split-loss), B3 6-step smoke
-  queued behind them (`SA-B3-DGX-SMOKE`); B3 TRAIN BLOCKED exactly on: reading the smoke config
-  (donor_rows_per_step=2 / replay=6, diff vs CTRL = donor_share only), then queue train entry clone
-  of SA-B1-CTRL11-TRAIN with --donor-share 0.25 (sub-cap 4.0 / ceiling 7.0 GPU-h); (3) scientific
+  CTRL@2k evals PASS on dgx (FR EMA 0.1053 clean, RAW 0.1195 already degrading, split-loss
+  RETENTION_PRESERVED — `B3_STAGE0_SMOKE_20261215.md`); smoke preflight PASS (2+6 rows/step, zero
+  option diffs); B3 TRAIN + evals + split-loss QUEUED on dgx 20:42 UTC (17 entries,
+  `SA-B3-DGX-TRAIN` first; sub-cap 4.0 / ceiling 7.0 GPU-h) → D3 readout vs Stage-0 cell
+  (dose-delay vs genuine stabilisation) when the chain completes; (3) scientific
   infrastructure shipped 2026-12-15 evening (`reviews/20261215_infra/`: capability atlas, transfer matrix,
   acquisition cost, exposure replay, challenge generator incl. prompt_pairs, EOS temporal stress, artifact
   index, activation Δ-analysis; deployed symmetric both workers, hashes verified; real smokes on dgx2:
