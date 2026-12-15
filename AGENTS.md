@@ -216,6 +216,15 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
 ## Working
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
   touching checkpoints on a worker (`docs/testing.md`).
+- **Documentation ships with the feature:** every significant new or changed functionality (tool, CLI, evaluator,
+  launcher, scoring/queue contract) lands in the same commit as its documentation — what problem it solves, how
+  it works, verified usage commands, input/output schemas, interpretation limits and confounders, tests, and at
+  least one real example — in the repository's existing docs structure (`docs/RESEARCH_TOOLS.md` for UPB research
+  tools, the STIT guide for STIT). Documentation is verified against the actual code (flags by `--help`/source,
+  examples actually run); invented APIs or obsolete commands are defects. Label each feature stable /
+  experimental / diagnostic-only honestly; a smoke-validated GPU path is not "validated" beyond the smoke. Simple
+  fixes and internal refactors with no behaviour change need no new prose, but update affected docs in the same
+  commit when behaviour, defaults or outputs change.
 - New experiment: hypothesis, matched control, acceptance criterion with recall and false alarm, failure
   interpretation and GPU-hours written first (in the track's document, committed BEFORE the run). Campaign-lane
   entries were generated HELD; the standalone cycle runner (`experiments/nc1/entries.py`) generates `PENDING`
