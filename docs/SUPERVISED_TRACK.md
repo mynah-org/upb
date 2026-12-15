@@ -1215,8 +1215,10 @@ Charged estimates use entry `UPB_STAGE_ESTIMATE_H` (train 1.3 h per 4k run at th
 budget is not carried into bigger runs.
 
 - **Stage 1 (seed 11 pair):** train CTRL-11 (dgx) and BAL-11 (dgx2) to 4k in parallel. While training, no
-  further training is queued. After each run completes, evaluate in this order: FR EMA at 100/250/500/1k,
-  FR RAW at 500/4k, parent-panel EMA at 500/4k. **Decision D1** (both arms' Stage-1 readouts + Gate-0):
+  further training is queued. After each run completes, evaluate in this order: FR EMA at 100/250/500/1k/**4k**
+  (FR EMA 2k only if 1k intact and 4k degraded, to bracket onset), FR RAW at 500/4k, parent-panel EMA at
+  500/4k, plus the direct paired **BAL − CTRL** contrasts (FR EMA 4k, FR RAW 4k, parent-panel 4k).
+  **Decision D1** (both arms' Stage-1 readouts + Gate-0):
   - Acquisition-cost finding stands if 100 or 250 steps already reach the §22.4 acquisition gate zone
     (paired Δ vs W2 ≤ −0.18 with CI excluding −0.15, duration ratio in [0.80, 1.25]) — then the *minimum-cost*
     question is answered at that step and Stage 2 trains only to confirm stability/retention at that point,
@@ -1224,11 +1226,17 @@ budget is not carried into bigger runs.
   - Replay effect exists if BAL and CTRL separate at equal steps (= equal French exposure, donor-share 0.5):
     BAL non-degrading 500→4k (CI upper Δ ≤ +0.010, EOS within gates) while CTRL degrades → Stage 2 proceeds
     with BAL as the recipe carried into B2; CTRL seed 23 is **skipped** (hypothesis decided, budget saved).
-  - If both arms degrade identically by 1k–2k, replay composition is falsified as the stabiliser: skip seed 23,
-    go to B2-B (schedule/EOS) design instead of spending Stage 2.
+  - If both arms degrade identically **by 4k (or earlier)**, replay composition is falsified as the stabiliser:
+    skip seed 23, go to B2-B (schedule/EOS) design instead of spending Stage 2.
+  - **Split outcome (pre-registered):** if both arms degrade similarly on French at 4k but BAL significantly
+    outperforms CTRL on parent retention at 4k (direct paired contrast), conclude uniform replay protects
+    retention while French 4k needs early stopping / B2-B; adopt BAL replay composition for B2 with the
+    Stage-1 operating point t\*, and do not claim the 4k French problem solved.
 - **Stage 2 (conditional):** seed 23 pair, launched only if D1 leaves the replay question open (arms not
-  separated and not both collapsed). Hard sub-ceiling for B1: 30 GPU-h charged; expected spend if D1 decides
-  early: ~2 trains (2.6) + Stage-1 eval (~12 gens ≈ 3.0) ≈ ≤6 GPU-h.
+  separated and not both collapsed). Hard sub-ceiling for B1: 30 GPU-h charged. Realistic Stage-1 spend:
+  2 trains (2×1.3) + 18 eval generations (FR 12×0.3 + parent 4×0.15 ≈ 4.8) + smokes ≈ 7.5–8.5 GPU-h;
+  worst case with Stage 2 ≈ 15–17 GPU-h. Evaluation order may skip 1k/2k FR EMA when 500 and 4k already
+  decide the bracket (saves ~0.6 GPU-h).
 
 ### 22.4 Evaluation contract and gates (fail closed; every contrast recall + twin false alarm)
 
@@ -1239,13 +1247,21 @@ cells: at least two speaker-disjoint calibrated contrasts (front-rounded/unround
 recall and twin FA with coverage and missing=attempted bounds.
 
 - **Acquisition at operating point t\*:** paired ΔPER (candidate − W2) point ≤ −0.18 and CI upper < −0.15;
-  effective-speech duration ratio vs real in [0.80, 1.25]; French contrast recall ≥ 0.70 (or ≥ +0.40 over W2)
+  effective-speech duration (ratio of means, `stit.speech_bounds`) vs W2 in [0.85, 1.15] and ≥ 0.70 vs real
+  (the W2 anchor itself sits at 0.767 vs real, so a [0.80, 1.25] vs-real gate would falsely reject every
+  historical arm — amended on Neon review before launch); French contrast recall ≥ 0.70 (or ≥ +0.40 over W2)
   AND twin FA ≤ 0.05 (CI upper ≤ 0.10); alignment coverage ≥ 0.95.
-- **Retention:** per calibrated parent language paired ΔPER CI upper ≤ +0.015 vs W2; macro mean ≤ +0.008.
-- **EOS/tail:** cap rate ≤ 3% per panel and paired increase vs W2 ≤ +1 item/100; SILENT TAIL / premature-end
-  increase ≤ +2 pp; no significant `ctc_tail` insertion increase vs W2 or vs t=500.
-- **Stability:** ΔPER(4k − 500) CI upper ≤ +0.010 on RAW and EMA without EOS regression, at equal steps
-  (equal exposure by construction, donor-share 0.5 in both arms — logged from the arm configs).
+- **Retention (panel_test8, 12 units/language — gates sized to that power):** calibrated macro-aggregate
+  paired ΔPER CI upper ≤ +0.015 and point ≤ +0.008 vs W2; per language: point ≤ +0.025 and CI lower ≤ +0.010,
+  with any CI lower > 0 flagged as significant degradation. (A per-language CI-upper ≤ +0.015 gate at n=12
+  units is undecidable — amended before launch, not weakened after results.)
+- **EOS/tail:** French panel cap rate ≤ 3% and paired increase vs W2 ≤ +1 item/100; parent panel gated on
+  paired cap delta vs W2 (≤ +2 items), not an absolute rate (W2 itself caps 10/188 there); SILENT TAIL /
+  premature-end increase ≤ +2 pp on the French panel; no significant `ctc_tail` insertion increase vs W2 or
+  vs t=500.
+- **Stability:** ΔPER(4k − 500) point ≤ +0.005 AND CI upper ≤ +0.015 on RAW and EMA without EOS regression,
+  at equal steps (equal exposure by construction, `--donor-share 0.5` passed explicitly in both arms and
+  logged from the arm configs); plus the direct paired BAL − CTRL contrasts of §22.3.
 
 ### 22.5 Status and prohibitions
 
@@ -1256,3 +1272,26 @@ passing a gate alone: B2 (SEQ-FR-KAB or SCHEDULE-EOS-FIX, ≤30 GPU-h) triggers 
 was designed by Neon High, and needs its own gate check at that point. Replay-by-contrast/trait/context
 variants are *successors* to B1's composition control, not B1 arms. Nothing of this section authorises
 publication; HF releases remain owner-GO.
+
+### 22.6 Amendment record (2026-12-15, before any B1 training; Neon PASS-WITH-FIXES)
+
+Neon High reviewed this section (`NEON_B1_PREREG_20261215.md` when returned; verdict PASS-WITH-FIXES for
+Stage-1 after smokes). Four gate/eval defects were fixed above *before* launch (mandatory FR EMA 4k eval,
+W2-anchored duration gate, decidable panel_test8 retention/EOS gates, direct BAL−CTRL contrasts + split
+outcome + realistic Stage-1 budget 7.5–8.5 GPU-h). Arms, parent, donor and LR are unchanged; CTRL keeps the
+historical `--max-replay-rows 3000` verbatim as the replication control (the 3000-vs-2436 pool-size difference
+is the documented price of that clone, not a hidden confound), and both arms now pass `--donor-share 0.5`
+explicitly (smoke configs already recorded 0.5 by default). Donor-share *titration* (0.10–0.25 vs 0.50) is
+explicitly **not** tested by B1 and stays on the table for B2-B.
+
+0-GPU-h preflights, all recorded at takeover: replay manifest `r9pool7s/train.jsonl` SHA-256 `44005561…`
+identical on both workers (11,412 rows); CTRL-3000 composition by language cs602/en523/hi376/it428/sw623/
+xh145/yo303 (trainer-filtered 2997 rows) vs BAL-2436 exactly 348/language — the manipulation is real; FR
+donor (722 rows, 72 speakers) vs eval panel (100 rows, 16 speakers): **speaker, filename and text overlap
+all 0**; smoke-vs-FX3 config diff contains only smoke-intended values (steps/warmup/seed/caps/save/eval),
+with batch 8, flow multiplier 4, EMA decay 0.999, donor_share 0.5, LR backbone 1e-5 / encoder 2e-4 identical;
+worker `upbn/encoder.py` SHA-256 `e01aa348…` on both workers (the `e58f996` generation pin for B1
+checkpoints, matching the FX family); `--save-every` comma lists are proven by the historical FX3
+checkpoints at exactly 500/1000/2000/3000/4000, and RAW+EMA keys verified in FX3-500. Both 6-step smokes
+PASS with outputs read (checkpoint-000006 produced, parent hash `0eedf70c…`, cleanup COMPLETE). Stage-1
+training (CTRL-11 on dgx, BAL-11 on dgx2) launches only after this amendment is committed.
