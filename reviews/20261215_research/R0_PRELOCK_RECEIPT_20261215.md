@@ -79,3 +79,23 @@ R0-CPU may proceed with codec/recognizer calibration and paired re-scoring
 using these frozen pins. R0-GEN remains conditional on that instrument gate;
 existing audio is reused first. No training, release mutation or upload is
 authorized by this receipt.
+
+## Execution receipt
+
+After the pre-lock PASS, the owner-authorised lean R0 generation chain was
+queued on both idle workers. Each worker has seven EMA generation entries
+(`0.3 GPU-h` each) followed by a dependent scoring entry; aggregate reserved
+generation ceiling is `4.2 GPU-h`, with no new training.
+
+- dgx queue prefix: `SA-R0Dgx-`
+- dgx2 queue prefix: `SA-R0Dgx2-`
+- `experiments/nc1/run.sh`: `6b1915d196c8de39d3e93f6bec92606ddd77187b5abea7d0d83e18cdb0936d07`
+- deployed `standalone/run_generate.sh`: `5069fa34b9b98c3aa3f042be73972057ab1340d42c977fee4496050221e080dc`
+- `standalone/run_score.sh`: `3e9ce8aae4920b33731b5b2b27a8b10407d40aa0cba87f524b7d4eea8aa520d0`
+- evaluator revision: `0e369e685f9c7307e12294c1d6da089375565402`
+- encoder revision: `16ceef25cd6c7a12e3422422cc375623e67d0be6`
+
+The queue was observed with the first generation entry RUNNING on each worker
+and its dependent scoring entries still PENDING. The monitor must treat the
+milestone as unfinished until every score result, CPU readout and Neon result
+is recorded.
