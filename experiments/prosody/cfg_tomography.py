@@ -244,6 +244,7 @@ def make_generate_diag(diag_dir, index, rows_by_filename=None, *, cfg_flow=None,
                  eos_countdown, max_frames, seed, n_steps=1, boundary_events=None, boundary_known=None):
         import numpy as np
         import torch
+        from functools import partial
         import torch.nn.functional as Fn
         from pocket_tts.models import flow_lm as F
         from pocket_tts.modules.stateful_module import increment_steps, init_states
