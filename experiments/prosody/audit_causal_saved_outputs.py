@@ -22,6 +22,8 @@ def load_records(run: Path) -> dict[tuple[str, int], dict[str, Any]]:
         record = payload.get("record")
         if not isinstance(record, dict):
             continue
+        record = dict(record)
+        record["_trace"] = payload.get("trace") or {}
         key = (str(record["filename"]), int(record["seed"]))
         if key in records:
             raise ValueError(f"duplicate record key at line {line_no}: {key}")
@@ -53,9 +55,26 @@ def main() -> int:
     for seed in sorted({seed for _, seed in multi}):
         rows = [row for (_, row_seed), row in multi.items() if row_seed == seed]
         caps = sorted(str(row["filename"]) for row in rows if row.get("hit_max_frames"))
+        cap_details = []
+        for row in rows:
+            if not row.get("hit_max_frames"):
+                continue
+            eos = [float(value) for value in (row.get("_trace") or {}).get("eos", [])]
+            cap_details.append({
+                "filename": str(row["filename"]),
+                "seed": seed,
+                "frames": row.get("frames"),
+                "segments": row.get("segments"),
+                "duration_s": row.get("duration_s"),
+                "eos_frames": len(eos),
+                "eos_last": eos[-1] if eos else None,
+                "eos_max": max(eos) if eos else None,
+                "eos_above_minus_one": sum(value > -1.0 for value in eos),
+            })
         by_seed[str(seed)] = {
             "rows": len(rows),
             "cap_rows": caps,
+            "cap_details": cap_details,
             "cap_count": len(caps),
             "mean_duration_s": (sum(float(row["duration_s"]) for row in rows) / len(rows)
                                  if rows else None),
