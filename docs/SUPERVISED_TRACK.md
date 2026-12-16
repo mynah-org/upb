@@ -1763,6 +1763,11 @@ FIRST; trainer implementation with pure tests + independent source review
   λ = 0.0012 ⇒ weighted ratio λ·anchor_eos/(eos_weight·eos) ≈ 0.22 at the
   B3@500 drift scale (band 0.1–0.3 ⇒ λ ∈ [0.0005, 0.0017]). Recorded before
   the arm; gate (iv) verifies the drift actually shrinks (else INCONCLUSIVE).
+  Smoke READ CLEAN 2026-12-16 (`SA-E1-DGX-ANCHORSMOKE`, dgx
+  `_smoke/ANCHOREOS-SMOKE.20261216T082349Z`): fork-identity anchor_eos = 0.0,
+  weighted ratios steps 3–5 ∈ [0.13, 0.24] at λ=0.0012, config limitation
+  keys present. Arm ANCHOREOS25-11 (2000 steps) + PV500/PV2000/FR2000 evals
+  queued on dgx behind it.
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
