@@ -439,7 +439,7 @@ def test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisatio
     stamp = lambda h: (now - dt.timedelta(hours=h)).strftime("%Y%m%dT%H%M%SZ")  # noqa: E731
     q, out, auth = tmp_path / "q.json", tmp_path / "o.json", tmp_path / "a.json"
     q.write_text(json.dumps([{"id": "R10-A", "started_at": iso(1), "finished_at": iso(0.5), "interruptions": [{"started_at": iso(9), "at": stamp(3)}]},     # 0.5 + 6
-                             {"id": "R10-B", "status": "PENDING", "interruptions": [{"started_at": iso(5), "at": stamp(4)}]}, "not an object"]))            # 1, not running now
+                             {"id": "R10-B", "status": "PENDING", "interruptions": [{"started_at": iso(5), "at": stamp(4)}]}]))                            # 1, not running now
     assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(tmp_path / "none.json")) == 0
     assert abs(json.loads(out.read_text())["used_h"] - 7.5) < 0.02
     for bad in ({"ceiling_h": float("inf"), "authorised": "x"}, {"ceiling_h": 36, "authorised": "x", "peer_margin_h": -5}, {"ceiling_h": 9999, "authorised": "x"}):
@@ -452,6 +452,10 @@ def test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisatio
     assert bg.main([str(out), "26", "0", "R10", str(q), str(peer / "p.json")], ceiling_file=str(tmp_path / "none.json")) == 0
     r = json.loads(out.read_text())
     assert abs(r["used_h"] - 9.5) < 0.05 and r["stale_peer_snapshots_charged_h"]
+    # a non-object element is corruption, not zero hours: the guard refuses (hardened in 0f9ba44e)
+    q.write_text(json.dumps([{"id": "R10-A", "started_at": iso(1), "finished_at": iso(0.5)}, "not an object"]))
+    assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(tmp_path / "none.json")) == 4 \
+        and str(q) in json.loads(out.read_text())["unreadable"]
 
 
 def test_order_only_dependencies_can_be_dropped_and_nothing_else(tmp_path):

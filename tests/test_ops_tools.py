@@ -321,10 +321,14 @@ def test_budget_guard_fails_closed_and_charges_a_stale_peer_once(tmp_path):
     args = [str(out), "26", "1", "R10", str(q), str(peer)]
     assert bg.main(args, ceiling_file=str(auth)) == 4 and "snapshot" in str(json.loads(out.read_text())["stale_peer_snapshots_charged_h"])   # no snapshot time
     snap.write_text(f"{(now - dt.timedelta(hours=2)).timestamp():.0f}\n")
+    # R10-OLD (started, never finished, not RUNNING) now refuses the guard outright (0f9ba44e)
+    assert bg.main(args, ceiling_file=str(auth)) == 4
+    assert json.loads(out.read_text())["started_without_finish"] == {str(q): ["R10-OLD"]}
+    q.write_text(json.dumps([{"id": "R10-A", "status": "PASS", "started_at": iso(3).replace("+00:00", ""), "finished_at": iso(2).replace("+00:00", "Z")}]))
     assert bg.main(args, ceiling_file=str(auth)) == 0
     r = json.loads(out.read_text())
     assert abs(r["used_h"] - (0.5 + 1 + 1 + 2)) < 0.01, r                    # margin + local 1 h + peer 1 h up to the snapshot + 2 h since, once
-    assert r["started_without_finish"] == {str(q): ["R10-OLD"]}
+    assert r["started_without_finish"] == {}
     snap.write_text("garbage\n")
     assert bg.main(args, ceiling_file=str(auth)) == 4
     snap.write_text(f"{now.timestamp():.0f}\n")
