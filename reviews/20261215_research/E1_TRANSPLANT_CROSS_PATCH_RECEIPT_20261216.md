@@ -415,6 +415,24 @@ across checkpoints; B3@4000 median frames 73 vs 84 (shorter outputs).
 Coarse cursor COM does not localize the @4000 interior failure. Worker:
 `readout-input-r0r5/cursor_analysis.json`.
 
+## 22. Addendum: LRBB03 (§30) readout — falsified as rescue, tradeoff unfavourable
+
+Paired calibrated readouts (EMA; json on workers `readout-input-r0r5/lrbb11_full_paired.json`,
+`lrbb23_paired.json`; s23 FR control = B3 s11 FR500 rec, LRBB FR PERs identical
+across seeds 0.1346/0.1347):
+
+| gate (§30) | seed 11 | seed 23 | verdict |
+|---|---|---|---|
+| PV500 caps ≤4 | 5 (B3 10, W2 2) | 7 (B3 13) | FAIL both |
+| PV2000 macro CI-upper ≤+0.015 | +0.0064 PASS | +0.0153 (by 0.0003) | guard only (B3@2k already clean) |
+| PV2000 caps (Neon delay check) | 6 | 7 | not cured, delayed at best |
+| FR500 Δ vs B3@500 ≤+0.01 | +0.0299 [+0.0196,+0.0409] | +0.0299 [+0.0203,+0.0406] | FAIL both |
+
+LR attenuation halves caps but costs +0.030 FR PER — magnitude is partial,
+the tradeoff is unfavourable. Scalar backbone-LR line STOPPED per §30
+falsifier + Neon #3 stop-list. Next discriminant: BB-INTERP (§32) — is
+post-hoc backbone interpolation's tradeoff better than LR scaling's?
+
 ## Not verified
 
 MP3 truncation effect on
