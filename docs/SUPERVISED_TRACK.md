@@ -1778,6 +1778,15 @@ FIRST; trainer implementation with pure tests + independent source review
   caps 12; PER clean both.** The λ=0.03 rescue does not replicate across
   seed; §28 stands as a seed-11 result only. No B3-seed23 control exists
   (skipped by design in B1–B3); comparison is vs W2 caps and the seed-11 arm.
+- **Extension addendum (2026-12-16, after seed-23 failure):** (a) matched
+  control B3 recipe seed 23 (no anchor), 500 steps + PV500 eval — without it
+  the seed-23 anchor result has no baseline (caps ≥8 could be anchor-inert or
+  anchor-partial vs an unknown seed-23 level). (b) ANCHORXL@4000: λ=0.03,
+  4000-step schedule, checkpoints 2000/4000, gates = PV4000 macro-PER CI
+  upper ≤ +0.015 vs W2 (the §22 retention bound that B3/CTRL/B2B all fail at
+  +0.020…+0.025) AND FR@4000 Δ vs B3@4000 within +0.01. A pass would extend
+  the anchor claim to the interior macro failure; a fail closes the anchor
+  line for retention (caps-only, seed-11 phenomenon).
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
