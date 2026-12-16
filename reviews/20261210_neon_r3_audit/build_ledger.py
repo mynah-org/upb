@@ -1625,6 +1625,43 @@ add("D13-21", AR, "N-3", "HIGH", "provenance", "main imported stit.receipt, whic
 add("D13-22", AR, "N-4", "MEDIUM", "evaluation", "The calibrated identity rule picks the lowest threshold of a flat optimum (strict improvement, ascending scan): the most permissive operating point, which can inflate false alarms on ambiguous synthesised stops.",
     "CONFIRMED", [], "Read in experiments/r9/next/identity_calib.py. Not patched: the rule produced the published calibrated counts and stays as it is (a change is a new version with both readings side by side).", mitigation="In stit.identity: midpoint of the optimal plateau, stability on independent calibration and evaluation halves, threshold-free separation reported beside the counts.")
 
+# 2026-12-16: trainer revision 7 (v7/ beside v6; section 28 ANCHOR-EOS), its independent implementation review
+# (reviews/20261216_eos28impl/). Revision 7 differs from revision 6 only in upbn/objective3.py and
+# upbn/acquire3.py (the anchored EOS-logit matching option, off by default); v7's run_audit_evidence.sh
+# additionally runs tests/test_anchor_eos28.py. Deployed identical on both workers.
+DIGEST7 = "277f5540eb7f8c8c51dc2eb438629a26247c70d09119215f349f430ab67e6508"    # sha256 of the deployed v7/SOURCES.sha256
+REVISIONS["r7"] = {"sources_digest": DIGEST7, "sources_file": "v7/SOURCES.sha256"}
+EVIDENCE.update({
+    "TESTS-WORKER-R7": {"kind": "tests", "where": "worker", "revision": "r7", "path": "runs/AUDIT-EVIDENCE/tests_worker_v7.json"},
+    "R7-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r7", "path": "runs/AUDIT-EVIDENCE/r7_validation_M1.json"}})
+EVIDENCE_BY_WORKER["w2"]["R7-VALIDATION"] = {"path": "runs/AUDIT-EVIDENCE/r7_validation_M2.json"}
+ANCHOR28 = "ANCHOR28"
+STAGES += [ANCHOR28]
+STAGE_INCLUDES[ANCHOR28] = [R10, LATER]
+STAGE_REVISION[ANCHOR28] = "r7"
+STAGE_EVIDENCE[ANCHOR28] = ["TESTS-WORKER-R7", "R7-VALIDATION"]
+AE28 = "Neon section-28 implementation review (reviews/20261216_eos28impl/NEON_RAW_IMPL_20261216.txt)"
+T28 = "tests/test_anchor_eos28.py::"
+add("AE28-01", AE28, "findings B1+B2 (fixed)", "HIGH", "trainer",
+    "Section 28 ANCHOR-EOS option: the step-0 calibration pass ran with autograd enabled (pinning a full forward graph for the whole run) and its note omitted the lambda factor, so the recorded ratio could not calibrate lambda; smoke-step ratios are warmup-suppressed and quadratic in drift.",
+    "VERIFIED", [ANCHOR28],
+    "Fixed: calibration under torch.no_grad() into a separate anchor_calibration.json (train_telemetry.jsonl keeps one schema per step); anchor_eos_weighted_ratio = lambda * anchor_eos_ratio logged per step; step-0 record demoted to fork-identity sanity check; lambda preregistered from the measured B3@500 drift scale (SUPERVISED_TRACK section 28 addendum, lambda=0.0012). GPU smoke SA-E1-DGX-ANCHORSMOKE: fork anchor exactly 0.0, weighted ratios at steps 3-5 in [0.13, 0.24].",
+    "8e4f3475", [T28 + "test_anchor_eos_weighted_ratio_is_lambda_times_ratio", T28 + "test_anchor_eos_ratios_are_zero_when_native_eos_weight_is_zero", T28 + "test_flag_off_is_numerically_unchanged_at_the_loss_dict_level"], [], ["TESTS-WORKER-R7", "R7-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST7
+add("AE28-02", AE28, "findings NB3+NB4+NB5 (fixed)", "MEDIUM", "trainer",
+    "EOS-only anchoring attached 0.0 * a_z to the autograd graph (wasted backward, NaN risk if a_z were non-finite); the negative-weight guard accepted NaN/+inf; the config limitation keys were emitted only for the EOS weight.",
+    "VERIFIED", [ANCHOR28],
+    "Fixed: the z term is added only when z_weight > 0; finite-and-nonnegative weight guard; donor-share range guard when the anchor is on; limitation keys emitted whenever either anchor weight is on. The GPU smoke config carries both keys (anchor_eos_pass, anchor_cfg_limitation).",
+    "8e4f3475", [T28 + "test_eos_only_mode_adds_lambda_times_anchor_eos_and_ignores_z", T28 + "test_cli_anchor_eos_defaults_off_and_is_resume_locked"], [], ["TESTS-WORKER-R7", "R7-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST7
+add("AE28-03", AE28, "registration", "MEDIUM", "trainer",
+    "Trainer revision 7 must differ from revision 6 only by the section-28 anchor option: any other file drift would silently change the trainer the stage's evidence vouches for.",
+    "VERIFIED", [ANCHOR28],
+    "v7/SOURCES.sha256 is v6 with exactly the upbn/objective3.py and upbn/acquire3.py digests updated (615d5e46..., 232add33...); deployed identical on both workers (digest 277f5540...); v7's run_audit_evidence.sh additionally runs tests/test_anchor_eos28.py (not a pinned source). Flag-off equivalence through native_loss3 is test-pinned; with the option off the trainer behaviour is revision 6.",
+    "8e4f3475", [T28 + "test_flag_off_is_numerically_unchanged_at_the_loss_dict_level"], [], ["TESTS-WORKER-R7", "R7-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST7
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
@@ -1638,7 +1675,7 @@ AL_TOOL = _tool()
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
-              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon fix-quality review": "NEON_FIX_QUALITY_REVIEW.md", "Neon evaluation-loader review": "../20261211_morning/NEON_V5_EVAL_REVIEW.md", "Neon checks review": "../20261211_morning/NEON_CHECKS_REVIEW.md", "Neon design review": "../20261211_gap_cycle/NEON_DESIGN_REVIEW.md", "Luna implementation review (gap cycle)": "../20261211_gap_cycle/LUNA_IMPL_REVIEW.md", "Neon final review (gap cycle)": "../20261211_gap_cycle/NEON_FINAL_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon fix-quality review": "NEON_FIX_QUALITY_REVIEW.md", "Neon evaluation-loader review": "../20261211_morning/NEON_V5_EVAL_REVIEW.md", "Neon checks review": "../20261211_morning/NEON_CHECKS_REVIEW.md", "Neon design review": "../20261211_gap_cycle/NEON_DESIGN_REVIEW.md", "Luna implementation review (gap cycle)": "../20261211_gap_cycle/LUNA_IMPL_REVIEW.md", "Neon final review (gap cycle)": "../20261211_gap_cycle/NEON_FINAL_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md", "Neon section-28 implementation review": "../20261216_eos28impl/NEON_RAW_IMPL_20261216.txt",
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
