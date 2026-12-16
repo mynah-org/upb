@@ -384,6 +384,11 @@ measurer exists.
   already falsified the same way (B1 D1). Split-loss (arm-independent): 500 steps
   reads retention-preserved acquisition, 4,000 reads donor memorisation
   (`reviews/20261215_research/B2B_D2_READOUT_20261215.md`, B1 addendum).
+- Backbone LR attenuation to 3e-6 over 2,000 steps (LRBB03, seeds 11+23, §30):
+  falsified as rescue — calibrated PV500 caps 5/7 vs gate ≤4 (B3 10/13),
+  PV2000 caps 6/7 (delayed, not cured), FR500 cost +0.0299 paired CI>0 both
+  seeds vs gate ≤+0.01. Magnitude reduction trades acquisition for partial
+  cap relief; scalar backbone-LR line stopped. (E1 receipt §22.)
 - Symmetric twin margin (q recall −0.33 [−0.47, −0.22] against the one-way margin): the tested utterance-level hinge; not frame-local contrast.
 - Head-only and body-only scopes: worse than joint FOR q; not measured for the emphatics on the corrected trainer.
 - Cross-voice invariance term A3 / A4: for that implementation (gradient into the encoder, donor audio after a host
