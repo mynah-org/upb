@@ -1,0 +1,76 @@
+[
+ {
+  "id": "SA-D2-DGX2-VOICE2-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=fr UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json VI-BAL1000-EMA $HOME/upb-runtime/exp/nc1/B1BAL-11/train/checkpoint_001000.pt voiceinv $HOME/upb-runtime/readout-input-r0r5/voiceinv/panel.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/gen_voiceinv/results.json",
+     "status": "COMPLETE",
+     "records": 120
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/gen_voiceinv/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/gen_voiceinv/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-D2-DGX2-VOICE2-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh VI-BAL1000-EMA@$HOME/upb-runtime/exp/nc1/VI-BAL1000-EMA/gen_voiceinv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-D2-DGX2-VOICE2-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/VI-BAL1000_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/VI-BAL1000_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/VI-BAL1000_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/VI-BAL1000-EMA/VI-BAL1000_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ }
+]

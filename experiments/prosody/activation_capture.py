@@ -702,6 +702,22 @@ def head_mean_weights(W) -> list:
     return [sum(r[j] for r in rows) / len(rows) for j in range(n)]
 
 
+def newest_query_rows(probs_nested):
+    """Strip singleton query dims from nested newest-query softmax weights.
+
+    The side-band recomputation forms q(...,1,d) @ k(...,d,T) -> (...,1,T);
+    routing summaries consume (heads, positions). Pure list surgery with
+    shape validation: singleton dims are removed only while they wrap the
+    whole row list, never data rows themselves."""
+    rows = probs_nested
+    if isinstance(rows, (str, bytes)) or not isinstance(rows, (list, tuple)) or not rows:
+        raise ValueError("probs must be a non-empty nested sequence")
+    while (isinstance(rows[0], (list, tuple)) and len(rows[0]) == 1
+           and isinstance(rows[0][0], (list, tuple))):
+        rows = [r[0] for r in rows]
+    return rows
+
+
 def routing_row(W, value_vectors=None, target_index=None) -> tuple:
     """One frame's routing summaries from (heads, positions) weights -> ROUTING_COLUMNS tuple (pure).
 
@@ -926,7 +942,7 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                     if attn_mask is not None:
                         s = s.masked_fill(~attn_mask[0, :, -1:].to(torch.bool), float("-inf"))
                     probs = s.softmax(-1)
-                head_rows = probs.cpu().tolist()
+                head_rows = newest_query_rows(probs.cpu().tolist())
                 tpos = state["target_pos"]
                 if tpos is not None and 0 <= tpos < v.shape[2]:
                     vecs = v[0, :, tpos].float().cpu().tolist()
@@ -938,9 +954,14 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                     return
                 try:
                     row = _routing_row_from_qkv(q, k, v, attn_mask)
-                except Exception:
+                except Exception as exc:
                     if resolution_sink is not None:
                         resolution_sink["routing_errors"] = resolution_sink.get("routing_errors", 0) + 1
+                        if "routing_error_sample" not in resolution_sink:
+                            resolution_sink["routing_error_sample"] = (
+                                f"{type(exc).__name__}: {exc} "
+                                f"(q{getattr(q, 'shape', None)} k{getattr(k, 'shape', None)} "
+                                f"v{getattr(v, 'shape', None)} mask{getattr(attn_mask, 'shape', None)})")
                     return
                 state["attn_frame"].append(row)
                 if resolution_sink is not None:

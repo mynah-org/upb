@@ -492,3 +492,13 @@ def test_routing_matrix_roundtrip_via_activation_analysis(tmp_path):
         ac.write_capture(tmp_path / "bad.npz",
                          {"x@attn__base": np.zeros((2, 6))}, h)
     assert not (tmp_path / "bad.npz").exists()
+
+
+def test_newest_query_rows_strips_singleton_dims():
+    # regression (smoke2): (heads, 1, positions) from the newest-query matmul
+    # reached routing_row un-stripped and failed validation on every frame.
+    nested = [[[0.5, 0.5]], [[0.25, 0.75]]]
+    assert ac.newest_query_rows(nested) == [[0.5, 0.5], [0.25, 0.75]]
+    assert ac.newest_query_rows([[0.5, 0.5], [0.25, 0.75]]) == [[0.5, 0.5], [0.25, 0.75]]
+    row = ac.routing_row(ac.newest_query_rows(nested))
+    assert row[0] == pytest.approx(0.625)  # head-mean [.375, .625] centre of mass

@@ -126,9 +126,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   decoupled (1.5,2) READ OUT: C15E2 caps 1/100 PASS but ΔPER CI-upper +0.0161 and tail-del +8 FAIL
   §23 (`CFG_STAGE2_READOUT_20261215.md` addendum) — Stage-2 complete, no arm passes, Stage-3 not reached.
   §26 AMENDED per Neon FAIL-as-written + A0 (`E1_STAGE_A0_20261216.md`: PV4000 interior-dominated,
-  PV500 caps clean-ending shared items, EOS head barely moved vs encoder drift): zero-seam Δb scan
-  QUEUED on dgx 23:45 UTC (B3@500 PV thresholds −2/−3 × seeds 11/29 + FR@−2 guard) → caps locus read;
-  transplants/cross-trajectory after seam controls (§26.1);
+  PV500 caps clean-ending shared items, EOS head barely moved vs encoder drift): **Δb scan READ OUT**
+  (`E1_DB_SCAN_20261216.md` — threshold −2/−3 monotonically rescues PV500 caps 4→2→1 / 6→3→1 at zero
+  PER cost incl. FR guard; logit-level locus supported, no serving change authorised). Next on dgx:
+  S1 seam control (CTRL@2k graft) + S2 reverse transplant + cross-trajectory audit (§26.1 F3/F4);
+  (1b) entry preflight SHIPPED (`entry_preflight.py` wired into entries.py + worker add_entries.py,
+  regression tests per incident, deployed symmetric hash-verified);
   (2) donor-share titration
   §25 B3 AMENDED per Neon PASS-WITH-FIXES F1–F6 (`NEON_B3_RECONCILIATION_20261215.md`): Stage-0
   CTRL@2k evals PASS on dgx (FR EMA 0.1053 clean, RAW 0.1195 already degrading, split-loss
@@ -145,8 +148,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   acquisition cost, exposure replay, challenge generator incl. prompt_pairs, EOS temporal stress, artifact
   index, activation Δ-analysis; deployed symmetric both workers, hashes verified; real smokes on dgx2:
   artifact index 274 runs, EOS stress on BAL PV500, exposure on B1BAL donor) — remaining GPU diagnostic
-  designs there (voice-invariance generation, codec ceiling, backbone patching) need their own
-  preregistrations; dgx2 idle blocker = those preregistrations, nothing authorised to run there yet;
+  designs there now partly run: codec smoke PASS on dgx (tiered compare shipped), voice-invariance
+  first readout descriptive (unseen-speaker ≈ donor; cross-language parent prompts collapse PER —
+  confounded, leakage instrument missing; `VOICE_INVARIANCE_FIRST_20261216.md`), activation capture
+  runner + routing shipped (smoke2 exposed a singleton-dim bug, fixed; smoke3 queued on dgx2).
+  Trait-general measurer inventory done (`reviews/20261216_measurers/`): only sibilant
+  pharyngealisation approaches calibrated-joint today; nasalization + quantity are the next builds
+  (Neon Q7). dgx2 next GPU: capture measured run after smoke3 read; dgx2 idle blocker = smoke3 result;
   (4) identity-calib rescoring of existing PXZS/K0 audio (CPU); (5) R49 E1 fix implementation from the
   subagent design (teacher forcing seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its
   pure tests; (6) dataset profiling rollout (coverage/profile tools on candidate pools from
