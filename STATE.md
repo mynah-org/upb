@@ -223,7 +223,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Nasalisation codec tiers QUOTABLE ×3; speaker-leakage verdicts
   donor/unseen NO_LEAKAGE, parent MIXED. Listening gallery v2 + external PDF
   v2 delivered in ~/Downloads (not published; gallery MIT-row defect was
-  builder-side, packs rebuilt with content-alignment gate).
+  builder-side, packs rebuilt with content-alignment gate). PDF pre-send
+  pass done (v2.1, authored/dated, genealogy articulated, Kabyle row added);
+  gallery ZIP rights verified (references CC BY/CC0 only, prompts
+  metadata-only, builder allowlist fail-closed; ZIP hashes unchanged).
 - **Blockers:** none global. Quotable Lead-B claims still need patching
   integrity PER clause certified (kab-valid recogniser). **Both GPUs idle at
   2026-12-16 ~15:10 UTC with blocker = next diagnostics need new tooling
