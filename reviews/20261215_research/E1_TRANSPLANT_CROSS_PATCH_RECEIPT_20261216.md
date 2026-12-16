@@ -314,6 +314,21 @@ interior localisation (guided audit: opposite-sign GT shift +1.8; interior
 sub/ins/del dominance) remains the open Track-S blocker, now explicitly not
 an EOS-logit-drift problem at the GT-anchor level.
 
+## 15. Addendum: range patching L6–L23 bit-exact; guided@2000 clean
+
+Contiguous range substitution (18 sites, α=1, single pair): RANGEHM wav =
+clean host bit-exact (`16dbc226…`), RANGEMH = clean mod bit-exact
+(`8a387082…`). Single-layer patches only attenuated/created partially;
+substituting the whole L6–L23 span switches the realised condition exactly
+in both directions. Under Neon Q4 patterns this is the distributed
+re-injection pattern: every layer re-reads prefix conditioning, so only
+range substitution overrides it — Lead-B causal site = prefix/range, not a
+single block. (Prefix-token patching remains the cleaner follow-up design;
+range patching is its proven proxy here.)
+
+Guided XL2K@2000 (GT): cond −0.043, uncond −0.036, guided −0.050 (medians
+−0.057/−0.068/−0.122) — gate (iv) holds in all branches at 2000 too.
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on
