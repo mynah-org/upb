@@ -2,9 +2,9 @@
 
 Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`. Do not edit by hand.
 
-Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `ce731b2`.
+Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `e281f9b3`.
 
-Status counts: OPEN 2, CONFIRMED 69, PATCHED 172, VERIFIED 125, REJECTED 20, DEFERRED 31 (total 419).
+Status counts: OPEN 2, CONFIRMED 69, PATCHED 172, VERIFIED 128, REJECTED 20, DEFERRED 31 (total 422).
 
 - Stage `R10_RELEASE`: 42 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 12 blocking findings, 1 unresolved: L3-16
@@ -39,6 +39,7 @@ Status counts: OPEN 2, CONFIRMED 69, PATCHED 172, VERIFIED 125, REJECTED 20, DEF
 - Stage `P2H` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `NC1` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `R6P` (includes LATER_ARMS, R10_RELEASE): 45 blocking findings, 0 unresolved.
+- Stage `ANCHOR28` (includes LATER_ARMS, R10_RELEASE): 46 blocking findings, 0 unresolved.
 
 ## Findings
 
@@ -463,6 +464,9 @@ Status counts: OPEN 2, CONFIRMED 69, PATCHED 172, VERIFIED 125, REJECTED 20, DEF
 | D13-20 | adversarial reviews of 2026-12-12: Muse (cold start) audited by Neon (reviews/20261213_adversarial/NEON_ADVERSARIAL_REVIEW.md, RECONCILIATION.md) N-2 (HIGH) | trainer | Stop loss: binary cross-entropy averaged over all frames (about 50 non-stop frames to 1 for 4-second rows, about 186 to 1 for 15-second rows) with weight 0.1, while every other term excludes the stop slot; long donor rows shift the positive prior; telemetry sums both classes. | **OPEN** | — |  |  | Read by the reviewer; the arithmetic is not re-derived here. No change to a trainer that runs. Mitigation: Trainer revision 7: log positive and negative stop loss apart (no training change); a class weight only after a calibrated experiment. |
 | D13-21 | adversarial reviews of 2026-12-12: Muse (cold start) audited by Neon (reviews/20261213_adversarial/NEON_ADVERSARIAL_REVIEW.md, RECONCILIATION.md) N-3 (HIGH) | provenance | main imported stit.receipt, which existed only on an unmerged STIT branch: the dose builder crashed on import against the documented STIT pin. | **PATCHED** | — | STIT fac6630 |  | STIT main is fac6630 (receipt, selector 5; published 2026-12-12). From fresh clones of STIT main and of this repository the pure tests pass, the rebuild test included. The workers' installed STIT is older and is not moved while chains run: the dose builder must not be run there before the pin is. |
 | D13-22 | adversarial reviews of 2026-12-12: Muse (cold start) audited by Neon (reviews/20261213_adversarial/NEON_ADVERSARIAL_REVIEW.md, RECONCILIATION.md) N-4 (MEDIUM) | evaluation | The calibrated identity rule picks the lowest threshold of a flat optimum (strict improvement, ascending scan): the most permissive operating point, which can inflate false alarms on ambiguous synthesised stops. | **CONFIRMED** | — |  |  | Read in experiments/r9/next/identity_calib.py. Not patched: the rule produced the published calibrated counts and stays as it is (a change is a new version with both readings side by side). Mitigation: In stit.identity: midpoint of the optimal plateau, stability on independent calibration and evaluation halves, threshold-free separation reported beside the counts. |
+| AE28-01 | Neon section-28 implementation review (reviews/20261216_eos28impl/NEON_RAW_IMPL_20261216.txt) findings B1+B2 (fixed) (HIGH) | trainer | Section 28 ANCHOR-EOS option: the step-0 calibration pass ran with autograd enabled (pinning a full forward graph for the whole run) and its note omitted the lambda factor, so the recorded ratio could not calibrate lambda; smoke-step ratios are warmup-suppressed and quadratic in drift. | **VERIFIED** | ANCHOR28 | 8e4f3475 | test_anchor_eos_weighted_ratio_is_lambda_times_ratio, test_anchor_eos_ratios_are_zero_when_native_eos_weight_is_zero, test_flag_off_is_numerically_unchanged_at_the_loss_dict_level; TESTS-WORKER-R7, R7-VALIDATION | Fixed: calibration under torch.no_grad() into a separate anchor_calibration.json (train_telemetry.jsonl keeps one schema per step); anchor_eos_weighted_ratio = lambda * anchor_eos_ratio logged per step; step-0 record demoted to fork-identity sanity check; lambda preregistered from the measured B3@500 drift scale (SUPERVISED_TRACK section 28 addendum, lambda=0.0012). GPU smoke SA-E1-DGX-ANCHORSMOKE: fork anchor exactly 0.0, weighted ratios at steps 3-5 in [0.13, 0.24]. |
+| AE28-02 | Neon section-28 implementation review (reviews/20261216_eos28impl/NEON_RAW_IMPL_20261216.txt) findings NB3+NB4+NB5 (fixed) (MEDIUM) | trainer | EOS-only anchoring attached 0.0 * a_z to the autograd graph (wasted backward, NaN risk if a_z were non-finite); the negative-weight guard accepted NaN/+inf; the config limitation keys were emitted only for the EOS weight. | **VERIFIED** | ANCHOR28 | 8e4f3475 | test_eos_only_mode_adds_lambda_times_anchor_eos_and_ignores_z, test_cli_anchor_eos_defaults_off_and_is_resume_locked; TESTS-WORKER-R7, R7-VALIDATION | Fixed: the z term is added only when z_weight > 0; finite-and-nonnegative weight guard; donor-share range guard when the anchor is on; limitation keys emitted whenever either anchor weight is on. The GPU smoke config carries both keys (anchor_eos_pass, anchor_cfg_limitation). |
+| AE28-03 | Neon section-28 implementation review (reviews/20261216_eos28impl/NEON_RAW_IMPL_20261216.txt) registration (MEDIUM) | trainer | Trainer revision 7 must differ from revision 6 only by the section-28 anchor option: any other file drift would silently change the trainer the stage's evidence vouches for. | **VERIFIED** | ANCHOR28 | 8e4f3475 | test_flag_off_is_numerically_unchanged_at_the_loss_dict_level; TESTS-WORKER-R7, R7-VALIDATION | v7/SOURCES.sha256 is v6 with exactly the upbn/objective3.py and upbn/acquire3.py digests updated (615d5e46..., 232add33...); deployed identical on both workers (digest 277f5540...); v7's run_audit_evidence.sh additionally runs tests/test_anchor_eos28.py (not a pinned source). Flag-off equivalence through native_loss3 is test-pinned; with the option off the trainer behaviour is revision 6. |
 
 ## Evidence
 
@@ -535,3 +539,5 @@ Status counts: OPEN 2, CONFIRMED 69, PATCHED 172, VERIFIED 125, REJECTED 20, DEF
 | ARM-COMMANDS-P2H | record | `runs/AUDIT-EVIDENCE/arm_commands_P2H.json` |
 | TESTS-WORKER-R6 | tests | `runs/AUDIT-EVIDENCE/tests_worker_v6.json` |
 | R6-VALIDATION | record | `runs/AUDIT-EVIDENCE/r6_validation_M1.json` |
+| TESTS-WORKER-R7 | tests | `runs/AUDIT-EVIDENCE/tests_worker_v7.json` |
+| R7-VALIDATION | record | `runs/AUDIT-EVIDENCE/r7_validation_M1.json` |
