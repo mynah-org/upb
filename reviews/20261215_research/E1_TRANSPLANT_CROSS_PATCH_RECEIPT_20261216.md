@@ -398,6 +398,14 @@ Next discriminants: backbone-drift dose (graft rescue at 2000/1000),
 cursor kinematics on existing captures, backbone-side stabilization
 (warmstart caps stabilized but FR cost §18; LR/anchor variants seed-locked).
 
+## 20. Addendum: backbone graft dose curve @1000/@2000
+
+W2-transformer grafts into B3: @2000 caps 2 (=W2; CTRL@2k 5), macro clean;
+@1000 caps 1, macro clean. Backbone drift is already cap-causal by
+1000 steps (BB@500 caps 10→1) and macro-causal by 4000 (§19); @2000 macro
+is clean with or without graft (drift below macro threshold). Dose curve
+supports a single backbone-drift process with step-dependent manifestations.
+
 ## Not verified
 
 MP3 truncation effect on
