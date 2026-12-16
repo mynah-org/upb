@@ -381,9 +381,26 @@ Rollout tool v2 deployed (sha 9bc13ad3…); diagnostic negative for the
 tested PV500 form. PV4000 interior follows Neon Q2 order next (CFG scan,
 @4000 grafts, cursor/TF forensics).
 
+## 19. Addendum: @4000 module grafts localize macro failure to backbone
+
+| graft into B3@4000 | Δmacro vs W2 | vs B3@4000 | verdict |
+|---|---|---|---|
+| + W2 cpe (encoder) | +0.0358 FAIL | +0.0108 ns | no rescue |
+| + W2 transformer | **−0.0028 ns** | **−0.0278 CI<0** | **rescue to W2 level** |
+| + W2 flow_net+out_norm | +0.0336 FAIL | +0.0086 ns | no rescue |
+
+Seam control CTRL@2k+W2cpe: Δ +0.0166 vs CTRL@2k (boot CI [0.0013,0.0330],
+sign ns) — encoder-graft seam penalty ≈+0.017, so the cpe negative stands
+within seam. BB seam clean (§6). CFG scan: cfg1.0 worsens (+0.052 CI>0),
+cfg1.5 +0.0098 ns — uncond-drift hypothesis rejected (seed-11 screening).
+**PV4000 interior locus = transformer backbone** (same module as PV500 caps).
+Next discriminants: backbone-drift dose (graft rescue at 2000/1000),
+cursor kinematics on existing captures, backbone-side stabilization
+(warmstart caps stabilized but FR cost §18; LR/anchor variants seed-locked).
+
 ## Not verified
 
-Encoder seam control; MP3 truncation effect on
+MP3 truncation effect on
 the 8 retried pairs (intervention bounded at donor frames); guided-TF on
 generated trajectories (TF/serving mismatch unresolved); nasalisation codec
 tiers (roundtrip queued); §28 smoke/arm outcomes.

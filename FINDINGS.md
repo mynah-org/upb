@@ -369,7 +369,11 @@ measurer exists.
   and the TF memorisation pattern is not necessary for the free-running
   failure — but step-count, replay-overexposure, TF/free-running mismatch and
   EOS-drift candidates remain confounded, not isolated (causal scope corrected
-  2026-12-16). PV500 caps fail in
+  2026-12-16). **Localization update (2026-12-16, receipt §19): @4000 module
+  grafts — W2 encoder does NOT rescue (seam penalty +0.017 measured at CTRL@2k),
+  W2 flow_net does NOT rescue, W2 transformer DOES rescue macro to W2 level
+  (−0.0028 ns; −0.0278 vs B3@4000 CI<0). The PV4000 interior locus is the
+  transformer backbone, same module as the PV500 caps locus.** PV500 caps fail in
   every arm (Δ+6…+9), so t*=500 remains unverified as an operating point
   (`reviews/20261215_research/B3_D3_READOUT_20261215.md`).
 - Cosine LR decay to `lr_min_ratio=0.1` over 4,000 steps (B2-B seed 11 vs CTRL-11):
