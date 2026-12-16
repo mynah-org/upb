@@ -346,6 +346,23 @@ XL4000 GT audit: cond end-margin mean −0.101 (med −0.046), MSE 0.048 —
 small GT EOS drift despite macro-PER failure, consistent with §14 (interior
 failure is not GT-visible EOS drift). Guided XL2K@2000 all branches ≈0 (§15).
 
+## 17. Addendum: L23-excluded sweep — last substituted layer wins (late binding)
+
+Scores (zˤ|z, clean host −1.876 / mod +4.339) and wav identity:
+X0-18HM = X6-18HM = L18HM single (`05f9a3b5…`, score +1.770);
+X6-22HM = X18-22HM = **L22HM single** (`b2659c18…`, score −3.506, retained
+−0.26 overshoot); MH mirror (4.707). **The last substituted layer wholly
+determines the output; every upstream substitution is overwritten by the
+free downstream layers.** Mechanism consistent with prefix re-reading at
+each block (downstream layers re-inject target conditioning, washing out
+earlier edits) with effective commitment at L22→L23. This replaces the §15
+distributed reading (already tautology-corrected in §16): neither
+single-site early commitment nor uniform distribution — late binding with
+per-layer prefix re-injection. Training implication (Neon Q1): mid-backbone
+regularization alone would be overridden; late-layer prefix readout is the
+causal surface. Prefix-KV band patching (Rank 3) remains the discriminating
+follow-up design.
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on

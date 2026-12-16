@@ -345,9 +345,11 @@ symmetric seam-collapse pattern; α=0.5 monotone at L0, anomalous at L18;
 integrity/multi-pair (MP2) and D1 codec closure pending
 (`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §5, Neon reconciliation
 `reviews/20261216_eos28/`). **Range L6–L23 substitution is bit-exact on 30/30
-cells but includes L23 (bit-exact alone) — tautological, not evidence of
-distributed re-injection (corrected §16, Neon #2); L23-excluded sweep queued.
-D1 identity leg QUOTABLE (§7).**
+cells but includes L23 (bit-exact alone) — tautological (corrected §16).
+**L23-excluded sweep (§17): last substituted layer wholly determines output
+(L22 single = X6-22 = X18-22 bit-identical) — late binding at L22→L23 with
+per-layer prefix re-injection washing out upstream edits.** D1 identity
+leg QUOTABLE (§7).**
 FALSIFIERS: same-checkpoint
 counterfactual patching (host Δ into mod run at backbone sites) does not move
 realisation toward the donor condition; deeper-layer residuals stay ≈1 even
