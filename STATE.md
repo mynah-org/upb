@@ -209,6 +209,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   arm+evals gated on smoke read. Nasalisation: 3 vowel cells validated
   real-side (AUC 0.96–0.996), œ̃ rejected; codec roundtrip queued dgx2.
   Speaker-leakage tool shipped (Experimental, uncalibrated verdicts only).
+  **Trainer revision 7 registered** (v7 beside v6, stage ANCHOR28, gate
+  COMPLETE both workers; first arm attempt was gate-refused under R6P and
+  requeued as R1 under ANCHOR28 — receipt §8). Arm ANCHOREOS25-11 training
+  on dgx; evals queued behind.
 - **Blockers:** none global. §28 arm awaits smoke read; quotable Lead-B claims
   still need patching integrity (non-target PER) measurement.
 

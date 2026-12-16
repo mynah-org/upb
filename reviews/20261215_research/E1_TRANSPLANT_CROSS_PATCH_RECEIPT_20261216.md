@@ -192,6 +192,22 @@ fp32 casts + clamp present). Non-blocking NB3/NB4/NB5 fixed in the same patch;
 tests 65 green; deployed symmetric (objective3 `615d5e46…`, acquire3
 `232add33…`, both workers identical). 6-step smoke queued on dgx.
 
+## 8. Addendum: trainer revision 7 registration (ledger gate incident)
+
+First arm attempt (stage R6P) was refused by the ledger gate: the §28 changes
+to `upbn/objective3.py`/`acquire3.py` are not revision r6. Registered properly
+following the r6 pattern: **revision 7** deployed beside r6 on both workers
+(`v7/SOURCES.sha256` = v6 with exactly those two digests updated, 615d5e46… /
+232add33…, digest `277f5540…` identical both workers, sha256sum -c clean),
+stage **ANCHOR28** bound to r7 (includes R10+LATER), findings AE28-01..03
+VERIFIED on r7, worker evidence `tests_worker_v7.json` (122 passed + mutations
+detected, each worker own run), validation records M1/M2, repo evidence
+regenerated on the dev machine (90 passed; two budget tests aligned to the
+0f9ba44e fail-closed contract in `e281f9b3`). ANCHOR28 gate COMPLETE on both
+workers; R6P gate still COMPLETE (no regression). Failed attempt dir moved
+aside (`ANCHOREOS25-11.failed-gate-20261216`), arm requeued as R1 with fresh
+eval arm names (output-dir uniqueness vs the failed entries).
+
 ## Not verified
 
 Encoder seam control; patching non-target integrity; MP3 truncation effect on
