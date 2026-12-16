@@ -69,6 +69,57 @@ prompt text), and the tool's new content-alignment gate
 → INCONCLUSIVE) makes this class visible instead of silent. No frozen
 scientific panel was modified.
 
+## Rights audit (2026-12-16 pass on the v2 packs)
+
+Every emitted row of both pack manifests was audited against its recorded
+licence and the ZIP contents directly (`unzip -l`):
+
+| pack | reference players | by licence | prompt players |
+|---|---|---|---|
+| A (`049b24ac…`) | 71/71 emitted rows | FLEURS CC-BY-4.0 ×47 · Common Voice 17 CC0-1.0 ×14 · MLS CC-BY-4.0 ×10 | **0** (101 rows `corpus_not_public`, metadata-only; 0 prompt files in ZIP) |
+| B (`23d661d4…`) | 54/54 emitted rows | FLEURS CC-BY-4.0 ×22 · CV17 CC0-1.0 ×13 · MLS-French CC-BY-4.0 ×14 · MLS CC-BY-4.0 ×5 | **0** (140 rows `corpus_not_public`, metadata-only; 0 prompt files in ZIP) |
+
+- **No missing/unknown/non-redistributable licence among embedded
+  references; no removals required.** Recorded licences verified against
+  `data/datasets/sources.json` (FLEURS slice CC BY 4.0 verified; CV17 CC0;
+  MLS slice CC BY 4.0 verified; FR donor receipt on worker: MLS-French
+  CC BY 4.0, `licence_status: RECORDED`) and the release
+  `DATA_LICENCES.md` published-terms line (FLEURS CC BY 4.0 / MLS
+  CC BY 4.0 / CV17 CC0). Corpus mapping is by path/name convention from
+  the 2026-12-13 row check (same limitation as that record: licence
+  *texts* not re-downloaded). CC-BY attribution is present per row in
+  `ATTRIBUTION.md` + manifest; CV rows carry no speaker identification
+  beyond pool utterance ids (Mozilla ask noted, not violated).
+- **Voice prompts:** zero prompt audio in either ZIP; prompts are
+  metadata-only (speaker/text/IPA/rights shown). No voice-cloning consent
+  is inferred from corpus licences.
+- **TTS generated audio:** Pack A — release weights CC BY 4.0 + Kyutai
+  foundation CC BY 4.0 as recorded in `DATA_LICENCES.md`/identity;
+  Pack B — experimental checkpoint, terms unstated/not released: treat
+  the Pack B ZIP as internal/listening-only, not redistributable as a
+  model output bundle (its human references remain CC-BY/CC0 as above).
+- **Builder hardening (permanent):** the tool previously accepted any
+  non-empty licence string. It now enforces a fail-closed allowlist
+  (`licence_redistributable`: CC0/PD/CC-BY/CC-BY-SA only; NC/ND/ARR/
+  unknown/unrecognised → diagnostic metadata-only, no ZIP embedding),
+  applies the same check to a recorded `prompt_licence`, and emits a
+  share-alike notice for CC BY-SA material. Tests: 23/23 (allowlist
+  table, NC reference, SA notice, NC prompt licence). Tool sha
+  `e0dceeed…` deployed symmetric both workers.
+- **Rebuild proof:** both packs were rebuilt to a scratch directory with
+  the hardened tool (`rebuild-check/` on dgx) — ZIP SHA-256 **byte-
+  identical** to the shipped packs (`049b24ac…`, `23d661d4…`),
+  dispositions unchanged. Shipped packs therefore stand unchanged; no
+  player removals were needed.
+
+Residual unverified (rights): licence texts not re-downloaded (recorded
+terms relied on, as in the release record); per-file upstream revision
+is dataset/pool-level in the manifests (pool row-check receipt cited in
+`DATA_LICENCES.md`), not per-row URLs; speaker-consent/voice-cloning
+rights for corpus prompts are *not* established by corpus licences and
+are therefore never used for prompt players — a dedicated consent record
+would be required before any prompt audio could be embedded.
+
 ## Inventory: what existed, what was reused
 
 | artefact | state found | reuse decision |
