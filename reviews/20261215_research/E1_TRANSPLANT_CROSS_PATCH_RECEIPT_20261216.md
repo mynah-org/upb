@@ -208,6 +208,33 @@ workers; R6P gate still COMPLETE (no regression). Failed attempt dir moved
 aside (`ANCHOREOS25-11.failed-gate-20261216`), arm requeued as R1 with fresh
 eval arm names (output-dir uniqueness vs the failed entries).
 
+## 9. Addendum: section 28 arm readout (λ=0.0012), nasalisation tiers, leakage
+
+**ANCHOR-EOS λ=0.0012 (2000 steps, checkpoints 500/2000): caps NOT rescued.**
+PV500 anchored@500: caps 10 vs B3@500 10 (ΔPER −0.0012 ns), vs W2 caps 10 vs 2
+— gate (i) FAIL. PV2000: caps 2, ΔPER ns vs CTRL@2000 and W2 (regression guard
+(iii) clean). FR2000: PER 0.105, caps 1/100 (guard clean). Telemetry
+anchor_eos (training replay batches): step500 0.063, step1000 0.218 — drift
+only partially suppressed at this λ. Gates (i) fails, (iv) proper GT
+end-margin measurement on the anchored checkpoint queued (CROSSANCHOR500);
+dose-response arm λ=0.01 @500 steps queued (ANCHORHITRAIN + PV500/FR500
+evals): if TF drift is eliminated there yet caps persist, the §28 falsifier
+fires and the locus pivots to free-running trajectory dynamics. Scoring of
+the R1 generations was recovered manually with `preserve_score.sh` after an
+expect-path arm-name mismatch marked GENs INCONCLUSIVE (generations
+themselves COMPLETE, 188/188 wavs; no regeneration).
+
+**Nasalisation codec tiers: QUOTABLE ×3** (ɑ̃|a AUC codec 0.9813, ɔ̃|ɔ 0.9832,
+ɛ̃|ɛ 0.9446; cross recall ≥0.92, coverage 1.0; œ̃|œ rejected real-side,
+excluded). Worker `CODEC-D1-FRNASAL/nasal_codec_summary.json`.
+
+**Speaker leakage (calibrated RawNet3, FR AUC 0.998 / IT 0.994):** donor and
+unseen-speaker NO_LEAKAGE_DETECTED (median gaps +0.139/+0.140); parent
+cross-language MIXED_OR_AMBIGUOUS (gap +0.038, leakage 11/40, coverage 0.675,
+weakness concentrated in 13 FLEURS prompts). Unseen≈donor parity survives;
+parent collapse is neither quotable nor wholesale donor snap-back
+(`reviews/20261216_voice_leakage/REPORT.md`).
+
 ## Not verified
 
 Encoder seam control; patching non-target integrity; MP3 truncation effect on
