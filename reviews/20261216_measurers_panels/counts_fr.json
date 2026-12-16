@@ -1,0 +1,55 @@
+{
+ "mode": "fr",
+ "source": "/home/gabriele/frankenstein-lab/phon/v3_060/v3a_train_ipa.jsonl",
+ "counts": {
+  "nasal|œ|half=0": 1337,
+  "nasal|œ|half=1": 1420,
+  "nasal|ɑ|half=0": 8064,
+  "nasal|ɑ|half=1": 8773,
+  "nasal|ɔ|half=0": 4645,
+  "nasal|ɔ|half=1": 4652,
+  "nasal|ɛ|half=0": 2856,
+  "nasal|ɛ|half=1": 2801,
+  "oral|œ|half=0": 1318,
+  "oral|œ|half=1": 1310,
+  "oral|ɑ|half=0": 19132,
+  "oral|ɑ|half=1": 19906,
+  "oral|ɔ|half=0": 2363,
+  "oral|ɔ|half=1": 2403,
+  "oral|ɛ|half=0": 12598,
+  "oral|ɛ|half=1": 12735
+ },
+ "excluded": {
+  "nasal|œ|nasal_adjacent": 22,
+  "nasal|ɑ|nasal_adjacent": 3215,
+  "nasal|ɔ|nasal_adjacent": 1522,
+  "nasal|ɛ|nasal_adjacent": 525,
+  "oral|œ|nasal_adjacent": 215,
+  "oral|ɑ|nasal_adjacent": 6450,
+  "oral|ɔ|nasal_adjacent": 3626,
+  "oral|ɛ|nasal_adjacent": 5519
+ },
+ "speakers_per_half": {
+  "0": [
+   "fr-10827",
+   "fr-112",
+   "fr-11247",
+   "fr-11743",
+   "fr-11772",
+   "...(74 total)"
+  ],
+  "1": [
+   "fr-10032",
+   "fr-10058",
+   "fr-10065",
+   "fr-10082",
+   "fr-103",
+   "...(64 total)"
+  ]
+ },
+ "n_speakers_per_half": {
+  "0": 74,
+  "1": 64
+ },
+ "utterances_with_eligible": 4828
+}

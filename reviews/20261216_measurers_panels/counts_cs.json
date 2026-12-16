@@ -1,0 +1,28 @@
+{
+ "mode": "csg1",
+ "source": "/home/gabriele/fable-upb-staging/data/r9pool7s/train.jsonl",
+ "counts": {
+  "long|a|half=None": 2043,
+  "long|e|half=None": 1314,
+  "long|i|half=None": 4100,
+  "long|o|half=None": 56,
+  "long|u|half=None": 715,
+  "short|a|half=None": 6530,
+  "short|e|half=None": 8863,
+  "short|i|half=None": 6301,
+  "short|o|half=None": 8039,
+  "short|u|half=None": 2416,
+  "short|ɪ|half=None": 258,
+  "short|ʊ|half=None": 830
+ },
+ "excluded": {},
+ "speakers_per_half": {
+  "None": [
+   "...(1 total)"
+  ]
+ },
+ "n_speakers_per_half": {
+  "None": 1
+ },
+ "utterances_with_eligible": 1991
+}
