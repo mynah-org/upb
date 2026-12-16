@@ -31,11 +31,16 @@ SHA-256 plus the generation configuration; missing fingerprint fields fail
 closed. Rows carry their own used-IPA/route/frontend fields; a missing
 route or reference marks the row, it is never silently substituted.
 
-Licence rule: a reference player is emitted only with a recorded licence;
-unverifiable references go to the diagnostic section. Corpus prompt audio
-is a player only when ``prompt_rights == "redistributable"``; otherwise the
-prompt is metadata only (corpus recordings are never redistributed as
-public voice prompts).
+Licence rule (fail-closed allowlist): a reference player is emitted only
+when the row's recorded licence is positively redistributable — CC0,
+public domain, or CC BY / CC BY-SA (with share-alike outside NC/ND) —
+anything else (missing, unknown, NC/ND, all-rights-reserved or
+unrecognised strings) sends the row to the diagnostic section
+metadata-only, never silently kept. Corpus prompt audio is a player only
+when ``prompt_rights == "redistributable"`` (and any recorded
+``prompt_licence`` also passes the allowlist); otherwise the prompt is
+metadata only (corpus recordings are never redistributed as public voice
+prompts, and no voice-cloning consent is inferred from a corpus licence).
 
 Content-alignment gate (separated verdicts — an audio PASS never implies
 a semantic/phonetic PASS): every row gets independent verdicts
@@ -429,6 +434,29 @@ def content_verdicts(row: dict[str, Any], qc_by_role: dict[str, Any],
 
 
 # ------------------------------------------------------------------ selection
+def licence_redistributable(licence: Any) -> tuple[bool, str]:
+    """Fail-closed redistributable-licence check for embedded audio.
+
+    Allows CC0 / public domain / CC BY / CC BY-SA. Everything else —
+    including NC/ND variants, unknown or unrecognised strings — denies.
+    Returns (allowed, normalised_or_reason).
+    """
+    s = re.sub(r"\s+", " ", str(licence or "").strip().upper())
+    if not s or s == "UNKNOWN":
+        return False, "missing_or_unknown_licence"
+    if "ALL RIGHTS RESERVED" in s or "ARR" == s:
+        return False, "all_rights_reserved"
+    stripped = s.replace("CC-BY-SA", "").replace("CC BY-SA", "").replace("CC-BY", "").replace("CC BY", "")
+    tokens = set(re.split(r"[^A-Z0-9]+", stripped))
+    if "NC" in tokens or "ND" in tokens:
+        return False, "noncommercial_or_noderiv_no_clause"
+    if s in ("CC0", "CC0-1.0", "PD", "PUBLIC DOMAIN", "CC0 1.0"):
+        return True, s
+    if re.match(r"^CC[- ]BY(-SA)?($|[- ])", s):
+        return True, s
+    return False, "licence_not_in_redistributable_allowlist"
+
+
 def _hash_key(seed: int, row_id: str) -> str:
     return hashlib.sha256(f"{seed}\x00{row_id}".encode()).hexdigest()
 
@@ -600,8 +628,9 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                 reasons.append("missing_reference_marked_not_substituted")
             elif ref_qc and ref_qc.get("verdict") == "FAIL":
                 reasons.append("reference_qc_fail")
-            elif ref_qc and (not ref_license or ref_license.lower() == "unknown"):
-                reasons.append("reference_licence_unverifiable")
+            elif ref_qc and not licence_redistributable(ref_license)[0]:
+                reasons.append("reference_licence_not_redistributable:"
+                               + licence_redistributable(ref_license)[1])
             gen_qc = qc.get("generated")
             gen_fail = gen_qc is None or gen_qc.get("verdict") == "FAIL"
             is_challenge = (str(row.get("category") or "") in CHALLENGE_CATEGORIES
@@ -663,9 +692,11 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                     if role == "prompt":
                         include = include and row.get("prompt_rights") == "redistributable" \
                             and qc.get("verdict") != "FAIL"
+                        if row.get("prompt_licence") is not None:
+                            include = include and licence_redistributable(row["prompt_licence"])[0]
                     if role == "reference":
                         lic = str((row.get("reference_source") or {}).get("license") or "")
-                        include = include and bool(lic) and lic.lower() != "unknown"
+                        include = include and licence_redistributable(lic)[0]
                     audio_entry = None
                     if include:
                         stem = f"{stem_base}__{role}"
@@ -793,6 +824,11 @@ def _attribution(identity: dict[str, Any], rows: list[dict[str, Any]]) -> str:
         seen.add(key)
         lines.append(f"| {r['id']} | {r.get('language') or ''} | {src.get('dataset') or '—'} "
                      f"| {src.get('license') or 'UNVERIFIED'} | {src.get('attribution') or '—'} |")
+    if any("SA" in str((r.get("reference_source") or {}).get("license") or "").upper()
+           for r in rows):
+        lines += ["", "**Share-alike notice:** this pack contains CC BY-SA reference "
+                  "material; redistribution of those recordings carries share-alike "
+                  "obligations for the adapted material.", ""]
     lines += ["", "Corpus voice prompts are not redistributed in this pack; prompt "
               "players appear only where the recorded prompt rights allow it.", ""]
     return "\n".join(lines)

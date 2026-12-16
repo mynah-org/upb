@@ -1299,7 +1299,15 @@ copied raw; a loudness-normalised **playback copy** (target RMS default
 exceeds 0.5 dB, and becomes the player source — originals are read-only
 (re-hashed at the end; a changed source aborts). No trim/denoise ever.
 Prompt players appear only with `prompt_rights="redistributable"`;
-corpus prompts stay metadata-only. (4) The finished pack is verified
+corpus prompts stay metadata-only. **Redistributable-licence allowlist
+(fail-closed, 2026-12-16 rights pass):** a reference player/ZIP embedding
+requires the row licence to pass `licence_redistributable` — CC0,
+public domain, CC BY or CC BY-SA only; missing/unknown/NC/ND/ARR or
+unrecognised strings send the row to diagnostic metadata-only at build
+time (CC BY-SA rows get a share-alike notice in `ATTRIBUTION.md`). A
+recorded `prompt_licence` must pass the same allowlist in addition to
+`prompt_rights="redistributable"`; corpus prompt audio is never a player
+on licence grounds alone (no voice-cloning consent is inferred). (4) The finished pack is verified
 before acceptance (every HTML ref resolves, no external refs, every audio
 decodes at duration > 0, `SHA256SUMS` matches, no filename collisions);
 failure exits non-zero and removes staging. Identity JSON must carry
@@ -1345,7 +1353,7 @@ Licences are only as good as the manifest's `reference_source` records;
 the tool refuses players for missing licences but cannot verify them.
 EOS/ASR verdicts stay with their own calibrated tools (§§10–11).
 
-**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (19
+**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (23
 synthetic: verification/ZIP/sums, fake-STIT instruments, reference-fail →
 diagnostic, generated-fail → challenge, zero-duration no-player,
 collision fail-closed, normalisation-copies-only, prompt-rights gate,
@@ -1354,7 +1362,9 @@ extra-sentence → diagnostic with AUDIO PASS separated, structural match
 PASS + TTS INCONCLUSIVE without recogniser, uncalibrated recognised →
 INCONCLUSIVE never PASS, calibrated exact recognised → PASS, missing
 transcript → INCONCLUSIVE, documented crop recorded, undocumented crop
-fails closed, prompt metadata shown when player withheld).
+fails closed, prompt metadata shown when player withheld, licence
+allowlist table + NC reference → diagnostic/no-player, CC BY-SA player +
+share-alike notice, NC prompt licence blocks player).
 
 **Example.** Synthetic CLI verified on the development machine (3 rows,
 quiet generated audio): players point at `audio/norm__*`, raw copies and

@@ -351,3 +351,46 @@ def test_prompt_metadata_shown_when_player_withheld(tmp_path):
     html_text = (out / "index.html").read_text()
     assert "secret prompt words" in html_text
     assert "metadata only (no redistributable prompt audio)" in html_text
+
+
+def test_licence_allowlist_table():
+    ok = ["CC0-1.0", "CC0", "CC BY 4.0", "CC-BY-4.0", "CC BY-SA 4.0", "Public domain"]
+    no = ["", "unknown", "CC BY-NC 4.0", "CC BY-ND 4.0", "All rights reserved",
+          "CC BY-NC-SA 4.0", "proprietary", "GPL-3.0"]
+    for lic in ok:
+        assert lg.licence_redistributable(lic)[0] is True, lic
+    for lic in no:
+        assert lg.licence_redistributable(lic)[0] is False, lic
+
+
+def test_nonredistributable_reference_goes_diagnostic_no_player(tmp_path):
+    rows = [_row(tmp_path, "ncrow", ref_license="CC BY-NC 4.0")]
+    out, _ = _run(tmp_path, rows)
+    disp, doc = _dispositions(out)
+    assert disp["ncrow"] == "diagnostic"
+    r = [x for x in doc["rows"] if x["id"] == "ncrow"][0]
+    assert r["reference"]["player_included"] is False
+    assert any("not_redistributable" in x for x in r["disposition_reasons"])
+    import zipfile as _zf
+    names = _zf.ZipFile(out.with_suffix(".zip")).namelist() \
+        if (out.with_suffix(".zip")).exists() else _zf.ZipFile(str(out) + ".zip").namelist()
+    assert not any("ncrow" in n and "reference" in n for n in names)
+
+
+def test_sharealike_reference_player_with_attribution_notice(tmp_path):
+    rows = [_row(tmp_path, "sarow", ref_license="CC BY-SA 4.0")]
+    out, _ = _run(tmp_path, rows)
+    disp, doc = _dispositions(out)
+    assert disp["sarow"] == "main"
+    r = [x for x in doc["rows"] if x["id"] == "sarow"][0]
+    assert r["reference"]["player_included"] is True
+    assert "Share-alike" in (out / "ATTRIBUTION.md").read_text()
+
+
+def test_prompt_nc_licence_blocks_player_despite_rights_flag(tmp_path):
+    row = _row(tmp_path, "pnc", prompt_rights="redistributable")
+    row["prompt_licence"] = "CC BY-NC 4.0"
+    out, _ = _run(tmp_path, [row])
+    _, doc = _dispositions(out)
+    r = [x for x in doc["rows"] if x["id"] == "pnc"][0]
+    assert r["prompt"]["player_included"] is False
