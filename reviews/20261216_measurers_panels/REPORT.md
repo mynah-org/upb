@@ -489,3 +489,35 @@ Reading, honestly:
    coda-insertion guard at apply time on generated audio (§1.4 step 5);
    any generated-audio scoring. Alignment coverage on real speech is
    4299/4299 (≥95% F8 requirement met for Real→Real only).
+
+## 5. Italian stop gemination interval extractor + calibration (2026-12-16, dgx2 CPU) — added later same day
+
+Tool: `experiments/prosody/gem_interval.py` (pure tests
+`tests/test_gem_interval.py`, 10 passed locally). It locates each within-word
+intervocalic stop interval (closure+burst) from waveform energy alone —
+proportional phone zones only place the flanking-vowel search windows; the
+span itself never receives the singleton/geminate label (label-swap mutation
+tested). Primary feature fixed before calibration: `rate_norm` = interval
+seconds × word phones/sec. Panel: `panel_it_gem.jsonl` on dgx2
+(`/home/gabriele/upb-runtime/exp/panel_it_gem.jsonl`, 195 rows → 143 unique
+utterances, 663 planned tokens). Coverage: files_ok 139/143; measured tokens
+p 61/63? (see summary), t 403/445, k 118/135 planned measured-or-abstained
+with abstentions counted per class (no_interval/no_flanking_vowel_peak/
+out_of_range): measured p 61/71, t 403/457, k 118/135 planned. Artifacts: `gem_calib/{tokens_final.jsonl,summary_final.json,
+contrast_validate.json,calib_{p,t,k}.json}`. **PROVISIONAL:** the boundary
+rule was settled on this panel's worst-case waveforms, so a held-out panel
+and independent review are required before any cell is authoritative.
+
+STIT `contrast.validate` (pin) on `rate_norm`, per consonant: **t validated**
+(real AUC 0.880 [0.841,0.915], 140 marked/263 plain, wrong-label null pass,
+unseen-word worse BAcc 0.738 pass); **p rejected** (real AUC 0.894 pass but
+wrong-label permutation null failed — context confound not excluded;
+identity_calib `not_tested`: only 11/11 positive tokens per half);
+**k rejected** (AUC 0.862, unseen-word BAcc 0.679 < 0.70).
+identity_calib --feature cross-check (speaker-disjoint halves):
+t AUC 0.9009 BA 0.8252 **rejected** (below 0.90/0.85 pair gate on BA);
+k AUC 0.8216 BA 0.7787 rejected; p not_tested (<20/half).
+So today: one contrast-validated marking cell (t, STIT route), **no joint
+speaker-disjoint cell at the F8 gate for any consonant**, and no codec (F5)
+tier. Next: held-out panel + p/k span refinement; vowel length stays deferred
+(no speaker-labelled pool).

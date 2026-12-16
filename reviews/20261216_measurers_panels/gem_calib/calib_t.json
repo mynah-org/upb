@@ -1,0 +1,59 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "gem_t",
+ "feature": "rate_norm",
+ "positive_symbols": [
+  "tL"
+ ],
+ "negative_symbols": [
+  "t"
+ ],
+ "positive_tokens": [
+  "tL"
+ ],
+ "negative_tokens": [
+  "t"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 78,
+   "neg": 122
+  },
+  "report": {
+   "pos": 62,
+   "neg": 141
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": 1.5,
+ "auc": 0.9009,
+ "positive_judged_positive": 0.8065,
+ "negative_judged_negative": 0.844,
+ "balanced_accuracy": 0.8252,
+ "per_token_report_half": {
+  "t": {
+   "n": 141,
+   "judged_positive": 0.156
+  },
+  "tL": {
+   "n": 62,
+   "judged_positive": 0.8065
+  }
+ },
+ "pairs": {
+  "tL|t": {
+   "auc": 0.9009,
+   "balanced_accuracy": 0.8252,
+   "n": [
+    62,
+    141
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.901, balanced accuracy 0.825",
+  "tL|t: AUC 0.901, balanced accuracy 0.825"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "gem_p",
+ "feature": "rate_norm",
+ "positive_symbols": [
+  "pL"
+ ],
+ "negative_symbols": [
+  "p"
+ ],
+ "positive_tokens": [
+  "pL"
+ ],
+ "negative_tokens": [
+  "p"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 11,
+   "neg": 16
+  },
+  "report": {
+   "pos": 11,
+   "neg": 23
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "status": "not_tested",
+ "reasons": [
+  "fewer than 20 tokens of a class in a half"
+ ]
+}

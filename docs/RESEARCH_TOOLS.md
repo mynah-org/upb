@@ -1232,6 +1232,41 @@ layer leaves the prefix KV cache untouched (seam/shortening confound — read
 both directions + α dose before claiming a site); transplants carry seam
 risk that only the S1/BB0-style clean-base graft control can bound.
 
+## 26. `gem_interval.py` — Italian stop-gemination interval extractor — Experimental (provisional calibration)
+
+Problem: quantity/gemination had no usable localiser (CTC spans collapse to
+one frame; label-timed cues are circular). `gem_interval.py` locates the
+intervocalic stop interval (closure+burst) from waveform energy only: word
+timings + phone position place search windows, the span closure valley and
+boundaries are acoustic, and the singleton/geminate label is read only after
+measurement (label-swap mutation is test-pinned). Primary feature
+`rate_norm` = interval_s × word phones/sec, fixed before calibration;
+secondary features (raw interval, closure, utterance-rate and vowel-ratio
+normalisations, speaker median) are emitted for audit.
+
+Usage (verified by `--help`; run measured panel on dgx2 via `cpu.sh`):
+
+```
+gem_interval.py PANEL.jsonl OUT_TOKENS.jsonl [--audio-root DIR]
+                [--summary-out SUMMARY.json] [--max-items N] [--stit-src DIR]
+```
+
+Input panel rows need filename/audio/word timings/token indices as built in
+`reviews/20261216_measurers_panels/panel_it_gem.jsonl`; output is one token
+row per planned token (measured features or counted abstention reason).
+Refuses to overwrite outputs. Calibration: STIT pin `contrast.validate` per
+consonant on `rate_norm`, plus `identity_calib --feature` speaker-disjoint
+cross-check (placeholder symbols `tL|t` etc. because `sym()` strips `ː`).
+
+First calibration (2026-12-16, provisional — boundary rule settled on the
+same panel): STIT route validates **t** (AUC 0.880, unseen-word BAcc 0.738),
+rejects p (permutation-null failure) and k (unseen-word 0.679);
+identity_calib rejects t on BA (0.8252 < 0.85) and k, p not_tested. No joint
+F8-gate cell and no codec tier yet. Limits: 5 ms hop/20 ms window smearing;
+word-timing (not phone-timing) windows; lenited stops yield short
+non-vowel gaps (flagged `weak_closure`); within-word intervocalic stratum
+only. Report: `reviews/20261216_measurers_panels/REPORT.md` §5.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
