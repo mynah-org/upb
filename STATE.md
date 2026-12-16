@@ -217,10 +217,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   **λ=0.03→1 cap (gate i PASS)**, production XL2K gates (ii)(iii)(iv) PASS
   (receipt §10–11). §28 validated as research arm at the 500-step operating
   point; PV2000 caps 5 (=CTRL) bound longer horizons. **Seed-23 replication
-  FAILED (caps 13) — rescue is seed-11 specific (receipt §12).** Nasalisation codec tiers QUOTABLE ×3;
-  speaker-leakage verdicts donor/unseen NO_LEAKAGE, parent MIXED.
-- **Blockers:** none global. §28 arm awaits smoke read; quotable Lead-B claims
-  still need patching integrity (non-target PER) measurement.
+  FAILED (caps 13) — rescue is seed-11 specific (receipt §12); B3-s23 control
+  caps also 13, anchor inert at s23 (§13).** XL@4000 macro gate FAIL
+  (+0.0285, =B3@4000; FR guard clean) — anchor line closed for retention (§14).
+  Nasalisation codec tiers QUOTABLE ×3; speaker-leakage verdicts
+  donor/unseen NO_LEAKAGE, parent MIXED. Listening gallery v2 + external PDF
+  v2 delivered in ~/Downloads (not published; gallery MIT-row defect was
+  builder-side, packs rebuilt with content-alignment gate).
+- **Blockers:** none global. Quotable Lead-B claims still need patching
+  integrity PER clause certified (kab-valid recogniser). **Both GPUs idle at
+  2026-12-16 ~15:10 UTC with blocker = next diagnostics need new tooling
+  first:** (a) Lead-B prefix-token/range patching (Neon Q4 distributed/late
+  pattern) — implement prefix-site patching in activation_patching.py;
+  (b) PV4000 interior localisation via prefix-rollout (§26.1 secondary) —
+  design exists, tool not built. No authorised GPU chain is pending.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

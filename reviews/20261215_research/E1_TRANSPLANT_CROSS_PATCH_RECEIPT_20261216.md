@@ -302,6 +302,18 @@ remains downgraded (§12): no operating point. A multi-seed anchor study
 (≥3 seeds/arm) would be required to estimate any average effect — not
 launched; budget discipline.
 
+## 14. Addendum: XL@4000 — macro gate FAIL, anchor line closed for retention
+
+ANCHORXL4000 (λ=0.03, 4000 steps): PV4000 macro Δ vs W2 **+0.0285
+[+0.0119,+0.0457]** — CI-upper exceeds the +0.015 bound; vs B3@4000
++0.0035 ns (identical failure). Caps 4 vs W2 2. Per the preregistered
+extension rule: **the anchor does not rescue the 4000-step interior macro
+failure; the anchor line is closed for retention.** Remaining §28 value is
+the seed-11 PV500 cap phenomenon (§10–13), itself seed-specific. PV4000
+interior localisation (guided audit: opposite-sign GT shift +1.8; interior
+sub/ins/del dominance) remains the open Track-S blocker, now explicitly not
+an EOS-logit-drift problem at the GT-anchor level.
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on
