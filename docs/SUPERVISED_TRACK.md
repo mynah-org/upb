@@ -1813,6 +1813,15 @@ Stopped by this decision: 4000-step runs (until PV4000 localized), §28
 anchor tuning/multi-seed, single-seed claims, Tamil gated training,
 Kabyle macro-gated training (recogniser floor invalid).
 
+**Readout (2026-12-16):** ckpt150 caps at W2 level both seeds (2 vs 2,
+macro ns) but FR PER 0.332 (encoder-only 150 steps acquires little).
+ckpt500: caps s11 **5** (vs B3 10), s23 **2** (vs B3 13) — stabilization
+real but gate (i) strict fail at s11 (>4); FR PER **+0.024 (s11) / +0.020
+(s23)** vs B3@500 both CI>0 → gate (ii) FAIL both seeds. Warmstart trades
+French acquisition for cap stability; not adopted as-is. Step-0-shock
+falsifier (ckpt500 ≥8) not met — shock contributes, but phase-2 still
+reintroduces instability at s11 and costs FR quality (only 350 joint steps).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch

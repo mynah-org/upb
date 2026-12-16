@@ -363,6 +363,24 @@ regularization alone would be overridden; late-layer prefix readout is the
 causal surface. Prefix-KV band patching (Rank 3) remains the discriminating
 follow-up design.
 
+## 18. Addendum: FR-WARM-CPE readout; prefix-rollout full panel
+
+**FR-WARM-CPE (§29):** ckpt150 (encoder-only): PV caps 2=2 W2 both seeds,
+macro ns; FR PER 0.332. ckpt500: caps s11 5 (B3 10), s23 2 (B3 13);
+PV macro ns vs W2 both; FR PER +0.0239/+0.0204 vs B3@500 (CI>0 both).
+Gates (i) strict fail s11, (ii) fail both → not adopted. Shock hypothesis
+partially supported (caps fall) at an FR-quality cost.
+
+**Prefix-rollout full panel (25 items, v2 stop-time):** labels
+SHARED_HORIZON_EFFECT 14, BASELINE_TF_FAILURE 7, EARLY_FAILURE_BY_5 1,
+NO_ROLLOUT_FAILURE 2, INCONCLUSIVE 1, ZERO_HORIZON 0. Own-generator median
+stop errors similar across child/W2/CTRL@2000 at every Δ (Δ8: 2.5/10.5/0.5);
+censoring ~30% at Δ=1 for all generators. No child-specific horizon failure
+isolated — the release seam dominates (Neon Q2 critique confirmed in data).
+Rollout tool v2 deployed (sha 9bc13ad3…); diagnostic negative for the
+tested PV500 form. PV4000 interior follows Neon Q2 order next (CFG scan,
+@4000 grafts, cursor/TF forensics).
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on
