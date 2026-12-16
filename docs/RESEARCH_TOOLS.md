@@ -1074,6 +1074,117 @@ claims need its same-checkpoint controls.
 **Tests.** `tests/test_activation_capture.py`. **Place:** §26/§27 mechanism
 work beside §§5, 8, 9, 20; measured runs so far in `D3_CAPTURE_FIRST_20261216.md`.
 
+## 24. `speaker_leakage.py` — F6 speaker-leakage check — Experimental
+
+**Problem.** §27.1 F6 (`docs/SUPERVISED_TRACK.md`): no voice-invariance claim
+may be quoted from a PER prompt gap alone — a model that ignores the prompt
+and snaps back to a donor voice passes the phonetic gap while covertly
+switching voice. The first descriptive readout
+(`reviews/20261215_research/VOICE_INVARIANCE_FIRST_20261216.md`) has no
+leakage instrument; STIT pin `8b9631f` ships no packaged speaker evaluator
+(only research runners, below).
+
+**How.** Embedder-agnostic and pure (stdlib + numpy core; no audio, no
+model). For each generated wav it computes cosine of unit embeddings:
+`sim_prompt_wav`, sim to the prompt-speaker centroid, sim to
+same-speaker-other-utterance controls (`sim_prompt_other`, plus
+`prompt_self_sim_other` = prompt wav vs its speaker's other utterances, an
+embedder sanity measure), and sim to donor-voice references (max over donor
+speaker centroids, prompt speaker identity excluded; target-speaker centroid
+reported beside it). Item verdicts on
+`gap = sim_prompt_wav − sim_donor_best` vs `--margin` (default 0.05, stated
+placeholder, not calibrated): `gap < −margin` → `LEAKAGE_SUSPECTED`,
+`gap > margin` → `PROMPT_FAITHFUL`, else `AMBIGUOUS`; no donor references →
+`INCONCLUSIVE`. Condition verdicts fail closed: `INCONCLUSIVE` when no item
+is decidable, a supplied calibration fails, or no same-speaker-other
+prompt control exists at all; `LEAKAGE_SUSPECTED` when the median gap is
+below −margin; `NO_LEAKAGE_DETECTED` only when the median gap exceeds
++margin and the leakage fraction of decided items is ≤
+`--max-leakage-fraction` (default 0.25); otherwise `MIXED_OR_AMBIGUOUS`.
+With no calibration the evidence level is `DESCRIPTIVE_UNCALIBRATED`.
+
+**Embedding source (recommended default, with limits).** Precompute one
+vector per wav and feed `--embeddings` (the pure, testable path), or embed
+through `--manifest/--embedder`. The documented default is STIT's research
+RawNet3 recipe (`mynah-stit/examples/runners/direct_runner.py`
+`stit-direct:speaker`): ESPnet
+`espnet/voxcelebs12_rawnet3@153240190990fb4120e0aceafaa3ef57773f830d` via
+VERSA `speaker_model_setup`, 16 kHz resample — built in as
+`--embedder builtin:rawnet3` (lazy imports; linear-interp resampling instead
+of direct_runner's `resample_poly`, a stated deviation; **Experimental**,
+unverified without the VERSA/espnet env). Licence per STIT's whitelist:
+code Apache-2.0, weights CC-BY-4.0 (VoxCeleb1+2 training). Limits: cosine
+scales are embedder-specific (mixed embedder identities in one manifest are
+refused); RawNet3-class embedders are trained mostly on English celebrity
+speech, so per-language calibration cells are required — supply STIT
+`pair_cell` output (`stit.calibration.pair_cell`: same/different real-speech
+pairs → AUC/EER; AUC < `--calibration-min-auc` 0.90 or <30 pairs of a kind →
+every condition INCONCLUSIVE). Any other embedder plugs in as
+`--embedder module:function` (`function(path) → 1-D vector`) or
+`module:Class` with `embed(path)`.
+
+**Usage.** `speaker_leakage.py --embeddings EMB.jsonl|EMB.json|EMB.npz
+[--calibration CAL.json] [--margin 0.05] [--max-leakage-fraction 0.25]
+[--out REPORT.json] [--no-items]`; embedder mode:
+`--manifest ROWS.jsonl --embedder module:fn|builtin:rawnet3
+[--rawnet3-cache-dir DIR]`. Exit 0 = all conditions `NO_LEAKAGE_DETECTED`,
+1 = leakage/mixed, 4 = inconclusive present, 2 = validation error,
+6 = `--out` exists. `--help` verified by tests.
+
+**I/O.** In (JSONL/JSON rows; NPZ arrays `embeddings,keys` + optional
+`speakers,roles,conditions,prompt_keys,prompt_speakers,target_speakers,
+items,paths,pools,embedder`): `key, embedding, speaker, role
+(generated|prompt|reference), condition (donor|unseen_speaker|parent,
+aliases accepted), prompt_key, prompt_speaker (must match the prompt row),
+target_speaker, pool (donor default|parent|other), item, embedder`. Fail
+closed: duplicate keys, zero/non-finite/mixed-dimension embeddings, mixed
+embedder identities, unknown condition, missing/mismatched prompt. Out:
+`upb-speaker-leakage/1` — `conditions{...}` (counts, sim/gap stats, control
+coverage, verdict, evidence level) + per-item records (all sims, gap,
+verdict) unless `--no-items`; sorted keys, no timestamps/paths. Full schema
+in the module docstring.
+
+**Limits.** Geometry ≠ perception: an uncalibrated or language-biased
+embedder, or the generated-vs-real domain gap (generated wavs are
+codec output, references real), can manufacture or hide a gap — calibrate
+per language/scope before quoting, ideally on codec-roundtripped real
+speech (§22). Centroids average within-speaker variation (per-utterance max
+reported beside). Controls required for a quotable verdict do not calibrate
+the margin. This gates whether a PER prompt gap may be quoted as voice
+invariance; it replaces no PER/cap/duration reporting.
+
+**Tests.** `python3 -m pytest -q tests/test_speaker_leakage.py` (25, pure):
+known-geometry cosines/centroids; mutation tests — swapping prompt/donor
+embedding labels flips `PROMPT_FAITHFUL`→`LEAKAGE_SUSPECTED`, swapping
+condition labels swaps the condition verdicts; prompt-speaker
+self-exclusion; missing donor refs / missing controls → INCONCLUSIVE;
+calibration pass/fail labelling; all validation refusals; JSONL/JSON/NPZ
+loaders; embedder mode (fake function/class, builtin RawNet3 with faked
+VERSA/soundfile); CLI exit codes 0/1/2/4/6 and `--help`.
+
+**Example (executed, synthetic).** One target speaker D, unseen U, parent P;
+generations sit on D (donor prompt), on U (unseen prompt), and on D despite
+the P parent prompt: `speaker_leakage.py --embeddings emb.jsonl` → exit 1;
+donor/unseen `NO_LEAKAGE_DETECTED` (gap mean +0.993796), parent
+`LEAKAGE_SUSPECTED` (sim_prompt 0.004969 vs donor-best 0.996265, gap
+−0.991296) — the covert voice-switch the PER gap cannot see.
+
+**Activation on the first voice-invariance artifacts (no regeneration).**
+On the worker holding `readout-input-r0r5/voiceinv/` and
+`VI-BAL1000-EMA/gen_voiceinv2` (120 generated wavs, 40 targets × donor /
+unseen / parent): build one embeddings manifest — generated wavs (condition
+from the prompt-pair filename suffixes / `prompt_condition`), the prompt
+wavs per row (`prompt_key`), ≥1 other utterance per prompt speaker and donor
+reference utterances per target speaker (`target_speaker` from the target
+row's `speaker`, refs tagged `pool=parent` for the Italian pool, donor refs
+untagged) — embed via the STIT direct_runner RawNet3 feature path in its
+VERSA env (CPU through `cpu.sh`, `builtin:rawnet3` or the runner cache), add
+fr/it `pair_cell` calibrations from real same/different pairs, pre-register
+`--margin`, run this tool on CPU. Cost ≈0 GPU-h; the blocker to a quotable
+verdict is the per-language calibration cells, not compute. **Place:** F6
+gate beside §17 prompt_pairs panels and §11 paired PER — PER-by-condition
+stays descriptive until a condition reads `NO_LEAKAGE_DETECTED` here.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
