@@ -125,7 +125,7 @@ diluted by stretched/capped tail frames (stratify interior vs tail before
 `lang_film.w` rows with the base — a clean BB double-null points there next,
 before any abstract interaction claim.
 
-## 6. Addendum: backbone grafts BB1/BB2 — clean double dissociation (BB0 pending)
+## 6. Addendum: backbone grafts BB0/BB1/BB2 — clean double dissociation
 
 `model.flow_lm.transformer.*` (192 tensors) grafts, PV500 calibrated paired:
 
@@ -134,9 +134,10 @@ before any abstract interaction claim.
 | BB1 B3@500 + W2 backbone | caps **1 vs 10** (7 better, 0 worse, sign p=0.0156); ΔPER +0.0116 CI crosses 0 | vs W2: caps 1 vs 2, Δ +0.0008 ns |
 | BB2 W2 + B3@500 backbone | caps **12 vs 2** (9 worse, 1 better, p=0.0215); ΔPER −0.0052 CI crosses 0 | vs B3@500: caps 12 vs 10, Δ +0.0056 ns |
 
-This is Neon outcome-table Pattern 1 (clean double dissociation) modulo the
-BB0 seam control (CTRL@2k + W2 backbone, scoring at receipt time): backbone
-transfer rescues and induces cap polarity at clean PER in both directions.
+BB0 seam control (CTRL@2k + W2 backbone): ΔPER +0.0033 CI crosses 0 vs
+CTRL@2k, caps 2 vs 5 — seam clean. This is Neon outcome-table Pattern 1
+(clean double dissociation): backbone transfer rescues and induces cap
+polarity at clean PER in both directions, with the seam bounded by BB0.
 Combined with inert head/encoder grafts, the PV500-cap locus is the transformer
 backbone (conditioning→EOS-logit path), not `out_eos` weights, not the encoder
 alone, and not child-acoustic garbage. Implication for §28: the parent-anchored
