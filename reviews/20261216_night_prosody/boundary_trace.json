@@ -1,0 +1,2829 @@
+{
+ "collisions": {
+  "schema_v2_none": {
+   "comma_attached_eq_standalone": false,
+   "comma_eq_period_attached": true,
+   "comma_eq_question_attached": true,
+   "equal_to_none": {
+    "comma_attached": false,
+    "comma_standalone": false,
+    "final_exclamation": false,
+    "final_period": false,
+    "final_question": false,
+    "none": true,
+    "period_attached": false,
+    "period_standalone": false,
+    "question_attached": false,
+    "semicolon_attached": false
+   },
+   "final_period_eq_final_question": true,
+   "stream_lengths": {
+    "comma_attached": 10,
+    "comma_standalone": 10,
+    "final_exclamation": 10,
+    "final_period": 10,
+    "final_question": 10,
+    "none": 9,
+    "period_attached": 10,
+    "period_standalone": 10,
+    "question_attached": 10,
+    "semicolon_attached": 10
+   }
+  },
+  "schema_v3_none": {
+   "comma_attached_eq_standalone": false,
+   "comma_eq_period_attached": true,
+   "comma_eq_question_attached": true,
+   "equal_to_none": {
+    "comma_attached": false,
+    "comma_standalone": false,
+    "final_exclamation": false,
+    "final_period": false,
+    "final_question": false,
+    "none": true,
+    "period_attached": false,
+    "period_standalone": false,
+    "question_attached": false,
+    "semicolon_attached": false
+   },
+   "final_period_eq_final_question": true,
+   "stream_lengths": {
+    "comma_attached": 10,
+    "comma_standalone": 10,
+    "final_exclamation": 10,
+    "final_period": 10,
+    "final_question": 10,
+    "none": 9,
+    "period_attached": 10,
+    "period_standalone": 10,
+    "question_attached": 10,
+    "semicolon_attached": 10
+   }
+  }
+ },
+ "config": {
+  "feature_version": 2,
+  "keep_punctuation": true,
+  "stress": "attach"
+ },
+ "punctuation_segment_features": {
+  "!": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "!",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "\"": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "\"",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "'": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "'",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  ",": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "-": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "-",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  ".": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": ".",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  ":": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": ":",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  ";": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": ";",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "?": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "?",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "—": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "—",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  },
+  "…": {
+   "tokens_in_word": [
+    {
+     "text": "a",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "…",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "v2_medial": [
+    "is_punctuation"
+   ],
+   "v2_word_final": [
+    "is_punctuation",
+    "word_final"
+   ],
+   "v3_word_final": [
+    "is_punctuation",
+    "word_final",
+    "state_stress_known",
+    "state_tone_known",
+    "state_quantity_known"
+   ]
+  }
+ },
+ "punctuation_set_v2": [
+  "!",
+  "\"",
+  "'",
+  "(",
+  ")",
+  ",",
+  "-",
+  ".",
+  ":",
+  ";",
+  "?",
+  "[",
+  "]",
+  "¡",
+  "«",
+  "»",
+  "¿",
+  "–",
+  "—",
+  "…"
+ ],
+ "schema_constants": {
+  "v2_FEATURE_DIM": 87,
+  "v2_is_punctuation_is_single_bit": true,
+  "v3_BOUNDARY_DIM": 5,
+  "v3_BOUNDARY_TYPES": [
+   "minor",
+   "major",
+   "question",
+   "exclamation"
+  ],
+  "v3_FEATURE_DIM": 129,
+  "v3_is_punctuation_is_single_bit": true
+ },
+ "segment_cases": [
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ wˈɜːld",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ, wˈɜːld.",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_index": 3,
+     "word_initial": true
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 2,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": false,
+     "word_index": 3,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ , wˈɜːld .",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": ".",
+     "word_final": true,
+     "word_initial": true
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ";",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "?",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ";",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "?",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ; wˈɜːld?",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ";",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "?",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ";",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "?",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "!",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "…",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "!",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "…",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ! wˈɜːld…",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "!",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "…",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "!",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "…",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ  wˈɜːld",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": true,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": false
+    }
+   ],
+   "ipa": "hɛlˈoʊ,wˈɜːld",
+   "tokens_drop_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈo",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "h",
+     "word_final": false,
+     "word_initial": true
+    },
+    {
+     "text": "ɛ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "o",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ʊ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": ",",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "w",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "ɜː",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "l",
+     "word_final": false,
+     "word_initial": false
+    },
+    {
+     "text": "d",
+     "word_final": true,
+     "word_initial": false
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "a",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_index": 1,
+     "word_initial": true
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_index": 2,
+     "word_initial": true
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "a",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_index": 1,
+     "word_initial": false
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_index": 2,
+     "word_initial": true
+    }
+   ],
+   "ipa": "a ˈ b",
+   "tokens_drop_punct": [
+    {
+     "text": "a",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "a",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "a",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    },
+    {
+     "text": "b",
+     "word_final": true,
+     "word_initial": true
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": ",",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": true
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": ",",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    }
+   ],
+   "ipa": ",",
+   "tokens_drop_punct": [],
+   "tokens_keep_punct": [
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": ",",
+     "word_final": true,
+     "word_initial": true
+    }
+   ]
+  },
+  {
+   "encoder_historical": [
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_index": 0,
+     "word_initial": true
+    }
+   ],
+   "encoder_phonetic": [
+    {
+     "text": "ˈ",
+     "word_final": false,
+     "word_index": 0,
+     "word_initial": false
+    }
+   ],
+   "ipa": "ˈ",
+   "tokens_drop_punct": [
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_keep_punct": [
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    }
+   ],
+   "tokens_separate_stress": [
+    {
+     "text": "ˈ",
+     "word_final": true,
+     "word_initial": true
+    }
+   ]
+  }
+ ],
+ "typed_mode": {
+  "known_none_on_final": [
+   "is_vowel",
+   "word_final",
+   "two_phase",
+   "e1_voiced",
+   "e1_height_ge_near_open",
+   "e1_height_ge_open_mid",
+   "e1_height_ge_mid",
+   "e1_height_ge_close_mid",
+   "e1_back_back",
+   "e1_round",
+   "e2_voiced",
+   "e2_height_ge_near_open",
+   "e2_height_ge_open_mid",
+   "e2_height_ge_mid",
+   "e2_height_ge_close_mid",
+   "e2_height_ge_near_close",
+   "e2_back_back",
+   "e2_round",
+   "state_stress_applicable",
+   "state_tone_applicable",
+   "state_quantity_applicable",
+   "boundary_known"
+  ],
+  "major_on_final": [
+   "is_vowel",
+   "word_final",
+   "two_phase",
+   "e1_voiced",
+   "e1_height_ge_near_open",
+   "e1_height_ge_open_mid",
+   "e1_height_ge_mid",
+   "e1_height_ge_close_mid",
+   "e1_back_back",
+   "e1_round",
+   "e2_voiced",
+   "e2_height_ge_near_open",
+   "e2_height_ge_open_mid",
+   "e2_height_ge_mid",
+   "e2_height_ge_close_mid",
+   "e2_height_ge_near_close",
+   "e2_back_back",
+   "e2_round",
+   "state_stress_applicable",
+   "state_tone_applicable",
+   "state_quantity_applicable",
+   "boundary_major",
+   "boundary_known"
+  ],
+  "minor_on_final": [
+   "is_vowel",
+   "word_final",
+   "two_phase",
+   "e1_voiced",
+   "e1_height_ge_near_open",
+   "e1_height_ge_open_mid",
+   "e1_height_ge_mid",
+   "e1_height_ge_close_mid",
+   "e1_back_back",
+   "e1_round",
+   "e2_voiced",
+   "e2_height_ge_near_open",
+   "e2_height_ge_open_mid",
+   "e2_height_ge_mid",
+   "e2_height_ge_close_mid",
+   "e2_height_ge_near_close",
+   "e2_back_back",
+   "e2_round",
+   "state_stress_applicable",
+   "state_tone_applicable",
+   "state_quantity_applicable",
+   "boundary_minor",
+   "boundary_known"
+  ],
+  "minor_on_nonfinal_rejected_by_encoder_contract": "encoder attaches typed events only when tok.word_final (encoder.py:386); schema alone would accept the vector",
+  "question_on_final": [
+   "is_vowel",
+   "word_final",
+   "two_phase",
+   "e1_voiced",
+   "e1_height_ge_near_open",
+   "e1_height_ge_open_mid",
+   "e1_height_ge_mid",
+   "e1_height_ge_close_mid",
+   "e1_back_back",
+   "e1_round",
+   "e2_voiced",
+   "e2_height_ge_near_open",
+   "e2_height_ge_open_mid",
+   "e2_height_ge_mid",
+   "e2_height_ge_close_mid",
+   "e2_height_ge_near_close",
+   "e2_back_back",
+   "e2_round",
+   "state_stress_applicable",
+   "state_tone_applicable",
+   "state_quantity_applicable",
+   "boundary_question",
+   "boundary_known"
+  ],
+  "unknown_on_final": [
+   "is_vowel",
+   "word_final",
+   "two_phase",
+   "e1_voiced",
+   "e1_height_ge_near_open",
+   "e1_height_ge_open_mid",
+   "e1_height_ge_mid",
+   "e1_height_ge_close_mid",
+   "e1_back_back",
+   "e1_round",
+   "e2_voiced",
+   "e2_height_ge_near_open",
+   "e2_height_ge_open_mid",
+   "e2_height_ge_mid",
+   "e2_height_ge_close_mid",
+   "e2_height_ge_near_close",
+   "e2_back_back",
+   "e2_round",
+   "state_stress_applicable",
+   "state_tone_applicable",
+   "state_quantity_applicable"
+  ]
+ },
+ "typed_mode_errors": {
+  "known_in_none_mode": "boundary_known requires boundary_mode='typed'",
+  "typed_event_without_known": "typed boundary event requires boundary_known=True",
+  "typed_in_none_mode": "boundary_type requires boundary_mode='typed'"
+ }
+}

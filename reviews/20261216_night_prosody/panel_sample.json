@@ -1,0 +1,72 @@
+{
+ "boundary_state_counts": null,
+ "bytes": 78537,
+ "file": "~/upb-runtime/exp/nc1/ANCHORXL2KPV500-EMA/gen_pv/eval_manifest.jsonl",
+ "first_row_keys": [
+  "audio",
+  "duration",
+  "filename",
+  "ipa",
+  "language",
+  "prompt_audio",
+  "prompt_policy",
+  "self_prompt",
+  "speaker",
+  "split"
+ ],
+ "first_split_keys": [
+  "ipa_full",
+  "pause_s",
+  "prompt_s",
+  "source_audio",
+  "source_duration",
+  "target_start_s",
+  "words_prompt",
+  "words_target"
+ ],
+ "has_words_list_split_n": 0,
+ "has_words_list_top_n": 0,
+ "n_rows": 94,
+ "sha256": "5c3e2791355e992f521c4ce9a28f8cdd9fb1171b474c80d0e11ebdc656407728",
+ "split_keys": {
+  "ipa_full": 82,
+  "pause_s": 82,
+  "prompt_s": 82,
+  "source_audio": 82,
+  "source_duration": 82,
+  "target_start_s": 82,
+  "words_prompt": 82,
+  "words_target": 82
+ },
+ "split_pause_s": {
+  "max": 1.28,
+  "mean": 0.358,
+  "median": 0.22,
+  "n": 82,
+  "p90": 0.74
+ },
+ "split_pause_s_gt_0.3_n": 34,
+ "split_pause_s_present_n": 82,
+ "split_prompt_s": {
+  "max": 5.07,
+  "mean": 3.409,
+  "median": 3.231,
+  "n": 82,
+  "p90": 4.72
+ },
+ "top_level_keys": {
+  "audio": 94,
+  "duration": 94,
+  "filename": 94,
+  "ipa": 94,
+  "language": 94,
+  "prompt_audio": 94,
+  "prompt_policy": 94,
+  "self_prompt": 82,
+  "speaker": 94,
+  "split": 82,
+  "text": 12
+ },
+ "words_entry_keys": {},
+ "words_example": null
+}

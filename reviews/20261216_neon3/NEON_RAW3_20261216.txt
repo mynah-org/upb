@@ -1,0 +1,189 @@
+Confirmed: `END OF INPUT` marker received; **5 files** read (`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md`, `docs/SUPERVISED_TRACK.md` §§26–30, `reviews/20261216_prosody_audit/REPORT.md`, `FINDINGS.md` excerpts, `PUBLIC_DATASET_CANDIDATES_20261215.md`). Read-only scientific review; no edits, commands, launches, or GO.
+
+---
+
+### Preliminary Audit of Current Evidence & One Critical Gate Gap in LRBB03
+
+- **MEASURED**: Transformer backbone (`model.flow_lm.transformer.*`, 192 tensors) is the common causal locus for both PV500 caps (double dissociation: BB1 `10→1`, BB2 `2→12`, BB0 seam clean) and PV4000 interior macro failure (`−0.0028` ns vs W2, `−0.0278` CI<0 vs B3@4000; `cpe` and `flow_net` fail; CFG lowering worsens). Graft rescue holds across steps `@500/@1000/@2000/@4000`.
+- **MEASURED**: Late binding in K0L patching (`L22` single = `X6-22` = `X18-22` bit-exact; upstream edits overwritten by downstream blocks).
+- **MEASURED**: Two missing measurements on existing artifacts create confounds right now:
+  1. **BB1 (`B3@500+W2bb`) was never scored on FR500** — we do not yet know how much FR acquisition lives in the backbone vs `cpe`+`flow_net`.
+  2. **Non-cap late stops (`speech_bounds` trail_est > 5 s: 17/188 = 9.0% on XL2K@500 PV500, PER 0.20)** have NOT been measured on W2, CTRL@2k, B3@500, or XL2K s23 (0 GPU-h CPU check).
+  3. **Critical gap in §30 LRBB03 gates**: PV2000 macro is *already* clean on plain B3/CTRL@2k (`+0.0007` vs W2), and `3e-6` LR over 2,000 steps is only ~600 default-LR backbone steps. Passing PV2000 macro on LRBB03 is only a **regression guard**, not proof of PV4000 retention, and caps could merely be **delayed from step 500 to step 2000**. Read **PV2000 caps, FR2000 PER, FR nasalisation, and `speech_bounds` late-stops** on LRBB03 before declaring a pass.
+
+---
+
+### Q1 — EOS/Backbone Next (Conditional on LRBB03)
+
+#### A. Inference-Only Discriminants (ZERO training — run FIRST, ~1.2 GPU-h total)
+
+**Rank I1 (0.7 GPU-h): Parent-child backbone-only weight interpolation (`α`-grid) on existing `B3@500` (s11, s23) and `B3@4000` (s11)**
+- **Design**: Linear interpolation $\theta_{\text{bb}}(\alpha) = (1-\alpha)\theta_{\text{W2,bb}} + \alpha\theta_{\text{B3,bb}}$ on `model.flow_lm.transformer.*` ONLY, keeping child `cpe.*` and `flow_net.*` at $\alpha=1$ (distinct from the historical `FINDINGS.md` negative which used one coefficient across encoder+backbone on 1 seed). Grid $\alpha \in \{0.0, 0.25, 0.50, 0.75, 1.0\}$ (reuse existing $\alpha=1$ and PV $\alpha=0$; **add FR500 on $\alpha=0$ BB1**).
+- **HYPOTHESIS**: If PV caps/macro are radial drift-magnitude failures while FR adaptation occupies a low-norm/encoder-assisted subspace, an interior $\alpha^* \in [0.25, 0.75]$ achieves Pareto dominance (PV rescued, FR intact).
+- **Matched control**: Unmodified `B3@500` (s11, s23), `B3@4000` (s11), and `W2` (same panels/gen seeds).
+- **Gates**: PV500 calibrated caps $\le 4$ both seeds; PV4000 macro CI-upper $\le +0.015$ vs W2; FR500 & FR4000 $\Delta\text{PER} \le +0.01$ vs unmodified B3; late-stop rate (trail > 5 s, `speech_bounds`) $\le \text{W2} + 3\text{ pp}$.
+- **Falsifier**: No $\alpha$ achieves caps $\le 4$ without FR $\Delta\text{PER} > +0.015$ (linear tradeoff, no Pareto knee) $\Rightarrow$ **FR adaptation and PV drift are collinear in backbone weight space; scalar shrinkage / isotropic L2-SP cannot solve it alone**.
+- **Priority shift**: A clean Pareto knee at $\alpha \approx 0.5$ elevates **L2-SP** to Training Rank 1 (and provides an immediate post-hoc merge baseline). No knee kills isotropic magnitude regularization.
+
+**Rank I2 (0.5 GPU-h): Layer-subset backbone grafts on existing `B3@500` (s11, s23) and `B3@4000` (s11)**
+- **Design**: Swap W2 weights into ONLY late blocks (`L18–L23`, 6 blocks — motivated by MEASURED §17 late binding at L22→L23) vs early/mid blocks (`L0–L17`, 18 blocks), plus mandatory seam control `CTRL@2k + W2(L18–23)`. Score PV500, FR500, PV4000, FR4000, late-stops.
+- **HYPOTHESIS**: Late prefix-readout layers (`L18–23`) differentially drive either EOS/macro drift or FR phonetic readout, separating retention from acquisition by depth.
+- **Matched control**: Full BB1 graft (`L0–23`), unmodified B3, and `CTRL@2k + W2(L18–23)` seam control (must show $\Delta\text{PER} \le +0.008$ vs `CTRL@2k`).
+- **Gates**: One band achieves PV500 caps $\le 4$ (both seeds) + PV4000 macro CI-upper $\le +0.015$ vs W2 with FR $\Delta\text{PER} \le +0.01$ vs B3, while the complementary band does not.
+- **Falsifier**: Both sub-grafts fail or incur seam $\Delta\text{PER} > +0.015$ $\Rightarrow$ drift is distributed across depth; **drop layer-subset freeze/LR**.
+
+#### B. Ranked Single-Variable Training Arms (Conditional on LRBB03 + I1 + I2)
+
+All training arms use B3 recipe (`W2` parent, 0.25 donor share, **both seeds 11 & 23**), evaluated on the **4-metric gate**: (1) PV500 & PV2000 calibrated caps $\le 4$ both seeds, (2) PV2000 macro CI-upper $\le +0.015$ vs W2, (3) FR500 $\Delta\text{PER} \le +0.01$ vs `B3@500` paired + FR nasalisation recall $\ge 0.80$/FA $\le 0.15$ on 3 D1-QUOTABLE contrasts, (4) `speech_bounds` late-stops (>5 s) $\le \text{W2} + 3\text{ pp}$ (once CPU W2 baseline is measured).
+
+| Rank | Training Arm | Hypothesis (HYPOTHESIS) | Matched Control | Est. GPU-h (2 seeds) | Falsifier & Priority Change |
+|---|---|---|---|---|---|
+| **T1** | **Backbone L2-SP penalty** $\lambda_{\text{sp}}\|\theta_{\text{bb}}-\theta_{\text{W2,bb}}\|_2^2$ on `transformer.*` only, default LR `1e-5` (requires Neon source review + r8 + 6-step smoke; calibrate $\lambda_{\text{sp}}$ from Stage A0 $\|\Delta\theta_{\text{bb}}\|_2^2$ at step 500 so penalty grad $\approx 0.25\times$ flow grad) | Unlike uniform `0.3×` LR (which slows high-gradient FR directions equally with null-space drift), L2-SP permits fast FR adaptation at `1e-5` while pulling low-curvature parent-drift directions back to W2 at equilibrium. **Run ONLY if LRBB03 fails FR or regresses PV2000 caps AND I1 shows a Pareto knee.** | `B3` ($\lambda_{\text{sp}}=0$) & `LRBB03`, s11+s23 | **2.2 GPU-h** (500-step gated screen + smoke); +2.8 if extended to 2000 | $\|\Delta\theta_{\text{bb}}\|_2$ drops $\ge 40\%$ vs B3@500 yet caps $\ge 8$ on either seed, OR FR500 $\Delta\text{PER} > +0.01$ $\Rightarrow$ isotropic anchor refuted; pivot to Fisher/EWC directional anchor or data-mismatch test (T4). |
+| **T2** | **Layer-subset LR/freeze** (freeze or `0.1×` LR on the PV-causal band identified by **I2**, `1e-5` on the rest + `cpe`) | Late commitment blocks (`L18–23`) vs `L0–17` separate stopping/macro retention from FR adaptation. **Run ONLY if I2 shows clean band dissociation.** | `B3` (uniform `1e-5`) & `LRBB03` (`3e-6`), s11+s23 | **2.0 GPU-h** (500-step screen); +2.8 to 2000 | Pre-falsified by I2 (0 training GPU-h spent) OR trained arm fails caps/FR gate on either seed $\Rightarrow$ close layer-partitioning. |
+| **T3** | **Data-distribution control (r7, ZERO trainer code change): Fragment/duration-matched FR donor (`self_split` / 3–6 s slices matching PV)** | **HYPOTHESIS from FILE 3**: 164/188 PV items are `self_split` mid-utterance fragments (3.88 s med) vs 100% full long utterances in FR (11.66 s med). Mixing long full-utterance FR rows shifts the backbone's length/EOS prior — a *directional* shift immune to scalar LR! | `B3` (full-utterance FR) s11+s23, matched donor share/steps | **1.8 GPU-h** (500 steps × 2 seeds + evals, valid r7 immediately) | Caps remain $\ge 8$ and late-stops unchanged vs B3@500 $\Rightarrow$ utterance-length/completeness mismatch refuted as PV500 cap driver. |
+| **T4 (Lowest)** | **Warmstart dose-down** (50 steps `encoder`-only + **500 full joint steps**, total 550, fixing §29's confound of only 350 joint steps + LR restart) | §29 reduced caps (`10→5` s11, `13→2` s23) but starved FR by 150 joint steps; matching 500 joint steps after 50-step warmup may recover FR. **Low priority**: step-0 shock cannot explain why PV4000 macro fails after PV2000 passes. | `B3@500` (0+500 joint) & §29 `WARM-CPE`, s11+s23 | **1.8 GPU-h** (550 steps × 2 seeds + evals) | s11 caps $> 4$ or FR500 $\Delta\text{PER} > +0.01$ at matched 500 joint steps $\Rightarrow$ close warmstart line permanently. |
+
+#### C. What to STOP Immediately if LRBB03 Fails on Magnitude (Caps $\ge 8$ on Either Seed)
+1. **STOP all scalar backbone-LR sweeps** (no `1e-6`, `5e-6`, or LR-schedule variants — B2-B falsified decay, LRBB03 falsifies 3.3× attenuation).
+2. **STOP warmstart dose-down (T4)** (if 3.3× slower backbone updates from step 0 still produce caps, 50 steps of encoder warmup will not cure it).
+3. **STOP isotropic L2-SP (T1)** unless I1 unexpectedly reveals a sharp Pareto knee (otherwise radial magnitude is refuted).
+4. **STOP all 4,000-step training runs** (already held).
+5. **PIVOT** to: **(i) T3 fragment/length-matched FR donor** (tests directional EOS-prior shift at 0 code risk), **(ii) I2 layer-subset grafts**, and **(iii) diagonal-Fisher / EWC backbone anchor** (protecting parent-high-curvature directions specifically, rather than isotropic L2-SP).
+
+**VERDICT: Run inference-only backbone α-grid (I1) + layer-subset grafts (I2) first (~1.2 GPU-h); rank next training as L2-SP (only if I1 has a knee) > layer-subset LR (only if I2 dissociates) > length-matched FR donor (zero code change, top pivot if LRBB03 fails on magnitude) > warmstart dose-down, and kill all scalar LR/warmstart tuning immediately if LRBB03 fails.**
+
+---
+
+### Q2 — Prosody / Boundaries
+
+#### Ranking of (a), (b), (c) and Cheapest Informative Sequence
+
+- **MEASURED (FILE 3)**: Punctuation never reaches any none-mode model (`0/11,412` G1, `0/4,085` MIT, `0/722` FR); `, . ? ; !` produce bit-identical feature streams; Task-B late stop (`en__1444…`, 12.62 s trail, PER 0.1897) has no boundary symbol in input and stops normally at seed 11 (`3.02 s`). A1 typed boundary channel is active (`0.639→0.139` RMS hit) but **NEGATIVE for relocation** (`−0.0584` interaction). `speech_bounds` (12.62 s trail) and `stit.acoustic` (0.06 s trail) disagree on the same file.
+- **Ranking**: **Step 0 (CPU audit + measurer calibration) $\to$ (c) Fix stopping trajectory + seed×item half of (a) $\to$ (b) Acoustic boundary learning from forced-aligned `words[]` (deferred until measurer + stopping locus closed) $\to$ REJECT none-mode punctuation perturbation half of (a).**
+
+#### Exact Sequence & Falsifiers
+1. **Step 0a — Existing-artifact CPU audit (0 GPU-h, tonight)**: Run `quantify_gen.py` + EOS-trace threshold scan (`−2/−4/−6`) on saved W2, CTRL@2k, B3@500 (s11/s23), XL2K@500 (s23), and LRBB03@500/2000.
+   - *Falsifier*: If parent **W2 itself** already exhibits $\ge 6\%$ non-cap late stops (>5 s) on PV500, late stops are a parent/self-split baseline property rather than an acquisition-drift defect.
+2. **Step 0b — Mandatory measurers BEFORE ANY pause or completion claim (CPU + human labelling)**:
+   - **Measurer M1 (Completion/stopping calibration fixture)**: 20–30 length-stratified items with human-verified speech-end timestamps (`t_end_verified`) and explicit negatives (premature cut, trailing babble, trailing silence >5 s, quiet-speech references like `en__1697…`). Calibrate `speech_bounds` + `ctc_tail` to speech-end MAE $\le 0.15\text{ s}$ and late-stop F1 $\ge 0.90$; resolve the `speech_bounds` vs `stit.acoustic` floor discrepancy. Only with verified ends can `stit.eos_margin` legally be invoked.
+   - **Measurer M2 (Forced-aligned boundary pause measurer)**: Word-level forced alignment (coverage gate $\ge 95\%$, calibrated silence threshold from M1, NOT uncalibrated RMS envelope) measuring continuous inter-word gap $\Delta t_{\text{gap}}(w_i, w_{i+1})$ and rate-normalized pre-boundary final-syllable lengthening $d_{\text{final}}/d_{\text{medial}}$. **Zero internal-pause or relocation claims are admissible until M2 exists.**
+3. **Step 1 — (a-partial) Seed × item grid on late-stop items (~0.15 GPU-h, folded into Q4 V1)** + **(c) Track-S focus on stopping trajectory**:
+   - Re-generate the 17 late-stop PV items × 6 gen seeds on W2 + B3@500 + LRBB03@500.
+   - **DO NOT run none-mode punctuation presence/absence perturbation** as a prosody test (strictly OOD noise on 0-punctuation training data; FILE 3 already closed this). Defer A1 early/late boundary-shift re-readout until M2 exists.
+   - *Falsifier*: If trail_est variance is $>60\%$ item-locked (same items trail across all 6 seeds) rather than seed-lottery, pivot to prompt-rate / self-split fragment-continuation bias (FILE 3 H2).
+4. **Step 2 (Deferred, Track-S/Prosody follow-on after M1+M2 & stopping locus closed) — (b) Lightweight acoustic boundary representation from data**:
+   - *Why better than A1 orthography*: Script-agnostic, available in unpunctuated/spontaneous speech (`IndicVoices`), and directly grounded in `data_N` `words[]` acoustic gaps (`gap_ms = word[i+1].start − word[i].end`).
+   - *Minimal design*: Attach a 4-state acoustic boundary feature + `boundary_known` bit on `word_final` segments: `B0` (<100 ms fluent), `B1` (100–300 ms minor pause), `B2` (>300 ms major pause), plus an explicit **`UTTERANCE_END` vs `CONTINUATION_FRAGMENT`** flag on the final token (directly addressing the self-split vs full-utterance stopping confound). Train via ordinary flow-matching only; keep `boundary_known=0` fail-closed where alignment is unverified.
+   - *Falsifier for (b)*: Swapping a single internal `B2` tag between separated early/late word boundaries across $\ge 30$ items $\times \ge 4$ gen seeds must yield a positive M2 forced-aligned relocation interaction ($\Delta\text{gap}_{\text{target}} - \Delta\text{gap}_{\text{nontarget}} \ge +150\text{ ms}$, paired CI > 0) with PV $\Delta\text{PER} \le +0.01$ and no cap/late-stop increase; failure refutes label-noise as A1's bottleneck and points to prefix-attention architecture.
+
+**VERDICT: Run 0-GPU-h CPU late-stop baselines and fold the seed×item grid into Q4 now, prioritize (c) stopping-trajectory fixes over boundary training, reject none-mode punctuation perturbation as OOD, and require both a human-verified completion fixture (M1) and a forced-aligned gap measurer (M2) before any pause claim or (b) acoustic-boundary training.**
+
+---
+
+### Q3 — Cheap Acquisition: First Two Non-French Languages (1 NEAR + 1 FAR)
+
+#### 1. Phonetic Contrast Delta over W2 (`cs/en/hi/it/sw/xh/yo`) + FR
+
+| Candidate | Already in W2 (`cs/en/hi/it/sw/xh/yo`) | Already in FR (only) | Genuinely NEW Contrasts Added | Role & Evaluator/Data Status |
+|---|---|---|---|---|
+| **ES** (Spanish) | `/a e i o u/`, `/ɲ/` (`it/cs`), `/r ɾ/` (`it/cs/hi`), `/x/` (`cs`), `/θ/` (`en/sw`), `/ð ɣ/` (`en/sw`) | — | Essentially **none phonemically** (only `[β]` spirantization, `/ɾ~r/` lexical contrast distribution, stress/rhythm phonotactics) | **BEST NEAR** (pure lightweight language-profile & reuse test). |
+| **DE** (German) | Aspirated stops (`hi`), `/x/` (`cs`), vowel length `ː` (`cs/en/hi/it`), `/ŋ/` (`en`) | **Front-rounded `/y ø œ/`, uvular `/ʁ/`** | Lax front-rounded `/ʏ/`, palatal `/ç/` vs `/x/`, affricate `/p͡f/`, glottal `/ʔ/`, systematic tense-long vs lax-short vowel pairing | **INTERMEDIATE** (if parent is W2+FR, DE is a compositional **transfer/reuse** test for `/y ø œ/` + length, NOT a clean "far" language). |
+| **TA** (Tamil) | Retroflex stops `/ʈ ɖ/` (`hi`), consonant gemination `ː` (`it`), vowel length `ː` (`cs/it`) | — | **Retroflex approximant `/ɻ/`** (absent everywhere), **retroflex lateral `/ɭ/` & nasal `/ɳ/`**, **3-way coronal place** (dental vs alveolar vs retroflex), **3-way rhotic/liquid** (`/ɾ r ɻ/`), **retroflex × gemination** (`/ʈː ɳː ɭː/`) | **BEST FAR** (conditional on TA recogniser floor $\le 0.40$ + D1 probe calibration — held until closed per §29). |
+| **KAB** (Kabyle) | `/q/` (learned in K0L only, not W2) | Uvular `/ʁ/` | Pharyngealized `/zˤ sˤ dˤ tˤ ðˤ/`, pharyngeals `/ʕ ħ/`, uvular `/q/` | **HELD (NOT usable for macro-gated acquisition yet)**: recogniser `INVALID_EVALUATOR` (real PER `0.455 > 0.40`, FILE 1 §10); CV22 requires Data Collective audit; `boffire` downgraded (FILE 5). |
+
+**Selected pair**: **NEAR = ES** (fallback **DE** if ES pool/receipt unavailable tonight) and **FAR = TA** (gated behind TA recogniser floor + D1 probe calibration).
+
+#### 2. Donor Pool Requirements (Receipt-Backed, Selection by Phonetic Capacity)
+- **Volume**: **600–1,000 train utterances (~1.5–2.5 h)**, contrast-stratified (for TA: require $\ge 150$ tokens each of `/ɻ/`, `/ɭ/`, `/ɳ/`, `/ʈ/`, and their plain twins `/l n r t/` across $\ge 15$ lexical types), matching FR R3 (`722` rows) rather than scaling hours. Plus **100-utterance speaker-disjoint eval panel** and (for TA) **300–500-utterance real D1 calibration pool**.
+- **Speakers**: **$\ge 20$ train speakers**, strictly **speaker-disjoint eval**.
+- **Licence-clean sources (FILE 5 verified)**:
+  - **NEAR (ES)**: `google/fleurs` (`es_419`, `cc-by-4.0`, sha `70bb2e84…`, hold out official `validation/test` as eval since FLEURS lacks `speaker_id`) or MLS `spanish` (`cc-by-4.0`, sha `2e83e618…`, if verified in tonight's pool audit — not enumerated in FILE 5 excerpt). If **DE** used: `facebook/multilingual_librispeech german` (`469,942` ex, `speaker_id` present) train + `google/fleurs de_de` test as cross-corpus speaker-disjoint eval (`cc-by-4.0`).
+  - **FAR (TA)**: `ai4bharat/indicvoices_r Tamil` (`39,292` clean read train ex, 48 kHz, `cc-by-4.0` gated-auto, sha `5f4495c9…`, preferred over spontaneous `IndicVoices` for clean TTS donor speech) + `google/fleurs ta_in` test split (`cc-by-4.0`) as cross-corpus speaker-disjoint eval.
+- **IPA route & STIT QC receipt**: Use reviewed MIT table if available (`CANDIDATE_RULE_EXECUTION_CLEAN`, full per-row hashes, table/rewrite SHA-256, zero silent eSpeak substitution); otherwise declare historical/control frontend explicitly as non-MIT research arm. Run STIT QC (`stit.audio`, `stit.speech_bounds`, `stit.scan`): clip-rate $< 0.5\%$, RMS $\in [-35, -14]\text{ dBFS}$, duration $3\text{–}10\text{ s}$ (and record fragment vs full-utterance policy explicitly). No corpus audio redistributed as public prompts.
+
+#### 3. Zero-Shot Baseline Cell (0 steps, ~0.25 GPU-h per language)
+- Evaluate parent checkpoint (`W2`, and `W2+FR` once promoted) on the 100-item eval panel under: (i) closest-parent `lang_film` (`it` for ES; `hi` for TA; `fr` or `en` for DE) + null/mean `lang_film`, (ii) consented parent-language prompts vs held-out target-language prompts.
+- Record: zero-shot PER (calibrated recogniser: real PER $\le 0.40$, coverage $\ge 0.95$), D1-calibrated contrast recall & twin FA (TA), caps, `speech_bounds` late-stops (>5 s), effective duration ratio gen/ref, RawNet3 speaker-leakage baseline.
+
+#### 4. 100 / 250 / 500-Step Acquisition Curve & Retention Panel
+- **Single 500-step run per seed** (using the winning validated recipe from Q1, **2 seeds: s11 & s23**), saving checkpoints at **100, 250, 500** (~1.8 GPU-h/language including evals).
+- **NEAR-only lightweight-profile arm (ES, ~0.6 GPU-h)**: Add a matched **100–250 step `--scope encoder` arm** (backbone frozen at parent) on ES to test directly whether a near language needs backbone updates at all!
+- **Retention panel at every checkpoint (100, 250, 500)**: Full calibrated **PV500** (`cs/en/hi/it/sw/xh/yo`) **AND FR500** (if acquired on top of a promoted W2+FR parent — testing sequential retention!).
+- **EOS / late-stop / duration measures (reported on target + PV500 + FR500)**: calibrated caps, raw `hit_max_frames`, `speech_bounds` non-cap late-stops (trail > 5 s), median & p90 trail_est, paired effective-speech ratio gen/ref, EOS-trace margin (diagnostic until M1 calibrated).
+
+#### 5. Acquisition-Cost Accounting
+Record per language at operating step $t^* \in \{0, 100, 250, 500\}$:
+- Step-to-criterion $t^*$, training GPU-h to $t^*$, eval GPU-h, unique donor utterances / hours / target-contrast tokens seen by $t^*$, parameter displacement $\|\Delta\theta_{\text{cpe}}\|_2$ vs $\|\Delta\theta_{\text{bb}}\|_2$, and whether `--scope encoder` sufficed.
+
+#### 6. Gates Separating Language Acquisition vs New-Phoneme Acquisition vs Compositional Generalisation
+- **G-Lang (Language acquisition — phonotactics/intelligibility)**: Target PER drops $\ge 0.05$ vs zero-shot (paired CI $< 0$) AND reaches $\le \text{real\_PER} + 0.12$ (or $\le 0.18$ absolute on calibrated cell), alignment coverage $\ge 0.95$, RawNet3 `NO_LEAKAGE` on donor & unseen-parent prompts.
+- **G-Phon (New-phoneme acquisition — required for FAR TA `/ɻ|l/`, `/ɭ|l/`, `/ɳ|n/`)**: Requires **D1-QUOTABLE** (or `CODEC_CALIBRATED`) joint probe passing: target recall $\ge 0.80$, twin FA $\le 0.15$, $\Delta\text{recall}$ vs zero-shot $\ge +0.30$ (paired CI $> 0$), alignment coverage $\ge 0.95$, AND **cross-voice parity** (unseen-parent-prompt recall $\ge 0.75$ or donor−parent gap $\le 0.10$ with `NO_LEAKAGE`).
+- **G-Comp (Compositional generalisation)**: Evaluated strictly on host $\times$ modifier combos **absent from the union of parent + donor training manifests** (fail-closed union check, §27.1 F8) — e.g., on TA: holding out retroflex geminates (`/ʈː ɳː ɭː/`) from TA train while keeping plain retroflexes and non-retroflex geminates (testing length transfer from `it/cs/ta` onto novel retroflex hosts); on ES/DE: FR nasal vowels or length on unseen ES/DE hosts. Requires D1-calibrated recall $\ge 0.70$, twin FA $\le 0.15$; without a D1 probe, strictly `DIAGNOSTIC/EXPLORATORY`.
+
+#### 7. Promotion Rule (Next Parent Only If Retention-Clean)
+Promote checkpoint at step $t^*$ to next cumulative parent **iff ALL hold on both training seeds**:
+1. **Retention**: PV500 (+ FR500 if sequential) macro PER CI-upper $\le +0.015$ vs parent, **worst single-language $\Delta\text{PER} \le +0.030$**, calibrated caps $\le 4$ (and $\Delta\text{caps} \le +2$ vs parent), `speech_bounds` late-stops (>5 s) $\le \text{parent} + 3\text{ pp}$.
+2. **Acquisition**: Target passes G-Lang (and G-Phon for FAR languages) with `NO_LEAKAGE`.
+3. **Contract**: Complete dataset + IPA provenance receipt, resumable anchor, inference export, updated capability matrix. Any single gate failure keeps the checkpoint as a non-promoted research arm.
+
+**VERDICT: Run ES as the NEAR language (testing ≤250 steps + encoder-only lightweight profile) and TA as the FAR language (adding `/ɻ ɭ ɳ/` + 3-way coronal + retroflex gemination), keeping KAB held on `INVALID_EVALUATOR` and blocking TA gated training until TA recogniser floor ($\le 0.40$) and D1 contrast probes pass.**
+
+---
+
+### Q4 — Variance Decomposition & Stopping Rule
+
+- **MEASURED**: Both training-seed lottery (`XL2K` s11 caps 1 vs s23 caps 13, $p=0.000977$; `WARM-CPE` s11 5 vs s23 2) and generation-seed lottery (`A1` s11 0 caps vs s29/47 18 caps; `en__1444…` s11 trail 3.02 s vs s29 12.62 s) are large. Current PV500 evals use only **2 gen seeds** (94 rows $\times$ 2 = 188), confounding gen-seed Monte Carlo noise with training-seed variance.
+
+#### Cheapest Variance Decomposition Design (~0.6 GPU-h total, ZERO new training)
+
+1. **Stage V0 (0 GPU-h, CPU only)**: Join existing PV500 generations across `W2`, `B3@500` (s11/s23), `XL2K@500` (s11/s23), `WARM-CPE@500` (s11/s23), and `LRBB03@500` (s11/s23). Stratify by length (`<3 s`, `3–6 s`, `>6 s`), `self_split` vs `explicit_independent`, and language (`yo` vs calibrated). Compute baseline ICCs on `cap` and `log(1 + trail_est)`.
+2. **Stage V1 (0.6 GPU-h, inference-only nested factorial grid)**:
+   - **Checkpoints (7 existing, 0 training)**: `W2` (parent) + 3 arms $\times$ 2 training seeds (`s11, s23`): `B3@500`, `ANCHORXL2K@500`, `LRBB03@500`.
+   - **Panel (36 PV items)**: Stratified **12 short (<3 s) / 12 medium (3–6 s) / 12 long (>6 s)**, including 12 known cap/late-stop prone items (drawn from the 17 late-stops + calibrated cap items) and 24 normal controls across calibrated languages.
+   - **Generation seeds**: **$K = 6$ fixed gen seeds** `{11, 23, 29, 47, 71, 103}` (paired across all 7 checkpoints) $\Rightarrow 7 \times 36 \times 6 = 1,512$ utterances (~0.6 GPU-h on 1 DGX; **no ASR needed**, CPU `speech_bounds` + `hit_max_frames` + EOS traces only).
+   - **Variance-components decomposition** on `hit_max_frames`, `late_stop` (`trail_est > 5 s`), and continuous `log(1 + trail_est)`:
+     $$y_{a,t,i,g} = \mu + \alpha_a + u_{t(a)} + v_{i(L)} + \gamma_L + w_g + (\alpha v)_{a,i} + \varepsilon_{a,t,i,g}$$
+     yielding exact variance shares: $\hat{\sigma}^2_{\text{arm}}$, $\hat{\sigma}^2_{\text{train\_seed(arm)}}$, $\hat{\sigma}^2_{\text{item}}$, $\hat{\sigma}^2_{\text{length}}$, $\hat{\sigma}^2_{\text{gen\_seed}}$, and residual.
+3. **Diagnostic interpretation**:
+   - **$\hat{\sigma}^2_{\text{gen\_seed}} + \hat{\sigma}^2_{\varepsilon} \ge 60\%$** and training-seed gaps collapse when averaged over 6 gen seeds $\Rightarrow$ apparent training-seed lottery was **2-gen-seed eval noise**; fix by adopting a **4–6 gen-seed compact 36-item stopping panel** (~0.1 GPU-h/ckpt) for all future gates.
+   - **$\hat{\sigma}^2_{\text{train\_seed}} \ge 40\%$** even after 6-gen-seed averaging $\Rightarrow$ genuine **SGD trajectory instability**; 2 seeds cannot establish subtle gains, requiring a structural stabilizer or 3-seed confirmation on winners only.
+   - **$\hat{\sigma}^2_{\text{item}} + \hat{\sigma}^2_{\text{length}} \ge 50\%$** $\Rightarrow$ deterministic item/prompt/fragment pathology (targets `self_split`/prompt/EOS-duration prior).
+4. **Explicit Stopping Rule**:
+   - **Screen (2 training seeds $\times$ 6 gen seeds)**: Advance an arm ONLY if **both** seeds pass (calibrated cap rate $\le 2\times$ W2 and $\le 4/188$ equiv., late-stop rate $\le \text{W2} + 3\text{ pp}$). **Never spend a 3rd training seed trying to "rescue" an arm that already failed on 1 of 2 seeds after 6-gen-seed averaging.**
+   - **Confirm (3rd training seed, `s37`)**: Run ONLY on a 2-of-2 passing candidate before promoting it as the default acquisition recipe.
+   - **Parent-floor stop**: If W2 itself shows $> 8\%$ late-stops across 6 gen seeds on V1, stop attributing late-stops to continuation training and classify them as a parent/inference-stopping defect.
+
+**VERDICT: Run the 0.6 GPU-h inference-only 7-ckpt × 36-item × 6-gen-seed grid (V1) on existing checkpoints to partition gen-seed vs training-seed vs length/item variance before spending any multi-seed training budget, with a hard 2-of-2 progression / 3rd-seed-confirm-only stopping rule.**
+
+---
+
+### Q5 — GPU Allocation Tonight (~245 GPU-h Remaining, 2 DGX GPUs)
+
+Target tonight: **~7–12 GPU-h total** across both workers (high information density, all preregistered & revision-7 safe, leaving **~233–238 GPU-h** for tomorrow's Neon-reviewed trainer arms and D1-calibrated TA acquisition).
+
+#### Parallel CPU Track on Workers (0 GPU-h, start immediately while LRBB03 finishes)
+- **CPU-A**: `quantify_gen.py` + EOS-trace threshold scan (`−2/−4/−6`) on saved `W2`, `CTRL@2k`, `B3@500` (s11/s23), `XL2K@500` (s23), `WARM-CPE@500` (s11/s23), and `LRBB03@500/2000` on arrival.
+- **CPU-B**: Finish pool availability, dataset receipts, STIT QC, and real-audio recogniser floor checks for **ES** (fallback DE) and **TA**; start **D1 codec roundtrip + probe calibration** for TA contrasts (`/ɻ|l/`, `/ɭ|l/`, `/ɳ|n/`).
+
+#### Exact Worker Sequences (Post-LRBB03 Evals)
+
+| Order | DGX1 (Backbone Mechanism & Retention) | Est. GPU-h | DGX2 (Variance & First Non-FR Acquisition) | Est. GPU-h |
+|---|---|---|---|---|
+| **1** | **Chain D1-1 (Unconditional)**: **I1 Backbone `α`-grid** (`α ∈ {0.25, 0.5, 0.75}` + FR500 on `α=0` BB1) on existing `B3@500` (s11/s23) & `B3@4000` (s11), PV500/FR500/PV4000/FR4000 + CPU `quantify_gen`. | **0.7** | **Chain D2-1 (Unconditional)**: **Stage V1 Variance Decomposition** (7 existing ckpts incl. `LRBB03@500` s11/s23 $\times$ 36 length-stratified PV items $\times$ 6 gen seeds) + CPU variance-components readout. | **0.6** |
+| **2** | **Chain D1-2 (Unconditional)**: **I2 Layer-subset backbone grafts** (`W2 L18–23` vs `W2 L0–17` into `B3@500` s11/s23 & `B3@4000` s11 + `CTRL@2k+W2 L18–23` seam control), PV500/FR500/PV4000. | **0.5** | **Chain D2-2 (Conditional on CPU-B ES/TA pools ready)**: **Zero-shot baselines** for **ES** (NEAR) and **TA** (FAR) on `W2` (+ `LRBB03@500` if LRBB03 passed) — 100-item panels + recogniser + `speech_bounds` + RawNet3 baseline. | **0.5** |
+| **3** | **Decision Point DP-1 (read LRBB03 + D1-1 + D1-2 + D2-1)**:<br>• **If LRBB03 PASSES both seeds** (incl. PV2000 caps, FR2000, late-stops): Run **LRBB03 3rd seed (`s37`, 2000 steps) + FR nasalisation & RawNet3 leakage** on LRBB03@500/2000 (**3.0 GPU-h**).<br>• **Else if LRBB03 FAILS/PARTIAL**: Run **T3 Fragment/duration-matched FR donor (`s11`, 500 steps, valid r7, 0 code change) + PV500/FR500** (**0.9 GPU-h**), then **ES NEAR acquisition `s23` (ckpt 100/250/500)** if DP-2 passes (**0.9 GPU-h**). | **1.8–3.0** | **Decision Point DP-2 (read CPU-B ES receipt & floor + DP-1)**:<br>• **If ES receipt + floor PASS**: Run **ES NEAR acquisition curve** (`s11`, single 500-step run saving ckpt **100/250/500**, using winning r7 recipe — `LRBB03` if pass else `B3` research-only) + **ES encoder-only 250-step lightweight-profile arm** (`s11`), eval ES100 + PV500 (**1.8 GPU-h**).<br>• **If LRBB03 failed & T3 ran on DGX1**: Run matched **T3 `s23`** on DGX2 (**0.9 GPU-h**). | **1.8–2.7** |
+| **Total** | **DGX1 tonight** | **3.0–4.2** | **DGX2 tonight** | **2.9–3.8** |
+
+*(Grand total tonight: **5.9–8.0 GPU-h** across both GPUs; if LRBB03 passes and both ES seeds run to 500 steps, still $\le 9.5$ GPU-h. Meanwhile, if D1-1 shows an $\alpha$-knee and LRBB03 failed FR, prepare the L2-SP patch + pure tests + Neon source-review bundle offline so r8 is ready for morning without violating REVIEW_POLICY.)*
+
+#### Explicitly Flagged: DO NOT RUN Tonight
+1. **NO 4,000-step training runs** (any recipe) — I1/I2 probe the `@4000` backbone failure at 1.2 GPU-h instead of burning 6+ GPU-h on blind 4k retrains.
+2. **NO unreviewed trainer modifications launched overnight** (L2-SP, Fisher/EWC, acoustic boundary losses) — binding REVIEW_POLICY requires Neon source review + worker test suite + ledger revision registration + 6-step smoke first.
+3. **NO further §28 EOS-anchor sweeps or multi-seed anchor runs** (closed by §14 & §29).
+4. **NO scalar backbone-LR sweeps** (`1e-6`, `5e-6`, etc.) and **NO warmstart dose-down** until LRBB03 + I1 + I2 read out.
+5. **NO gated Tamil training** until TA recogniser floor ($\le 0.40$) and $\ge 1$ TA contrast probe pass D1 codec calibration (zero-shot + CPU D1 calibration ONLY tonight).
+6. **NO Kabyle macro-gated training** (`INVALID_EVALUATOR`, real PER `0.455 > 0.40`) and **NO un-audited CV22 mirror or `boffire/kabyle` training**.
+7. **NO none-mode punctuation perturbation runs** (provably vacuous/OOD) and **NO A1 pause-relocation claims** without M1/M2.
+8. **NO serving EOS-threshold tuning (`Δb`)** as a promoted remedy.
+
+**VERDICT: Spend ~6–9.5 GPU-h tonight on unconditional high-leverage diagnostics first (DGX1: α-grid + layer-subset grafts; DGX2: V1 variance grid + ES/TA zero-shot), branching cleanly into LRBB03 seed-37 confirmation or r7 fragment-matched FR control plus the ES 100/250/500 acquisition curve, while holding all unreviewed trainer code, 4k runs, and uncalibrated TA/KAB training.**

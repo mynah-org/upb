@@ -1406,6 +1406,31 @@ python3 experiments/prosody/prefix_rollout.py \
 
 Harness sanity before any reading: baselines stop at T for all evaluators, and **W2/CTRL Δ=1 own-rollout stop errors are near T** (within tolerance, not censored) — otherwise suspect the construction, not the child. **Place:** §26.1 F4 secondary, beside §25's primary audit.
 
+## 29. `blend_subset.py` — subset linear blend between two checkpoints — Experimental
+
+Problem: backbone grafts (`derive_transplant.py`) prove *where* drift lives
+but only at α∈{0,1}; whole-checkpoint interpolation refuses parent↔child
+(`cpe.lang_film` shape). BB-INTERP (§32) needs interior α on one module only.
+
+```bash
+blend_subset.py --base CHILD.pt --donor PARENT.pt --alpha 0.5 \
+    --blend 'model.flow_lm.transformer.*' --out DERIVED.pt   # receipt: DERIVED.pt.blend.json
+```
+
+Semantics: `out = (1−α)·base + α·donor` on pattern-matched tensors in every
+container (raw model/cpe + EMA); everything else (incl. `cpe.lang_film.*`)
+child-verbatim; optimizer carried stale — derived files are inference-only,
+never training parents. α=0 is tensor-equal to base, α=1 to the transplant;
+shape mismatch on a matched tensor refuses; missing patterns/donor tensors
+are reported in the receipt (a clean reading requires both empty).
+Refuse-to-overwrite, atomic write, streamed source hashes in the receipt.
+
+Limit: blending is weight-space linear only — a Pareto knee is a hypothesis
+tested by generation (§32 gates), not implied by the tool. Verified:
+`tests/test_blend_subset.py` (10 pure tests, endpoints/subset discipline);
+worker tensor-equality smoke vs the BB1 graft required before panel
+generations (exit 0 is not a pass).
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`

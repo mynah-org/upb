@@ -1835,6 +1835,79 @@ and macro unchanged vs B3 → drift direction, not magnitude, is causal;
 kinematics on existing captures was non-discriminating (§18 receipt §21:
 skip_frac 0, entropy identical W2/B3@500/B3@4000).
 
+## 31. ES-ACQ + DE-ACQ: first non-French cheap acquisitions (PREREGISTERED 2026-12-16 night; stage ANCHOR28)
+
+Mission thread (owner, 2026-12-16): verify the French cheap-acquisition
+result on other languages, one near + one far, from parent W2-HYBRID EMA
+(`0eedf70c…`). Design basis: `reviews/20261216_night_acq/REPORT.md`
+(measured pools) + Neon #3 Q3 (`reviews/20261216_neon3/`). Pools: MLS via
+`experiments/s1/build_dose.py`; ES needs a deduplicated source (273 dup
+paths in v3a; deduped copy hashed, v3a untouched); DE builds directly
+(R1+R2 only — R3 impossible under current eligibility for both).
+Historical phoneme-line IPA route declared explicitly (FR precedent; NOT
+MIT-verified; no silent substitution). Licence: MLS CC BY 4.0 recorded in
+build receipts (FR pattern).
+
+Recipe (matched to B3, single donor variable): joint scope, `--donor-share
+0.25`, twin 0, parent-weights ema, 500 steps, `--save-every 100,250,500`,
+seeds 11 (dgx) + 23 (dgx2) after symmetric hash-verified deployment of
+`es_dose`/`de_dose` (donor, eval, dev, REPORT, RECEIPT) on both workers.
+Controls per language: W2 zero-shot on the new 100-row panel (cfg2, gen
+seeds 11+29; real-speech floor measured CPU on the same 100 recordings
+first — floor >0.30 ⇒ panel UNCALIBRATED, fail closed) and FS0-analog
+replay-only (`--donor-share 0`, same parent/steps/seeds).
+- **ES (near):** ZS1 zero-shot PER 0.132 is already at the real floor
+  (0.146, 16 utts) — global PER is a non-inferiority guard only (paired
+  Δ ≤ +0.01 point, CI excludes +0.05, and must beat FS0-analog). Primary
+  cells (calibrate CPU on real speech first; uncalibrated ⇒ INCONCLUSIVE):
+  `ɾ|r` intervocalic and lenition `β|b, ð|d, ɣ|ɡ`; recall ≥0.70 or
+  ≥+0.40 over W2, twin FA ≤0.05. If W2/FS0 already passes cells ⇒ ACCESS
+  finding, no acquisition claim. New content is combinatorial (inventory
+  §2), not new segments (only `β` unseen in ZS1 inventory).
+- **DE (far):** primary cell `ç|x` (ç: 14,125 tokens vs 0 in parent pool);
+  acquisition gate = PER within 0.05 of the new panel floor AND paired
+  improvement vs W2 (CI excludes 0) AND vs FS0-analog; ç recall ≥0.70 (or
+  ≥+0.40 over W2), x FA ≤0.05, coverage ≥0.95. Vowel length (65,125 `ː`)
+  has no validated instrument ⇒ any length claim INCONCLUSIVE; final
+  devoicing label-categorical only until a voicing probe is calibrated.
+- **Retention (both):** PV500 EMA @500 (and @250 if @500 fails): macro
+  CI-upper ≤ +0.015 vs W2 on calibrated languages, calibrated caps ≤4
+  (reported with late-stop trail>5s rate via `speech_bounds`, CPU).
+  Duration ratio vs W2 in [0.85, 1.15].
+- **Cost accounting:** per language record step-to-criterion t*∈{100,250,
+  500}, train GPU-h (loop elapsed + charged), donor rows/hours/tokens
+  seen, ‖Δθ_cpe‖ vs ‖Δθ_backbone‖. Realised estimate ≈1.1 GPU-h/language
+  (inventory §4.3); charged precedent ≈8.5 — declare per entry, re-read
+  guard before queueing.
+- **Promotion:** a checkpoint becomes a cumulative parent only if
+  retention-clean at t* on BOTH seeds + acquisition gate + contrast cell
+  (where calibrated) + complete dataset/IPA receipt. A target-PER gain
+  alone never promotes.
+- **Falsifiers:** ES cells fail at 500 both seeds while PER stays at
+  floor ⇒ near-language access is superficial (labels without contrasts);
+  DE PER not within 0.05 of floor at 500 ⇒ MLS-row DE is not a 500-step
+  acquisition at this recipe (dose/steps question, not a backbone claim).
+
+## 32. BB-INTERP: backbone-only parent↔child interpolation (PREREGISTERED 2026-12-16 night; inference-only)
+
+Design: Neon #3 Q1 Rank I1 + `reviews/20261216_night_eos/REPORT.md` §2.
+Tool: `experiments/prosody/blend_subset.py` (alpha = donor/parent weight
+on `model.flow_lm.transformer.*` only; endpoints must be tensor-equal to
+B3@500 (α=0) and to the BB1 graft (α=1) — worker smoke before generations).
+Grid α∈{0.25,0.5,0.75} into B3@500 seeds 11+23 (child cpe/flow_net kept);
+endpoints already measured on PV (BB1/B3); add FR500 on α=0 (BB1) — the
+missing cell (how much FR lives in backbone vs cpe/flow_net).
+Gates (both seeds, α* candidate): PV500 calibrated caps ≤4; PV2000 macro
+CI-upper ≤+0.015 vs W2 (run PV2000/FR2000 at α* only); FR500 ΔPER ≤+0.01
+vs unmodified B3@500 paired; late-stop rate ≤ W2+3pp (CPU `speech_bounds`).
+Falsifier: no α achieves caps ≤4 without FR Δ>+0.015 ⇒ FR adaptation and
+PV drift collinear in backbone space; isotropic shrinkage/L2-SP cannot
+solve it alone (→ T3 length-matched donor / directional anchors). A clean
+Pareto knee elevates L2-SP to next training arm (r8, separate review).
+Also queued under this section: layer-subset grafts I2 (W2 L18–23 vs
+L0–17 into B3@500 both seeds + CTRL@2k seam control; §receipt dose curve
+machinery reused via `derive_transplant` patterns per layer block).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
