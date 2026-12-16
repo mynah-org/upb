@@ -290,6 +290,18 @@ is a seed-11 result; no operating-point or recipe claim survives. Guided
 XL2K@500 (dgx): GT guided end-margin mean +0.089/median −0.028 (cond −0.011)
 — gate (iv) holds at seed 11 in all branches; irrelevant to the seed failure.
 
+## 13. Addendum: B3 seed-23 control — anchor inert at seed 23
+
+B3 recipe (no anchor) seed 23 @500: PV500 caps **13 vs W2 2** (ΔPER ns) —
+identical cap count to anchored seed-23 (13; paired sentences split 4/4).
+So at seed 23 the anchor is inert, while at seed 11 it moved caps 10→1.
+Caps at 500 steps are therefore seed-lottery at the training-seed level
+(B3: s11 10, s23 13; anchored: s11 1, s23 13), and the seed-11 rescue cannot
+be separated from a seed×treatment interaction with n=2 seeds. §28 claim
+remains downgraded (§12): no operating point. A multi-seed anchor study
+(≥3 seeds/arm) would be required to estimate any average effect — not
+launched; budget discipline.
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on
