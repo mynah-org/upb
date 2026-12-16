@@ -356,3 +356,136 @@ word timings let the codec pass reuse the same panel rows.
 - MFA absence was checked by `which mfa` and the venv-v2 pip list on dgx
   (and `which` on dgx2); a system-wide install elsewhere on the machines was
   not exhaustively searched.
+
+---
+
+## 4. French nasal posterior calibration, Real→Real (2026-12-16, dgx2 CPU) — added later same day
+
+This section supersedes the first bullet of "What was NOT verified" above
+(which was accurate when written): the exporter in §1.4 step 1 now exists and
+the Real→Real calibration chain has been run once, on dgx2, CPU only through
+`$UPB_STAGE/cpu.sh`. No GPU job was queued. Results are **PROVISIONAL** until
+the exporter has the independent review any new measurement component needs
+(`docs/REVIEW_POLICY.md`); nothing here is a codec (F5) tier yet.
+
+### 4.1 Exporter: `experiments/prosody/fr_nasal_export.py`
+
+- Design (docstring in the file): emits the `kab_probe_score.py --tokens-out`
+  three-record schema (`rec` = file/spans/token) consumed unchanged by
+  `identity_extract.py`, rather than duplicating that tool's recogniser pass
+  and window logic. Neutral timing: nasal vowel and oral twin map to the
+  SAME recogniser id (ɑ̃→a, ɔ̃→ɔ, ɛ̃→ɛ, œ̃→œ) for the Viterbi alignment, so
+  token position cannot depend on the label under test. Two forced
+  adaptations, both documented in the file: the file record's `phones` is
+  the pre-neutralised sequence (the deployed Kabyle `to_ids(neutral=True)`
+  in `identity_extract.py` knows only Kabyle pairs, so pre-neutralised
+  phones keep its decode reference label-independent too), while the true
+  segment is preserved in each token's `sym`/`seg`/`kind`/`key`/`pair` for
+  `identity_calib`. A token is located iff the neutral Viterbi path assigns
+  it ≥1 frame; unlocated tokens are emitted flagged `unlocated` with no
+  span (hence no posterior reading downstream) and counted in the summary.
+  Never scored from panel ground-truth alignment: panel `tokens` supply
+  only the eligible (j, seg) selection, validated against a fresh STIT-pin
+  re-segmentation (mismatch/out-of-range tokens excluded and counted); if a
+  row has no panel tokens, eligibility is recomputed with the panel
+  builder's nasal-adjacency guard.
+- Pure tests: `tests/test_fr_nasal_export.py`, 11 passed locally
+  (`python3 -m pytest -q tests/test_fr_nasal_export.py`) — neutral-id
+  label independence, fail-closed unmapped phones, affricate/length
+  handling, panel-token validation, nasal-adjacency exclusion, schema.
+- Deployment evidence (dgx2 `~/upb`, hashes measured after `scp`, no git pull):
+  exporter SHA-256 `8a7ccc22…5adff` (identical local and on dgx2);
+  `identity_extract.py` `887bd8c1…20609` and `identity_calib.py`
+  `4a9628a7…2eb2` on dgx2 identical to this checkout; deployed
+  `kab_probe.py` `e121f233…c04068` identical to `runtime/probe/kab_probe.py`.
+  Recogniser: pinned xlsr-53 snapshot `2c733782…` under
+  `~/upb-remote-evacuation-20261129/…/snapshots/` (vocab SHA-256
+  `d732ab24…508d7d0`; all four nasal and oral symbols present at the panel's
+  codepoints). STIT pin imported from `~/upb-runtime/stit/8b9631f/src`
+  (module path recorded in the export summary). Panel copy on the worker
+  hashes to `8a4c1ec7…58823`, the value recorded in §1.2.
+- Run (worker work dir `~/upb-runtime/exp/fr_nasal_20261216/`; tokens and
+  extract kept there, calibration JSONs copied back to `nasal_calib/` here):
+  smoke first (3 utts: 60/60 located; `identity_extract` smoke read nasal
+  posteriors), then full panel — **190/190 files ok, 4299/4299 selected
+  tokens located, 0 segmentation problems** (`export_summary.json` in
+  `nasal_calib/`). `identity_extract --condition original` with
+  AUDIO_ROOT `~/frankenstein-lab/phon/mls_frv/audio`: 190 files, 4299
+  tokens, 0 missing audio, 4299/4299 rows with `max_post` (verified).
+
+### 4.2 Calibration results (`identity_calib calibrate --one-vs-rest`)
+
+Commands per §1.4 step 3, one per vowel plus pooled; speaker halves are the
+tool's sha256 rule (fit = half 0, report = half 1; verified against the
+panel's `half` field, 0 mismatches) and **every fit/report count below
+matches the panel counts of §1.2 exactly**, with 0 tokens lacking a speaker.
+Gates: AUC ≥0.90, balanced accuracy ≥0.85, ≥20 tokens/class/half (all cells
+≥60/half). Recall = `positive_judged_positive`, twin FA = 1 −
+`negative_judged_negative` (report half).
+
+| cell | fit pos/neg | report pos/neg | AUC | BA | recall | twin FA | status |
+|---|---|---|---|---|---|---|---|
+| ɑ̃\|a | 330 / 721 | 359 / 827 | 0.9880 | 0.9739 | 0.9526 | 0.0048 | **validated** |
+| ɔ̃\|ɔ | 185 / 87 | 166 / 101 | 0.9959 | 0.9740 | 0.9578 | 0.0099 | **validated** |
+| ɛ̃\|ɛ | 129 / 491 | 108 / 547 | 0.9600 | 0.9483 | 0.9167 | 0.0201 | **validated** |
+| œ̃\|œ | 63 / 60 | 65 / 60 | 0.7087 | 0.7404 | 0.6308 | 0.1500 | **rejected** |
+| pooled (all 4) | 707 / 1359 | 698 / 1535 | 0.9819 | 0.9573 | 0.9341 | 0.0195 | **rejected** (tool verdict: its œ̃\|œ pair cell, AUC 0.8423 / BA 0.6987, fails) |
+
+Calibration JSONs: `nasal_calib/calib_{atilde,otilde,etilde,oetilde,pooled}.json`
+(local SHA-256 `678249a4…`, `22be5e02…`, `4303b072…`, `bdeee775…`, `3ba5be85…`).
+Thresholds (fit half): ɑ̃ −2.783, ɔ̃ −2.046, ɛ̃ −4.504, œ̃ −2.904 log units.
+
+Reading, honestly:
+
+- **ɑ̃|a, ɔ̃|ɔ, ɛ̃|ɛ validate on real speech** with margin on every gate
+  (recall 0.92–0.96 ≥0.80, twin FA 0.005–0.020 ≤0.15).
+- **œ̃|œ is rejected on the dedicated cell** (AUC 0.709, BA 0.740, recall
+  0.631) — consistent with §1.3's zero greedy emissions: window-max
+  posterior still finds sub-threshold œ̃ mass on 63% of tokens, but not
+  enough to separate from oral œ. The smallest counts in the panel
+  (60 oral œ/half) may add threshold-fit noise, but AUC 0.71 is far below
+  the 0.90 gate; token volume alone is not a plausible fix. The pooled run
+  does **not** rescue it: its headline passes, the tool still returns
+  `rejected`, and under the pooled threshold 43% of oral œ tokens are
+  judged positive. Quote per-vowel cells only.
+- A first œ̃ attempt was mis-specified by an operator typo (positive
+  symbol literally "œuvre", 0 positive tokens, `not_tested`); that file was
+  moved aside on the worker
+  (`…/fr_nasal_20261216/calib_oetilde_WRONGARG_oeuvre.json.aside`), not
+  deleted and not used. The rerun built œ̃ by codepoint
+  ([0x153, 0x303], verified before the call); the table above is the rerun.
+
+### 4.3 Blockers for F5 codec tiers (next step, not run here)
+
+1. **Codec roundtrip needs a GPU queue entry.** `codec_ceiling.py` step 1
+   is documented with `--device cuda` (Mimi encode/decode); nothing was
+   queued in this CPU-only task. Its inputs from `config/local.env`:
+   `--model-dir $UPB_FOUNDATION --pocket-root $UPB_POCKET_ROOT
+   --phoneme-root $UPB_PHONEME_ROOT` on dgx2.
+2. **Only validated real cells can receive a codec tier.**
+   `codec_ceiling.py` returns INCONCLUSIVE for a non-validated real
+   calibration, so ɑ̃|a, ɔ̃|ɔ, ɛ̃|ɛ can proceed to the ΔAUC ≤0.05 compare,
+   while **œ̃|œ has no Real→Real validation and therefore no F5 tier is
+   claimable for it** on this route. Options for œ̃ (separate, pre-registered
+   work): the §1.5 hidden-state fallback (with its label-induced-timing
+   caveat), a different recogniser, or explicit `not_tested` reporting.
+3. **Condition routing for the codec extract.** This exporter sets
+   `role=reference`, and `identity_calib` admits rows with condition
+   `original` **or** role `reference`; real and codec extracts must stay in
+   separate files (as `codec_ceiling.py` step 2 does) — merging them would
+   silently pool conditions. The exporter itself is reusable on the
+   roundtripped manifest verbatim (it reads `filename`/`ipa`/`audio`; the
+   roundtrip manifest preserves the first two and rewrites `audio`), with
+   `identity_extract` AUDIO_ROOT pointed at the roundtripped wav directory.
+   Roundtrip durations may shift spans; exporter coverage on codec audio
+   must be re-reported, not assumed at 4299/4299.
+4. **Independent review of the exporter is still owed** before these cells
+   are authoritative rather than provisional; a reviewer should check in
+   particular the pre-neutralised `phones` adaptation and the
+   located-token criterion against `identity_extract`'s window code.
+5. **Not run:** the stricter STIT-pin `stit.identity.calibrate` route
+   (negative controls at FA ≤0.05) from §1.4 step 3 — either tool passing
+   was the stated standard, and only `identity_calib` was run; the
+   coda-insertion guard at apply time on generated audio (§1.4 step 5);
+   any generated-audio scoring. Alignment coverage on real speech is
+   4299/4299 (≥95% F8 requirement met for Real→Real only).

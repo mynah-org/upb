@@ -1,0 +1,60 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "fr_nasal_etilde",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "ɛ̃"
+ ],
+ "negative_symbols": [
+  "a",
+  "ɑ",
+  "ɔ",
+  "ɛ",
+  "œ"
+ ],
+ "positive_tokens": [
+  "ɛ̃"
+ ],
+ "negative_tokens": [
+  "ɛ"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 129,
+   "neg": 491
+  },
+  "report": {
+   "pos": 108,
+   "neg": 547
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -4.503701935634072,
+ "auc": 0.96,
+ "positive_judged_positive": 0.9167,
+ "negative_judged_negative": 0.9799,
+ "balanced_accuracy": 0.9483,
+ "per_token_report_half": {
+  "ɛ": {
+   "n": 547,
+   "judged_positive": 0.0201
+  },
+  "ɛ̃": {
+   "n": 108,
+   "judged_positive": 0.9167
+  }
+ },
+ "pairs": {
+  "ɛ̃|ɛ": {
+   "auc": 0.96,
+   "balanced_accuracy": 0.9483,
+   "n": [
+    108,
+    547
+   ]
+  }
+ },
+ "status": "validated",
+ "reasons": []
+}
