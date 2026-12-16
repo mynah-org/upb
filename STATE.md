@@ -151,10 +151,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   designs there now partly run: codec smoke PASS on dgx (tiered compare shipped), voice-invariance
   first readout descriptive (unseen-speaker ≈ donor; cross-language parent prompts collapse PER —
   confounded, leakage instrument missing; `VOICE_INVARIANCE_FIRST_20261216.md`), activation capture
-  runner + routing shipped (smoke2 exposed a singleton-dim bug, fixed; smoke3 queued on dgx2).
+  runner + routing shipped and smoke3 VALIDATED (11376 routing events, 0 errors; pairs20 measured
+  captures W2+K0L queued on dgx2 via the new preflight gate; single-row PV capture mode in progress).
   Trait-general measurer inventory done (`reviews/20261216_measurers/`): only sibilant
   pharyngealisation approaches calibrated-joint today; nasalization + quantity are the next builds
-  (Neon Q7). dgx2 next GPU: capture measured run after smoke3 read; dgx2 idle blocker = smoke3 result;
+  (Neon Q7). dgx next GPU: §26.1 S1 seam control + S2 reverse transplant derived-checkpoint entries
+  (builder script + one-entry-first reads); dgx idle blocker = that builder + smoke reads;
   (4) identity-calib rescoring of existing PXZS/K0 audio (CPU); (5) R49 E1 fix implementation from the
   subagent design (teacher forcing seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its
   pure tests; (6) dataset profiling rollout (coverage/profile tools on candidate pools from
