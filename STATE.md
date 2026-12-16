@@ -213,8 +213,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   COMPLETE both workers; first arm attempt was gate-refused under R6P and
   requeued as R1 under ANCHOR28 — receipt §8). Arm ANCHOREOS25-11 training
   on dgx; evals queued behind. **Arm readout: PV500 caps NOT rescued at
-  λ=0.0012 (10 vs 10), guards clean** — dose-response λ=0.01 @500 + gate-(iv)
-  cross-audit queued (receipt §9). Nasalisation codec tiers QUOTABLE ×3;
+  λ=0.0012 (10 vs 10), guards clean** — dose-response completed: λ=0.01→4 caps,
+  **λ=0.03→1 cap (gate i PASS)**, production XL2K gates (ii)(iii)(iv) PASS
+  (receipt §10–11). §28 validated as research arm at the 500-step operating
+  point; PV2000 caps 5 (=CTRL) bound longer horizons. Nasalisation codec tiers QUOTABLE ×3;
   speaker-leakage verdicts donor/unseen NO_LEAKAGE, parent MIXED.
 - **Blockers:** none global. §28 arm awaits smoke read; quotable Lead-B claims
   still need patching integrity (non-target PER) measurement.

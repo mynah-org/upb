@@ -313,7 +313,11 @@ with child acoustics not off-manifold for the parent (flow 0.1465 vs 0.1592).
 Backbone grafts then READ OUT as a clean double dissociation (BB1 rescue
 10→1 caps, BB2 transfer 2→12 caps, PER clean both ways, BB0 seam clean:
 ΔPER +0.0033 ns caps 2 vs 5) — locus = transformer backbone
-(`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §6).
+(`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §6). **Section 28
+parent-anchored EOS-logit matching (λ=0.03, trainer revision 7) then rescued
+PV500 caps in the matched arm (1 vs B3 10, p=0.0156; FR/PV2000 guards clean;
+TF GT drift −67% MSE) — receipt §10–11.** Dose-response: λ 0.0012→caps 10,
+0.01→4, 0.03→1. Research arm only; no serving/promotion change.
 FALSIFIERS: reverse transplant (W2 + child head) does not transfer cap
 polarity; Δb rescue vanishes under the CTRL@2k seam control reading; the
 cross-trajectory audit shows ℓ_c clean on GT/parent trajectories and

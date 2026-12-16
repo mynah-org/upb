@@ -254,6 +254,31 @@ deltas positive (median +0.04…+0.17 by cell) but the Kabyle recogniser fails
 its floor (INVALID_EVALUATOR, real PER 0.455 > 0.40): criterion-3 PER clause
 provisional. Duration/coverage clauses hold.
 
+## 11. Addendum: production arm XL2K readout — section 28 gates
+
+**ANCHORXL2K (λ=0.03, 2000 steps, stage ANCHOR28):**
+
+| cell | result | gate |
+|---|---|---|
+| PV500 (ckpt500) caps | **1 vs B3@500 10** (0 worse/7 better, p=0.0156), ΔPER +0.0024 ns vs B3, −0.0083 ns vs W2 (caps 1 vs 2) | (i) **PASS** |
+| PV2000 caps/macro | caps 5 vs CTRL@2k 5, vs W2 2 (Δ+3); ΔPER −0.0045 ns vs CTRL, −0.0038 ns vs W2 | (iii) macro **PASS** (guard); caps at 2000 not rescued — operating point remains 500 |
+| FR2000 | PER 0.1112 vs CTRL@2000 0.1069, Δ +0.0043 [−0.0042,+0.0130] ns, caps 2 vs 1 | (ii) **PASS** |
+| TF drift (ckpt500, CROSSXL2K500) | GT cond end-margin child−parent mean −0.011 (median −0.051, 32/50 lower); GT logit MSE 0.0347 vs B3 0.104 (−67%) | (iv) **PASS** (cond; guided@XL2K not measured) |
+
+Decision: **§28 ANCHOR-EOS at λ=0.03 is a validated PV500-cap rescue** within
+the tested recipe/seed/panel; no serving threshold change, no checkpoint
+promotion claim (research arm only). The 2000-step caps regression vs W2
+(5 vs 2, same as CTRL@2k) bounds the operating point discussion to 500 steps
+for caps, while macro-PER holds at 2000. PV4000 interior failure remains
+separate/unlocalized. Next discriminants (not launched): guided audit on
+XL2K@500, seed replication of XL2K@500, λ=0.03 @4000 only under a new
+preregistered decision (macro interior failure is the blocker there).
+
+**Gemination measurer:** extractor shipped+tested; STIT contrast validates t
+only (p rejected on permutation null, k on unseen-word); identity_calib
+rejects all at BA gate. Provisional, no joint/F5 cell yet (§5 of panels
+report; docs §26).
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on
