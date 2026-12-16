@@ -146,7 +146,7 @@ def test_build_with_fake_stit_records_instruments(tmp_path):
     out, _ = _run(tmp_path, rows, stit_src=stit_src, require_stit=True)
     qc = json.loads((out / "QC_REPORT.json").read_text())
     assert qc["stit"]["available"] is True
-    assert "stit.audio.level_stats" in qc["rows"]["r1"]["generated"]["instrument"]
+    assert "stit.audio.level_stats" in qc["rows"]["r1"]["audio"]["generated"]["instrument"]
 
 
 def test_reference_qc_fail_goes_diagnostic_not_main(tmp_path):
@@ -205,8 +205,8 @@ def test_normalisation_copies_only_and_original_unchanged(tmp_path):
     assert gen["audio"]["player"].startswith("audio/norm__")
     # Raw measures preserved in QC.
     qc = json.loads((out / "QC_REPORT.json").read_text())
-    assert qc["rows"]["quiet"]["generated"]["rms_dbfs"] < -30
-    assert qc["rows"]["quiet"]["generated"]["norm_applied"] is True
+    assert qc["rows"]["quiet"]["audio"]["generated"]["rms_dbfs"] < -30
+    assert qc["rows"]["quiet"]["audio"]["generated"]["norm_applied"] is True
 
 
 def test_prompt_player_only_when_rights_allow(tmp_path):
@@ -244,3 +244,110 @@ def test_duplicate_ids_fail_closed(tmp_path):
     identity.write_text(json.dumps(_identity()))
     with pytest.raises(ValueError, match="duplicate"):
         lg.build(manifest, identity, tmp_path / "pack")
+
+
+def _content_row(tmp, rid, *, ref_transcript, target_text, **kw):
+    row = _row(tmp, rid, **kw)
+    row["reference_transcript"] = ref_transcript
+    row["target_text"] = target_text
+    row["text"] = target_text
+    return row
+
+
+def test_content_mismatch_extra_sentence_goes_diagnostic_audio_pass(tmp_path):
+    # Reference transcript carries a whole extra (prompt) sentence while
+    # the audio itself is clean: AUDIO PASS must not imply CONTENT PASS.
+    row = _content_row(tmp_path, "extra",
+                       ref_transcript="first sentence here target sentence here",
+                       target_text="target sentence here")
+    out, _ = _run(tmp_path, [row])
+    disp, doc = _dispositions(out)
+    assert disp["extra"] == "diagnostic"
+    v = [r for r in doc["rows"] if r["id"] == "extra"][0]["content_verdicts"]
+    assert v["audio_qc"]["verdict"] in ("PASS", "WARN")
+    assert v["content_match"]["verdict"] == "FAIL"
+    assert v["content_match"]["reasons"] == ["extra_content_in_reference_prefix"]
+    html_text = (out / "index.html").read_text()
+    assert "first sentence here target sentence here" in html_text
+    assert "target sentence here" in html_text
+
+
+def test_content_match_pass_and_tts_inconclusive_without_recogniser(tmp_path):
+    row = _content_row(tmp_path, "ok", ref_transcript="target sentence here",
+                       target_text="Target sentence here.")
+    out, _ = _run(tmp_path, [row])
+    disp, doc = _dispositions(out)
+    assert disp["ok"] == "main"
+    v = [r for r in doc["rows"] if r["id"] == "ok"][0]["content_verdicts"]
+    assert v["content_match"]["verdict"] == "PASS"
+    assert v["tts_completion"]["verdict"] == "INCONCLUSIVE"  # never silent PASS
+    assert v["tts_completion"]["reasons"] == ["no_recogniser_record"]
+
+
+def test_uncalibrated_recognised_is_inconclusive_never_pass(tmp_path):
+    row = _content_row(tmp_path, "uncal", ref_transcript="a b", target_text="a b")
+    row["recognised_ipa"] = row["used_ipa"]
+    out, _ = _run(tmp_path, [row])
+    _, doc = _dispositions(out)
+    v = [r for r in doc["rows"] if r["id"] == "uncal"][0]["content_verdicts"]
+    assert v["tts_completion"]["verdict"] == "INCONCLUSIVE"
+    assert v["tts_completion"]["metrics"]["per_vs_used_ipa"] == 0.0
+
+
+def test_calibrated_exact_recognised_passes_and_error_warns(tmp_path):
+    row = _content_row(tmp_path, "cal", ref_transcript="a b", target_text="a b")
+    row["recognised_ipa"] = row["used_ipa"]
+    row["tts_calibrated"] = True
+    out, _ = _run(tmp_path, [row])
+    _, doc = _dispositions(out)
+    v = [r for r in doc["rows"] if r["id"] == "cal"][0]["content_verdicts"]
+    assert v["tts_completion"]["verdict"] == "PASS"
+
+
+def test_missing_transcript_evidence_is_inconclusive(tmp_path):
+    row = _row(tmp_path, "notext")
+    row.pop("text", None)
+    out, _ = _run(tmp_path, [row])
+    _, doc = _dispositions(out)
+    v = [r for r in doc["rows"] if r["id"] == "notext"][0]["content_verdicts"]
+    assert v["content_match"]["verdict"] == "INCONCLUSIVE"
+    assert v["content_match"]["reasons"] == ["missing_transcript_evidence"]
+
+
+def test_crop_requires_documented_alignment_and_is_recorded(tmp_path):
+    row = _content_row(tmp_path, "cropme", ref_transcript="target sentence here",
+                       target_text="target sentence here", gen_seconds=0.6)
+    # reference wav is 0.6 s sine; crop middle documented by word timings
+    row["reference_crop"] = {"start_s": 0.1, "end_s": 0.5,
+                             "reason": "drop prompt sentence per word timings",
+                             "alignment_evidence": "synthetic word timings fixture"}
+    out, _ = _run(tmp_path, [row])
+    _, doc = _dispositions(out)
+    ref = [r for r in doc["rows"] if r["id"] == "cropme"][0]["reference"]["audio"]
+    assert ref["crop"] is not None
+    assert ref["crop"]["start_s"] == 0.1 and ref["crop"]["end_s"] == 0.5
+    assert ref["crop"]["alignment_evidence"] == "synthetic word timings fixture"
+    assert ref["raw"]["path"].startswith("audio/raw__")
+    assert lg.verify_pack(out) == []
+
+
+def test_crop_without_evidence_fails_closed(tmp_path):
+    row = _content_row(tmp_path, "badcrop", ref_transcript="a b", target_text="a b")
+    row["reference_crop"] = {"start_s": 0.1, "end_s": 0.5, "reason": "trim"}
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in [row]))
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    with pytest.raises(ValueError, match="alignment_evidence"):
+        lg.build(manifest, identity, tmp_path / "pack")
+    assert not (tmp_path / "pack").exists()
+
+
+def test_prompt_metadata_shown_when_player_withheld(tmp_path):
+    row = _row(tmp_path, "pmeta", prompt_rights="corpus_not_public")
+    row["prompt_text"] = "secret prompt words"
+    row["prompt_ipa"] = "s e k r e t"
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert "secret prompt words" in html_text
+    assert "metadata only (no redistributable prompt audio)" in html_text

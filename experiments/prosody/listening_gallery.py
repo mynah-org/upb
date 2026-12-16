@@ -37,6 +37,27 @@ is a player only when ``prompt_rights == "redistributable"``; otherwise the
 prompt is metadata only (corpus recordings are never redistributed as
 public voice prompts).
 
+Content-alignment gate (separated verdicts — an audio PASS never implies
+a semantic/phonetic PASS): every row gets independent verdicts
+``audio_qc`` / ``content_match`` / ``prompt_qc`` / ``tts_completion``.
+Rows distinguish reference transcript vs target text (the text the used
+IPA was derived from) vs expected IPA vs used IPA vs recognised IPA.
+``content_match`` first uses structural transcript identity (employment
+of pool metadata: normalised token equality between the reference
+transcript and the target text); where only a recognised transcript of
+the reference is supplied it uses STIT ``asrtext.wer_cer`` when importable
+— and is INCONCLUSIVE unless the row records the language/condition as
+calibrated. Missing transcript evidence is INCONCLUSIVE, never a silent
+PASS. ``tts_completion`` is FAIL on frame cap, otherwise judged from a
+caller-supplied recognised IPA/PER only when calibrated (exact match →
+PASS, any error → WARN with the PER recorded; uncalibrated → INCONCLUSIVE
+with the PER recorded). A content FAIL sends the row to the diagnostic
+section even when its audio QC passes. A reference may be cropped for
+playback only via ``reference_crop {start_s, end_s, reason,
+alignment_evidence}`` — alignment evidence is mandatory (fail closed);
+the raw full copy is always retained and the crop bounds/reason/evidence
+are recorded in the manifest. No silent trimming or denoising.
+
 Outputs in the pack dir: ``index.html``, ``audio/``,
 ``manifest.json``, ``QC_REPORT.json``, ``ATTRIBUTION.md``, ``SHA256SUMS``
 and a self-contained ZIP (``--zip``, default ``<out>.zip``).
@@ -75,6 +96,11 @@ GATE = {
     "short_warn_s": 0.3,
     "norm_min_gain_db": 0.5,
     "norm_peak_ceiling_dbfs": -1.0,
+    # Content gate: structural transcript identity is exact-match; a
+    # calibrated recognised match is PASS only at PER/WER == 0 (any error
+    # is recorded as WARN/FAIL with the metric, never silently passed).
+    "content_structural_exact": True,
+    "recognised_pass_max_error": 0.0,
 }
 CATEGORY_ORDER = ("isolated_word", "short_sentence", "natural_sentence",
                   "phonetic_contrast", "prosody", "other")
@@ -120,6 +146,11 @@ def load_stit(src: str | None) -> dict[str, Any]:
     try:
         from stit import prompt_quality as stit_pq  # type: ignore
         out["modules"]["prompt_quality"] = stit_pq
+    except Exception:
+        pass
+    try:
+        from stit import asrtext as stit_asrtext  # type: ignore
+        out["modules"]["asrtext"] = stit_asrtext
     except Exception:
         pass
     out["available"] = "audio" in out["modules"]
@@ -274,6 +305,129 @@ def measure_audio(path: Path, role: str, stit: dict[str, Any], *,
     return rec
 
 
+# ------------------------------------------------------- content-alignment gate
+_PUNCT = ".,;:!?\"'«»“”‘’()[]{}…-–—/"
+def _norm_tokens(text: str | None) -> list[str]:
+    if not text:
+        return []
+    cleaned = "".join(" " if ch in _PUNCT else ch for ch in str(text).lower())
+    return cleaned.split()
+
+
+def _token_edit(a: list[str], b: list[str]) -> int:
+    if not a:
+        return len(b)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[-1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def content_verdicts(row: dict[str, Any], qc_by_role: dict[str, Any],
+                     stit: dict[str, Any]) -> dict[str, Any]:
+    """Separated AUDIO / CONTENT / PROMPT / TTS verdicts for one row.
+
+    AUDIO QC is the reference-audio hygiene verdict. CONTENT MATCH compares
+    the reference transcript with the target text (structural identity of
+    pool metadata, or a recognised reference transcript via STIT
+    ``asrtext.wer_cer`` when calibrated). PROMPT QC is the prompt audio
+    verdict plus metadata completeness. TTS COMPLETION is frame-cap FAIL,
+    else recognised-IPA based only when the row records calibration.
+    Uncalibrated or missing evidence is INCONCLUSIVE — never a PASS.
+    """
+    out: dict[str, Any] = {}
+    ref_qc = qc_by_role.get("reference") or {}
+    out["audio_qc"] = {"verdict": ref_qc.get("verdict") or "INCONCLUSIVE",
+                       "reasons": list(ref_qc.get("reasons") or [])}
+    # ---- content match
+    target_text = row.get("target_text") or row.get("text")
+    ref_transcript = row.get("reference_transcript")
+    calibrated = bool(row.get("content_calibrated") or row.get("tts_calibrated"))
+    if ref_transcript and target_text:
+        rt, tt = _norm_tokens(ref_transcript), _norm_tokens(target_text)
+        metrics = {"reference_tokens": len(rt), "target_tokens": len(tt)}
+        if rt == tt:
+            out["content_match"] = {"verdict": "PASS", "instrument": "structural_transcript_identity",
+                                    "reasons": [], "metrics": metrics}
+        else:
+            extra = len(rt) - len(tt)
+            if extra > 0 and rt[-len(tt):] == tt:
+                kind = "extra_content_in_reference_prefix"
+            elif extra > 0 and rt[:len(tt)] == tt:
+                kind = "extra_content_in_reference_suffix"
+            elif extra > 0:
+                kind = "extra_content_in_reference"
+            elif extra < 0:
+                kind = "missing_content_in_reference"
+            else:
+                kind = "content_mismatch_same_length"
+            metrics["token_edit_distance"] = _token_edit(tt, rt)
+            out["content_match"] = {"verdict": "FAIL", "instrument": "structural_transcript_identity",
+                                    "reasons": [kind], "metrics": metrics}
+    elif row.get("recognised_reference_text") and target_text:
+        hyp = str(row["recognised_reference_text"])
+        asr_mod = stit.get("modules", {}).get("asrtext")
+        if asr_mod is not None and hasattr(asr_mod, "wer_cer"):
+            wer, _cer = asr_mod.wer_cer(str(target_text), hyp)
+            instrument = "stit.asrtext.wer_cer"
+        else:
+            tt = _norm_tokens(target_text)
+            wer = (_token_edit(tt, _norm_tokens(hyp)) / len(tt)) if tt else None
+            instrument = "internal_token_edit_NOT_STIT"
+        metrics = {"wer": None if wer is None else round(float(wer), 4), "calibrated": calibrated}
+        if not calibrated:
+            out["content_match"] = {"verdict": "INCONCLUSIVE", "instrument": instrument,
+                                    "reasons": ["uncalibrated_language_or_condition"], "metrics": metrics}
+        elif wer == 0:
+            out["content_match"] = {"verdict": "PASS", "instrument": instrument, "reasons": [], "metrics": metrics}
+        else:
+            out["content_match"] = {"verdict": "FAIL", "instrument": instrument,
+                                    "reasons": ["recognised_reference_differs_from_target_text"], "metrics": metrics}
+    else:
+        out["content_match"] = {"verdict": "INCONCLUSIVE", "instrument": "none",
+                                "reasons": ["missing_transcript_evidence"], "metrics": {}}
+    # ---- prompt qc
+    prompt_qc = qc_by_role.get("prompt") or {}
+    prompt_meta = bool(row.get("prompt_wav") or row.get("prompt_text") or row.get("prompt_ipa"))
+    if prompt_qc.get("verdict"):
+        pv = prompt_qc["verdict"]
+    elif prompt_meta:
+        pv = "INCONCLUSIVE"
+    else:
+        pv = "INCONCLUSIVE"
+    out["prompt_qc"] = {"verdict": pv,
+                        "reasons": list(prompt_qc.get("reasons") or [])
+                        + ([] if prompt_meta else ["no_prompt_metadata"])}
+    # ---- tts completion
+    if row.get("hit_cap"):
+        out["tts_completion"] = {"verdict": "FAIL", "instrument": "generation_record",
+                                 "reasons": ["frame_cap"], "metrics": {}}
+    else:
+        per = row.get("recognised_per")
+        if per is None and row.get("recognised_ipa") and row.get("used_ipa"):
+            used = str(row["used_ipa"]).split()
+            hyp = str(row["recognised_ipa"]).split()
+            per = (_token_edit(used, hyp) / len(used)) if used else None
+        if per is None:
+            out["tts_completion"] = {"verdict": "INCONCLUSIVE", "instrument": "none",
+                                     "reasons": ["no_recogniser_record"], "metrics": {}}
+        else:
+            metrics = {"per_vs_used_ipa": round(float(per), 4), "calibrated": calibrated,
+                       "source": row.get("recognised_source")}
+            if not calibrated:
+                out["tts_completion"] = {"verdict": "INCONCLUSIVE", "instrument": "recognised_ipa",
+                                         "reasons": ["uncalibrated_language_or_condition"], "metrics": metrics}
+            elif float(per) == 0:
+                out["tts_completion"] = {"verdict": "PASS", "instrument": "recognised_ipa", "reasons": [], "metrics": metrics}
+            else:
+                out["tts_completion"] = {"verdict": "WARN", "instrument": "recognised_ipa",
+                                         "reasons": ["recognised_ipa_differs_from_used_ipa"], "metrics": metrics}
+    return out
+
+
 # ------------------------------------------------------------------ selection
 def _hash_key(seed: int, row_id: str) -> str:
     return hashlib.sha256(f"{seed}\x00{row_id}".encode()).hexdigest()
@@ -313,10 +467,12 @@ def select_rows(rows: list[dict[str, Any]], *, per_lang: int, seed: int) -> dict
 
 # --------------------------------------------------------------------- build
 def _copy_and_maybe_normalise(src: Path, staging: Path, rel_stem: str,
-                              qc: dict[str, Any]) -> dict[str, Any]:
-    """Copy raw bytes; write a normalised playback COPY when gain applies.
+                              qc: dict[str, Any], crop: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Copy raw bytes; write cropped/normalised playback COPIES when applicable.
 
-    The source file is only read. Returns raw/player pack-relative entries.
+    The source file is only read; the raw copy always retains the full
+    original. A crop requires documented alignment evidence (validated by
+    the caller) and is recorded verbatim in the returned entry.
     """
     import numpy as np
     import soundfile as sf
@@ -327,9 +483,27 @@ def _copy_and_maybe_normalise(src: Path, staging: Path, rel_stem: str,
     shutil.copy2(src, raw_dst)
     entry: dict[str, Any] = {"raw": {"path": raw_rel, "sha256": sha256(raw_dst),
                                       "bytes": raw_dst.stat().st_size},
-                             "player": raw_rel, "normalised": None}
+                             "player": raw_rel, "normalised": None, "crop": None}
+    playback_src = src
+    if crop:
+        x_all, sr_all = sf.read(str(src), dtype="float32", always_2d=True)
+        lo = int(round(float(crop["start_s"]) * int(sr_all)))
+        hi = int(round(float(crop["end_s"]) * int(sr_all)))
+        if not (0 <= lo < hi <= len(x_all)):
+            raise ValueError(f"reference_crop bounds outside audio: {crop}")
+        crop_rel = f"audio/crop__{rel_stem}.wav"
+        crop_dst = staging / crop_rel
+        sf.write(str(crop_dst), x_all[lo:hi], int(sr_all), subtype="PCM_16")
+        entry["crop"] = {"path": crop_rel, "sha256": sha256(crop_dst),
+                         "bytes": crop_dst.stat().st_size,
+                         "start_s": crop["start_s"], "end_s": crop["end_s"],
+                         "reason": crop["reason"],
+                         "alignment_evidence": crop["alignment_evidence"],
+                         "note": "cropped playback copy from documented alignment; raw full copy retained"}
+        entry["player"] = crop_rel
+        playback_src = crop_dst
     if qc.get("norm_applied") and float(qc.get("norm_gain_db") or 0.0) != 0.0:
-        x, sr = sf.read(str(src), dtype="float32", always_2d=True)
+        x, sr = sf.read(str(playback_src), dtype="float32", always_2d=True)
         gain_lin = 10 ** (float(qc["norm_gain_db"]) / 20.0)
         y = np.clip(x.astype(np.float32) * np.float32(gain_lin), -1.0, 1.0)
         norm_rel = f"audio/norm__{rel_stem}.wav"
@@ -397,11 +571,29 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                 else:
                     entry[role] = None
             qc_by_row[rid] = entry
+        # ---- separated content verdicts + crop validation (fail closed)
+        verdicts_by_row: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            rid = str(row["id"])
+            verdicts_by_row[rid] = content_verdicts(row, qc_by_row[rid], stit)
+            crop = row.get("reference_crop")
+            if crop is not None:
+                if not isinstance(crop, dict) or not crop.get("alignment_evidence") \
+                        or not crop.get("reason") \
+                        or not isinstance(crop.get("start_s"), (int, float)) \
+                        or not isinstance(crop.get("end_s"), (int, float)) \
+                        or not float(crop["start_s"]) < float(crop["end_s"]):
+                    raise ValueError(
+                        f"row {rid}: reference_crop requires start_s<end_s, reason and "
+                        f"alignment_evidence (documented temporal alignment before any crop)")
         # ---- dispositions
         for row in rows:
             rid = str(row["id"])
             qc = qc_by_row[rid]
             reasons: list[str] = []
+            if verdicts_by_row[rid]["content_match"]["verdict"] == "FAIL":
+                reasons.append("content_mismatch:"
+                               + ",".join(verdicts_by_row[rid]["content_match"]["reasons"]))
             ref_qc = qc.get("reference")
             ref_license = str((row.get("reference_source") or {}).get("license") or "")
             if not row.get("reference_wav"):
@@ -445,6 +637,13 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                 "frontend_id": row.get("frontend_id"), "seed": row.get("seed"),
                 "speaker": row.get("speaker"), "held_out": row.get("held_out"),
                 "contrast_pair": row.get("contrast_pair"), "hit_cap": row.get("hit_cap"),
+                "reference_transcript": row.get("reference_transcript"),
+                "target_text": row.get("target_text") or row.get("text"),
+                "recognised_ipa": row.get("recognised_ipa"),
+                "recognised_per": row.get("recognised_per"),
+                "recognised_source": row.get("recognised_source"),
+                "content_verdicts": verdicts_by_row[rid],
+                "reference_crop": row.get("reference_crop"),
                 "reference_source": row.get("reference_source"),
                 "prompt_rights": row.get("prompt_rights"),
                 "prompt_text": row.get("prompt_text"), "prompt_ipa": row.get("prompt_ipa"),
@@ -470,9 +669,11 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                     audio_entry = None
                     if include:
                         stem = f"{stem_base}__{role}"
-                        audio_entry = _copy_and_maybe_normalise(Path(str(raw)), staging, stem, qc)
+                        crop = row.get("reference_crop") if role == "reference" else None
+                        audio_entry = _copy_and_maybe_normalise(Path(str(raw)), staging, stem, qc, crop=crop)
                         for k in (audio_entry["raw"]["path"],
-                                  (audio_entry["normalised"] or {}).get("path")):
+                                  (audio_entry["normalised"] or {}).get("path"),
+                                  (audio_entry.get("crop") or {}).get("path")):
                             if k:
                                 if k in emitted_rel:
                                     raise ValueError(f"filename collision in pack: {k}")
@@ -514,8 +715,9 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
             "rows": {str(r["id"]): r.get("qc_by_role") for r in manifest_rows},
         }
         # qc_by_role is attached below before serialising real records.
-        qc_doc["rows"] = {str(r["id"]): {role: r.get(role, {}).get("qc")
-                                         for role in ("reference", "prompt", "generated")}
+        qc_doc["rows"] = {str(r["id"]): {"audio": {role: r.get(role, {}).get("qc")
+                                                   for role in ("reference", "prompt", "generated")},
+                                         "verdicts": r.get("content_verdicts")}
                           for r in manifest_rows}
         (staging / "QC_REPORT.json").write_text(
             json.dumps(qc_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -558,6 +760,11 @@ def _qc_summary(manifest_rows: list[dict[str, Any]]) -> dict[str, Any]:
                                "by_role_verdict": {}}
     for r in manifest_rows:
         summary["by_disposition"][r["disposition"]] = summary["by_disposition"].get(r["disposition"], 0) + 1
+        for vname in ("audio_qc", "content_match", "prompt_qc", "tts_completion"):
+            v = ((r.get("content_verdicts") or {}).get(vname) or {}).get("verdict")
+            if v:
+                k = f"{vname}:{v}"
+                summary["by_role_verdict"][k] = summary["by_role_verdict"].get(k, 0) + 1
         for role in ("reference", "prompt", "generated"):
             qc = (r.get(role) or {}).get("qc")
             if qc:
@@ -606,30 +813,55 @@ def _qc_badge(role_entry: dict[str, Any] | None) -> str:
     return f'<span class="badge {esc(v)}">{esc(v)}</span>'
 
 
+def _vbadge(label: str, verdict: str) -> str:
+    return f'<span class="badge {esc(verdict)}">{esc(label)}: {esc(verdict)}</span>'
+
+
 def _row_html(r: dict[str, Any]) -> str:
     search = " ".join(str(r.get(k) or "") for k in
-                      ("text", "expected_ipa", "used_ipa", "contrast_pair", "category", "id")).lower()
+                      ("text", "target_text", "reference_transcript", "expected_ipa", "used_ipa",
+                       "recognised_ipa", "contrast_pair", "category", "id")).lower()
     route = " · ".join(str(x) for x in (r.get("ipa_route"), r.get("ipa_route_status")) if x) or "route not recorded"
     frontend = r.get("frontend_id") or "frontend not recorded"
     cap = ' <span class="badge FAIL">frame cap</span>' if r.get("hit_cap") else ""
     held = ' <span class="badge WARN">held-out</span>' if r.get("held_out") else ""
+    v = r.get("content_verdicts") or {}
+    badges = "".join(_vbadge(name.upper(), (v.get(name) or {}).get("verdict") or "INCONCLUSIVE")
+                     for name in ("audio_qc", "content_match", "prompt_qc", "tts_completion"))
+    # Prompt provenance is always shown when prompt material exists; the
+    # player itself appears only where redistribution rights allow it.
     prompt_line = ""
-    if not (r.get("prompt") or {}).get("audio"):
-        prompt_line = (f'<p class="muted">voice prompt: metadata only '
-                       f'(rights: {esc(r.get("prompt_rights") or "not recorded")}, '
-                       f'speaker: {esc(r.get("speaker") or "—")})</p>')
+    prompt_entry = r.get("prompt") or {}
+    if prompt_entry.get("audio") or r.get("prompt_text") or r.get("prompt_ipa") or r.get("speaker"):
+        mode = "player included" if prompt_entry.get("audio") else "metadata only (no redistributable prompt audio)"
+        prompt_line = (f'<p class="muted">voice prompt [{esc(mode)}]: '
+                       f'speaker {esc(r.get("speaker") or "—")}, '
+                       f'rights {esc(r.get("prompt_rights") or "not recorded")}'
+                       + (f'<br>prompt text: {esc(r["prompt_text"])}' if r.get("prompt_text") else "")
+                       + (f'<br>prompt IPA: <code>{esc(r["prompt_ipa"])}</code>' if r.get("prompt_ipa") else "")
+                       + '</p>')
+    crop_note = ""
+    ref_audio = (r.get("reference") or {}).get("audio") or {}
+    if ref_audio.get("crop"):
+        c = ref_audio["crop"]
+        crop_note = (f'<br><span class="muted">reference playback cropped {esc(c["start_s"])}–{esc(c["end_s"])}s '
+                     f'({esc(c["reason"])}; evidence: {esc(c["alignment_evidence"])}); raw full retained</span>')
     reasons = "; ".join(r.get("disposition_reasons") or [])
+    rec_line = (f'<br><span class="muted">recognised IPA</span> <code>{esc(r["recognised_ipa"])}</code>'
+                if r.get("recognised_ipa") else "")
     return (
         f'<tr class="row" data-lang="{esc(r.get("language"))}" data-cat="{esc(r.get("category") or "other")}" '
         f'data-search="{esc(search)}">'
         f'<td><b>{esc(r.get("language"))}</b><br><span class="muted">{esc(r.get("category") or "other")}</span>{held}{cap}'
-        f'<br><code>{esc(r["id"])}</code></td>'
-        f'<td>{esc(r.get("text") or "(no orthographic text recorded)")}'
+        f'<br><code>{esc(r["id"])}</code><br>{badges}</td>'
+        f'<td><span class="muted">reference transcript</span> {esc(r.get("reference_transcript") or "(not recovered)")}'
+        f'<br><span class="muted">target text</span> {esc(r.get("target_text") or r.get("text") or "(not recovered)")}'
         f'<br><span class="muted">expected IPA</span> <code>{esc(r.get("expected_ipa") or "—")}</code>'
-        f'<br><span class="muted">used IPA</span> <code>{esc(r.get("used_ipa") or "—")}</code>'
+        f'<br><span class="muted">used IPA</span> <code>{esc(r.get("used_ipa") or "—")}</code>{rec_line}'
         f'<br><span class="muted">{esc(route)} · {esc(frontend)}</span>'
         + (f'<br><span class="muted">contrast: {esc(r["contrast_pair"])}</span>' if r.get("contrast_pair") else "")
         + (f'<br><span class="muted">{esc(reasons)}</span>' if reasons else "")
+        + crop_note
         + f'</td>'
         f'<td>{_player_cell("Human reference", r.get("reference"), empty_note="no playable verified reference")}'
         f'{_qc_badge(r.get("reference"))}</td>'

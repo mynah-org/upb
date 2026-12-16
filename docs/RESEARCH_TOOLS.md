@@ -1305,6 +1305,24 @@ decodes at duration > 0, `SHA256SUMS` matches, no filename collisions);
 failure exits non-zero and removes staging. Identity JSON must carry
 name + checkpoint/export SHA-256 (fail-closed); rows carry their own
 used-IPA/route/frontend — missing values mark the row, never substitute.
+(5) **Content-alignment gate** (added 2026-12-16 after the owner found a
+reference speaking two sentences while TTS spoke the last — root cause
+was gallery reference selection pointing at the full source recording of
+a self-split pool row, not the model/dataset/splice): rows distinguish
+reference transcript vs target text vs expected/used/recognised IPA, and
+carry four separated verdicts — `audio_qc`, `content_match`,
+`prompt_qc`, `tts_completion` (an audio PASS never implies a semantic
+PASS). `content_match` is structural transcript identity against the
+pool metadata (extra/missing content → FAIL → diagnostic section), or
+STIT `asrtext.wer_cer` on a recognised reference transcript when the row
+records the language/condition as calibrated; uncalibrated or missing
+evidence is INCONCLUSIVE, never a silent PASS. `tts_completion` is FAIL
+on frame cap, else recognised-IPA/PER only when calibrated (exact →
+PASS, error → WARN with the metric). Reference playback may be cropped
+only via `reference_crop {start_s, end_s, reason, alignment_evidence}`
+(mandatory documented alignment, fail-closed otherwise; raw full copy
+always retained). Prompt provenance (speaker/text/IPA/rights) is always
+displayed; the player still requires redistributable rights.
 
 **Usage.** `listening_gallery.py --manifest POOL.jsonl --identity ID.json
 --out PACK [--zip PACK.zip] [--per-lang 10] [--seed N]
@@ -1327,11 +1345,16 @@ Licences are only as good as the manifest's `reference_source` records;
 the tool refuses players for missing licences but cannot verify them.
 EOS/ASR verdicts stay with their own calibrated tools (§§10–11).
 
-**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (11
+**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (19
 synthetic: verification/ZIP/sums, fake-STIT instruments, reference-fail →
 diagnostic, generated-fail → challenge, zero-duration no-player,
 collision fail-closed, normalisation-copies-only, prompt-rights gate,
-licence gate, held-out selection, duplicate-id refusal).
+licence gate, held-out selection, duplicate-id refusal, content-mismatch
+extra-sentence → diagnostic with AUDIO PASS separated, structural match
+PASS + TTS INCONCLUSIVE without recogniser, uncalibrated recognised →
+INCONCLUSIVE never PASS, calibrated exact recognised → PASS, missing
+transcript → INCONCLUSIVE, documented crop recorded, undocumented crop
+fails closed, prompt metadata shown when player withheld).
 
 **Example.** Synthetic CLI verified on the development machine (3 rows,
 quiet generated audio): players point at `audio/norm__*`, raw copies and
