@@ -14,8 +14,7 @@
     {
      "name": "producer",
      "results": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/gen_pv/results.json",
-     "status": "COMPLETE",
-     "records": 94
+     "status": "COMPLETE"
     },
     {
      "name": "provenance",
@@ -89,8 +88,7 @@
     {
      "name": "producer",
      "results": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/gen_pv/results.json",
-     "status": "COMPLETE",
-     "records": 94
+     "status": "COMPLETE"
     },
     {
      "name": "provenance",
