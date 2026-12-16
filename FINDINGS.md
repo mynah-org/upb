@@ -344,7 +344,10 @@ host run from −1.88 to +4.2…+8.4 (past clean mod +4.34) at L0–L18 — not 
 symmetric seam-collapse pattern; α=0.5 monotone at L0, anomalous at L18;
 integrity/multi-pair (MP2) and D1 codec closure pending
 (`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §5, Neon reconciliation
-`reviews/20261216_eos28/`).
+`reviews/20261216_eos28/`). **Range L6–L23 substitution is bit-exact on 30/30
+cells but includes L23 (bit-exact alone) — tautological, not evidence of
+distributed re-injection (corrected §16, Neon #2); L23-excluded sweep queued.
+D1 identity leg QUOTABLE (§7).**
 FALSIFIERS: same-checkpoint
 counterfactual patching (host Δ into mod run at backbone sites) does not move
 realisation toward the donor condition; deeper-layer residuals stay ≈1 even

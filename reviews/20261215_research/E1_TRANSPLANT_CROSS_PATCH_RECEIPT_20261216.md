@@ -329,6 +329,23 @@ range patching is its proven proxy here.)
 Guided XL2K@2000 (GT): cond −0.043, uncond −0.036, guided −0.050 (medians
 −0.057/−0.068/−0.122) — gate (iv) holds in all branches at 2000 too.
 
+## 16. Addendum: multi-pair range patching 30/30 bit-exact; XL4000 GT drift small
+
+Range L6–L23 α=1 on all 15 captured pairs, both directions: **30/30 wav
+bit-exact** vs the donor-condition clean generation (worker
+`readout-input-r0r5/range_mp_exact.json`). **CORRECTION (Neon consultation #2):
+this does NOT prove distributed re-injection — L6–L23 includes L23, which
+alone is bit-exact (§4), so range bit-exactness including L23 is forced by
+construction (plumbing identity).** The distributed reading rests only on
+the single-layer gradient (HM retained medians 0.37@L6 / 0.095@L18; MH
+creation 0.92–0.98), which is indirect. Decisive test queued: L23-excluded
+range sweep (L0–18, L6–18, L6–22, L18–22 + L22 single). Integrity (§10):
+shortening/clipping excluded as explanation; PER clause provisional.
+
+XL4000 GT audit: cond end-margin mean −0.101 (med −0.046), MSE 0.048 —
+small GT EOS drift despite macro-PER failure, consistent with §14 (interior
+failure is not GT-visible EOS drift). Guided XL2K@2000 all branches ≈0 (§15).
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on

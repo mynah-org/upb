@@ -1375,6 +1375,35 @@ ANCHORXL2K pack, built on dgx with the pinned STIT). **Place:** the only
 sanctioned way to build a shareable listening pack; supersedes ad-hoc
 builders for new packs (historical packs stay as recorded).
 
+## 28. `prefix_rollout.py` — F4 prefix-rollout horizon diagnostic — Experimental (GPU loop SMOKE_UNVERIFIED)
+
+**Problem.** §26.1 F4's secondary diagnostic (`docs/SUPERVISED_TRACK.md:1679-1682`): the primary cross-trajectory audit (§25) teacher-forces whole trajectories, so it cannot say *where in horizon* a stop failure appears. Does the child stay stop-ready when the last Δ frames of GT history are replaced by its own free-running continuation (end-anchored Δ∈{1,3,8,20,T})? This localises the PV4000 interior failure / PV500 caps along the horizon axis.
+
+**How.** Per panel item: GT Mimi latents encoded once and reused by every phase. Each of the child, **W2 and CTRL@2000 (dual nulls)** generates end-anchored hybrids — teacher-forced GT up to `T−Δ`, then its own free-running frames to exactly `T`, no early stop — in the pinned serving loop's semantics (prefix rows/pad state, guided-`z` blend, `out_eos(z_guided)`; pinned `eval_e1108354.../eval_upb_native.py:216-285`, verified identical on dgx+dgx2 2026-12-16), with **paired noise**: frame `j` draws from a per-frame `torch.Generator` seeded by `paired_noise_seed(noise_seed, filename, j)` — identical across generators, evaluators and Δ (a deliberate deviation from serving's single global seed, documented in the docstring). Every checkpoint then teacher-forces every hybrid plus the GT baseline (`native_loss3` + conditional EOS trace, the §25 plumbing, batch=1, dropout 0), with the evaluator-free `flow_loss_seed(filename, generator, Δ)` so Lp is noise-paired across evaluators. Statistics per item: EOS-at-end + first crossing + **stop-time error** (`first_crossing−T`, censored when nothing crosses), **ΔLp** = W2 flow loss on the hybrid minus W2-on-GT, and `z`/`x_lat` **norm growth** (free segment minus the same trace's TF segment; no attention cursor is captured — that stays with §23). Pure schedule planning resolves `T` and clamps `Δ>T` to `T` with the clamp flagged per record; tokens resolving to the same effective Δ merge.
+
+**Reading (`classify_rollout`).** Child broken on GT itself → `BASELINE_TF_FAILURE`; broken at Δ=1 → `ZERO_HORIZON_FAILURE_AT_DELTA1` (falsifier 1); first broken at an observed Δ≤5 → `EARLY_FAILURE_BY_5` (falsifier 2); clean through 5, broken later with **both nulls clean** (own rollouts, and child clean on null rollouts) → `HORIZON_DEPENDENT_CHILD_SPECIFIC`; a null failing at that Δ → `SHARED_HORIZON_EFFECT`; clean everywhere → `NO_ROLLOUT_FAILURE`; non-monotone/grid-too-coarse → `INCONCLUSIVE`. On the default grid a first failure at Δ=8 has onset vs 5 explicitly `unresolved_between_3_and_8` (add `5` via `--deltas` to resolve it); ΔLp is reported beside every label and gates nothing (no invented threshold).
+
+**Usage.** `prefix_rollout.py --child CHILD.pt --null-w2 W2.pt --null-ctrl2000 CTRL2000.pt --panel PANEL.jsonl --out OUT.json --model-dir MD --pocket-root PR [--weights ema] [--deltas 1,3,8,20,T] [--cfg 2.0] [--temp 0.3] [--noise-seed 11] [--eos-threshold -1.0] [--fbm 4] [--max-items N]` (all flags `--help`-verified; the three checkpoints must be distinct files; panel rows need `filename/audio/ipa/language/prompt_audio`, GT and prompt files must exist as written).
+
+**I/O.** Final report refused if it exists; incremental sidecar `<out-stem>.items.jsonl` (flush+fsync per record, torn-tail resume, config fingerprint fail-closed). Record kinds `baseline` (generator `GT`, Δ=0) and `rollout` (generator/evaluator/Δ with conditional + guided traces, norm traces, both seeds). Report schema `upb-prefix-rollout/1`: per item baseline cells, per-(generator,Δ) rollout summaries + ΔLp + norm growths, broken map, classification; summary by label/language, broken counts, mean ΔLp and child-own end margins.
+
+**Limits.** TF/free-running mismatch by construction (the GT prefix is real speech, not the model's own beginning; Δ=T is closest to a true run but still forced to exactly T steps, and the terminal decode serving discards is skipped). Paired noise pairs only the initial per-frame noise — histories diverge once frames differ, and any internal sampler RNG is unpaired. Evaluator traces are conditional logits (only the generator's own trace is cfg-guided); on generated trajectories discrete broken labels saturate, so read end margins/ΔLp beside them. Norm growth has no TF reference at Δ=T. Unknown panel language for any encoder fails closed.
+
+**Tests.** `python3 -m pytest -q tests/test_prefix_rollout.py` (65 pure: schedule anchoring/clamping edges, paired-seed determinism, stop-time-error regions incl. censoring, growth/ΔLp statistics, full classifier truth table incl. both falsifiers, child↔null label-swap mutation flipping the reading, record/sidecar/resume refusals, aggregation, CLI fail-closed).
+
+**Example.** Synthetic verified on the development machine (T=10 fixture): child-own broken at Δ=8,10 with clean nulls → `HORIZON_DEPENDENT_CHILD_SPECIFIC`, ΔLp(child@8)=+0.8 vs 0.0 for W2, `z`-norm growth +0.625, cursor `None`. **First smoke (coordinator, 2 items; GPU loop SMOKE_UNVERIFIED — read the sidecar, exit 0 is not a pass):**
+
+```bash
+head -n 2 PANEL.jsonl > /tmp/rollout_smoke2.jsonl
+python3 experiments/prosody/prefix_rollout.py \
+    --child CHILD.ckpt --null-w2 W2.ckpt --null-ctrl2000 CTRL2000.ckpt \
+    --panel /tmp/rollout_smoke2.jsonl \
+    --model-dir MODEL_DIR --pocket-root POCKET_ROOT \
+    --out /tmp/rollout_smoke2.json
+```
+
+Sanity before any reading: baseline records for all three evaluators present, and W2/CTRL at Δ=1 near-clean (a null broken at Δ=1 indicts the construction, not the child). **Place:** §26.1 F4 secondary, beside §25's primary audit; run only after the primary audit's locus reading.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
