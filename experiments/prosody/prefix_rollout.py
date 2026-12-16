@@ -6,63 +6,70 @@ Question
 The primary F4 cross-trajectory audit (``cross_trajectory_audit.py``) teacher-forces
 both models on whole trajectories.  This secondary diagnostic localises a failure
 *in horizon*: for each panel item it teacher-forces the ground-truth (GT) latents
-up to ``T - delta`` frames, then replaces the last ``delta`` frames by the
-generator's own free-running continuation (end-anchored: the rollout always ends
-at the true end ``T``), and asks whether the generator -- and the evaluators --
-stay stop-ready at the terminal step.  ``delta`` defaults to ``{1, 3, 8, 20, T}``
-(end-anchored; ``T`` = fully free-running, forced to exactly ``T`` steps).
+up to ``T - delta`` frames, replaces the last ``delta`` frames by the generator's
+own free-running continuation (end-anchored), and -- schema v2 -- keeps generating
+past ``T`` until the guided EOS countdown completes or a cap (``T +
+--extra-frames``, default +90) is hit.  The F4 statistic is the resulting
+**stop-time error** ``stop_frame - T``.  ``delta`` defaults to ``{1, 3, 8, 20, T}``.
+
+Why v2 (smoke finding, 2026-12-16): v1 forced exactly ``T`` steps and read
+EOS-at-``T``.  On dgx smoke v1 (2 items) baselines were clean (end margin +8.7)
+but delta=1 rollouts were "broken" for ALL generators/evaluators (end margin
+~-2.4): at delta=1 the hybrid's final frame is a generated frame replacing the
+GT terminal frame that carries the end cue, so EOS-at-T saturates by
+construction (the same phenomenon as TF-on-generated-trajectory saturation in
+the primary audit).  Stop-time -- how long the model itself takes to stop after
+the true end -- is the non-saturating statistic.  End margin at T and margin at
+stop are still recorded for continuity.
 
 Generators/evaluators and statistics
 ------------------------------------
 The child checkpoint generates; **W2 and CTRL@2000 are dual nulls**: each also
-generates its own rollouts (same GT prefix, same ``delta``, paired noise) and every
-checkpoint additionally teacher-forces every hybrid trajectory.  Per item the tool
-records, per (generator, evaluator, delta):
+generates its own rollouts (same GT prefix, same ``delta``, paired noise) and
+every checkpoint additionally teacher-forces every extended hybrid.  Per item,
+per (generator, evaluator, delta):
 
-* the evaluator's teacher-forced conditional EOS trace on the hybrid trajectory
-  (``summarize_rollout_trace``: logit at the end step ``T``, first crossing, and
-  the *stop-time error* ``first_crossing - T`` -- 0 at the end, negative when
-  premature, censored (``None``) when nothing crosses);
-* the generator's own guided (serving, ``cfg``-blended) EOS trace during the
-  free-running segment;
-* flow/EOS losses under every evaluator, in particular **Lp**: the parent (W2)
-  flow loss on the hybrid, reported as growth ``deltaLp = Lp(delta) - Lp(GT)``
-  against the same evaluator's teacher-forced GT baseline;
-* hidden-norm proxies recorded during generation: the guided-``z`` norm and the
-  ``x_lat`` input norm per step, summarised as free-segment minus teacher-forced
-  segment growth (``segment_growth``).  **No attention cursor is recorded by this
-  loop** (that needs the ``activation_capture.py`` SDPA wrap); the pure
-  ``segment_growth`` accepts a cursor trace if a future capture supplies one, and
-  every record here reports cursor growth as absent (``None``), never faked.
+* stop-time: ``stop_frame`` under serving countdown semantics
+  (``countdown_stop_frame``), **stop-time error** ``stop_frame - T``
+  (negative premature, 0 at T, positive late) and censoring when the countdown
+  never completes by the cap (censored != 0 error), from both the generator's
+  guided trace and each evaluator's teacher-forced trace
+  (``summarize_rollout_trace``);
+* ``margin_at_stop`` (logit at the stop frame minus threshold; ``None`` when
+  censored) and, for continuity, ``end_margin`` at step ``T`` (with the legacy
+  ``broken_at_end`` criterion reported beside, never gating);
+* flow/EOS losses under every evaluator on the extended hybrid, in particular
+  **Lp**: the parent (W2) flow loss, reported as growth ``deltaLp = Lp(delta) -
+  Lp(GT)`` against the same evaluator's teacher-forced GT baseline (means over
+  frames of different length than the baseline -- see Limits);
+* hidden-norm proxies during generation: guided-``z`` norm and ``x_lat`` input
+  norm per step, summarised as free-segment (extension included) minus
+  teacher-forced segment growth (``segment_growth``).  **No attention cursor is
+  recorded** (that needs the ``activation_capture.py`` SDPA wrap).
 
-Reading (``classify_rollout``, implemented in the pure core)
-------------------------------------------------------------
-``broken`` = evaluator EOS test failed on that hybrid (no above-threshold logit at
-the end, or a crossing before the end).  Reading the child-on-own-rollout sequence
-over increasing ``delta``:
+Reading (``classify_rollout`` on stop-time errors; exact rule)
+-------------------------------------------------------------
+A cell FAILS iff its stop-time error is **censored** (None), **premature**
+(< 0), or **late beyond tolerance** (> ``--stop-tolerance-frames``, default 20,
+a stated uncalibrated constant, summary/classifier-only).  Reading the
+child-on-own-rollout failure sequence over increasing ``delta``:
 
-* child broken teacher-forced on GT (baseline) -> ``BASELINE_TF_FAILURE``
-  (a cross-trajectory A-cell; no rollout reading is attributable);
-* child broken already at ``delta=1`` -> ``ZERO_HORIZON_FAILURE_AT_DELTA1``
-  (the section 26.1 falsifier: failure at essentially zero horizon is not a
-  horizon-accumulation effect);
-* child first broken at some observed ``delta <= 5`` -> ``EARLY_FAILURE_BY_5``
-  (the second falsifier: failure already at a 5-frame horizon);
-* child clean through ``delta=5``, first broken later, **and both nulls clean** on
-  their own rollouts at that ``delta`` and the child clean on the nulls' rollouts
-  -> ``HORIZON_DEPENDENT_CHILD_SPECIFIC`` (support for a child-specific
-  exposure/horizon effect; the exact onset vs 5 is flagged as unresolved when the
-  previous observed ``delta`` is < 5, which the default grid ``{1,3,8,...}`` cannot
-  resolve -- add ``5`` via ``--deltas`` to resolve it);
-* child broken later but a null also fails at that ``delta`` (own rollout, or the
-  child evaluator broken on a null rollout) -> ``SHARED_HORIZON_EFFECT`` (the
-  procedure/horizon itself breaks stop-readiness; not child-specific);
-* child clean at every ``delta`` -> ``NO_ROLLOUT_FAILURE``;
-* non-monotone child-own sequence after a late first failure, or a grid whose
-  smallest observed ``delta`` is already > 5 with failure there ->
-  ``INCONCLUSIVE``.
-``deltaLp`` growth is reported beside every label (child vs nulls at the first
-failure delta) but gates nothing: no calibrated threshold is invented here.
+* child stop-time fails teacher-forced on GT (baseline) -> ``BASELINE_TF_FAILURE``;
+* **zero-horizon falsifier**: child fails on own rollout at ``delta=1`` AND both
+  dual nulls stop near T at delta=1 (own errors within [0, tolerance], not
+  censored) -> ``ZERO_HORIZON_FAILURE_AT_DELTA1``.  If a null also fails at
+  delta=1 the label is ``SHARED_HORIZON_EFFECT`` with the near-clean-null
+  harness sanity flagged failed (suspect the construction, do not read the
+  child) -- this is the harness check replacing v1's delta=1 cleanliness hope;
+* first failure at an observed ``delta <= 5`` (and no null failure there) ->
+  ``EARLY_FAILURE_BY_5`` (second falsifier);
+* clean through delta=5, first failure later, both nulls clean at that delta ->
+  ``HORIZON_DEPENDENT_CHILD_SPECIFIC`` (onset-vs-5 unresolved between observed
+  deltas on the default grid -- add ``5`` via ``--deltas``);
+* a null also fails at the first child-failure delta -> ``SHARED_HORIZON_EFFECT``;
+* no failure anywhere -> ``NO_ROLLOUT_FAILURE``; non-monotone after a late first
+  failure, or a grid with no delta <= 5 -> ``INCONCLUSIVE``.
+``deltaLp`` growth is reported beside every label and gates nothing.
 
 Serving-loop semantics this mirrors (read in source 2026-12-16)
 ----------------------------------------------------------------
@@ -81,113 +88,99 @@ on both dgx and dgx2 (sha256 ``e1108354...``, verified identical 2026-12-16),
   ``noise = sqrt(temp) * randn(1, ldim)`` (:263-264); EOS logit
   ``out_eos(z_guided)`` (:265); strict ``eos_val > eos_threshold`` arms the
   countdown (:267-275; at the default countdown 1 the breaking step's latent is
-  discarded).  This diagnostic never stops early: it forces exactly ``T+1`` steps
-  (the terminal step ``T`` consumes the last frame and is the EOS readout), so the
-  terminal decode serving would discard is skipped (it cannot affect any recorded
-  quantity; see Limits).
-* Noise pairing (deliberate deviation, documented): serving seeds the global RNG
-  once (:228) and draws sequentially.  Here each free frame ``j`` draws from its
-  own ``torch.Generator`` seeded by ``paired_noise_seed(base, filename, j)`` --
-  independent of generator, evaluator and ``delta`` -- so the *same absolute
-  frame* receives the same initial noise in every rollout/checkpoint.  Teacher-
-  forced steps draw no noise.  Caveat: pairing controls the initial noise only;
-  once generated frames differ (different ``z``), later histories diverge and the
-  same noise lands on different states.  If a decode sampler draws additional
-  internal RNG, that part is *not* paired by this scheme (SMOKE_UNVERIFIED).
+  discarded).  Steps ``0..T`` are forced (end-anchored readout; a countdown
+  completing at/before T yields hybrid length T); beyond T the loop breaks when
+  ``countdown_stop_frame`` completes (breaking latent discarded, hybrid length
+  == stop frame) or at step ``T+extra_frames`` (censored, hybrid length
+  ``T+extra_frames``).
+* Noise pairing (unchanged from v1; deliberate deviation from serving's single
+  global seed :228): each generated frame ``j`` (including extension frames
+  ``>= T``) draws from its own ``torch.Generator`` seeded by
+  ``paired_noise_seed(base, filename, j)`` -- independent of generator,
+  evaluator and ``delta``.  Teacher-forced steps draw no noise.  Caveat: pairing
+  controls the initial noise only; histories diverge once frames differ.
 * Teacher-forced evaluator readout mirrors ``cross_trajectory_audit.py``:
   ``native_loss3`` flow/EOS losses (objective3.py:102-159) plus a second
   ``_backbone_z``/``_eos_loss`` pass (objective3.py:85-99) with
-  ``train.assemble`` (train.py:204-228) on the collated batch, batch=1 per item,
-  dropout 0, seeded eval with RNG snapshot/restore.  The per-record flow-loss seed
-  ``flow_loss_seed(eval_seed, filename, generator, delta)`` deliberately excludes
-  the evaluator, so Lp/child/CTRL flow losses on one hybrid are noise-paired.
+  ``train.assemble`` (train.py:204-228) on the collated batch, batch=1, dropout 0,
+  seeded eval with RNG snapshot/restore, now over the extended hybrid.  The
+  per-record flow-loss seed ``flow_loss_seed(eval_seed, filename, generator,
+  delta)`` excludes the evaluator, so Lp losses are noise-paired.
 * Encoding mirrors ``cfg_tomography.py:297-313`` / ``cross_trajectory_audit.py``
-  (mono mixdown -> ``convert_audio`` to the Mimi rate -> ``encode_to_latent``,
-  whole file, no silence trimming; a GT wav longer than ``--max-seconds`` fails
-  closed).  GT and prompt latents are encoded once (first generator phase's Mimi)
-  and reused for every phase, so all generators/evaluators see identical latents.
-  Model/encoder construction mirrors ``split_loss_eval._run_gpu``
-  (``make_model``, base-model SHA check, ``_weights_of``, ``fresh_encoder``);
-  the generator's text embedding comes from the same encoder's ``encode_texts``
-  (upbn/encoder.py:463-469), as in the pinned loop.
+  (mono -> ``convert_audio`` -> ``encode_to_latent``, whole file, fail closed
+  beyond ``--max-seconds``); GT/prompt latents encoded once and reused.
+  Model/encoder construction mirrors ``split_loss_eval._run_gpu``.
 
 CLI
 ---
-  prefix_rollout.py --child CHILD.pt --null-w2 W2.pt --null-ctrl2000 CTRL2000.pt \\
-      --panel PANEL.jsonl --out OUT.json --model-dir MD --pocket-root PR \\
-      [--weights ema] [--device cuda] [--deltas 1,3,8,20,T] [--cfg 2.0] \\
-      [--temp 0.3] [--n-steps 1] [--noise-seed 11] [--eos-threshold -1.0] \\
-      [--margin 0.0] [--fbm 4] [--eos-weight 0.1] [--eval-seed 424242] \\
+  prefix_rollout.py --child CHILD.pt --null-w2 W2.pt --null-ctrl2000 CTRL2000.pt \
+      --panel PANEL.jsonl --out OUT.json --model-dir MD --pocket-root PR \
+      [--weights ema] [--device cuda] [--deltas 1,3,8,20,T] [--cfg 2.0] \
+      [--temp 0.3] [--n-steps 1] [--noise-seed 11] [--extra-frames 90] \
+      [--eos-countdown 1] [--stop-tolerance-frames 20] [--eos-threshold -1.0] \
+      [--margin 0.0] [--fbm 4] [--eos-weight 0.1] [--eval-seed 424242] \
       [--max-seconds 20.0] [--prompt-seconds 5.0] [--max-items N]
 
-Panel rows need non-empty ``filename`` (unique), ``audio`` (GT wav, as written),
-``ipa``, ``language``, ``prompt_audio``; the prompt is the conditioning for every
-generator/evaluator.  ``--weights`` defaults to ``ema`` (split_loss_eval/
-cross_trajectory_audit semantics).  All three checkpoints must be distinct files.
+Panel rows need non-empty ``filename`` (unique), ``audio``, ``ipa``, ``language``,
+``prompt_audio`` (as written).  ``--weights`` defaults to ``ema``.  All three
+checkpoints must be distinct files.
 
-Outputs / resume
-----------------
-The final ``--out`` report is refused if it exists.  Per-combo records are appended
-incrementally (flush+fsync) to the sidecar ``<out-stem>.items.jsonl``.  Record kinds:
-``baseline`` (generator ``GT``, delta 0: evaluator TF on the GT latents -- the Lp
-reference) and ``rollout`` (generator/evaluator/delta).  Re-running with the same
-``--out`` resumes: records whose (filename, generator, evaluator, delta) key matches
-the current item plans (built once GT frame counts are known) and config
-fingerprint are skipped; a torn final sidecar line is dropped; anything else fails
-closed.  Hybrids needed by incomplete combos are regenerated deterministically
-(paired seeds) in the generator phase; completed evaluator records are never
-recomputed.
+Outputs / resume (schema v2)
+----------------------------
+Report schema ``upb-prefix-rollout/2``, refused if ``--out`` exists.  Sidecar
+records (incremental JSONL, flush+fsync) MUST carry
+``record_schema="upb-prefix-rollout-record/2"``: **schema-v1 sidecars
+(traces truncated at T) are refused fail-closed** -- start a fresh ``--out``.
+Kinds: ``baseline`` (generator ``GT``, delta 0, trace length T+1) and
+``rollout`` (traces length ``hybrid_frames+1``; ``hybrid_frames``, ``extra_frames``,
+``eos_countdown``, ``eos_threshold``, ``rollout_stop_frame``,
+``rollout_censored``; the recorded generator stop frame is recomputed from the
+stored guided trace in validation and must match).  The config fingerprint now
+includes ``eos_threshold``/``eos_countdown``/``extra_frames`` (they determine
+generation) but not ``stop_tolerance``/``margin`` (summary-only, recomputed from
+stored traces).  Resume skips completed (item, generator, evaluator, delta)
+records matching plans+fingerprint; torn final line dropped; anything else
+fails closed.  ``delta=0`` baseline and paired-noise design are unchanged from v1.
 
-Status: the torch/GPU loop is SMOKE_UNVERIFIED -- it has not run on a worker.
-Release it as ONE 2-item entry first and read the sidecar (exit 0 is not a pass).
-Exact first smoke (coordinator substitutes the PV4000/PV500 checkpoint and panel
-paths; pick one capped and one uncapped item):
+Status: v1's forced-to-T loop ran as a 2-item dgx smoke (finding above); the v2
+extended loop is SMOKE_UNVERIFIED.  Release as ONE 2-item entry first and read
+the sidecar (exit 0 is not a pass).  Coordinator smoke (substitute paths; pick
+one capped and one uncapped item):
 
   head -n 2 PANEL.jsonl > /tmp/rollout_smoke2.jsonl
   python3 experiments/prosody/prefix_rollout.py \
       --child CHILD.ckpt --null-w2 W2.ckpt --null-ctrl2000 CTRL2000.ckpt \
       --panel /tmp/rollout_smoke2.jsonl \
       --model-dir MODEL_DIR --pocket-root POCKET_ROOT \
-      --out /tmp/rollout_smoke2.json
+      --out /tmp/rollout_smoke2_v2.json
 
-Read ``/tmp/rollout_smoke2.items.jsonl`` before interpreting anything: every
-rollout record must carry a length-``T+1`` guided trace whose terminal logit is
-the readout, baseline records must be present for all three evaluators, and the
-W2/CTRL ``delta=1`` records should be near-clean (a null broken at delta=1 on a
-smoke item means the hybrid/stateful construction, not the child, is suspect --
-stop and revisit the construction instead of reading the child labels).
+Read ``/tmp/rollout_smoke2_v2.items.jsonl`` before interpreting anything: every
+rollout record must carry ``hybrid_frames >= T`` traces with a recomputation-
+consistent ``rollout_stop_frame`` (or censored at ``T+extra_frames``), baseline
+records for all three evaluators must stop at T, and the harness check is now
+stop-time based: **W2/CTRL delta=1 own-rollout stop errors must be near T**
+(within tolerance, not censored).  A null censored/premature/late at delta=1
+means the extended construction -- not the child -- is suspect: stop and
+revisit before reading labels.
 
 Limits
 ------
-* TF/free-running mismatch by construction: the hybrid history (GT prefix +
-  generated suffix) is off-manifold for every model, including the generator --
-  that is the measurement, but a failure at some delta does not by itself prove
-  the free-running generation from ``bos`` fails the same way (the prefix here is
-  real speech, not the model's own beginning).  ``delta=T`` is the closest cell
-  to a true free run, except it is still forced to exactly ``T`` steps with no
-  early stop.
-* The terminal-step decode serving performs (and discards on a stop) is skipped;
-  with ``n_steps > 1`` samplers that consume internal RNG this also means the
-  recorded traces are not a bit-exact serving replay -- the paired-seed scheme
-  pairs only the initial per-frame noise (see Serving semantics).
-* Evaluator EOS traces are conditional (training-path) logits, as in the primary
-  audit; only the generator's own rollout trace is cfg-guided.  Applying the
-  serving threshold to conditional logits is the instructed comparison, not a
-  serving simulation (the primary audit's ``--guided-cfg`` mode is the guided TF
-  counterpart; on generated trajectories even that saturates -- read end margins
-  and deltaLp beside the discrete labels).
-* Norm growth uses ``z``/``x_lat`` norms from the generator's stateful pass; the
-  teacher-forced reference segment is the same trace's own prefix, so for
-  ``delta=T`` there is no TF reference and growth is ``None``.  No attention
-  cursor is captured (see above).
-* ``z_guided`` at ``cfg=1`` is the conditional row alone (pinned ``use_cfg``);
-  ``--cfg`` must be finite and >= 0.  ``--temp 0`` makes all paired noises zero.
-* Language must be known to every checkpoint's encoder
-  (``unknown_language="error"``); a checkpoint missing a panel language fails
-  closed -- there is no silent null-language fallback.
-* Whether a panel/checkpoint truly is the PV4000 child / PV500 context of
-  section 26.1 is the caller's directory hygiene; the tool records paths+SHA-256
-  and step numbers and asserts nothing about provenance beyond file identity.
+* TF/free-running mismatch by construction (GT prefix is real speech, not the
+  model's own beginning); ``delta=T`` is closest to a true run but still
+  end-anchored at T before extension.
+* Generation now stops on the GUIDED EOS countdown, so the recorded generator
+  stop is a serving stop; evaluator stop-times are teacher-forced conditional
+  logits on the extended hybrid (the primary audit's saturation caveat applies
+  to the discrete failure labels -- read stop errors/margins/DeltaLp beside them).
+* ``deltaLp`` compares per-frame mean flow loss over hybrids of different
+  lengths (extension frames included) against the T-frame GT baseline.
+* Paired noise pairs only the initial per-frame noise (see above); with
+  ``n_steps > 1`` internal sampler RNG is unpaired (SMOKE_UNVERIFIED).
+* Norm growth: free segment includes extension; at ``delta=T`` there is no TF
+  reference (growth ``None``).  No attention cursor is captured.
+* ``--stop-tolerance-frames`` (20) and ``--margin`` are stated, uncalibrated
+  constants; quote them with any label.  Language must be known to every
+  encoder (``unknown_language="error"``), no silent fallback.
 """
 from __future__ import annotations
 
@@ -201,8 +194,12 @@ import sys
 from collections.abc import Mapping
 from pathlib import Path
 
-SCHEMA = "upb-prefix-rollout/1"
+SCHEMA = "upb-prefix-rollout/2"
+RECORD_SCHEMA = "upb-prefix-rollout-record/2"
 GPU_PATH_STATUS = "SMOKE_UNVERIFIED"
+DEFAULT_EXTRA_FRAMES = 90
+DEFAULT_EOS_COUNTDOWN = 1
+DEFAULT_STOP_TOLERANCE_FRAMES = 20
 
 MODELS = ("child", "w2", "ctrl2000")
 NULL_MODELS = ("w2", "ctrl2000")
@@ -226,21 +223,26 @@ ALL_LABELS = (LABEL_BASELINE, LABEL_ZERO, LABEL_EARLY, LABEL_HORIZON,
               LABEL_SHARED, LABEL_NONE, LABEL_INCONCLUSIVE)
 
 READING_TABLE = {
-    LABEL_BASELINE: "child EOS broken teacher-forced on GT itself (baseline): "
-                    "cross-trajectory A-cell; no rollout reading is attributable",
-    LABEL_ZERO: "child broken on own rollout at delta=1 (section 26.1 falsifier 1: "
+    LABEL_BASELINE: "child stop-time fails teacher-forced on GT itself (baseline: "
+                    "premature or censored): cross-trajectory A-cell; no rollout "
+                    "reading is attributable",
+    LABEL_ZERO: "child stop-time already fails on own rollout at delta=1 "
+                "(censored, premature, or late beyond tolerance) while both dual "
+                "nulls stop near T at delta=1 (section 26.1 falsifier 1: "
                 "zero-horizon failure is not horizon accumulation)",
-    LABEL_EARLY: "child first broken at an observed delta <= 5 (section 26.1 "
-                 "falsifier 2: failure already at a 5-frame horizon)",
-    LABEL_HORIZON: "child clean through delta=5, first broken later, both dual "
-                   "nulls clean on own rollouts (and child clean on null rollouts) "
-                   "at that delta -> child-specific horizon dependence",
-    LABEL_SHARED: "child broken later but a dual null also fails at that delta "
-                  "(own rollout, or child evaluator on a null rollout) -> shared "
-                  "horizon/procedure effect, not child-specific",
-    LABEL_NONE: "child clean on own rollouts at every observed delta",
-    LABEL_INCONCLUSIVE: "non-monotone child-own sequence after a late first "
-                        "failure, or the delta grid cannot support the reading",
+    LABEL_EARLY: "child first stop-time failure at an observed delta <= 5 with "
+                 "no null failure at that delta (section 26.1 falsifier 2: "
+                 "failure already at a 5-frame horizon)",
+    LABEL_HORIZON: "child stop-time clean through delta=5, first failure later, "
+                   "both dual nulls clean on own rollouts (and child clean on "
+                   "null rollouts) at that delta -> child-specific horizon dependence",
+    LABEL_SHARED: "child fails but a dual null also fails at that delta (own "
+                  "rollout, or child evaluator on a null rollout) -> shared "
+                  "horizon/procedure effect, not child-specific; at delta=1 this "
+                  "also means the near-clean-null harness sanity failed",
+    LABEL_NONE: "child stop-time clean on own rollouts at every observed delta",
+    LABEL_INCONCLUSIVE: "non-monotone child-own failure sequence after a late "
+                        "first failure, or the delta grid cannot support the reading",
 }
 
 _INT_TOKEN_RE = re.compile(r"^\d+$")
@@ -473,19 +475,51 @@ def flow_loss_seed(eval_seed, filename: str, generator: str, delta_eff: int) -> 
 # Trace summaries + growth statistics (pure)
 # --------------------------------------------------------------------------
 
+def countdown_stop_frame(trace, thr: float = DEFAULT_EOS_THRESHOLD,
+                         eos_countdown: int = DEFAULT_EOS_COUNTDOWN) -> int | None:
+    """Primary breaking frame under the pinned countdown semantics (pure;
+    ``cfg_tomography.countdown_stop_frame``): a value strictly above ``thr``
+    arms ``countdown`` once, every following frame (crossing or not) decrements
+    it, and the frame bringing it to 0 is the breaking frame.  ``None`` when
+    the countdown never completes within the trace.  At countdown 1 this is
+    exactly ``first_crossing``."""
+    threshold = _finite_number(thr, "eos threshold")
+    cd = _positive_int(eos_countdown, "eos_countdown")
+    countdown = -1
+    for i, v in enumerate(_trace_values(trace, "trace")):
+        if v > threshold and countdown < 0:
+            countdown = cd
+        if countdown > 0:
+            countdown -= 1
+        if countdown == 0:
+            return int(i)
+    return None
+
+
 def summarize_rollout_trace(trace, *, n_frames: int, free_start: int,
+                            hybrid_frames: int | None = None,
                             eos_threshold: float = DEFAULT_EOS_THRESHOLD,
-                            margin: float = DEFAULT_MARGIN) -> dict:
-    """Summarise one EOS trace of length ``T+1`` (step ``T`` is the terminal,
-    EOS-positive step; step ``i`` consumes frame ``i-1``).  ``free_start`` is the
-    first generated frame index (``T-delta``): steps ``<= free_start`` still
-    consume GT history (step ``free_start`` consumes the last GT frame), steps
-    ``> free_start`` consume generated frames.  Clean iff the logit at ``T`` is
-    strictly above ``eos_threshold + margin`` and no step before ``T`` crosses
-    ``eos_threshold`` (strict ``>``), mirroring
-    ``cross_trajectory_audit.summarize_eos_trace``.  ``stop_time_error`` is
-    ``first_crossing - T`` (0 at the end, negative premature) or ``None`` with
-    ``stop_time_error_censored=True`` when nothing crosses."""
+                            margin: float = DEFAULT_MARGIN,
+                            eos_countdown: int = DEFAULT_EOS_COUNTDOWN,
+                            stop_tolerance: int = DEFAULT_STOP_TOLERANCE_FRAMES) -> dict:
+    """Summarise one EOS trace over an EXTENDED hybrid (schema v2).  The trace
+    has ``hybrid_frames + 1`` logits (steps ``0..hybrid_frames``; step ``i``
+    consumes frame ``i-1``); ``n_frames=T`` is the true GT end the stop-time
+    error is measured against; ``free_start=T-delta`` (steps ``<= free_start``
+    still consume GT history).  ``hybrid_frames`` defaults to ``len(trace)-1``
+    and must be ``>= T``.
+
+    Primary statistic -- STOP-TIME (v1's EOS-at-end saturates by construction on
+    a generated final frame, smoke 2026-12-16): ``stop_frame`` =
+    ``countdown_stop_frame`` (serving countdown), ``stop_time_error =
+    stop_frame - T`` (negative premature, 0 at T, positive late), censored
+    (``None`` + ``stop_time_error_censored``) when the countdown never completes
+    by the cap.  ``broken`` (the classifier's failure) := censored OR premature
+    (error < 0) OR late beyond ``stop_tolerance`` frames.  Continuity fields are
+    kept: ``logit_at_end``/``end_margin`` at step T, plus ``margin_at_stop``.
+    ``broken_at_end`` is the legacy v1 criterion (no above-threshold+margin
+    logit at T, or a crossing before T), reported for comparison only and never
+    gating the label.  At countdown 1, ``stop_frame == first_crossing_frame``."""
     t = _positive_int(n_frames, "n_frames")
     fs = _positive_int(free_start, "free_start", allow_zero=True)
     if fs > t:
@@ -494,11 +528,18 @@ def summarize_rollout_trace(trace, *, n_frames: int, free_start: int,
     marg = _finite_number(margin, "margin")
     if marg < 0:
         raise ValueError(f"margin must be >= 0, got {margin!r}")
+    cd = _positive_int(eos_countdown, "eos_countdown")
+    tol = _positive_int(stop_tolerance, "stop_tolerance", allow_zero=True)
     values = _trace_values(trace, "trace")
-    if len(values) != t + 1:
-        raise ValueError(f"trace length {len(values)} does not match n_frames+1={t + 1}")
+    hybrid = (len(values) - 1) if hybrid_frames is None else _positive_int(hybrid_frames, "hybrid_frames", allow_zero=True)
+    if hybrid < t:
+        raise ValueError(f"hybrid_frames {hybrid} < n_frames {t} (the hybrid extends the GT trajectory, never shortens it)")
+    if len(values) != hybrid + 1:
+        raise ValueError(f"trace length {len(values)} does not match hybrid_frames+1={hybrid + 1}")
     logit_at_end = values[t]
     fc = first_crossing(values, thr)
+    stop = countdown_stop_frame(values, thr, cd)
+    err = (stop - t) if stop is not None else None
     at_end_clean = logit_at_end > thr + marg
     crossing_before_end = fc is not None and fc < t
     if fc is None:
@@ -507,51 +548,70 @@ def summarize_rollout_trace(trace, *, n_frames: int, free_start: int,
         region = "at_end"
     elif fc <= fs:
         region = "tf_prefix"
-    else:
+    elif fc < t:
         region = "free_history"
+    else:
+        region = "extension"
+    censored = stop is None
+    premature = err is not None and err < 0
+    late = err is not None and err > tol
+    broken = bool(censored or premature or late)
     reasons: list[str] = []
-    if not at_end_clean:
-        reasons.append("eos_at_end_not_above_threshold_plus_margin")
-    if crossing_before_end:
-        reasons.append("crossing_before_end")
-    broken = not at_end_clean or crossing_before_end
+    if censored:
+        reasons.append("stop_censored_at_cap")
+    if premature:
+        reasons.append("premature_stop_before_T")
+    if late:
+        reasons.append("late_stop_beyond_tolerance")
     return {
         "n_frames": t,
+        "hybrid_frames": hybrid,
         "free_start": fs,
         "trace_len": len(values),
         "end_index": t,
         "logit_at_end": logit_at_end,
         "end_margin": logit_at_end - thr,
         "eos_at_end_clean": bool(at_end_clean),
+        "logit_at_stop": values[stop] if stop is not None else None,
+        "margin_at_stop": (values[stop] - thr) if stop is not None else None,
         "first_crossing_frame": fc,
+        "stop_frame": stop,
+        "stop_time_error": err,
+        "stop_time_error_censored": bool(censored),
+        "premature_stop": bool(premature),
+        "late_stop": bool(late),
         "crossing_before_end": bool(crossing_before_end),
         "crossing_at_end": bool(fc is not None and fc == t),
         "any_crossing_at_or_before_end": bool(fc is not None and fc <= t),
         "crossing_region": region,
-        "stop_time_error": (fc - t) if fc is not None else None,
-        "stop_time_error_censored": fc is None,
-        "broken": bool(broken),
+        "broken": broken,
         "clean": bool(not broken),
+        "broken_at_end": bool(not at_end_clean or crossing_before_end),
         "broken_reasons": reasons,
         "eos_threshold": thr,
         "margin": marg,
+        "eos_countdown": cd,
+        "stop_tolerance": tol,
     }
 
 
 def segment_growth(values, *, n_frames: int, delta_eff: int) -> dict:
     """Free-segment vs teacher-forced-segment growth of a per-step trace
-    (``z`` norm, ``x_lat`` norm, or a cursor trace): mean over steps consuming
-    generated history (``free_start+1 .. T``, terminal included) minus mean over
-    steps consuming GT history (``0 .. free_start``).  ``growth`` is ``None``
-    when either segment is empty (``delta=0`` has no free segment; ``delta>=T``
-    has no TF reference beyond the ``bos`` step).  Pure."""
+    (``z`` norm, ``x_lat`` norm, or a cursor trace) over an EXTENDED trace
+    (schema v2: ``len(values) >= T+1``): mean over steps consuming generated
+    history (``free_start+1 .. end``, extension included) minus mean over steps
+    consuming GT history (``0 .. free_start``).  ``growth`` is ``None`` when
+    either segment is empty (``delta=0`` has no free segment in the forced part
+    but may have extension steps -- those count as free; ``delta>=T`` has no TF
+    reference beyond the ``bos`` step).  ``terminal`` is the value at step T
+    (continuity); ``last`` is the final recorded step.  Pure."""
     t = _positive_int(n_frames, "n_frames")
     d = _positive_int(delta_eff, "delta_eff", allow_zero=True)
     if d > t:
         raise ValueError(f"delta_eff {d} exceeds n_frames {t}")
     vals = _trace_values(values, "values")
-    if len(vals) != t + 1:
-        raise ValueError(f"values length {len(vals)} does not match n_frames+1={t + 1}")
+    if len(vals) < t + 1:
+        raise ValueError(f"values length {len(vals)} does not match at least n_frames+1={t + 1}")
     fs = t - d
     tf_vals = vals[: fs + 1]
     free_vals = vals[fs + 1:]
@@ -563,6 +623,7 @@ def segment_growth(values, *, n_frames: int, delta_eff: int) -> dict:
         "mean_free": free_mean,
         "growth": growth,
         "terminal": vals[t],
+        "last": vals[-1],
         "n_tf_steps": len(tf_vals),
         "n_free_steps": len(free_vals),
     }
@@ -682,18 +743,21 @@ def record_key(rec) -> tuple:
 # F4 reading classifier (pure)
 # --------------------------------------------------------------------------
 
-def _validate_broken_map(broken) -> tuple[dict, list[int]]:
-    if not isinstance(broken, Mapping):
-        raise ValueError(f"broken map must be an object, got {type(broken).__name__}")
-    unknown_g = sorted(set(broken) - set(MODELS))
+def _validate_stop_error_map(stop_errors, stop_tolerance) -> tuple[dict, list[int]]:
+    """Validate ``{generator: {evaluator: {delta_eff: int | None}}}`` (None =
+    censored).  One shared delta grid (>= 1) across all cells; fail closed."""
+    tol = _positive_int(stop_tolerance, "stop_tolerance", allow_zero=True)
+    if not isinstance(stop_errors, Mapping):
+        raise ValueError(f"stop-error map must be an object, got {type(stop_errors).__name__}")
+    unknown_g = sorted(set(stop_errors) - set(MODELS))
     if unknown_g:
         raise ValueError(f"unknown generator(s) {unknown_g}; expected {sorted(MODELS)}")
-    out: dict[str, dict[str, dict[int, bool]]] = {}
+    out: dict[str, dict[str, dict[int, int | None]]] = {}
     delta_sets = []
     for g in MODELS:
-        per_g = broken.get(g)
+        per_g = stop_errors.get(g)
         if not isinstance(per_g, Mapping):
-            raise ValueError(f"broken[{g!r}] is missing or not an object")
+            raise ValueError(f"stop_errors[{g!r}] is missing or not an object")
         unknown_e = sorted(set(per_g) - set(MODELS))
         if unknown_e:
             raise ValueError(f"unknown evaluator(s) {unknown_e} for generator {g!r}; expected {sorted(MODELS)}")
@@ -701,61 +765,94 @@ def _validate_broken_map(broken) -> tuple[dict, list[int]]:
         for e in MODELS:
             per = per_g.get(e)
             if not isinstance(per, Mapping) or not per:
-                raise ValueError(f"broken[{g!r}][{e!r}] is missing or empty")
-            row: dict[int, bool] = {}
+                raise ValueError(f"stop_errors[{g!r}][{e!r}] is missing or empty")
+            row: dict[int, int | None] = {}
             for k, v in per.items():
                 d = _positive_int(k, "delta_eff") if isinstance(k, int) and not isinstance(k, bool) \
                     else _positive_int(int(str(k)), "delta_eff")
-                if type(v) is not bool:
-                    raise ValueError(f"broken[{g!r}][{e!r}][{k!r}] must be a boolean, got {v!r}")
+                if v is not None and (isinstance(v, bool) or not isinstance(v, int)):
+                    raise ValueError(f"stop_errors[{g!r}][{e!r}][{k!r}] must be an int stop-time error or None (censored), got {v!r}")
                 if d in row:
-                    raise ValueError(f"duplicate delta_eff {d} in broken[{g!r}][{e!r}]")
+                    raise ValueError(f"duplicate delta_eff {d} in stop_errors[{g!r}][{e!r}]")
                 row[d] = v
             out[g][e] = row
             delta_sets.append(frozenset(row))
     first = delta_sets[0]
-    if any(s != first for s in delta_sets):
-        raise ValueError("broken delta sets disagree across (generator, evaluator) cells; "
+    if any(s_ != first for s_ in delta_sets):
+        raise ValueError("stop-error delta sets disagree across (generator, evaluator) cells; "
                          "the reading needs one shared end-anchored delta grid per item")
     return out, sorted(first)
 
 
-def _validate_baseline_broken(baseline_broken) -> dict | None:
-    if baseline_broken is None:
+def _stop_failure(err, tol: int) -> bool:
+    """Stop-time failure of one cell: censored (None), premature (< 0), or late
+    beyond tolerance (> tol).  Pure."""
+    return err is None or err < 0 or err > tol
+
+
+def _failure_kind(err, tol: int) -> str | None:
+    if err is None:
+        return "censored"
+    if err < 0:
+        return "premature"
+    if err > tol:
+        return "late"
+    return None
+
+
+def _validate_baseline_stop_errors(baseline_stop_errors) -> dict | None:
+    if baseline_stop_errors is None:
         return None
-    if not isinstance(baseline_broken, Mapping):
-        raise ValueError("baseline_broken must be an object per evaluator or None")
-    unknown = sorted(set(baseline_broken) - set(MODELS))
+    if not isinstance(baseline_stop_errors, Mapping):
+        raise ValueError("baseline_stop_errors must be an object per evaluator or None")
+    unknown = sorted(set(baseline_stop_errors) - set(MODELS))
     if unknown:
-        raise ValueError(f"unknown evaluator(s) {unknown} in baseline_broken; expected {sorted(MODELS)}")
+        raise ValueError(f"unknown evaluator(s) {unknown} in baseline_stop_errors; expected {sorted(MODELS)}")
     out = {}
     for e in MODELS:
-        if e not in baseline_broken:
-            raise ValueError(f"baseline_broken has no {e!r} cell")
-        v = baseline_broken[e]
-        if type(v) is not bool:
-            raise ValueError(f"baseline_broken[{e!r}] must be a boolean, got {v!r}")
+        if e not in baseline_stop_errors:
+            raise ValueError(f"baseline_stop_errors has no {e!r} cell")
+        v = baseline_stop_errors[e]
+        if v is not None and (isinstance(v, bool) or not isinstance(v, int)):
+            raise ValueError(f"baseline_stop_errors[{e!r}] must be an int or None (censored), got {v!r}")
         out[e] = v
     return out
 
 
-def classify_rollout(broken, *, baseline_broken=None, delta_lp=None) -> dict:
-    """The F4 prefix-rollout reading (pure; module docstring table, verbatim).
+def classify_rollout(stop_errors, *, baseline_stop_errors=None, delta_lp=None,
+                     stop_tolerance: int = DEFAULT_STOP_TOLERANCE_FRAMES) -> dict:
+    """The F4 prefix-rollout reading on STOP-TIME errors (pure; docstring table).
 
-    ``broken`` is ``{generator: {evaluator: {delta_eff: bool}}}`` over
-    MODELS x MODELS on one shared delta grid (``delta_eff >= 1``; the TF
-    baseline belongs in ``baseline_broken``).  ``delta_lp`` optionally supplies
-    ``{generator: {delta_eff: growth}}`` values reported beside the label at the
-    first child failure delta (evidence only, never a gate).  Returns
+    ``stop_errors`` is ``{generator: {evaluator: {delta_eff: int | None}}}`` over
+    MODELS x MODELS on one shared delta grid (``delta_eff >= 1``; the GT baseline
+    belongs in ``baseline_stop_errors`` = ``{evaluator: int | None}``).  A cell
+    FAILS iff its error is censored (None: countdown never completed by the
+    cap), premature (< 0), or late beyond ``stop_tolerance`` -- the exact rule,
+    applied uniformly.  ``delta_lp`` optionally supplies
+    ``{generator: {delta_eff: growth}}`` reported beside the label at the first
+    child failure delta (evidence only, never a gate).
+
+    Zero-horizon falsifier (redefined for stop-time, schema v2): the child fails
+    on its own rollout at delta=1 (censored / premature / late) WHILE both dual
+    nulls stop near T at delta=1 (own-rollout errors within [0, tolerance], not
+    censored).  If a null also fails at delta=1 the label is
+    ``SHARED_HORIZON_EFFECT`` and the near-clean-null harness sanity is flagged
+    failed -- the construction, not the child, is suspect.  Returns
     ``{"label", "reasons", "flags", "derived"}``."""
-    b, deltas = _validate_broken_map(broken)
-    base = _validate_baseline_broken(baseline_broken)
-    child_own = [b["child"]["child"][d] for d in deltas]
-    nonmonotone = any(child_own[i] and not child_own[j]
+    tol = _positive_int(stop_tolerance, "stop_tolerance", allow_zero=True)
+    b, deltas = _validate_stop_error_map(stop_errors, tol)
+    base = _validate_baseline_stop_errors(baseline_stop_errors)
+
+    def fails(g, e, d):
+        return _stop_failure(b[g][e][d], tol)
+
+    child_seq = [fails("child", "child", d) for d in deltas]
+    nonmonotone = any(child_seq[i] and not child_seq[j]
                       for i in range(len(deltas)) for j in range(i + 1, len(deltas)))
-    first_fail_idx = next((i for i, v in enumerate(child_own) if v), None)
+    first_fail_idx = next((i for i, v in enumerate(child_seq) if v), None)
     first_fail = deltas[first_fail_idx] if first_fail_idx is not None else None
     prev_delta = deltas[first_fail_idx - 1] if (first_fail_idx or 0) > 0 else None
+    first_kind = _failure_kind(b["child"]["child"][first_fail], tol) if first_fail is not None else None
 
     if first_fail is None:
         onset_vs_5 = None
@@ -768,13 +865,17 @@ def classify_rollout(broken, *, baseline_broken=None, delta_lp=None) -> dict:
     else:
         onset_vs_5 = "unobserved_at_or_before_5"
 
+    nulls_near_clean_d1 = None
+    if ZERO_HORIZON_DELTA in deltas:
+        nulls_near_clean_d1 = bool(not fails("w2", "w2", ZERO_HORIZON_DELTA)
+                                   and not fails("ctrl2000", "ctrl2000", ZERO_HORIZON_DELTA))
     null_self = None
     child_on_null = None
     parent_on_child = None
     if first_fail is not None:
-        null_self = bool(b["w2"]["w2"][first_fail] or b["ctrl2000"]["ctrl2000"][first_fail])
-        child_on_null = bool(b["w2"]["child"][first_fail] or b["ctrl2000"]["child"][first_fail])
-        parent_on_child = bool(b["child"]["w2"][first_fail])
+        null_self = bool(fails("w2", "w2", first_fail) or fails("ctrl2000", "ctrl2000", first_fail))
+        child_on_null = bool(fails("w2", "child", first_fail) or fails("ctrl2000", "child", first_fail))
+        parent_on_child = bool(fails("child", "w2", first_fail))
 
     lp_at_first = None
     if delta_lp is not None and first_fail is not None:
@@ -782,7 +883,7 @@ def classify_rollout(broken, *, baseline_broken=None, delta_lp=None) -> dict:
             raise ValueError("delta_lp must be an object per generator or None")
         lp_at_first = {}
         for g in MODELS:
-            per = delta_lp.get(g) if isinstance(delta_lp, Mapping) else None
+            per = delta_lp.get(g)
             val = None
             if isinstance(per, Mapping):
                 for k in (first_fail, str(first_fail)):
@@ -794,68 +895,90 @@ def classify_rollout(broken, *, baseline_broken=None, delta_lp=None) -> dict:
             lp_at_first = None
 
     derived = {
-        "child_broken_at_baseline": bool(base["child"]) if base else None,
+        "child_stop_error_at_baseline": base["child"] if base else None,
+        "child_broken_at_baseline": bool(_stop_failure(base["child"], tol)) if base else None,
         "child_first_failure_delta": first_fail,
-        "child_own_broken_by_delta": {d: b["child"]["child"][d] for d in deltas},
+        "child_first_failure_kind": first_kind,
+        "child_own_stop_errors_by_delta": {d: b["child"]["child"][d] for d in deltas},
         "onset_vs_5": onset_vs_5,
-        "null_self_broken_at_first_failure": null_self,
-        "child_broken_on_null_roll_at_first_failure": child_on_null,
-        "parent_broken_on_child_roll_at_first_failure": parent_on_child,
+        "nulls_near_clean_at_delta1": nulls_near_clean_d1,
+        "null_self_failing_at_first_failure": null_self,
+        "child_failing_on_null_roll_at_first_failure": child_on_null,
+        "parent_failing_on_child_roll_at_first_failure": parent_on_child,
         "nonmonotone_child_own": bool(nonmonotone),
         "observed_deltas": list(deltas),
+        "stop_tolerance": tol,
     }
     flags = dict(derived)
     flags["lp_growth_at_first_failure"] = lp_at_first
 
     reasons: list[str] = []
-    if base is not None and base["child"]:
+    if base is not None and _stop_failure(base["child"], tol):
         label = LABEL_BASELINE
-        reasons.append("child EOS broken teacher-forced on GT at the baseline "
-                       "(child-on-GT broken): the failure precedes any rollout, so "
-                       "no horizon reading is attributable (primary-audit A-cell)")
-    elif first_fail is not None and first_fail == ZERO_HORIZON_DELTA:
+        reasons.append(f"child stop-time fails teacher-forced on GT at the baseline "
+                       f"(error/baseline={base['child']!r}): the failure precedes any "
+                       "rollout, so no horizon reading is attributable (primary-audit A-cell)")
+    elif first_fail is not None and first_fail == ZERO_HORIZON_DELTA and nulls_near_clean_d1:
         label = LABEL_ZERO
-        reasons.append("child broken on own rollout at delta=1: zero-horizon "
-                       "failure (section 26.1 falsifier 1) -- not horizon accumulation")
+        reasons.append(f"child stop-time fails on own rollout at delta=1 "
+                       f"(kind={first_kind}, error={b['child']['child'][1]!r}) while both "
+                       f"dual nulls stop near T at delta=1 (W2 error="
+                       f"{b['w2']['w2'][1]!r}, CTRL@2000 error={b['ctrl2000']['ctrl2000'][1]!r}): "
+                       "zero-horizon failure (section 26.1 falsifier 1) -- not horizon accumulation")
+    elif first_fail is not None and first_fail == ZERO_HORIZON_DELTA:
+        label = LABEL_SHARED
+        reasons.append("child stop-time fails at delta=1 but the near-clean-null "
+                       "harness sanity FAILED at delta=1 (a dual null own-rollout "
+                       f"also fails: W2 error={b['w2']['w2'][1]!r}, CTRL@2000 error="
+                       f"{b['ctrl2000']['ctrl2000'][1]!r}): shared horizon/procedure "
+                       "effect -- suspect the construction, do not read the child")
     elif first_fail is not None and first_fail <= EARLY_HORIZON:
-        label = LABEL_EARLY
-        reasons.append(f"child first broken on own rollout at delta={first_fail} <= 5 "
-                       "(failure already at a 5-frame horizon; section 26.1 falsifier 2)")
+        if null_self or child_on_null:
+            label = LABEL_SHARED
+            reasons.append(f"child first stop-time failure at delta={first_fail} <= 5 "
+                           "but a dual null also fails at that delta: shared effect, "
+                           "not the 5-frame falsifier reading")
+        else:
+            label = LABEL_EARLY
+            reasons.append(f"child first stop-time failure on own rollout at delta={first_fail} <= 5 "
+                           f"(kind={first_kind}, error={b['child']['child'][first_fail]!r}; "
+                           "failure already at a 5-frame horizon, section 26.1 falsifier 2)")
     elif first_fail is None:
         label = LABEL_NONE
-        reasons.append("child clean on own rollouts at every observed delta "
+        reasons.append("child stop-time clean on own rollouts at every observed delta "
                        f"{deltas}: no rollout failure observed")
     elif first_fail_idx == 0:
         label = LABEL_INCONCLUSIVE
-        reasons.append(f"child broken at the smallest observed delta={first_fail} (> 5) "
+        reasons.append(f"child fails at the smallest observed delta={first_fail} (> 5) "
                        "with no delta<=5 observed: the grid cannot support a "
                        "zero-horizon / early-horizon reading")
     elif nonmonotone:
         label = LABEL_INCONCLUSIVE
-        reasons.append(f"child-own sequence is non-monotone (first failure at "
+        reasons.append(f"child-own failure sequence is non-monotone (first failure at "
                        f"delta={first_fail}, clean again at a larger delta): not a "
                        "horizon onset reading")
     elif null_self or child_on_null:
         label = LABEL_SHARED
         reasons.append(
-            f"child first broken at delta={first_fail} but a dual null also fails "
-            f"at that delta (null-self broken={null_self}, child-on-null-roll "
-            f"broken={child_on_null}): shared horizon/procedure effect, not "
+            f"child first stop-time failure at delta={first_fail} but a dual null also "
+            f"fails at that delta (null-self failing={null_self}, child-on-null-roll "
+            f"failing={child_on_null}): shared horizon/procedure effect, not "
             "child-specific")
     else:
         label = LABEL_HORIZON
         reasons.append(
-            f"child clean through delta={prev_delta}, first broken at delta={first_fail} "
+            f"child stop-time clean through delta={prev_delta}, first failure at "
+            f"delta={first_fail} (kind={first_kind}, error={b['child']['child'][first_fail]!r}) "
             "on own rollout while both dual nulls are clean on their own rollouts "
             "and the child is clean on the nulls' rollouts at that delta: "
             "child-specific horizon dependence"
             + (f" (onset vs the 5-frame falsifier: {onset_vs_5})"
                if onset_vs_5 and onset_vs_5.startswith("unresolved") else ""))
     if nonmonotone and label not in (LABEL_INCONCLUSIVE,):
-        reasons.append("note: the child-own broken sequence is non-monotone over "
-                       f"{deltas}; read the per-delta cells, not only the onset label")
+        reasons.append("note: the child-own stop-time failure sequence is non-monotone "
+                       f"over {deltas}; read the per-delta cells, not only the onset label")
     if parent_on_child:
-        reasons.append(f"parent (W2) evaluator also broken on the child rollout at "
+        reasons.append(f"parent (W2) evaluator also stop-time-fails on the child rollout at "
                        f"the first child failure delta={first_fail} "
                        "(parent-OOD flag; cf. primary-audit H4 cell)")
     if lp_at_first is not None:
@@ -883,15 +1006,30 @@ def _validate_delta_tokens(value, what: str) -> list[str]:
 
 
 def validate_combo_record(rec) -> dict:
-    """Validate (and normalise) one sidecar record.  Kinds:
-    ``baseline`` -- ``{filename, generator:"GT", evaluator, delta_eff:0,
-    n_frames, flow_loss, eos_loss, eos_trace_cond}`` (rollout fields forbidden);
-    ``rollout`` -- additionally ``delta_requested`` (tokens), ``delta_clamped``,
-    ``is_full``, ``rollout_eos_trace``/``rollout_z_norm``/``rollout_x_lat_norm``
-    (each length ``n_frames+1``), ``paired_noise_base_seed``, ``flow_loss_seed``.
-    Optional ``config_fingerprint`` / ``flow_diag`` / ``flow_distill`` ride along."""
+    """Validate (and normalise) one sidecar record (schema v2).
+
+    Every record MUST carry ``record_schema == RECORD_SCHEMA`` (``.../2``):
+    schema-v1 sidecars (traces truncated at T, no stop-time fields) are refused
+    fail-closed -- start a fresh ``--out``; they cannot be resumed or mixed.
+
+    Kinds: ``baseline`` -- ``{filename, generator:"GT", evaluator, delta_eff:0,
+    n_frames=T, flow_loss, eos_loss, eos_trace_cond}`` (length T+1, rollout
+    fields forbidden); ``rollout`` -- additionally ``delta_requested``,
+    ``delta_clamped``, ``is_full``, ``hybrid_frames=L >= T``, ``extra_frames``,
+    ``eos_countdown``, ``eos_threshold``, ``rollout_stop_frame`` (int | None),
+    ``rollout_censored`` (bool, == stop is None), and traces
+    ``eos_trace_cond``/``rollout_eos_trace``/``rollout_z_norm``/
+    ``rollout_x_lat_norm`` each of length ``L+1``.  Structural invariants are
+    checked and the recorded generator stop frame is recomputed from the stored
+    guided trace (countdown semantics) and must match exactly.  Optional
+    ``config_fingerprint`` / ``flow_diag`` / ``flow_distill`` ride along."""
     if not isinstance(rec, Mapping):
         raise ValueError(f"combo record must be an object, got {type(rec).__name__}")
+    if rec.get("record_schema") != RECORD_SCHEMA:
+        raise ValueError(
+            f"combo record record_schema must be {RECORD_SCHEMA!r}, got {rec.get('record_schema')!r}: "
+            "schema-v1 (EOS-at-end, traces truncated at T) sidecars are refused fail-closed; "
+            "start a fresh --out for the stop-time (v2) diagnostic")
     kind = rec.get("kind")
     if kind not in ("baseline", "rollout"):
         raise ValueError(f"combo record kind must be 'baseline' or 'rollout', got {kind!r}")
@@ -907,11 +1045,9 @@ def validate_combo_record(rec) -> dict:
     flow = _finite_number(rec.get("flow_loss"), f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) flow_loss")
     eos = _finite_number(rec.get("eos_loss"), f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) eos_loss")
     trace = _trace_values(rec.get("eos_trace_cond"), f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) eos_trace_cond")
-    if len(trace) != n + 1:
-        raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) eos_trace_cond length {len(trace)} != n_frames+1={n + 1}")
-    out: dict = {"kind": kind, "filename": fn, "generator": gen, "evaluator": ev,
-                 "delta_eff": d, "n_frames": n, "flow_loss": flow, "eos_loss": eos,
-                 "eos_trace_cond": trace}
+    out: dict = {"record_schema": RECORD_SCHEMA, "kind": kind, "filename": fn,
+                 "generator": gen, "evaluator": ev, "delta_eff": d, "n_frames": n,
+                 "flow_loss": flow, "eos_loss": eos, "eos_trace_cond": trace}
     rollout_fields = ("rollout_eos_trace", "rollout_z_norm", "rollout_x_lat_norm")
     if kind == "baseline":
         if gen != GENERATOR_GT:
@@ -921,17 +1057,56 @@ def validate_combo_record(rec) -> dict:
         present = [f for f in rollout_fields if f in rec]
         if present:
             raise ValueError(f"baseline record must not carry rollout traces {present}")
+        if len(trace) != n + 1:
+            raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) eos_trace_cond length {len(trace)} != n_frames+1={n + 1}")
         out["delta_requested"] = ["0"]
         out["delta_clamped"] = False
         out["is_full"] = False
     else:
         if gen not in MODELS:
             raise ValueError(f"rollout record generator must be one of {MODELS}, got {gen!r}")
+        hybrid = _positive_int(rec.get("hybrid_frames"), "combo hybrid_frames", allow_zero=True)
+        if hybrid < n:
+            raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) hybrid_frames {hybrid} < n_frames {n}")
+        extra = _positive_int(rec.get("extra_frames"), "combo extra_frames", allow_zero=True)
+        countdown = _positive_int(rec.get("eos_countdown"), "combo eos_countdown")
+        thr_used = _finite_number(rec.get("eos_threshold"), "combo eos_threshold")
+        if len(trace) != hybrid + 1:
+            raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) eos_trace_cond length {len(trace)} != hybrid_frames+1={hybrid + 1}")
         for f in rollout_fields:
             vals = _trace_values(rec.get(f), f"combo rollout {f}")
-            if len(vals) != n + 1:
-                raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) {f} length {len(vals)} != n_frames+1={n + 1}")
+            if len(vals) != hybrid + 1:
+                raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) {f} length {len(vals)} != hybrid_frames+1={hybrid + 1}")
             out[f] = vals
+        censored = rec.get("rollout_censored")
+        if type(censored) is not bool:
+            raise ValueError(f"rollout record rollout_censored must be a boolean, got {censored!r}")
+        stop = rec.get("rollout_stop_frame")
+        if stop is not None and (isinstance(stop, bool) or not isinstance(stop, int) or stop < 0):
+            raise ValueError(f"rollout record rollout_stop_frame must be a non-negative int or None, got {stop!r}")
+        if censored != (stop is None):
+            raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) rollout_censored={censored} disagrees with rollout_stop_frame={stop!r}")
+        if censored and hybrid != n + extra:
+            raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) censored hybrid_frames {hybrid} != n_frames+extra_frames {n + extra}")
+        if stop is not None:
+            if stop > hybrid:
+                raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) rollout_stop_frame {stop} > hybrid_frames {hybrid}")
+            if stop < n and hybrid != n:
+                raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) premature stop_frame {stop} < n_frames {n} requires hybrid_frames == n_frames, got {hybrid}")
+            if stop >= n and stop != hybrid:
+                raise ValueError(f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) stop_frame {stop} >= n_frames {n} requires stop_frame == hybrid_frames {hybrid}")
+        recomputed = countdown_stop_frame(out["rollout_eos_trace"], thr_used, countdown)
+        if recomputed != stop:
+            raise ValueError(
+                f"combo ({fn!r}, {gen!r}, {ev!r}, {d}) rollout_stop_frame {stop!r} does not match "
+                f"countdown_stop_frame(rollout_eos_trace) = {recomputed!r} at eos_threshold={thr_used!r}, "
+                f"eos_countdown={countdown}; refusing an inconsistent stop-time record")
+        out["hybrid_frames"] = hybrid
+        out["extra_frames"] = extra
+        out["eos_countdown"] = countdown
+        out["eos_threshold"] = thr_used
+        out["rollout_stop_frame"] = stop
+        out["rollout_censored"] = censored
         out["delta_requested"] = _validate_delta_tokens(rec.get("delta_requested"), "delta_requested")
         for flag in ("delta_clamped", "is_full"):
             if type(rec.get(flag)) is not bool:
@@ -1058,16 +1233,23 @@ def validate_resume_records(plans, records, *, config_fingerprint_value: str | N
 
 
 def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EOS_THRESHOLD,
-                      margin: float = DEFAULT_MARGIN) -> list[dict]:
+                      margin: float = DEFAULT_MARGIN,
+                      eos_countdown: int = DEFAULT_EOS_COUNTDOWN,
+                      stop_tolerance: int = DEFAULT_STOP_TOLERANCE_FRAMES) -> list[dict]:
     """Aggregate validated records into one record per item plan (pure): baseline
     evaluator cells, per-(generator, delta) rollout summaries + norm growth +
-    per-evaluator cells + ``deltaLp`` under W2, the broken map, and the F4
-    classification.  Completeness is fail-closed (all expected keys required;
-    duplicates/unknowns/schedule or frame-count mismatches refused)."""
+    per-evaluator cells + ``deltaLp`` under W2, the stop-error map, and the F4
+    classification.  ``broken`` in every cell is the STOP-TIME failure
+    (censored / premature / late beyond ``stop_tolerance``; summaries also carry
+    the legacy ``broken_at_end``).  Completeness is fail-closed (all expected
+    keys required; duplicates/unknowns/schedule or frame-count mismatches
+    refused)."""
     thr = _finite_number(eos_threshold, "eos_threshold")
     marg = _finite_number(margin, "margin")
     if marg < 0:
         raise ValueError(f"margin must be >= 0, got {margin!r}")
+    cd = _positive_int(eos_countdown, "eos_countdown")
+    tol = _positive_int(stop_tolerance, "stop_tolerance", allow_zero=True)
     plans = list(plans)
     plan_by_fn: dict[str, dict] = {}
     for plan in plans:
@@ -1105,19 +1287,26 @@ def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EO
         sched_by_eff = {int(s["delta_eff"]): s for s in plan["schedule"]}
         baseline: dict[str, dict] = {}
         baseline_broken: dict[str, bool] = {}
+        baseline_stop_errors: dict[str, int | None] = {}
         for e in MODELS:
             rec = index[(fn, GENERATOR_GT, e, 0)]
             summary = summarize_rollout_trace(rec["eos_trace_cond"], n_frames=t, free_start=t,
-                                              eos_threshold=thr, margin=marg)
+                                              hybrid_frames=t, eos_threshold=thr, margin=marg,
+                                              eos_countdown=cd, stop_tolerance=tol)
             cell = {"flow_loss": rec["flow_loss"], "eos_loss": rec["eos_loss"],
-                    "eos_summary": summary, "broken": summary["broken"], "clean": summary["clean"]}
+                    "eos_summary": summary, "broken": summary["broken"], "clean": summary["clean"],
+                    "stop_time_error": summary["stop_time_error"],
+                    "stop_time_error_censored": summary["stop_time_error_censored"],
+                    "margin_at_stop": summary["margin_at_stop"]}
             for opt in ("flow_diag", "flow_distill"):
                 if opt in rec:
                     cell[opt] = rec[opt]
             baseline[e] = cell
             baseline_broken[e] = summary["broken"]
+            baseline_stop_errors[e] = summary["stop_time_error"]
         rolls: dict[str, dict] = {}
         broken: dict[str, dict[str, dict[int, bool]]] = {g: {e: {} for e in MODELS} for g in MODELS}
+        stop_errors: dict[str, dict[str, dict[int, int | None]]] = {g: {e: {} for e in MODELS} for g in MODELS}
         delta_lp_map: dict[str, dict[int, float]] = {g: {} for g in MODELS}
         lp0 = baseline[PARENT_MODEL]["flow_loss"]
         for g in MODELS:
@@ -1130,26 +1319,38 @@ def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EO
                     r = index[(fn, g, e, eff)]
                     if r["rollout_eos_trace"] != roll_rec["rollout_eos_trace"] \
                             or r["rollout_z_norm"] != roll_rec["rollout_z_norm"] \
-                            or r["rollout_x_lat_norm"] != roll_rec["rollout_x_lat_norm"]:
+                            or r["rollout_x_lat_norm"] != roll_rec["rollout_x_lat_norm"] \
+                            or r["hybrid_frames"] != roll_rec["hybrid_frames"] \
+                            or r["extra_frames"] != roll_rec["extra_frames"] \
+                            or r["eos_countdown"] != roll_rec["eos_countdown"] \
+                            or r["eos_threshold"] != roll_rec["eos_threshold"] \
+                            or r["rollout_stop_frame"] != roll_rec["rollout_stop_frame"] \
+                            or r["rollout_censored"] != roll_rec["rollout_censored"]:
                         raise ValueError(
-                            f"rollout traces disagree across evaluators for ({fn!r}, generator {g!r}, delta {eff}): "
-                            "the generator-side traces must be identical on every evaluator copy")
-                rollout_summary = summarize_rollout_trace(roll_rec["rollout_eos_trace"], n_frames=t, free_start=fs,
-                                                          eos_threshold=thr, margin=marg)
+                            f"rollout traces/stop fields disagree across evaluators for ({fn!r}, generator {g!r}, delta {eff}): "
+                            "the generator-side fields must be identical on every evaluator copy")
+                hybrid = int(roll_rec["hybrid_frames"])
+                rollout_summary = summarize_rollout_trace(
+                    roll_rec["rollout_eos_trace"], n_frames=t, free_start=fs, hybrid_frames=hybrid,
+                    eos_threshold=thr, margin=marg, eos_countdown=cd, stop_tolerance=tol)
                 evaluators: dict[str, dict] = {}
                 for e in MODELS:
                     r = index[(fn, g, e, eff)]
                     summary = summarize_rollout_trace(r["eos_trace_cond"], n_frames=t, free_start=fs,
-                                                      eos_threshold=thr, margin=marg)
+                                                      hybrid_frames=hybrid, eos_threshold=thr, margin=marg,
+                                                      eos_countdown=cd, stop_tolerance=tol)
                     cell = {"flow_loss": r["flow_loss"], "eos_loss": r["eos_loss"],
                             "eos_summary": summary, "broken": summary["broken"], "clean": summary["clean"],
                             "stop_time_error": summary["stop_time_error"],
-                            "stop_time_error_censored": summary["stop_time_error_censored"]}
+                            "stop_time_error_censored": summary["stop_time_error_censored"],
+                            "margin_at_stop": summary["margin_at_stop"],
+                            "stop_frame": summary["stop_frame"]}
                     for opt in ("flow_diag", "flow_distill"):
                         if opt in r:
                             cell[opt] = r[opt]
                     evaluators[e] = cell
                     broken[g][e][eff] = summary["broken"]
+                    stop_errors[g][e][eff] = summary["stop_time_error"]
                 lp = evaluators[PARENT_MODEL]["flow_loss"]
                 dlp = lp - lp0
                 delta_lp_map[g][eff] = dlp
@@ -1160,9 +1361,14 @@ def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EO
                     "is_full": bool(sched["is_full"]),
                     "free_start": fs,
                     "free_frames": list(sched["free_frames"]),
+                    "hybrid_frames": hybrid,
+                    "extra_frames": int(roll_rec["extra_frames"]),
+                    "generator_stop_frame": roll_rec["rollout_stop_frame"],
+                    "generator_censored": bool(roll_rec["rollout_censored"]),
                     "rollout_summary": rollout_summary,
                     "rollout_stop_time_error": rollout_summary["stop_time_error"],
                     "rollout_stop_time_error_censored": rollout_summary["stop_time_error_censored"],
+                    "rollout_margin_at_stop": rollout_summary["margin_at_stop"],
                     "z_norm_growth": segment_growth(roll_rec["rollout_z_norm"], n_frames=t, delta_eff=eff),
                     "x_lat_norm_growth": segment_growth(roll_rec["rollout_x_lat_norm"], n_frames=t, delta_eff=eff),
                     "cursor_growth": None,
@@ -1171,16 +1377,20 @@ def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EO
                     "delta_lp": dlp,
                     "paired_noise_base_seed": roll_rec["paired_noise_base_seed"],
                 }
-        classification = classify_rollout(broken, baseline_broken=baseline_broken,
-                                          delta_lp={g: dict(delta_lp_map[g]) for g in MODELS})
+        classification = classify_rollout(
+            stop_errors, baseline_stop_errors=baseline_stop_errors,
+            delta_lp={g: dict(delta_lp_map[g]) for g in MODELS}, stop_tolerance=tol)
         records.append({
             "filename": fn,
             "language": plan.get("language"),
             "n_frames": t,
             "baseline": baseline,
             "baseline_broken": baseline_broken,
+            "baseline_stop_errors": baseline_stop_errors,
             "rolls": rolls,
             "broken": {g: {e: {str(d): broken[g][e][d] for d in sorted(broken[g][e])} for e in MODELS} for g in MODELS},
+            "stop_errors": {g: {e: {str(d): stop_errors[g][e][d] for d in sorted(stop_errors[g][e])} for e in MODELS} for g in MODELS},
+            "stop_censored": {g: {e: {str(d): (stop_errors[g][e][d] is None) for d in sorted(stop_errors[g][e])} for e in MODELS} for g in MODELS},
             "delta_lp": {g: {str(d): delta_lp_map[g][d] for d in sorted(delta_lp_map[g])} for g in MODELS},
             "classification": classification,
         })
@@ -1188,15 +1398,19 @@ def aggregate_records(plans, combo_records, *, eos_threshold: float = DEFAULT_EO
 
 
 def summarize_items(records: list[dict]) -> dict:
-    """Counts by reading label (zero-filled) overall and per language, broken
-    counts per (generator, evaluator, delta), mean deltaLp per (generator,
-    delta), and mean child-own end margin per delta.  Pure."""
+    """Counts by reading label (zero-filled) overall and per language, stop-time
+    failure (``broken_counts``) and censored counts per (generator, evaluator,
+    delta), mean stop-time error per cell over non-censored items (None when
+    all censored), mean deltaLp per (generator, delta), and mean child-own end
+    margin (at T, continuity) per delta.  Pure."""
     by_label = {label: 0 for label in ALL_LABELS}
     by_lang_label: dict[str, dict[str, int]] = {}
     by_language: dict[str, int] = {}
     broken_counts: dict[str, dict[str, dict[str, int]]] = {}
     lp_vals: dict[str, dict[str, list[float]]] = {}
     margin_vals: dict[str, list[float]] = {}
+    stop_vals: dict[str, dict[str, dict[str, list[float]]]] = {}
+    censored_counts: dict[str, dict[str, dict[str, int]]] = {}
     for rec in records:
         label = rec["classification"]["label"]
         if label not in by_label:
@@ -1208,10 +1422,20 @@ def summarize_items(records: list[dict]) -> dict:
         for g in MODELS:
             broken_counts.setdefault(g, {e: {} for e in MODELS})
             lp_vals.setdefault(g, {})
+            stop_vals.setdefault(g, {e: {} for e in MODELS})
+            censored_counts.setdefault(g, {e: {} for e in MODELS})
             for e in MODELS:
                 for d_str, is_broken in rec["broken"][g][e].items():
                     cell = broken_counts[g][e]
                     cell[d_str] = cell.get(d_str, 0) + (1 if is_broken else 0)
+                for d_str, err in rec["stop_errors"][g][e].items():
+                    if err is None:
+                        cc = censored_counts[g][e]
+                        cc[d_str] = cc.get(d_str, 0) + 1
+                    else:
+                        if isinstance(err, bool) or not isinstance(err, (int, float)):
+                            raise ValueError(f"stop_errors[{g}][{e}][{d_str}] must be a number or None")
+                        stop_vals[g][e].setdefault(d_str, []).append(float(err))
             for d_str, v in rec["delta_lp"][g].items():
                 lp_vals[g].setdefault(d_str, []).append(_finite_number(v, f"delta_lp[{g}][{d_str}]"))
         for d_str, roll in rec["rolls"]["child"].items():
@@ -1234,6 +1458,11 @@ def summarize_items(records: list[dict]) -> dict:
         "delta_lp_mean": {g: {k: _mean(lp_vals.get(g, {}).get(k, []))
                               for k in sorted(lp_vals.get(g, {}), key=lambda x: int(x))} for g in MODELS},
         "child_own_end_margin_mean": {k: _mean(margin_vals[k]) for k in sorted(margin_vals, key=lambda x: int(x))},
+        "stop_error_mean": {g: {e: {k: _mean(stop_vals.get(g, {}).get(e, {}).get(k, []))
+                                    for k in sorted({**broken_counts.get(g, {}).get(e, {}),
+                                                     **stop_vals.get(g, {}).get(e, {})}, key=lambda x: int(x))}
+                              for e in MODELS} for g in MODELS},
+        "censored_counts": {g: {e: _sorted_int_keys(censored_counts.get(g, {}).get(e, {})) for e in MODELS} for g in MODELS},
     }
 
 
@@ -1261,8 +1490,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Prefix-rollout diagnostic (section 26.1 F4 secondary): end-anchored "
                     "free-running suffixes of the GT trajectory (delta in 1,3,8,20,T) generated "
                     "by the child with W2 and CTRL@2000 as dual nulls (paired noise), read out "
-                    "by every checkpoint teacher-forced on every hybrid (EOS at end, stop-time "
-                    "error, parent flow-loss growth Lp, norm growth).",
+                    "by every checkpoint teacher-forced on every extended hybrid (stop-time "
+                    "error vs the true end, end margin at T, parent flow-loss growth Lp, "
+                    "norm growth).",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("--child", type=Path, required=True, help="child checkpoint (generator + evaluator)")
     p.add_argument("--null-w2", type=Path, required=True, help="parent W2 checkpoint (dual null; Lp evaluator)")
@@ -1282,6 +1512,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n-steps", type=int, default=1, help="flow decode steps per frame (serving default 1)")
     p.add_argument("--noise-seed", type=int, default=11,
                    help="base seed for paired per-frame noise (hashes filename + absolute frame)")
+    p.add_argument("--extra-frames", type=int, default=DEFAULT_EXTRA_FRAMES,
+                   help="extension cap past T: generation continues free-running until the "
+                        "guided EOS countdown completes or step T+extra_frames (censored)")
+    p.add_argument("--eos-countdown", type=int, default=DEFAULT_EOS_COUNTDOWN,
+                   help="serving EOS countdown for the generator stop (pinned default 1)")
+    p.add_argument("--stop-tolerance-frames", type=int, default=DEFAULT_STOP_TOLERANCE_FRAMES,
+                   help="late-stop tolerance: stop_time_error above this is a stop-time "
+                        "failure (summary/classifier only; not in the record fingerprint)")
     p.add_argument("--eos-threshold", type=float, default=DEFAULT_EOS_THRESHOLD,
                    help="serving EOS threshold the at-end/crossing tests compare against")
     p.add_argument("--margin", type=float, default=DEFAULT_MARGIN,
@@ -1329,6 +1567,12 @@ def _preflight(parser: argparse.ArgumentParser, a):
         fail("--prompt-seconds must be a finite number > 0")
     if a.max_items < 0:
         fail("--max-items must be >= 0")
+    if a.extra_frames < 0:
+        fail("--extra-frames must be >= 0")
+    if a.eos_countdown < 1:
+        fail("--eos-countdown must be >= 1")
+    if a.stop_tolerance_frames < 0:
+        fail("--stop-tolerance-frames must be >= 0")
     deltas = None
     try:
         deltas = parse_deltas(a.deltas)
@@ -1386,6 +1630,8 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
         "model_dir": str(a.model_dir.resolve()), "pocket_root": str(a.pocket_root.resolve()),
         "deltas": list(deltas_tokens), "cfg": float(a.cfg), "temp": float(a.temp),
         "n_steps": int(a.n_steps), "noise_seed": int(a.noise_seed),
+        "extra_frames": int(a.extra_frames), "eos_countdown": int(a.eos_countdown),
+        "eos_threshold": float(a.eos_threshold),
         "fbm": a.fbm, "eos_weight": a.eos_weight, "eval_seed": a.eval_seed,
         "max_seconds": a.max_seconds, "prompt_seconds": a.prompt_seconds,
         "max_items": int(a.max_items),
@@ -1481,10 +1727,17 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
 
         # ---- generator phase for this role: hybrid rollouts (stateful, serving loop)
         def rollout_for(entry, plan, sched):
-            """One end-anchored hybrid: TF GT frames [0, free_start), free frames
-            [free_start, T), terminal step T.  Mirrors the pinned generate loop
-            (prefix rows, pad state, guided z, decode) with cfg_tomography-style
-            hybrid feeding; no early stop -- exactly T+1 steps are forced."""
+            """One end-anchored EXTENDED hybrid (schema v2): TF GT frames
+            [0, free_start), free frames [free_start, T), then free-running
+            extension past T until the guided EOS countdown completes (serving
+            semantics: breaking latent discarded) or step T+extra_frames
+            (censored).  Steps 0..T are always forced (end-anchored readout at
+            T); a countdown completing at or before T stops the extension with
+            hybrid length T.  Mirrors the pinned generate loop (prefix rows,
+            pad state, guided z, decode) with cfg_tomography-style hybrid
+            feeding.  Returns (hybrid_raw [L, ldim], traces incl. stop fields)
+            with L == stop_frame (stop >= T), L == T (premature/at-T stop), or
+            L == T+extra_frames (censored)."""
             import torch.nn.functional as Fn
             from functools import partial
             from pocket_tts.models import flow_lm as F
@@ -1494,6 +1747,8 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
             t_frames = int(plan["n_frames"])
             eff = int(sched["delta_eff"])
             free_start = t_frames - eff
+            extra = int(a.extra_frames)
+            max_step = t_frames + extra
             decode = {"lsd": F.lsd_decode, "flow_matching": F.ot_decode,
                       "drifting": F.drifting_decode, "pointwise": F.pointwise_decode}[fl.flow_type]
             dev, dtype = fl.bos_emb.device, fl.bos_emb.dtype
@@ -1517,18 +1772,21 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
                 prefix = torch.zeros(R, width, row_cond.shape[-1], device=dev, dtype=dtype)
                 for b, r in enumerate(rows):
                     prefix[b, width - r.shape[0]:] = r
-                state = init_states(fl, R, width + t_frames + 2)
+                state = init_states(fl, R, width + max_step + 2)
                 pad_t = torch.tensor(pads, device=dev, dtype=torch.long)
-                for s in state.values():
-                    if isinstance(s, dict) and "pad" in s:
-                        s["pad"].copy_(pad_t)
+                for s_ in state.values():
+                    if isinstance(s_, dict) and "pad" in s_:
+                        s_["pad"].copy_(pad_t)
                 x_lat = fl.bos_emb.view(1, 1, -1).expand(R, 1, -1)
                 eos_trace: list[float] = []
                 z_norms: list[float] = []
                 x_norms: list[float] = []
                 generated: list[object] = []
                 first = True
-                for step in range(t_frames + 1):
+                stop_frame = None
+                censored = False
+                step = 0
+                while True:
                     inp = fl.input_linear(x_lat)
                     if first:
                         inp = torch.cat([prefix, inp], dim=1)
@@ -1542,31 +1800,57 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
                     eos_trace.append(float(fl.out_eos(z).squeeze().item()))
                     z_norms.append(float(z[0].norm().item()))
                     x_norms.append(float(x_lat[0].float().norm().item()))
-                    if step == t_frames:
-                        break  # terminal EOS step: serving would decode+discard; skipped (see Limits)
                     if step < free_start:
                         nxt = gt_norm[step].to(dev, dtype)
-                    else:
-                        gen = torch.Generator(device=dev)
-                        gen.manual_seed(paired_noise_seed(a.noise_seed, fn, step))
-                        noise = (float(a.temp) ** 0.5) * torch.randn(
-                            1, fl.ldim, device=dev, dtype=z.dtype, generator=gen)
-                        latent = decode(partial(fl.flow_net, z), noise, int(a.n_steps))
-                        gen_frame = latent[0].detach().float().cpu()
-                        generated.append(gen_frame)
-                        nxt = gen_frame.to(dev, dtype)
-                    x_lat = nxt.view(1, 1, -1).expand(R, 1, -1).contiguous()
-            if len(generated) != eff:
-                raise RuntimeError(f"rollout ({fn!r}, delta={eff}) produced {len(generated)} free frames, expected {eff}")
+                        x_lat = nxt.view(1, 1, -1).expand(R, 1, -1).contiguous()
+                        step += 1
+                        continue
+                    if step >= t_frames:
+                        # Extension gate: stop iff the countdown has completed by
+                        # now (covers premature/at-T completion at step==T and
+                        # completion exactly at this extension step); the breaking
+                        # latent is discarded, as in serving.  At the cap step
+                        # with no completion the rollout is censored.
+                        s0 = countdown_stop_frame(eos_trace, float(a.eos_threshold), int(a.eos_countdown))
+                        if s0 is not None:
+                            stop_frame = int(s0)
+                            break
+                        if step >= max_step:
+                            censored = True
+                            break
+                    gen = torch.Generator(device=dev)
+                    gen.manual_seed(paired_noise_seed(a.noise_seed, fn, step))
+                    noise = (float(a.temp) ** 0.5) * torch.randn(
+                        1, fl.ldim, device=dev, dtype=z.dtype, generator=gen)
+                    latent = decode(partial(fl.flow_net, z), noise, int(a.n_steps))
+                    gen_frame = latent[0].detach().float().cpu()
+                    generated.append(gen_frame)
+                    x_lat = gen_frame.to(dev, dtype).view(1, 1, -1).expand(R, 1, -1).contiguous()
+                    step += 1
             hybrid_norm = torch.cat([gt_norm[:free_start], torch.stack(generated, dim=0)], dim=0) \
                 if generated else gt_norm.clone()
-            if tuple(hybrid_norm.shape) != (t_frames, fl.ldim):
-                raise RuntimeError(f"hybrid shape {tuple(hybrid_norm.shape)} != ({t_frames}, {fl.ldim}) for {fn!r}")
+            hybrid_len = int(hybrid_norm.shape[0])
+            # Structural invariants (mirrored by validate_combo_record).
+            if censored:
+                ok = hybrid_len == t_frames + extra and stop_frame is None
+            elif stop_frame is not None and stop_frame < t_frames:
+                ok = hybrid_len == t_frames
+            elif stop_frame is not None:
+                ok = hybrid_len == stop_frame
+            else:  # pragma: no cover - loop always breaks with stop or censored
+                ok = False
+            if not ok:
+                raise RuntimeError(
+                    f"rollout ({fn!r}, delta={eff}) length invariant violated: hybrid_len={hybrid_len}, "
+                    f"T={t_frames}, extra={extra}, stop_frame={stop_frame}, censored={censored}")
+            if tuple(hybrid_norm.shape) != (hybrid_len, fl.ldim):
+                raise RuntimeError(f"hybrid shape {tuple(hybrid_norm.shape)} != ({hybrid_len}, {fl.ldim}) for {fn!r}")
             hybrid_raw = hybrid_norm * std + mean
-            traces = {"eos": eos_trace, "z_norm": z_norms, "x_lat_norm": x_norms}
-            for name, vals in traces.items():
-                if len(vals) != t_frames + 1:
-                    raise RuntimeError(f"rollout trace {name} length {len(vals)} != T+1={t_frames + 1} for {fn!r}")
+            traces = {"eos": eos_trace, "z_norm": z_norms, "x_lat_norm": x_norms,
+                      "hybrid_frames": hybrid_len, "stop_frame": stop_frame, "censored": bool(censored)}
+            for name in ("eos", "z_norm", "x_lat_norm"):
+                if len(traces[name]) != hybrid_len + 1:
+                    raise RuntimeError(f"rollout trace {name} length {len(traces[name])} != L+1={hybrid_len + 1} for {fn!r}")
             return hybrid_raw, traces
 
         plan_by_fn = {p["filename"]: p for p in plans}
@@ -1666,7 +1950,7 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
                     agg, trace = evaluate_latents(
                         entry, gt_cache[fn],
                         seed_value=flow_loss_seed(a.eval_seed, fn, GENERATOR_GT, 0))
-                    rec = {"kind": "baseline", "filename": fn, "generator": GENERATOR_GT,
+                    rec = {"record_schema": RECORD_SCHEMA, "kind": "baseline", "filename": fn, "generator": GENERATOR_GT,
                            "evaluator": role, "delta_eff": 0,
                            "n_frames": int(plan["n_frames"]),
                            "flow_loss": agg["flow"], "eos_loss": agg["eos"],
@@ -1689,7 +1973,7 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
                                 "in the evaluator phase; refusing to fabricate it")
                         fseed = flow_loss_seed(a.eval_seed, fn, gen_role, eff)
                         agg, trace = evaluate_latents(entry, hybrid_raw, seed_value=fseed)
-                        rec = {"kind": "rollout", "filename": fn, "generator": gen_role,
+                        rec = {"record_schema": RECORD_SCHEMA, "kind": "rollout", "filename": fn, "generator": gen_role,
                                "evaluator": role, "delta_eff": eff,
                                "delta_requested": list(sched["requested"]),
                                "delta_clamped": bool(sched["clamped"]), "is_full": bool(sched["is_full"]),
@@ -1700,6 +1984,12 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
                                "rollout_eos_trace": traces["eos"],
                                "rollout_z_norm": traces["z_norm"],
                                "rollout_x_lat_norm": traces["x_lat_norm"],
+                               "hybrid_frames": int(traces["hybrid_frames"]),
+                               "extra_frames": int(a.extra_frames),
+                               "eos_countdown": int(a.eos_countdown),
+                               "eos_threshold": float(a.eos_threshold),
+                               "rollout_stop_frame": traces["stop_frame"],
+                               "rollout_censored": bool(traces["censored"]),
                                "paired_noise_base_seed": int(a.noise_seed),
                                "flow_loss_seed": int(fseed),
                            "config_fingerprint": fp}
@@ -1711,9 +2001,12 @@ def _run_gpu(a, entries, sidecar_path) -> dict:
 
     if len(done) != expected_total:
         raise SystemExit(f"internal: {len(done)} of {expected_total} expected records completed; refusing a partial report")
-    records = aggregate_records(plans, all_records, eos_threshold=a.eos_threshold, margin=a.margin)
+    records = aggregate_records(plans, all_records, eos_threshold=a.eos_threshold, margin=a.margin,
+                                eos_countdown=a.eos_countdown, stop_tolerance=a.stop_tolerance_frames)
     config = {**fingerprint_config, "config_fingerprint": fp,
               "eos_threshold": a.eos_threshold, "margin": a.margin,
+              "eos_countdown": int(a.eos_countdown), "extra_frames": int(a.extra_frames),
+              "stop_tolerance_frames": int(a.stop_tolerance_frames),
               "device": a.device, "text_dropout": 0.0, "voice_dropout": 0.0,
               "batch_size_per_item": 1,
               "checkpoint_steps": {k: v.get("step") for k, v in ckpt_info.items()}}
