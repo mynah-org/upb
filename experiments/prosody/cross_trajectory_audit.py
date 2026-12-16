@@ -45,6 +45,60 @@ strictly before the end crosses ``eos_threshold`` (strict ``>``, the serving
 test).  Broken iff either fails (no EOS at the end, or a premature crossing).
 Defaults: ``eos_threshold=-1.0`` (the serving threshold), ``margin=0.0``.
 
+Guided-logit mode (``--guided-cfg``, off by default)
+-----------------------------------------------------
+With ``--guided-cfg FLOAT`` each combo also computes a teacher-forced
+UNCONDITIONED EOS trace on the same collated batch and the guided trace
+``l_guided = l_uncond + cfg * (l_cond - l_uncond)`` (``l_cond`` is the existing
+``eos_trace``), summarised per branch with ``summarize_eos_trace`` at the same
+``--eos-threshold``/``--margin``.  Off (None) the behaviour, records and config
+fingerprint are exactly as before; on, combo records gain ``eos_trace_uncond``,
+``eos_trace_guided`` and ``guided_cfg``, item cells gain
+``branch_eos_summaries`` {cond, uncond, guided} (each carrying its end margin
+and first crossing), and the report summary gains a ``by_child_capped``
+capped/uncapped/unknown split with guided broken counts per cell.
+
+Serving semantics this mirrors (read in source 2026-12-16; pinned evaluator
+``~/upb-runtime/pinned/eval_e1108354_upbn_16ceef2/eval_upb_native.py`` on both
+dgx and dgx2, sha256 ``e1108354...``, lines 236-238/261-268; identical logic in
+this repo's ``scripts/eval_upb_native.py:346-348,371-383``, in
+``runtime/cpe/neon_cpe/serving_bridge.py:85-88,120-125`` and in
+``inference/upb_tts.py:141-143,165-172``):
+
+* The unconditional row drops BOTH voice and text: the conditional row is
+  ``[bos_before_voice, v_emb(voice), t_emb(text)]`` and the unconditional row
+  is ``[bos_before_voice]`` alone -- one token, nothing else.
+* Guidance blends the backbone state ``z`` (after ``out_norm``/``z_proj``, at
+  the last position), not the logits directly:
+  ``z_guided = z_uncond + cfg * (z_cond - z_uncond)``, then
+  ``eos_val = out_eos(z_guided)``; at ``cfg == 1.0`` no unconditional row is
+  run at all (``use_cfg = cfg != 1.0``) and the logit is the conditional one.
+* ``out_eos`` is affine (``nn.Linear(z_dim, 1)``, pocket_tts
+  ``models/flow_lm.py:127`` on the workers), so
+  ``out_eos(z_uncond + cfg*(z_cond - z_uncond))`` equals
+  ``l_uncond + cfg*(l_cond - l_uncond)`` in real arithmetic (the head bias
+  satisfies ``(1-cfg)*b + cfg*b = b``), up to float rounding.  The same
+  identity is documented in ``docs/SUPERVISED_TRACK.md:1307`` and
+  ``cfg_tomography.py:23-27``.  This tool therefore blends the recorded
+  logits (exactly reproducible from the stored traces) rather than blending
+  ``z`` and re-applying the head.
+* Condition ``upb_true_cfg2`` is ``upb_<lang-mode>_cfg<cfg>`` with lang-mode
+  ``true`` (the row's true language, not null) and ``cfg=2.0`` (evaluator
+  ``--cfg``; default list ``[1.0, 2.0]``).  The stop test is strict
+  ``eos_val > eos_threshold`` (default ``-1.0``) with ``eos_countdown``
+  default 1: at countdown 1 the first crossing step itself stops (its latent
+  is discarded).  This audit's per-branch summary reports the first crossing
+  only -- it does not simulate a countdown > 1.
+* Teacher-forced construction of the unconditional branch here is
+  ``train.assemble(keep_text=False, keep_voice=False)`` on the same collated
+  batch (train.py:204-228; the same both-dropped construction as
+  ``objective3.native_loss3`` ``force_null``, objective3.py:117-118): the
+  prefix lengths are multiplied by the keep flags, leaving the single
+  ``bos_before_voice`` token -- the same token content as the serving
+  unconditional row.  It is a separate left-aligned TF pass, whereas serving
+  runs one right-aligned R=2 pass; whether the transformer's pad/position
+  handling makes those bitwise equivalent is SMOKE_UNVERIFIED (see Limits).
+
 CLI
 ---
   cross_trajectory_audit.py --parent CKPT --child CKPT --panel PANEL.jsonl \\
@@ -52,7 +106,7 @@ CLI
       [--weights ema] [--device cuda] [--eos-threshold -1.0] [--margin 0.0] \\
       --model-dir MD --pocket-root PR [--wav-seed N] \\
       [--parent-condition C] [--child-condition C] [--child-capped JSONL] \\
-      [--eos-weight 0.1] [--fbm 4] [--eval-seed 424242] \\
+      [--guided-cfg FLOAT] [--eos-weight 0.1] [--fbm 4] [--eval-seed 424242] \\
       [--max-seconds 20.0] [--prompt-seconds 5.0]
 
 ``--model-dir``/``--pocket-root`` are required by ``make_model`` (as in
@@ -88,6 +142,12 @@ sidecar ``<out-stem>.items.jsonl`` next to ``--out``.  Re-running with the same
 ``--out`` resumes: completed (item, model, trajectory) combos whose sidecar
 record matches the current config fingerprint and wav are skipped, a torn
 final sidecar line (killed mid-write) is dropped, anything else fails closed.
+With ``--guided-cfg`` the fingerprint also carries ``guided_cfg`` (the key is
+absent when guided is off, so off-mode fingerprints are unchanged from before
+this mode existed) and guided combo records must carry all three guided
+fields with ``eos_trace_guided`` consistent with the blend of the stored
+conditional/unconditional traces; resuming guided records without the flag
+(or vice versa) fails closed on the fingerprint.
 Checkpoints are loaded one at a time (parent phase, then child phase); latent
 encodings are computed once with the first phase's Mimi (same base model,
 SHA-checked) and reused for the child phase so both evaluators see identical
@@ -97,7 +157,28 @@ not on the evaluator, so parent/child flow losses are noise-paired per cell.
 Status: the torch/GPU loop is SMOKE_UNVERIFIED -- it has not run on a worker.
 Release it as ONE small (1-2 item) entry first and read the sidecar/report
 (exit 0 is not a pass).  The pure core (manifest, EOS summary, classifier,
-aggregation, sidecar/resume, CLI validation) is unit-tested without torch.
+aggregation, sidecar/resume, CLI validation, guided blend/branch summaries)
+is unit-tested without torch.  The guided branch is likewise
+SMOKE_UNVERIFIED; its exact 2-item smoke (coordinator substitutes the eos28
+checkpoint/panel/wav paths; pick one capped and one uncapped item):
+
+  head -n 2 PANEL.jsonl > /tmp/audit_smoke2.jsonl
+  python3 experiments/prosody/cross_trajectory_audit.py \
+      --parent W2.ckpt --child CHILD.ckpt --panel /tmp/audit_smoke2.jsonl \
+      --parent-wavs PARENT_GEN_DIR --child-wavs CHILD_GEN_DIR \
+      --parent-condition upb_true_cfg2 --child-condition upb_true_cfg2 \
+      --child-capped CAPPED.jsonl --guided-cfg 2.0 --eos-threshold -1.0 \
+      --model-dir MODEL_DIR --pocket-root POCKET_ROOT \
+      --out /tmp/audit_smoke2.json
+
+Read the sidecar ``/tmp/audit_smoke2.items.jsonl`` (not just the exit code):
+every combo must carry ``eos_trace_uncond``/``eos_trace_guided``/``guided_cfg``
+with the blend identity intact, and the parent's guided summary on its own
+trajectory should cross near the end (the sanity check that the conditional
+audit could not perform).  A guided trace that never crosses on ``Y_p`` for
+the parent means the TF unconditioned construction (separate left-aligned
+passes) does not reproduce serving's right-aligned R=2 pass -- stop and
+revisit that construction instead of interpreting the margins.
 
 Reuse / verified API lines (read in source at implementation time)
 -------------------------------------------------------------------
@@ -112,6 +193,11 @@ Reuse / verified API lines (read in source at implementation time)
   (:93-99) logits, with ``upbn.train.assemble`` (train.py:204-228) -- the
   plumbing of native_loss3:112-133, read-only for logits.  This is the
   conditional (training-path) EOS logit, not the cfg-guided serving logit.
+* Guided branch (``--guided-cfg``): a third backbone pass on the same
+  collated batch with ``assemble`` keep flags both False (the serving
+  unconditional construction, token-wise: ``[bos_before_voice]`` only), then
+  the pure logit blend of ``blend_guided_trace`` -- algebraically the serving
+  ``z``-blend through the affine ``out_eos`` head (see Guided-logit mode).
 * Encoding: wav -> mono -> ``convert_audio`` to the Mimi rate ->
   ``mimi.encode_to_latent``, the cfg_tomography teacher-encoding steps
   (cfg_tomography.py:297-313).  Unlike ``cache_audio_rows`` there is no
@@ -130,12 +216,25 @@ Reuse / verified API lines (read in source at implementation time)
 
 Limits
 ------
-* TF-only audit: sampling noise, CFG guidance, countdown and free-running
-  dynamics are absent by construction; a TF-clean item can still cap or stop
-  early in free-running generation (that is exactly INCONSISTENT_WITH_TF).
-* The EOS logits are conditional training-path logits (text+voice kept, no
+* TF-only audit: sampling noise, countdown and free-running dynamics are
+  absent by construction; a TF-clean item can still cap or stop early in
+  free-running generation (that is exactly INCONSISTENT_WITH_TF).  Even in
+  guided mode both branches are teacher-forced on the trajectory wav's
+  latents, whereas serving's history is its own guided generations -- the
+  guided TF trace is the serving stopping LOGIT at fixed history, not a
+  serving simulation, and exposure bias is invisible to it by construction.
+* The conditional EOS logits are training-path logits (text+voice kept, no
   cfg blend); applying the serving threshold -1.0 to them is the instructed
-  comparison, not a serving simulation.
+  comparison, not a serving simulation.  Guided summaries apply the same
+  threshold test to the blended trace (first crossing / at-end), with no
+  ``eos_countdown`` simulation beyond the default-countdown-1 reading.
+* Guided-mode equivalence open risk: the unconditional TF trace comes from a
+  separate left-aligned ``assemble`` pass (prefix ``[bos_before_voice]``),
+  while serving computes cond/uncond in one right-aligned R=2 pass with pad
+  state.  Token content and the blend algebra match serving; pad/position
+  equivalence of the two constructions is unverified until the 2-item smoke
+  (see Status) shows the parent's guided trace crossing near the end of its
+  own trajectory.
 * Wav-set alignment is by filename+seed only; whether a wav truly came from
   the named checkpoint/condition is the caller's directory hygiene (the
   condition parsed from the name is recorded per item).
@@ -575,6 +674,65 @@ def summarize_eos_trace(trace, *, n_frames: int, eos_threshold: float = DEFAULT_
     }
 
 
+# --------------------------------------------------------------------------
+# Guided-logit blend and per-branch summaries (pure; optional --guided-cfg)
+# --------------------------------------------------------------------------
+
+GUIDED_BLEND_TOLERANCE = 1e-6
+
+
+def _trace_values(trace, what: str) -> list[float]:
+    """Finite-float list form of a logit trace (fail closed on bad shapes)."""
+    if isinstance(trace, (str, bytes, Mapping)) or trace is None:
+        raise ValueError(f"{what} must be a sequence of numbers, got {type(trace).__name__}")
+    try:
+        return [_finite_number(v, f"{what}[{i}]") for i, v in enumerate(trace)]
+    except TypeError as exc:
+        raise ValueError(f"{what} must be a sequence of numbers: {exc}") from exc
+
+
+def blend_guided_trace(cond_trace, uncond_trace, guided_cfg) -> list[float]:
+    """Guided EOS logits ``l_uncond + cfg * (l_cond - l_uncond)`` (pure).
+
+    This is the serving blend written on logits: serving blends the backbone
+    state ``z_guided = z_uncond + cfg * (z_cond - z_uncond)`` and applies
+    ``out_eos`` to it; ``out_eos`` is affine, so the two forms agree in real
+    arithmetic (module docstring).  ``cfg=0`` returns the unconditional trace
+    exactly, ``cfg=1`` the conditional one (up to float rounding).  Both
+    traces must be non-empty, equal-length sequences of finite numbers."""
+    cfg = _finite_number(guided_cfg, "guided_cfg")
+    cond = _trace_values(cond_trace, "cond_trace")
+    uncond = _trace_values(uncond_trace, "uncond_trace")
+    if len(cond) != len(uncond):
+        raise ValueError(
+            f"cond_trace length {len(cond)} != uncond_trace length {len(uncond)}; "
+            "guided blend needs paired traces")
+    if not cond:
+        raise ValueError("guided blend needs a non-empty trace")
+    return [u + cfg * (c - u) for c, u in zip(cond, uncond)]
+
+
+def branch_eos_summaries(cond_trace, uncond_trace, guided_cfg, *, n_frames: int,
+                         eos_threshold: float = DEFAULT_EOS_THRESHOLD,
+                         margin: float = DEFAULT_MARGIN) -> dict:
+    """Per-branch ``summarize_eos_trace`` dicts for one combo (pure):
+    ``{"guided_cfg", "cond", "uncond", "guided"}`` where each branch summary
+    carries its ``logit_at_end``/``end_margin``/``first_crossing_frame``/
+    ``broken`` at the given serving threshold and margin.  All three traces
+    must have ``n_frames + 1`` finite logits (enforced via the summaries)."""
+    cfg = _finite_number(guided_cfg, "guided_cfg")
+    guided = blend_guided_trace(cond_trace, uncond_trace, cfg)
+    return {
+        "guided_cfg": cfg,
+        "cond": summarize_eos_trace(cond_trace, n_frames=n_frames,
+                                     eos_threshold=eos_threshold, margin=margin),
+        "uncond": summarize_eos_trace(uncond_trace, n_frames=n_frames,
+                                       eos_threshold=eos_threshold, margin=margin),
+        "guided": summarize_eos_trace(guided, n_frames=n_frames,
+                                       eos_threshold=eos_threshold, margin=margin),
+    }
+
+
 def _validate_broken_map(broken) -> dict:
     if not isinstance(broken, Mapping):
         raise ValueError(f"broken map must be an object per model, got {type(broken).__name__}")
@@ -713,7 +871,14 @@ def validate_combo_record(rec) -> dict:
     """Validate (and normalise) one per-combo sidecar record:
     ``{filename, seed, model, trajectory, wav, n_frames, flow_loss, eos_loss,
     eos_trace (len n_frames+1), [flow_diag, flow_distill,
-    config_fingerprint]}``.  Raises ValueError naming the defect."""
+    config_fingerprint]}``.  Raises ValueError naming the defect.
+
+    Guided mode adds an all-or-none triple: ``eos_trace_uncond`` and
+    ``eos_trace_guided`` (both len n_frames+1) plus finite ``guided_cfg``;
+    the stored guided trace must match the pure blend of the stored
+    conditional/unconditional traces within ``GUIDED_BLEND_TOLERANCE``
+    (the GPU loop computes it with that same pure blend, so guided records
+    are internally exact -- a swapped or stale guided trace fails closed)."""
     if not isinstance(rec, Mapping):
         raise ValueError(f"combo record must be an object, got {type(rec).__name__}")
     fn = _nonempty_str(rec.get("filename"))
@@ -750,6 +915,33 @@ def validate_combo_record(rec) -> dict:
         if fp is None:
             raise ValueError("combo record config_fingerprint must be a non-empty string")
         out["config_fingerprint"] = fp
+    guided_fields = ("eos_trace_uncond", "eos_trace_guided", "guided_cfg")
+    present = [f for f in guided_fields if f in rec]
+    if present and len(present) != len(guided_fields):
+        missing = [f for f in guided_fields if f not in rec]
+        raise ValueError(
+            f"combo ({fn!r}, {s}, {model}, {traj}) guided fields are all-or-none; "
+            f"present {present}, missing {missing}")
+    if present:
+        gcfg = _finite_number(rec.get("guided_cfg"), f"combo ({fn!r}, {s}, {model}, {traj}) guided_cfg")
+        for field in ("eos_trace_uncond", "eos_trace_guided"):
+            raw = rec.get(field)
+            if isinstance(raw, (str, bytes, Mapping)) or raw is None:
+                raise ValueError(f"combo ({fn!r}, {s}, {model}, {traj}) {field} must be a sequence of numbers")
+            vals = [_finite_number(v, f"combo ({fn!r}, {s}, {model}, {traj}) {field}[{i}]")
+                    for i, v in enumerate(raw)]
+            if len(vals) != n + 1:
+                raise ValueError(
+                    f"combo ({fn!r}, {s}, {model}, {traj}) {field} length {len(vals)} != n_frames+1={n + 1}")
+            out[field] = vals
+        expected = blend_guided_trace(trace, out["eos_trace_uncond"], gcfg)
+        for i, (g, e) in enumerate(zip(out["eos_trace_guided"], expected)):
+            if abs(g - e) > GUIDED_BLEND_TOLERANCE:
+                raise ValueError(
+                    f"combo ({fn!r}, {s}, {model}, {traj}) eos_trace_guided[{i}]={g!r} does not match "
+                    f"l_uncond + cfg*(l_cond - l_uncond) = {e!r} (cfg={gcfg!r}, tolerance "
+                    f"{GUIDED_BLEND_TOLERANCE}); refusing an inconsistent guided trace")
+        out["guided_cfg"] = gcfg
     return out
 
 
@@ -816,6 +1008,19 @@ def config_fingerprint(config: dict) -> str:
     stored traces, so a resume may change those two)."""
     blob = json.dumps(config, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def config_with_guided_cfg(config: dict, guided_cfg) -> dict:
+    """Copy of a fingerprint config with the guided mode folded in (pure).
+    ``guided_cfg=None`` (guided off, the default) returns the config
+    unchanged -- no ``guided_cfg`` key -- so off-mode fingerprints are
+    identical to those from before this mode existed and legacy sidecars
+    remain resumable.  Any finite guided value adds the key, changing the
+    fingerprint, so guided and unguided sidecars can never cross-resume."""
+    out = dict(config)
+    if guided_cfg is not None:
+        out["guided_cfg"] = _finite_number(guided_cfg, "guided_cfg")
+    return out
 
 
 def validate_resume_records(entries, records, *, config_fingerprint_value: str | None = None) -> set:
@@ -888,7 +1093,12 @@ def aggregate_combo_records(entries, combo_records, *, eos_threshold: float = DE
     per-cell flow/eos losses + EOS summaries, the broken map, derived cells,
     optional free-running cap evidence, and the reading-table classification.
     All six cells per item are required; extra/duplicate records, per-trajectory
-    frame-count disagreement between evaluators, and bad traces fail closed."""
+    frame-count disagreement between evaluators, and bad traces fail closed.
+    Guided fields are all-or-none across the whole record set (and a single
+    ``guided_cfg``): a mixed set fails closed rather than aggregating some
+    cells guided and others not.  Guided cells additionally carry
+    ``eos_trace_uncond``/``eos_trace_guided``/``guided_cfg`` and
+    ``branch_eos_summaries`` (cond summary also remains ``eos_summary``)."""
     thr = _finite_number(eos_threshold, "eos_threshold")
     marg = _finite_number(margin, "margin")
     if marg < 0:
@@ -912,6 +1122,16 @@ def aggregate_combo_records(entries, combo_records, *, eos_threshold: float = DE
             raise ValueError(
                 f"combo record wav mismatch for {key}: {rec['wav']!r} vs manifest {entry['wav'][rec['trajectory']]!r}")
         index[key] = rec
+    guided_cfgs = {rec["guided_cfg"] for rec in index.values() if "guided_cfg" in rec}
+    n_guided = sum(1 for rec in index.values() if "guided_cfg" in rec)
+    if n_guided and n_guided != len(index):
+        raise ValueError(
+            f"guided fields present on only some combo records "
+            f"({n_guided} of {len(index)} combos carry guided fields, guided_cfg values "
+            f"{sorted(guided_cfgs)}); refusing a mixed guided/unguided aggregation")
+    if len(guided_cfgs) > 1:
+        raise ValueError(f"multiple guided_cfg values {sorted(guided_cfgs)} across combo records; "
+                         "refusing a mixed-cfg aggregation")
     records: list[dict] = []
     for entry in entries:
         fn, s = item_key(entry)
@@ -935,6 +1155,13 @@ def aggregate_combo_records(entries, combo_records, *, eos_threshold: float = DE
                 for opt in ("flow_diag", "flow_distill"):
                     if opt in rec:
                         cell[opt] = rec[opt]
+                if "guided_cfg" in rec:
+                    cell["guided_cfg"] = rec["guided_cfg"]
+                    cell["eos_trace_uncond"] = rec["eos_trace_uncond"]
+                    cell["eos_trace_guided"] = rec["eos_trace_guided"]
+                    cell["branch_eos_summaries"] = branch_eos_summaries(
+                        rec["eos_trace"], rec["eos_trace_uncond"], rec["guided_cfg"],
+                        n_frames=rec["n_frames"], eos_threshold=thr, margin=marg)
                 combos[model][traj] = cell
                 broken[model][traj] = summary["broken"]
         for traj in TRAJECTORIES:
@@ -961,10 +1188,84 @@ def aggregate_combo_records(entries, combo_records, *, eos_threshold: float = DE
     return records
 
 
+def _capped_stratum(capped) -> str:
+    if capped is True:
+        return "capped"
+    if capped is False:
+        return "uncapped"
+    if capped is None:
+        return "unknown"
+    raise ValueError(f"child_free_running_capped must be a boolean or None, got {capped!r}")
+
+
+def summarize_capped_strata(records: list[dict]) -> dict | None:
+    """Capped/uncapped/unknown split of aggregated records (pure), for the
+    guided audit's stratified reading: per stratum, item count, reading-label
+    counts (conditional, zero-filled), conditional broken counts per cell,
+    and -- when the stratum's items carry guided branch summaries -- guided
+    broken counts per cell over ``guided_n`` items.  ``child_free_running_capped``
+    None (no ``--child-capped`` evidence for the item) is its own ``unknown``
+    stratum, never silently counted as uncapped.  Returns None when NO record
+    carries guided cells, so unguided reports keep their exact legacy shape.
+    Partial guided coverage inside one item (some cells guided, some not --
+    impossible via ``aggregate_combo_records``) fails closed."""
+    strata: dict[str, dict] = {}
+    for name in ("capped", "uncapped", "unknown"):
+        strata[name] = {
+            "total": 0,
+            "by_label": {label: 0 for label in ALL_LABELS},
+            "broken_counts": {m: {t: 0 for t in TRAJECTORIES} for m in MODELS},
+            "guided_n": 0,
+            "guided_broken_counts": {m: {t: 0 for t in TRAJECTORIES} for m in MODELS},
+        }
+    any_guided = False
+    for rec in records:
+        label = rec["reading"]["label"]
+        if label not in ALL_LABELS:
+            raise ValueError(f"unknown reading label {label!r}")
+        s = strata[_capped_stratum(rec.get("child_free_running_capped"))]
+        s["total"] += 1
+        s["by_label"][label] += 1
+        guided_broken: dict[str, dict[str, bool]] = {}
+        for m in MODELS:
+            for t in TRAJECTORIES:
+                if rec["broken"][m][t]:
+                    s["broken_counts"][m][t] += 1
+                cell = rec["combos"][m][t]
+                branches = cell.get("branch_eos_summaries") if isinstance(cell, Mapping) else None
+                if branches is not None:
+                    g = branches.get("guided") if isinstance(branches, Mapping) else None
+                    if not isinstance(g, Mapping) or type(g.get("broken")) is not bool:
+                        raise ValueError(
+                            f"guided branch summary for {m}/{t} has no boolean 'broken'")
+                    guided_broken.setdefault(m, {})[t] = g["broken"]
+        if guided_broken:
+            if len(guided_broken) != len(MODELS) or any(
+                    len(guided_broken.get(m, {})) != len(TRAJECTORIES) for m in MODELS):
+                raise ValueError(
+                    f"partial guided branch summaries for item {rec.get('filename')!r}: "
+                    "guided cells must cover all six model/trajectory cells or none")
+            any_guided = True
+            s["guided_n"] += 1
+            for m in MODELS:
+                for t in TRAJECTORIES:
+                    if guided_broken[m][t]:
+                        s["guided_broken_counts"][m][t] += 1
+    if not any_guided:
+        return None
+    for s in strata.values():
+        if s["guided_n"] == 0:
+            s["guided_broken_counts"] = None
+    return strata
+
+
 def summarize_records(records: list[dict]) -> dict:
     """Counts by reading label (zero-filled) overall and per language, broken
     counts per cell, and mean flow/eos losses per cell (None when no records
-    carry a cell).  A missing/blank language is reported as ``"unknown"``."""
+    carry a cell).  A missing/blank language is reported as ``"unknown"``.
+    When any record carries guided branch summaries, the summary additionally
+    gains ``by_child_capped`` (see ``summarize_capped_strata``); unguided
+    summaries are byte-shape identical to before guided mode existed."""
     by_label = {label: 0 for label in ALL_LABELS}
     by_lang_label: dict[str, dict[str, int]] = {}
     by_language: dict[str, int] = {}
@@ -991,7 +1292,7 @@ def summarize_records(records: list[dict]) -> dict:
     def _mean(vals):
         return sum(vals) / len(vals) if vals else None
 
-    return {
+    summary = {
         "total": len(records),
         "by_label": by_label,
         "by_language": {k: by_language[k] for k in sorted(by_language)},
@@ -1000,6 +1301,10 @@ def summarize_records(records: list[dict]) -> dict:
         "flow_loss_mean": {m: {t: _mean(flow_vals[m][t]) for t in TRAJECTORIES} for m in MODELS},
         "eos_loss_mean": {m: {t: _mean(eos_vals[m][t]) for t in TRAJECTORIES} for m in MODELS},
     }
+    strata = summarize_capped_strata(records)
+    if strata is not None:
+        summary["by_child_capped"] = strata
+    return summary
 
 
 def build_final_report(*, config: dict, inputs: dict, records: list[dict],
@@ -1060,6 +1365,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--child-capped", type=Path, default=None,
                    help="optional JSONL with per-item free-running hit_max_frames booleans "
                         "(for INCONSISTENT_WITH_TF); rows: filename, seed (optional), hit_max_frames")
+    p.add_argument("--guided-cfg", type=float, default=None,
+                   help="also compute the serving-unconditional TF trace (text AND voice "
+                        "dropped, bos_before_voice only) and the guided trace "
+                        "l_uncond + cfg*(l_cond - l_uncond) per combo, with per-branch "
+                        "summaries; off (default) preserves the conditional-only audit exactly")
     p.add_argument("--eos-weight", type=float, default=0.1)
     p.add_argument("--fbm", type=int, default=4,
                    help="flow batch multiplier inside native_loss3; 4 matches split_loss_eval eval")
@@ -1080,6 +1390,8 @@ def _preflight(parser: argparse.ArgumentParser, a):
 
     if not (math.isfinite(a.eos_threshold)):
         fail("--eos-threshold must be a finite number")
+    if a.guided_cfg is not None and not math.isfinite(a.guided_cfg):
+        fail("--guided-cfg must be a finite number when given")
     if not (math.isfinite(a.margin) and a.margin >= 0):
         fail("--margin must be a finite number >= 0")
     if a.fbm < 1:
@@ -1138,7 +1450,8 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
     if sle is None or not hasattr(sle, "evaluate_rows") or not hasattr(sle, "_weights_of"):
         raise SystemExit("split_loss_eval.py (sibling) is required by the GPU path but was not loadable")
 
-    fingerprint_config = {
+    guided_cfg = getattr(a, "guided_cfg", None)
+    fingerprint_config = config_with_guided_cfg({
         "schema": SCHEMA, "weights": a.weights,
         "parent_checkpoint_sha256": file_sha256(a.parent),
         "child_checkpoint_sha256": file_sha256(a.child),
@@ -1148,7 +1461,7 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
         "max_seconds": a.max_seconds, "prompt_seconds": a.prompt_seconds,
         "wav_seed": a.wav_seed, "parent_condition": a.parent_condition,
         "child_condition": a.child_condition,
-    }
+    }, guided_cfg)
     fp = config_fingerprint(fingerprint_config)
 
     resumed, torn = load_combo_records_jsonl(sidecar_path)
@@ -1236,15 +1549,20 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
                                    "lang_id": int(pk["lang_ids"][0])}
             return pack_cache[key]
 
-        def eos_trace_for_batch(batch, n_frames):
-            """Conditional EOS logits (incl. terminal step) on the collated
-            batch, reusing objective3._backbone_z/_eos_loss plumbing exactly
-            as native_loss3:112-133 builds z.  No loss is recomputed here."""
+        def eos_trace_for_batch(batch, n_frames, *, conditioned=True):
+            """EOS logits (incl. terminal step) on the collated batch, reusing
+            objective3._backbone_z/_eos_loss plumbing exactly as
+            native_loss3:112-133 builds z.  No loss is recomputed here.
+            ``conditioned=False`` is the serving unconditional construction:
+            keep_text and keep_voice both False, so ``assemble`` (train.py:
+            204-228) leaves only the ``bos_before_voice`` prefix token -- text
+            AND voice dropped, as in serving's ``[bos_before_voice]`` row."""
             fl = model.flow_lm
             normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
             B, T_audio, _ = normalized.shape
             text_emb = enc(batch["pack"])
-            keep = torch.ones(B, dtype=torch.bool)
+            keep = (torch.ones(B, dtype=torch.bool) if conditioned
+                    else torch.zeros(B, dtype=torch.bool))
             x, prefix = T.assemble(fl, normalized, text_emb, batch["pack"]["lengths"],
                                    batch["voice"], batch["voice_frames"], keep, keep)
             z = O._backbone_z(fl, x, prefix, T_audio)
@@ -1271,7 +1589,18 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
                                       fbm=a.fbm, eos_weight=a.eos_weight)
                 if m.get("dropped_text") or m.get("dropped_voice"):
                     raise RuntimeError("dropout counters non-zero at dropout=0; loss path changed under us")
-                stash.append(eos_trace_for_batch(batch, n_frames))
+                trace_cond = eos_trace_for_batch(batch, n_frames, conditioned=True)
+                if guided_cfg is None:
+                    stash.append({"cond": trace_cond, "uncond": None, "guided": None})
+                else:
+                    # Same collated batch, serving-unconditional construction;
+                    # blend with the pure logit blend (algebraically the
+                    # serving z-blend through the affine out_eos head).  Runs
+                    # after native_loss3 returned, so the seeded flow-loss
+                    # draws above are unaffected.
+                    trace_uncond = eos_trace_for_batch(batch, n_frames, conditioned=False)
+                    stash.append({"cond": trace_cond, "uncond": trace_uncond,
+                                  "guided": blend_guided_trace(trace_cond, trace_uncond, guided_cfg)})
                 return {"flow": m["flow"], "eos": m["eos"],
                         "flow_diag": m.get("flow_diag"), "flow_distill": m.get("flow_distill"),
                         "frames": int(batch["mask"].sum()),
@@ -1285,16 +1614,27 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
             finally:
                 O.rng_restore(state)
                 T.set_flow_rng_state(model, flow_rng)
-            trace = stash[0]
+            traces = stash[0]
+            trace = traces["cond"]
             if len(trace) != n_frames + 1:
                 raise RuntimeError(
                     f"EOS trace length {len(trace)} != n_frames+1={n_frames + 1} for {fn!r} seed {s} "
                     f"{model_label}/{traj}; refusing to summarise a misaligned trace")
-            return {"filename": fn, "seed": s, "model": model_label, "trajectory": traj,
-                    "wav": entry["wav"][traj], "n_frames": n_frames,
-                    "flow_loss": agg["flow"], "eos_loss": agg["eos"],
-                    "flow_diag": agg.get("flow_diag"), "flow_distill": agg.get("flow_distill"),
-                    "eos_trace": trace, "config_fingerprint": fp}
+            rec = {"filename": fn, "seed": s, "model": model_label, "trajectory": traj,
+                   "wav": entry["wav"][traj], "n_frames": n_frames,
+                   "flow_loss": agg["flow"], "eos_loss": agg["eos"],
+                   "flow_diag": agg.get("flow_diag"), "flow_distill": agg.get("flow_distill"),
+                   "eos_trace": trace, "config_fingerprint": fp}
+            if guided_cfg is not None:
+                for name in ("uncond", "guided"):
+                    if len(traces[name]) != n_frames + 1:
+                        raise RuntimeError(
+                            f"{name} EOS trace length {len(traces[name])} != n_frames+1={n_frames + 1} "
+                            f"for {fn!r} seed {s} {model_label}/{traj}; refusing a misaligned trace")
+                rec["eos_trace_uncond"] = traces["uncond"]
+                rec["eos_trace_guided"] = traces["guided"]
+                rec["guided_cfg"] = float(guided_cfg)
+            return rec
 
         new_records = run_pending_combos(
             entries, combo_fn, done=done,
@@ -1309,6 +1649,7 @@ def _run_gpu(a, entries, capped_map, sidecar_path) -> dict:
     records = aggregate_combo_records(entries, all_records, eos_threshold=a.eos_threshold,
                                       margin=a.margin, capped_map=capped_map)
     config = {**fingerprint_config, "config_fingerprint": fp,
+              "guided_cfg": guided_cfg,
               "eos_threshold": a.eos_threshold, "margin": a.margin,
               "device": a.device, "text_dropout": 0.0, "voice_dropout": 0.0,
               "batch_size_per_item": 1, "checkpoint_steps": {k: v.get("step") for k, v in ckpt_info.items()}}

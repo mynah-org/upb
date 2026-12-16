@@ -1185,6 +1185,53 @@ verdict is the per-language calibration cells, not compute. **Place:** F6
 gate beside §17 prompt_pairs panels and §11 paired PER — PER-by-condition
 stays descriptive until a condition reads `NO_LEAKAGE_DETECTED` here.
 
+## 25. `cross_trajectory_audit.py`, `derive_transplant.py`, `activation_patching.py` — E1 seam/causal tools — Experimental (GPU smoke-validated; guided mode smoke pending)
+
+Three tools built for §26/§27 Stage-A locus work. All failures fail closed;
+see each module docstring for the full contract (the docstrings are part of
+the specification and were the Neon-reviewed design surface).
+
+- **`derive_transplant.py`** — builds a derived checkpoint by copying named
+  tensor subsets (`--swap` fnmatch patterns, e.g. `model.flow_lm.transformer.*`,
+  `out_eos.*`, `cpe.*`) from a donor into a base, writing a provenance receipt
+  (`<out>.transplant.json`: per-tensor shapes/hashes). Refuses shape mismatches
+  (this is how `cpe.lang_film.w` — child adds the fr row — stays with the base
+  unless sliced explicitly). Never modifies inputs. GPU-free (CPU, mmap load).
+- **`cross_trajectory_audit.py`** — teacher-forces parent and child checkpoints
+  on {GT, parent-generated, child-generated} trajectories of the same panel
+  items, recording EOS traces + flow losses per (evaluator × trajectory) cell.
+  The discrete reading table (H1/H2/H3/H4) is implemented by
+  `classify_reading`; measured caveat (2026-12-16): on generated trajectories
+  the conditional-logit/threshold criterion saturates (parent "broken" on own
+  trajectories 46/50), so read the continuous paired end-margins, not the
+  labels, there. `--guided-cfg 2.0` additionally records the unconditional
+  trace (text+voice dropped, exactly as serving) and `l_guided =
+  l_uncond + cfg·(l_cond − l_uncond)` (serving blends z; `out_eos` is affine,
+  so logit blending is equivalent — verified in source), with per-branch
+  summaries and capped/uncapped strata via `--child-capped`. Off by default;
+  legacy reports unchanged. GPU loop is SMOKE_UNVERIFIED: release one small
+  entry first and read the sidecar.
+- **`activation_patching.py`** — same-checkpoint counterfactual patching:
+  declared spec JSON (`upb-activation-patch/1`), donor capture `.npz` from
+  `activation_capture.py`, sites `{layer, alpha, frame_range}`, both
+  directions; `PATCHED.json` marker (spec + hashes) written before the
+  evaluator starts, output dir must not pre-exist. Mandatory discipline:
+  α=0 null must reproduce the clean generation bit-exact before any α>0
+  result is read. A site whose live run exceeds the donor frame count refuses
+  the item (no silent truncation) — bound `frame_range` per donor when
+  batching pairs of unequal length.
+
+Verified example (2026-12-16, dgx2, K0L pair `kab_24280028`): α=0 null and
+L23 both directions bit-exact vs clean wavs (`8a387082…`/`16dbc226…`);
+host→mod at L0–L18 attenuated the `zˤ|z` probe score +4.34 → +0.61…+1.77 and
+mod→host created +4.2…+8.4 from clean host −1.88 (n=1 pair, descriptive;
+receipt `reviews/20261215_research/E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md`).
+
+Limits: TF-only audits cannot see free-running exposure bias; patching one
+layer leaves the prefix KV cache untouched (seam/shortening confound — read
+both directions + α dose before claiming a site); transplants carry seam
+risk that only the S1/BB0-style clean-base graft control can bound.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`

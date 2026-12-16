@@ -591,3 +591,226 @@ def test_cli_bad_child_capped_fails_closed(tmp_path):
     bad.write_text(json.dumps({"filename": "a.wav", "hit_max_frames": "yes"}) + "\n")
     argv = cli_argv(tmp_path, child_capped=bad)
     _assert_cli_fails(argv, tmp_path)
+
+
+# --- guided-logit mode (--guided-cfg; pure core, GPU loop SMOKE_UNVERIFIED) ---
+
+UNCOND3 = [-6.0, -5.0, -4.0]     # n_frames=2, unconditioned trace never crosses
+
+
+def guided_combo_rec(entry, model, traj, cond_trace, uncond_trace, cfg=2.0):
+    rec = combo_rec(entry, model, traj, cond_trace)
+    rec["eos_trace_uncond"] = list(uncond_trace)
+    rec["eos_trace_guided"] = cta.blend_guided_trace(cond_trace, uncond_trace, cfg)
+    rec["guided_cfg"] = cfg
+    return rec
+
+
+def all_guided_combos(entry, cond_trace=CLEAN3, uncond_trace=UNCOND3, cfg=2.0):
+    return [guided_combo_rec(entry, m, t, cond_trace, uncond_trace, cfg)
+            for m in cta.MODELS for t in cta.TRAJECTORIES]
+
+
+def test_blend_guided_trace_values_and_mutations():
+    guided = cta.blend_guided_trace(CLEAN3, UNCOND3, 2.0)
+    # l_uncond + 2*(l_cond - l_uncond), elementwise
+    assert guided == [-4.0, -3.0, 5.0]
+    # Sign/scale: cond above uncond at the end -> cfg=2 extrapolates ABOVE cond
+    # there (serving z-blend direction); a sign-flipped blend would land at -8.5.
+    assert guided[-1] > CLEAN3[-1] > UNCOND3[-1]
+    # Mutation: swapping cond/uncond must change the guided trace.
+    swapped = cta.blend_guided_trace(UNCOND3, CLEAN3, 2.0)
+    assert swapped == [-7.0, -6.0, -8.5]
+    assert swapped != guided
+    # cfg=0 is exactly the unconditional trace; cfg=1 is the conditional one.
+    assert cta.blend_guided_trace(CLEAN3, UNCOND3, 0.0) == UNCOND3
+    assert cta.blend_guided_trace(CLEAN3, UNCOND3, 1.0) == pytest.approx(CLEAN3)
+
+
+def test_blend_guided_trace_validation():
+    with pytest.raises(ValueError, match="length"):
+        cta.blend_guided_trace(CLEAN3, UNCOND3[:2], 2.0)
+    with pytest.raises(ValueError, match="non-empty"):
+        cta.blend_guided_trace([], [], 2.0)
+    with pytest.raises(ValueError, match="guided_cfg"):
+        cta.blend_guided_trace(CLEAN3, UNCOND3, float("inf"))
+    with pytest.raises(ValueError, match="guided_cfg"):
+        cta.blend_guided_trace(CLEAN3, UNCOND3, float("nan"))
+    with pytest.raises(ValueError, match="guided_cfg"):
+        cta.blend_guided_trace(CLEAN3, UNCOND3, True)
+    with pytest.raises(ValueError, match="finite"):
+        cta.blend_guided_trace(CLEAN3, [-6.0, float("nan"), -4.0], 2.0)
+
+
+def test_branch_eos_summaries_per_branch():
+    b = cta.branch_eos_summaries(CLEAN3, UNCOND3, 2.0, n_frames=2)
+    assert b["guided_cfg"] == 2.0
+    assert b["cond"]["clean"] is True and b["cond"]["end_margin"] == 1.5
+    assert b["cond"]["first_crossing_frame"] == 2
+    assert b["uncond"]["broken"] is True and b["uncond"]["logit_at_end"] == -4.0
+    assert b["uncond"]["end_margin"] == -3.0 and b["uncond"]["first_crossing_frame"] is None
+    assert b["guided"]["clean"] is True and b["guided"]["logit_at_end"] == 5.0
+    assert b["guided"]["end_margin"] == 6.0 and b["guided"]["first_crossing_frame"] == 2
+    # the serving threshold applies to the guided branch exactly as to cond
+    b2 = cta.branch_eos_summaries(CLEAN3, UNCOND3, 2.0, n_frames=2, eos_threshold=6.0)
+    assert b2["guided"]["broken"] is True and b2["guided"]["end_margin"] == -1.0
+    with pytest.raises(ValueError, match="n_frames"):
+        cta.branch_eos_summaries(CLEAN3, UNCOND3, 2.0, n_frames=3)
+
+
+def test_guided_combo_record_validation_and_tamper_refusals(tmp_path):
+    entry = make_entry(tmp_path)
+    rec = guided_combo_rec(entry, "parent", "GT", CLEAN3, UNCOND3, cfg=2.0)
+    out = cta.validate_combo_record(rec)
+    assert out["eos_trace_uncond"] == UNCOND3 and out["guided_cfg"] == 2.0
+    assert out["eos_trace_guided"] == [-4.0, -3.0, 5.0]
+    # unguided records keep their exact legacy shape (no guided keys appear)
+    plain = cta.validate_combo_record(combo_rec(entry, "parent", "GT", CLEAN3))
+    assert not any(k in plain for k in ("eos_trace_uncond", "eos_trace_guided", "guided_cfg"))
+    # tampered guided logit fails closed
+    bad = dict(rec); bad["eos_trace_guided"] = [-4.0, -3.0, 6.0]
+    with pytest.raises(ValueError, match="does not match"):
+        cta.validate_combo_record(bad)
+    # mutation: guided trace built with cond/uncond swapped fails closed
+    bad2 = dict(rec); bad2["eos_trace_guided"] = cta.blend_guided_trace(UNCOND3, CLEAN3, 2.0)
+    with pytest.raises(ValueError, match="does not match"):
+        cta.validate_combo_record(bad2)
+    # guided fields are all-or-none
+    bad3 = dict(rec); del bad3["eos_trace_uncond"]
+    with pytest.raises(ValueError, match="all-or-none"):
+        cta.validate_combo_record(bad3)
+    # wrong-length unconditioned trace fails closed
+    bad4 = dict(rec); bad4["eos_trace_uncond"] = UNCOND3[:2]
+    with pytest.raises(ValueError, match="eos_trace_uncond.*length"):
+        cta.validate_combo_record(bad4)
+    bad5 = dict(rec); bad5["guided_cfg"] = float("inf")
+    with pytest.raises(ValueError, match="guided_cfg"):
+        cta.validate_combo_record(bad5)
+
+
+def test_aggregate_guided_cells_and_branch_summaries(tmp_path):
+    entry = make_entry(tmp_path)
+    records = cta.aggregate_combo_records([entry], all_guided_combos(entry))
+    cell = records[0]["combos"]["parent"]["GT"]
+    assert cell["guided_cfg"] == 2.0
+    assert cell["eos_trace_uncond"] == UNCOND3 and cell["eos_trace_guided"] == [-4.0, -3.0, 5.0]
+    assert cell["eos_summary"]["logit_at_end"] == 0.5            # cond, as before
+    branches = cell["branch_eos_summaries"]
+    assert branches["cond"] == cell["eos_summary"]
+    assert branches["guided"]["end_margin"] == 6.0 and branches["guided"]["first_crossing_frame"] == 2
+    assert branches["uncond"]["first_crossing_frame"] is None and branches["uncond"]["broken"] is True
+    # the conditional reading label is unchanged by guided fields
+    assert records[0]["reading"]["label"] == "CLEAN"
+    assert records[0]["broken"] == {"parent": {"GT": False, "parent": False, "child": False},
+                                     "child": {"GT": False, "parent": False, "child": False}}
+
+
+def test_aggregate_guided_mixed_refusals(tmp_path):
+    entry = make_entry(tmp_path)
+    recs = all_guided_combos(entry)
+    mixed = [dict(r) for r in recs]
+    for k in ("eos_trace_uncond", "eos_trace_guided", "guided_cfg"):
+        del mixed[0][k]
+    with pytest.raises(ValueError, match="only some combo records"):
+        cta.aggregate_combo_records([entry], mixed)
+    mixed_cfg = [dict(r) for r in recs]
+    mixed_cfg[0] = guided_combo_rec(entry, "parent", "GT", CLEAN3, UNCOND3, cfg=3.0)
+    with pytest.raises(ValueError, match="multiple guided_cfg"):
+        cta.aggregate_combo_records([entry], mixed_cfg)
+
+
+def test_summarize_records_guided_capped_strata(tmp_path):
+    rows = []
+    for fn, lang in (("a.wav", "fr"), ("b.wav", "en")):
+        gt = tmp_path / f"gt_{fn}"; gt.write_bytes(b"g")
+        pr = tmp_path / f"pr_{fn}"; pr.write_bytes(b"p")
+        rows.append({"filename": fn, "language": lang, "ipa": "i", "audio": str(gt), "prompt_audio": str(pr)})
+    pdir = make_gen_dir(tmp_path, "pgen", [("c", "a.wav", 11), ("c", "b.wav", 11)])
+    cdir = make_gen_dir(tmp_path, "cgen", [("c", "a.wav", 11), ("c", "b.wav", 11)])
+    entries = cta.build_trajectory_manifest(rows, pdir, cdir)
+    recs = []
+    for e in entries:
+        if e["filename"] == "a.wav":
+            # cond clean, guided clean (cfg=2 lifts the end logit to 5.0)
+            recs.extend(all_guided_combos(e, CLEAN3, UNCOND3, cfg=2.0))
+        else:
+            # cond broken at end; guided end = -4 + 2*(-3 - -4) = -2 still broken
+            recs.extend(all_guided_combos(e, BROKEN3, UNCOND3, cfg=2.0))
+    records = cta.aggregate_combo_records(
+        entries, recs, capped_map={("a.wav", 11): True, ("b.wav", 11): False})
+    summary = cta.summarize_records(records)
+    strata = summary["by_child_capped"]
+    assert strata["capped"]["total"] == 1 and strata["capped"]["guided_n"] == 1
+    assert strata["capped"]["by_label"]["INCONSISTENT_WITH_TF"] == 1
+    assert strata["capped"]["guided_broken_counts"]["child"]["child"] == 0
+    assert strata["uncapped"]["total"] == 1 and strata["uncapped"]["guided_n"] == 1
+    assert strata["uncapped"]["by_label"]["H1_H2_AND_H4"] == 1  # cond broken on GT and on Y_c
+    assert strata["uncapped"]["broken_counts"]["child"]["GT"] == 1
+    assert strata["uncapped"]["guided_broken_counts"]["child"]["GT"] == 1
+    assert strata["uncapped"]["guided_broken_counts"]["parent"]["child"] == 1
+    assert strata["unknown"]["total"] == 0 and strata["unknown"]["guided_n"] == 0
+    assert strata["unknown"]["guided_broken_counts"] is None
+
+
+def test_summarize_records_unguided_has_no_strata_key(tmp_path):
+    entry = make_entry(tmp_path)
+    records = cta.aggregate_combo_records([entry], all_combos(entry))
+    assert cta.summarize_capped_strata(records) is None
+    assert "by_child_capped" not in cta.summarize_records(records)
+
+
+def test_capped_strata_unknown_when_no_cap_evidence(tmp_path):
+    entry = make_entry(tmp_path)
+    records = cta.aggregate_combo_records([entry], all_guided_combos(entry))
+    strata = cta.summarize_capped_strata(records)
+    assert strata["unknown"]["total"] == 1 and strata["unknown"]["guided_n"] == 1
+    assert strata["capped"]["total"] == 0 and strata["uncapped"]["total"] == 0
+
+
+def test_config_with_guided_cfg_fingerprint():
+    base = {"weights": "ema", "fbm": 4}
+    off = cta.config_with_guided_cfg(base, None)
+    assert off == base and "guided_cfg" not in off
+    assert cta.config_fingerprint(off) == cta.config_fingerprint(base)  # legacy fp preserved
+    on = cta.config_with_guided_cfg(base, 2.0)
+    assert on["guided_cfg"] == 2.0
+    assert cta.config_fingerprint(on) != cta.config_fingerprint(base)
+    assert cta.config_fingerprint(cta.config_with_guided_cfg(base, 2.0)) == cta.config_fingerprint(on)
+    assert cta.config_fingerprint(cta.config_with_guided_cfg(base, 0.0)) != cta.config_fingerprint(base)
+    with pytest.raises(ValueError, match="guided_cfg"):
+        cta.config_with_guided_cfg(base, float("nan"))
+
+
+def test_sidecar_guided_roundtrip(tmp_path):
+    entry = make_entry(tmp_path)
+    sidecar = tmp_path / "out.items.jsonl"
+    recs = all_guided_combos(entry)[:2]
+    for r in recs:
+        cta.append_combo_record(sidecar, r)
+    loaded, torn = cta.load_combo_records_jsonl(sidecar)
+    assert torn is False and loaded == recs
+
+
+def test_help_shows_guided_cfg_flag():
+    proc = subprocess.run([sys.executable, "experiments/prosody/cross_trajectory_audit.py", "--help"],
+                          cwd=REPO, capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0, proc.stderr
+    assert "--guided-cfg" in proc.stdout
+
+
+def test_cli_guided_cfg_default_off_and_parsed(tmp_path):
+    argv = cli_argv(tmp_path)
+    assert cta.build_parser().parse_args(argv).guided_cfg is None
+    parsed = cta.build_parser().parse_args(argv + ["--guided-cfg", "2.0"])
+    assert parsed.guided_cfg == 2.0
+
+
+@pytest.mark.parametrize("value", ["inf", "-inf", "nan"])
+def test_cli_guided_cfg_nonfinite_fails_closed(tmp_path, value):
+    argv = cli_argv(tmp_path) + ["--guided-cfg", value]
+    _assert_cli_fails(argv, tmp_path)
+
+
+def test_cli_guided_cfg_bad_value_fails_closed(tmp_path):
+    argv = cli_argv(tmp_path) + ["--guided-cfg", "bogus"]
+    _assert_cli_fails(argv, tmp_path)

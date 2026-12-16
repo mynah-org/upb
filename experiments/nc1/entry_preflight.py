@@ -22,7 +22,13 @@ violated in production (each guarded here has a regression test):
 - GEN<->SCORE correspondence: every SCORE ``depends`` target exists and its
   ``ARM@GENPATH`` argument equals the generation entry's output directory;
 - panel manifests (when resolvable) must have unique ``filename`` values
-  (the evaluator keys wav paths by filename).
+  (the evaluator keys wav paths by filename);
+- command/result_file strings must survive the worker's ``str.format(**ctx)``
+  interpolation: only the ctx field names the worker provides
+  (root/evac/coord/runtime/run_dir/python/pocket/training/metadata/host) may
+  appear unescaped — a literal ``{...}`` dict in an inline ``python3 -c``
+  otherwise dies as WORKER_EXCEPTION before anything runs (2026-12-16 D1
+  incident; literal braces must be doubled).
 
 Pure stdlib. ``preflight(entries, queue_entries=(), home="~")`` returns
 ``{"ok": bool, "errors": [...], "warnings": [...], "checked": n}``; the CLI
@@ -254,6 +260,28 @@ def preflight(entries, queue_entries=(), home="~"):
         if eid in seen_ids or eid in {str(q.get("id")) for q in queue if isinstance(q, dict)}:
             errors.append({"id": eid, "check": "id_unique", "detail": "duplicate entry id in batch or queue"})
         seen_ids.add(eid)
+
+        # Worker interpolation dry-run: queue_worker does value.format(**ctx)
+        # over the whole entry; unknown fields or unbalanced braces fail there
+        # as WORKER_EXCEPTION with an empty run dir. Catch them here.
+        import string as _string
+        _ctx_fields = {"root", "evac", "coord", "runtime", "run_dir", "python",
+                       "pocket", "training", "metadata", "host"}
+        for _field_name, _text in (("command", e.get("command") or ""),
+                                   ("result_file", e.get("result_file") or "")):
+            if not isinstance(_text, str) or not _text:
+                continue
+            try:
+                _parsed = list(_string.Formatter().parse(_text))
+            except ValueError as _ex:
+                errors.append({"id": eid, "check": "format_braces",
+                               "detail": f"{_field_name}: unbalanced braces ({_ex}); double literal braces for the worker format pass"})
+                continue
+            _used = {fn.split(".")[0].split("[")[0] for _, fn, _, _ in _parsed if fn}
+            _unknown = sorted(_used - _ctx_fields)
+            if _unknown:
+                errors.append({"id": eid, "check": "format_braces",
+                               "detail": f"{_field_name}: format fields {sorted(_used)} not in worker ctx {_ctx_fields}; unknown { _unknown} — escape literal braces as {{{{...}}}}"})
 
         env, tok = _env_prefix(_tokens(e.get("command", "")))
         seeds = _seed_values(tok)

@@ -152,3 +152,20 @@ def test_cli_exit_codes(tmp_path):
     bad.write_text(json.dumps([e]))
     assert pf.main([str(good), "--home", str(tmp_path)]) == 0
     assert pf.main([str(bad), "--home", str(tmp_path)]) == 1
+
+
+def test_unescaped_result_writer_braces_fail(tmp_path):
+    # 2026-12-16 D1 incident: a literal {"status": ...} dict in the inline
+    # results writer is parsed by the worker's .format(**ctx) and dies as
+    # WORKER_EXCEPTION before the command runs; doubled braces are required.
+    e = gen_entry(tmp_path)
+    e["command"] += """; python3 -c 'import json,sys; json.dump({"status":"COMPLETE"},open(sys.argv[1],"w"))' {run_dir}/results.json"""
+    rep = pf.preflight([e], home=str(tmp_path))
+    assert errs(rep, "format_braces") and not rep["ok"]
+
+
+def test_doubled_braces_and_run_dir_pass(tmp_path):
+    e = gen_entry(tmp_path)
+    e["command"] += """; python3 -c 'import json,sys; json.dump({{"status":"COMPLETE"}},open(sys.argv[1],"w"))' {run_dir}/results.json"""
+    rep = pf.preflight([e], home=str(tmp_path))
+    assert not errs(rep, "format_braces") and rep["ok"], rep["errors"]

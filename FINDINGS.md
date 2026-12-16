@@ -310,7 +310,10 @@ conditional TF criterion uncalibrated on generated trajectories), but continuous
 paired end-margins show the child conditional EOS logit shifted down even on
 identical GT acoustics (mean −0.26, 36/50 lower; −0.75 on parent trajectories)
 with child acoustics not off-manifold for the parent (flow 0.1465 vs 0.1592).
-Backbone grafts (BB0/BB1/BB2) queued as the next discriminant.
+Backbone grafts then READ OUT as a clean double dissociation (BB1 rescue
+10→1 caps, BB2 transfer 2→12 caps, PER clean both ways; BB0 seam control
+pending at writing) — locus = transformer backbone
+(`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §6).
 FALSIFIERS: reverse transplant (W2 + child head) does not transfer cap
 polarity; Δb rescue vanishes under the CTRL@2k seam control reading; the
 cross-trajectory audit shows ℓ_c clean on GT/parent trajectories and
