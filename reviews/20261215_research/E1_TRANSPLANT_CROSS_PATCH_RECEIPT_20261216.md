@@ -279,6 +279,17 @@ only (p rejected on permutation null, k on unseen-word); identity_calib
 rejects all at BA gate. Provisional, no joint/F5 cell yet (§5 of panels
 report; docs §26).
 
+## 12. Addendum: seed-23 replication FAILED — rescue is seed-11 specific
+
+ANCHORXL2K seed-23 (dgx2, parent path FROM-PEER hash-identical, R1 after a
+parent-path failure): PV500 caps **13 vs W2 2** and vs seed-11 XL2K 13 vs 1
+(11 worse/0 better, p=0.000977); PV2000 caps 12 vs W2 2; ΔPER ns everywhere.
+Per the preregistered replication rule this is FAILURE (≥8): the λ=0.03
+cap rescue does not replicate across seed. Downgrades §11: §28 ANCHOR-EOS
+is a seed-11 result; no operating-point or recipe claim survives. Guided
+XL2K@500 (dgx): GT guided end-margin mean +0.089/median −0.028 (cond −0.011)
+— gate (iv) holds at seed 11 in all branches; irrelevant to the seed failure.
+
 ## Not verified
 
 Encoder seam control; MP3 truncation effect on

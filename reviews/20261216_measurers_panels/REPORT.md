@@ -521,3 +521,13 @@ So today: one contrast-validated marking cell (t, STIT route), **no joint
 speaker-disjoint cell at the F8 gate for any consonant**, and no codec (F5)
 tier. Next: held-out panel + p/k span refinement; vowel length stays deferred
 (no speaker-labelled pool).
+
+**Held-out readout (2026-12-16, utterance-disjoint; speaker-disjoint proved
+impossible — the panel covers 5016/5233 candidate rows' speakers, i.e. ~all
+MLS-it readers).** 252 unseen utterances (65 speakers, speakers seen in
+panel), frozen panel thresholds applied: t AUC **0.887** (263 gem/442 single,
+BA 0.809 — close to panel 0.880/BA-at-threshold, no collapse),
+p AUC 0.830 (37/82, BA 0.769), k AUC 0.809 (94/85, BA 0.726). The interval
+feature generalises across utterances at panel level; the p/k rejections and
+t's BA-gate failure stand. A speaker-disjoint test needs a second corpus
+(FLEURS-it has no word timings — extractor adaptation required).

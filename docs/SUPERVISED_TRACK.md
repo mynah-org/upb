@@ -1773,8 +1773,11 @@ FIRST; trainer implementation with pure tests + independent source review
   evals) on dgx2, plus the guided-logit audit of XL2K@500 on dgx. Replication
   success = PV500 caps ≤3 vs W2 ≤2±multi-seed variation with FR/PV guards
   clean; failure = caps back at B3 level (≥8) → §28 rescue is seed-specific,
-  no operating-point claim. No B3-seed23 control exists (skipped by design in
-  B1–B3); comparison is vs W2 caps and the seed-11 anchored arm.
+  no operating-point claim. **READ OUT 2026-12-16: FAILURE — seed-23 PV500
+  caps 13 vs W2 2 (11 worse/0 better vs seed-11 XL2K, p=0.000977), PV2000
+  caps 12; PER clean both.** The λ=0.03 rescue does not replicate across
+  seed; §28 stands as a seed-11 result only. No B3-seed23 control exists
+  (skipped by design in B1–B3); comparison is vs W2 caps and the seed-11 arm.
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch

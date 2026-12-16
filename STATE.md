@@ -216,7 +216,8 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   λ=0.0012 (10 vs 10), guards clean** — dose-response completed: λ=0.01→4 caps,
   **λ=0.03→1 cap (gate i PASS)**, production XL2K gates (ii)(iii)(iv) PASS
   (receipt §10–11). §28 validated as research arm at the 500-step operating
-  point; PV2000 caps 5 (=CTRL) bound longer horizons. Nasalisation codec tiers QUOTABLE ×3;
+  point; PV2000 caps 5 (=CTRL) bound longer horizons. **Seed-23 replication
+  FAILED (caps 13) — rescue is seed-11 specific (receipt §12).** Nasalisation codec tiers QUOTABLE ×3;
   speaker-leakage verdicts donor/unseen NO_LEAKAGE, parent MIXED.
 - **Blockers:** none global. §28 arm awaits smoke read; quotable Lead-B claims
   still need patching integrity (non-target PER) measurement.

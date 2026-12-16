@@ -317,7 +317,9 @@ Backbone grafts then READ OUT as a clean double dissociation (BB1 rescue
 parent-anchored EOS-logit matching (λ=0.03, trainer revision 7) then rescued
 PV500 caps in the matched arm (1 vs B3 10, p=0.0156; FR/PV2000 guards clean;
 TF GT drift −67% MSE) — receipt §10–11.** Dose-response: λ 0.0012→caps 10,
-0.01→4, 0.03→1. Research arm only; no serving/promotion change.
+0.01→4, 0.03→1. Research arm only; no serving/promotion change. **Seed-23 replication FAILED
+(2026-12-16, receipt §12): caps 13 vs seed-11 1 (p=0.000977) — the rescue is
+seed-11 specific; no operating-point claim.**
 FALSIFIERS: reverse transplant (W2 + child head) does not transfer cap
 polarity; Δb rescue vanishes under the CTRL@2k seam control reading; the
 cross-trajectory audit shows ℓ_c clean on GT/parent trajectories and
