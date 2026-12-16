@@ -39,8 +39,10 @@ def main(argv=None) -> int:
     else:
         import importlib.util
         here = os.path.dirname(os.path.abspath(__file__))
-        spec = importlib.util.spec_from_file_location(
-            "entry_preflight", os.path.join(here, "entry_preflight.py"))
+        cand = os.path.join(here, "entry_preflight.py")
+        if not os.path.exists(cand):  # audit-dir copy: fall back to the deployed tree
+            cand = os.path.expanduser("~/upb/experiments/nc1/entry_preflight.py")
+        spec = importlib.util.spec_from_file_location("entry_preflight", cand)
         pf = importlib.util.module_from_spec(spec); spec.loader.exec_module(pf)
         report = pf.preflight(entries, queue, home=os.path.expanduser("~"))
         for w in report["warnings"]:
