@@ -1,0 +1,1560 @@
+#!/usr/bin/env python3
+"""Activation PATCHING runner (smoke-labelled): counterfactual donor-activation substitution.
+
+Problem (section 27 D3, second stage): ``activation_capture.py`` is validated and records, per
+matched host/mod pair and checkpoint, backbone-internal activations in per-pair ``.npz`` files
+(``<layer>@t<tt>__host|mod``, ``tokens_hash``). Capture is observational: ``activation_analysis.py``
+measures geometry over those matrices, but geometry cannot say whether the information at a site is
+causally used downstream. This runner is the causal second stage, following the safety pattern of
+``experiments/r9/next/intervene.py``: a declared spec, a marker written BEFORE generation, the
+pinned evaluator executed unchanged, and its output renamed to a non-standard schema so no standard
+consumer can mistake a patched run for a standard readout.
+
+Design decision -- donor-npz-first (single-purpose tool)
+--------------------------------------------------------
+Patching consumes EXISTING capture ``.npz`` files produced by ``activation_capture.py`` runs. It
+never captures on the fly: capturing a donor panel inside the patching runner would fuse two tools
+(one observational, one interventional) into a single unverifiable path and would blur which
+checkpoint/seed produced the donor. The spec therefore declares ``donor_captures``: one existing
+pair-capture ``.npz`` per selected pair. Capture first (one checkpoint, or parent and child in two
+runs), then patch. A donor file that is missing, unreadable, token-misaligned or lacks a required
+site is refused before anything is written.
+
+What patching does (first use: SAME checkpoint)
+-----------------------------------------------
+The live generation is the TARGET condition row (``direction.target``, host or mod). At each
+declared site the donor activation from the DONOR condition of the same pair (``direction.donor``,
+the other side) is blended into the live activation::
+
+    output = (1 - alpha) * original + alpha * donor        alpha in [0, 1]
+
+So ``{"target": "mod", "donor": "host"}`` patches host activations into the mod run ("is the host
+activation at this site sufficient to restore host-like downstream behaviour on the mod text?") and
+the reverse direction asks the complementary necessity question. Sites sit at the same transformer
+layer outputs the capture runner hooks (``flow_lm.transformer.layers.<N>``, pre-flow ``@t0.00``):
+forward hooks on the resolved block modules blend the donor row into the conditional row's newest
+position (``[0, -1]``) -- exactly the row capture stacking extracts per AR step (``out[0, -1]``).
+The donor frame index is the AR step index: frame ``f`` of the donor matrix (row ``f`` of the
+captured ``(frames, dim)`` matrix) patches step ``f`` of the live run. ``frame_range`` selects the
+steps to patch (``[start, end)``; ``end = null`` or a null/absent range means open-ended).
+
+Length discipline (never silent truncation)
+-------------------------------------------
+* An explicit ``frame_range`` end beyond the donor frame count refuses the item BEFORE its
+  generation steps (recorded in ``patch_failures.jsonl``, then the run fails closed).
+* An open-ended range patches every live step; a live step that reaches past the last donor frame
+  (donor exhausted mid-generation) is a recorded per-item refusal and fails the run closed --
+  patching never quietly stops applying the declared intervention.
+* Steps outside a declared range are unpatched by design (that is the declaration, not truncation).
+  If EOS ends the live run before a declared range ends, the steps that occurred were all patched
+  as declared and the realised counts are recorded per item in ``patch_run.json``.
+* A donor/live dimension mismatch at a site refuses the item the same way (recorded, fail closed).
+
+Cross-checkpoint patching and the seam caveat (section 26.1)
+------------------------------------------------------------
+``donor_checkpoint`` may differ from ``checkpoint`` (parent activations patched into a child, or
+vice versa) purely as a data-provenance declaration: the donor captures must then come from a
+capture run of that other checkpoint. EXPECTED READING: a cross-checkpoint patch failure is
+uninterpretable on its own. Two checkpoints need not share a feature basis/gauge, so a donor row
+can be meaningless in the target's coordinates (a "seam" between models) even when both models
+encode the same information. Per section 26.1, a cross-checkpoint result needs S1-style seam
+controls before any causal reading: the same-checkpoint patch of the same site/direction (the
+seam-free control), the ``alpha = 0`` null patch (must reproduce the unpatched run), and ideally a
+self-patch (donor = target condition, same checkpoint) which must be a no-op. Without those
+controls, "the patch did not transfer" cannot distinguish "the site does not carry it causally"
+from "the two bases do not align at the seam".
+
+Reading rules for same-checkpoint-first use
+-------------------------------------------
+1. Run the null spec (every ``alpha = 0``) and confirm bit-parity against a clean unpatched run
+   before reading any ``alpha > 0`` result (the ``intervene.py`` null-parity discipline; the
+   evaluator's internal parity probe here only proves the hooks are inert when inactive).
+2. Patch both directions (host->mod and mod->host) at the same site: sufficiency in one direction
+   and necessity in the other are different claims.
+3. Sweep ``alpha`` (0, partial, 1) rather than reading a single blend as on/off.
+4. A patched effect at one site localises information TO THAT SITE for this checkpoint/panel; it
+   does not prove the backbone "uses" a named linguistic feature, and a null patch does not prove
+   the site carries nothing (the donor row is one recorded trajectory, not the site's full code).
+
+Safety pattern (mirrors ``intervene.py``)
+-----------------------------------------
+* Declared spec JSON, schema ``upb-activation-patch/1``, validated before any write (unknown keys
+  refused; nothing ignored silently). See "Specification" below.
+* The output directory must not already exist; once created, the marker ``PATCHED.json`` (spec +
+  spec sha256 + donor capture paths/hashes) is written BEFORE the evaluator starts, so a run killed
+  half-way is still recognisable.
+* The pinned evaluator (``scripts/eval_upb_native.py``) is loaded as a module and only its
+  ``generate`` is replaced, exactly as in ``cfg_tomography.make_generate_diag`` /
+  ``activation_capture.make_generate_capture``. The evaluator's own contract checks still run; the
+  parity probe (``cfg=2.0``, ``max_frames<=60``) always runs coupled with hooks inert and no
+  recording. Real rows arrive with the sentinel ``cfg`` ``PATCH_CFG_SENTINEL`` (9201).
+* When the evaluator finishes (or crashes), its ``results.json`` is quarantined to
+  ``evaluator_output.unlabelled.json`` (wrapped under another schema, as in ``intervene.py``) and
+  the result is re-emitted as ``results.patched.json`` with schema ``upb-activation-patched/1``
+  embedding the spec. No plain ``results.json`` remains in the evaluator output directory (asserted).
+  ``standard_readout_guard(dir)`` in this module raises on patched (and intervened) directories,
+  mirroring/augmenting ``intervene.standard_readout_guard``. Residual window, stated as in
+  ``intervene.py``: a process KILLED between the evaluator's ``results.json`` write and the rename
+  leaves a standard-looking file next to the marker -- patched runs therefore live outside trees
+  that standard consumers read, and ``patch_run.json`` (status COMPLETE) is what a queue checks.
+* Only target-condition rows are generated live (the filtered panel holds target rows only);
+  donor activations come from the declared captures, never from a live donor generation in this run.
+
+Specification (JSON, schema ``upb-activation-patch/1``)
+--------------------------------------------------------
+  name              free label
+  checkpoint        target checkpoint path the live run uses (declared; the CLI ``--checkpoint``,
+                    if given, must AGREE with it -- the spec is the authority, CLI does not override).
+                    Relative spec paths (checkpoint, donor_checkpoint, donor_captures) resolve
+                    against the spec file's directory; absolute paths are recommended
+  donor_checkpoint  checkpoint the donor captures were made with (optional; defaults to
+                    ``checkpoint`` -- the same-checkpoint case). Recorded, never silently assumed.
+  donor_captures    {pair_base: path-to-existing-pair-capture-.npz} -- exactly the selected pairs
+                    (coverage is validated fail-closed). Paths are resolved relative to the spec
+                    file's directory when relative. Pair captures only: single-row ``__single``
+                    captures have no host/mod donor condition and are refused by the key check.
+  direction         {"target": "host"|"mod", "donor": "host"|"mod"} with target != donor, or the
+                    shorthand string "<donor>-><target>" (e.g. "host->mod" patches host into mod)
+  sites             non-empty list of {"layer": <fnmatch pattern over discovered
+                    transformer.layers.<N> block modules>, "frame_range": [start, end|null] | null
+                    (optional, default null = every frame), "alpha": number in [0, 1]}.
+                    One site per layer pattern; alpha 0 everywhere is the null spec (``is_null``).
+  note              optional free text
+
+Donor npz schema consumed (``activation_capture.py`` output): ``{<layer>@t0.00__host |
+<layer>@t0.00__mod: float32 (frames, dim), tokens_hash}``. For each selected pair the donor
+``tokens_hash`` must equal ``pair_tokens_hash(host_row, mod_row)`` over the panel pair (fail
+closed), and for each site (after runtime resolution of the pattern to block modules) the exact
+key ``<resolved.layer>@t0.00__<donor>`` must exist with a finite 2-D matrix.
+
+Limits / unverified until the worker smoke
+------------------------------------------
+* GPU PATH IS SMOKE-VALIDATED ONLY. This file was developed and pure-tested on the development
+  machine; no GPU/worker execution has run it. The coordinator runs ONE smoke entry first and
+  reads its output files (exit code 0 is not a pass).
+* Unverified in the deployed ``pocket_tts``: that blocks are named ``transformer.layers.<N>`` and
+  reachable via ``flow_lm.named_modules()``; that a block's forward output is a tensor (or a
+  tuple/list headed by one) of shape ``(rows, positions, dim)`` with the newest position last;
+  that blending ``[0, -1]`` at block ``k`` is actually consumed by blocks ``> k`` in the deployed
+  stateful (cached KV) implementation rather than bypassed by cached state; that the transformer is
+  called exactly once per AR step (the frame-index alignment rests on this and on the capture
+  runner's identical assumption).
+* Frame alignment when host/mod lengths differ: donor captures only contain layers whose host/mod
+  captured frame counts aligned in the CAPTURE run (``activation_capture`` skips misaligned layers),
+  but the live PATCHED run may generate a different number of frames than either capture because
+  patching changes EOS behaviour. The open-ended-range donor-exhaustion refusal above is the guard;
+  whether EOS usually stops inside the donor length is a smoke finding, recorded per item.
+* Only transformer-block sites are patchable here. Pseudo-layers (``encoder_output``, ``z_pre_eos``)
+  and ``flow_net`` internals (flow-time dependent, ``@t<tt>`` grids) are capture-only in this design;
+  a site pattern matching no discovered transformer block refuses at runtime resolution.
+
+usage: activation_patching.py --spec SPEC.json --panel PANEL.jsonl --out-dir DIR
+       --model-dir DIR --pocket-root DIR --phoneme-root DIR
+       [--items ITEMS.json|inline] [--checkpoint CKPT] [--cfg 2.0] [--seed 11]
+       [--evaluator ...] [--cpe-root DIR] [--temp 0.3] [--eos-threshold -1.0]
+       [--eos-countdown 1] [--max-frames 240] [--voice-sec 5.0] [--lang-mode true|null]
+       [--weights raw|ema] [--unknown-language error|null] [--device cuda]
+
+All validation (spec, panel/pair selection, donor coverage, donor file load + tokens_hash +
+site-key preflight, checkpoint/evaluator existence, fresh out-dir) happens BEFORE any write; a
+validation failure exits nonzero with the output directory untouched.
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import hashlib
+import importlib.util
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+try:
+    import numpy as np
+except Exception:  # numpy is optional at import time (activation_capture style)
+    np = None
+
+
+def _load_sibling_by_path(name: str):
+    """Load ``experiments/prosody/<name>.py`` by file path (standalone deployed copy fallback)."""
+    path = Path(__file__).resolve().with_name(f"{name}.py")
+    if not path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location(f"_upb_patching_{name}", path)
+    if spec is None or spec.loader is None:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+try:
+    from experiments.prosody import activation_analysis as _aa
+    from experiments.prosody import activation_capture as _ac
+except Exception:  # standalone deployed copy without the repo package layout: load by path
+    _ac = _load_sibling_by_path("activation_capture")
+    _aa = _load_sibling_by_path("activation_analysis")
+
+_INTERVENE = None
+_INTERVENE_TRIED = False
+
+
+def _intervene_module():
+    """``experiments/r9/next/intervene.py`` loaded by path, lazily (for its quarantine helper)."""
+    global _INTERVENE, _INTERVENE_TRIED
+    if _INTERVENE_TRIED:
+        return _INTERVENE
+    _INTERVENE_TRIED = True
+    path = Path(__file__).resolve().parents[2] / "experiments" / "r9" / "next" / "intervene.py"
+    try:
+        spec = importlib.util.spec_from_file_location("_upb_patching_intervene", path)
+        if spec is None or spec.loader is None:
+            return None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _INTERVENE = mod
+    except Exception:
+        _INTERVENE = None
+    return _INTERVENE
+
+
+SCHEMA = "upb-activation-patch/1"
+RESULT_SCHEMA = "upb-activation-patched/1"
+MARKER_SCHEMA = "upb-activation-patch-marker/1"
+RUN_SCHEMA = "upb-activation-patch-run/1"
+INSTRUMENT_SCHEMA = "upb-activation-patch-instrument/1"
+CONDITIONS = ("host", "mod")
+PATCH_CFG_SENTINEL = 9201.0
+PRE_FLOW_T = 0.0
+MARKER = "PATCHED.json"
+RESULT_NAME = "results.patched.json"
+STANDARD_RESULT_NAME = "results.json"
+RUN_RECORD_NAME = "patch_run.json"
+FAILURES_NAME = "patch_failures.jsonl"
+QUARANTINE = "evaluator_output.unlabelled.json"
+# intervene.py guard names, mirrored so one guard recognises both run kinds (never weaker).
+PATCHED_GUARD_NAMES = (MARKER, RESULT_NAME, QUARANTINE, "INTERVENED.json",
+                       "results.intervened.json", "EOS_DUMP.json", "eos_dump.json")
+SPEC_KEYS = {"schema", "name", "checkpoint", "donor_checkpoint", "donor_captures",
+             "sites", "direction", "note"}
+SITE_KEYS = {"layer", "frame_range", "alpha"}
+TOKENS_HASH_KEYS = ("tokens_hash", "tokens_sha256", "tokens_digest")
+
+FIELD_DESCRIPTIONS = {
+    "specification": "normalised declared patch spec (schema upb-activation-patch/1)",
+    "specification_sha256": "sha256 of the normalised spec JSON (sorted keys)",
+    "direction": "{target, donor} conditions: donor activations patched into the target run",
+    "sites": "declared sites: layer pattern, frame_range [start, end|null]|null, alpha in [0,1]",
+    "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
+    "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
+    "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
+    "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
+    "patch_run.json": "launcher verdict (status COMPLETE|FAILED) a queue entry checks",
+}
+
+
+class SpecError(ValueError):
+    """A patch specification or donor declaration is refused (fail closed)."""
+
+
+class PatchRefusalError(RuntimeError):
+    """A live per-item patch refusal (recorded in patch_failures.jsonl, then re-raised)."""
+
+    def __init__(self, message, *, layer=None, pattern=None, step=None):
+        super().__init__(message)
+        self.layer = layer
+        self.pattern = pattern
+        self.step = step
+
+
+def _require_np() -> None:
+    if np is None:
+        raise ImportError("activation_patching requires numpy for donor capture I/O; "
+                          "the module imports without it but no donor capture can be loaded")
+
+
+def _sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _write_json_atomic(path, obj) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with tmp.open("w", encoding="utf-8") as f:
+            f.write(json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
+# ----------------------------------------------------------------------------- spec layer (pure)
+
+def _nonempty_str(value, label: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise SpecError(f"{label} must be a non-empty string, got {value!r}")
+    return value
+
+
+def _validate_alpha(value) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+        raise SpecError(f"alpha must be a finite number in [0, 1], got {value!r}")
+    a = float(value)
+    if not 0.0 <= a <= 1.0:
+        raise SpecError(f"alpha must be in [0, 1], got {value!r}")
+    return a
+
+
+def _validate_layer_pattern(value, label: str = "site.layer") -> str:
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise SpecError(f"{label} must be a non-empty fnmatch pattern string, got {value!r}")
+    if "@" in value or "__" in value:
+        raise SpecError(f"{label} {value!r} must not contain '@' or '__' (capture-key delimiters)")
+    return value
+
+
+def _validate_frame_range(value):
+    """Normalise ``frame_range``: None, or ``[start, end]`` with end None or int > start (pure)."""
+    if value is None:
+        return None
+    if isinstance(value, (str, bytes)) or not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise SpecError(f"frame_range must be null or [start, end] with end null or an int > start, got {value!r}")
+    start, end = value
+    if isinstance(start, bool) or not isinstance(start, int) or start < 0:
+        raise SpecError(f"frame_range start must be an int >= 0, got {start!r}")
+    if end is not None and (isinstance(end, bool) or not isinstance(end, int)):
+        raise SpecError(f"frame_range end must be null or an int, got {end!r}")
+    if end is not None and end <= start:
+        raise SpecError(f"frame_range end must be > start (empty ranges patch nothing), got {list(value)}")
+    return [int(start), None if end is None else int(end)]
+
+
+def _normalise_direction(value) -> dict:
+    """``{"target":..., "donor":...}`` or ``"<donor>-><target>"`` -> normalised dict (pure)."""
+    if isinstance(value, str):
+        parts = [p.strip() for p in value.split("->")]
+        if len(parts) != 2:
+            raise SpecError(f"direction string must be '<donor>-><target>', got {value!r}")
+        donor, target = parts
+    elif isinstance(value, dict):
+        unknown = sorted(set(value) - {"target", "donor"})
+        if unknown or set(value) != {"target", "donor"}:
+            raise SpecError(f"direction must have exactly the keys 'target' and 'donor', got {sorted(value)}")
+        donor, target = value.get("donor"), value.get("target")
+    else:
+        raise SpecError(f"direction must be a dict or '<donor>-><target>' string, got {value!r}")
+    if donor not in CONDITIONS or target not in CONDITIONS:
+        raise SpecError(f"direction donor/target must each be one of {CONDITIONS}, got donor={donor!r} target={target!r}")
+    if donor == target:
+        raise SpecError(f"direction donor and target must differ (patching a condition into itself "
+                        f"is a self-patch control at most, not a declared direction), got {donor!r}")
+    return {"target": target, "donor": donor}
+
+
+def validate_spec(spec: dict) -> dict:
+    """-> the normalised specification; SpecError on anything not understood (nothing ignored).
+
+    ``donor_checkpoint`` defaults to ``checkpoint`` (same-checkpoint patching). Site order is
+    preserved (overlapping patterns apply in spec order); ``donor_captures`` keys are sorted."""
+    if not isinstance(spec, dict) or spec.get("schema") != SCHEMA:
+        raise SpecError(f"not a {SCHEMA} specification")
+    unknown = sorted(set(spec) - SPEC_KEYS)
+    if unknown:
+        raise SpecError(f"unknown keys {unknown}")
+    name = _nonempty_str(spec.get("name"), "name")
+    checkpoint = _nonempty_str(spec.get("checkpoint"), "checkpoint")
+    donor_checkpoint = spec.get("donor_checkpoint")
+    if donor_checkpoint is None:
+        donor_checkpoint = checkpoint
+    else:
+        donor_checkpoint = _nonempty_str(donor_checkpoint, "donor_checkpoint")
+    donors = spec.get("donor_captures")
+    if not isinstance(donors, dict) or not donors:
+        raise SpecError("donor_captures must be a non-empty mapping {pair_base: capture.npz path}")
+    norm_donors = {}
+    for base in sorted(donors):
+        _nonempty_str(base, "donor_captures key (pair base)")
+        path = _nonempty_str(donors[base], f"donor_captures[{base!r}]")
+        if not path.endswith(".npz"):
+            raise SpecError(f"donor_captures[{base!r}] must be a .npz capture path, got {path!r}")
+        norm_donors[base] = path
+    direction = _normalise_direction(spec.get("direction"))
+    sites_raw = spec.get("sites")
+    if not isinstance(sites_raw, list) or not sites_raw:
+        raise SpecError("sites must be a non-empty list (an empty site list patches nothing and is refused)")
+    norm_sites, seen_patterns = [], set()
+    for i, site in enumerate(sites_raw):
+        if not isinstance(site, dict):
+            raise SpecError(f"sites[{i}] must be a dict, got {type(site).__name__}")
+        unknown_site = sorted(set(site) - SITE_KEYS)
+        if unknown_site:
+            raise SpecError(f"sites[{i}] unknown keys {unknown_site}")
+        if "layer" not in site:
+            raise SpecError(f"sites[{i}].layer is required")
+        layer = _validate_layer_pattern(site["layer"], label=f"sites[{i}].layer")
+        if layer in seen_patterns:
+            raise SpecError(f"duplicate site layer pattern {layer!r}: one site per pattern per spec")
+        seen_patterns.add(layer)
+        if "alpha" not in site:
+            raise SpecError(f"sites[{i}].alpha is required")
+        alpha = _validate_alpha(site["alpha"])
+        frame_range = _validate_frame_range(site.get("frame_range"))
+        norm_sites.append({"layer": layer, "frame_range": frame_range, "alpha": alpha})
+    out = {"schema": SCHEMA, "name": name, "checkpoint": checkpoint,
+           "donor_checkpoint": donor_checkpoint, "donor_captures": norm_donors,
+           "direction": direction, "sites": norm_sites}
+    if "note" in spec:
+        if not isinstance(spec["note"], str):
+            raise SpecError("note must be a string")
+        out["note"] = spec["note"]
+    return out
+
+
+def spec_sha(spec: dict) -> str:
+    """sha256 of the normalised spec JSON (sorted keys) -- validated specs hash stably."""
+    return hashlib.sha256(json.dumps(validate_spec(spec), ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def is_null(spec: dict) -> bool:
+    """True when every site alpha is 0 (the blend is then the identity everywhere)."""
+    return all(site["alpha"] == 0.0 for site in validate_spec(spec)["sites"])
+
+
+# ----------------------------------------------------------------------------- blending (pure)
+
+def blend_row(orig, donor, alpha):
+    """``(1-alpha)*orig + alpha*donor`` for one row (pure; lists/tuples, or tensor-like rows).
+
+    Exact identities: alpha 0 returns ``orig`` itself, alpha 1 returns the donor row's values.
+    Length mismatch between sequence rows refuses even at alpha 0/1 (never silently dropped)."""
+    a = _validate_alpha(alpha)
+    if isinstance(orig, (list, tuple)) and isinstance(donor, (list, tuple)):
+        if len(orig) != len(donor):
+            raise ValueError(f"row length mismatch: orig {len(orig)} vs donor {len(donor)}")
+        if a == 0.0:
+            return orig
+        if a == 1.0:
+            return type(orig)([float(x) for x in donor]) if isinstance(orig, tuple) else [float(x) for x in donor]
+        out = [(1.0 - a) * float(o) + a * float(d) for o, d in zip(orig, donor)]
+        return tuple(out) if isinstance(orig, tuple) else out
+    if a == 0.0:
+        return orig
+    if a == 1.0:
+        return donor
+    return (1.0 - a) * orig + a * donor
+
+
+def blend_rows(orig_rows, donor_rows, alpha) -> list:
+    """Row-wise ``blend_row`` over two equal-length row sequences (pure)."""
+    a = _validate_alpha(alpha)
+    if isinstance(orig_rows, (str, bytes)) or isinstance(donor_rows, (str, bytes)):
+        raise ValueError("rows must be sequences of rows, not strings")
+    orig_rows, donor_rows = list(orig_rows), list(donor_rows)
+    if len(orig_rows) != len(donor_rows):
+        raise ValueError(f"row count mismatch: orig {len(orig_rows)} vs donor {len(donor_rows)}")
+    return [blend_row(o, d, a) for o, d in zip(orig_rows, donor_rows)]
+
+
+def resolve_frame_range(frame_range, n_frames) -> tuple:
+    """Resolve a normalised/raw frame_range against ``n_frames`` -> ``(start, end)`` (pure).
+
+    Fail closed: ``end`` beyond ``n_frames`` refuses (truncation would be silent patch loss);
+    an empty resolution (start at/past the end) refuses."""
+    fr = _validate_frame_range(frame_range)
+    if isinstance(n_frames, bool) or not isinstance(n_frames, int) or n_frames < 0:
+        raise ValueError(f"n_frames must be an int >= 0, got {n_frames!r}")
+    if n_frames == 0:
+        raise ValueError("cannot resolve a frame_range against 0 frames")
+    start = 0 if fr is None else fr[0]
+    end = n_frames if fr is None or fr[1] is None else fr[1]
+    if start >= n_frames:
+        raise ValueError(f"frame_range start {start} is at/past the {n_frames} available frames")
+    if end > n_frames:
+        raise ValueError(f"frame_range end {end} exceeds the {n_frames} available frames; "
+                         "refusing silent truncation")
+    if end <= start:
+        raise ValueError(f"frame_range resolves to an empty range [{start}, {end})")
+    return start, end
+
+
+def slice_frames(rows, frame_range):
+    """``rows[start:end]`` with the range resolved fail-closed against ``len(rows)`` (pure)."""
+    if isinstance(rows, (str, bytes)):
+        raise ValueError("rows must be a sequence of rows, not a string")
+    rows = list(rows)
+    start, end = resolve_frame_range(frame_range, len(rows))
+    return rows[start:end]
+
+
+def frame_wants_patch(step, frame_range) -> bool:
+    """Does the declared range cover AR ``step``? (pure; end null/absent range = open-ended)."""
+    fr = _validate_frame_range(frame_range)
+    if isinstance(step, bool) or not isinstance(step, int) or step < 0:
+        raise ValueError(f"step must be an int >= 0, got {step!r}")
+    if fr is None:
+        return True
+    return step >= fr[0] and (fr[1] is None or step < fr[1])
+
+
+def donor_row_index(step, frame_range, donor_len):
+    """Donor row to patch at AR ``step``: the step itself, None outside the range (pure).
+
+    A step inside an (open-ended) range at/past ``donor_len`` raises ValueError -- the donor is
+    exhausted mid-generation and patching must refuse, never quietly stop being applied."""
+    if isinstance(donor_len, bool) or not isinstance(donor_len, int) or donor_len < 1:
+        raise ValueError(f"donor_len must be an int >= 1, got {donor_len!r}")
+    if not frame_wants_patch(step, frame_range):
+        return None
+    if step >= donor_len:
+        raise ValueError(f"step {step} is inside the declared frame_range but the donor capture has "
+                         f"only {donor_len} frames; refusing silent truncation of the intervention")
+    return int(step)
+
+
+def blend_frame_range(orig_rows, donor_rows, frame_range, alpha) -> list:
+    """Slice both row sets by the (fail-closed) resolved range and blend the slices (pure)."""
+    a = _validate_alpha(alpha)
+    orig_rows, donor_rows = list(orig_rows), list(donor_rows)
+    if len(orig_rows) != len(donor_rows):
+        raise ValueError(f"row count mismatch: orig {len(orig_rows)} vs donor {len(donor_rows)}")
+    start, end = resolve_frame_range(frame_range, len(donor_rows))
+    return blend_rows(orig_rows[start:end], donor_rows[start:end], a)
+
+
+# ----------------------------------------------------------------------------- layer/donor resolution (pure)
+
+def transformer_block_names(names) -> list:
+    """Exact ``transformer.layers.<N>`` block module names from discovered names, numeric order (pure)."""
+    blocks = set()
+    for n in names:
+        parts = str(n).split(".")
+        if len(parts) == 3 and parts[0] == "transformer" and parts[1] == "layers" and parts[2].isdigit():
+            blocks.add(str(n))
+    return sorted(blocks, key=lambda x: int(x.split(".")[2]))
+
+
+def resolve_site_layers(pattern, block_names) -> list:
+    """Resolve one site's fnmatch pattern against discovered transformer blocks (pure)."""
+    pat = _validate_layer_pattern(pattern, label="site pattern")
+    blocks = transformer_block_names(block_names)
+    hits = [b for b in blocks if fnmatch.fnmatchcase(b, pat)]
+    if not hits:
+        raise ValueError(f"layer pattern {pat!r} matched no discovered transformer block; "
+                         f"discovered blocks: {blocks}")
+    return hits
+
+
+def donor_key_for_layer(layer, donor_condition) -> str:
+    """Exact donor capture key ``<layer>@t0.00__<donor>`` for a resolved block name (pure)."""
+    if donor_condition not in CONDITIONS:
+        raise SpecError(f"donor condition must be one of {CONDITIONS}, got {donor_condition!r}")
+    if (not isinstance(layer, str) or not layer or "@" in layer or "__" in layer
+            or any(ch in layer for ch in "*?[]")):
+        raise SpecError(f"layer {layer!r} is not an exact resolved module name")
+    if _ac is not None and hasattr(_ac, "capture_key"):
+        return _ac.capture_key(layer, PRE_FLOW_T, donor_condition)
+    return f"{layer}@t{PRE_FLOW_T:.2f}__{donor_condition}"
+
+
+def donor_keys_for_pattern(capture_keys, pattern, donor_condition) -> list:
+    """Donor capture keys at ``@t0.00__<donor>`` whose layer fnmatches ``pattern`` (pure).
+
+    Non-capture keys (``tokens_hash``), routing keys (``@attn__``), other flow times and the
+    other condition never match -- a single-row capture therefore yields no donor keys."""
+    pat = _validate_layer_pattern(pattern, label="site pattern")
+    if donor_condition not in CONDITIONS:
+        raise SpecError(f"donor condition must be one of {CONDITIONS}, got {donor_condition!r}")
+    out = []
+    for key in capture_keys:
+        if not isinstance(key, str):
+            continue
+        try:
+            if _ac is not None and hasattr(_ac, "parse_capture_key"):
+                layer, t, cond = _ac.parse_capture_key(key)
+            else:
+                layer, rest = key.split("@t", 1)
+                tt, cond = rest.rsplit("__", 1)
+                t = float(tt)
+        except (ValueError, IndexError):
+            continue
+        if float(t) != PRE_FLOW_T or cond != donor_condition:
+            continue
+        if fnmatch.fnmatchcase(layer, pat):
+            out.append(key)
+    return sorted(out)
+
+
+# ----------------------------------------------------------------------------- tokens-hash alignment (pure+numpy)
+
+def _local_pair_tokens_hash(host_tokens, mod_tokens) -> str:
+    """``activation_capture.tokens_hash`` payload, reimplemented only as an import fallback."""
+    def _check(seq, label):
+        if isinstance(seq, (str, bytes)) or not isinstance(seq, (list, tuple)) or not seq:
+            raise SpecError(f"{label} tokens must be a non-empty sequence of strings")
+        if any(not isinstance(x, str) or not x for x in seq):
+            raise SpecError(f"{label} tokens must be non-empty strings")
+        return list(seq)
+
+    h, m = _check(host_tokens, "host"), _check(mod_tokens, "mod")
+    return hashlib.sha256(("\n".join(h) + "\n--mod--\n" + "\n".join(m)).encode("utf-8")).hexdigest()
+
+
+def expected_tokens_hash(pair) -> str:
+    """Required donor ``tokens_hash`` for a selected pair dict ``{host, mod}`` (pure)."""
+    if not isinstance(pair, dict) or not isinstance(pair.get("host"), dict) or not isinstance(pair.get("mod"), dict):
+        raise SpecError("pair must be a dict with host/mod panel rows")
+    if _ac is not None and hasattr(_ac, "pair_tokens_hash"):
+        return _ac.pair_tokens_hash(pair["host"], pair["mod"])
+    return _local_pair_tokens_hash(str(pair["host"]["ipa"]).split(), str(pair["mod"]["ipa"]).split())
+
+
+def donor_tokens_hash(capture):
+    """Stored tokens-identity string of a donor capture mapping, or None (pure+numpy duck-typed).
+
+    Delegates to ``activation_analysis.tokens_hash_of`` when importable."""
+    if _aa is not None and hasattr(_aa, "tokens_hash_of"):
+        try:
+            return _aa.tokens_hash_of(capture)
+        except Exception:
+            pass
+    if not hasattr(capture, "keys"):
+        raise TypeError("capture must be a mapping name -> array")
+    for key in TOKENS_HASH_KEYS:
+        if key not in capture:
+            continue
+        value = capture[key]
+        if hasattr(value, "item") and not isinstance(value, (str, bytes)):
+            try:
+                value = value.item()
+            except Exception:
+                continue
+        if isinstance(value, bytes):
+            return value.decode("utf-8", errors="replace")
+        return str(value)
+    return None
+
+
+def assert_donor_aligned(capture, expected_hash, label: str = "") -> str:
+    """Fail closed unless the donor capture stores exactly ``expected_hash`` (pure)."""
+    if not isinstance(expected_hash, str) or not expected_hash:
+        raise SpecError("expected tokens_hash must be a non-empty string")
+    got = donor_tokens_hash(capture)
+    where = f"pair {label!r}: " if label else ""
+    if got is None:
+        raise SpecError(f"{where}donor capture stores no tokens_hash; refusing unverified alignment")
+    if got != expected_hash:
+        raise SpecError(f"{where}donor tokens_hash mismatch (donor={got!r}, expected={expected_hash!r}); "
+                        "the donor capture is not token-aligned with this panel pair -- fail closed")
+    return got
+
+
+def donor_shape(arr) -> tuple:
+    """Shape of a donor matrix: numpy shape, or a validated rectangular nested sequence (pure)."""
+    if np is not None and not isinstance(arr, (list, tuple)):
+        try:
+            a = np.asarray(arr)
+        except (ValueError, TypeError) as exc:
+            raise SpecError(f"donor matrix is not a regular array ({exc})") from exc
+        return tuple(int(x) for x in a.shape)
+    shape = getattr(arr, "shape", None)
+    if shape is not None:
+        return tuple(int(x) for x in shape)
+    if isinstance(arr, (list, tuple)) and arr:
+        widths = {len(r) if isinstance(r, (list, tuple)) else None for r in arr}
+        if widths == {None} or len(widths) != 1:
+            raise SpecError(f"donor matrix rows are ragged or non-sequences: widths {widths}")
+        return len(arr), widths.pop()
+    raise SpecError(f"donor matrix {type(arr).__name__} has no usable shape")
+
+
+def validate_donor_matrix(arr, label: str = "donor matrix") -> tuple:
+    """Fail closed unless ``arr`` is a finite 2-D (frames, dim) real matrix -> its shape (pure+numpy)."""
+    if np is not None and not isinstance(arr, (list, tuple)):
+        try:
+            a = np.asarray(arr)
+        except (ValueError, TypeError) as exc:
+            raise SpecError(f"{label}: not a regular array ({exc})") from exc
+        if a.dtype.kind not in "fibu":
+            raise SpecError(f"{label}: dtype {a.dtype} is not a real numeric dtype")
+        if a.ndim != 2 or a.shape[0] < 1 or a.shape[1] < 1:
+            raise SpecError(f"{label}: must be 2-D (frames, dim) with >= 1 frame/dim, got {list(a.shape)}")
+        if not np.all(np.isfinite(a)):
+            raise SpecError(f"{label}: non-finite values are refused")
+        return tuple(int(x) for x in a.shape)
+    shape = donor_shape(arr)
+    if len(shape) != 2 or shape[0] < 1 or shape[1] < 1:
+        raise SpecError(f"{label}: must be 2-D (frames, dim) with >= 1 frame/dim, got {list(shape)}")
+    for row in arr:
+        for v in row:
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+                raise SpecError(f"{label}: non-finite or non-numeric values are refused")
+    return shape
+
+
+def validate_donor_capture(capture, spec, pair_base, expected_hash) -> dict:
+    """Tokens-alignment + per-site donor-key/matrix preflight for one pair (pure+numpy).
+
+    Every site pattern must match >= 1 donor key at ``@t0.00__<donor>`` here; the exact
+    per-resolved-layer key is rechecked at runtime (patterns resolve against live block names)."""
+    spec = validate_spec(spec)
+    tokens = assert_donor_aligned(capture, expected_hash, label=str(pair_base))
+    donor_cond = spec["direction"]["donor"]
+    keys_by_pattern, shapes = {}, {}
+    for site in spec["sites"]:
+        pat = site["layer"]
+        keys = donor_keys_for_pattern(list(capture.keys()), pat, donor_cond)
+        if not keys:
+            raise SpecError(f"pair {pair_base!r}: no donor capture key matches site pattern {pat!r} "
+                            f"at @t0.00__{donor_cond} (available keys: {sorted(str(k) for k in capture)})")
+        keys_by_pattern[pat] = keys
+        for key in keys:
+            shapes[key] = list(validate_donor_matrix(capture[key], label=f"pair {pair_base!r} donor {key}"))
+    return {"tokens_hash": tokens, "donor_keys": keys_by_pattern, "shapes": shapes}
+
+
+def validate_donor_coverage(selected_bases, donor_captures) -> None:
+    """Fail closed unless declared donor captures cover exactly the selected pair bases (pure)."""
+    selected = {str(b) for b in selected_bases}
+    declared = {str(b) for b in donor_captures}
+    missing, extra = sorted(selected - declared), sorted(declared - selected)
+    if missing or extra:
+        raise SpecError(f"donor_captures must cover exactly the selected pairs "
+                        f"(missing={missing}, extra={extra}); select with --items or fix the spec")
+
+
+# ----------------------------------------------------------------------------- panel/donor preflight (no writes)
+
+def load_items(value) -> list:
+    """--items: a JSON file path, or an inline JSON list, of pair bases / filenames (delegates to capture)."""
+    if _ac is not None and hasattr(_ac, "load_items"):
+        return _ac.load_items(value)
+    text = str(value).strip()
+    data = json.loads(text) if text[:1] in ("[", "{") else json.loads(Path(text).read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        data = data.get("items")
+    if not isinstance(data, list) or not all(isinstance(x, str) and x for x in data):
+        raise ValueError("--items must be a JSON list of non-empty strings")
+    return list(data)
+
+
+def restrict_pairs(pairs, items, donor_captures) -> list:
+    """Select pairs by --items (or all panel pairs), then exact donor-coverage check (pure)."""
+    pairs = list(pairs)
+    if items is not None:
+        if _ac is None or not hasattr(_ac, "select_pairs_for_items"):
+            raise ImportError("activation_patching needs activation_capture.select_pairs_for_items")
+        selected = _ac.select_pairs_for_items(pairs, items)
+    else:
+        selected = pairs
+    validate_donor_coverage([p["base"] for p in selected], donor_captures)
+    return selected
+
+
+def build_target_rows(selected_pairs, spec) -> list:
+    """Panel rows to generate live: the target condition of each selected pair, in pair order (pure)."""
+    target = validate_spec(spec)["direction"]["target"]
+    return [p[target] for p in selected_pairs]
+
+
+def preflight_panel(panel_path, spec, items=None) -> dict:
+    """Read the panel and select pairs/target rows + expected hashes. Reads only; writes nothing."""
+    spec = validate_spec(spec)
+    if _ac is None or not hasattr(_ac, "select_pairs"):
+        raise ImportError("activation_patching needs activation_capture.select_pairs")
+    panel_text = Path(panel_path).read_text(encoding="utf-8")
+    panel_rows = [json.loads(x) for x in panel_text.splitlines() if x.strip()]
+    all_pairs, unpaired = _ac.select_pairs(panel_rows)
+    selected = restrict_pairs(all_pairs, items, spec["donor_captures"])
+    if not selected:
+        raise SpecError("no pairs selected for patching; refusing an empty patched run")
+    return {"panel_rows": panel_rows, "pairs": all_pairs, "unpaired": unpaired,
+            "selected_pairs": selected, "target_rows": build_target_rows(selected, spec),
+            "expected_tokens_hash": {p["base"]: expected_tokens_hash(p) for p in selected}}
+
+
+def resolve_spec_path(raw_path, base_dir=None) -> Path:
+    """Resolve a declared spec path: absolute as-is, else relative to ``base_dir`` (the spec dir)."""
+    p = Path(str(raw_path))
+    if p.is_absolute() or base_dir is None:
+        return p
+    return Path(base_dir) / p
+
+
+def resolve_donor_path(raw_path, base_dir=None) -> Path:
+    """Resolve a declared donor capture path (spec-relative; see ``resolve_spec_path``)."""
+    return resolve_spec_path(raw_path, base_dir=base_dir)
+
+
+def _load_capture_npz(path) -> dict:
+    """Local ``load_capture`` fallback (allow_pickle=False) when activation_analysis is unavailable."""
+    _require_np()
+    p = Path(path)
+    if not p.is_file():
+        raise FileNotFoundError(f"capture not found: {p}")
+    with np.load(p, allow_pickle=False) as z:
+        if not hasattr(z, "files"):
+            raise ValueError(f"{p}: not an .npz archive of named arrays")
+        out = {k: np.array(z[k], copy=True) for k in z.files}
+    if not out:
+        raise ValueError(f"{p}: empty capture (no arrays)")
+    return out
+
+
+def load_capture_file(path) -> dict:
+    """Load a donor capture .npz via ``activation_analysis.load_capture`` where importable."""
+    if _aa is not None and hasattr(_aa, "load_capture"):
+        return _aa.load_capture(path)
+    return _load_capture_npz(path)
+
+
+def preflight_donors(spec, selected_pairs, base_dir=None) -> dict:
+    """Load + validate every declared donor capture. Reads only; writes nothing.
+
+    Returns ``{base: {path, declared_path, path_sha256, capture, tokens_hash, donor_keys, shapes}}``.
+    Any missing file, unreadable npz, tokens mismatch, missing site key or bad matrix raises
+    SpecError -- the caller validates BEFORE creating the output directory."""
+    spec = validate_spec(spec)
+    out = {}
+    for pair in selected_pairs:
+        base = str(pair["base"])
+        raw = spec["donor_captures"][base]
+        path = resolve_donor_path(raw, base_dir=base_dir)
+        if not path.is_file():
+            raise SpecError(f"pair {base!r}: donor capture not found: {path} (declared {raw!r})")
+        try:
+            capture = load_capture_file(path)
+        except Exception as exc:
+            raise SpecError(f"pair {base!r}: cannot load donor capture {path}: {exc}") from exc
+        try:
+            record = validate_donor_capture(capture, spec, base, expected_tokens_hash(pair))
+        except SpecError:
+            raise
+        except Exception as exc:
+            raise SpecError(f"pair {base!r}: donor capture {path} failed validation: {exc}") from exc
+        out[base] = {"path": str(path), "declared_path": raw, "path_sha256": _sha256_file(path),
+                     "capture": capture, **record}
+    return out
+
+
+# ----------------------------------------------------------------------------- marker / quarantine / guard (pure)
+
+def marker_body(spec, extra=None) -> dict:
+    """PATCHED.json body: the normalised spec + its sha (protected keys cannot be overridden)."""
+    spec = validate_spec(spec)
+    body = {"schema": MARKER_SCHEMA, "status": "STARTED",
+            "specification": spec, "specification_sha256": spec_sha(spec)}
+    if extra:
+        body.update({k: v for k, v in dict(extra).items()
+                     if k not in ("schema", "status", "specification", "specification_sha256")})
+    return body
+
+
+def write_marker(out_dir, spec, extra=None) -> Path:
+    """Write ``PATCHED.json`` (fresh dir semantics: an existing marker refuses). No overwrite."""
+    out = Path(out_dir)
+    path = out / MARKER
+    if path.exists():
+        raise FileExistsError(f"refusing to overwrite existing patch marker: {path}")
+    body = marker_body(spec, extra)
+    out.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        raise FileExistsError(f"refusing to overwrite existing patch marker: {path}")
+    _write_json_atomic(path, body)
+    return path
+
+
+def build_patched_result(evaluated, spec, run_record=None) -> dict:
+    """Evaluator result -> ``results.patched.json`` body (schema upb-activation-patched/1) (pure).
+
+    Superset: every evaluator field is kept, its schema moves to ``evaluator_schema``, an evaluator
+    ``contract`` is re-labelled ``evaluator_contract_of_unintervened_sources`` (patched sources are
+    untouched but the run is not a standard readout), and the spec/sha/run record embed under ``patch``.
+    The input dict is not mutated."""
+    if not isinstance(evaluated, dict):
+        raise TypeError("evaluated result must be a dict")
+    spec = validate_spec(spec)
+    out = dict(evaluated)
+    out["evaluator_schema"] = evaluated.get("schema")
+    out["schema"] = RESULT_SCHEMA
+    out["patch"] = {"specification": spec, "specification_sha256": spec_sha(spec),
+                    "null": is_null(spec), "run": dict(run_record or {})}
+    if "contract" in out:
+        out["evaluator_contract_of_unintervened_sources"] = out.pop("contract")
+    return out
+
+
+def quarantine_result(results_path, dest_path) -> None:
+    """Move the evaluator's standard-named result out of its standard name AND schema.
+
+    Delegates to ``intervene.quarantine`` when importable by path; otherwise the identical local
+    semantics: wrap ``{schema: upb-quarantined-evaluator-output/1, sha256_of_original, original}``,
+    or keep an unreadable result byte-for-byte under ``<dest>.unreadable``."""
+    iv = _intervene_module()
+    if iv is not None and hasattr(iv, "quarantine"):
+        iv.quarantine(str(results_path), str(dest_path))
+        return
+    raw = Path(results_path).read_bytes()
+    try:
+        body = {"schema": "upb-quarantined-evaluator-output/1",
+                "sha256_of_original": hashlib.sha256(raw).hexdigest(),
+                "original": json.loads(raw.decode("utf-8"))}
+    except ValueError:
+        os.replace(results_path, str(dest_path) + ".unreadable")
+        return
+    _write_json_atomic(Path(dest_path), body)
+    os.remove(results_path)
+
+
+def assert_no_standard_result(directory) -> None:
+    """Raise if a plain ``results.json`` remains in ``directory`` (rename invariant)."""
+    if (Path(directory) / STANDARD_RESULT_NAME).exists():
+        raise RuntimeError(f"{directory} still holds a standard-named {STANDARD_RESULT_NAME} "
+                           "from a patched run; refusing to leave it readable as a standard readout")
+
+
+def standard_readout_guard(directory) -> None:
+    """For consumers of STANDARD readouts: raise if the directory was written by a patched run.
+
+    Mirrors ``intervene.standard_readout_guard`` and additionally recognises the patched marker and
+    result names, so either guard pattern rejects both run kinds (never weaker)."""
+    found = [n for n in PATCHED_GUARD_NAMES if (Path(directory) / n).exists()]
+    if found:
+        raise RuntimeError(f"{directory} holds an activation-patched or intervened run ({found}): "
+                           "not a standard readout")
+
+
+def finalize_patched_result(eval_out_dir, spec, run_record=None, *, ok=True) -> dict:
+    """Quarantine the evaluator's ``results.json`` and (on success) emit ``results.patched.json``.
+
+    The standard-named file is removed first, whatever happens next; afterwards the absence of a
+    plain ``results.json`` in the evaluator output directory is asserted."""
+    eval_out = Path(eval_out_dir)
+    res = eval_out / STANDARD_RESULT_NAME
+    moved = eval_out / RESULT_NAME
+    found = res.exists()
+    evaluated = None
+    if found:
+        try:
+            body = json.loads(res.read_text(encoding="utf-8"))
+            evaluated = body if isinstance(body, dict) else None
+        except (OSError, ValueError):
+            evaluated = None
+        quarantine_result(res, eval_out / QUARANTINE)
+    written = False
+    if ok and isinstance(evaluated, dict):
+        _write_json_atomic(moved, build_patched_result(evaluated, spec, run_record))
+        written = True
+    assert_no_standard_result(eval_out)
+    return {"evaluator_results_found": bool(found),
+            "patched_result": str(moved) if written else None, "patched_written": bool(written),
+            "quarantine": str(eval_out / QUARANTINE) if found else None}
+
+
+# ----------------------------------------------------------------------------- generation loop (lazy torch)
+
+def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, cfg_real=2.0,
+                          resolution_sink=None, run_sink=None):
+    """Factory with the pinned evaluator's generate signature (plus boundary kwargs).
+
+    Modelled on ``cfg_tomography.make_generate_diag`` / ``activation_capture.make_generate_capture``:
+    the evaluator parity probe (cfg=2.0, max_frames<=60) runs coupled with patch hooks inert and
+    nothing recorded; real rows arrive with ``cfg=PATCH_CFG_SENTINEL`` (passed through the
+    evaluator's own ``--cfg`` list by ``main``) and are generated with ``cfg_real``. Only the
+    ``direction.target`` condition of each pair is generated; donor matrices come from
+    ``donor_captures_loaded`` (``{base: capture mapping}`` from ``preflight_donors``) or, when None,
+    are loaded per item from the spec's declared paths (relative to the cwd).
+
+    Per-item refusals (unidentifiable row, wrong condition, tokens mismatch, missing/shape-bad
+    donor site, donor exhausted mid-generation) are appended to ``<out_dir>/patch_failures.jsonl``
+    and then raised -- fail closed, recorded, never silently truncated or skipped. Construction
+    itself imports no torch and validates spec/pairs/coverage eagerly."""
+    spec = validate_spec(spec)
+    if isinstance(cfg_real, bool) or not isinstance(cfg_real, (int, float)) \
+            or not math.isfinite(float(cfg_real)) or float(cfg_real) <= 0 \
+            or float(cfg_real) == PATCH_CFG_SENTINEL:
+        raise ValueError(f"cfg_real must be finite, > 0 and != the sentinel {PATCH_CFG_SENTINEL:g}, "
+                         f"got {cfg_real!r}")
+    pairs = list(pairs or [])
+    if not pairs:
+        raise ValueError("patching needs at least one selected pair")
+    for p in pairs:
+        if not isinstance(p, dict) or not p.get("base") or not isinstance(p.get("host"), dict) \
+                or not isinstance(p.get("mod"), dict):
+            raise ValueError(f"each pair must be a dict with base/host/mod rows, got {p!r}")
+    validate_donor_coverage([p["base"] for p in pairs], spec["donor_captures"])
+    loaded = None
+    if donor_captures_loaded is not None:
+        if not hasattr(donor_captures_loaded, "keys"):
+            raise TypeError("donor_captures_loaded must be a mapping {pair_base: capture}")
+        validate_donor_coverage([p["base"] for p in pairs], dict(donor_captures_loaded))
+        loaded = {str(k): v for k, v in dict(donor_captures_loaded).items()}
+    out_dir = Path(out_dir)
+    sink = resolution_sink if resolution_sink is not None else {}
+    target_cond, donor_cond = spec["direction"]["target"], spec["direction"]["donor"]
+
+    pair_by_filename = {}
+    for p in pairs:
+        pair_by_filename[str(p["host"]["filename"])] = (p, "host")
+        pair_by_filename[str(p["mod"]["filename"])] = (p, "mod")
+    by_ipa, ambiguous = {}, set()
+    for fn, (p, _c) in pair_by_filename.items():
+        row = p["host"] if _c == "host" else p["mod"]
+        ip = str(row.get("ipa", ""))
+        if ip in by_ipa and by_ipa[ip] != fn:
+            ambiguous.add(ip)
+        else:
+            by_ipa[ip] = fn
+    for ip in ambiguous:
+        by_ipa.pop(ip, None)
+
+    state = {"resolved": False, "handles": [], "active": None, "sites_by_layer": {}}
+
+    def _record_failure(record):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with (out_dir / FAILURES_NAME).open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+
+    def _blend_output(out, donor_row, entry, layer, step):
+        import torch
+
+        alpha = entry["alpha"]
+
+        def _refuse(msg):
+            raise PatchRefusalError(msg, layer=layer, pattern=entry["pattern"], step=step)
+
+        def _blend_tensor(inner):
+            if not torch.is_tensor(inner):
+                _refuse(f"site layer {layer!r} output head is not a tensor "
+                        f"({type(inner).__name__}); cannot patch")
+            if inner.ndim == 3:            # (rows, positions, dim): conditional row, newest position
+                if inner.shape[0] < 1 or inner.shape[1] < 1:
+                    _refuse(f"site layer {layer!r} live activation has shape {list(inner.shape)}; "
+                            "expected (rows, positions, dim) with >= 1 row/position")
+                live = inner[0, -1]
+                if tuple(donor_row.shape) != tuple(live.shape):
+                    _refuse(f"shape mismatch at layer {layer!r} step {step}: donor row "
+                            f"{list(donor_row.shape)} vs live activation {list(inner.shape)} "
+                            f"(live row {list(live.shape)}); refusing")
+                if alpha == 0.0:
+                    return inner
+                new = inner.clone()
+                new[0, -1] = (1.0 - alpha) * live.to(dtype=donor_row.dtype) \
+                    + alpha * donor_row.to(device=live.device, dtype=live.dtype)
+                return new
+            if inner.ndim == 2:            # documented approximation: row 0, as in capture extraction
+                if inner.shape[0] < 1:
+                    _refuse(f"site layer {layer!r} live activation has shape {list(inner.shape)}")
+                live = inner[0]
+                if tuple(donor_row.shape) != tuple(live.shape):
+                    _refuse(f"shape mismatch at layer {layer!r} step {step}: donor row "
+                            f"{list(donor_row.shape)} vs live activation {list(inner.shape)}; refusing")
+                if alpha == 0.0:
+                    return inner
+                new = inner.clone()
+                new[0] = (1.0 - alpha) * live.to(dtype=donor_row.dtype) \
+                    + alpha * donor_row.to(device=live.device, dtype=live.dtype)
+                return new
+            if inner.ndim == 1:
+                if tuple(donor_row.shape) != tuple(inner.shape):
+                    _refuse(f"shape mismatch at layer {layer!r} step {step}: donor row "
+                            f"{list(donor_row.shape)} vs live activation {list(inner.shape)}; refusing")
+                if alpha == 0.0:
+                    return inner
+                return (1.0 - alpha) * inner.to(dtype=donor_row.dtype) \
+                    + alpha * donor_row.to(device=inner.device, dtype=inner.dtype)
+            _refuse(f"site layer {layer!r} live activation is {inner.ndim}-D with shape "
+                    f"{list(inner.shape)}; only 1/2/3-D block outputs are patchable here")
+
+        if isinstance(out, tuple):
+            if not out:
+                _refuse(f"site layer {layer!r} returned an empty tuple; cannot patch")
+            return (_blend_tensor(out[0]),) + tuple(out[1:])
+        if isinstance(out, list):
+            if not out:
+                _refuse(f"site layer {layer!r} returned an empty list; cannot patch")
+            return [_blend_tensor(out[0])] + list(out[1:])
+        return _blend_tensor(out)
+
+    def _make_hook(layer):
+        def _hook(_mod, _inputs, out):
+            ctx = state["active"]
+            if ctx is None:
+                return None  # inert: parity probe and any non-recorded call stay bit-identical
+            entries = ctx["entries_by_layer"].get(layer) or []
+            if not entries:
+                return None
+            step = int(ctx["step"])
+            patched, touched = out, False
+            for entry in entries:
+                try:
+                    idx = donor_row_index(step, entry["frame_range"], entry["donor_len"])
+                except ValueError as exc:
+                    raise PatchRefusalError(str(exc), layer=layer,
+                                            pattern=entry["pattern"], step=step) from exc
+                if idx is None:
+                    continue
+                patched = _blend_output(patched, entry["donor_tensor"][idx], entry, layer, step)
+                entry["applied_steps"].append(step)
+                touched = True
+            return patched if touched else None
+
+        return _hook
+
+    def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos_threshold,
+                 eos_countdown, max_frames, seed, n_steps=1, boundary_events=None, boundary_known=None):
+        import numpy as np
+        import torch
+        import torch.nn.functional as Fn
+        from functools import partial
+        from pocket_tts.models import flow_lm as F
+        from pocket_tts.modules.stateful_module import increment_steps, init_states
+
+        if (boundary_events is None) != (boundary_known is None):
+            raise ValueError("boundary_events and boundary_known must be supplied together")
+        decode = {"lsd": F.lsd_decode, "flow_matching": F.ot_decode, "drifting": F.drifting_decode,
+                  "pointwise": F.pointwise_decode}[flow_lm.flow_type]
+        dev, dtype = flow_lm.bos_emb.device, flow_lm.bos_emb.dtype
+        torch.manual_seed(int(seed))
+        if dev.type == "cuda":
+            torch.cuda.manual_seed_all(int(seed))
+
+        # ---- resolve + install hooks on the first call (parity included): fail closed
+        if not state["resolved"]:
+            flow_names = [n for n, _m in flow_lm.named_modules()]
+            modules = dict(flow_lm.named_modules())
+            blocks = transformer_block_names(flow_names)
+            sites_by_layer, resolved_sites = {}, []
+            for site in spec["sites"]:
+                try:
+                    layers = resolve_site_layers(site["layer"], blocks)
+                except ValueError as exc:
+                    raise RuntimeError(f"activation_patching: {exc}") from exc
+                for layer in layers:
+                    entry = {"pattern": site["layer"], "layer": layer,
+                             "frame_range": site["frame_range"], "alpha": site["alpha"]}
+                    resolved_sites.append(entry)
+                    sites_by_layer.setdefault(layer, []).append(entry)
+            for layer in sites_by_layer:
+                mod = modules.get(layer)
+                if mod is None or not isinstance(mod, torch.nn.Module):
+                    raise RuntimeError(f"resolved patch layer {layer!r} vanished before hooking; "
+                                       f"discovered flow modules: {sorted(modules)}")
+                state["handles"].append(mod.register_forward_hook(_make_hook(layer)))
+            state["resolved"] = True
+            state["sites_by_layer"] = sites_by_layer
+            sink.update({"discovered_flow_modules": sorted(modules),
+                         "transformer_blocks": blocks,
+                         "resolved_sites": [{k: e[k] for k in ("pattern", "layer", "frame_range", "alpha")}
+                                            for e in resolved_sites],
+                         "patch_cfg_sentinel": PATCH_CFG_SENTINEL, "cfg_real": float(cfg_real)})
+
+        is_parity = float(cfg) == 2.0 and int(max_frames) <= 60
+        record = not is_parity
+        if record and float(cfg) != PATCH_CFG_SENTINEL:
+            raise RuntimeError(f"activation_patching: unexpected cfg {cfg!r}; real rows must arrive "
+                               f"via the PATCH_CFG_SENTINEL ({PATCH_CFG_SENTINEL}) through the "
+                               f"evaluator --cfg list, parity via cfg=2.0")
+        c_eff = 2.0 if is_parity else float(cfg_real)
+
+        pair = condition = name = None
+        ctx = None
+        if record:
+            def _refuse_item(reason, **extra):
+                rec = {"base": (pair or {}).get("base"), "filename": name,
+                       "target_condition": target_cond, "donor_condition": donor_cond,
+                       "reason": str(reason), **extra}
+                _record_failure(rec)
+                raise RuntimeError(f"activation_patching: recorded refusal for item "
+                                   f"{name or ipa!r}: {reason}")
+
+            name = by_ipa.get(str(ipa))
+            if name is None or name not in pair_by_filename:
+                _refuse_item(f"cannot identify the panel row for this generation (ipa={ipa!r}); "
+                             "refusing an unlabelled patched generation")
+            pair, condition = pair_by_filename[name]
+            if condition != target_cond:
+                _refuse_item(f"this run patches direction donor={donor_cond!r} -> target={target_cond!r} "
+                             f"but the live row is the {condition!r} condition; refusing to generate "
+                             "the wrong side live (filter the panel to target rows)")
+            try:
+                if loaded is not None:
+                    capture = loaded[pair["base"]]
+                else:
+                    capture = load_capture_file(resolve_donor_path(spec["donor_captures"][pair["base"]]))
+                assert_donor_aligned(capture, expected_tokens_hash(pair), label=str(pair["base"]))
+            except Exception as exc:
+                _refuse_item(str(exc))
+            entries_by_layer = {}
+            for layer, template_entries in state["sites_by_layer"].items():
+                for template in template_entries:
+                    key = donor_key_for_layer(layer, donor_cond)
+                    if key not in capture:
+                        _refuse_item(f"donor capture has no key {key!r} for resolved site layer "
+                                     f"{layer!r} (pattern {template['pattern']!r})")
+                    try:
+                        shape = validate_donor_matrix(capture[key], label=key)
+                    except Exception as exc:
+                        _refuse_item(str(exc))
+                    donor_len = int(shape[0])
+                    fr = template["frame_range"]
+                    if fr is not None and fr[1] is not None and fr[1] > donor_len:
+                        _refuse_item(f"declared frame_range end {fr[1]} exceeds the donor frame "
+                                     f"count {donor_len} for {key!r}; refusing silent truncation",
+                                     layer=layer, pattern=template["pattern"], donor_key=key)
+                    entry = {"pattern": template["pattern"], "layer": layer,
+                             "frame_range": fr, "alpha": template["alpha"],
+                             "donor_len": donor_len, "donor_key": key,
+                             "donor_tensor": torch.as_tensor(
+                                 np.asarray(capture[key]), dtype=torch.float32),
+                             "applied_steps": []}
+                    entries_by_layer.setdefault(layer, []).append(entry)
+            ctx = {"pair_base": pair["base"], "filename": name, "step": 0,
+                   "entries_by_layer": entries_by_layer}
+            state["active"] = ctx
+
+        try:
+            with torch.no_grad():
+                if boundary_events is None:
+                    emb, lens = cpe.encode_texts([ipa], languages=[language])
+                else:
+                    try:
+                        emb, lens = cpe.encode_texts([ipa], languages=[language],
+                                                     boundary_events=[boundary_events],
+                                                     boundary_known=[boundary_known])
+                    except TypeError as exc:
+                        raise RuntimeError("encoder does not accept boundary events; "
+                                           "this generate cannot reproduce the pinned evaluator") from exc
+                n_seg = int(lens[0])
+                t_emb = emb[0, :n_seg].to(dev, dtype)
+                v_emb = Fn.linear(voice_latents[None].to(dev, flow_lm.speaker_proj_weight.dtype),
+                                  flow_lm.speaker_proj_weight)[0]
+                row_cond = torch.cat([flow_lm.bos_before_voice[0], v_emb, t_emb], dim=0)
+                use_cfg = c_eff != 1.0
+                rows = [row_cond, flow_lm.bos_before_voice[0]] if use_cfg else [row_cond]
+                width = max(r.shape[0] for r in rows)
+                pads = [width - r.shape[0] for r in rows]
+                R = len(rows)
+                prefix = torch.zeros(R, width, row_cond.shape[-1], device=dev, dtype=dtype)
+                for b, r in enumerate(rows):
+                    prefix[b, width - r.shape[0]:] = r
+                state_t = init_states(flow_lm, R, width + int(max_frames) + 2)
+                pad_t = torch.tensor(pads, device=dev, dtype=torch.long)
+                for s in state_t.values():
+                    if isinstance(s, dict) and "pad" in s:
+                        s["pad"].copy_(pad_t)
+                x_lat = flow_lm.bos_emb.view(1, 1, -1).expand(R, 1, -1)
+                first, countdown, kept, ended, trace = True, -1, [], False, []
+                for step in range(int(max_frames)):
+                    if ctx is not None:
+                        ctx["step"] = int(step)
+                    inp = flow_lm.input_linear(x_lat)
+                    if first:
+                        inp = torch.cat([prefix, inp], dim=1)
+                        first = False
+                    out = flow_lm.out_norm(flow_lm.transformer(inp, state_t))
+                    if flow_lm.z_proj is not None:
+                        out = flow_lm.z_proj(out)
+                    increment_steps(flow_lm, state_t, increment=inp.shape[1])
+                    z_all = out[:, -1].float()
+                    z = (z_all[1:2] + c_eff * (z_all[0:1] - z_all[1:2])) if use_cfg else z_all[0:1]
+                    noise = (temp ** 0.5) * torch.randn(1, flow_lm.ldim, device=dev, dtype=z.dtype)
+                    latent = decode(partial(flow_lm.flow_net, z), noise, n_steps)
+                    eos_val = float(flow_lm.out_eos(z).squeeze().item())
+                    trace.append(round(eos_val, 3))
+                    if eos_val > eos_threshold and countdown < 0:
+                        countdown = int(eos_countdown)
+                    if countdown > 0:
+                        countdown -= 1
+                    if countdown == 0:
+                        ended = True
+                        break
+                    kept.append(latent[0].detach().cpu())
+                    x_lat = latent[:, None, :].to(dtype).expand(R, 1, -1).contiguous()
+                if kept:
+                    lat_norm = torch.stack(kept, dim=0)
+                    lat_raw = lat_norm * flow_lm.emb_std.detach().cpu() + flow_lm.emb_mean.detach().cpu()
+                else:
+                    lat_norm = torch.zeros(0, flow_lm.ldim)
+                    lat_raw = torch.zeros(0, flow_lm.ldim)
+                if int(lat_raw.shape[0]) > 0:
+                    ratio = int(round(mimi.encoder_frame_rate / mimi.frame_rate))
+                    mstate = init_states(mimi, 1, (lat_raw.shape[0] + 2) * ratio)
+                    audio = mimi.decode_from_latent(lat_raw[None].to(dev, dtype), mstate)
+                    wav = audio[0, 0].detach().float().cpu().numpy().copy()
+                else:
+                    wav = np.zeros(0, dtype=np.float32)
+        except PatchRefusalError as exc:
+            _record_failure({"base": (pair or {}).get("base"), "filename": name,
+                             "layer": exc.layer, "pattern": exc.pattern, "step": exc.step,
+                             "target_condition": target_cond, "donor_condition": donor_cond,
+                             "reason": str(exc)})
+            raise RuntimeError(f"activation_patching: recorded refusal for item {name!r}: {exc}") from exc
+        finally:
+            state["active"] = None
+
+        site_records = []
+        if ctx is not None:
+            for entries in ctx["entries_by_layer"].values():
+                for e in entries:
+                    site_records.append({
+                        "pattern": e["pattern"], "layer": e["layer"], "alpha": e["alpha"],
+                        "frame_range": e["frame_range"], "donor_key": e["donor_key"],
+                        "donor_frames": int(e["donor_len"]),
+                        "applied_steps": [int(s) for s in e["applied_steps"]],
+                        "n_applied": len(e["applied_steps"])})
+        patch_status = "parity_inert" if is_parity else ("null_alpha0" if is_null(spec) else "applied")
+        item_record = {"base": (pair or {}).get("base"), "filename": name, "mode": "parity" if is_parity else "patched",
+                       "patch_status": patch_status, "live_steps": len(trace),
+                       "frames": int(lat_raw.shape[0]), "sites": site_records}
+        if run_sink is not None:
+            run_sink.setdefault("items", []).append(item_record)
+        return {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]),
+                "hit_max_frames": not ended, "segment_length": n_seg,
+                "eos_trace": trace,
+                "mode": "parity" if is_parity else "patched",
+                "patch_status": patch_status, "filename": name,
+                "pair_base": (pair or {}).get("base"),
+                "target_condition": target_cond, "donor_condition": donor_cond,
+                "patch_sites": site_records}
+
+    return generate
+
+
+# ----------------------------------------------------------------------------- CLI
+
+def _validate_run_numbers(ap, args) -> None:
+    if isinstance(args.cfg, bool) or not math.isfinite(float(args.cfg)) or float(args.cfg) <= 0 \
+            or float(args.cfg) == PATCH_CFG_SENTINEL:
+        ap.error(f"--cfg must be finite, > 0 and != the sentinel {PATCH_CFG_SENTINEL:g}")
+    if isinstance(args.temp, bool) or not math.isfinite(float(args.temp)) or float(args.temp) < 0:
+        ap.error("--temp must be finite and >= 0")
+    if args.seed < 0:
+        ap.error("--seed must be >= 0")
+    if args.eos_countdown < 1:
+        ap.error("--eos-countdown must be >= 1")
+    if args.max_frames < 1:
+        ap.error("--max-frames must be >= 1")
+    if not math.isfinite(float(args.eos_threshold)):
+        ap.error("--eos-threshold must be finite")
+    if not math.isfinite(float(args.voice_sec)) or float(args.voice_sec) <= 0:
+        ap.error("--voice-sec must be finite and > 0")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--spec", type=Path, required=True,
+                    help="declared patch spec JSON (schema upb-activation-patch/1); the authority "
+                         "for checkpoint/donor_checkpoint/sites/direction/donor captures")
+    ap.add_argument("--checkpoint", type=Path, default=None,
+                    help="optional agreement check only: must match spec.checkpoint (the declared "
+                         "spec is never overridden from the CLI)")
+    ap.add_argument("--panel", type=Path, required=True,
+                    help="manifest .jsonl with filename/ipa/language/audio rows (host/mod pairs inside)")
+    ap.add_argument("--items", default=None,
+                    help="JSON file (or inline JSON list) of pair bases or host/mod filenames; "
+                         "default: every panel pair (donor_captures must then cover all of them)")
+    ap.add_argument("--out-dir", type=Path, required=True,
+                    help="fresh output directory (must not exist); marker PATCHED.json + "
+                         "patch_run.json go here, evaluator outputs to <out-dir>/evaluator")
+    ap.add_argument("--cfg", type=float, default=2.0, help="real CFG for patched generations")
+    ap.add_argument("--evaluator", type=Path,
+                    default=Path(__file__).resolve().parents[2] / "scripts" / "eval_upb_native.py",
+                    help="pinned evaluator module to monkeypatch (never edited)")
+    ap.add_argument("--model-dir", type=Path, required=True)
+    ap.add_argument("--pocket-root", type=Path, required=True)
+    ap.add_argument("--phoneme-root", type=Path, required=True)
+    ap.add_argument("--cpe-root", type=Path, default=None)
+    ap.add_argument("--temp", type=float, default=0.3)
+    ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--eos-threshold", type=float, default=-1.0)
+    ap.add_argument("--eos-countdown", type=int, default=1)
+    ap.add_argument("--max-frames", type=int, default=240)
+    ap.add_argument("--voice-sec", type=float, default=5.0)
+    ap.add_argument("--lang-mode", choices=("true", "null"), default="true")
+    ap.add_argument("--weights", choices=("raw", "ema"), default="raw")
+    ap.add_argument("--unknown-language", choices=("error", "null"), default="error")
+    ap.add_argument("--device", default="cuda")
+    args = ap.parse_args(argv)
+
+    # ---- ALL validation before any write (fail closed, exit nonzero, out dir untouched)
+    _validate_run_numbers(ap, args)
+    spec_path = Path(args.spec)
+    try:
+        spec_raw = json.loads(spec_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        ap.error(f"--spec: cannot read/parse {spec_path}: {exc}")
+    try:
+        spec = validate_spec(spec_raw)
+    except SpecError as exc:
+        ap.error(f"--spec: {exc}")
+    spec_dir = spec_path.resolve().parent
+    checkpoint_path = resolve_spec_path(spec["checkpoint"], base_dir=spec_dir)
+    donor_checkpoint_path = resolve_spec_path(spec["donor_checkpoint"], base_dir=spec_dir)
+    if args.checkpoint is not None:
+        if Path(args.checkpoint).resolve() != checkpoint_path.resolve():
+            ap.error(f"--checkpoint {args.checkpoint} does not agree with spec.checkpoint "
+                     f"{spec['checkpoint']!r}: the declared spec is the authority and is not "
+                     "overridden from the CLI")
+    if not checkpoint_path.exists():
+        ap.error(f"spec.checkpoint does not exist: {checkpoint_path} (declared {spec['checkpoint']!r})")
+    if spec["donor_checkpoint"] != spec["checkpoint"] and not donor_checkpoint_path.exists():
+        ap.error(f"spec.donor_checkpoint does not exist: {donor_checkpoint_path} "
+                 f"(declared {spec['donor_checkpoint']!r})")
+    evaluator = Path(args.evaluator).resolve()
+    if not evaluator.is_file():
+        ap.error(f"--evaluator not found: {evaluator}")
+    items = None
+    if args.items is not None:
+        try:
+            items = load_items(args.items)
+        except (ValueError, OSError, json.JSONDecodeError) as exc:
+            ap.error(f"--items: {exc}")
+    try:
+        panel_ctx = preflight_panel(args.panel, spec, items=items)
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as exc:
+        ap.error(f"panel preflight failed: {exc}")
+    try:
+        donors = preflight_donors(spec, panel_ctx["selected_pairs"], base_dir=spec_path.resolve().parent)
+    except (OSError, ValueError, TypeError, KeyError, ImportError) as exc:
+        ap.error(f"donor preflight failed: {exc}")
+    out_dir = Path(args.out_dir)
+    if out_dir.exists():
+        ap.error(f"{out_dir} exists: a patched run never reuses a directory")
+
+    # ---- writes begin: marker FIRST (before generation), then filtered panel + instrument
+    out_dir.mkdir(parents=True)
+    eval_out = out_dir / "evaluator"
+    marker_extra = {
+        "checkpoint": spec["checkpoint"], "donor_checkpoint": spec["donor_checkpoint"],
+        "direction": spec["direction"], "sites": spec["sites"],
+        "donor_captures": {b: {"path": d["path"], "sha256": d["path_sha256"],
+                               "tokens_hash": d["tokens_hash"]}
+                           for b, d in sorted(donors.items())},
+        "spec_file": str(spec_path.resolve()),
+        "note": "activation PATCHING run: not a standard readout; see patch_run.json verdict",
+    }
+    write_marker(out_dir, spec, extra=marker_extra)
+    filtered = out_dir / "panel_items.jsonl"
+    filtered.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n"
+                                for r in panel_ctx["target_rows"]), encoding="utf-8")
+    launcher_sha = _sha256_file(Path(__file__).resolve())
+    instrument = {
+        "schema": INSTRUMENT_SCHEMA, "status": "SMOKE_ONLY_DIAGNOSTIC",
+        "note": "GPU path smoke-validated only (coordinator runs one smoke entry first); "
+                "counterfactual activation patching from existing donor captures; "
+                "see module docstring for seam caveat, hook semantics and unverified list",
+        "script": str(Path(__file__).resolve()), "script_sha256": launcher_sha,
+        "spec_file": str(spec_path.resolve()), "specification_sha256": spec_sha(spec),
+        "specification": spec, "null": is_null(spec),
+        "evaluator": str(evaluator), "evaluator_sha256": _sha256_file(evaluator),
+        "checkpoint": spec["checkpoint"], "donor_checkpoint": spec["donor_checkpoint"],
+        "panel": str(Path(args.panel).resolve()), "panel_sha256": _sha256_file(Path(args.panel)),
+        "selected_pairs": [p["base"] for p in panel_ctx["selected_pairs"]],
+        "target_rows": [r["filename"] for r in panel_ctx["target_rows"]],
+        "donor_captures": {b: {"path": d["path"], "sha256": d["path_sha256"],
+                               "tokens_hash": d["tokens_hash"], "donor_keys": d["donor_keys"],
+                               "shapes": d["shapes"]}
+                           for b, d in sorted(donors.items())},
+        "cfg_real": float(args.cfg), "cfg_sentinel": PATCH_CFG_SENTINEL, "seed": int(args.seed),
+        "fields": FIELD_DESCRIPTIONS, "evaluator_outputs": str(eval_out),
+        "note_parity": "evaluator parity probe (cfg=2.0, max_frames<=60) runs coupled with hooks "
+                       "inert; real rows arrive via the PATCH_CFG_SENTINEL intercepted by the "
+                       "monkeypatched generate; the null (alpha=0) run vs a clean run is the "
+                       "separate null-parity gate",
+    }
+    instrument_path = out_dir / "instrument.json"
+    _write_json_atomic(instrument_path, instrument)
+
+    resolution_sink: dict = {}
+    run_sink: dict = {"items": []}
+    loaded_captures = {b: d["capture"] for b, d in donors.items()}
+    rc, crash = 0, None
+    try:
+        spec_mod = importlib.util.spec_from_file_location("eval_upb_native", evaluator)
+        if spec_mod is None or spec_mod.loader is None:
+            raise RuntimeError(f"cannot load evaluator module from {evaluator}")
+        ev = importlib.util.module_from_spec(spec_mod)
+        spec_mod.loader.exec_module(ev)
+        sys.path.insert(0, str(evaluator.parent))
+        sys.path.insert(0, str(args.cpe_root or getattr(ev, "DEFAULT_CPE_ROOT", "")))
+        sys.path.insert(0, str(args.phoneme_root))
+        sys.path.insert(0, str(args.pocket_root))
+        ev.generate = make_generate_patched(out_dir, panel_ctx["selected_pairs"], spec,
+                                            loaded_captures, cfg_real=float(args.cfg),
+                                            resolution_sink=resolution_sink, run_sink=run_sink)
+        ev_argv = [str(evaluator), "--checkpoint", str(checkpoint_path),
+                   "--model-dir", str(args.model_dir), "--pocket-root", str(args.pocket_root),
+                   "--phoneme-root", str(args.phoneme_root), "--manifest", str(filtered),
+                   "--out", str(eval_out), "--seed", str(args.seed),
+                   "--lang-mode", args.lang_mode, "--temp", str(args.temp),
+                   "--eos-threshold", str(args.eos_threshold),
+                   "--eos-countdown", str(args.eos_countdown), "--max-frames", str(args.max_frames),
+                   "--voice-sec", str(args.voice_sec), "--weights", args.weights,
+                   "--unknown-language", args.unknown_language, "--device", args.device,
+                   "--cfg", f"{PATCH_CFG_SENTINEL:g}"]
+        if args.cpe_root is not None:
+            ev_argv += ["--cpe-root", str(args.cpe_root)]
+        sys.argv = ev_argv
+        try:
+            rc = int(ev.main() or 0)
+        except SystemExit as e:
+            rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    except BaseException as e:  # quarantine below still runs, then the error is re-raised
+        rc, crash = 1, e
+
+    # ---- finish: no standard-named result survives in the evaluator dir, whatever happened
+    evaluated_peek = None
+    res_path = eval_out / STANDARD_RESULT_NAME
+    if res_path.exists():
+        try:
+            peek = json.loads(res_path.read_text(encoding="utf-8"))
+            evaluated_peek = peek if isinstance(peek, dict) else None
+        except (OSError, ValueError):
+            evaluated_peek = None
+    ok = rc == 0 and crash is None and isinstance(evaluated_peek, dict) \
+        and evaluated_peek.get("status") == "COMPLETE"
+    run_record = {"status": "COMPLETE" if ok else "FAILED", "evaluator_rc": int(rc),
+                  "specification_sha256": spec_sha(spec), "null": is_null(spec),
+                  "launcher_sha256": launcher_sha, "evaluator": str(evaluator),
+                  "evaluator_sha256": instrument["evaluator_sha256"],
+                  "checkpoint": spec["checkpoint"], "donor_checkpoint": spec["donor_checkpoint"],
+                  "direction": spec["direction"], "sites": spec["sites"],
+                  "resolved_sites": resolution_sink.get("resolved_sites"),
+                  "transformer_blocks": resolution_sink.get("transformer_blocks"),
+                  "items": run_sink.get("items", [])}
+    finalize_info = finalize_patched_result(eval_out, spec, run_record, ok=ok)
+    run_record.update(finalize_info)
+    run_record["status"] = "COMPLETE" if (ok and finalize_info["patched_written"]) else "FAILED"
+    _write_json_atomic(out_dir / RUN_RECORD_NAME,
+                       {"schema": RUN_SCHEMA, **run_record})
+    instrument.update(resolution_sink)
+    instrument["patch_run_status"] = run_record["status"]
+    instrument["patched_result"] = finalize_info["patched_result"]
+    _write_json_atomic(instrument_path, instrument)
+    print(json.dumps({"status": run_record["status"], "evaluator_rc": int(rc),
+                      "specification_sha256": spec_sha(spec), "null": is_null(spec),
+                      "patched_result": finalize_info["patched_result"],
+                      "items": len(run_record["items"])}))
+    if crash is not None:
+        raise crash
+    return rc if rc else (0 if run_record["status"] == "COMPLETE" else 4)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
