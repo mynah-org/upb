@@ -1,0 +1,18 @@
+{
+  "dimension": 192,
+  "elapsed_s": 252.7,
+  "embedder_identity": "rawnet3:espnet/voxcelebs12_rawnet3@153240190990fb4120e0aceafaa3ef57773f830d",
+  "embedder_spec": "builtin:rawnet3",
+  "embeddings_file": "embeddings.jsonl",
+  "embeddings_sha256": "92c9c8da34d91f0cb6cbb05852d94fea57b74269c2a03117363e63ce39fd57aa",
+  "python": "/home/gabriele/mynah-s2s/.venv-v2/bin/python",
+  "rows": 756,
+  "speaker_leakage_sha256": "f0875c9875e7bc0d001f1e4596f404b544e3771bb59a624d6522ccdfef2032b1",
+  "versions": {
+    "espnet": "202611",
+    "numpy": "2.5.5",
+    "soundfile": "0.14.0",
+    "torch": "2.11.0+cpu",
+    "versa": "1.1.0"
+  }
+}

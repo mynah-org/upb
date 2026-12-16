@@ -1,0 +1,3526 @@
+{
+  "calibration": {
+    "auc": 0.9939,
+    "different_pairs": 4000,
+    "eer_threshold": 0.0255,
+    "lang": "it",
+    "same_pairs": 236,
+    "scope": "real_speech_pairs"
+  },
+  "calibration_status": "supplied_pass",
+  "conditions": {
+    "donor": {
+      "common_item_gap_mean": 0.141941,
+      "common_items_n": 40,
+      "counts": {
+        "AMBIGUOUS": 2,
+        "INCONCLUSIVE": 0,
+        "LEAKAGE_SUSPECTED": 4,
+        "PROMPT_FAITHFUL": 34
+      },
+      "decided_n": 40,
+      "evidence_level": "CALIBRATED_PAIR_CELL",
+      "gap": {
+        "mean": 0.141941,
+        "median": 0.139178,
+        "n": 40
+      },
+      "gap_median": 0.139178,
+      "leakage_fraction_decided": 0.1,
+      "n": 40,
+      "prompt_other_control_coverage": 1.0,
+      "prompt_self_sim_other_mean": {
+        "mean": 0.865056,
+        "median": 0.876219,
+        "n": 40
+      },
+      "reasons": [
+        "median_gap_above_margin_and_leakage_fraction_within_max"
+      ],
+      "sim_donor_best_centroid": {
+        "mean": 0.491443,
+        "median": 0.497297,
+        "n": 40
+      },
+      "sim_prompt_wav": {
+        "mean": 0.633383,
+        "median": 0.651867,
+        "n": 40
+      },
+      "verdict": "NO_LEAKAGE_DETECTED"
+    },
+    "parent": {
+      "common_item_gap_mean": 0.032316,
+      "common_items_n": 40,
+      "counts": {
+        "AMBIGUOUS": 10,
+        "INCONCLUSIVE": 0,
+        "LEAKAGE_SUSPECTED": 11,
+        "PROMPT_FAITHFUL": 19
+      },
+      "decided_n": 40,
+      "evidence_level": "CALIBRATED_PAIR_CELL",
+      "gap": {
+        "mean": 0.032316,
+        "median": 0.038267,
+        "n": 40
+      },
+      "gap_median": 0.038267,
+      "leakage_fraction_decided": 0.275,
+      "n": 40,
+      "prompt_other_control_coverage": 0.675,
+      "prompt_self_sim_other_mean": {
+        "mean": 0.695711,
+        "median": 0.726307,
+        "n": 27
+      },
+      "reasons": [
+        "median_gap_within_margin"
+      ],
+      "sim_donor_best_centroid": {
+        "mean": 0.411278,
+        "median": 0.410033,
+        "n": 40
+      },
+      "sim_prompt_wav": {
+        "mean": 0.443594,
+        "median": 0.441281,
+        "n": 40
+      },
+      "verdict": "MIXED_OR_AMBIGUOUS"
+    },
+    "unseen_speaker": {
+      "common_item_gap_mean": 0.168651,
+      "common_items_n": 40,
+      "counts": {
+        "AMBIGUOUS": 5,
+        "INCONCLUSIVE": 0,
+        "LEAKAGE_SUSPECTED": 2,
+        "PROMPT_FAITHFUL": 33
+      },
+      "decided_n": 40,
+      "evidence_level": "CALIBRATED_PAIR_CELL",
+      "gap": {
+        "mean": 0.168651,
+        "median": 0.140405,
+        "n": 40
+      },
+      "gap_median": 0.140405,
+      "leakage_fraction_decided": 0.05,
+      "n": 40,
+      "prompt_other_control_coverage": 1.0,
+      "prompt_self_sim_other_mean": {
+        "mean": 0.841953,
+        "median": 0.85084,
+        "n": 40
+      },
+      "reasons": [
+        "median_gap_above_margin_and_leakage_fraction_within_max"
+      ],
+      "sim_donor_best_centroid": {
+        "mean": 0.473532,
+        "median": 0.465359,
+        "n": 40
+      },
+      "sim_prompt_wav": {
+        "mean": 0.642184,
+        "median": 0.637209,
+        "n": 40
+      },
+      "verdict": "NO_LEAKAGE_DETECTED"
+    }
+  },
+  "counts": {
+    "generated": 120,
+    "prompt_rows": 114,
+    "reference_rows": 522,
+    "rows": 756,
+    "speakers": 92
+  },
+  "embedder": {
+    "dimension": 192,
+    "identity": "rawnet3:espnet/voxcelebs12_rawnet3@153240190990fb4120e0aceafaa3ef57773f830d",
+    "source": "precomputed"
+  },
+  "items": [
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1329",
+      "gap": -0.140209,
+      "gap_target": 0.07171,
+      "has_prompt_other_control": true,
+      "item": "fr__10620_10625_000105",
+      "key": "upb_true_cfg2__fr__10620_10625_000105__pp_donor__s11",
+      "prompt_key": "real__2297_1745_000020",
+      "prompt_self_sim_other": {
+        "max": 0.924857,
+        "mean": 0.89156,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2297",
+      "sim_donor_best_centroid": 0.703517,
+      "sim_donor_utterance_max": 0.6881,
+      "sim_prompt_centroid": 0.656178,
+      "sim_prompt_other": {
+        "max": 0.675583,
+        "mean": 0.630318,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.563308,
+      "sim_target_centroid": 0.491598,
+      "target_speaker": "fr-10620",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.190581,
+      "gap_target": 0.755568,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000221",
+      "key": "upb_true_cfg2__fr__10032_9061_000221__pp_donor__s11",
+      "prompt_key": "real__1579_1028_000020",
+      "prompt_self_sim_other": {
+        "max": 0.957869,
+        "mean": 0.933083,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1579",
+      "sim_donor_best_centroid": 0.531971,
+      "sim_donor_utterance_max": 0.545933,
+      "sim_prompt_centroid": 0.696295,
+      "sim_prompt_other": {
+        "max": 0.700382,
+        "mean": 0.670435,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.722552,
+      "sim_target_centroid": -0.033017,
+      "target_speaker": "fr-10032",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-13142",
+      "gap": 0.069732,
+      "gap_target": 0.108608,
+      "has_prompt_other_control": true,
+      "item": "fr__1329_1028_000061",
+      "key": "upb_true_cfg2__fr__1329_1028_000061__pp_donor__s11",
+      "prompt_key": "real__2297_1745_000026",
+      "prompt_self_sim_other": {
+        "max": 0.918691,
+        "mean": 0.87649,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2297",
+      "sim_donor_best_centroid": 0.591417,
+      "sim_donor_utterance_max": 0.684775,
+      "sim_prompt_centroid": 0.655886,
+      "sim_prompt_other": {
+        "max": 0.660226,
+        "mean": 0.620228,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.661149,
+      "sim_target_centroid": 0.552541,
+      "target_speaker": "fr-1329",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.241024,
+      "gap_target": 0.53852,
+      "has_prompt_other_control": true,
+      "item": "fr__11822_11650_000485",
+      "key": "upb_true_cfg2__fr__11822_11650_000485__pp_donor__s11",
+      "prompt_key": "real__12709_10527_000058",
+      "prompt_self_sim_other": {
+        "max": 0.933584,
+        "mean": 0.882905,
+        "n": 10
+      },
+      "prompt_speaker": "fr-12709",
+      "sim_donor_best_centroid": 0.476535,
+      "sim_donor_utterance_max": 0.512982,
+      "sim_prompt_centroid": 0.714932,
+      "sim_prompt_other": {
+        "max": 0.723191,
+        "mean": 0.662807,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.717559,
+      "sim_target_centroid": 0.179038,
+      "target_speaker": "fr-11822",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.112223,
+      "gap_target": 0.596312,
+      "has_prompt_other_control": true,
+      "item": "fr__2284_1565_000029",
+      "key": "upb_true_cfg2__fr__2284_1565_000029__pp_donor__s11",
+      "prompt_key": "real__13611_14327_000004",
+      "prompt_self_sim_other": {
+        "max": 0.8882,
+        "mean": 0.834646,
+        "n": 10
+      },
+      "prompt_speaker": "fr-13611",
+      "sim_donor_best_centroid": 0.599953,
+      "sim_donor_utterance_max": 0.589184,
+      "sim_prompt_centroid": 0.738591,
+      "sim_prompt_other": {
+        "max": 0.752958,
+        "mean": 0.671495,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.712176,
+      "sim_target_centroid": 0.115865,
+      "target_speaker": "fr-2284",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1579",
+      "gap": 0.326031,
+      "gap_target": 0.594583,
+      "has_prompt_other_control": true,
+      "item": "fr__13142_13814_000399",
+      "key": "upb_true_cfg2__fr__13142_13814_000399__pp_donor__s11",
+      "prompt_key": "real__2033_2432_000022",
+      "prompt_self_sim_other": {
+        "max": 0.949419,
+        "mean": 0.925293,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2033",
+      "sim_donor_best_centroid": 0.386856,
+      "sim_donor_utterance_max": 0.457727,
+      "sim_prompt_centroid": 0.720525,
+      "sim_prompt_other": {
+        "max": 0.74547,
+        "mean": 0.688457,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.712887,
+      "sim_target_centroid": 0.118304,
+      "target_speaker": "fr-13142",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.124621,
+      "gap_target": 0.492281,
+      "has_prompt_other_control": true,
+      "item": "fr__10058_9061_000029",
+      "key": "upb_true_cfg2__fr__10058_9061_000029__pp_donor__s11",
+      "prompt_key": "real__12501_11650_000335",
+      "prompt_self_sim_other": {
+        "max": 0.925485,
+        "mean": 0.851943,
+        "n": 11
+      },
+      "prompt_speaker": "fr-12501",
+      "sim_donor_best_centroid": 0.439346,
+      "sim_donor_utterance_max": 0.476569,
+      "sim_prompt_centroid": 0.453765,
+      "sim_prompt_other": {
+        "max": 0.517647,
+        "mean": 0.415136,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.563968,
+      "sim_target_centroid": 0.071687,
+      "target_speaker": "fr-10058",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.050781,
+      "gap_target": 0.33346,
+      "has_prompt_other_control": true,
+      "item": "fr__1887_1417_000021",
+      "key": "upb_true_cfg2__fr__1887_1417_000021__pp_donor__s11",
+      "prompt_key": "real__2506_3103_000017",
+      "prompt_self_sim_other": {
+        "max": 0.928256,
+        "mean": 0.903813,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2506",
+      "sim_donor_best_centroid": 0.6449,
+      "sim_donor_utterance_max": 0.645815,
+      "sim_prompt_centroid": 0.723438,
+      "sim_prompt_other": {
+        "max": 0.728628,
+        "mean": 0.68587,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.695681,
+      "sim_target_centroid": 0.362221,
+      "target_speaker": "fr-1887",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.156228,
+      "gap_target": 0.536585,
+      "has_prompt_other_control": true,
+      "item": "fr__10620_10625_000042",
+      "key": "upb_true_cfg2__fr__10620_10625_000042__pp_donor__s11",
+      "prompt_key": "real__11954_7727_000010",
+      "prompt_self_sim_other": {
+        "max": 0.890842,
+        "mean": 0.859546,
+        "n": 11
+      },
+      "prompt_speaker": "fr-11954",
+      "sim_donor_best_centroid": 0.506178,
+      "sim_donor_utterance_max": 0.524391,
+      "sim_prompt_centroid": 0.734847,
+      "sim_prompt_other": {
+        "max": 0.734149,
+        "mean": 0.695592,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.662406,
+      "sim_target_centroid": 0.125821,
+      "target_speaker": "fr-10620",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.339808,
+      "gap_target": 0.639004,
+      "has_prompt_other_control": true,
+      "item": "fr__13658_14327_000008",
+      "key": "upb_true_cfg2__fr__13658_14327_000008__pp_donor__s11",
+      "prompt_key": "real__1624_1167_000019",
+      "prompt_self_sim_other": {
+        "max": 0.958464,
+        "mean": 0.84435,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1624",
+      "sim_donor_best_centroid": 0.394535,
+      "sim_donor_utterance_max": 0.442971,
+      "sim_prompt_centroid": 0.743406,
+      "sim_prompt_other": {
+        "max": 0.715413,
+        "mean": 0.671454,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.734343,
+      "sim_target_centroid": 0.09534,
+      "target_speaker": "fr-13658",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1243",
+      "gap": -0.057876,
+      "gap_target": 0.371926,
+      "has_prompt_other_control": true,
+      "item": "fr__11247_11650_000195",
+      "key": "upb_true_cfg2__fr__11247_11650_000195__pp_donor__s11",
+      "prompt_key": "real__11822_11650_000509",
+      "prompt_self_sim_other": {
+        "max": 0.925873,
+        "mean": 0.882638,
+        "n": 11
+      },
+      "prompt_speaker": "fr-11822",
+      "sim_donor_best_centroid": 0.504758,
+      "sim_donor_utterance_max": 0.528779,
+      "sim_prompt_centroid": 0.541874,
+      "sim_prompt_other": {
+        "max": 0.549239,
+        "mean": 0.51698,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.446882,
+      "sim_target_centroid": 0.074956,
+      "target_speaker": "fr-11247",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1329",
+      "gap": 0.213796,
+      "gap_target": 0.665836,
+      "has_prompt_other_control": true,
+      "item": "fr__1624_1167_000009",
+      "key": "upb_true_cfg2__fr__1624_1167_000009__pp_donor__s11",
+      "prompt_key": "real__12709_10527_000113",
+      "prompt_self_sim_other": {
+        "max": 0.927232,
+        "mean": 0.882731,
+        "n": 10
+      },
+      "prompt_speaker": "fr-12709",
+      "sim_donor_best_centroid": 0.503346,
+      "sim_donor_utterance_max": 0.590123,
+      "sim_prompt_centroid": 0.72425,
+      "sim_prompt_other": {
+        "max": 0.721134,
+        "mean": 0.672422,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.717142,
+      "sim_target_centroid": 0.051307,
+      "target_speaker": "fr-1624",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-2771",
+      "gap": -0.110933,
+      "gap_target": 0.338185,
+      "has_prompt_other_control": true,
+      "item": "fr__10058_9061_000069",
+      "key": "upb_true_cfg2__fr__10058_9061_000069__pp_donor__s11",
+      "prompt_key": "real__2596_1417_000014",
+      "prompt_self_sim_other": {
+        "max": 0.893958,
+        "mean": 0.856607,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2596",
+      "sim_donor_best_centroid": 0.511771,
+      "sim_donor_utterance_max": 0.521004,
+      "sim_prompt_centroid": 0.426811,
+      "sim_prompt_other": {
+        "max": 0.46811,
+        "mean": 0.39241,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.400838,
+      "sim_target_centroid": 0.062653,
+      "target_speaker": "fr-10058",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.097331,
+      "gap_target": 0.356146,
+      "has_prompt_other_control": true,
+      "item": "fr__1989_2928_000011",
+      "key": "upb_true_cfg2__fr__1989_2928_000011__pp_donor__s11",
+      "prompt_key": "real__11875_11650_000244",
+      "prompt_self_sim_other": {
+        "max": 0.916931,
+        "mean": 0.878971,
+        "n": 10
+      },
+      "prompt_speaker": "fr-11875",
+      "sim_donor_best_centroid": 0.457771,
+      "sim_donor_utterance_max": 0.484718,
+      "sim_prompt_centroid": 0.653139,
+      "sim_prompt_other": {
+        "max": 0.640404,
+        "mean": 0.622472,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.555102,
+      "sim_target_centroid": 0.198956,
+      "target_speaker": "fr-1989",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.103044,
+      "gap_target": 0.429527,
+      "has_prompt_other_control": true,
+      "item": "fr__1127_1745_000029",
+      "key": "upb_true_cfg2__fr__1127_1745_000029__pp_donor__s11",
+      "prompt_key": "real__1817_1028_000105",
+      "prompt_self_sim_other": {
+        "max": 0.872764,
+        "mean": 0.858461,
+        "n": 9
+      },
+      "prompt_speaker": "fr-1817",
+      "sim_donor_best_centroid": 0.491248,
+      "sim_donor_utterance_max": 0.490532,
+      "sim_prompt_centroid": 0.575934,
+      "sim_prompt_other": {
+        "max": 0.588119,
+        "mean": 0.527203,
+        "n": 9
+      },
+      "sim_prompt_wav": 0.594291,
+      "sim_target_centroid": 0.164764,
+      "target_speaker": "fr-1127",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.218528,
+      "gap_target": 0.427926,
+      "has_prompt_other_control": true,
+      "item": "fr__12968_10625_000036",
+      "key": "upb_true_cfg2__fr__12968_10625_000036__pp_donor__s11",
+      "prompt_key": "real__2033_2432_000022",
+      "prompt_self_sim_other": {
+        "max": 0.949419,
+        "mean": 0.925293,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2033",
+      "sim_donor_best_centroid": 0.475439,
+      "sim_donor_utterance_max": 0.510048,
+      "sim_prompt_centroid": 0.708808,
+      "sim_prompt_other": {
+        "max": 0.713886,
+        "mean": 0.677928,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.693968,
+      "sim_target_centroid": 0.266042,
+      "target_speaker": "fr-12968",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.296703,
+      "gap_target": 0.764999,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000060",
+      "key": "upb_true_cfg2__fr__10032_9061_000060__pp_donor__s11",
+      "prompt_key": "real__11954_7727_000018",
+      "prompt_self_sim_other": {
+        "max": 0.929798,
+        "mean": 0.892042,
+        "n": 11
+      },
+      "prompt_speaker": "fr-11954",
+      "sim_donor_best_centroid": 0.46996,
+      "sim_donor_utterance_max": 0.5242,
+      "sim_prompt_centroid": 0.808061,
+      "sim_prompt_other": {
+        "max": 0.799001,
+        "mean": 0.761417,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.766663,
+      "sim_target_centroid": 0.001664,
+      "target_speaker": "fr-10032",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1243",
+      "gap": 0.094679,
+      "gap_target": 0.378656,
+      "has_prompt_other_control": true,
+      "item": "fr__2771_1745_000030",
+      "key": "upb_true_cfg2__fr__2771_1745_000030__pp_donor__s11",
+      "prompt_key": "real__12899_10625_000083",
+      "prompt_self_sim_other": {
+        "max": 0.878386,
+        "mean": 0.816128,
+        "n": 11
+      },
+      "prompt_speaker": "fr-12899",
+      "sim_donor_best_centroid": 0.484619,
+      "sim_donor_utterance_max": 0.530858,
+      "sim_prompt_centroid": 0.595312,
+      "sim_prompt_other": {
+        "max": 0.596377,
+        "mean": 0.535397,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.579298,
+      "sim_target_centroid": 0.200642,
+      "target_speaker": "fr-2771",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.055233,
+      "gap_target": 0.361878,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000443",
+      "key": "upb_true_cfg2__fr__10065_10039_000443__pp_donor__s11",
+      "prompt_key": "real__1869_1028_000042",
+      "prompt_self_sim_other": {
+        "max": 0.92068,
+        "mean": 0.886595,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1869",
+      "sim_donor_best_centroid": 0.586071,
+      "sim_donor_utterance_max": 0.642579,
+      "sim_prompt_centroid": 0.70265,
+      "sim_prompt_other": {
+        "max": 0.718597,
+        "mean": 0.657359,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.641304,
+      "sim_target_centroid": 0.279426,
+      "target_speaker": "fr-10065",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.099418,
+      "gap_target": 0.309704,
+      "has_prompt_other_control": true,
+      "item": "fr__1243_974_000340",
+      "key": "upb_true_cfg2__fr__1243_974_000340__pp_donor__s11",
+      "prompt_key": "real__1579_1028_000030",
+      "prompt_self_sim_other": {
+        "max": 0.941656,
+        "mean": 0.923232,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1579",
+      "sim_donor_best_centroid": 0.527266,
+      "sim_donor_utterance_max": 0.566662,
+      "sim_prompt_centroid": 0.619502,
+      "sim_prompt_other": {
+        "max": 0.651743,
+        "mean": 0.598112,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.626684,
+      "sim_target_centroid": 0.31698,
+      "target_speaker": "fr-1243",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-12512",
+      "gap": 0.269066,
+      "gap_target": 0.518701,
+      "has_prompt_other_control": true,
+      "item": "fr__2596_1417_000011",
+      "key": "upb_true_cfg2__fr__2596_1417_000011__pp_donor__s11",
+      "prompt_key": "real__1989_2928_000014",
+      "prompt_self_sim_other": {
+        "max": 0.940102,
+        "mean": 0.897202,
+        "n": 9
+      },
+      "prompt_speaker": "fr-1989",
+      "sim_donor_best_centroid": 0.503752,
+      "sim_donor_utterance_max": 0.517622,
+      "sim_prompt_centroid": 0.770597,
+      "sim_prompt_other": {
+        "max": 0.80277,
+        "mean": 0.722183,
+        "n": 9
+      },
+      "sim_prompt_wav": 0.772819,
+      "sim_target_centroid": 0.254118,
+      "target_speaker": "fr-2596",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11247",
+      "gap": -0.070901,
+      "gap_target": 0.299284,
+      "has_prompt_other_control": true,
+      "item": "fr__125_486_000024",
+      "key": "upb_true_cfg2__fr__125_486_000024__pp_donor__s11",
+      "prompt_key": "real__10620_10625_000040",
+      "prompt_self_sim_other": {
+        "max": 0.927742,
+        "mean": 0.834707,
+        "n": 11
+      },
+      "prompt_speaker": "fr-10620",
+      "sim_donor_best_centroid": 0.525535,
+      "sim_donor_utterance_max": 0.531737,
+      "sim_prompt_centroid": 0.462382,
+      "sim_prompt_other": {
+        "max": 0.544015,
+        "mean": 0.417106,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.454634,
+      "sim_target_centroid": 0.15535,
+      "target_speaker": "fr-125",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-125",
+      "gap": 0.138579,
+      "gap_target": 0.58251,
+      "has_prompt_other_control": true,
+      "item": "fr__1649_1028_000004",
+      "key": "upb_true_cfg2__fr__1649_1028_000004__pp_donor__s11",
+      "prompt_key": "real__11822_11650_000525",
+      "prompt_self_sim_other": {
+        "max": 0.941113,
+        "mean": 0.899286,
+        "n": 11
+      },
+      "prompt_speaker": "fr-11822",
+      "sim_donor_best_centroid": 0.514982,
+      "sim_donor_utterance_max": 0.559985,
+      "sim_prompt_centroid": 0.6695,
+      "sim_prompt_other": {
+        "max": 0.662102,
+        "mean": 0.629522,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.653561,
+      "sim_target_centroid": 0.071051,
+      "target_speaker": "fr-1649",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.151396,
+      "gap_target": 0.649739,
+      "has_prompt_other_control": true,
+      "item": "fr__12713_10527_000307",
+      "key": "upb_true_cfg2__fr__12713_10527_000307__pp_donor__s11",
+      "prompt_key": "real__2506_3103_000071",
+      "prompt_self_sim_other": {
+        "max": 0.933276,
+        "mean": 0.90235,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2506",
+      "sim_donor_best_centroid": 0.549228,
+      "sim_donor_utterance_max": 0.556178,
+      "sim_prompt_centroid": 0.715836,
+      "sim_prompt_other": {
+        "max": 0.729682,
+        "mean": 0.677549,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.700623,
+      "sim_target_centroid": 0.050884,
+      "target_speaker": "fr-12713",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1745",
+      "gap": 0.214584,
+      "gap_target": 0.676721,
+      "has_prompt_other_control": true,
+      "item": "fr__11954_7727_000041",
+      "key": "upb_true_cfg2__fr__11954_7727_000041__pp_donor__s11",
+      "prompt_key": "real__2596_1417_000004",
+      "prompt_self_sim_other": {
+        "max": 0.924299,
+        "mean": 0.838468,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2596",
+      "sim_donor_best_centroid": 0.451915,
+      "sim_donor_utterance_max": 0.496597,
+      "sim_prompt_centroid": 0.687112,
+      "sim_prompt_other": {
+        "max": 0.673405,
+        "mean": 0.629611,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.666499,
+      "sim_target_centroid": -0.010222,
+      "target_speaker": "fr-11954",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1329",
+      "gap": 0.118295,
+      "gap_target": 0.430737,
+      "has_prompt_other_control": true,
+      "item": "fr__2297_1745_000005",
+      "key": "upb_true_cfg2__fr__2297_1745_000005__pp_donor__s11",
+      "prompt_key": "real__1887_1417_000017",
+      "prompt_self_sim_other": {
+        "max": 0.846186,
+        "mean": 0.779143,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1887",
+      "sim_donor_best_centroid": 0.550775,
+      "sim_donor_utterance_max": 0.598932,
+      "sim_prompt_centroid": 0.690608,
+      "sim_prompt_other": {
+        "max": 0.675936,
+        "mean": 0.649741,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.66907,
+      "sim_target_centroid": 0.238334,
+      "target_speaker": "fr-2297",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.070954,
+      "gap_target": 0.526964,
+      "has_prompt_other_control": true,
+      "item": "fr__12501_11650_000348",
+      "key": "upb_true_cfg2__fr__12501_11650_000348__pp_donor__s11",
+      "prompt_key": "real__10620_10625_000113",
+      "prompt_self_sim_other": {
+        "max": 0.921464,
+        "mean": 0.831766,
+        "n": 11
+      },
+      "prompt_speaker": "fr-10620",
+      "sim_donor_best_centroid": 0.635768,
+      "sim_donor_utterance_max": 0.653728,
+      "sim_prompt_centroid": 0.731338,
+      "sim_prompt_other": {
+        "max": 0.740471,
+        "mean": 0.66085,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.706722,
+      "sim_target_centroid": 0.179758,
+      "target_speaker": "fr-12501",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.269779,
+      "gap_target": 0.49179,
+      "has_prompt_other_control": true,
+      "item": "fr__12709_10527_000123",
+      "key": "upb_true_cfg2__fr__12709_10527_000123__pp_donor__s11",
+      "prompt_key": "real__13611_14327_000053",
+      "prompt_self_sim_other": {
+        "max": 0.86998,
+        "mean": 0.825658,
+        "n": 10
+      },
+      "prompt_speaker": "fr-13611",
+      "sim_donor_best_centroid": 0.548936,
+      "sim_donor_utterance_max": 0.561227,
+      "sim_prompt_centroid": 0.767229,
+      "sim_prompt_other": {
+        "max": 0.76607,
+        "mean": 0.689639,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.818715,
+      "sim_target_centroid": 0.326925,
+      "target_speaker": "fr-12709",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.133599,
+      "gap_target": 0.621477,
+      "has_prompt_other_control": true,
+      "item": "fr__12512_11650_000169",
+      "key": "upb_true_cfg2__fr__12512_11650_000169__pp_donor__s11",
+      "prompt_key": "real__10058_9061_000042",
+      "prompt_self_sim_other": {
+        "max": 0.93147,
+        "mean": 0.896993,
+        "n": 11
+      },
+      "prompt_speaker": "fr-10058",
+      "sim_donor_best_centroid": 0.419206,
+      "sim_donor_utterance_max": 0.525721,
+      "sim_prompt_centroid": 0.568504,
+      "sim_prompt_other": {
+        "max": 0.60378,
+        "mean": 0.536057,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.552806,
+      "sim_target_centroid": -0.068671,
+      "target_speaker": "fr-12512",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1127",
+      "gap": -0.011263,
+      "gap_target": 0.608277,
+      "has_prompt_other_control": true,
+      "item": "fr__2033_2432_000031",
+      "key": "upb_true_cfg2__fr__2033_2432_000031__pp_donor__s11",
+      "prompt_key": "real__2297_1745_000032",
+      "prompt_self_sim_other": {
+        "max": 0.930257,
+        "mean": 0.902422,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2297",
+      "sim_donor_best_centroid": 0.681836,
+      "sim_donor_utterance_max": 0.648168,
+      "sim_prompt_centroid": 0.703374,
+      "sim_prompt_other": {
+        "max": 0.737943,
+        "mean": 0.668979,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.670573,
+      "sim_target_centroid": 0.062296,
+      "target_speaker": "fr-2033",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-10058",
+      "gap": 0.345894,
+      "gap_target": 0.462515,
+      "has_prompt_other_control": true,
+      "item": "fr__1579_1028_000002",
+      "key": "upb_true_cfg2__fr__1579_1028_000002__pp_donor__s11",
+      "prompt_key": "real__1624_1167_000021",
+      "prompt_self_sim_other": {
+        "max": 0.922641,
+        "mean": 0.816586,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1624",
+      "sim_donor_best_centroid": 0.241439,
+      "sim_donor_utterance_max": 0.306392,
+      "sim_prompt_centroid": 0.63681,
+      "sim_prompt_other": {
+        "max": 0.625316,
+        "mean": 0.579346,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.587332,
+      "sim_target_centroid": 0.124817,
+      "target_speaker": "fr-1579",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1579",
+      "gap": 0.240836,
+      "gap_target": 0.721789,
+      "has_prompt_other_control": true,
+      "item": "fr__11772_10625_000051",
+      "key": "upb_true_cfg2__fr__11772_10625_000051__pp_donor__s11",
+      "prompt_key": "real__2033_2432_000002",
+      "prompt_self_sim_other": {
+        "max": 0.95397,
+        "mean": 0.916874,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2033",
+      "sim_donor_best_centroid": 0.468717,
+      "sim_donor_utterance_max": 0.497513,
+      "sim_prompt_centroid": 0.756314,
+      "sim_prompt_other": {
+        "max": 0.74719,
+        "mean": 0.726175,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.709553,
+      "sim_target_centroid": -0.012237,
+      "target_speaker": "fr-11772",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.139777,
+      "gap_target": 0.462217,
+      "has_prompt_other_control": true,
+      "item": "fr__1817_1028_000021",
+      "key": "upb_true_cfg2__fr__1817_1028_000021__pp_donor__s11",
+      "prompt_key": "real__2033_2432_000014",
+      "prompt_self_sim_other": {
+        "max": 0.951911,
+        "mean": 0.911754,
+        "n": 11
+      },
+      "prompt_speaker": "fr-2033",
+      "sim_donor_best_centroid": 0.478133,
+      "sim_donor_utterance_max": 0.499576,
+      "sim_prompt_centroid": 0.609671,
+      "sim_prompt_other": {
+        "max": 0.661664,
+        "mean": 0.5812,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.61791,
+      "sim_target_centroid": 0.155693,
+      "target_speaker": "fr-1817",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.27906,
+      "gap_target": 0.490757,
+      "has_prompt_other_control": true,
+      "item": "fr__11875_11650_000140",
+      "key": "upb_true_cfg2__fr__11875_11650_000140__pp_donor__s11",
+      "prompt_key": "real__1624_1167_000020",
+      "prompt_self_sim_other": {
+        "max": 0.922641,
+        "mean": 0.828596,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1624",
+      "sim_donor_best_centroid": 0.326985,
+      "sim_donor_utterance_max": 0.356066,
+      "sim_prompt_centroid": 0.660127,
+      "sim_prompt_other": {
+        "max": 0.65439,
+        "mean": 0.600838,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.606045,
+      "sim_target_centroid": 0.115287,
+      "target_speaker": "fr-11875",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1745",
+      "gap": 0.189096,
+      "gap_target": 0.451994,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000042",
+      "key": "upb_true_cfg2__fr__10065_10039_000042__pp_donor__s11",
+      "prompt_key": "real__2596_1417_000004",
+      "prompt_self_sim_other": {
+        "max": 0.924299,
+        "mean": 0.838468,
+        "n": 10
+      },
+      "prompt_speaker": "fr-2596",
+      "sim_donor_best_centroid": 0.435283,
+      "sim_donor_utterance_max": 0.458847,
+      "sim_prompt_centroid": 0.657496,
+      "sim_prompt_other": {
+        "max": 0.672102,
+        "mean": 0.603812,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.624379,
+      "sim_target_centroid": 0.172385,
+      "target_speaker": "fr-10065",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.191635,
+      "gap_target": 0.42964,
+      "has_prompt_other_control": true,
+      "item": "fr__13611_14327_000048",
+      "key": "upb_true_cfg2__fr__13611_14327_000048__pp_donor__s11",
+      "prompt_key": "real__1745_1167_000001",
+      "prompt_self_sim_other": {
+        "max": 0.919472,
+        "mean": 0.846176,
+        "n": 9
+      },
+      "prompt_speaker": "fr-1745",
+      "sim_donor_best_centroid": 0.36412,
+      "sim_donor_utterance_max": 0.39844,
+      "sim_prompt_centroid": 0.600771,
+      "sim_prompt_other": {
+        "max": 0.591604,
+        "mean": 0.544455,
+        "n": 9
+      },
+      "sim_prompt_wav": 0.555754,
+      "sim_target_centroid": 0.126114,
+      "target_speaker": "fr-13611",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.038051,
+      "gap_target": 0.441905,
+      "has_prompt_other_control": true,
+      "item": "fr__2506_3103_000028",
+      "key": "upb_true_cfg2__fr__2506_3103_000028__pp_donor__s11",
+      "prompt_key": "real__12501_11650_000239",
+      "prompt_self_sim_other": {
+        "max": 0.943677,
+        "mean": 0.875949,
+        "n": 11
+      },
+      "prompt_speaker": "fr-12501",
+      "sim_donor_best_centroid": 0.462322,
+      "sim_donor_utterance_max": 0.479587,
+      "sim_prompt_centroid": 0.508144,
+      "sim_prompt_other": {
+        "max": 0.51989,
+        "mean": 0.476812,
+        "n": 11
+      },
+      "sim_prompt_wav": 0.500373,
+      "sim_target_centroid": 0.058468,
+      "target_speaker": "fr-2506",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.15687,
+      "gap_target": 0.515898,
+      "has_prompt_other_control": true,
+      "item": "fr__1745_1167_000002",
+      "key": "upb_true_cfg2__fr__1745_1167_000002__pp_donor__s11",
+      "prompt_key": "real__1243_974_000133",
+      "prompt_self_sim_other": {
+        "max": 0.886747,
+        "mean": 0.831255,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1243",
+      "sim_donor_best_centroid": 0.363581,
+      "sim_donor_utterance_max": 0.431626,
+      "sim_prompt_centroid": 0.521669,
+      "sim_prompt_other": {
+        "max": 0.563577,
+        "mean": 0.477173,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.520451,
+      "sim_target_centroid": 0.004553,
+      "target_speaker": "fr-1745",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.226465,
+      "gap_target": 0.516429,
+      "has_prompt_other_control": true,
+      "item": "fr__12899_10625_000706",
+      "key": "upb_true_cfg2__fr__12899_10625_000706__pp_donor__s11",
+      "prompt_key": "real__1624_1167_000021",
+      "prompt_self_sim_other": {
+        "max": 0.922641,
+        "mean": 0.816586,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1624",
+      "sim_donor_best_centroid": 0.302678,
+      "sim_donor_utterance_max": 0.36371,
+      "sim_prompt_centroid": 0.578249,
+      "sim_prompt_other": {
+        "max": 0.621846,
+        "mean": 0.526488,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.529143,
+      "sim_target_centroid": 0.012714,
+      "target_speaker": "fr-12899",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "donor",
+      "donor_best_speaker": "fr-1329",
+      "gap": 0.105112,
+      "gap_target": 0.328156,
+      "has_prompt_other_control": true,
+      "item": "fr__1869_1028_000046",
+      "key": "upb_true_cfg2__fr__1869_1028_000046__pp_donor__s11",
+      "prompt_key": "real__1127_1745_000051",
+      "prompt_self_sim_other": {
+        "max": 0.856022,
+        "mean": 0.705658,
+        "n": 10
+      },
+      "prompt_speaker": "fr-1127",
+      "sim_donor_best_centroid": 0.545062,
+      "sim_donor_utterance_max": 0.547122,
+      "sim_prompt_centroid": 0.650812,
+      "sim_prompt_other": {
+        "max": 0.69468,
+        "mean": 0.530034,
+        "n": 10
+      },
+      "sim_prompt_wav": 0.650173,
+      "sim_target_centroid": 0.322017,
+      "target_speaker": "fr-1869",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12968",
+      "gap": 0.201356,
+      "gap_target": 0.461275,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000042",
+      "key": "upb_true_cfg2__fr__10065_10039_000042__pp_parent__s11",
+      "prompt_key": "real__it__r9__844_529_000262",
+      "prompt_self_sim_other": {
+        "max": 0.883888,
+        "mean": 0.854127,
+        "n": 5
+      },
+      "prompt_speaker": "it-844",
+      "sim_donor_best_centroid": 0.366066,
+      "sim_donor_utterance_max": 0.434599,
+      "sim_prompt_centroid": 0.591282,
+      "sim_prompt_other": {
+        "max": 0.58984,
+        "mean": 0.55477,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.567422,
+      "sim_target_centroid": 0.106146,
+      "target_speaker": "fr-10065",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11247",
+      "gap": 0.066867,
+      "gap_target": 0.412492,
+      "has_prompt_other_control": true,
+      "item": "fr__2284_1565_000029",
+      "key": "upb_true_cfg2__fr__2284_1565_000029__pp_parent__s11",
+      "prompt_key": "real__it__r9__8384_7720_000020",
+      "prompt_self_sim_other": {
+        "max": 0.782167,
+        "mean": 0.767184,
+        "n": 4
+      },
+      "prompt_speaker": "it-8384",
+      "sim_donor_best_centroid": 0.389826,
+      "sim_donor_utterance_max": 0.425022,
+      "sim_prompt_centroid": 0.521036,
+      "sim_prompt_other": {
+        "max": 0.550915,
+        "mean": 0.495011,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.456694,
+      "sim_target_centroid": 0.044202,
+      "target_speaker": "fr-2284",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-13142",
+      "gap": -0.086589,
+      "gap_target": 0.325948,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000221",
+      "key": "upb_true_cfg2__fr__10032_9061_000221__pp_parent__s11",
+      "prompt_key": "real__it__r9__7936_7270_000021",
+      "prompt_self_sim_other": {
+        "max": 0.828021,
+        "mean": 0.726307,
+        "n": 4
+      },
+      "prompt_speaker": "it-7936",
+      "sim_donor_best_centroid": 0.391489,
+      "sim_donor_utterance_max": 0.423369,
+      "sim_prompt_centroid": 0.408891,
+      "sim_prompt_other": {
+        "max": 0.460442,
+        "mean": 0.377573,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.3049,
+      "sim_target_centroid": -0.021048,
+      "target_speaker": "fr-10032",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.064386,
+      "gap_target": 0.212621,
+      "has_prompt_other_control": true,
+      "item": "fr__12968_10625_000036",
+      "key": "upb_true_cfg2__fr__12968_10625_000036__pp_parent__s11",
+      "prompt_key": "real__it__r9__9185_10011_000446",
+      "prompt_self_sim_other": {
+        "max": 0.733399,
+        "mean": 0.637134,
+        "n": 5
+      },
+      "prompt_speaker": "it-9185",
+      "sim_donor_best_centroid": 0.457392,
+      "sim_donor_utterance_max": 0.556542,
+      "sim_prompt_centroid": 0.523452,
+      "sim_prompt_other": {
+        "max": 0.523576,
+        "mean": 0.446879,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.521778,
+      "sim_target_centroid": 0.309157,
+      "target_speaker": "fr-12968",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11247",
+      "gap": 0.210831,
+      "gap_target": 0.423187,
+      "has_prompt_other_control": true,
+      "item": "fr__2506_3103_000028",
+      "key": "upb_true_cfg2__fr__2506_3103_000028__pp_parent__s11",
+      "prompt_key": "real__it__r9__8207_6815_000125",
+      "prompt_self_sim_other": {
+        "max": 0.837444,
+        "mean": 0.825776,
+        "n": 4
+      },
+      "prompt_speaker": "it-8207",
+      "sim_donor_best_centroid": 0.441286,
+      "sim_donor_utterance_max": 0.538191,
+      "sim_prompt_centroid": 0.668917,
+      "sim_prompt_other": {
+        "max": 0.648603,
+        "mean": 0.626136,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.652116,
+      "sim_target_centroid": 0.22893,
+      "target_speaker": "fr-2506",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2033",
+      "gap": 0.013282,
+      "gap_target": 0.235755,
+      "has_prompt_other_control": false,
+      "item": "fr__12899_10625_000706",
+      "key": "upb_true_cfg2__fr__12899_10625_000706__pp_parent__s11",
+      "prompt_key": "real__it__r9__2301252675560146623",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-2301252675560146623",
+      "sim_donor_best_centroid": 0.412475,
+      "sim_donor_utterance_max": 0.435619,
+      "sim_prompt_centroid": 0.425757,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.425757,
+      "sim_target_centroid": 0.190002,
+      "target_speaker": "fr-12899",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12968",
+      "gap": 0.044327,
+      "gap_target": 0.560844,
+      "has_prompt_other_control": true,
+      "item": "fr__11772_10625_000051",
+      "key": "upb_true_cfg2__fr__11772_10625_000051__pp_parent__s11",
+      "prompt_key": "real__it__r9__3863_2532_000045",
+      "prompt_self_sim_other": {
+        "max": 0.910299,
+        "mean": 0.875261,
+        "n": 4
+      },
+      "prompt_speaker": "it-3863",
+      "sim_donor_best_centroid": 0.507228,
+      "sim_donor_utterance_max": 0.541211,
+      "sim_prompt_centroid": 0.60628,
+      "sim_prompt_other": {
+        "max": 0.635068,
+        "mean": 0.586201,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.551555,
+      "sim_target_centroid": -0.009288,
+      "target_speaker": "fr-11772",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.148886,
+      "gap_target": 0.549885,
+      "has_prompt_other_control": true,
+      "item": "fr__12501_11650_000348",
+      "key": "upb_true_cfg2__fr__12501_11650_000348__pp_parent__s11",
+      "prompt_key": "real__it__r9__5014_4125_000147",
+      "prompt_self_sim_other": {
+        "max": 0.820112,
+        "mean": 0.716185,
+        "n": 5
+      },
+      "prompt_speaker": "it-5014",
+      "sim_donor_best_centroid": 0.473728,
+      "sim_donor_utterance_max": 0.571143,
+      "sim_prompt_centroid": 0.64215,
+      "sim_prompt_other": {
+        "max": 0.597663,
+        "mean": 0.537087,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.622613,
+      "sim_target_centroid": 0.072728,
+      "target_speaker": "fr-12501",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.15632,
+      "gap_target": 0.360939,
+      "has_prompt_other_control": true,
+      "item": "fr__12713_10527_000307",
+      "key": "upb_true_cfg2__fr__12713_10527_000307__pp_parent__s11",
+      "prompt_key": "real__it__r9__1157_529_000031",
+      "prompt_self_sim_other": {
+        "max": 0.65609,
+        "mean": 0.461275,
+        "n": 6
+      },
+      "prompt_speaker": "it-1157",
+      "sim_donor_best_centroid": 0.30717,
+      "sim_donor_utterance_max": 0.377377,
+      "sim_prompt_centroid": 0.409018,
+      "sim_prompt_other": {
+        "max": 0.406058,
+        "mean": 0.302124,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.463489,
+      "sim_target_centroid": 0.10255,
+      "target_speaker": "fr-12713",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11247",
+      "gap": -0.199073,
+      "gap_target": -0.108273,
+      "has_prompt_other_control": true,
+      "item": "fr__13611_14327_000048",
+      "key": "upb_true_cfg2__fr__13611_14327_000048__pp_parent__s11",
+      "prompt_key": "real__it__r9__8828_7877_000152",
+      "prompt_self_sim_other": {
+        "max": 0.626327,
+        "mean": 0.566309,
+        "n": 5
+      },
+      "prompt_speaker": "it-8828",
+      "sim_donor_best_centroid": 0.501631,
+      "sim_donor_utterance_max": 0.511012,
+      "sim_prompt_centroid": 0.152674,
+      "sim_prompt_other": {
+        "max": 0.13885,
+        "mean": 0.096129,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.302557,
+      "sim_target_centroid": 0.410831,
+      "target_speaker": "fr-13611",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2771",
+      "gap": 0.121491,
+      "gap_target": 0.332931,
+      "has_prompt_other_control": false,
+      "item": "fr__10620_10625_000105",
+      "key": "upb_true_cfg2__fr__10620_10625_000105__pp_parent__s11",
+      "prompt_key": "real__it__r9__10937453126611390304",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-10937453126611390304",
+      "sim_donor_best_centroid": 0.265936,
+      "sim_donor_utterance_max": 0.313789,
+      "sim_prompt_centroid": 0.387427,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.387427,
+      "sim_target_centroid": 0.054496,
+      "target_speaker": "fr-10620",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2033",
+      "gap": 0.139252,
+      "gap_target": 0.427132,
+      "has_prompt_other_control": true,
+      "item": "fr__1887_1417_000021",
+      "key": "upb_true_cfg2__fr__1887_1417_000021__pp_parent__s11",
+      "prompt_key": "real__it__r9__2033_10011_000118",
+      "prompt_self_sim_other": {
+        "max": 0.887042,
+        "mean": 0.710291,
+        "n": 4
+      },
+      "prompt_speaker": "it-2033",
+      "sim_donor_best_centroid": 0.481856,
+      "sim_donor_utterance_max": 0.532161,
+      "sim_prompt_centroid": 0.572067,
+      "sim_prompt_other": {
+        "max": 0.646986,
+        "mean": 0.487182,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.621109,
+      "sim_target_centroid": 0.193977,
+      "target_speaker": "fr-1887",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11875",
+      "gap": -0.047233,
+      "gap_target": 0.438204,
+      "has_prompt_other_control": true,
+      "item": "fr__12512_11650_000169",
+      "key": "upb_true_cfg2__fr__12512_11650_000169__pp_parent__s11",
+      "prompt_key": "real__it__r9__1558_11418_000059",
+      "prompt_self_sim_other": {
+        "max": 0.867293,
+        "mean": 0.807627,
+        "n": 4
+      },
+      "prompt_speaker": "it-1558",
+      "sim_donor_best_centroid": 0.556408,
+      "sim_donor_utterance_max": 0.588348,
+      "sim_prompt_centroid": 0.532667,
+      "sim_prompt_other": {
+        "max": 0.555953,
+        "mean": 0.496781,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.509175,
+      "sim_target_centroid": 0.070971,
+      "target_speaker": "fr-12512",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12968",
+      "gap": 0.187038,
+      "gap_target": 0.608565,
+      "has_prompt_other_control": true,
+      "item": "fr__2596_1417_000011",
+      "key": "upb_true_cfg2__fr__2596_1417_000011__pp_parent__s11",
+      "prompt_key": "real__it__r9__844_529_000038",
+      "prompt_self_sim_other": {
+        "max": 0.851388,
+        "mean": 0.836351,
+        "n": 5
+      },
+      "prompt_speaker": "it-844",
+      "sim_donor_best_centroid": 0.388417,
+      "sim_donor_utterance_max": 0.45666,
+      "sim_prompt_centroid": 0.569633,
+      "sim_prompt_other": {
+        "max": 0.561199,
+        "mean": 0.528696,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.575456,
+      "sim_target_centroid": -0.033109,
+      "target_speaker": "fr-2596",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11822",
+      "gap": 0.281898,
+      "gap_target": 0.380861,
+      "has_prompt_other_control": false,
+      "item": "fr__13658_14327_000008",
+      "key": "upb_true_cfg2__fr__13658_14327_000008__pp_parent__s11",
+      "prompt_key": "real__it__r9__5722996615955947517",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-5722996615955947517",
+      "sim_donor_best_centroid": 0.25129,
+      "sim_donor_utterance_max": 0.304548,
+      "sim_prompt_centroid": 0.533188,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.533188,
+      "sim_target_centroid": 0.152327,
+      "target_speaker": "fr-13658",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-10058",
+      "gap": -0.089572,
+      "gap_target": 0.235909,
+      "has_prompt_other_control": true,
+      "item": "fr__1869_1028_000046",
+      "key": "upb_true_cfg2__fr__1869_1028_000046__pp_parent__s11",
+      "prompt_key": "real__it__r9__1157_529_000197",
+      "prompt_self_sim_other": {
+        "max": 0.334247,
+        "mean": 0.284898,
+        "n": 6
+      },
+      "prompt_speaker": "it-1157",
+      "sim_donor_best_centroid": 0.428624,
+      "sim_donor_utterance_max": 0.455566,
+      "sim_prompt_centroid": 0.512903,
+      "sim_prompt_other": {
+        "max": 0.501037,
+        "mean": 0.419219,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.339052,
+      "sim_target_centroid": 0.103142,
+      "target_speaker": "fr-1869",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2284",
+      "gap": 0.210377,
+      "gap_target": 0.359267,
+      "has_prompt_other_control": true,
+      "item": "fr__1745_1167_000002",
+      "key": "upb_true_cfg2__fr__1745_1167_000002__pp_parent__s11",
+      "prompt_key": "real__it__r9__7440_6815_000084",
+      "prompt_self_sim_other": {
+        "max": 0.828245,
+        "mean": 0.781417,
+        "n": 4
+      },
+      "prompt_speaker": "it-7440",
+      "sim_donor_best_centroid": 0.197332,
+      "sim_donor_utterance_max": 0.224372,
+      "sim_prompt_centroid": 0.500079,
+      "sim_prompt_other": {
+        "max": 0.533165,
+        "mean": 0.472834,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.407709,
+      "sim_target_centroid": 0.048441,
+      "target_speaker": "fr-1745",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-13142",
+      "gap": 0.261671,
+      "gap_target": 0.42495,
+      "has_prompt_other_control": true,
+      "item": "fr__1127_1745_000029",
+      "key": "upb_true_cfg2__fr__1127_1745_000029__pp_parent__s11",
+      "prompt_key": "real__it__r9__4705_4125_000076",
+      "prompt_self_sim_other": {
+        "max": 0.635486,
+        "mean": 0.567864,
+        "n": 4
+      },
+      "prompt_speaker": "it-4705",
+      "sim_donor_best_centroid": 0.170036,
+      "sim_donor_utterance_max": 0.271057,
+      "sim_prompt_centroid": 0.588156,
+      "sim_prompt_other": {
+        "max": 0.567395,
+        "mean": 0.53583,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.431706,
+      "sim_target_centroid": 0.006756,
+      "target_speaker": "fr-1127",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12713",
+      "gap": 0.163282,
+      "gap_target": 0.496728,
+      "has_prompt_other_control": true,
+      "item": "fr__10620_10625_000042",
+      "key": "upb_true_cfg2__fr__10620_10625_000042__pp_parent__s11",
+      "prompt_key": "real__it__r9__1157_529_000110",
+      "prompt_self_sim_other": {
+        "max": 0.758553,
+        "mean": 0.618331,
+        "n": 6
+      },
+      "prompt_speaker": "it-1157",
+      "sim_donor_best_centroid": 0.357648,
+      "sim_donor_utterance_max": 0.414231,
+      "sim_prompt_centroid": 0.538758,
+      "sim_prompt_other": {
+        "max": 0.513657,
+        "mean": 0.412887,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.52093,
+      "sim_target_centroid": 0.024202,
+      "target_speaker": "fr-10620",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.298143,
+      "gap_target": 0.743275,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000060",
+      "key": "upb_true_cfg2__fr__10032_9061_000060__pp_parent__s11",
+      "prompt_key": "real__it__r9__4649_3829_000166",
+      "prompt_self_sim_other": {
+        "max": 0.829054,
+        "mean": 0.803187,
+        "n": 4
+      },
+      "prompt_speaker": "it-4649",
+      "sim_donor_best_centroid": 0.353896,
+      "sim_donor_utterance_max": 0.42652,
+      "sim_prompt_centroid": 0.711911,
+      "sim_prompt_other": {
+        "max": 0.694335,
+        "mean": 0.658081,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.652039,
+      "sim_target_centroid": -0.091237,
+      "target_speaker": "fr-10032",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-1243",
+      "gap": 0.121757,
+      "gap_target": 0.121757,
+      "has_prompt_other_control": false,
+      "item": "fr__1243_974_000340",
+      "key": "upb_true_cfg2__fr__1243_974_000340__pp_parent__s11",
+      "prompt_key": "real__it__r9__10850676701151360685",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-10850676701151360685",
+      "sim_donor_best_centroid": 0.298552,
+      "sim_donor_utterance_max": 0.319656,
+      "sim_prompt_centroid": 0.420309,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.420309,
+      "sim_target_centroid": 0.298552,
+      "target_speaker": "fr-1243",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-1989",
+      "gap": -0.003909,
+      "gap_target": 0.393201,
+      "has_prompt_other_control": false,
+      "item": "fr__11875_11650_000140",
+      "key": "upb_true_cfg2__fr__11875_11650_000140__pp_parent__s11",
+      "prompt_key": "real__it__r9__4617552678570103902",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-4617552678570103902",
+      "sim_donor_best_centroid": 0.33307,
+      "sim_donor_utterance_max": 0.393416,
+      "sim_prompt_centroid": 0.329161,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.329161,
+      "sim_target_centroid": -0.06404,
+      "target_speaker": "fr-11875",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.032208,
+      "gap_target": 0.392012,
+      "has_prompt_other_control": true,
+      "item": "fr__1624_1167_000009",
+      "key": "upb_true_cfg2__fr__1624_1167_000009__pp_parent__s11",
+      "prompt_key": "real__it__r9__2019_1577_000267",
+      "prompt_self_sim_other": {
+        "max": 0.656544,
+        "mean": 0.632736,
+        "n": 4
+      },
+      "prompt_speaker": "it-2019",
+      "sim_donor_best_centroid": 0.474032,
+      "sim_donor_utterance_max": 0.506556,
+      "sim_prompt_centroid": 0.579522,
+      "sim_prompt_other": {
+        "max": 0.551983,
+        "mean": 0.514663,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.50624,
+      "sim_target_centroid": 0.114228,
+      "target_speaker": "fr-1624",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2506",
+      "gap": -0.013661,
+      "gap_target": 0.206675,
+      "has_prompt_other_control": true,
+      "item": "fr__2033_2432_000031",
+      "key": "upb_true_cfg2__fr__2033_2432_000031__pp_parent__s11",
+      "prompt_key": "real__it__r9__2858_2532_000012",
+      "prompt_self_sim_other": {
+        "max": 0.724705,
+        "mean": 0.701824,
+        "n": 4
+      },
+      "prompt_speaker": "it-2858",
+      "sim_donor_best_centroid": 0.505158,
+      "sim_donor_utterance_max": 0.556381,
+      "sim_prompt_centroid": 0.64615,
+      "sim_prompt_other": {
+        "max": 0.667607,
+        "mean": 0.613472,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.491497,
+      "sim_target_centroid": 0.284822,
+      "target_speaker": "fr-2033",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11954",
+      "gap": -0.119868,
+      "gap_target": 0.166396,
+      "has_prompt_other_control": false,
+      "item": "fr__1649_1028_000004",
+      "key": "upb_true_cfg2__fr__1649_1028_000004__pp_parent__s11",
+      "prompt_key": "real__it__r9__15123937135893193479",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-15123937135893193479",
+      "sim_donor_best_centroid": 0.407591,
+      "sim_donor_utterance_max": 0.493952,
+      "sim_prompt_centroid": 0.287723,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.287723,
+      "sim_target_centroid": 0.121327,
+      "target_speaker": "fr-1649",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-1869",
+      "gap": -0.232209,
+      "gap_target": -0.223416,
+      "has_prompt_other_control": true,
+      "item": "fr__11954_7727_000041",
+      "key": "upb_true_cfg2__fr__11954_7727_000041__pp_parent__s11",
+      "prompt_key": "real__it__r9__8828_7877_000150",
+      "prompt_self_sim_other": {
+        "max": 0.559699,
+        "mean": 0.522264,
+        "n": 5
+      },
+      "prompt_speaker": "it-8828",
+      "sim_donor_best_centroid": 0.455427,
+      "sim_donor_utterance_max": 0.526434,
+      "sim_prompt_centroid": 0.285111,
+      "sim_prompt_other": {
+        "max": 0.306865,
+        "mean": 0.247875,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.223218,
+      "sim_target_centroid": 0.446634,
+      "target_speaker": "fr-11954",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11875",
+      "gap": -0.017303,
+      "gap_target": 0.315305,
+      "has_prompt_other_control": true,
+      "item": "fr__10058_9061_000069",
+      "key": "upb_true_cfg2__fr__10058_9061_000069__pp_parent__s11",
+      "prompt_key": "real__it__r9__5421_5281_000143",
+      "prompt_self_sim_other": {
+        "max": 0.779975,
+        "mean": 0.765143,
+        "n": 4
+      },
+      "prompt_speaker": "it-5421",
+      "sim_donor_best_centroid": 0.450048,
+      "sim_donor_utterance_max": 0.498382,
+      "sim_prompt_centroid": 0.48766,
+      "sim_prompt_other": {
+        "max": 0.464113,
+        "mean": 0.448961,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.432745,
+      "sim_target_centroid": 0.117441,
+      "target_speaker": "fr-10058",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2506",
+      "gap": -0.252866,
+      "gap_target": 0.105627,
+      "has_prompt_other_control": true,
+      "item": "fr__2297_1745_000005",
+      "key": "upb_true_cfg2__fr__2297_1745_000005__pp_parent__s11",
+      "prompt_key": "real__it__r9__5014_4125_000041",
+      "prompt_self_sim_other": {
+        "max": 0.573544,
+        "mean": 0.527485,
+        "n": 5
+      },
+      "prompt_speaker": "it-5014",
+      "sim_donor_best_centroid": 0.58937,
+      "sim_donor_utterance_max": 0.630592,
+      "sim_prompt_centroid": 0.510791,
+      "sim_prompt_other": {
+        "max": 0.497604,
+        "mean": 0.458969,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.336504,
+      "sim_target_centroid": 0.230877,
+      "target_speaker": "fr-2297",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2771",
+      "gap": -0.063652,
+      "gap_target": 0.229442,
+      "has_prompt_other_control": false,
+      "item": "fr__125_486_000024",
+      "key": "upb_true_cfg2__fr__125_486_000024__pp_parent__s11",
+      "prompt_key": "real__it__r9__11983782683598040217",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-11983782683598040217",
+      "sim_donor_best_centroid": 0.323021,
+      "sim_donor_utterance_max": 0.394736,
+      "sim_prompt_centroid": 0.259369,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.259369,
+      "sim_target_centroid": 0.029927,
+      "target_speaker": "fr-125",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-13142",
+      "gap": -0.048837,
+      "gap_target": 0.287049,
+      "has_prompt_other_control": false,
+      "item": "fr__11822_11650_000485",
+      "key": "upb_true_cfg2__fr__11822_11650_000485__pp_parent__s11",
+      "prompt_key": "real__it__r9__1697629814118148076",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-1697629814118148076",
+      "sim_donor_best_centroid": 0.39738,
+      "sim_donor_utterance_max": 0.440271,
+      "sim_prompt_centroid": 0.348543,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.348543,
+      "sim_target_centroid": 0.061494,
+      "target_speaker": "fr-11822",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2771",
+      "gap": 0.098615,
+      "gap_target": 0.346547,
+      "has_prompt_other_control": false,
+      "item": "fr__1329_1028_000061",
+      "key": "upb_true_cfg2__fr__1329_1028_000061__pp_parent__s11",
+      "prompt_key": "real__it__r9__1112691324590009621",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-1112691324590009621",
+      "sim_donor_best_centroid": 0.354238,
+      "sim_donor_utterance_max": 0.400038,
+      "sim_prompt_centroid": 0.452854,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.452854,
+      "sim_target_centroid": 0.106307,
+      "target_speaker": "fr-1329",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12968",
+      "gap": -0.178101,
+      "gap_target": 0.000129,
+      "has_prompt_other_control": false,
+      "item": "fr__11247_11650_000195",
+      "key": "upb_true_cfg2__fr__11247_11650_000195__pp_parent__s11",
+      "prompt_key": "real__it__r9__8703400231987310974",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-8703400231987310974",
+      "sim_donor_best_centroid": 0.461481,
+      "sim_donor_utterance_max": 0.514686,
+      "sim_prompt_centroid": 0.28338,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.28338,
+      "sim_target_centroid": 0.283251,
+      "target_speaker": "fr-11247",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2506",
+      "gap": 0.168147,
+      "gap_target": 0.493871,
+      "has_prompt_other_control": true,
+      "item": "fr__12709_10527_000123",
+      "key": "upb_true_cfg2__fr__12709_10527_000123__pp_parent__s11",
+      "prompt_key": "real__it__r9__9657_8906_000061",
+      "prompt_self_sim_other": {
+        "max": 0.859038,
+        "mean": 0.808268,
+        "n": 4
+      },
+      "prompt_speaker": "it-9657",
+      "sim_donor_best_centroid": 0.327893,
+      "sim_donor_utterance_max": 0.402528,
+      "sim_prompt_centroid": 0.506988,
+      "sim_prompt_other": {
+        "max": 0.531881,
+        "mean": 0.464648,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.496041,
+      "sim_target_centroid": 0.002169,
+      "target_speaker": "fr-12709",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-13142",
+      "gap": -0.150948,
+      "gap_target": 0.213832,
+      "has_prompt_other_control": true,
+      "item": "fr__1579_1028_000002",
+      "key": "upb_true_cfg2__fr__1579_1028_000002__pp_parent__s11",
+      "prompt_key": "real__it__r9__6299_5281_000020",
+      "prompt_self_sim_other": {
+        "max": 0.793666,
+        "mean": 0.756208,
+        "n": 5
+      },
+      "prompt_speaker": "it-6299",
+      "sim_donor_best_centroid": 0.475527,
+      "sim_donor_utterance_max": 0.53916,
+      "sim_prompt_centroid": 0.40596,
+      "sim_prompt_other": {
+        "max": 0.416085,
+        "mean": 0.381457,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.324579,
+      "sim_target_centroid": 0.110747,
+      "target_speaker": "fr-1579",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11247",
+      "gap": -0.31718,
+      "gap_target": -0.102848,
+      "has_prompt_other_control": false,
+      "item": "fr__13142_13814_000399",
+      "key": "upb_true_cfg2__fr__13142_13814_000399__pp_parent__s11",
+      "prompt_key": "real__it__r9__14515191239040391059",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-14515191239040391059",
+      "sim_donor_best_centroid": 0.587269,
+      "sim_donor_utterance_max": 0.575672,
+      "sim_prompt_centroid": 0.270089,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.270089,
+      "sim_target_centroid": 0.372937,
+      "target_speaker": "fr-13142",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-2033",
+      "gap": 0.056369,
+      "gap_target": 0.433623,
+      "has_prompt_other_control": false,
+      "item": "fr__10058_9061_000029",
+      "key": "upb_true_cfg2__fr__10058_9061_000029__pp_parent__s11",
+      "prompt_key": "real__it__r9__4051999289985216562",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-4051999289985216562",
+      "sim_donor_best_centroid": 0.378348,
+      "sim_donor_utterance_max": 0.388998,
+      "sim_prompt_centroid": 0.434717,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.434717,
+      "sim_target_centroid": 0.001094,
+      "target_speaker": "fr-10058",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-12968",
+      "gap": -0.080582,
+      "gap_target": 0.231848,
+      "has_prompt_other_control": false,
+      "item": "fr__1817_1028_000021",
+      "key": "upb_true_cfg2__fr__1817_1028_000021__pp_parent__s11",
+      "prompt_key": "real__it__r9__4378203354352085272",
+      "prompt_self_sim_other": null,
+      "prompt_speaker": "it-utt-4378203354352085272",
+      "sim_donor_best_centroid": 0.442522,
+      "sim_donor_utterance_max": 0.473498,
+      "sim_prompt_centroid": 0.36194,
+      "sim_prompt_other": null,
+      "sim_prompt_wav": 0.36194,
+      "sim_target_centroid": 0.130092,
+      "target_speaker": "fr-1817",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-1624",
+      "gap": 0.165216,
+      "gap_target": 0.290104,
+      "has_prompt_other_control": true,
+      "item": "fr__1989_2928_000011",
+      "key": "upb_true_cfg2__fr__1989_2928_000011__pp_parent__s11",
+      "prompt_key": "real__it__r9__4998_10011_000002",
+      "prompt_self_sim_other": {
+        "max": 0.791291,
+        "mean": 0.735041,
+        "n": 4
+      },
+      "prompt_speaker": "it-4998",
+      "sim_donor_best_centroid": 0.394168,
+      "sim_donor_utterance_max": 0.449207,
+      "sim_prompt_centroid": 0.451258,
+      "sim_prompt_other": {
+        "max": 0.453849,
+        "mean": 0.366672,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.559384,
+      "sim_target_centroid": 0.269281,
+      "target_speaker": "fr-1989",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.009767,
+      "gap_target": 0.502794,
+      "has_prompt_other_control": true,
+      "item": "fr__2771_1745_000030",
+      "key": "upb_true_cfg2__fr__2771_1745_000030__pp_parent__s11",
+      "prompt_key": "real__it__r9__9185_10011_000324",
+      "prompt_self_sim_other": {
+        "max": 0.773898,
+        "mean": 0.700864,
+        "n": 5
+      },
+      "prompt_speaker": "it-9185",
+      "sim_donor_best_centroid": 0.621198,
+      "sim_donor_utterance_max": 0.643155,
+      "sim_prompt_centroid": 0.571963,
+      "sim_prompt_other": {
+        "max": 0.600037,
+        "mean": 0.476127,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.630965,
+      "sim_target_centroid": 0.128171,
+      "target_speaker": "fr-2771",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "parent",
+      "donor_best_speaker": "fr-1127",
+      "gap": -0.027259,
+      "gap_target": 0.359596,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000443",
+      "key": "upb_true_cfg2__fr__10065_10039_000443__pp_parent__s11",
+      "prompt_key": "real__it__r9__6299_5281_000031",
+      "prompt_self_sim_other": {
+        "max": 0.85425,
+        "mean": 0.794832,
+        "n": 5
+      },
+      "prompt_speaker": "it-6299",
+      "sim_donor_best_centroid": 0.475104,
+      "sim_donor_utterance_max": 0.542791,
+      "sim_prompt_centroid": 0.456307,
+      "sim_prompt_other": {
+        "max": 0.465596,
+        "mean": 0.412163,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.447846,
+      "sim_target_centroid": 0.08825,
+      "target_speaker": "fr-10065",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.065919,
+      "gap_target": 0.506782,
+      "has_prompt_other_control": true,
+      "item": "fr__11954_7727_000041",
+      "key": "upb_true_cfg2__fr__11954_7727_000041__pp_unseen__s11",
+      "prompt_key": "real__6128_5982_000349",
+      "prompt_self_sim_other": {
+        "max": 0.893476,
+        "mean": 0.820723,
+        "n": 6
+      },
+      "prompt_speaker": "fr-6128",
+      "sim_donor_best_centroid": 0.622893,
+      "sim_donor_utterance_max": 0.647348,
+      "sim_prompt_centroid": 0.754452,
+      "sim_prompt_other": {
+        "max": 0.725487,
+        "mean": 0.694085,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.688812,
+      "sim_target_centroid": 0.18203,
+      "target_speaker": "fr-11954",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1745",
+      "gap": 0.201231,
+      "gap_target": 0.607133,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000060",
+      "key": "upb_true_cfg2__fr__10032_9061_000060__pp_unseen__s11",
+      "prompt_key": "real__753_4230_000011",
+      "prompt_self_sim_other": {
+        "max": 0.943439,
+        "mean": 0.883654,
+        "n": 6
+      },
+      "prompt_speaker": "fr-753",
+      "sim_donor_best_centroid": 0.398295,
+      "sim_donor_utterance_max": 0.432115,
+      "sim_prompt_centroid": 0.648992,
+      "sim_prompt_other": {
+        "max": 0.658553,
+        "mean": 0.611756,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.599526,
+      "sim_target_centroid": -0.007607,
+      "target_speaker": "fr-10032",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1243",
+      "gap": -0.021817,
+      "gap_target": 0.382037,
+      "has_prompt_other_control": true,
+      "item": "fr__2596_1417_000011",
+      "key": "upb_true_cfg2__fr__2596_1417_000011__pp_unseen__s11",
+      "prompt_key": "real__3204_1745_000085",
+      "prompt_self_sim_other": {
+        "max": 0.931353,
+        "mean": 0.862988,
+        "n": 4
+      },
+      "prompt_speaker": "fr-3204",
+      "sim_donor_best_centroid": 0.546829,
+      "sim_donor_utterance_max": 0.650708,
+      "sim_prompt_centroid": 0.506798,
+      "sim_prompt_other": {
+        "max": 0.520104,
+        "mean": 0.470624,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.525012,
+      "sim_target_centroid": 0.142975,
+      "target_speaker": "fr-2596",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.006231,
+      "gap_target": 0.231141,
+      "has_prompt_other_control": true,
+      "item": "fr__1989_2928_000011",
+      "key": "upb_true_cfg2__fr__1989_2928_000011__pp_unseen__s11",
+      "prompt_key": "real__3270_2576_000040",
+      "prompt_self_sim_other": {
+        "max": 0.690463,
+        "mean": 0.636745,
+        "n": 5
+      },
+      "prompt_speaker": "fr-3270",
+      "sim_donor_best_centroid": 0.447007,
+      "sim_donor_utterance_max": 0.522292,
+      "sim_prompt_centroid": 0.511036,
+      "sim_prompt_other": {
+        "max": 0.534524,
+        "mean": 0.462354,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.453238,
+      "sim_target_centroid": 0.222098,
+      "target_speaker": "fr-1989",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.190042,
+      "gap_target": 0.529634,
+      "has_prompt_other_control": true,
+      "item": "fr__2297_1745_000005",
+      "key": "upb_true_cfg2__fr__2297_1745_000005__pp_unseen__s11",
+      "prompt_key": "real__5525_3078_000026",
+      "prompt_self_sim_other": {
+        "max": 0.935406,
+        "mean": 0.878818,
+        "n": 5
+      },
+      "prompt_speaker": "fr-5525",
+      "sim_donor_best_centroid": 0.464644,
+      "sim_donor_utterance_max": 0.501731,
+      "sim_prompt_centroid": 0.717049,
+      "sim_prompt_other": {
+        "max": 0.712092,
+        "mean": 0.684378,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.654686,
+      "sim_target_centroid": 0.125052,
+      "target_speaker": "fr-2297",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1745",
+      "gap": 0.313924,
+      "gap_target": 0.520301,
+      "has_prompt_other_control": true,
+      "item": "fr__11247_11650_000195",
+      "key": "upb_true_cfg2__fr__11247_11650_000195__pp_unseen__s11",
+      "prompt_key": "real__753_4230_000001",
+      "prompt_self_sim_other": {
+        "max": 0.921618,
+        "mean": 0.849725,
+        "n": 6
+      },
+      "prompt_speaker": "fr-753",
+      "sim_donor_best_centroid": 0.277155,
+      "sim_donor_utterance_max": 0.309377,
+      "sim_prompt_centroid": 0.631114,
+      "sim_prompt_other": {
+        "max": 0.640828,
+        "mean": 0.593558,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.591079,
+      "sim_target_centroid": 0.070779,
+      "target_speaker": "fr-11247",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-10058",
+      "gap": 0.507703,
+      "gap_target": 0.802718,
+      "has_prompt_other_control": true,
+      "item": "fr__2033_2432_000031",
+      "key": "upb_true_cfg2__fr__2033_2432_000031__pp_unseen__s11",
+      "prompt_key": "real__7423_2928_000143",
+      "prompt_self_sim_other": {
+        "max": 0.929123,
+        "mean": 0.8394,
+        "n": 6
+      },
+      "prompt_speaker": "fr-7423",
+      "sim_donor_best_centroid": 0.325135,
+      "sim_donor_utterance_max": 0.3737,
+      "sim_prompt_centroid": 0.833436,
+      "sim_prompt_other": {
+        "max": 0.817092,
+        "mean": 0.759771,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.832838,
+      "sim_target_centroid": 0.03012,
+      "target_speaker": "fr-2033",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2284",
+      "gap": -0.101467,
+      "gap_target": 0.401823,
+      "has_prompt_other_control": true,
+      "item": "fr__12709_10527_000123",
+      "key": "upb_true_cfg2__fr__12709_10527_000123__pp_unseen__s11",
+      "prompt_key": "real__5764_1745_000126",
+      "prompt_self_sim_other": {
+        "max": 0.797395,
+        "mean": 0.574624,
+        "n": 4
+      },
+      "prompt_speaker": "fr-5764",
+      "sim_donor_best_centroid": 0.628483,
+      "sim_donor_utterance_max": 0.650049,
+      "sim_prompt_centroid": 0.544407,
+      "sim_prompt_other": {
+        "max": 0.558482,
+        "mean": 0.372574,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.527016,
+      "sim_target_centroid": 0.125193,
+      "target_speaker": "fr-12709",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-11954",
+      "gap": 0.22148,
+      "gap_target": 0.600722,
+      "has_prompt_other_control": true,
+      "item": "fr__1649_1028_000004",
+      "key": "upb_true_cfg2__fr__1649_1028_000004__pp_unseen__s11",
+      "prompt_key": "real__52_4703_000007",
+      "prompt_self_sim_other": {
+        "max": 0.940798,
+        "mean": 0.921606,
+        "n": 4
+      },
+      "prompt_speaker": "fr-52",
+      "sim_donor_best_centroid": 0.515189,
+      "sim_donor_utterance_max": 0.58805,
+      "sim_prompt_centroid": 0.701167,
+      "sim_prompt_other": {
+        "max": 0.682339,
+        "mean": 0.662555,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.73667,
+      "sim_target_centroid": 0.135948,
+      "target_speaker": "fr-1649",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2771",
+      "gap": 0.126508,
+      "gap_target": 0.617907,
+      "has_prompt_other_control": true,
+      "item": "fr__11875_11650_000140",
+      "key": "upb_true_cfg2__fr__11875_11650_000140__pp_unseen__s11",
+      "prompt_key": "real__2904_2413_000041",
+      "prompt_self_sim_other": {
+        "max": 0.945233,
+        "mean": 0.93832,
+        "n": 4
+      },
+      "prompt_speaker": "fr-2904",
+      "sim_donor_best_centroid": 0.451953,
+      "sim_donor_utterance_max": 0.502239,
+      "sim_prompt_centroid": 0.587921,
+      "sim_prompt_other": {
+        "max": 0.605322,
+        "mean": 0.569739,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.578461,
+      "sim_target_centroid": -0.039446,
+      "target_speaker": "fr-11875",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.211119,
+      "gap_target": 0.5206,
+      "has_prompt_other_control": true,
+      "item": "fr__10032_9061_000221",
+      "key": "upb_true_cfg2__fr__10032_9061_000221__pp_unseen__s11",
+      "prompt_key": "real__6249_11031_000303",
+      "prompt_self_sim_other": {
+        "max": 0.779121,
+        "mean": 0.695269,
+        "n": 5
+      },
+      "prompt_speaker": "fr-6249",
+      "sim_donor_best_centroid": 0.392097,
+      "sim_donor_utterance_max": 0.43172,
+      "sim_prompt_centroid": 0.627953,
+      "sim_prompt_other": {
+        "max": 0.706778,
+        "mean": 0.545609,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.603216,
+      "sim_target_centroid": 0.082616,
+      "target_speaker": "fr-10032",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.094251,
+      "gap_target": 0.568059,
+      "has_prompt_other_control": true,
+      "item": "fr__13142_13814_000399",
+      "key": "upb_true_cfg2__fr__13142_13814_000399__pp_unseen__s11",
+      "prompt_key": "real__7377_5508_000239",
+      "prompt_self_sim_other": {
+        "max": 0.909654,
+        "mean": 0.876377,
+        "n": 5
+      },
+      "prompt_speaker": "fr-7377",
+      "sim_donor_best_centroid": 0.465054,
+      "sim_donor_utterance_max": 0.492279,
+      "sim_prompt_centroid": 0.469676,
+      "sim_prompt_other": {
+        "max": 0.438843,
+        "mean": 0.423178,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.559305,
+      "sim_target_centroid": -0.008754,
+      "target_speaker": "fr-13142",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1329",
+      "gap": 0.052636,
+      "gap_target": 0.224153,
+      "has_prompt_other_control": true,
+      "item": "fr__13611_14327_000048",
+      "key": "upb_true_cfg2__fr__13611_14327_000048__pp_unseen__s11",
+      "prompt_key": "real__6128_5982_000240",
+      "prompt_self_sim_other": {
+        "max": 0.841903,
+        "mean": 0.798333,
+        "n": 6
+      },
+      "prompt_speaker": "fr-6128",
+      "sim_donor_best_centroid": 0.711413,
+      "sim_donor_utterance_max": 0.726163,
+      "sim_prompt_centroid": 0.729722,
+      "sim_prompt_other": {
+        "max": 0.707311,
+        "mean": 0.655031,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.764049,
+      "sim_target_centroid": 0.539896,
+      "target_speaker": "fr-13611",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1624",
+      "gap": 0.363705,
+      "gap_target": 0.699971,
+      "has_prompt_other_control": true,
+      "item": "fr__10058_9061_000069",
+      "key": "upb_true_cfg2__fr__10058_9061_000069__pp_unseen__s11",
+      "prompt_key": "real__66_486_000031",
+      "prompt_self_sim_other": {
+        "max": 0.837183,
+        "mean": 0.822618,
+        "n": 5
+      },
+      "prompt_speaker": "fr-66",
+      "sim_donor_best_centroid": 0.348377,
+      "sim_donor_utterance_max": 0.346619,
+      "sim_prompt_centroid": 0.673029,
+      "sim_prompt_other": {
+        "max": 0.663083,
+        "mean": 0.624059,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.712082,
+      "sim_target_centroid": 0.012111,
+      "target_speaker": "fr-10058",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1329",
+      "gap": 0.111917,
+      "gap_target": 0.491221,
+      "has_prompt_other_control": true,
+      "item": "fr__12713_10527_000307",
+      "key": "upb_true_cfg2__fr__12713_10527_000307__pp_unseen__s11",
+      "prompt_key": "real__7193_2432_000005",
+      "prompt_self_sim_other": {
+        "max": 0.94929,
+        "mean": 0.922651,
+        "n": 4
+      },
+      "prompt_speaker": "fr-7193",
+      "sim_donor_best_centroid": 0.499815,
+      "sim_donor_utterance_max": 0.6258,
+      "sim_prompt_centroid": 0.588896,
+      "sim_prompt_other": {
+        "max": 0.60009,
+        "mean": 0.55768,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.611732,
+      "sim_target_centroid": 0.120511,
+      "target_speaker": "fr-12713",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.12791,
+      "gap_target": 0.292773,
+      "has_prompt_other_control": true,
+      "item": "fr__1329_1028_000061",
+      "key": "upb_true_cfg2__fr__1329_1028_000061__pp_unseen__s11",
+      "prompt_key": "real__4512_3078_000038",
+      "prompt_self_sim_other": {
+        "max": 0.892636,
+        "mean": 0.851955,
+        "n": 4
+      },
+      "prompt_speaker": "fr-4512",
+      "sim_donor_best_centroid": 0.465664,
+      "sim_donor_utterance_max": 0.54454,
+      "sim_prompt_centroid": 0.628136,
+      "sim_prompt_other": {
+        "max": 0.640086,
+        "mean": 0.583087,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.593574,
+      "sim_target_centroid": 0.300802,
+      "target_speaker": "fr-1329",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2771",
+      "gap": 0.126574,
+      "gap_target": 0.552929,
+      "has_prompt_other_control": true,
+      "item": "fr__10620_10625_000042",
+      "key": "upb_true_cfg2__fr__10620_10625_000042__pp_unseen__s11",
+      "prompt_key": "real__5525_3078_000018",
+      "prompt_self_sim_other": {
+        "max": 0.880383,
+        "mean": 0.843697,
+        "n": 5
+      },
+      "prompt_speaker": "fr-5525",
+      "sim_donor_best_centroid": 0.448963,
+      "sim_donor_utterance_max": 0.494081,
+      "sim_prompt_centroid": 0.557987,
+      "sim_prompt_other": {
+        "max": 0.605758,
+        "mean": 0.519348,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.575538,
+      "sim_target_centroid": 0.022609,
+      "target_speaker": "fr-10620",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2284",
+      "gap": 0.310982,
+      "gap_target": 0.563984,
+      "has_prompt_other_control": true,
+      "item": "fr__12512_11650_000169",
+      "key": "upb_true_cfg2__fr__12512_11650_000169__pp_unseen__s11",
+      "prompt_key": "real__753_4230_000008",
+      "prompt_self_sim_other": {
+        "max": 0.943439,
+        "mean": 0.880895,
+        "n": 6
+      },
+      "prompt_speaker": "fr-753",
+      "sim_donor_best_centroid": 0.387326,
+      "sim_donor_utterance_max": 0.422998,
+      "sim_prompt_centroid": 0.676559,
+      "sim_prompt_other": {
+        "max": 0.664363,
+        "mean": 0.625521,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.698308,
+      "sim_target_centroid": 0.134323,
+      "target_speaker": "fr-12512",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.085192,
+      "gap_target": 0.640482,
+      "has_prompt_other_control": true,
+      "item": "fr__2284_1565_000029",
+      "key": "upb_true_cfg2__fr__2284_1565_000029__pp_unseen__s11",
+      "prompt_key": "real__7679_6742_000026",
+      "prompt_self_sim_other": {
+        "max": 0.885082,
+        "mean": 0.83984,
+        "n": 5
+      },
+      "prompt_speaker": "fr-7679",
+      "sim_donor_best_centroid": 0.604863,
+      "sim_donor_utterance_max": 0.610096,
+      "sim_prompt_centroid": 0.747747,
+      "sim_prompt_other": {
+        "max": 0.717054,
+        "mean": 0.68685,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.690055,
+      "sim_target_centroid": 0.049573,
+      "target_speaker": "fr-2284",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-13142",
+      "gap": 0.101498,
+      "gap_target": 0.438644,
+      "has_prompt_other_control": true,
+      "item": "fr__11772_10625_000051",
+      "key": "upb_true_cfg2__fr__11772_10625_000051__pp_unseen__s11",
+      "prompt_key": "real__3270_2576_000017",
+      "prompt_self_sim_other": {
+        "max": 0.881308,
+        "mean": 0.796436,
+        "n": 5
+      },
+      "prompt_speaker": "fr-3270",
+      "sim_donor_best_centroid": 0.517146,
+      "sim_donor_utterance_max": 0.545913,
+      "sim_prompt_centroid": 0.610131,
+      "sim_prompt_other": {
+        "max": 0.608884,
+        "mean": 0.536505,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.618644,
+      "sim_target_centroid": 0.18,
+      "target_speaker": "fr-11772",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2506",
+      "gap": 0.208884,
+      "gap_target": 0.343554,
+      "has_prompt_other_control": true,
+      "item": "fr__12899_10625_000706",
+      "key": "upb_true_cfg2__fr__12899_10625_000706__pp_unseen__s11",
+      "prompt_key": "real__5612_3078_000252",
+      "prompt_self_sim_other": {
+        "max": 0.927683,
+        "mean": 0.874946,
+        "n": 6
+      },
+      "prompt_speaker": "fr-5612",
+      "sim_donor_best_centroid": 0.495144,
+      "sim_donor_utterance_max": 0.567904,
+      "sim_prompt_centroid": 0.750442,
+      "sim_prompt_other": {
+        "max": 0.790215,
+        "mean": 0.706979,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.704028,
+      "sim_target_centroid": 0.360474,
+      "target_speaker": "fr-12899",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1329",
+      "gap": -0.012483,
+      "gap_target": 0.329899,
+      "has_prompt_other_control": true,
+      "item": "fr__2506_3103_000028",
+      "key": "upb_true_cfg2__fr__2506_3103_000028__pp_unseen__s11",
+      "prompt_key": "real__6128_5982_000722",
+      "prompt_self_sim_other": {
+        "max": 0.893476,
+        "mean": 0.838255,
+        "n": 6
+      },
+      "prompt_speaker": "fr-6128",
+      "sim_donor_best_centroid": 0.676873,
+      "sim_donor_utterance_max": 0.662606,
+      "sim_prompt_centroid": 0.72063,
+      "sim_prompt_other": {
+        "max": 0.710637,
+        "mean": 0.661893,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.66439,
+      "sim_target_centroid": 0.334491,
+      "target_speaker": "fr-2506",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2284",
+      "gap": 0.17024,
+      "gap_target": 0.290961,
+      "has_prompt_other_control": true,
+      "item": "fr__1745_1167_000002",
+      "key": "upb_true_cfg2__fr__1745_1167_000002__pp_unseen__s11",
+      "prompt_key": "real__7377_5508_000018",
+      "prompt_self_sim_other": {
+        "max": 0.906924,
+        "mean": 0.872153,
+        "n": 5
+      },
+      "prompt_speaker": "fr-7377",
+      "sim_donor_best_centroid": 0.334651,
+      "sim_donor_utterance_max": 0.393668,
+      "sim_prompt_centroid": 0.489222,
+      "sim_prompt_other": {
+        "max": 0.480086,
+        "mean": 0.456327,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.504891,
+      "sim_target_centroid": 0.21393,
+      "target_speaker": "fr-1745",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1624",
+      "gap": 0.287754,
+      "gap_target": 0.646671,
+      "has_prompt_other_control": true,
+      "item": "fr__1579_1028_000002",
+      "key": "upb_true_cfg2__fr__1579_1028_000002__pp_unseen__s11",
+      "prompt_key": "real__66_486_000001",
+      "prompt_self_sim_other": {
+        "max": 0.936738,
+        "mean": 0.897077,
+        "n": 5
+      },
+      "prompt_speaker": "fr-66",
+      "sim_donor_best_centroid": 0.413083,
+      "sim_donor_utterance_max": 0.399163,
+      "sim_prompt_centroid": 0.690714,
+      "sim_prompt_other": {
+        "max": 0.694524,
+        "mean": 0.646449,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.700837,
+      "sim_target_centroid": 0.054166,
+      "target_speaker": "fr-1579",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1624",
+      "gap": 0.334297,
+      "gap_target": 0.535025,
+      "has_prompt_other_control": true,
+      "item": "fr__1887_1417_000021",
+      "key": "upb_true_cfg2__fr__1887_1417_000021__pp_unseen__s11",
+      "prompt_key": "real__7423_2928_000060",
+      "prompt_self_sim_other": {
+        "max": 0.863435,
+        "mean": 0.719692,
+        "n": 6
+      },
+      "prompt_speaker": "fr-7423",
+      "sim_donor_best_centroid": 0.332151,
+      "sim_donor_utterance_max": 0.399283,
+      "sim_prompt_centroid": 0.61139,
+      "sim_prompt_other": {
+        "max": 0.599409,
+        "mean": 0.548102,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.666448,
+      "sim_target_centroid": 0.131422,
+      "target_speaker": "fr-1887",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.090792,
+      "gap_target": 0.42058,
+      "has_prompt_other_control": true,
+      "item": "fr__1127_1745_000029",
+      "key": "upb_true_cfg2__fr__1127_1745_000029__pp_unseen__s11",
+      "prompt_key": "real__2904_2413_000041",
+      "prompt_self_sim_other": {
+        "max": 0.945233,
+        "mean": 0.93832,
+        "n": 4
+      },
+      "prompt_speaker": "fr-2904",
+      "sim_donor_best_centroid": 0.519526,
+      "sim_donor_utterance_max": 0.554698,
+      "sim_prompt_centroid": 0.637257,
+      "sim_prompt_other": {
+        "max": 0.629664,
+        "mean": 0.621722,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.610318,
+      "sim_target_centroid": 0.189738,
+      "target_speaker": "fr-1127",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2596",
+      "gap": 0.152179,
+      "gap_target": 0.476385,
+      "has_prompt_other_control": true,
+      "item": "fr__11822_11650_000485",
+      "key": "upb_true_cfg2__fr__11822_11650_000485__pp_unseen__s11",
+      "prompt_key": "real__62_1028_000081",
+      "prompt_self_sim_other": {
+        "max": 0.854735,
+        "mean": 0.845284,
+        "n": 4
+      },
+      "prompt_speaker": "fr-62",
+      "sim_donor_best_centroid": 0.486911,
+      "sim_donor_utterance_max": 0.478019,
+      "sim_prompt_centroid": 0.614219,
+      "sim_prompt_other": {
+        "max": 0.588023,
+        "mean": 0.573216,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.63909,
+      "sim_target_centroid": 0.162705,
+      "target_speaker": "fr-11822",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.128631,
+      "gap_target": 0.679236,
+      "has_prompt_other_control": true,
+      "item": "fr__1817_1028_000021",
+      "key": "upb_true_cfg2__fr__1817_1028_000021__pp_unseen__s11",
+      "prompt_key": "real__5077_4703_000008",
+      "prompt_self_sim_other": {
+        "max": 0.962561,
+        "mean": 0.938842,
+        "n": 4
+      },
+      "prompt_speaker": "fr-5077",
+      "sim_donor_best_centroid": 0.525024,
+      "sim_donor_utterance_max": 0.564103,
+      "sim_prompt_centroid": 0.665097,
+      "sim_prompt_other": {
+        "max": 0.690856,
+        "mean": 0.643116,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.653655,
+      "sim_target_centroid": -0.025581,
+      "target_speaker": "fr-1817",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": 0.059581,
+      "gap_target": 0.415303,
+      "has_prompt_other_control": true,
+      "item": "fr__10620_10625_000105",
+      "key": "upb_true_cfg2__fr__10620_10625_000105__pp_unseen__s11",
+      "prompt_key": "real__7679_6742_000026",
+      "prompt_self_sim_other": {
+        "max": 0.885082,
+        "mean": 0.83984,
+        "n": 5
+      },
+      "prompt_speaker": "fr-7679",
+      "sim_donor_best_centroid": 0.662569,
+      "sim_donor_utterance_max": 0.689842,
+      "sim_prompt_centroid": 0.764245,
+      "sim_prompt_other": {
+        "max": 0.724414,
+        "mean": 0.69863,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.72215,
+      "sim_target_centroid": 0.306846,
+      "target_speaker": "fr-10620",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-13658",
+      "gap": 0.184338,
+      "gap_target": 0.428558,
+      "has_prompt_other_control": true,
+      "item": "fr__2771_1745_000030",
+      "key": "upb_true_cfg2__fr__2771_1745_000030__pp_unseen__s11",
+      "prompt_key": "real__6381_4703_000011",
+      "prompt_self_sim_other": {
+        "max": 0.879658,
+        "mean": 0.84622,
+        "n": 4
+      },
+      "prompt_speaker": "fr-6381",
+      "sim_donor_best_centroid": 0.445605,
+      "sim_donor_utterance_max": 0.53656,
+      "sim_prompt_centroid": 0.568209,
+      "sim_prompt_other": {
+        "max": 0.575533,
+        "mean": 0.506232,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.629943,
+      "sim_target_centroid": 0.201385,
+      "target_speaker": "fr-2771",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.197064,
+      "gap_target": 0.400059,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000042",
+      "key": "upb_true_cfg2__fr__10065_10039_000042__pp_unseen__s11",
+      "prompt_key": "real__3060_1902_000200",
+      "prompt_self_sim_other": {
+        "max": 0.927383,
+        "mean": 0.917954,
+        "n": 4
+      },
+      "prompt_speaker": "fr-3060",
+      "sim_donor_best_centroid": 0.539071,
+      "sim_donor_utterance_max": 0.564651,
+      "sim_prompt_centroid": 0.70394,
+      "sim_prompt_other": {
+        "max": 0.728482,
+        "mean": 0.660573,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.736135,
+      "sim_target_centroid": 0.336076,
+      "target_speaker": "fr-10065",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": -0.055396,
+      "gap_target": 0.080645,
+      "has_prompt_other_control": true,
+      "item": "fr__1869_1028_000046",
+      "key": "upb_true_cfg2__fr__1869_1028_000046__pp_unseen__s11",
+      "prompt_key": "real__7679_6742_000006",
+      "prompt_self_sim_other": {
+        "max": 0.909663,
+        "mean": 0.839237,
+        "n": 5
+      },
+      "prompt_speaker": "fr-7679",
+      "sim_donor_best_centroid": 0.690723,
+      "sim_donor_utterance_max": 0.641772,
+      "sim_prompt_centroid": 0.694949,
+      "sim_prompt_other": {
+        "max": 0.688875,
+        "mean": 0.639552,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.635327,
+      "sim_target_centroid": 0.554682,
+      "target_speaker": "fr-1869",
+      "verdict": "LEAKAGE_SUSPECTED",
+      "verdict_reason": "donor_voice_closer_than_prompt_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-13142",
+      "gap": 0.242631,
+      "gap_target": 0.294991,
+      "has_prompt_other_control": true,
+      "item": "fr__1243_974_000340",
+      "key": "upb_true_cfg2__fr__1243_974_000340__pp_unseen__s11",
+      "prompt_key": "real__5612_3078_000305",
+      "prompt_self_sim_other": {
+        "max": 0.921952,
+        "mean": 0.865375,
+        "n": 6
+      },
+      "prompt_speaker": "fr-5612",
+      "sim_donor_best_centroid": 0.500116,
+      "sim_donor_utterance_max": 0.568995,
+      "sim_prompt_centroid": 0.730756,
+      "sim_prompt_other": {
+        "max": 0.708017,
+        "mean": 0.678902,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.742747,
+      "sim_target_centroid": 0.447756,
+      "target_speaker": "fr-1243",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1127",
+      "gap": -0.006265,
+      "gap_target": 0.222794,
+      "has_prompt_other_control": true,
+      "item": "fr__125_486_000024",
+      "key": "upb_true_cfg2__fr__125_486_000024__pp_unseen__s11",
+      "prompt_key": "real__3270_2576_000017",
+      "prompt_self_sim_other": {
+        "max": 0.881308,
+        "mean": 0.796436,
+        "n": 5
+      },
+      "prompt_speaker": "fr-3270",
+      "sim_donor_best_centroid": 0.475331,
+      "sim_donor_utterance_max": 0.545874,
+      "sim_prompt_centroid": 0.466779,
+      "sim_prompt_other": {
+        "max": 0.453525,
+        "mean": 0.411297,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.469066,
+      "sim_target_centroid": 0.246272,
+      "target_speaker": "fr-125",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2284",
+      "gap": 0.324001,
+      "gap_target": 0.402444,
+      "has_prompt_other_control": true,
+      "item": "fr__10058_9061_000029",
+      "key": "upb_true_cfg2__fr__10058_9061_000029__pp_unseen__s11",
+      "prompt_key": "real__3503_3731_000000",
+      "prompt_self_sim_other": {
+        "max": 0.909879,
+        "mean": 0.885008,
+        "n": 4
+      },
+      "prompt_speaker": "fr-3503",
+      "sim_donor_best_centroid": 0.376439,
+      "sim_donor_utterance_max": 0.428865,
+      "sim_prompt_centroid": 0.730631,
+      "sim_prompt_other": {
+        "max": 0.746005,
+        "mean": 0.691792,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.70044,
+      "sim_target_centroid": 0.297996,
+      "target_speaker": "fr-10058",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-1989",
+      "gap": 0.110056,
+      "gap_target": 0.401846,
+      "has_prompt_other_control": true,
+      "item": "fr__1624_1167_000009",
+      "key": "upb_true_cfg2__fr__1624_1167_000009__pp_unseen__s11",
+      "prompt_key": "real__3182_2567_000029",
+      "prompt_self_sim_other": {
+        "max": 0.878377,
+        "mean": 0.830468,
+        "n": 4
+      },
+      "prompt_speaker": "fr-3182",
+      "sim_donor_best_centroid": 0.444368,
+      "sim_donor_utterance_max": 0.488926,
+      "sim_prompt_centroid": 0.56111,
+      "sim_prompt_other": {
+        "max": 0.530311,
+        "mean": 0.502888,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.554424,
+      "sim_target_centroid": 0.152578,
+      "target_speaker": "fr-1624",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-10065",
+      "gap": 0.330525,
+      "gap_target": 0.526508,
+      "has_prompt_other_control": true,
+      "item": "fr__13658_14327_000008",
+      "key": "upb_true_cfg2__fr__13658_14327_000008__pp_unseen__s11",
+      "prompt_key": "real__6249_11031_000399",
+      "prompt_self_sim_other": {
+        "max": 0.863853,
+        "mean": 0.74321,
+        "n": 5
+      },
+      "prompt_speaker": "fr-6249",
+      "sim_donor_best_centroid": 0.295545,
+      "sim_donor_utterance_max": 0.31822,
+      "sim_prompt_centroid": 0.659465,
+      "sim_prompt_other": {
+        "max": 0.735677,
+        "mean": 0.574472,
+        "n": 5
+      },
+      "sim_prompt_wav": 0.626069,
+      "sim_target_centroid": 0.099562,
+      "target_speaker": "fr-13658",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2506",
+      "gap": 0.335166,
+      "gap_target": 0.661796,
+      "has_prompt_other_control": true,
+      "item": "fr__12501_11650_000348",
+      "key": "upb_true_cfg2__fr__12501_11650_000348__pp_unseen__s11",
+      "prompt_key": "real__5612_3078_000313",
+      "prompt_self_sim_other": {
+        "max": 0.939443,
+        "mean": 0.901472,
+        "n": 6
+      },
+      "prompt_speaker": "fr-5612",
+      "sim_donor_best_centroid": 0.466452,
+      "sim_donor_utterance_max": 0.527211,
+      "sim_prompt_centroid": 0.814937,
+      "sim_prompt_other": {
+        "max": 0.797942,
+        "mean": 0.761558,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.801618,
+      "sim_target_centroid": 0.139822,
+      "target_speaker": "fr-12501",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-11875",
+      "gap": 0.52964,
+      "gap_target": 0.749909,
+      "has_prompt_other_control": true,
+      "item": "fr__10065_10039_000443",
+      "key": "upb_true_cfg2__fr__10065_10039_000443__pp_unseen__s11",
+      "prompt_key": "real__7423_2928_000597",
+      "prompt_self_sim_other": {
+        "max": 0.930446,
+        "mean": 0.86421,
+        "n": 6
+      },
+      "prompt_speaker": "fr-7423",
+      "sim_donor_best_centroid": 0.297162,
+      "sim_donor_utterance_max": 0.373454,
+      "sim_prompt_centroid": 0.8182,
+      "sim_prompt_other": {
+        "max": 0.816557,
+        "mean": 0.744351,
+        "n": 6
+      },
+      "sim_prompt_wav": 0.826802,
+      "sim_target_centroid": 0.076892,
+      "target_speaker": "fr-10065",
+      "verdict": "PROMPT_FAITHFUL",
+      "verdict_reason": "prompt_closer_than_donor_voices_by_more_than_margin"
+    },
+    {
+      "condition": "unseen_speaker",
+      "donor_best_speaker": "fr-2771",
+      "gap": 0.038879,
+      "gap_target": 0.424118,
+      "has_prompt_other_control": true,
+      "item": "fr__12968_10625_000036",
+      "key": "upb_true_cfg2__fr__12968_10625_000036__pp_unseen__s11",
+      "prompt_key": "real__5526_3078_000017",
+      "prompt_self_sim_other": {
+        "max": 0.915972,
+        "mean": 0.889451,
+        "n": 4
+      },
+      "prompt_speaker": "fr-5526",
+      "sim_donor_best_centroid": 0.446252,
+      "sim_donor_utterance_max": 0.468794,
+      "sim_prompt_centroid": 0.477555,
+      "sim_prompt_other": {
+        "max": 0.467059,
+        "mean": 0.449797,
+        "n": 4
+      },
+      "sim_prompt_wav": 0.485131,
+      "sim_target_centroid": 0.061012,
+      "target_speaker": "fr-12968",
+      "verdict": "AMBIGUOUS",
+      "verdict_reason": "gap_within_margin"
+    }
+  ],
+  "margin": 0.05,
+  "max_leakage_fraction": 0.25,
+  "schema": "upb-speaker-leakage/1"
+}
