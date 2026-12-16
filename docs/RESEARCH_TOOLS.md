@@ -641,6 +641,24 @@ code — artifact `expect` checks are the entry's job (recipe point 5).
 template bug (`B1_D1_READOUT_20261215.md`) — recover by preserving artifacts +
 retrying failed stage only (AGENTS.md rule 10). **Place:** sole sanctioned door to GPU work in this lane.
 
+**Entry preflight (mandatory gate at generation and enqueue).**
+`experiments/nc1/entry_preflight.py` validates a batch of entries against the
+live queue before anything is appended: explicit `PENDING` status, id
+uniqueness, no duplicated `--seed` values (including `run_generate.sh`'s own
+hardcoded seed 11), expect-cardinality vs panel rows × distinct seeds where
+derivable, generation output-path uniqueness, arm/`-EMA` weights coherence
+for `run.sh` steps, scoring-condition match against the generation entry's
+cfg, GEN↔SCORE path/dependency correspondence, and unique panel filenames.
+`entries.py` runs it at generation (refuses to emit on errors);
+`experiments/nc1/add_entries.py` runs it at enqueue on the worker (manifests
+resolvable there) and refuses without touching the queue. Regression tests
+per production incident: `tests/test_nc1_entry_preflight.py`. Run manually:
+`python3 experiments/nc1/entry_preflight.py ENTRIES.json [--queue QUEUE.json]`
+(exit 1 on any error; warnings name underivable checks, never silent passes).
+Deploying patched copies onto a tree with queued history is safe only via
+the normal hash-verified symmetric path — never edit a live queue by hand
+outside the flock’d `add_entries.py` flow.
+
 ## 13. `capability_atlas.py` — per-checkpoint capability evidence — Stable
 
 **Problem.** Competence evidence for one checkpoint was scattered across

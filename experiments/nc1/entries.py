@@ -33,4 +33,22 @@ for s in spec["entries"]:
         e["depends"] = [d if d.startswith("SA-") else f"SA-{tag}-{d}" for d in s["depends"]]
         e["allow_dependency_status"] = ["PASS"]
     out.append(e)
+# Preflight (entry_preflight.py): fail-closed generation -- hand-cloned
+# entries have repeatedly shipped missing PENDING status, duplicate seeds,
+# arm/weights mismatches and scoring-condition errors. Warnings (e.g.
+# worker-side manifest cardinality) go to stderr; errors refuse output.
+try:
+    import importlib.util as _ilu
+    _spec = _ilu.spec_from_file_location(
+        "entry_preflight", os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry_preflight.py"))
+    _pf = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_pf)
+    _rep = _pf.preflight(out)
+    for _w in _rep["warnings"]:
+        print(f"preflight warning: {_w['id']} [{_w['check']}] {_w['detail']}", file=sys.stderr)
+    if _rep["errors"]:
+        for _e in _rep["errors"]:
+            print(f"preflight ERROR: {_e['id']} [{_e['check']}] {_e['detail']}", file=sys.stderr)
+        raise SystemExit("entry_preflight: refusing to emit entries with errors (fix the spec)")
+except FileNotFoundError:
+    print("preflight warning: entry_preflight.py not found beside entries.py; skipped", file=sys.stderr)
 print(json.dumps(out, indent=1, ensure_ascii=False))
