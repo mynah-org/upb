@@ -96,8 +96,37 @@ seam degradation until the mod→host direction and α dose-response read out
 ≤L18 are causal carriers; if scores only attenuate toward 0 in both directions,
 the effect is seam-dominated.
 
+## 5. Addendum (same day): reverse direction, α dose, MP failure fix, D1 incident
+
+Mod→host patching (α=1, same pair; probe score `zˤ|z` medial, same scorer):
+clean host −1.876 → L0 +7.542, L6 +8.424, L12 +8.387, L18 +4.209. The host run
+crosses into clearly-marked territory and overshoots the clean mod score
+(+4.339) at L0–L12 — directional creation, not symmetric seam collapse toward
+0 (Neon Q4 criterion, `reviews/20261216_eos28/RECONCILIATION_20261216.md`).
+Host→mod α=0.5: L0 +1.772 (monotone 4.339 → 1.772 → 0.696 across α=0/0.5/1);
+L18 −0.768 (non-monotone vs α=1 +1.770 — late-layer dose anomaly, unresolved).
+Integrity (non-target PER, alignment coverage, duration explanation) not yet
+measured; scores above clean-mod also warn of possible probe overshoot on
+seam-distorted acoustics. Multi-pair replication MP2 (15 pairs × L6/L18 × both
+directions × α=1, per-pair entries so a single donor-frame refusal cannot kill
+a batch — the first MP batch failed fail-closed on exactly that) queued dgx2
+behind the D1 codec roundtrip.
+
+D1 entry incident: first D1 roundtrip entry died WORKER_EXCEPTION (empty run
+dir) — unescaped `{...}` dict braces in the inline results-writer python vs the
+worker command `.format(run_dir=...)` (the Gate-0 incident class; entry
+preflight did not catch it). Fixed in R1 by brace-doubling, verified by local
+format simulation before enqueue. Preflight extension (format dry-run) is a
+recorded tool gap.
+
+Reading caveats added by Neon Q1/Q2 (adopted): parent flow loss on Y_c may be
+diluted by stretched/capped tail frames (stratify interior vs tail before
+"in-manifold" claims); all grafts so far leave `out_norm`/`flow_net`/parent
+`lang_film.w` rows with the base — a clean BB double-null points there next,
+before any abstract interaction claim.
+
 ## Not verified
 
 Backbone-graft polarity; encoder seam control; guided-logit (serving-path) TF
-audit; patching beyond n=1 pair/direction; codec-condition calibration of the
+audit; patching integrity/multi-pair/D1 closure (MP2 + D1 queued); codec-condition calibration of the
 probe (D1, §27.1 F5) for quotable trait claims from generated audio.

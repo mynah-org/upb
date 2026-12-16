@@ -330,7 +330,12 @@ same-checkpoint patching validated (α=0 bit-exact; L23 both directions
 bit-exact); host→mod substitution at L0/L6/L12/L18 moves the `zˤ|z` probe score
 from +4.34 (clean mod) to +0.70/+0.61/+0.84/+1.77 (n=1 pair, descriptive) —
 attenuated, not abolished, with uniform seam shortening (49→44 frames) as a
-confound; mod→host direction, α dose-response and 15-pair replication queued.
+confound. Directional creation measured at n=1: mod→host patching drives the
+host run from −1.88 to +4.2…+8.4 (past clean mod +4.34) at L0–L18 — not the
+symmetric seam-collapse pattern; α=0.5 monotone at L0, anomalous at L18;
+integrity/multi-pair (MP2) and D1 codec closure pending
+(`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md` §5, Neon reconciliation
+`reviews/20261216_eos28/`).
 FALSIFIERS: same-checkpoint
 counterfactual patching (host Δ into mod run at backbone sites) does not move
 realisation toward the donor condition; deeper-layer residuals stay ≈1 even

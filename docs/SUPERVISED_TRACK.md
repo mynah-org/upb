@@ -1718,3 +1718,42 @@ on §27: PASS-WITH-FIXES (`reviews/20261216_measurers/NEON_EOS27_RAW_20261216.tx
   second (split vowel/consonant, rate-normalized, phrase-position
   stratified), both gated through D1; PER/marking-only claims forbidden
   meanwhile (§27 D4 readouts are atlas evidence rows, not verdicts).
+
+## 28. Stage B (training-side EOS): parent-anchored EOS-logit matching (PREREGISTERED 2026-12-16, HELD)
+
+Design source: Neon co-investigator consultation 2026-12-16
+(`reviews/20261216_eos28/`, ranking (a)>(b)>(c)>(d) adopted in reconciliation).
+Launch order is binding: BB0/BB1/BB2 grafts + guided-logit TF audit read out
+FIRST; trainer implementation with pure tests + independent source review
+(REVIEW_POLICY) before any training entry; one 6-step smoke read before the arm.
+
+- **Arm ANCHOR-EOS (first matched training arm):** B3 recipe exactly
+  (parent W2, donor share 0.25 replay mix, seed 11, LR/steps as B3) PLUS one
+  added term: on replay batches only, match the child's conditional EOS logit
+  trace to the frozen parent's on the same inputs (same dropout mask; if the
+  trainer's CFG/text-voice dropout pass exists, anchor BOTH conditioned and
+  unconditioned passes so `l_uncond` cannot drift up and defeat `l_guided`).
+  `λ` fixed by a stated calibration at the smoke: anchor loss ≈10–30% of the
+  native EOS BCE at step 0, recorded; no mid-run tuning. Checkpoints
+  500/2000 (4000 only if gates pass at 2000 and a separate decision is recorded).
+- **Matched control:** B3 seed-11 existing checkpoints (500/2000/4000 exist;
+  no retrain). Same panels/seeds for scoring.
+- **Acceptance gates (all required):** (i) PV500 calibrated caps vs W2:
+  Δcaps ≤ +2 AND material drop vs B3@500 (10 caps); (ii) FR guard: ΔPER vs
+  CTRL@2000 within +0.01 (paired CI); (iii) PV@2000 macro-PER regression
+  guard: CI upper ≤ +0.015 vs W2 (the §22 retention bound) — a guard, NOT a
+  PV4000 rescue proof; (iv) TF anchor success measured: paired end-margin
+  |Δ| < 0.05 vs parent on GT for cond (and guided once the audit exists).
+- **Falsifier (Neon):** TF drift eliminated per (iv) yet gate (i) fails, or
+  (i) passes only by regressing (ii)/(iii) → TF-visible EOS-calibration drift
+  refuted as the PV500-cap cause; pivot to free-running trajectory dynamics
+  (prefix-rollout / stretch), no λ escalation. If TF drift is NOT reduced,
+  the arm is INCONCLUSIVE (under-weighted/conflicted), not a refutation.
+- **Budget:** implementation + smoke ≈0.3 GPU-h; arm to 2000 steps ≈2–3 GPU-h
+  (estimate from B3 realised rates, re-read guard before queueing). PV4000
+  interior failure stays a separate localisation question (guided-TF on
+  B3@4000) — no 4000-step arm is authorised by this section.
+- **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
+  can raise global bias → premature crossings/tail deletions); (c) EOS-bias
+  fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
+  penalty (ill-posed under teacher-forced flow-matching without rollouts).
