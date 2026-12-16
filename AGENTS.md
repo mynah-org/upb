@@ -203,7 +203,13 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
   `~/.hf_token.rw` (identical path on both). Record the path and procedure, never the value: never print it,
   copy it into the repository, chat, logs or manifests. Inject it at runtime on the worker
   (`HF_TOKEN=$(cat ~/.hf_token.rw) hf …`) and verify the remote state after every upload.
-- Never kill by pattern (exact PID only). No busy polling: background waiters at intervals of 10 minutes or more.
+- Never kill by pattern (exact PID only). **Adaptive waits (owner, 2026-12-16):** estimate remaining
+  time from observed throughput, completed steps/checkpoints and durations of analogous past jobs;
+  wait proportionally (≈30–60 s for a ~1 min job, 1–2 min for ~5 min, ~5 min for ~20 min, longer
+  proportional intervals for long trainings, shortening as completion nears). Never busy-poll and
+  never wake the model on a fixed short cadence: prefer the harness completion notification; a
+  deterministic watcher may check state but must not re-invoke the model per check. During long
+  trainings, do useful CPU analysis/tool/subagent/Neon work instead of chained sleeps.
 - Do not modify files used by a running experiment (the workers' deployed trees are pinned by hash).
 - Disk: keep at least 100 GB free on each worker.
 
