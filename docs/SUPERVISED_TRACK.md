@@ -1908,6 +1908,39 @@ Also queued under this section: layer-subset grafts I2 (W2 L18–23 vs
 L0–17 into B3@500 both seeds + CTRL@2k seam control; §receipt dose curve
 machinery reused via `derive_transplant` patterns per layer block).
 
+## 33. DOSE-ISO: why DE caps 1/0 but FR-B3 caps 10/13? (PREREGISTERED 2026-12-16 night-2; stage ANCHOR28)
+
+Night-1 §31 readout (`reviews/20261216_night/RECEIPT.md`): at 500 steps,
+DE acquisition PV500 caps 1/0 and ES 4/5, vs FR-B3 (R3 donor) 10/13.
+Confounded candidates: unique donor hours (DE/ES R1 ≈1 h vs FR R3 ≈3 h),
+passes over donor (1000 draws @500: R1 ≈4.2 passes, R3 ≈1.4), phonetic
+content (FR nasal/front-rounded novelty), row duration (all MLS ≈14.8 s
+median — near-identical, so duration alone is an unlikely explanation).
+
+Crossed dose arms (B3 recipe otherwise identical, share 0.25, joint,
+500 steps, saves 100/250/500, eval target@250/500 + PV500@500):
+- **FRA-R1**: FR donor = R1 (238 rows, 0.97 h), seeds 11 (dgx) + 23 (dgx2).
+  Prediction if DOSE drives caps: PV500 caps ≤4 both seeds (vs R3 10/13).
+  Falsifier: caps ≥8 ⇒ content/language mechanism, dose refuted at 1h.
+- **DEA-R2**: DE donor = R2 (484 rows, ≈2 h), seeds 11 (dgx2) + 23 (dgx).
+  Prediction if DOSE drives caps: caps rise vs R1 (1/0) toward FR levels.
+  Falsifier: caps stay ≤2 ⇒ DE content is intrinsically gentle.
+Exposure accounting per arm: donor draws, unique rows/hours, passes,
+‖Δθ‖ per module at 500 (from checkpoints, CPU weight_delta/receipts).
+DE is the positive control (acquisition proven, retention clean at R1).
+
+## 34. SEQ-DEES: cumulative sequential acquisition test (PREREGISTERED 2026-12-16 night-2; research arm, NOT a promoted parent)
+
+Mission test: W2 → DE@500 (checkpoint `DEACQ-S11` EMA, PER 0.079) → ES R1
+500 steps (saves 100/250/500), seed 11 on dgx. This checkpoint was NOT
+promoted under §31 (retention CI + ç cell pending) — SEQ is a research
+arm testing cumulativity, labelled as such; its parent is frozen.
+Gates (reported, not promotion): ES@500 vs ES zero-shot/FS0 (§31 cells
+pending calibration — PER only tonight); DE@500 retention ΔPER ≤+0.01
+paired vs DEACQ-S11@500 with CI; PV500 macro/caps as §31. Falsifier:
+DE retention Δ>+0.03 CI>0 at ES@500 ⇒ second acquisition erases the
+first (cumulative building fails at this recipe/dose).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
