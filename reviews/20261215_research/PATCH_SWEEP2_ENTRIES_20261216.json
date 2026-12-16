@@ -1,0 +1,90 @@
+[
+ {
+  "id": "SA-D3-DGX2-PATCHALL-L0HM",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb/experiments/prosody/activation_patching.py --spec $HOME/upb-runtime/readout-input-r0r5/patch_spec_L0HM.json --checkpoint $HOME/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt --panel $HOME/upb-runtime/readout-input-r0r5/capture_pairs20_panel.jsonl --items $HOME/upb-runtime/readout-input-r0r5/patch_items1.json  --out-dir $HOME/upb-runtime/exp/nc1/D3-PATCHALL-L0HM --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --evaluator $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --weights ema > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "patch_run",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/D3-PATCHALL-L0HM/patch_run.json"
+     ]
+    }
+   ]
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-D3-DGX2-PATCHALL-L6HM",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb/experiments/prosody/activation_patching.py --spec $HOME/upb-runtime/readout-input-r0r5/patch_spec_L6HM.json --checkpoint $HOME/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt --panel $HOME/upb-runtime/readout-input-r0r5/capture_pairs20_panel.jsonl --items $HOME/upb-runtime/readout-input-r0r5/patch_items1.json  --out-dir $HOME/upb-runtime/exp/nc1/D3-PATCHALL-L6HM --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --evaluator $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --weights ema > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "patch_run",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/D3-PATCHALL-L6HM/patch_run.json"
+     ]
+    }
+   ]
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-D3-DGX2-PATCHALL-L12HM",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb/experiments/prosody/activation_patching.py --spec $HOME/upb-runtime/readout-input-r0r5/patch_spec_L12HM.json --checkpoint $HOME/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt --panel $HOME/upb-runtime/readout-input-r0r5/capture_pairs20_panel.jsonl --items $HOME/upb-runtime/readout-input-r0r5/patch_items1.json  --out-dir $HOME/upb-runtime/exp/nc1/D3-PATCHALL-L12HM --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --evaluator $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --weights ema > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "patch_run",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/D3-PATCHALL-L12HM/patch_run.json"
+     ]
+    }
+   ]
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-D3-DGX2-PATCHALL-L18HM",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb/experiments/prosody/activation_patching.py --spec $HOME/upb-runtime/readout-input-r0r5/patch_spec_L18HM.json --checkpoint $HOME/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt --panel $HOME/upb-runtime/readout-input-r0r5/capture_pairs20_panel.jsonl --items $HOME/upb-runtime/readout-input-r0r5/patch_items1.json  --out-dir $HOME/upb-runtime/exp/nc1/D3-PATCHALL-L18HM --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --evaluator $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --weights ema > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "patch_run",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/D3-PATCHALL-L18HM/patch_run.json"
+     ]
+    }
+   ]
+  },
+  "status": "PENDING"
+ }
+]

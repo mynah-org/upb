@@ -173,6 +173,30 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   SHA `c9a10496…`); KAB/TA upstream receipts still missing — required before any new training pool becomes
   authoritative (`AGENTS.md`, dataset section).
 
+## AUTONOMY SESSION — 2026-12-16 (owner-authorised unattended interval)
+
+- **Budget guard re-read 07:29 UTC: 127.653 GPU-h used / 252.347 remaining (380 cap),
+  identical both workers.** Both queues idle at session start.
+- **E1 Stage-A discriminants READ OUT** (`reviews/20261215_research/E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md`):
+  head grafts (S1/S2) and encoder grafts (A2a/A2b) all inert for PV500 caps —
+  polarity follows the base checkpoint; S1 seam ≈ 0. Cross-trajectory discrete
+  labels saturate (parent broken on own generated trajectories 46/50; criterion
+  uncalibrated there) — continuous paired end-margins: child conditional EOS
+  logit lower on GT (mean −0.26), parent (−0.75) and child (−0.97) trajectories;
+  child acoustics not off-manifold for parent flow. Locus narrowed to backbone
+  conditioning path / free-running dynamics; backbone grafts BB0/BB1/BB2 queued dgx.
+- **Patching sweep READ OUT (n=1 pair):** α=0 and L23 both directions bit-exact;
+  L0–L18 host→mod attenuates `zˤ|z` score +4.34 → +0.61…+1.77 (still marked),
+  uniform 49→44-frame shortening (seam confound). Queued dgx2: mod→host L0–L18,
+  α=0.5 at L0/L18, multi-pair (15) L6/L18 both directions.
+- **Parallel lines:** subagents on codec-D1 calibration prep, speaker-leakage
+  instrument, nasalization/quantity panels (reports under `reviews/20261216_*/`);
+  Neon High co-investigator bundle on cross-audit reading + §28 EOS training-side
+  design candidates. No new training from this session alone: §28 needs
+  preregistration + Neon validation before any GPU launch.
+- **Blockers:** none global. Codec D1 tiers gate quotable trait claims from
+  generated audio (Lead B patching readouts descriptive until then).
+
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
 - **HF release verified remotely**: A0/A1 is already public at

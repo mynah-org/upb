@@ -1,0 +1,103 @@
+# E1 receipt — head/encoder transplants, cross-trajectory audit, patching sweep (2026-12-16)
+
+Status: MEASURED components; causal reading narrowed, not closed. All generations
+existing artifacts only; no parent checkpoint modified (derived checkpoints are new
+files with transplant receipts under `exp/nc1/E1-DERIVED/` on dgx).
+
+## 1. Seam controls and transplants (PV500, EMA, calibrated paired readout)
+
+| graft | vs base (ΔPER, caps) | vs donor-side reference | reading |
+|---|---|---|---|
+| S1 CTRL@2k + W2 head | vs CTRL@2k: Δ +0.0000 [0,0], caps 5 vs 5 | vs W2: Δ +0.0007 CI crosses 0, caps 5 vs 2 | W2 head into the PV-clean CTRL@2k changes nothing → head-graft seam penalty ≈ 0 at this site |
+| S2 W2 + B3@500 head | vs W2: Δ +0.0000 [0,0], caps 2 vs 2 | vs B3@500: Δ +0.0108 CI crosses 0, caps 2 vs 10 | child head into W2 does **not** transfer cap polarity |
+| A2a B3@500 + W2 encoder | vs B3@500: Δ −0.0000, caps 9 vs 10 | vs W2: caps 9 vs 2 | W2 encoder does **not** rescue B3 caps |
+| A2b W2 + B3@500 encoder | vs W2: Δ −0.0038 CI crosses 0, caps 1 vs 2 | vs B3@500: Δ +0.0070 CI crosses 0, caps 1 vs 10 | B3 encoder does **not** break W2 |
+
+Caps polarity follows the base checkpoint (backbone + flow path) in all four grafts.
+Encoder grafts exclude `cpe.lang_film.w` (shape mismatch: fr row added in child) —
+lang_film stayed with the base in both directions; stated limit. No dedicated
+encoder seam control (CTRL@2k + W2 encoder) was run, so the A2 reading is weaker
+than S1/S2; the backbone seam control BB0 (CTRL@2k + W2 transformer, §3 below) is
+queued with the backbone grafts.
+
+## 2. Cross-trajectory audit R2 (W2 vs B3@500, 25 items × 2 seeds = 50 cells)
+
+Report: dgx `readout-input-r0r5/cross_traj_b3500_r2.json` (panel sha `c63737b3…`,
+config fingerprint `edd64d66…`). Discrete labels: H1_H2_AND_H4 44, H1_H2 3, H4 3,
+H3 0, INCONSISTENT_WITH_TF 0, CLEAN 0.
+
+**The discrete labels are saturated and must not be read as locus evidence.**
+Broken = no EOS at end (conditional logit ≤ −1) OR any crossing strictly before
+the end, applied to *conditional* teacher-forced logits at the serving threshold.
+Parent on its own generated trajectory is "broken" in 46/50 cells (only 11/50
+clean at end): free-running generation stops under cfg-guided logits, so the
+conditional TF criterion is uncalibrated on generated trajectories. Generated-
+trajectory cells are broken for both evaluators (45–47/50); GT cells are mostly
+clean at end (46/50 both models) with broken driven by premature crossings
+(parent 8, child 10).
+
+Continuous paired end-margins (child − parent, same trajectory; negative = child
+further from stopping):
+
+| trajectory | mean | median | child lower | parent flow loss | child flow loss |
+|---|---|---|---|---|---|
+| GT | −0.263 | −0.190 | 36/50 | 0.2514 | 0.2529 |
+| parent-generated | −0.754 | −0.637 | 41/50 | 0.1592 | 0.1610 |
+| child-generated | −0.972 | −1.076 | 44/50 | 0.1465 | 0.1448 |
+
+Reading (measured): (i) on identical GT acoustics the child conditional EOS
+end-logit is already shifted down modestly — an evaluator-side stop-decision
+shift exists independent of trajectory; (ii) the shift grows on generated
+trajectories; (iii) the parent scores child trajectories as *less* OOD than its
+own (flow 0.1465 vs 0.1592) — child acoustics are not garbage/off-manifold.
+Together with §1: the locus is neither head weights nor encoder weights alone;
+it sits in the backbone conditioning path and/or free-running dynamics
+(duration stretch). The Δb threshold rescue (E1_DB_SCAN_20261216.md) remains the
+logit-level compensation evidence; its free-running guided magnitude need not
+equal the TF conditional shift above.
+
+## 3. Queued next discriminants (2026-12-16, preflight OK, guard COMPLETE)
+
+- dgx backbone grafts (`model.flow_lm.transformer.*`, 192 tensors swapped):
+  BB1 B3@500+W2bb, BB2 W2+B3@500bb, BB0 CTRL@2k+W2bb seam control; PV500 GEN+SCORE.
+- dgx2 patching: mod→host at L0/L6/L12/L18 (α=1), host→mod α=0.5 at L0/L18
+  (single pair), and multi-pair (15 captured pairs) L6/L18 both directions α=1.
+
+## 4. Activation patching sweep (K0L, pair kab_24280028, α=1 host→mod)
+
+Controls: α=0 null reproduces the clean mod wav bit-exact (sha `8a387082…`);
+L23 host→mod reproduces the clean host wav bit-exact (`16dbc226…`) and reverse
+mod→host reproduces mod bit-exact. L23 sufficiency is by proximity to the output
+(plumbing validation), not a commitment-site discovery.
+
+L0/L6/L12/L18 host→mod: wav hashes all distinct from both clean wavs
+(`df373333…`, `aa481437…`, `0a0e3009…`, `05f9a3b5…`); all stop at 44 frames/3.52 s
+vs 49/3.92 s for both clean conditions (uniform shortening = seam signature to
+control for). Kabyle L12 probe `zˤ|z` medial score (kab_probe_score `c9eca6c9…`,
+probe npz sha `69c97dbe…`; historical STIT tree caveat as in prior readouts):
+
+| condition | zˤ\|z score | retained Δ fraction |
+|---|---|---|
+| clean host (z) | −1.876 | 0 |
+| clean mod (zˤ) | +4.339 | 1 |
+| patch L0 | +0.696 | 0.42 |
+| patch L6 | +0.607 | 0.40 |
+| patch L12 | +0.843 | 0.44 |
+| patch L18 | +1.770 | 0.59 |
+| patch L23 (bit-exact host) | −1.876 | 0 |
+
+Reading (n=1 pair, descriptive): single-site host substitution at ≤L18 attenuates
+the modifier realisation strongly but does not abolish it — downstream layers
+re-create part of the emphatic (all patched outputs still judged marked). The
+Lead-B falsifier "patching the Δ at backbone sites does not move realisation"
+does **not** fire. The uniform 5-frame shortening means attenuation is partly
+seam degradation until the mod→host direction and α dose-response read out
+(queued §3): if mod→host patches raise the host-run score toward +, sites
+≤L18 are causal carriers; if scores only attenuate toward 0 in both directions,
+the effect is seam-dominated.
+
+## Not verified
+
+Backbone-graft polarity; encoder seam control; guided-logit (serving-path) TF
+audit; patching beyond n=1 pair/direction; codec-condition calibration of the
+probe (D1, §27.1 F5) for quotable trait claims from generated audio.

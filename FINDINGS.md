@@ -301,8 +301,16 @@ identical items) with indistinguishable normalised cursor position and
 final-token mass — stretch, not cursor stall. LIMITS: threshold shift is a
 diagnostic, not a serving change (tuning it on PV would need its own
 validation); head weights barely moved (rel-delta 0.009 @4k) so the locus may
-be conditioning-z drift moving effective logits, not the head itself;
-cross-trajectory and transplant controls (S1/S2) not yet run.
+be conditioning-z drift moving effective logits, not the head itself.
+STATUS 2026-12-16 (`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md`): head and
+encoder grafts in both directions are inert for caps (polarity follows the base;
+S1 seam ≈ 0), so the head-weight form of the locus is falsified; the discrete
+cross-trajectory labels saturate (parent broken on own trajectories 46/50 —
+conditional TF criterion uncalibrated on generated trajectories), but continuous
+paired end-margins show the child conditional EOS logit shifted down even on
+identical GT acoustics (mean −0.26, 36/50 lower; −0.75 on parent trajectories)
+with child acoustics not off-manifold for the parent (flow 0.1465 vs 0.1592).
+Backbone grafts (BB0/BB1/BB2) queued as the next discriminant.
 FALSIFIERS: reverse transplant (W2 + child head) does not transfer cap
 polarity; Δb rescue vanishes under the CTRL@2k seam control reading; the
 cross-trajectory audit shows ℓ_c clean on GT/parent trajectories and
@@ -317,7 +325,13 @@ transformer block, z_pre_eos) residuals ≈0.7–0.94 where frames align, with
 heavy alignment attrition (26/74 candidate rows) (`D3_CAPTURE_FIRST_20261216.md`,
 consistent with Probe P2). LIMITS: n=1–4 at depth; parent captures use
 null-language conditioning (no kab in W2 mapping); observational geometry,
-not causation — patching not yet run. FALSIFIERS: same-checkpoint
+not causation. STATUS 2026-12-16 (`E1_TRANSPLANT_CROSS_PATCH_RECEIPT_20261216.md`):
+same-checkpoint patching validated (α=0 bit-exact; L23 both directions
+bit-exact); host→mod substitution at L0/L6/L12/L18 moves the `zˤ|z` probe score
+from +4.34 (clean mod) to +0.70/+0.61/+0.84/+1.77 (n=1 pair, descriptive) —
+attenuated, not abolished, with uniform seam shortening (49→44 frames) as a
+confound; mod→host direction, α dose-response and 15-pair replication queued.
+FALSIFIERS: same-checkpoint
 counterfactual patching (host Δ into mod run at backbone sites) does not move
 realisation toward the donor condition; deeper-layer residuals stay ≈1 even
 on frame-aligned clean pairs after the single-row/measured captures mature
