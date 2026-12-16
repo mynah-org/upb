@@ -1,0 +1,94 @@
+Confirmed: `===== END OF INPUT =====` marker present; 6 inline file excerpts received across 4 files (`docs/SUPERVISED_TRACK.md`, `upbn/objective3.py`, `upbn/acquire3.py`, `tests/test_anchor_eos28.py`). Read-only review; no files edited, no commands run, no GO granted.
+
+---
+
+### Fact vs. Hypothesis / Unverified Boundary
+- **Verified directly from inline source:** `native_loss3` anchor plumbing and `anchor_eos_ratio` formula (`upbn/objective3.py:93-185`), CLI flags and guards (`upbn/acquire3.py:100-125, 395-410`), teacher build and config keys (`upbn/acquire3.py:540-560, 660-680`), step-0 calibration block and training step (`upbn/acquire3.py:740-800`), all 8 tests in `tests/test_anchor_eos28.py`.
+- **Unverified (omitted or truncated from bundle):** final lines of `anchor_terms` after line 185 (`upbn/objective3.py:186+`), `O.rng_snapshot`/`O.rng_restore`, `T.flow_rng_state`/`T.set_flow_rng_state`, `T.collate`, `n_donor` definition, `use_teacher` definition, `model.train()` placement relative to line 750, resume RNG-restore placement relative to line 540, `fresh_encoder`/`add_language`/`add_segments`, telemetry readers, and `test_objective3`/`test_objective6` contents. Local test pass counts (63 total) are taken as reported by the prompt, not re-executed here.
+
+---
+
+### Findings
+
+#### BLOCKING
+
+1. **B1 — Step-0 calibration pass runs with autograd enabled and pins the calibration graph in GPU memory (`upbn/acquire3.py:750-757`)**
+   - **Evidence:** `_, cm = O.native_loss3(model, enc, T.collate(chunk, device), ...)` (`upbn/acquire3.py:753-756`) executes without `with torch.no_grad():` and binds the returned scalar loss tensor (holding `grad_fn` for the entire forward graph of `enc`, `flow_lm`, `out_eos`, `flow_net` with `fbm` repeats, and `anchor_terms` over `a.batch_size` replay rows) to local variable `_`.
+   - **Impact:** In Python, `_` is a normal local variable in the function scope and is never rebound in the training loop shown (`upbn/acquire3.py:776-800`). That pins a full extra forward autograd graph on GPU throughout training alongside step 1+ backward graphs (unnecessary GPU peak memory / OOM risk), while computing gradients for an audit-only check that never calls `.backward()`.
+   - **Required fix:** Wrap the calibration `O.native_loss3(...)` call in `with torch.no_grad():` (confirming `model.flow.loss` needs no internal autograd; if it does, explicitly `del` the returned tensor instead of holding it in `_`), and ensure `model.train(); enc.train()` is already set before line 750 so student and teacher dropout modes match.
+
+2. **B2 — Calibration formula/note contradiction AND invalid 6-step-smoke calibration rule (`upbn/objective3.py:167-169`, `upbn/acquire3.py:758-764`, `docs/SUPERVISED_TRACK.md` §28)**
+   - **Evidence:**
+     - `upbn/objective3.py:167-169` computes `anchor_eos_ratio = float(a_eos.detach()) / (eos_weight * float(eos_loss.detach()))` — **unweighted** `anchor_eos` divided by **weighted** `eos_weight * eos_loss` (no factor of $\lambda = \texttt{anchor\_eos\_weight}$).
+     - `upbn/acquire3.py:761-764` logs `"read lambda calibration (anchor_eos_ratio ~0.1-0.3) from the early-step telemetry of the smoke, not from this record alone"` — **missing the factor of $\lambda$**.
+     - `docs/SUPERVISED_TRACK.md` §28 specifies `"anchor loss ≈10–30% of the native EOS BCE at step 0"`, which is also ambiguous on whether the denominator is raw `eos_loss` or `eos_weight * eos_loss` (a $10\times$ difference at `eos_weight=0.1`).
+   - **Mathematical failure of early-step (steps 0–6) calibration (hypothesis backed by code structure):**
+     - At step 0 (calibration) **and** step 1 (forward precedes `opt.step()`), student weights equal parent weights and dropout draws match, so `anchor_eos == 0.0` and `anchor_eos_ratio == 0.0` identically.
+     - At steps 2–6 of a 6-step smoke, LR is at the bottom of linear warmup (`T.lr_factor(step, a.steps, a.warmup, ...)`, `upbn/acquire3.py:777-778`) and `anchor_eos` is **MSE (quadratic)** in logit displacement $\Delta l$ ($\propto \text{step}^2 \cdot \text{lr}^2$). Thus `anchor_eos` at steps 2–6 will be orders of magnitude smaller than at post-warmup drift horizons (steps 50–500). Solving $\lambda \cdot \text{anchor\_eos\_ratio} \in [0.1, 0.3]$ from steps 2–6 will grossly overestimate $\lambda$ (risking instability or backbone freezing once warmup ends), and any anchored smoke's `anchor_eos` is also self-damped by its own $\lambda$.
+   - **Required fix:**
+     1. Fix the note in `upbn/acquire3.py:761-764` to reference `lambda * anchor_eos_ratio` (and preferably log `anchor_eos_weighted_ratio = (anchor["eos_weight"] * a_eos) / denom` alongside unweighted `anchor_eos_ratio`; clarify in §28 that the denominator is weighted `eos_weight * eos_loss`).
+     2. Treat the step-0 record explicitly as a **fork-identity sanity check** (`anchor_eos ≈ 0`, confirming weight/vocab/RNG match on GPU), not a $\lambda$ calibration. Before the 2000-step arm, pre-register a valid $\lambda$ calibration rule — e.g., evaluate `anchor_eos` and `eos_weight * eos_loss` of the existing drifted **B3@500** checkpoint against parent **W2** on replay batches (measuring the actual drift scale at the target failure horizon with zero extra training), or calibrate against an explicit target logit-drift scale $\delta$ ($\text{MSE} = \delta^2$).
+
+3. **B3 — Truncated `anchor_terms` implementation (`upbn/objective3.py:185+`)**
+   - **Evidence:** File 2 ends at line 185 (`e = (shifted & rows[:, None]).float()`), omitting the actual `a_eos` calculation and `return` line.
+   - **Impact:** Under independent source-review rules, the `a_eos` computation cannot be signed off without inspecting those lines — specifically verifying `.float()` casting on `eos_logits` and `t_logits` before squaring (prevents underflow/overflow under bf16/fp16) and `e.sum().clamp_min(1)` zero-division protection. (CPU fp32 tests in `tests/test_anchor_eos28.py:34-62` pass, so the formula likely matches, but source inspection is incomplete.)
+   - **Required fix:** Inspect and confirm `upbn/objective3.py:185-190` before smoke sign-off.
+
+---
+
+#### NON-BLOCKING
+
+1. **NB1 — `train_telemetry.jsonl` schema interleaving (`upbn/acquire3.py:765-766`)**
+   - Appending `{"step": 0, "calibration": True, ...}` directly to `train_telemetry.jsonl` injects a record missing standard step keys (`flow`, `total`, `grad_norm`, `lr_*`, etc.). Downstream parsers, plotters, or readout scripts that do not filter `not rec.get("calibration")` may hit `KeyError` or corrupt step-0 summaries. Prefer writing to a separate `anchor_calibration.json` (or verify every consumer filters `calibration: True`). Also confirm whether the local variable `anchor_calibration` (`upbn/acquire3.py:749, 758`) is consumed later (e.g. in `summary.json`) or unused.
+
+2. **NB2 — Calibration batch composition differs from training batches (`upbn/acquire3.py:751, 756`)**
+   - `chunk = replay[:a.batch_size]` takes the first `batch_size` replay items unstratified (if `replay` is grouped by language, this may be a single language) and computes `eos_loss` over replay-only rows, whereas training computes `eos_loss` over mixed donor+replay rows and `anchor_eos` over `batch_size - n_donor` (potentially stratified) replay rows. Harmless once step 0 is treated strictly as a fork-identity sanity check (see B2).
+
+3. **NB3 — Unweighted `0.0 * a_z` remains attached to autograd in EOS-only mode (`upbn/objective3.py:166`)**
+   - `total = total + anchor["z_weight"] * a_z + anchor["eos_weight"] * a_eos` computes `a_z` with grad on `z` and adds `0.0 * a_z` even when `z_weight == 0.0`, adding unnecessary backward work through `z.float()` and risking `0.0 * NaN = NaN` if `a_z` were ever non-finite. Guard the addition with `if anchor["z_weight"] > 0:` (and compute diagnostic `a_z` under `torch.no_grad()` when `z_weight == 0`).
+
+4. **NB4 — Non-finite weight guard (`upbn/acquire3.py:400`)**
+   - `a.anchor_z_weight < 0 or a.anchor_eos_weight < 0` accepts `NaN` and `+inf`. Use `not math.isfinite(...)` alongside `< 0`.
+
+5. **NB5 — Config limitation key only emitted for `anchor_eos_weight > 0` (`upbn/acquire3.py:670-672`)**
+   - `anchor_cfg_limitation` applies equally if `anchor_z_weight > 0` with `anchor_eos_weight == 0`, but is gated only on `a.anchor_eos_weight > 0`.
+
+6. **NB6 — Test coverage gaps for newly added code (`tests/test_anchor_eos28.py`)**
+   - The 8 tests cover `anchor_terms` math, `native_loss3` flag-off / EOS-only / `anchor_eos_ratio` with deterministic fakes, and CLI defaults / `RESUME_LOCKED`. Missing tests for the new change:
+     - negative-weight refusal (`anchor_eos_weight < 0`, `anchor_z_weight < 0`) and `donor_share` leaving 0 replay rows;
+     - `anchor_eos_ratio == 0.0` when `eos_weight == 0.0`;
+     - `config.json` limitation keys and step-0 calibration side-effect checks (RNG/sampler invariance);
+     - dropout-draw identity between student and teacher (fakes have no `nn.Dropout`), post-call student RNG invariance (`torch.rand` after `native_loss3(..., anchor=...)` vs `anchor=None`), and gradient flow (`student` gets nonzero grad from `a_eos`; `teacher` params keep `grad is None`). (Note: some pre-existing anchor plumbing may already be covered in `test_objective3.py`/`test_objective6.py`, not shown here.)
+
+7. **NB7 — Implicit CFG / `l_uncond` anchoring asymmetry (`docs/SUPERVISED_TRACK.md` §28, `upbn/objective3.py:114-118, 130-134`)**
+   - The limitation note is honest that no dedicated paired unconditional/CFG pass exists. In practice, if B3 uses `text_dropout=0.2, voice_dropout=0.2`, ~20% of replay rows drop text (~4% drop both) and *are* anchored in that state, while donor rows (25%) also drop text/voice with native BCE and no parent anchor — so `l_uncond` is anchored $5\times$–$25\times$ more weakly than `l_cond` (or $0\times$ if B3 uses `text_dropout=0`). Keep in mind when interpreting §28's falsifier / guided-TF audit.
+
+---
+
+#### QUESTIONS (verify against full checkout before smoke)
+
+- **Q1 (`upbn/acquire3.py:403, 745`):** Confirm `n_donor` is computed by the exact same `int(round(a.batch_size * a.donor_share))` expression as the line-403 guard (no `max(1, ...)` clamp that could violate `n_donor < batch_size` at small `batch_size`), and that `0 <= donor_share <= 1` is enforced earlier.
+- **Q2 (`upbn/acquire3.py:545-558`):** `t_enc` is moved `.to(device)` *before* `t_enc.add_language(...)` and `t_enc.add_segments(...)`. Confirm both methods place newly created tensors on `t_enc`'s existing device (not CPU) and verify whether they consume RNG — if so, confirm `--resume` restores checkpoint RNG state *after* teacher construction (line 558), not before.
+- **Q3 (`upbn/acquire3.py:540, 750`):** Confirm `use_anchor` sets `use_teacher = True`; confirm `model.train(); enc.train()` has already been called before line 750; and confirm eval loops never invoke `native_loss3(..., anchor=teacher)` while `model` is in `.eval()` and `t_model`/`t_enc` remain in `.train()`.
+- **Q4 (`upbn/objective3.py:125, 139, 156`, `upbn/acquire3.py:752, 779`):** Confirm `O.rng_snapshot(device)` saves/restores **both** CPU RNG (for `keep_text`/`keep_voice` `torch.rand(B)`) and CUDA RNG (for `history_noise`/`randn_like`), and confirm `T.collate` preserves row order (no length sorting that would misalign `anchor_rows` / `vd_rows`) and does not consume Python `random` or NumPy RNG.
+- **Q5 (`docs/SUPERVISED_TRACK.md` §28):** Confirm the exact B3 `text_dropout`, `voice_dropout`, `eos_weight`, and `warmup` values so `l_uncond` exposure (NB7) and warmup horizon (B2) are explicit before queueing.
+
+---
+
+### Direct Answers to Review Questions (R1–R6)
+
+- **R1 (Flag-off equivalence & calibration side effects):** With both anchor weights 0, `use_anchor` is `False` (`acquire3.py:402`), calibration is skipped (`acquire3.py:750`), config limitation keys are omitted (`acquire3.py:670-672`), and `anchor=None` is passed to `native_loss3` (`acquire3.py:782`), leaving loss/telemetry unchanged vs. pre-change code (assuming `rng_snapshot` is read-only). On a fresh anchored run, the calibration block does not touch the sampler and restores torch + flow RNG, **but** leaks a live autograd graph via `_` without `torch.no_grad()` (**B1**) and injects a non-step schema into `train_telemetry.jsonl` (**NB1**); check `T.collate` for Python/NumPy RNG (**Q4**).
+- **R2 (Rows semantics & `donor_share` guard):** `torch.arange(a.batch_size) >= n_donor` (`acquire3.py:745`) aligns with the `[donor] + [replay]` concatenation (`acquire3.py:779`) and correctly targets replay rows only (provided `T.collate` preserves order, **Q4**). The `donor_share` guard (`acquire3.py:403`) is sufficient iff `n_donor` uses the identical rounding formula and `donor_share` is bounded in `[0, 1]` (**Q1**).
+- **R3 (Teacher pass):** Verified in source (`objective3.py:125-164`, `acquire3.py:554-556`): `t_model`/`t_enc` have `requires_grad_(False)` and `.train()` mode; the teacher pass executes inside `with torch.no_grad():` with `rng_restore(enc_rng)` and `rng_restore(body_rng)` on the same `history`, `keep_text`, `keep_voice`; and `rng_restore(after)` restores the student's post-flow-loss RNG state. Remaining checks: `rng_snapshot` covering both CPU+CUDA (**Q4**), student `.train()` mode at step 0 (**Q3**), and teacher `add_language`/`add_segments` device placement (**Q2**).
+- **R4 (Calibration record & early-step telemetry):** Step-0 `anchor_eos_ratio` is identically `~0` by construction (student == parent at fork) and is **not** meaningful for setting $\lambda$ (useful only as a fork-identity sanity check). Early-step telemetry (steps 1–6 / $\le 10$) is **not** sufficient to pick $\lambda$ by `lambda * anchor_eos_ratio ~ 0.1-0.3` due to step-1 still being pre-update (`0.0`), warmup LR suppression, quadratic MSE scaling, and the missing-$\lambda$ bug in `acquire3.py:761` (**B2**). Also see **B1** and **NB1** for calibration side effects.
+- **R5 (Resume safety):** `anchor_eos_weight` and `anchor_z_weight` are in `RESUME_LOCKED` (`test_anchor_eos28.py:158`), `pck` reloads the original `a.parent` on resume (`acquire3.py:541`), and step-0 calibration is skipped on resume (`acquire3.py:750`). Only open resume check is whether `t_enc.add_language`/`add_segments` consumes RNG after checkpoint RNG restoration (**Q2**).
+- **R6 (Other correctness risks):** Truncated `anchor_terms` lines 186+ need source inspection for fp32 cast + `clamp_min(1)` (**B3**); `t_enc.to(device)` before `add_language`/`add_segments` could cause a GPU device mismatch (**Q2**); unweighted `0.0 * a_z` stays in autograd (**NB3**); `NaN`/`inf` weights bypass `< 0` (**NB4**); and new guards/calibration/dropout-identity lack unit tests (**NB6**).
+
+---
+
+### Verdict: **NOT-READY**
+
+**Blocking list (must resolve before 6-step smoke / 2000-step arm):**
+1. **B1 (`upbn/acquire3.py:750-757`):** Run step-0 calibration under `torch.no_grad()` (and do not retain a tensor with `grad_fn` in `_`), confirming `model.train(); enc.train()` is active beforehand.
+2. **B2 (`upbn/objective3.py:167-169`, `upbn/acquire3.py:758-764`, `docs/SUPERVISED_TRACK.md` §28):** Fix the missing-$\lambda$ contradiction in the calibration note (and log weighted ratio explicitly), demote the step-0 record to a fork-identity sanity check, and replace steps-0–6 smoke calibration with a valid pre-registered $\lambda$ calibration rule (e.g., B3@500 vs. W2 on replay batches, or target drift $\delta^2$) before launching the 2000-step arm.
+3. **B3 (`upbn/objective3.py:185+`):** Inspect the truncated tail of `anchor_terms` to verify fp32 casting of `eos_logits`/`t_logits` and `e.sum().clamp_min(1)` zero-division guard.

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "SA-D1-CODEC-FRNASAL-RT",
+  "command": "mkdir -p $HOME/upb-runtime/exp/nc1/CODEC-D1-FRNASAL && cp $HOME/upb-runtime/exp/fr_nasal_20261216/panel_fr_nasal.jsonl $HOME/upb-runtime/exp/nc1/CODEC-D1-FRNASAL/panel.jsonl && UPB_STAGE_ESTIMATE_H=0.5 /home/gabriele/upb-env/bin/python $HOME/upb/experiments/prosody/codec_ceiling.py --manifest $HOME/upb-runtime/exp/nc1/CODEC-D1-FRNASAL/panel.jsonl --out-dir $HOME/upb-runtime/exp/nc1/CODEC-D1-FRNASAL/codec_roundtrip --model-dir /home/gabriele/upb-runtime/foundation/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --device cuda > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.2,
+  "status": "PENDING",
+  "hypothesis": "F5 codec condition for French nasalisation identity legs (a-tilde/a, o-tilde/o, e-tilde/e validated real-side AUC 0.96-0.996; oe-tilde rejected real-side, excluded from tiering): roundtrip the 190-utt panel_fr_nasal panel through Mimi so Codec->Codec and Real->Codec calibrations can be read per vowel. Report: reviews/20261216_measurers_panels/REPORT.md section 4.",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "codec_roundtrip",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/CODEC-D1-KAB/codec_roundtrip/roundtripped.jsonl",
+      "/home/gabriele/upb-runtime/exp/nc1/CODEC-D1-KAB/codec_roundtrip/receipt.json"
+     ]
+    }
+   ]
+  }
+ }
+]

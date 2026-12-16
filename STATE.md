@@ -194,8 +194,23 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Neon High co-investigator bundle on cross-audit reading + §28 EOS training-side
   design candidates. No new training from this session alone: §28 needs
   preregistration + Neon validation before any GPU launch.
-- **Blockers:** none global. Codec D1 tiers gate quotable trait claims from
-  generated audio (Lead B patching readouts descriptive until then).
+- **Backbone locus CONFIRMED ( Pattern 1):** BB0 seam clean (ΔPER +0.0033 ns,
+  caps 2 vs 5); BB1/BB2 double dissociation stands. Guided audit: @500 GT
+  uncond drift −0.475 (46/50) > cond −0.263, guided ≈ −0.05; @4000 opposite
+  sign (+1.8). Generated-trajectory TF cells mismatch-flagged (GT reading only).
+- **D1 codec tier QUOTABLE** for sibilant identity leg (cross recall 0.9395,
+  ΔFA +0.0107, coverage 1.0); marking leg codec read zˤ 0.893/FA 0.071.
+  MP2+MP3 (60/60 pair-cells): MH creation median retained 0.92–0.98, HM L18
+  abolition median 0.095 — hybrid re-injection/late-binding, not seam collapse.
+- **§28 ANCHOR-EOS implemented + Neon impl-review fixes applied** (no_grad
+  calibration, weighted-ratio telemetry, separate calibration file, finite
+  guards), λ=0.0012 preregistered from drift scale (addendum in §28), deployed
+  symmetric (objective3 `615d5e46…`, acquire3 `232add33…`). Smoke queued dgx;
+  arm+evals gated on smoke read. Nasalisation: 3 vowel cells validated
+  real-side (AUC 0.96–0.996), œ̃ rejected; codec roundtrip queued dgx2.
+  Speaker-leakage tool shipped (Experimental, uncalibrated verdicts only).
+- **Blockers:** none global. §28 arm awaits smoke read; quotable Lead-B claims
+  still need patching integrity (non-target PER) measurement.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

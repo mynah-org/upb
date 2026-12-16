@@ -145,8 +145,56 @@ EOS-logit matching arm is locus-supported (its gradients update precisely this
 path); the guided-logit audit decides whether the anchor must also cover the
 unconditional pass.
 
+## 7. Addendum: D1 QUOTABLE, multi-pair patching, guided audit, section 28 review
+
+**D1 codec tier (identity leg `z_vs_rest`): QUOTABLE.** Roundtrip of the exact
+563-file calibration panel (dgx1 receipt `real_real_reproduction_z_rest.json`
+reproduced JSON-identical), codec calibration validated (AUC 0.9624, BA 0.9462;
+ΔAUC −0.0328 within 0.05), cross Real→Codec recall 0.9395, twin FA 0.0382
+(ΔFA +0.0107), coverage 1.0; pairs z|s PASS (0.9629/0.9425), zˤ|sˤ PASS
+(0.9730/0.9797). Marking leg on roundtripped references (same tokens):
+`zˤ|z` judged-marked 0.893 on zˤ (n=150), FA 0.071 on z (n=98); `sˤ|s` 0.684
+(n=57), FA 0.043 (n=466). Reports: `reviews/20261216_codec_d1/REPORT.md` §6 +
+worker `CODEC-D1-KAB/compare_report.json`.
+
+**Multi-pair patching (15 captured pairs, all `zˤ|z`; MP2 52 PASS + MP3
+frame-bounded retries 8 PASS).** Median retained fraction of the clean
+host→mod probe-score contrast: MH L6 0.922, MH L18 0.979 (judged-marked
+11/13 each); HM L6 0.369 (marked 9/13), HM L18 0.095 (marked 4/13). MP3 cells
+(n=2) same direction (MH ≥0.94 retained). Reading: directional creation in
+mod→host at both layers and majority abolition at L18 host→mod — not the
+symmetric seam-collapse pattern; L6 host→mod still leaves downstream
+re-creation (prefix re-injection), L18 substitution overrides it. Limits:
+clean controls themselves misjudge on ~5/15 pairs (host scored marked), so
+per-pair retained fractions are noisy where clean separation is weak;
+integrity (non-target PER) unmeasured; all pairs are z-hosts. Per-pair table:
+worker `readout-input-r0r5/mp23_analysis.json`.
+
+**Guided-logit audit (full 25×2 cells, cfg=2.0).** GT paired end-margins
+(child−parent): @500 cond −0.263 (36/50 lower), uncond −0.475 (46/50 lower),
+guided −0.050 (30/50) — the unconditional branch drifted DOWN more than
+conditional on GT, rejecting the Neon upward-uncond hypothesis on GT, while
+the guided combination nearly cancels. @4000: cond +1.807, uncond +1.484,
+guided +2.129 (child higher — opposite sign; interior macro failure is a
+separate mechanism). Capped child trajectories: guided end margin on own Y_c
+mean −5.87 (@500, n=17) / −9.28 (@4000, n=7). Generated-trajectory TF cells
+remain mismatch-flagged (parent guided "broken" on own Y_p): TF-vs-serving
+alignment/roundtrip gap — GT-anchored readings only. §28 anchor operates
+teacher-forced on replay rows, i.e. inside the GT-valid regime; its falsifier
+(gate iv) decides.
+
+**Section 28 implementation review (Neon, `reviews/20261216_eos28impl/`):**
+NOT-READY as first written — B1 calibration pass pinned an autograd graph
+(fixed: `torch.no_grad()` + separate `anchor_calibration.json`), B2 λ rule
+invalid (fixed: drift-scale rule in §28 addendum, λ=0.0012 preregistered;
+weighted-ratio telemetry added), B3 bundle truncation (verified in source:
+fp32 casts + clamp present). Non-blocking NB3/NB4/NB5 fixed in the same patch;
+tests 65 green; deployed symmetric (objective3 `615d5e46…`, acquire3
+`232add33…`, both workers identical). 6-step smoke queued on dgx.
+
 ## Not verified
 
-BB0 backbone seam control; encoder seam control; guided-logit (serving-path) TF
-audit; patching integrity/multi-pair/D1 closure (MP2 + D1 queued); codec-condition calibration of the
-probe (D1, §27.1 F5) for quotable trait claims from generated audio.
+Encoder seam control; patching non-target integrity; MP3 truncation effect on
+the 8 retried pairs (intervention bounded at donor frames); guided-TF on
+generated trajectories (TF/serving mismatch unresolved); nasalisation codec
+tiers (roundtrip queued); §28 smoke/arm outcomes.

@@ -1753,6 +1753,16 @@ FIRST; trainer implementation with pure tests + independent source review
   (estimate from B3 realised rates, re-read guard before queueing). PV4000
   interior failure stays a separate localisation question (guided-TF on
   B3@4000) — no 4000-step arm is authorised by this section.
+- **λ calibration addendum (2026-12-16, Neon impl-review B2):** the step-0
+  record is a fork-identity sanity check only (student ≡ parent ⇒ anchor ≈ 0
+  by construction) and smoke steps 1–6 cannot calibrate λ (warmup-suppressed,
+  quadratic in drift). λ is instead set from the measured drift scale at the
+  target horizon: anchor_eos MSE between B3@500 and W2 conditional EOS logits
+  on GT panel traces = 0.104 (median 0.096); native EOS BCE at step ~500 from
+  B3 telemetry ≈ 0.0057 with eos_weight 0.1 (weighted denominator 0.00057).
+  λ = 0.0012 ⇒ weighted ratio λ·anchor_eos/(eos_weight·eos) ≈ 0.22 at the
+  B3@500 drift scale (band 0.1–0.3 ⇒ λ ∈ [0.0005, 0.0017]). Recorded before
+  the arm; gate (iv) verifies the drift actually shrinks (else INCONCLUSIVE).
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch

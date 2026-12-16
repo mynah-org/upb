@@ -106,7 +106,17 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}.
     `voice_dropout_rows` (B,) gives each row its own voice-dropout probability (donor rows against replay rows); it
     consumes the same random draw as the scalar whenever the scalar would draw, and one draw when only the per-row
-    probabilities are non-zero."""
+    probabilities are non-zero.
+
+    The anchor (docs/SUPERVISED_TRACK.md section 28, ANCHOR-EOS) runs the frozen parent on the SAME inputs and the
+    SAME dropout draws (the teacher pass restores both RNG snapshots, so it never shifts the student's stream) and
+    adds z_weight * anchor_z + eos_weight * anchor_eos on the selected rows only; either weight may be 0 (EOS-only
+    anchoring leaves the z term computed but unweighted). LIMIT: there is no separate unconditional/CFG pass in this
+    trainer -- `force_null` exists here but no training caller uses it, and the serving-time guided combination
+    (cfg in experiments/nc1/run.sh generation) is NOT anchored; only the single conditioned pass, with its per-row
+    random text/voice dropouts shared with the teacher, is matched. With the anchor active the metrics carry
+    `anchor_eos_ratio` = anchor_eos / (eos_weight * eos), the section-28 lambda-calibration audit ratio (0 when the
+    denominator is 0); with no anchor the returned dict and total are exactly as before."""
     from functools import partial
 
     fl = model.flow_lm
@@ -153,8 +163,13 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
             t_logits = anchor["model"].flow_lm.out_eos(tz).squeeze(-1)
         rng_restore(after)
         a_z, a_eos = anchor_terms(z, tz, eos_logits, t_logits, mask, anchor["rows"].to(mask.device))
-        total = total + anchor["z_weight"] * a_z + anchor["eos_weight"] * a_eos
-        out.update({"anchor_z": float(a_z.detach()), "anchor_eos": float(a_eos.detach())})
+        total = total + anchor["eos_weight"] * a_eos
+        if anchor["z_weight"] > 0:                              # never attach 0.0 * a_z to the graph (section-28 EOS-only mode)
+            total = total + anchor["z_weight"] * a_z
+        denom = eos_weight * float(eos_loss.detach())          # section 28: ratios of the anchor EOS term to the weighted native EOS BCE
+        out.update({"anchor_z": float(a_z.detach()), "anchor_eos": float(a_eos.detach()),
+                    "anchor_eos_ratio": float(a_eos.detach()) / denom if denom > 0 else 0.0,
+                    "anchor_eos_weighted_ratio": anchor["eos_weight"] * float(a_eos.detach()) / denom if denom > 0 else 0.0})
     out["total"] = float(total.detach())
     return total, out
 
@@ -162,7 +177,9 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
 def anchor_terms(z, tz, eos_logits, t_logits, mask, rows):
     """Mean squared distance to the frozen parent on the valid audio frames of the selected rows: conditioning
     vector (per dimension, relative to the parent's mean square so the weight is scale-free) and EOS logit
-    (every slot that carries an EOS target, i.e. the valid frames and the terminal slot)."""
+    (every slot that carries an EOS target, i.e. the valid frames and the terminal slot). The two terms are
+    independent: with z_weight = 0 (section 28 EOS-only anchoring) the EOS term above is unchanged by any z
+    distance, and slots outside the selected rows or outside the shifted EOS mask contribute nothing."""
     m = (mask & rows[:, None]).unsqueeze(-1).float()
     n = m.sum().clamp_min(1)
     scale = (tz.float().square().mean(-1, keepdim=True) * m).sum() / n

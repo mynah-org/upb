@@ -18,6 +18,10 @@ verification of 2026-12-10 (`reviews/20261210_neon_training_review/VERIFICATION.
                    the flow head, the input projection and the voice projection can be isolated.
   retention        optional function-space anchor of the replay rows to the frozen parent (--anchor-z-weight,
                    --anchor-eos-weight); optional noise on the teacher-forced audio history (--history-noise).
+                   Section 28 (ANCHOR-EOS): --anchor-eos-weight alone (z weight 0) matches the child's EOS logits
+                   to the frozen parent's on replay rows, same dropout draws. The trainer has no separate
+                   unconditional/CFG pass (only per-row text/voice dropout in the one conditioned pass), so the
+                   serving-time guided combination is not anchored; this limit is recorded in the run config.
   dev losses       evaluated with the fixed weight and reported per term, so they are comparable across runs.
 
 Symmetric twins need no code: list both directions in --twin-pairs (q:k,k:q,...).
@@ -29,6 +33,7 @@ import argparse
 import copy
 import hashlib
 import json
+import math
 import os
 import random
 import sys
@@ -107,8 +112,11 @@ def parse(argv=None) -> argparse.Namespace:
                         "segment are read with it replaced and anchored to the stage-start model")
     p.add_argument("--retain-weight", type=float, default=0.0)
     p.add_argument("--retain-frame-frac", type=float, default=0.25)
-    p.add_argument("--anchor-z-weight", type=float, default=0.0)
-    p.add_argument("--anchor-eos-weight", type=float, default=0.0)
+    p.add_argument("--anchor-z-weight", type=float, default=0.0,
+                   help="weight of the parent anchor on the conditioning vector z, replay rows (0 = off); section-28 runs leave it 0 unless stated")
+    p.add_argument("--anchor-eos-weight", type=float, default=0.0,
+                   help="section 28 ANCHOR-EOS: weight lambda of EOS-logit matching to the frozen parent on replay rows, same dropout draws (0 = off); "
+                        "conditioned pass only -- no unconditional/CFG pass exists in training, so the serving guided combination is not anchored")
     p.add_argument("--history-noise", type=float, default=0.0, help="std of noise on the teacher-forced history (normalised latents)")
     p.add_argument("--flow-batch-multiplier", type=int, default=1)
     p.add_argument("--text-dropout", type=float, default=0.2)
@@ -391,7 +399,12 @@ def main(argv=None) -> int:
         raise SystemExit("--selective-layers / --selective-modules need --scope selective")
     if a.scope != "joint" and frozen:
         raise SystemExit("--freeze-modules needs --scope joint")
+    if not (math.isfinite(a.anchor_z_weight) and math.isfinite(a.anchor_eos_weight)) \
+            or a.anchor_z_weight < 0 or a.anchor_eos_weight < 0:
+        raise SystemExit("--anchor-z-weight and --anchor-eos-weight must be finite and >= 0 (0 = off)")
     use_anchor = a.anchor_z_weight > 0 or a.anchor_eos_weight > 0
+    if use_anchor and not 0.0 <= a.donor_share <= 1.0:
+        raise SystemExit("--donor-share must be in [0, 1] when the anchor is on (anchor rows are the replay rows)")
     if use_anchor and int(round(a.batch_size * a.donor_share)) >= a.batch_size:
         raise SystemExit("the anchor acts on replay rows: --donor-share leaves none in the batch")
     if a.twin_keep_weight < 0 or a.retain_weight < 0:
@@ -658,6 +671,9 @@ def main(argv=None) -> int:
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
+        **({"anchor_eos_pass": "conditioned_pass_only",
+            "anchor_cfg_limitation": "no unconditional/CFG pass exists in this trainer; the serving-time guided "
+                                     "combination (cfg) is not anchored (section 28)"} if use_anchor else {}),
         "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
     })
     write_json(a.out / "config.json", config)
@@ -734,6 +750,28 @@ def main(argv=None) -> int:
     vd_rows = None
     if contrast_vd != a.voice_dropout:
         vd_rows = torch.where(anchor_rows, torch.tensor(a.voice_dropout), torch.tensor(contrast_vd))
+    anchor_calibration = None
+    if use_anchor and step == 0 and not a.resume and replay:     # section 28: the step-0 calibration record (audit only; lambda is never tuned here)
+        chunk = replay[:a.batch_size]                            # deterministic first replay rows: no sampler draw is consumed
+        st, fr = O.rng_snapshot(device), T.flow_rng_state(model)
+        with torch.no_grad():                                    # audit only: never pin an autograd graph for the whole run
+            _cm_loss, cm = O.native_loss3(model, enc, T.collate(chunk, device), assemble=T.assemble, text_dropout=a.text_dropout,
+                                          voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
+                                          history_noise=a.history_noise,
+                                          anchor={**teacher, "rows": torch.ones(len(chunk), dtype=torch.bool)})
+        del _cm_loss
+        O.rng_restore(st); T.set_flow_rng_state(model, fr)       # the training (and flow) streams continue untouched
+        anchor_calibration = {"step": 0, "anchor_z": cm.get("anchor_z"), "anchor_eos": cm.get("anchor_eos"),
+                              "eos": cm["eos"], "anchor_eos_ratio": cm.get("anchor_eos_ratio"),
+                              "anchor_eos_weighted_ratio": cm.get("anchor_eos_weighted_ratio"),
+                              "anchor_eos_weight": a.anchor_eos_weight, "anchor_z_weight": a.anchor_z_weight,
+                              "eos_weight": a.eos_weight, "rows": "first replay rows, all anchored",
+                              "note": "fork-identity sanity check only: at the fork the student equals the parent, "
+                                      "so the anchor terms are ~0 by construction and this record cannot calibrate "
+                                      "lambda. Lambda is set before the arm from the drifted-checkpoint measurement "
+                                      "(section 28 addendum): lambda * anchor_eos_ratio (the recorded "
+                                      "anchor_eos_weighted_ratio) ~0.1-0.3 at the B3@500 drift scale"}
+        write_json(a.out / "anchor_calibration.json", anchor_calibration)   # separate file: train_telemetry.jsonl stays one schema per step
 
     def draw_replay(n: int) -> list[int]:
         if not a.replay_stratified:
@@ -804,7 +842,8 @@ def main(argv=None) -> int:
 
     result = {"schema": "upb-native-acquisition-result/3", "status": "COMPLETE" if step == a.steps else "STOPPED",
               "steps": step, "scope": a.scope, "elapsed_s": time.time() - t0, "parent": parent, "history": history,
-              "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt")}
+              "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt"),
+              **({"anchor_eos_calibration": anchor_calibration} if anchor_calibration is not None else {})}
     write_json(a.out / "results.json", result)
     print(json.dumps({"status": result["status"], "scope": a.scope, "steps": step, "last": history[-1] if history else None}, indent=2))
     return 0
