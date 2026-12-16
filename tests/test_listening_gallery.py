@@ -1,0 +1,246 @@
+"""Synthetic-fixture tests for listening_gallery (pure, no STIT required).
+
+Fixtures are tiny generated WAVs; a fake STIT package is injected for the
+STIT-present path. The real STIT pin is exercised on the worker.
+"""
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pytest
+import soundfile as sf
+
+from experiments.prosody import listening_gallery as lg
+
+SR = 24000
+
+
+def _wav(path: Path, kind: str = "sine", seconds: float = 0.6, amp: float = 0.3) -> Path:
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    if kind == "sine":
+        x = amp * np.sin(2 * np.pi * 220 * t)
+    elif kind == "silent":
+        x = np.zeros(n)
+    elif kind == "clipped":
+        x = np.sign(np.sin(2 * np.pi * 220 * t)) * 1.0
+    elif kind == "noise":
+        x = amp * np.random.default_rng(7).normal(size=n)
+    else:
+        raise ValueError(kind)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(str(path), x.astype("float32"), SR, subtype="PCM_16")
+    return path
+
+
+def _fake_stit(root: Path) -> Path:
+    pkg = root / "stit"
+    pkg.mkdir(parents=True, exist_ok=True)
+    (pkg / "__init__.py").write_text("")
+    (pkg / "audio.py").write_text(
+        "import numpy as np\n"
+        "def level_stats(x):\n"
+        "    import math\n"
+        "    a=np.abs(np.asarray(x,dtype=np.float64))\n"
+        "    if not len(a) or a.max()==0: return {'peak_dbfs':None,'rms_dbfs':None,'clip_rate':None}\n"
+        "    return {'peak_dbfs':round(20*(np.log10(a.max())),2) if False else round(float(20*np.log10(max(a.max(),1e-12))),2),"
+        "'rms_dbfs':round(float(20*np.log10(max(float(np.sqrt(np.mean(a**2))),1e-12))),2),"
+        "'clip_rate':round(float(np.mean(a>=0.999)),6)}\n"
+        "def analyze(path, start=0.0, duration=None):\n"
+        "    import soundfile as sf\n"
+        "    x,sr=sf.read(path,dtype='float32',always_2d=True)\n"
+        "    ls=level_stats(x.mean(1))\n"
+        "    silent = ls['rms_dbfs'] is None or ls['rms_dbfs']<=-60\n"
+        "    return {'speech_share_est':0.0 if silent else 0.9,'lead_sil_est':0.0,'trail_sil_est':0.0}\n")
+    (pkg / "speech_bounds.py").write_text(
+        "import soundfile as sf\n"
+        "def measure_file(path,cfg=None):\n"
+        "    x,sr=sf.read(path,dtype='float32',always_2d=True)\n"
+        "    m=x.mean(1); import numpy as np\n"
+        "    peak=float(np.max(np.abs(m))) if len(m) else 0.0\n"
+        "    found=peak>0.001\n"
+        "    return {'speech_found':found,'speech_start_s_est':0.0 if found else None,"
+        "'speech_end_s_est':len(m)/sr if sr else 0.0,'lead_s_est':0.0,"
+        "'trail_s_est':0.0,'effective_speech_s_est':len(m)/sr if sr else 0.0}\n")
+    (pkg / "prompt_quality.py").write_text(
+        "def measure(x,sr,cfg=None):\n"
+        "    return {'dyn_range_db':20.0,'active_rel_s_est':1.0}\n")
+    return root
+
+
+def _identity(label=None):
+    d = {"name": "synthetic-model", "checkpoint_sha256": "a" * 64, "weights": "ema",
+         "step": 500, "frontend_id": "synthetic-frontend/1",
+         "generation_config": {"cfg": 2.0, "temperature": 0.3, "seed": 11, "max_frames": 240},
+         "licences": {"weights": "CC BY 4.0 (synthetic)"}}
+    if label:
+        d["label"] = label
+    return d
+
+
+def _row(tmp: Path, rid: str, *, ref_kind="sine", gen_kind="sine", lang="fr",
+         category="short_sentence", held_out=False, prompt_rights=None,
+         gen_seconds=0.6, gen_amp=0.3, ref_license="CC BY 4.0"):
+    d = tmp / "src"
+    ref = _wav(d / f"{rid}__ref.wav", ref_kind)
+    gen = _wav(d / f"{rid}__gen.wav", gen_kind, seconds=gen_seconds, amp=gen_amp)
+    row = {"id": rid, "language": lang, "category": category, "held_out": held_out,
+           "text": f"text {rid}", "expected_ipa": "a b", "used_ipa": "a b",
+           "ipa_route": "synthetic_route", "ipa_route_status": "CLEAN",
+           "frontend_id": "synthetic-frontend/1", "seed": 11, "speaker": "sp1",
+           "reference_wav": str(ref), "generated_wav": str(gen),
+           "reference_source": {"dataset": "SyntheticCorpus", "license": ref_license,
+                                "attribution": "Synthetic fixture (test only)"}}
+    if prompt_rights is not None:
+        prompt = _wav(d / f"{rid}__prompt.wav", "sine")
+        row["prompt_wav"] = str(prompt)
+        row["prompt_rights"] = prompt_rights
+        row["prompt_text"] = "prompt text"
+    return row
+
+
+def _run(tmp_path, rows, *, per_lang=10, stit_src=None, require_stit=False):
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    out = tmp_path / "pack"
+    result = lg.build(manifest, identity, out, per_lang=per_lang,
+                      stit_src=str(stit_src) if stit_src else None,
+                      require_stit=require_stit)
+    return out, result
+
+
+def _dispositions(out: Path):
+    doc = json.loads((out / "manifest.json").read_text())
+    return {r["id"]: r["disposition"] for r in doc["rows"]}, doc
+
+
+def test_build_pack_verifies_zip_and_sums(tmp_path):
+    rows = [_row(tmp_path, "r1"), _row(tmp_path, "r2", lang="it")]
+    out, result = _run(tmp_path, rows)
+    assert (out / "index.html").is_file()
+    assert (out / "QC_REPORT.json").is_file()
+    assert (out / "ATTRIBUTION.md").is_file()
+    disp, _ = _dispositions(out)
+    assert disp == {"r1": "main", "r2": "main"}
+    # HTML refs resolve and no external refs (also enforced by verify_pack).
+    html_text = (out / "index.html").read_text()
+    assert "http://" not in html_text and "https://" not in html_text
+    # ZIP is self-contained with the fixed member set.
+    with zipfile.ZipFile(result["zip"]) as z:
+        names = set(z.namelist())
+    for needed in ("index.html", "manifest.json", "QC_REPORT.json",
+                   "ATTRIBUTION.md", "SHA256SUMS"):
+        assert needed in names
+    assert any(n.startswith("audio/raw__") for n in names)
+    # SHA256SUMS matches.
+    assert lg.verify_pack(out) == []
+
+
+def test_build_with_fake_stit_records_instruments(tmp_path):
+    stit_src = _fake_stit(tmp_path / "stit")
+    rows = [_row(tmp_path, "r1")]
+    out, _ = _run(tmp_path, rows, stit_src=stit_src, require_stit=True)
+    qc = json.loads((out / "QC_REPORT.json").read_text())
+    assert qc["stit"]["available"] is True
+    assert "stit.audio.level_stats" in qc["rows"]["r1"]["generated"]["instrument"]
+
+
+def test_reference_qc_fail_goes_diagnostic_not_main(tmp_path):
+    rows = [_row(tmp_path, "badref", ref_kind="silent"), _row(tmp_path, "good")]
+    out, _ = _run(tmp_path, rows)
+    disp, _ = _dispositions(out)
+    assert disp["badref"] == "diagnostic"
+    assert disp["good"] == "main"
+    html_text = (out / "index.html").read_text()
+    assert "Diagnostic (reference problems)" in html_text
+
+
+def test_generated_clipped_or_capped_listed_in_challenge(tmp_path):
+    row = _row(tmp_path, "cap1", gen_kind="clipped")
+    row["hit_cap"] = True
+    out, _ = _run(tmp_path, [row])
+    disp, _ = _dispositions(out)
+    assert disp["cap1"] == "challenge"
+    assert "Challenge and failures" in (out / "index.html").read_text()
+
+
+def test_zero_duration_generated_has_no_player(tmp_path):
+    rows = [_row(tmp_path, "tiny", gen_seconds=0.02)]
+    out, _ = _run(tmp_path, rows)
+    disp, doc = _dispositions(out)
+    assert disp["tiny"] == "challenge"
+    gen_row = [r for r in doc["rows"] if r["id"] == "tiny"][0]
+    assert gen_row["generated"]["player_included"] is False
+    entry = str(gen_row["generated"]["audio"])
+    assert entry == "None"
+    assert lg.verify_pack(out) == []
+
+
+def test_filename_collision_fails_closed(tmp_path):
+    rows = [_row(tmp_path, "a_b"), _row(tmp_path, "a/b")]
+    # _row writes files by rid; the two ids slug-collide in the pack.
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    out = tmp_path / "pack"
+    with pytest.raises(ValueError, match="collision"):
+        lg.build(manifest, identity, out)
+    assert not out.exists()
+
+
+def test_normalisation_copies_only_and_original_unchanged(tmp_path):
+    row = _row(tmp_path, "quiet", gen_amp=0.01)  # ~-46 dBFS RMS -> gain applies
+    src_before = hashlib.sha256(Path(row["generated_wav"]).read_bytes()).hexdigest()
+    out, _ = _run(tmp_path, [row])
+    src_after = hashlib.sha256(Path(row["generated_wav"]).read_bytes()).hexdigest()
+    assert src_before == src_after
+    _, doc = _dispositions(out)
+    gen = [r for r in doc["rows"] if r["id"] == "quiet"][0]["generated"]
+    assert gen["audio"]["normalised"] is not None
+    assert gen["audio"]["player"].startswith("audio/norm__")
+    # Raw measures preserved in QC.
+    qc = json.loads((out / "QC_REPORT.json").read_text())
+    assert qc["rows"]["quiet"]["generated"]["rms_dbfs"] < -30
+    assert qc["rows"]["quiet"]["generated"]["norm_applied"] is True
+
+
+def test_prompt_player_only_when_rights_allow(tmp_path):
+    rows = [_row(tmp_path, "corpusp", prompt_rights="corpus_not_public"),
+            _row(tmp_path, "freep", prompt_rights="redistributable")]
+    out, _ = _run(tmp_path, rows)
+    _, doc = _dispositions(out)
+    corpus = [r for r in doc["rows"] if r["id"] == "corpusp"][0]
+    free = [r for r in doc["rows"] if r["id"] == "freep"][0]
+    assert corpus["prompt"]["player_included"] is False
+    assert free["prompt"]["player_included"] is True
+
+
+def test_unverifiable_reference_licence_goes_diagnostic(tmp_path):
+    rows = [_row(tmp_path, "nolic", ref_license="unknown")]
+    out, _ = _run(tmp_path, rows)
+    disp, _ = _dispositions(out)
+    assert disp["nolic"] == "diagnostic"
+
+
+def test_selection_per_lang_prefers_held_out(tmp_path):
+    rows = [_row(tmp_path, f"r{i}", held_out=(i == 3)) for i in range(5)]
+    out, _ = _run(tmp_path, rows, per_lang=1)
+    disp, _ = _dispositions(out)
+    assert disp["r3"] == "main"
+    assert sum(1 for v in disp.values() if v == "main") == 1
+    assert sum(1 for v in disp.values() if v == "excluded_not_selected") == 4
+
+
+def test_duplicate_ids_fail_closed(tmp_path):
+    rows = [_row(tmp_path, "dup"), _row(tmp_path, "dup")]
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    with pytest.raises(ValueError, match="duplicate"):
+        lg.build(manifest, identity, tmp_path / "pack")

@@ -1267,6 +1267,81 @@ word-timing (not phone-timing) windows; lenited stops yield short
 non-vowel gaps (flagged `weak_closure`); within-word intervocalic stratum
 only. Report: `reviews/20261216_measurers_panels/REPORT.md` §5.
 
+## 27. `listening_gallery.py` — verified listening-gallery packs — Experimental
+
+**Problem.** Listening packs were ad-hoc: per-session HTML builders
+(`build_milestone_pack.py`, `tools/listening_lab/`) copied audio with no QC
+gate, no licence discipline for prompts, and verification limited to
+reference resolution. One reusable, fail-closed builder now owns the whole
+contract: candidate pool + checkpoint identity in, verified offline pack
+out.
+
+**How.** Pure-ish (numpy/soundfile; STIT when importable). (1) Every
+candidate audio (reference/prompt/generated) is measured first:
+decodability, duration, RMS/peak/clipping via STIT `audio.level_stats`,
+level-invariant speech span via STIT `speech_bounds.measure_file` (energy
+estimate, never VAD), prompt-window activity via STIT
+`prompt_quality.measure`; thresholds are pack-hygiene gates recorded in
+`QC_REPORT.json` (silent/no-speech/clip>1%/too-short = FAIL; long
+lead/trail silence and low dynamic range = WARN). Without STIT the tool
+falls back to internal energy measures labelled `NOT_STIT` in every record
+and marks the pack `FALLBACK_UNCALIBRATED` — `--require-stit` refuses that
+case. EOS-margin/ASR are not run by the tool (they need decoder logits or a
+recogniser pass); caller-supplied `hit_cap`/`measures` pass through with
+their source. (2) Dispositions: reference-QC-fail or unverifiable licence
+→ diagnostic section; generated-QC-fail/cap/challenge rows → challenge
+section (listed, never hidden); the rest compete for the per-language
+demonstration quota (held-out preferred, category round-robin:
+isolated_word/short_sentence/natural_sentence/phonetic_contrast/prosody,
+hash order within category — a demo panel, not a benchmark). (3) Audio is
+copied raw; a loudness-normalised **playback copy** (target RMS default
+−20 dBFS, peak ceiling −1 dBFS) is written separately only when the gain
+exceeds 0.5 dB, and becomes the player source — originals are read-only
+(re-hashed at the end; a changed source aborts). No trim/denoise ever.
+Prompt players appear only with `prompt_rights="redistributable"`;
+corpus prompts stay metadata-only. (4) The finished pack is verified
+before acceptance (every HTML ref resolves, no external refs, every audio
+decodes at duration > 0, `SHA256SUMS` matches, no filename collisions);
+failure exits non-zero and removes staging. Identity JSON must carry
+name + checkpoint/export SHA-256 (fail-closed); rows carry their own
+used-IPA/route/frontend — missing values mark the row, never substitute.
+
+**Usage.** `listening_gallery.py --manifest POOL.jsonl --identity ID.json
+--out PACK [--zip PACK.zip] [--per-lang 10] [--seed N]
+[--target-rms-dbfs -20] [--stit-src DIR] [--require-stit]`; `--help`
+verified. Worker runs go through `$STAGE/cpu.sh` after
+`. standalone/env.sh`, with `--stit-src ~/upb-runtime/stit/8b9631f/src`.
+
+**I/O.** Pack dir: `index.html` (static, offline; language nav +
+language/category/text-search filters; compact rows, reference and TTS
+side by side), `audio/raw__*` (+ `norm__*` playback copies),
+`manifest.json` (`upb-listening-gallery/1`: identity verbatim, selection
+criterion, every candidate row with disposition + pack-relative hashes),
+`QC_REPORT.json` (`upb-listening-gallery-qc/1`), `ATTRIBUTION.md`,
+`SHA256SUMS`, and a deterministic (fixed-timestamp) self-contained ZIP.
+
+**Limits.** Demonstration packs only — selection is recorded, never a
+benchmark claim and never cherry-picking evidence. QC is energy-based
+hygiene, not intelligibility: a PASS row can still be unintelligible.
+Licences are only as good as the manifest's `reference_source` records;
+the tool refuses players for missing licences but cannot verify them.
+EOS/ASR verdicts stay with their own calibrated tools (§§10–11).
+
+**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (11
+synthetic: verification/ZIP/sums, fake-STIT instruments, reference-fail →
+diagnostic, generated-fail → challenge, zero-duration no-player,
+collision fail-closed, normalisation-copies-only, prompt-rights gate,
+licence gate, held-out selection, duplicate-id refusal).
+
+**Example.** Synthetic CLI verified on the development machine (3 rows,
+quiet generated audio): players point at `audio/norm__*`, raw copies and
+raw RMS retained in `QC_REPORT.json`; with a fake STIT package on
+`--stit-src` the records carry `stit.audio.level_stats`. Real packs:
+`reviews/20261216_gallery/REPORT.md` (G1.1 A0 public pack + experimental
+ANCHORXL2K pack, built on dgx with the pinned STIT). **Place:** the only
+sanctioned way to build a shareable listening pack; supersedes ad-hoc
+builders for new packs (historical packs stay as recorded).
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
