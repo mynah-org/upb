@@ -502,3 +502,140 @@ def test_newest_query_rows_strips_singleton_dims():
     assert ac.newest_query_rows([[0.5, 0.5], [0.25, 0.75]]) == [[0.5, 0.5], [0.25, 0.75]]
     row = ac.routing_row(ac.newest_query_rows(nested))
     assert row[0] == pytest.approx(0.625)  # head-mean [.375, .625] centre of mass
+
+
+# --- single-row mode ------------------------------------------------------------------
+
+def _pv_row(fn="pv500_cap.wav", ipa="a z a"):
+    return {"filename": fn, "ipa": ipa, "language": "ar", "speaker": "s1",
+            "audio": f"/d/{fn}.wav", "prompt_audio": "/d/prompt.wav"}
+
+
+def test_single_tokens_hash_stability_and_disjointness():
+    row = _pv_row()
+    h1 = ac.single_tokens_hash(row)
+    h2 = ac.single_tokens_hash(dict(row))  # same row, another checkpoint's run
+    assert h1 == h2 and len(h1) == 64
+    assert ac.single_tokens_hash(_pv_row(ipa="a zˤ a")) != h1
+    # disjoint from the pair-mode hash over the same segment list
+    assert h1 != ac.tokens_hash(["a", "z", "a"], ["a", "z", "a"])
+    with pytest.raises(ValueError):
+        ac.single_tokens_hash({"filename": "x"})
+    with pytest.raises(ValueError):
+        ac.single_tokens_hash({"filename": "x", "ipa": "  "})
+
+
+def test_single_target_index_is_last_segment():
+    assert ac.single_target_index(_pv_row(ipa="a z a b")) == 3
+    assert ac.single_target_index(_pv_row(ipa="a")) == 0
+    with pytest.raises(ValueError):
+        ac.single_target_index({"filename": "x", "ipa": ""})
+
+
+def test_select_single_rows_items_limit_and_order():
+    rows = [_pv_row("c.wav", "a k a"), _pv_row("a.wav", "a z a"), _pv_row("b.wav", "a s a")]
+    assert [r["filename"] for r in ac.select_single_rows(rows)] == ["c.wav", "a.wav", "b.wav"]
+    assert [r["filename"] for r in ac.select_single_rows(rows, ["b.wav", "c.wav"])] == \
+        ["b.wav", "c.wav"]
+    assert [r["filename"] for r in ac.select_single_rows(rows, limit=2)] == ["c.wav", "a.wav"]
+    assert [r["filename"] for r in ac.select_single_rows(rows, ["b.wav", "c.wav"], limit=1)] == \
+        ["b.wav"]
+
+
+@pytest.mark.parametrize("rows,items,limit", [
+    ([_pv_row("a.wav")], ["ghost.wav"], None),          # unknown item (incl. pair-base misuse)
+    ([_pv_row("a.wav")], ["a.wav", "a.wav"], None),     # duplicate items
+    ([_pv_row("a.wav"), _pv_row("a.wav")], None, None),  # duplicate filename
+    ([{"filename": "a.wav", "language": "ar"}], None, None),        # missing ipa
+    ([{"filename": "a.wav", "ipa": "a z a"}], None, None),          # missing language
+    ([_pv_row("a.wav")], None, 0), ([_pv_row("a.wav")], None, True),
+    ([_pv_row("a.wav")], None, -2), ([], None, None),
+])
+def test_select_single_rows_refusals(rows, items, limit):
+    with pytest.raises(ValueError):
+        ac.select_single_rows(rows, items, limit=limit)
+
+
+def test_single_condition_keys_roundtrip():
+    assert ac.capture_key("encoder_output", 0.0, "single") == "encoder_output@t0.00__single"
+    assert ac.parse_capture_key("encoder_output@t0.00__single") == ("encoder_output", 0.0, "single")
+    assert ac.parse_routing_key(ac.routing_key("transformer.layers.3", "single")) == \
+        ("transformer.layers.3", "single")
+    assert "single" in ac.VALID_CONDITIONS and "single" not in ac.CONDITIONS
+
+
+def test_factory_mode_mixing_refusals(tmp_path):
+    host, mod = _pair_rows()
+    pairs, _ = ac.select_pairs([host, mod])
+    row = _pv_row()
+    with pytest.raises(ValueError, match="mix"):
+        ac.make_generate_capture(tmp_path, pairs, timesteps="0.1", mode="single")
+    with pytest.raises(ValueError, match="mix"):
+        ac.make_generate_capture(tmp_path, [], timesteps="0.1", mode="pair", single_rows=[row])
+    with pytest.raises(ValueError):
+        ac.make_generate_capture(tmp_path, [], timesteps="0.1", mode="bogus", single_rows=[row])
+    with pytest.raises(ValueError):
+        ac.make_generate_capture(tmp_path, [], timesteps="0.1", mode="single")
+    with pytest.raises(ValueError):
+        ac.make_generate_capture(tmp_path, [], timesteps="0.1", mode="pair")
+    gen = ac.make_generate_capture(tmp_path, [], timesteps="0.1", mode="single",
+                                   single_rows=[row])
+    assert callable(gen)
+
+
+def _single_mats(offset=0.0):
+    return {
+        ac.capture_key("encoder_output", 0.0, "single"):
+            np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]]) + offset,
+        ac.capture_key("z_pre_eos", 0.0, "single"):
+            np.arange(8, dtype=float).reshape(4, 2) + offset,
+        ac.routing_key("transformer.layers.3", "single"): np.array(
+            [[1.0, 0.0, 0.0, 0.0, 0.0, 3.0], [2.0, 0.5, 0.0, 1.0, 2.5, 4.0],
+             [2.5, 0.4, 0.1, 0.0, 2.5, 5.0], [3.0, 0.3, 0.4, 0.0, 2.5, 6.0]]) + offset,
+    }
+
+
+def test_single_capture_roundtrip_and_cross_checkpoint_alignment(tmp_path):
+    row = _pv_row()
+    h = ac.single_tokens_hash(row)
+    path_a = tmp_path / "pv500_cap__capture_single.npz"
+    path_b = tmp_path / "pv500_cap_child__capture_single.npz"
+    ac.write_capture(path_a, _single_mats(0.0), h)
+    ac.write_capture(path_b, _single_mats(0.5), h)  # child checkpoint, same row -> same hash
+    cap_a, cap_b = aa.load_capture(path_a), aa.load_capture(path_b)
+    assert aa.tokens_hash_of(cap_a) == h == aa.tokens_hash_of(cap_b)
+    assert ac.assert_capture_alignment(cap_a, cap_b)["tokens_hash"] == h
+    assert cap_a[ac.routing_key("transformer.layers.3", "single")].shape == (4, 6)
+    report = aa.compare(str(path_a), str(path_b))
+    assert report["alignment"]["status"] == "hash_match"
+    assert report["n_matched"] == 4  # 3 matrices + the tokens_hash entry itself
+
+
+def test_cli_limit_with_pair_mode_exits_without_writing(tmp_path):
+    host, mod = _pair_rows()
+    panel = _panel(tmp_path, [host, mod])
+    with pytest.raises(SystemExit) as exc:
+        ac.main(_base_argv(tmp_path, panel) + ["--limit", "2"])
+    assert exc.value.code != 0
+    assert not (tmp_path / "out").exists()
+
+
+def test_cli_single_unknown_items_exits_without_writing(tmp_path):
+    panel = _panel(tmp_path, [_pv_row("a.wav"), _pv_row("b.wav", "a s a")])
+    items = tmp_path / "items.json"
+    items.write_text('["ghost.wav"]')
+    with pytest.raises(SystemExit):
+        ac.main(_base_argv(tmp_path, panel) + ["--mode", "single", "--items", str(items)])
+    assert not (tmp_path / "out").exists()
+
+
+def test_cli_single_bad_row_and_limit_exits_without_writing(tmp_path):
+    bad = _panel(tmp_path, [{"filename": "a.wav", "language": "ar"}])  # no ipa
+    with pytest.raises(SystemExit):
+        ac.main(_base_argv(tmp_path, bad) + ["--mode", "single"])
+    assert not (tmp_path / "out").exists()
+    good = _panel(tmp_path, [_pv_row("a.wav")])
+    with pytest.raises(SystemExit) as exc:
+        ac.main(_base_argv(tmp_path, good) + ["--mode", "single", "--limit", "0"])
+    assert exc.value.code != 0
+    assert not (tmp_path / "out").exists()

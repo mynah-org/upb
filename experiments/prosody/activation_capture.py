@@ -102,7 +102,31 @@ the deployed head count (read from q at runtime, never assumed -- the default-16
 zero events the instrument says so; routing keys are then simply absent and the activation
 captures stand on their own.
 
-npz schema (one file per pair: ``<base>__capture.npz``)
+Single-row mode (``--mode single``)
+-----------------------------------
+Pair mode needs a matched host/mod partner. Sections 26/27 D3 also capture single PV items --
+failing cap items vs clean controls with no partner -- so ``--mode single`` captures panel
+rows unpaired: ``--items`` names row filenames (pair bases are refused as unknown filenames),
+or every panel row is taken in panel order, truncated by ``--limit N`` (single mode only;
+``--limit`` with ``--mode pair`` is a CLI error, and the factory refuses pairs +
+single_rows together). Generation, parity handling, hooks, flow probes and routing are
+identical to pair mode; each row is written immediately as
+``<filename>__capture_single.npz`` with keys ``<layer>@t<tt>__single`` and
+``<layer>@attn__single`` and ``tokens_hash`` = sha256 over ``"single\\n"`` + the row's own IPA
+segments (``single_tokens_hash``) -- identical for the same row in any checkpoint, so
+cross-checkpoint comparison via ``activation_analysis.compare`` /
+``assert_capture_alignment`` works unchanged. The routing target segment is the row's last
+IPA segment (``single_target_index``; no partner exists to define a differing segment).
+Per-row status (written / refused_file_exists) is recorded in ``capture_failures.jsonl`` and
+in ``instrument.json`` (``single_files``). What single-row captures can and cannot support:
+NO contrast-delta alignment (``contrast_alignment`` needs host+mod in one capture) and no
+host/mod causal reading; they DO support per-checkpoint layer-activation and
+routing-cursor/entropy/final-mass/target-mass comparisons for the same row across
+checkpoints -- the PV500 cap-vs-control D3 use: capture the failing cap item and its clean
+control as separate single rows, then compare cursor stall/skip/park signatures checkpoint
+by checkpoint.
+
+npz schema (one file per pair: ``<base>__capture.npz``; single mode: one file per row)
 -------------------------------------------------------
 ``{<layer>@t<tt>__host | <layer>@t<tt>__mod: float32 (tokens, dim) matrix, tokens_hash: str}``
 where ``<tt>`` is ``%.2f``. ``tokens_hash`` is the sha256 over the ordered pair of IPA segment
@@ -142,7 +166,7 @@ Limits
 
 usage: activation_capture.py --checkpoint CKPT --panel PANEL.jsonl --out-dir DIR
        --model-dir DIR --pocket-root DIR --phoneme-root DIR
-       [--items ITEMS.json|inline] [--timesteps 0.1,0.5,0.9] [--layers PATTERN ...]
+       [--items ITEMS.json|inline] [--mode pair|single] [--limit N] [--timesteps 0.1,0.5,0.9] [--layers PATTERN ...]
        [--evaluator ...] [--cpe-root DIR] [--cfg 2.0] [--seed 11] [--weights raw|ema] ...
 """
 from __future__ import annotations
@@ -170,7 +194,8 @@ except Exception:  # numpy is optional at import time (activation_analysis style
     np = None
 
 SCHEMA = "upb-activation-capture/1"
-CONDITIONS = ("host", "mod")
+CONDITIONS = ("host", "mod")                       # pair-mode conditions
+VALID_CONDITIONS = CONDITIONS + ("single",)        # + single-row mode condition
 PRE_FLOW_T = 0.0        # sentinel tt for pre-flow (t-independent) captures
 UNKNOWN_T = -1.0        # sentinel tt when the realised flow t could not be parsed
 CAPTURE_CFG_SENTINEL = 9101.0
@@ -198,6 +223,10 @@ FIELD_DESCRIPTIONS = {
                                 "pre-flow (see module docstring 'Attention routing')",
     "target_seg_idx": "first IPA segment index where host/mod differ (last segment if identical); "
                       "target sequence position = n_bos_before_voice + n_voice + target_seg_idx",
+    "mode": "pair (default) | single; --limit is single-mode only",
+    "<layer>@t<tt>__single / <layer>@attn__single": "single-row captures: same matrices as pair "
+                      "mode under the single condition; tokens_hash = single_tokens_hash(row)",
+    "single_target_idx": "single-mode routing target segment = last IPA segment index",
 }
 
 
@@ -264,11 +293,12 @@ def capture_key(layer, t, condition) -> str:
     """Canonical capture key ``<layer>@t<tt>__<condition>`` (pure).
 
     ``layer`` must not contain ``@`` or ``__`` (they are key delimiters); ``condition`` must be
-    ``host`` or ``mod``; ``t`` must be finite, ``UNKNOWN_T`` (-1) or in [0, 1]."""
+    ``host``, ``mod`` or ``single`` (single-row mode); ``t`` must be finite, ``UNKNOWN_T`` (-1)
+    or in [0, 1]."""
     if not isinstance(layer, str) or not layer or "@" in layer or "__" in layer:
         raise ValueError(f"layer name {layer!r} must be a non-empty string without '@' or '__'")
-    if condition not in CONDITIONS:
-        raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
+    if condition not in VALID_CONDITIONS:
+        raise ValueError(f"condition must be one of {VALID_CONDITIONS}, got {condition!r}")
     if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(float(t)):
         raise ValueError(f"t must be a finite number, got {t!r}")
     f = float(t)
@@ -283,8 +313,8 @@ def parse_capture_key(key) -> tuple:
         raise ValueError(f"capture key {key!r} does not match <layer>@t<tt>__<condition>")
     layer, rest = key.split("@t", 1)
     tt, condition = rest.rsplit("__", 1)
-    if condition not in CONDITIONS:
-        raise ValueError(f"capture key {key!r}: condition {condition!r} not in {CONDITIONS}")
+    if condition not in VALID_CONDITIONS:
+        raise ValueError(f"capture key {key!r}: condition {condition!r} not in {VALID_CONDITIONS}")
     try:
         t = float(tt)
     except ValueError as exc:
@@ -473,6 +503,73 @@ def select_pairs_for_items(pairs, items) -> list:
                              f"host/mod filename); known bases: {[p['base'] for p in pairs]}")
         wanted_bases.update(p["base"] for p in matches)
     return [p for p in pairs if p["base"] in wanted_bases]
+
+
+def _row_segments(row, label="single row"):
+    if not isinstance(row, dict):
+        raise ValueError(f"{label} must be a panel-row dict")
+    ipa = row.get("ipa")
+    if not isinstance(ipa, str) or not ipa.strip():
+        raise ValueError(f"{label} {row.get('filename')!r} needs a non-empty ipa")
+    return ipa.split()
+
+
+def single_tokens_hash(row) -> str:
+    """Tokens hash for a single-row capture: sha256 over ``"single\\n"`` + the row's own IPA
+    segments (pure). The same row yields the identical hash in every checkpoint, which is what
+    cross-checkpoint alignment keys on; the ``single`` prefix keeps it disjoint from pair-mode
+    hashes over the same segment list."""
+    toks = _row_segments(row)
+    return hashlib.sha256(("single\n" + "\n".join(toks)).encode("utf-8")).hexdigest()
+
+
+def single_target_index(row) -> int:
+    """Routing target segment for single-row mode: the row's last IPA segment index (pure).
+
+    There is no contrast partner to define a differing segment; the final text segment is the
+    documented target (its mass column complements final_mass, which tracks the growing last
+    attended position)."""
+    return len(_row_segments(row)) - 1
+
+
+def select_single_rows(rows, items=None, limit=None) -> list:
+    """Validate + select panel rows for single-row mode -> rows in selection order (pure).
+
+    Every row needs a unique non-empty ``filename``, a non-empty ``ipa`` and a ``language``
+    (the evaluator contract reads it). ``items`` (filenames; pair bases are refused as unknown
+    filenames) preserves --items order; ``limit`` (int >= 1) truncates the selection. An empty
+    selection refuses."""
+    if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit < 1):
+        raise ValueError(f"--limit must be an int >= 1, got {limit!r}")
+    rows = list(rows)
+    by_filename = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("every panel row must be a dict")
+        fn = row.get("filename")
+        if not isinstance(fn, str) or not fn:
+            raise ValueError("every panel row needs a non-empty filename")
+        if fn in by_filename:
+            raise ValueError(f"duplicate panel filename {fn!r}")
+        _row_segments(row, label="single-mode row")
+        if not row.get("language"):
+            raise ValueError(f"single-mode row {fn!r} needs a language (evaluator contract)")
+        by_filename[fn] = row
+    if items is None:
+        selected = list(rows)
+    else:
+        if len(set(items)) != len(items):
+            raise ValueError(f"duplicate entries in --items: {items}")
+        missing = [x for x in items if x not in by_filename]
+        if missing:
+            raise ValueError(f"--items entries are not panel filenames (single mode takes "
+                             f"filenames, not pair bases): {missing}")
+        selected = [by_filename[x] for x in items]
+    if limit is not None:
+        selected = selected[:limit]
+    if not selected:
+        raise ValueError("no rows selected for single mode")
+    return selected
 
 
 def resolve_layer_patterns(flow_names, cpe_names, patterns, *, has_flow_net: bool) -> list:
@@ -768,8 +865,8 @@ def routing_key(layer, condition) -> str:
     """Canonical routing capture key ``<layer>@attn__<condition>`` (pure)."""
     if not isinstance(layer, str) or not layer or "@" in layer or "__" in layer:
         raise ValueError(f"layer name {layer!r} must be a non-empty string without '@' or '__'")
-    if condition not in CONDITIONS:
-        raise ValueError(f"condition must be one of {CONDITIONS}, got {condition!r}")
+    if condition not in VALID_CONDITIONS:
+        raise ValueError(f"condition must be one of {VALID_CONDITIONS}, got {condition!r}")
     return f"{layer}@attn__{condition}"
 
 
@@ -797,27 +894,48 @@ def _safe_name(base) -> str:
 
 
 def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_real=2.0,
-                          resolution_sink=None):
+                          resolution_sink=None, mode="pair", single_rows=()):
     """Factory with the pinned evaluator's generate signature (plus boundary kwargs), adapted from
     cfg_tomography.make_generate_diag / eos_factorial_gen.make_generate.
 
     The evaluator parity probe (cfg=2.0, max_frames<=60, called directly by the evaluator) always
     runs as a plain coupled generation with hooks inert and no probe calls, so parity is served
     bit-identically. Real rows arrive with cfg=CAPTURE_CFG_SENTINEL (passed through the evaluator's
-    own --cfg list by main()); the real CFG value is cfg_real. Captures are buffered per
-    (pair base, seed) and the combined host+mod .npz is written when the second condition lands;
-    layers whose host/mod token counts differ are skipped and recorded in
-    ``capture_failures.jsonl``. ``resolution_sink`` (a dict owned by main) receives the discovered
-    module names and resolved layer set for instrument.json."""
+    own --cfg list by main()); the real CFG value is cfg_real. Pair mode (default): captures are
+    buffered per (pair base, seed) and the combined host+mod .npz is written when the second
+    condition lands; layers whose host/mod token counts differ are skipped and recorded in
+    ``capture_failures.jsonl``. Single mode: each selected row is written immediately as its own
+    ``__single`` capture (no partner, no buffering; see module docstring). ``resolution_sink``
+    (a dict owned by main) receives the discovered module names and resolved layer set for
+    instrument.json. Mixing modes (pairs with single_rows, or vice versa) refuses at
+    construction, before any generation."""
+    if mode not in ("pair", "single"):
+        raise ValueError(f"mode must be 'pair' or 'single', got {mode!r}")
+    pairs = list(pairs or [])
+    single_rows = list(single_rows or [])
+    if mode == "pair" and single_rows:
+        raise ValueError("refusing to mix modes: pair mode was given single_rows")
+    if mode == "single" and pairs:
+        raise ValueError("refusing to mix modes: single mode was given pairs")
+    if mode == "pair" and not pairs:
+        raise ValueError("pair mode needs at least one pair")
+    if mode == "single" and not single_rows:
+        raise ValueError("single mode needs at least one row")
     out_dir = Path(out_dir)
     timesteps = parse_timesteps(timesteps)
     pair_by_filename = {}
-    for p in pairs:
-        pair_by_filename[p["host"]["filename"]] = (p, "host")
-        pair_by_filename[p["mod"]["filename"]] = (p, "mod")
+    single_by_filename = {}
+    if mode == "pair":
+        for p in pairs:
+            pair_by_filename[p["host"]["filename"]] = (p, "host")
+            pair_by_filename[p["mod"]["filename"]] = (p, "mod")
+        entry_rows = [(fn, (p["host"] if c == "host" else p["mod"]))
+                      for fn, (p, c) in pair_by_filename.items()]
+    else:
+        single_by_filename = {r["filename"]: r for r in single_rows}
+        entry_rows = [(r["filename"], r) for r in single_rows]
     by_ipa, ambiguous = {}, set()
-    for fn, (_p, _c) in pair_by_filename.items():
-        row = _p["host"] if _c == "host" else _p["mod"]
+    for fn, row in entry_rows:
         ip = str(row.get("ipa", ""))
         if ip in by_ipa and by_ipa[ip] != fn:
             ambiguous.add(ip)
@@ -832,6 +950,8 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
         host_toks = str(p["host"]["ipa"]).split()
         idx = first_diff_index(host_toks, str(p["mod"]["ipa"]).split())
         pair_target_seg[p["base"]] = len(host_toks) - 1 if idx is None else idx
+    single_target_seg = ({r["filename"]: single_target_index(r) for r in single_rows}
+                         if mode == "single" else {})
 
     state = {"resolved": False, "labels": None, "handles": [], "sink": None, "phase": None,
              "pending_t": UNKNOWN_T, "in_transformer": False, "attn_frame": [],
@@ -1063,14 +1183,22 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
         c_eff = 2.0 if is_parity else float(cfg_real)
 
         pair = condition = None
+        single_row = None
+        name = None
         if record:
             # identify the panel row by its (unique) IPA, as in cfg_tomography's by_ipa fallback;
             # ambiguous IPAs were dropped from by_ipa above and fail closed here
             name = by_ipa.get(str(ipa))
-            if name is None or name not in pair_by_filename:
+            if mode == "single":
+                if name is None or name not in single_by_filename:
+                    raise RuntimeError("activation_capture: cannot identify the panel row for this "
+                                       f"generation (ipa={ipa!r}); refusing an unlabelled capture")
+                single_row = single_by_filename[name]
+            elif name is None or name not in pair_by_filename:
                 raise RuntimeError("activation_capture: cannot identify the panel row for this "
                                    f"generation (ipa={ipa!r}); refusing an unlabelled capture")
-            pair, condition = pair_by_filename[name]
+            else:
+                pair, condition = pair_by_filename[name]
 
         sink: dict = {}
         state["sink"] = sink if record else None
@@ -1097,6 +1225,8 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                 n_b, n_v = int(flow_lm.bos_before_voice[0].shape[0]), int(v_emb.shape[0])
                 if record and pair is not None:
                     state["target_pos"] = n_b + n_v + int(pair_target_seg[pair["base"]])
+                elif record and single_row is not None:
+                    state["target_pos"] = n_b + n_v + int(single_target_seg[single_row["filename"]])
                 row_cond = torch.cat([flow_lm.bos_before_voice[0], v_emb, t_emb], dim=0)
                 use_cfg = c_eff != 1.0
                 rows = [row_cond, flow_lm.bos_before_voice[0]] if use_cfg else [row_cond]
@@ -1182,7 +1312,7 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
             state["attn_frame"] = []
             state["target_pos"] = None
 
-        if record and pair is not None:
+        if record and (pair is not None or single_row is not None):
             def _stack(rows_list):
                 if not rows_list:
                     return None
@@ -1199,53 +1329,79 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                 if phase == "real":
                     key_label = label  # collision with probe resolved at write time below
                 mats[(key_label, phase, float(t_val))] = arr
-            buf_key = (pair["base"], int(seed))
-            pending.setdefault(buf_key, {})[condition] = mats
-            if set(pending[buf_key]) == set(CONDITIONS):
-                both = pending.pop(buf_key)
-                host_m, mod_m = both["host"], both["mod"]
-                payload, skipped = {}, []
-                probe_keys = {(l, t) for (l, ph, t) in host_m if ph == "probe"} | \
-                             {(l, t) for (l, ph, t) in mod_m if ph == "probe"}
-                for (label, phase, t_val) in sorted(set(host_m) | set(mod_m)):
-                    if (label, phase, t_val) not in host_m or (label, phase, t_val) not in mod_m:
-                        skipped.append({"layer": label, "phase": phase, "t": t_val,
-                                        "reason": "present on one condition only"})
-                        continue
-                    a_arr, b_arr = host_m[(label, phase, t_val)], mod_m[(label, phase, t_val)]
-                    if a_arr.shape[0] != b_arr.shape[0]:
-                        skipped.append({"layer": label, "phase": phase, "t": t_val,
-                                        "reason": f"host/mod token counts differ: "
-                                                  f"{a_arr.shape[0]} vs {b_arr.shape[0]}"})
-                        continue
+            if mode == "single":
+                payload = {}
+                probe_keys_s = {(l, t) for (l, ph, t) in mats if ph == "probe"}
+                for (label, phase, t_val), arr in sorted(mats.items()):
                     if phase == "attn":
-                        payload[routing_key(label, "host")] = a_arr
-                        payload[routing_key(label, "mod")] = b_arr
-                        continue
-                    write_label = label
-                    if phase == "real" and (label, t_val) in probe_keys:
-                        write_label = f"{label}_real"
-                    payload[capture_key(write_label, t_val, "host")] = a_arr
-                    payload[capture_key(write_label, t_val, "mod")] = b_arr
-                out_path = out_dir / f"{_safe_name(pair['base'])}__capture.npz"
-                if payload:
-                    write_capture(out_path, payload, pair_tokens_hash(pair["host"], pair["mod"]))
+                        payload[routing_key(label, "single")] = arr
+                    else:
+                        wl = f"{label}_real" if phase == "real" and \
+                            (label, t_val) in probe_keys_s else label
+                        payload[capture_key(wl, t_val, "single")] = arr
+                out_path = out_dir / f"{_safe_name(single_row['filename'])}__capture_single.npz"
+                try:
+                    write_capture(out_path, payload, single_tokens_hash(single_row))
                     status = "written"
-                else:
-                    status = "refused_no_aligned_layers"
-                _record_failure({"base": pair["base"], "seed": int(seed), "status": status,
-                                 "file": str(out_path), "skipped_layers": skipped,
-                                 "note": "skipped layers are absent from the .npz; see module docstring"})
+                except FileExistsError:
+                    status = "refused_file_exists"
+                _record_failure({"mode": "single", "filename": single_row["filename"],
+                                 "seed": int(seed), "status": status, "file": str(out_path),
+                                 "n_layers": len(payload),
+                                 "note": "no contrast partner in single mode; see module docstring"})
                 if resolution_sink is not None:
-                    resolution_sink.setdefault("capture_files", []).append(
-                        {"base": pair["base"], "seed": int(seed), "status": status,
-                         "file": str(out_path), "n_layers_written": len(payload) // 2,
-                         "n_layers_skipped": len(skipped)})
+                    resolution_sink.setdefault("single_files", []).append(
+                        {"filename": single_row["filename"], "seed": int(seed), "status": status,
+                         "file": str(out_path), "n_layers_written": len(payload)})
+            else:
+                buf_key = (pair["base"], int(seed))
+                pending.setdefault(buf_key, {})[condition] = mats
+                if set(pending[buf_key]) == set(CONDITIONS):
+                    both = pending.pop(buf_key)
+                    host_m, mod_m = both["host"], both["mod"]
+                    payload, skipped = {}, []
+                    probe_keys = {(l, t) for (l, ph, t) in host_m if ph == "probe"} | \
+                                 {(l, t) for (l, ph, t) in mod_m if ph == "probe"}
+                    for (label, phase, t_val) in sorted(set(host_m) | set(mod_m)):
+                        if (label, phase, t_val) not in host_m or (label, phase, t_val) not in mod_m:
+                            skipped.append({"layer": label, "phase": phase, "t": t_val,
+                                            "reason": "present on one condition only"})
+                            continue
+                        a_arr, b_arr = host_m[(label, phase, t_val)], mod_m[(label, phase, t_val)]
+                        if a_arr.shape[0] != b_arr.shape[0]:
+                            skipped.append({"layer": label, "phase": phase, "t": t_val,
+                                            "reason": f"host/mod token counts differ: "
+                                                      f"{a_arr.shape[0]} vs {b_arr.shape[0]}"})
+                            continue
+                        if phase == "attn":
+                            payload[routing_key(label, "host")] = a_arr
+                            payload[routing_key(label, "mod")] = b_arr
+                            continue
+                        write_label = label
+                        if phase == "real" and (label, t_val) in probe_keys:
+                            write_label = f"{label}_real"
+                        payload[capture_key(write_label, t_val, "host")] = a_arr
+                        payload[capture_key(write_label, t_val, "mod")] = b_arr
+                    out_path = out_dir / f"{_safe_name(pair['base'])}__capture.npz"
+                    if payload:
+                        write_capture(out_path, payload, pair_tokens_hash(pair["host"], pair["mod"]))
+                        status = "written"
+                    else:
+                        status = "refused_no_aligned_layers"
+                    _record_failure({"base": pair["base"], "seed": int(seed), "status": status,
+                                     "file": str(out_path), "skipped_layers": skipped,
+                                     "note": "skipped layers are absent from the .npz; see module docstring"})
+                    if resolution_sink is not None:
+                        resolution_sink.setdefault("capture_files", []).append(
+                            {"base": pair["base"], "seed": int(seed), "status": status,
+                             "file": str(out_path), "n_layers_written": len(payload) // 2,
+                             "n_layers_skipped": len(skipped)})
 
         return {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]),
                 "hit_max_frames": not ended, "segment_length": n_seg,
                 "eos_trace": trace,
                 "mode": "parity" if is_parity else "capture",
+                "capture_mode": mode, "filename": name,
                 "condition": condition, "pair_base": (pair or {}).get("base")}
 
     return generate
@@ -1262,9 +1418,15 @@ def main(argv=None) -> int:
     ap.add_argument("--checkpoint", type=Path, required=True)
     ap.add_argument("--panel", type=Path, required=True,
                     help="manifest .jsonl with filename/ipa/language/audio rows (host/mod pairs inside)")
+    ap.add_argument("--mode", choices=("pair", "single"), default="pair",
+                    help="pair (default): matched host/mod pairs; single: unpaired rows "
+                         "(PV cap items vs controls, no contrast partner)")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="single mode only: cap the number of selected rows (panel/--items order)")
     ap.add_argument("--items", default=None,
-                    help="JSON file (or inline JSON list) of pair bases or host/mod filenames; "
-                         "default: every pair in the panel")
+                    help="JSON file (or inline JSON list); pair mode: pair bases or host/mod "
+                         "filenames (default: every pair); single mode: row filenames "
+                         "(default: every panel row)")
     ap.add_argument("--out-dir", type=Path, required=True,
                     help="per-pair .npz files + instrument.json go here; evaluator outputs go to "
                          "<out-dir>/evaluator")
@@ -1306,6 +1468,10 @@ def main(argv=None) -> int:
         ap.error("--eos-countdown must be >= 1")
     if args.max_frames < 1:
         ap.error("--max-frames must be >= 1")
+    if args.mode == "pair" and args.limit is not None:
+        ap.error("--limit is only valid with --mode single (refusing to mix modes)")
+    if args.limit is not None and args.limit < 1:
+        ap.error("--limit must be >= 1")
     items = None
     if args.items is not None:
         try:
@@ -1316,22 +1482,32 @@ def main(argv=None) -> int:
         panel_text = Path(args.panel).read_text(encoding="utf-8")
     except OSError as exc:
         raise SystemExit(f"activation_capture: cannot read panel {args.panel}: {exc}") from exc
+    selected_pairs, unpaired, selected_single = [], [], []
     try:
         panel_rows = [json.loads(x) for x in panel_text.splitlines() if x.strip()]
-        all_pairs, unpaired = select_pairs(panel_rows)
-        selected_pairs = select_pairs_for_items(all_pairs, items)
+        if args.mode == "single":
+            selected_single = select_single_rows(panel_rows, items, limit=args.limit)
+        else:
+            all_pairs, unpaired = select_pairs(panel_rows)
+            selected_pairs = select_pairs_for_items(all_pairs, items)
     except (ValueError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"activation_capture: panel/pair selection failed: {exc}") from exc
-    if not selected_pairs:
+        raise SystemExit(f"activation_capture: panel selection failed: {exc}") from exc
+    if args.mode == "single" and not selected_single:
+        raise SystemExit("activation_capture: no rows selected for single mode; "
+                         "refusing to write an empty capture run")
+    if args.mode == "pair" and not selected_pairs:
         raise SystemExit("activation_capture: no host/mod pairs selected "
                          f"(unpaired filenames: {unpaired}); refusing to write an empty capture run")
 
     out_dir, evaluator = Path(args.out_dir), Path(args.evaluator).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     eval_out = out_dir / "evaluator"
-    selected_rows = []
-    for p in selected_pairs:
-        selected_rows += [p["host"], p["mod"]]
+    if args.mode == "single":
+        selected_rows = list(selected_single)
+    else:
+        selected_rows = []
+        for p in selected_pairs:
+            selected_rows += [p["host"], p["mod"]]
     filtered = out_dir / "panel_items.jsonl"
     filtered.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in selected_rows),
                         encoding="utf-8")
@@ -1354,6 +1530,10 @@ def main(argv=None) -> int:
                                         str(p["mod"]["ipa"]).split()),
                        len(str(p["host"]["ipa"]).split())),
                    "prompt_unverified": p["prompt_unverified"]} for p in selected_pairs],
+        "mode": args.mode, "limit": args.limit,
+        "single_rows": [{"filename": r["filename"], "ipa": r.get("ipa"),
+                         "tokens_hash": single_tokens_hash(r),
+                         "target_seg_idx": single_target_index(r)} for r in selected_single],
         "unpaired_filenames": unpaired,
         "timesteps_probe": list(timesteps), "layers_requested": list(layer_patterns),
         "cfg_real": float(args.cfg), "cfg_sentinel": CAPTURE_CFG_SENTINEL, "seed": int(args.seed),
@@ -1385,7 +1565,8 @@ def main(argv=None) -> int:
     serving.PhonemeBatchTTS.voice_latents = voice_latents
     ev.generate = make_generate_capture(out_dir, selected_pairs, timesteps=timesteps,
                                         layer_patterns=layer_patterns, cfg_real=float(args.cfg),
-                                        resolution_sink=resolution_sink)
+                                        resolution_sink=resolution_sink, mode=args.mode,
+                                        single_rows=selected_single)
 
     ev_argv = [str(evaluator), "--checkpoint", str(args.checkpoint), "--model-dir", str(args.model_dir),
                "--pocket-root", str(args.pocket_root), "--phoneme-root", str(args.phoneme_root),
