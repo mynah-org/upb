@@ -235,9 +235,28 @@ weakness concentrated in 13 FLEURS prompts). Unseen≈donor parity survives;
 parent collapse is neither quotable nor wholesale donor snap-back
 (`reviews/20261216_voice_leakage/REPORT.md`).
 
+## 10. Addendum: dose-response to lambda=0.03 rescues caps; patching integrity
+
+**ANCHOR-EOS dose-response @500 steps (PV500 calibrated caps / ΔPER vs B3@500):**
+λ=0.0012 → 10 caps (−0.0012 ns); λ=0.01 → 4 caps (+0.0086 ns); **λ=0.03 → 1 cap**
+(0 worse / 7 better, sign p=0.0156; +0.0052 ns vs B3, −0.0056 ns vs W2 2 caps).
+Gate (i) PASS at λ=0.03. GT-panel cond MSE-diff: B3 0.104 → anchored λ0.0012
+0.028 → λ0.01 0.029 (GT drift saturates early; training-batch equilibrium
+anchor_eos stays 0.05–0.13 across λ — the free-running cap response tracks
+anchor strength, not GT MSE alone). Production arm λ=0.03 @2000 steps queued
+(ANCHORXL2K-11 + PV500/PV2000/FR2000 evals) under stage ANCHOR28.
+
+**Patching integrity (60 cells, `reviews/20261216_patch_integrity/`):**
+frames ratio median 0.971 (target aligned 60/60, deletions unchanged,
+coverage patched 0.949 vs clean 0.943) — seam shortening/clipping does NOT
+explain the probe-score movement (ΔPER vs probe-retained ρ≈0). Non-target PER
+deltas positive (median +0.04…+0.17 by cell) but the Kabyle recogniser fails
+its floor (INVALID_EVALUATOR, real PER 0.455 > 0.40): criterion-3 PER clause
+provisional. Duration/coverage clauses hold.
+
 ## Not verified
 
-Encoder seam control; patching non-target integrity; MP3 truncation effect on
+Encoder seam control; MP3 truncation effect on
 the 8 retried pairs (intervention bounded at donor frames); guided-TF on
 generated trajectories (TF/serving mismatch unresolved); nasalisation codec
 tiers (roundtrip queued); §28 smoke/arm outcomes.
