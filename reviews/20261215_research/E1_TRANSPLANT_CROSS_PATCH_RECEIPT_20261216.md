@@ -406,6 +406,15 @@ W2-transformer grafts into B3: @2000 caps 2 (=W2; CTRL@2k 5), macro clean;
 is clean with or without graft (drift below macro threshold). Dose curve
 supports a single backbone-drift process with step-dependent manifestations.
 
+## 21. Addendum: cursor kinematics non-discriminating
+
+Attention COM stats on 27 common PV capture items (W2/B3@500/B3@4000,
+layers 0/6/12/18/23): vel_med ≈0.001–0.005, skip_frac (vel>2.5) = 0
+everywhere, stall ≈0.40–0.49, entropy 0.57–0.75 — distributions overlap
+across checkpoints; B3@4000 median frames 73 vs 84 (shorter outputs).
+Coarse cursor COM does not localize the @4000 interior failure. Worker:
+`readout-input-r0r5/cursor_analysis.json`.
+
 ## Not verified
 
 MP3 truncation effect on

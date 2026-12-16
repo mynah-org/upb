@@ -1822,6 +1822,19 @@ French acquisition for cap stability; not adopted as-is. Step-0-shock
 falsifier (ckpt500 ≥8) not met — shock contributes, but phase-2 still
 reintroduces instability at s11 and costs FR quality (only 350 joint steps).
 
+## 30. LRBB03 backbone-LR attenuation (PREREGISTERED 2026-12-16; stage ANCHOR28)
+
+Rationale: macro+caps locus = transformer backbone (§19-20); warmstart
+stabilized caps at FR cost (§18/29 readout). Cheapest backbone-side
+discriminant: B3 recipe with `--lr-backbone 3e-6` (0.3× default 1e-5;
+encoder LR unchanged), seeds 11 (dgx) + 23 (dgx2), 2000-step schedule,
+checkpoints 500/2000. Gates (both seeds): PV500 caps ≤4; PV2000 macro
+CI-upper ≤+0.015 vs W2; FR500 PER ≤ B3@500+0.01 paired. Falsifier: caps
+and macro unchanged vs B3 → drift direction, not magnitude, is causal;
+→ stop LR tuning, pivot to trajectory/cursor mechanisms. Cursor COM
+kinematics on existing captures was non-discriminating (§18 receipt §21:
+skip_frac 0, entropy identical W2/B3@500/B3@4000).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
