@@ -1,0 +1,651 @@
+{
+ "fr500_manifest": {
+  "ipa_full": {
+   "__all__": {
+    "chars": {},
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 0,
+    "stress_rows": 0,
+    "tone_rows": 0
+   }
+  },
+  "ipa_target": {
+   "__all__": {
+    "chars": {
+     " ": 2704,
+     "ˈ": 1489,
+     "ˌ": 85,
+     "ː": 15
+    },
+    "length_rows": 13,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 100,
+    "stress_rows": 100,
+    "tone_rows": 0
+   },
+   "fr": {
+    "chars": {
+     " ": 2704,
+     "ˈ": 1489,
+     "ˌ": 85,
+     "ː": 15
+    },
+    "length_rows": 13,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 100,
+    "stress_rows": 100,
+    "tone_rows": 0
+   }
+  },
+  "keys_sample": [
+   "audio",
+   "duration",
+   "filename",
+   "ipa",
+   "language",
+   "prompt_audio",
+   "prompt_policy",
+   "speaker",
+   "split"
+  ],
+  "path": "/home/gabriele/upb-runtime/exp/nc1/ANCHORXL2KFR500-EMA/gen_fr500e/eval_manifest.jsonl",
+  "rows_total": 100
+ },
+ "fr_donor_R3": {
+  "ipa_full": {
+   "__all__": {
+    "chars": {},
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 0,
+    "stress_rows": 0,
+    "tone_rows": 0
+   }
+  },
+  "ipa_target": {
+   "__all__": {
+    "chars": {
+     " ": 24013,
+     "ˈ": 13339,
+     "ˌ": 718,
+     "ː": 158
+    },
+    "length_rows": 130,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 722,
+    "stress_rows": 722,
+    "tone_rows": 0
+   },
+   "fr": {
+    "chars": {
+     " ": 24013,
+     "ˈ": 13339,
+     "ˌ": 718,
+     "ː": 158
+    },
+    "length_rows": 130,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 722,
+    "stress_rows": 722,
+    "tone_rows": 0
+   }
+  },
+  "keys_sample": [
+   "audio",
+   "duration",
+   "filename",
+   "ipa",
+   "language",
+   "prompt_audio",
+   "speaker",
+   "split"
+  ],
+  "path": "/home/gabriele/upb-runtime/exp/s1/fr_dose/R3.jsonl",
+  "rows_total": 722
+ },
+ "fr_donor_dev": {
+  "ipa_full": {
+   "__all__": {
+    "chars": {},
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 0,
+    "stress_rows": 0,
+    "tone_rows": 0
+   }
+  },
+  "ipa_target": {
+   "__all__": {
+    "chars": {
+     " ": 517,
+     "ˈ": 280,
+     "ˌ": 17,
+     "ː": 4
+    },
+    "length_rows": 4,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 22,
+    "stress_rows": 22,
+    "tone_rows": 0
+   },
+   "fr": {
+    "chars": {
+     " ": 517,
+     "ˈ": 280,
+     "ˌ": 17,
+     "ː": 4
+    },
+    "length_rows": 4,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 22,
+    "stress_rows": 22,
+    "tone_rows": 0
+   }
+  },
+  "keys_sample": [
+   "audio",
+   "duration",
+   "filename",
+   "ipa",
+   "language",
+   "prompt_audio",
+   "speaker",
+   "split"
+  ],
+  "path": "/home/gabriele/upb-runtime/exp/s1/fr_dose/dev.jsonl",
+  "rows_total": 22
+ },
+ "g1pool": {
+  "ipa_full": {
+   "__all__": {
+    "chars": {
+     " ": 206145,
+     "ˈ": 117563,
+     "ˌ": 28507,
+     "ː": 60274,
+     "˥": 22116,
+     "˩": 19300
+    },
+    "length_rows": 6730,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 11012,
+    "stress_rows": 8925,
+    "tone_rows": 1445
+   },
+   "cs": {
+    "chars": {
+     " ": 26231,
+     "ˈ": 22370,
+     "ˌ": 5524,
+     "ː": 13236
+    },
+    "length_rows": 1977,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1991,
+    "stress_rows": 1991,
+    "tone_rows": 0
+   },
+   "en": {
+    "chars": {
+     " ": 36220,
+     "ˈ": 22979,
+     "ˌ": 3538,
+     "ː": 10123
+    },
+    "length_rows": 1808,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1816,
+    "stress_rows": 1816,
+    "tone_rows": 0
+   },
+   "hi": {
+    "chars": {
+     " ": 34878,
+     "ˈ": 26613,
+     "ˌ": 8538,
+     "ː": 32751
+    },
+    "length_rows": 1518,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1518,
+    "stress_rows": 1518,
+    "tone_rows": 0
+   },
+   "it": {
+    "chars": {
+     " ": 43857,
+     "ˈ": 27426,
+     "ˌ": 3358,
+     "ː": 4164
+    },
+    "length_rows": 1427,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1600,
+    "stress_rows": 1600,
+    "tone_rows": 0
+   },
+   "sw": {
+    "chars": {
+     " ": 21730,
+     "ˈ": 18175,
+     "ˌ": 7549
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 2000,
+    "stress_rows": 2000,
+    "tone_rows": 0
+   },
+   "xh": {
+    "chars": {
+     " ": 3613
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 348,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "yo": {
+    "chars": {
+     " ": 39616,
+     "˥": 22116,
+     "˩": 19300
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1739,
+    "stress_rows": 0,
+    "tone_rows": 1445
+   }
+  },
+  "ipa_target": {
+   "__all__": {
+    "chars": {
+     " ": 145760,
+     "ˈ": 82896,
+     "ˌ": 19314,
+     "ː": 41058,
+     "˥": 16470,
+     "˩": 14161
+    },
+    "length_rows": 6730,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 11412,
+    "stress_rows": 9325,
+    "tone_rows": 1441
+   },
+   "cs": {
+    "chars": {
+     " ": 15433,
+     "ˈ": 13718,
+     "ˌ": 3538,
+     "ː": 8194
+    },
+    "length_rows": 1878,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1991,
+    "stress_rows": 1991,
+    "tone_rows": 0
+   },
+   "en": {
+    "chars": {
+     " ": 22532,
+     "ˈ": 14675,
+     "ˌ": 2443,
+     "ː": 6437
+    },
+    "length_rows": 1718,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1816,
+    "stress_rows": 1816,
+    "tone_rows": 0
+   },
+   "hi": {
+    "chars": {
+     " ": 23360,
+     "ˈ": 18003,
+     "ˌ": 5702,
+     "ː": 22539
+    },
+    "length_rows": 1517,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1518,
+    "stress_rows": 1518,
+    "tone_rows": 0
+   },
+   "it": {
+    "chars": {
+     " ": 40620,
+     "ˈ": 25635,
+     "ˌ": 3107,
+     "ː": 3888
+    },
+    "length_rows": 1617,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 2000,
+    "stress_rows": 2000,
+    "tone_rows": 0
+   },
+   "sw": {
+    "chars": {
+     " ": 12500,
+     "ˈ": 10865,
+     "ˌ": 4524
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 2000,
+    "stress_rows": 2000,
+    "tone_rows": 0
+   },
+   "xh": {
+    "chars": {
+     " ": 2193
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 348,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "yo": {
+    "chars": {
+     " ": 29122,
+     "˥": 16470,
+     "˩": 14161
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 1739,
+    "stress_rows": 0,
+    "tone_rows": 1441
+   }
+  },
+  "keys_sample": [
+   "audio",
+   "duration",
+   "filename",
+   "ipa",
+   "language",
+   "prompt_audio",
+   "self_prompt",
+   "speaker",
+   "split"
+  ],
+  "path": "/home/gabriele/fable-upb-staging/data/r9pool7s/train.jsonl",
+  "rows_total": 11412
+ },
+ "pv500_manifest": {
+  "ipa_full": {
+   "__all__": {
+    "chars": {
+     " ": 1091,
+     "ˈ": 530,
+     "ˌ": 156,
+     "ː": 375,
+     "˥": 114,
+     "˩": 94
+    },
+    "length_rows": 36,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 82,
+    "stress_rows": 48,
+    "tone_rows": 11
+   },
+   "cs": {
+    "chars": {
+     " ": 143,
+     "ˈ": 124,
+     "ˌ": 39,
+     "ː": 73
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "en": {
+    "chars": {
+     " ": 220,
+     "ˈ": 128,
+     "ˌ": 20,
+     "ː": 74
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "hi": {
+    "chars": {
+     " ": 234,
+     "ˈ": 182,
+     "ˌ": 50,
+     "ː": 228
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "rw": {
+    "chars": {
+     " ": 77
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 10,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "sw": {
+    "chars": {
+     " ": 116,
+     "ˈ": 96,
+     "ˌ": 47
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "xh": {
+    "chars": {
+     " ": 110
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "yo": {
+    "chars": {
+     " ": 191,
+     "˥": 114,
+     "˩": 94
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 0,
+    "tone_rows": 11
+   }
+  },
+  "ipa_target": {
+   "__all__": {
+    "chars": {
+     " ": 915,
+     "ˈ": 479,
+     "ˌ": 121,
+     "ː": 259,
+     "˥": 73,
+     "˩": 67
+    },
+    "length_rows": 46,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 94,
+    "stress_rows": 60,
+    "tone_rows": 11
+   },
+   "cs": {
+    "chars": {
+     " ": 83,
+     "ˈ": 74,
+     "ˌ": 24,
+     "ː": 49
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "en": {
+    "chars": {
+     " ": 136,
+     "ˈ": 75,
+     "ˌ": 14,
+     "ː": 45
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "hi": {
+    "chars": {
+     " ": 133,
+     "ˈ": 100,
+     "ˌ": 29,
+     "ː": 134
+    },
+    "length_rows": 12,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "it": {
+    "chars": {
+     " ": 286,
+     "ˈ": 175,
+     "ˌ": 30,
+     "ː": 31
+    },
+    "length_rows": 10,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "rw": {
+    "chars": {
+     " ": 40
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 10,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "sw": {
+    "chars": {
+     " ": 62,
+     "ˈ": 55,
+     "ˌ": 24
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 12,
+    "tone_rows": 0
+   },
+   "xh": {
+    "chars": {
+     " ": 55
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 0,
+    "tone_rows": 0
+   },
+   "yo": {
+    "chars": {
+     " ": 120,
+     "˥": 73,
+     "˩": 67
+    },
+    "length_rows": 0,
+    "punct_chars_seen": {},
+    "punct_rows": 0,
+    "rows": 12,
+    "stress_rows": 0,
+    "tone_rows": 11
+   }
+  },
+  "keys_sample": [
+   "audio",
+   "duration",
+   "filename",
+   "ipa",
+   "language",
+   "prompt_audio",
+   "prompt_policy",
+   "self_prompt",
+   "speaker",
+   "split"
+  ],
+  "path": "/home/gabriele/upb-runtime/exp/nc1/ANCHORXL2KPV500-EMA/gen_pv/eval_manifest.jsonl",
+  "rows_total": 94
+ }
+}

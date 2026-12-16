@@ -1787,6 +1787,32 @@ FIRST; trainer implementation with pure tests + independent source review
   +0.020…+0.025) AND FR@4000 Δ vs B3@4000 within +0.01. A pass would extend
   the anchor claim to the interior macro failure; a fail closes the anchor
   line for retention (caps-only, seed-11 phenomenon).
+## 29. FR-WARM-CPE@500 (PREREGISTERED 2026-12-16 per Neon consultation #2 Q5; stage ANCHOR28 trainer)
+
+Hypothesis: the 500-step PV500 cap spike (10–13 caps every arm/seed) is a
+step-0 conditioning shock — unfreezing all 192 backbone tensors simultaneously
+with the new `fr` lang_film row. Two-phase arm, ordinary flow-matching only:
+Phase 1 (150 steps, `--scope encoder`: only `cpe.*` trains, backbone = parent
+exactly) → save ckpt150; Phase 2 (350 steps, `--scope joint`, parent = ckpt150
+EMA; LR schedule/warmup restart is a recorded deviation) → ckpt500.
+Seeds **11 (dgx) and 23 (dgx2)** mandatory. Controls (zero-cost, existing):
+B3@500 s11/s23, W2. Evals per seed: PV500 + FR at ckpt150 and ckpt500;
+nasalisation via the 3 D1-QUOTABLE French probes on generated FR audio.
+
+Gates (both seeds, ≥2 gen seeds at readout):
+(i) PV500 caps ≤4 on both seeds AND ≥50% below paired B3@500, PV macro
+CI-upper ≤+0.015 vs W2; (ii) FR PER ≤ B3@500+0.01 paired AND nasalisation
+recall ≥0.80 / twin FA ≤0.15 on all 3 contrasts; (iii) leakage NO_LEAKAGE
+on donor/unseen prompts (existing RawNet3 instrument).
+Falsifier: ckpt150 caps ≤3 (expected, backbone untouched) yet ckpt500 caps
+≥8 on either seed → not a step-0 shock; → backbone-LR attenuation / Q2-Q3
+mechanisms. ckpt150 FR/nasalisation strong + caps clean = lightweight
+language-profile evidence (encoder-only acquisition path).
+
+Stopped by this decision: 4000-step runs (until PV4000 localized), §28
+anchor tuning/multi-seed, single-seed claims, Tamil gated training,
+Kabyle macro-gated training (recogniser floor invalid).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
