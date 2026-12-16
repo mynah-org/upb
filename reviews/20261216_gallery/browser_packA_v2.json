@@ -1,0 +1,12 @@
+{
+  "pack": "/Users/gabrielemastrapasqua/Downloads/upb-gallery/packA-g11-a0",
+  "players_found": 142,
+  "players_expected_from_manifest": 142,
+  "bad_players": [],
+  "filters": {
+    "rows_before": 101,
+    "rows_after_lang_filter": 11,
+    "rows_after_search_nomatch": 0
+  },
+  "verdict": "PASS"
+}

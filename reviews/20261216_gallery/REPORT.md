@@ -1,5 +1,74 @@
 # Listening gallery consolidation — report (2026-12-16)
 
+## ⚠ OWNER-FOUND DATA-INTEGRITY ISSUE — root cause (sw_36003676) and survey
+
+**Symptom (owner listening):** in Pack A, row
+`A0MIT-sw__common_voice_sw_36003676`: the human reference speaks two
+sentences, the TTS only the last. **The model, the dataset and the pool
+splice are innocent; our gallery builder selected the wrong reference
+audio.** Evidence chain (all values measured/read on dgx, 2026-12-16):
+
+1. **Dataset audio** (Common Voice sw, `common_voice_sw_36003676.wav`):
+   5.328 s, two clauses. Orthographic transcript (`data_N/train_ipa.jsonl`,
+   `transcript_orig`): *"lakini inatarajiwa pengine kwenye masaa kama
+   ishirini na nne yajayo"* (10 words) with word timings (word 6 `kama`
+   starts 2.92 s).
+2. **Pool preprocessing** (`mls23clean/train.jsonl`): documented self-split
+   at 2.86 s — prompt = words 1–5 (2.86 s wav), **target = words 6–10**
+   (`ipa` target-only; `split.ipa_full` full; target wav 2.468 s). Correct.
+3. **Sidecar-v2 / MIT derivation:** `historical_ipa` = target IPA (5 words)
+   ✓; `mit_ipa` likewise target-only ✓.
+4. **TTS:** fed target IPA → 2.16 s output speaking only the last clause ✓.
+   The compat listening pack's own `__reference.wav` is the 2.47 s target
+   wav ✓ correct.
+5. **Our Pack A builder (v1, defect):** compat rows — filename pattern
+   mismatch fell back to the panel `source_path`; newly generated MIT rows
+   — reference := sidecar `source_path`. Both are the **full 5.328 s
+   recording** (verified in the shipped pack: reference player 5.33 s),
+   paired with target-only IPA. Hence the symptom. It predates the packs
+   in origin (the full-vs-target ambiguity of `source_path`), but the
+   compat pack itself avoided it; our builder introduced the exposure.
+
+**Survey of the defect class across both packs (all 241 pool rows,
+structural join pool-row × reference path):**
+
+- **Pack A: 30/30 sw/xh/yo MIT rows affected** (every MIT row is a
+  self-split pool row; reference contained prompt sentence(s) + target).
+  71 cs/en/hi/it rows used the pool target wav — unaffected.
+- **Pack B: 0 affected.** FR references are full eval segments with an
+  independent prompt (no self-split); all 40 PV references are pool
+  target-segment wavs (35 × `wav/target/…`, 5 × MLS-it segments).
+- Systematic display defect also found: v1 packs showed
+  "(no orthographic text recorded)" on **62/62 Pack A main rows** and
+  likewise Pack B (builder text lookups failed). Text was recoverable
+  (see builder v2); now recovered for 241/241 pool rows.
+
+**Impact on prior scientific readouts — assessed, no invalidation found
+(flagged for coordinator/Neon escalation as instructed):**
+
+- Training pool splice: correct and documented (target wav + target IPA).
+- A0 matched readout (127 dev): caps/durations from generation records;
+  no full-source reference involved.
+- PV/FR recognition floors: `recognition_input.json` references point at
+  pool **target** wavs with target IPA (`mls23clean/wav/target/…`) — real-
+  speech floors score the right audio. FR floor (0.178) likewise on eval
+  segments. PER/cap conclusions are **not** affected by this defect.
+- The G1.1 MIT compat *scientific* summary (serving PASS, frames, unknown
+  symbols) is numerical and unaffected; its listening pack used target
+  references correctly.
+- **What is invalidated:** any *human-listening impression* drawn from
+  our v1 Pack A MIT section (30 rows) — reference/TTS content mismatch
+  makes those comparisons meaningless as presented. V1 packs are
+  superseded by the rebuild below; v1 ZIP hashes are recorded in the
+  Pack A/B sections as-built and must not be cited for listening.
+
+**Permanent fix:** builder v2 references the pool target segment,
+recovers orthographic text (reference transcript vs target text vs
+prompt text), and the tool's new content-alignment gate
+(`content_match` FAIL → diagnostic, separated from audio QC; uncalibrated
+→ INCONCLUSIVE) makes this class visible instead of silent. No frozen
+scientific panel was modified.
+
 ## Inventory: what existed, what was reused
 
 | artefact | state found | reuse decision |
@@ -19,7 +88,44 @@ licence, quota and fail-closed verification. Exactly one new tool was
 written (`experiments/prosody/listening_gallery.py`); all measurement code
 is STIT's.
 
-## Tool design
+## Builder changes (v2, 2026-12-16 refinement)
+
+Permanent changes in `listening_gallery.py` (sha `f611422e…`, deployed
+symmetric both workers) + `build_manifests.py` v2:
+
+1. **Transcript recovery + distinction.** Builder joins pool rows to
+   transcript indexes (`data_N/train_ipa.jsonl`, recipe_eu/africa
+   `*ipa*.jsonl`, `mls_frv` train/valid) by source path; prompt/target
+   portions derived from split word counts / word timings vs
+   `target_start_s` (derivation recorded per row). Recovered target text
+   for **241/241** pool rows (was 0/241 displayed). Rows/manifest/HTML now
+   show reference transcript, target text, expected IPA, used IPA and
+   recognised IPA as distinct fields.
+2. **Content-alignment gate with separated verdicts** (`audio_qc` /
+   `content_match` / `prompt_qc` / `tts_completion` in manifest +
+   `QC_REPORT.json`, badges in HTML): structural transcript identity
+   (extra/missing content → FAIL → diagnostic, direction recorded);
+   recognised-reference WER via STIT `asrtext.wer_cer` only when the row
+   records calibration, else INCONCLUSIVE with metric; TTS completion
+   FAIL on frame cap, recognised PER judged only when calibrated
+   (exact → PASS, error → WARN + metric, uncalibrated → INCONCLUSIVE).
+   Missing evidence is INCONCLUSIVE, never PASS.
+3. **Reference selection fixed**: MIT rows now reference the pool target
+   segment wav (`audio`), not the full source recording. Crop mechanism
+   added for the general case (`reference_crop` with mandatory
+   `alignment_evidence`, fail-closed; raw full copy always retained) —
+   not needed for these packs since correct target audio exists.
+4. **Prompt provenance always displayed** (speaker/text/IPA/rights/QC);
+   player only when redistributable (unchanged rule, now visible).
+5. **Tests**: 19 synthetic (content mismatch → diagnostic with AUDIO
+   PASS separated, structural PASS, uncalibrated → INCONCLUSIVE,
+   calibrated exact → PASS, missing transcript → INCONCLUSIVE, documented
+   crop recorded, undocumented crop fails closed, prompt metadata shown).
+6. **Browser verification** (`browser_verify.py`, headless Chrome over
+   CDP): every player force-loaded, duration/readyState/error recorded,
+   filters exercised. Method/results in the packs section below.
+
+## Tool design (v1, retained)
 
 `listening_gallery.py --manifest POOL.jsonl --identity ID.json --out PACK
 [--per-lang 10] [--seed] [--target-rms-dbfs -20] [--stit-src] [--require-stit]`
@@ -52,17 +158,42 @@ prompt FAIL → no prompt player (row stays). Without STIT the same gates
 run on labelled internal energy fallbacks and the pack is marked
 `FALLBACK_UNCALIBRATED`.
 
-## Packs
+## Packs (v2 rebuild, 2026-12-16 refinement — supersedes v1 below)
 
-Both packs were built on dgx through `$STAGE/cpu.sh` with
-`--require-stit --stit-src ~/upb-runtime/stit/8b9631f/src` (all three STIT
-modules active), transferred to this machine, and re-verified locally
-(`verify_pack` returns no errors on either; ZIP SHA-256 match the worker
-values; `sha256sum -c SHA256SUMS` passes on the worker). Packs live
-OUTSIDE git at `~/Downloads/upb-gallery/`; only `manifest.json` /
-`QC_REPORT.json` / identity / summaries were copied here (sanitised of
-absolute home paths; no audio files — verified: 0 audio/ZIP files under
-`reviews/20261216_gallery/`).
+Both packs rebuilt with the v2 gated builder (same checkpoint identities;
+FR500/MIT generations reused), transferred to `~/Downloads/upb-gallery/`
+(v1 moved aside as `*.v1-superseded*`, preserved on worker and locally),
+and verified three ways: tool `verify_pack` at build, worker
+`sha256sum -c SHA256SUMS` + `unzip -t`, and **headless-Chrome browser
+verification** (`browser_verify.py`: every player force-loaded over
+`file://`, duration/readyState/error recorded; language filter and
+search exercised). Browser results: Pack A **142/142 players PASS**,
+Pack B **108/108 PASS**, 0 bad players (`browser_packA_v2.json`,
+`browser_packB_v2.json`).
+
+- **Pack A v2** — ZIP SHA-256 `049b24ac…`. Pool 101 → main 62, challenge 7,
+  diagnostic 2, excluded 30 (same dispositions as v1; references now
+  target segments). Verdicts: audio_qc PASS 99/FAIL 2; **content_match
+  PASS 101/101** (structural); prompt_qc PASS 100/WARN 1; tts_completion
+  FAIL 4 (caps) / INCONCLUSIVE 97 (no recogniser records for A0 rows —
+  never silent PASS). Owner row `sw_36003676`: reference 2.47 s target
+  wav, reference transcript = target text *"kama ishirini na nne
+  yajayo"*, prompt text *"lakini inatarajiwa pengine kwenye masaa"*
+  displayed metadata-only, all separated verdicts recorded.
+- **Pack B v2** — ZIP SHA-256 `23d661d4…`. Pool 140 → main 46, challenge 5,
+  diagnostic 3, excluded 86. Verdicts: content_match PASS 140/140;
+  tts_completion FAIL 5 (caps) / WARN 25 (PV recognised IPA, calibrated,
+  PER recorded) / INCONCLUSIVE 110 (FR rows pending the FR500 preserve
+  scoring launched in tmux on dgx during this session — still running at
+  rebuild time; PV recognised merged from existing recognition.json).
+  FR recognised merge is a follow-up re-run of `build_manifests.py` +
+  tool once that scoring completes; the gate already handles the rows
+  honestly as INCONCLUSIVE until then.
+
+Receipts in this directory are the v2 `packA/packB_manifest.json` +
+`pack*_QC_REPORT.json` (v1 receipts remain in git history at `ff0b5e6f`).
+
+## Packs (v1 as built — SUPERSEDED, do not cite for listening)
 
 ### Pack A — `packA-g11-a0/` (public G1.1 A0)
 
@@ -153,3 +284,20 @@ absolute home paths; no audio files — verified: 0 audio/ZIP files under
   deployment of `listening_gallery.py` is hash-verified on both workers
   but the deployed copies were not re-executed there beyond Pack A/B
   builds on dgx (dgx2 execution of the tool remains unverified).
+- FR500 preserve scoring (for FR recognised IPA) was still running in a
+  dgx tmux session at rebuild/commit time (session `gallery-fr500-score`:
+  `preserve_score.sh ANCHORXL2KFR500-EMA@…/gen_fr500e`, log
+  `~/upb-runtime/exp/gallery/fr500-score.log`); FR `tts_completion` is
+  INCONCLUSIVE (caps FAIL) until `build_manifests.py` is re-run and Pack B
+  rebuilt. PV recognised IPA is merged and calibrated.
+- Content gate's primary evidence here is structural (pool transcript
+  metadata vs target text), not ASR of the reference audio; the
+  recognised-reference path (STIT `asrtext`) exists in the tool but no
+  reference-audio ASR records were supplied for these packs.
+- Browser verification proves loading/durations/filter behaviour in
+  Chromium, not audible quality; no human listening was performed.
+- The `reference_crop` mechanism is implemented and unit-tested but not
+  exercised by these packs (correct target-segment audio existed).
+- Prompt orthographic text for MLS-it A0/Pack-B rows is partly null
+  (prompt portion derivation needs a split; independent prompts have no
+  pool split) — prompt speaker/metadata still shown.

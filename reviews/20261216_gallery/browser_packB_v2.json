@@ -1,0 +1,12 @@
+{
+  "pack": "/Users/gabrielemastrapasqua/Downloads/upb-gallery/packB-anchorxl2k-exp",
+  "players_found": 108,
+  "players_expected_from_manifest": 108,
+  "bad_players": [],
+  "filters": {
+    "rows_before": 140,
+    "rows_after_lang_filter": 5,
+    "rows_after_search_nomatch": 0
+  },
+  "verdict": "PASS"
+}
