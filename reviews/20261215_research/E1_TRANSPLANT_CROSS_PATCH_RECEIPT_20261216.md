@@ -433,6 +433,29 @@ the tradeoff is unfavourable. Scalar backbone-LR line STOPPED per §30
 falsifier + Neon #3 stop-list. Next discriminant: BB-INTERP (§32) — is
 post-hoc backbone interpolation's tradeoff better than LR scaling's?
 
+## 23. Addendum: BB-INTERP (§32) — no Pareto knee, collinearity confirmed
+
+Backbone-only interpolation α (parent weight) into B3@500, both seeds,
+PV500 calibrated caps / FR500 Δ vs B3@500 paired:
+
+| α | caps s11 | caps s23 | FR Δ s11 | FR Δ s23 |
+|---|---|---|---|---|
+| 1.00 | 1 | 2 | +0.220 | +0.230 |
+| 0.75 | 2 | 4 | +0.201 | +0.199 |
+| 0.50 | 4 | 8 | +0.137 | +0.142 |
+| 0.25 | 6 | 13 | +0.053 | +0.053 |
+| 0 (B3) | 10 | 13 | 0 | 0 |
+
+No α passes caps≤4 + FR≤+0.01 jointly on both seeds (gate needs caps≤4
+both AND FR≤+0.01): FR acquisition is backbone-resident (α=1 FR PER
+0.325/0.335 ≈ W2 zero-shot 0.351; child cpe+flow_net alone retain almost
+nothing) and roughly collinear with PV drift in weight space. §32
+falsifier fires: isotropic shrinkage/L2-SP closed as rescue. Note LRBB
+training-time attenuation reached a better tradeoff (caps 5/7 at FR
++0.030) than any post-hoc α — dynamics ≠ shrinkage. Tool:
+`experiments/prosody/blend_subset.py` (α=1 tensor-equal to BB1 transplant,
+worker-verified). Paired jsons: `readout-input-r0r5/bbi_*_paired.json` (dgx).
+
 ## Not verified
 
 MP3 truncation effect on
