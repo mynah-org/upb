@@ -234,6 +234,17 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   pattern) — implement prefix-site patching in activation_patching.py;
   (b) PV4000 interior localisation via prefix-rollout (§26.1 secondary) —
   design exists, tool not built. No authorised GPU chain is pending.
+- **NIGHT SESSION 2026-12-16→17 (owner-autonomous; receipt
+  `reviews/20261216_night/RECEIPT.md`):** LRBB03 falsified (caps 5/7, FR
+  +0.0299); BB-INTERP falsified (no knee; FR backbone-resident, collinear);
+  I2 layer-subset early-band rescue = FR destruction (both in L0–17).
+  ES+DE acquisitions (§31) measured: DE 0.226→0.079/0.082 @500 vs FS0 0.205,
+  retention-clean points (no promotion: s23 macro CI + ç cell pending);
+  ES flat ~0.09 from 100 steps (cells uncalibrated). Budget ≈137/380 used.
+  Queues drained; dgx worker relaunched after 8h expiry (23:00 UTC).
+  **Idle-GPU blocker (exact):** next chains need (i) ç/ɾ|lenition contrast
+  calibration (CPU), (ii) T3 fragment donor alignment build (M2 missing),
+  (iii) TA receipts/floor. Nothing authorised-and-ready is pending.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

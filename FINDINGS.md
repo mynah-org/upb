@@ -389,6 +389,14 @@ measurer exists.
   PV2000 caps 6/7 (delayed, not cured), FR500 cost +0.0299 paired CI>0 both
   seeds vs gate ≤+0.01. Magnitude reduction trades acquisition for partial
   cap relief; scalar backbone-LR line stopped. (E1 receipt §22.)
+- Backbone-only parent↔child interpolation (BB-INTERP α∈{0.25,0.5,0.75,1},
+  both seeds, §32): no Pareto knee — FR Δ +0.053…+0.230 at every α with caps
+  failing at α=0.25 s23; FR acquisition is backbone-resident (α=1 FR ≈
+  zero-shot) and collinear with PV drift. Isotropic shrinkage refuted as
+  rescue (post-hoc form; training-time LR attenuation was strictly better).
+- Layer-subset grafts I2 (W2 L0–17 vs L18–23 into B3@500): early-band graft
+  rescues caps (2/4) at FR +0.20; late-band neither (caps 10/15, seam
+  +0.0229). Drift and acquisition co-located in early/mid backbone.
 - Symmetric twin margin (q recall −0.33 [−0.47, −0.22] against the one-way margin): the tested utterance-level hinge; not frame-local contrast.
 - Head-only and body-only scopes: worse than joint FOR q; not measured for the emphatics on the corrected trainer.
 - Cross-voice invariance term A3 / A4: for that implementation (gradient into the encoder, donor audio after a host
