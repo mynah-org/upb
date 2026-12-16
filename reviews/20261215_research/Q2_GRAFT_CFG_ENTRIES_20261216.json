@@ -1,0 +1,356 @@
+[
+ {
+  "id": "SA-E1-DGX-CFGB34000C10-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 bash $HOME/upb/standalone/run_generate.sh $HOME/upb-runtime/exp/nc1/CFGB34000C10/gen_pv $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt $HOME/fable-upb-staging/regression/upb_native_r9/panels/panel_test8.jsonl 1.0 --weights ema --seed 11 --languages cs,en,hi,it,rw,sw,xh,yo > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/gen_pv/results.json",
+     "status": "COMPLETE",
+     "records": 94
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/gen_pv/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/gen_pv/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING",
+  "hypothesis": "Neon Q2 CFG scan screening (seed 11): does lowering cfg collapse PV4000 macro-PER (uncond drift hypothesis)?"
+ },
+ {
+  "id": "SA-E1-DGX-CFGB34000C10-SCORE",
+  "command": "UPB_PRESERVE_CONDITION=upb_true_cfg1 bash $HOME/upb/experiments/nc1/preserve_score.sh CFGB34000C10@$HOME/upb-runtime/exp/nc1/CFGB34000C10/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-CFGB34000C10-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/CFGB34000C10_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/CFGB34000C10_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/CFGB34000C10_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C10/CFGB34000C10_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-CFGB34000C15-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 bash $HOME/upb/standalone/run_generate.sh $HOME/upb-runtime/exp/nc1/CFGB34000C15/gen_pv $HOME/upb-runtime/exp/nc1/B3DONOR25-11/train/checkpoint_004000.pt $HOME/fable-upb-staging/regression/upb_native_r9/panels/panel_test8.jsonl 1.5 --weights ema --seed 11 --languages cs,en,hi,it,rw,sw,xh,yo > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/gen_pv/results.json",
+     "status": "COMPLETE",
+     "records": 94
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/gen_pv/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/gen_pv/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING",
+  "hypothesis": "Neon Q2 CFG scan screening (seed 11): does lowering cfg collapse PV4000 macro-PER (uncond drift hypothesis)?"
+ },
+ {
+  "id": "SA-E1-DGX-CFGB34000C15-SCORE",
+  "command": "UPB_PRESERVE_CONDITION=upb_true_cfg1.5 bash $HOME/upb/experiments/nc1/preserve_score.sh CFGB34000C15@$HOME/upb-runtime/exp/nc1/CFGB34000C15/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-CFGB34000C15-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/CFGB34000C15_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/CFGB34000C15_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/CFGB34000C15_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/CFGB34000C15/CFGB34000C15_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000CPE-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json E1G4-B34000-W2CPE-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/B34000_W2cpe.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000CPE-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh E1G4-B34000-W2CPE-EMA@$HOME/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-G4000CPE-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/E1G4-B34000-W2CPE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/E1G4-B34000-W2CPE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/E1G4-B34000-W2CPE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2CPE-EMA/E1G4-B34000-W2CPE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000BB-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json E1G4-B34000-W2BB-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/B34000_W2bb.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000BB-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh E1G4-B34000-W2BB-EMA@$HOME/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-G4000BB-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/E1G4-B34000-W2BB-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/E1G4-B34000-W2BB-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/E1G4-B34000-W2BB-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2BB-EMA/E1G4-B34000-W2BB-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000FN-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json E1G4-B34000-W2FN-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/B34000_W2fn.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-G4000FN-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh E1G4-B34000-W2FN-EMA@$HOME/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-G4000FN-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/E1G4-B34000-W2FN-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/E1G4-B34000-W2FN-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/E1G4-B34000-W2FN-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/E1G4-B34000-W2FN-EMA/E1G4-B34000-W2FN-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ }
+]
