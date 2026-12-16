@@ -154,8 +154,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   runner + routing shipped and VALIDATED (smoke3 11,376 events 0 errors; pairs20 Δ-alignment read:
   encoder Δ preserved+amplified, downstream alignment lost where measurable, n small at depth —
   `D3_CAPTURE_FIRST_20261216.md`; W2 parent captures use null-language conditioning, caveat recorded;
-  single-row mode smoke-validated on dgx PV items, 18,672 events 0 errors). Next on dgx2: patching
-  design (same-checkpoint counterfactuals first); on dgx1: W2 PV single captures for the cursor read.
+  single-row mode smoke-validated on dgx PV items, 18,672 events 0 errors; measured PV captures
+  B3@500+W2 read: cap items show temporal stretching (125 vs 84 frames) with identical normalised
+  cursor/final-mass — not cursor stall (`E1_DB_SCAN_20261216.md` routing section)). Next on dgx2:
+  patching design (same-checkpoint counterfactuals first); on dgx1: S1/S2 transplant builder + entries.
   Trait-general measurer inventory done (`reviews/20261216_measurers/`): only sibilant
   pharyngealisation approaches calibrated-joint today; nasalization + quantity are the next builds
   (Neon Q7). dgx next GPU: §26.1 S1 seam control + S2 reverse transplant derived-checkpoint entries
