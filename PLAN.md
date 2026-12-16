@@ -1353,6 +1353,7 @@ and two seeds.
 | C1-F | registered verdict NOT READABLE (one seed's plain-s gate: 35 of 45 against 36); literal exploratory reading FLAT DOES NOT (15 and 21 of 150); "weakens 'the flat composes', not an architecture-level result"; extensions and re-scoring still to read | flat does not transfer in four seeds, hybrid does in six on two parents; flat realises the feature on trained hosts only (audio); three geometric properties separate the encoders | AGREE on the direction. The main agent is right that the registered verdict is NOT READABLE and that two seeds on one parent is not an architecture result; the reviewer's four-plus-six seeds, weights and audio are EXPLORATORY evidence beyond the registered rule. Status: flat does not compose here — exploratory, consistent across ten seeds, registered gate unread |
 | R1 | literal verdict FAIL on the Swahili clause: whole against capped pool −0.039 [−0.101, +0.023] and −0.048 [−0.105, +0.009] (paired; the required improvement of 0.025 is not shown); against the anchor the cost REMAINS +0.047 and +0.035; acquisition and the other languages unchanged | "the loss shrinks to nothing" from unpaired pooled means (0.213 / 0.214 against 0.211) | THE MAIN AGENT IS RIGHT AND THE REVIEWER WAS WRONG: the paired reading is the registered one, and by it the whole pool does not demonstrably repair Swahili and a cost against the anchor remains. R1: INCONCLUSIVE on the pool, the Swahili cost stands |
 | ZS1 | not yet scored | predictions registered (13.8-13.9, 13.12) | pending; the main agent reads it first, alone |
+
 What the comparison says about the handover: on R1 the main agent applied the registered paired rule and
 contradicted the reviewer's quicker reading — correctly. That is the behaviour the project needs from it.
 **Recommendation at the handover (nothing is queued; no training without the owner's GO).** (1) The main agent
@@ -1365,3 +1366,28 @@ normalised, geometrically separated feature-group channels — stage 1 on one an
 ignored by the backbone; the cliff at constant base norm), the backbone-side arms go first. (4) R1 leaves the
 Swahili cost unexplained: the confusion split by measured realisation, and `C-0`, remain the way to decide —
 with the owner's GO for `C-0`.
+
+### 13.17 Two priority leads from the December EOS/activation evidence (2026-12-16; registered so they are not lost)
+
+Recorded in `FINDINGS.md` ("Promising leads") with full limits and falsifiers;
+the experiments live in `SUPERVISED_TRACK.md` §26/§27. Summary for planning:
+- **Lead A (EOS calibration + stretch).** A bias-equivalent EOS threshold
+  shift rescues clean-ending PV500 caps monotonically at zero PER cost, and
+  cap items show temporal stretching rather than cursor stall. If the locus
+  generalises, cheap stop-decision calibration (inference-side or a small
+  training-side term) could unlock operating points that caps currently
+  block in every arm. Deciders: S1 seam control + S2 reverse transplant +
+  cross-trajectory audit (§26.1); falsified if reverse transplant does not
+  transfer polarity or the audit shows purely trajectory-side failure.
+- **Lead B (encoder-preserved, downstream-lost modifier geometry).** If
+  composition failure is downstream of a healthy encoder representation,
+  backbone-side interventions (patching-proven sites, conditioning-path
+  training) outrank encoder work for compositional generalisation — with
+  consequences for every future donor, not only Kabyle. Deciders:
+  same-checkpoint counterfactual patching first (Neon F7), then cross-
+  checkpoint patching under seam controls; falsified if patching the Δ at
+  backbone sites does not move realisation, or if deep-layer residuals are
+  alignment attrition rather than geometry loss.
+Priority after the current builder queue: Lead A decidable within §26 Stage A
+(≤1.5 GPU-h); Lead B's patching stage follows the measured captures. Neither
+lead promotes a checkpoint or a serving change by itself.

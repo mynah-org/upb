@@ -48,6 +48,8 @@ statistics (paired bootstrap core) — UPB tools never reimplement them.
 | `eos_temporal_stress.py` | Experimental | Temporal failure classification from recognition artifacts (abstains without audio/decomposition) |
 | `artifact_index.py` | Stable | Read-only deterministic index over a runtime root; standard/intervened classification |
 | `activation_analysis.py` | Diagnostic-only | Saved-activation geometry incl. contrast-Δ alignment; no causal claim |
+| `codec_ceiling.py` | Experimental | Mimi roundtrip + three-regime codec tiers for probe calibration |
+| `activation_capture.py` | Experimental | Layer + attention-routing capture (pair and single-row modes); GPU smoke-validated |
 
 Linked, not restated: `AGENTS.md` (rules; symmetric deployment §11), `STATE.md`,
 `PLAN.md`, `docs/SUPERVISED_TRACK.md` (track + gates), `docs/STANDALONE.md`
@@ -999,6 +1001,78 @@ GPU hour is spent; steps 4–7 prove (or refute) acquisition, transfer and the
 operating point afterwards, each tool abstaining loudly where its inputs run
 out. On real pools the same commands consume the worker receipts
 (`profile_*.json`, `b1_d1_*.json`, `recognition.json` trees — §19 indexes them).
+
+## 22. `codec_ceiling.py` — Mimi codec-ceiling calibration — Experimental
+
+**Problem.** Identity probes are calibrated on real recordings only ("no codec
+condition"), but everything measured downstream of generation has passed
+through the Mimi codec. If the codec attenuates a contrast, real-only
+calibrations misjudge generated speech.
+
+**How.** Two modes. Roundtrip: real panel audio → Mimi encode/decode through
+the pinned evaluator's own serving API (lazy torch; whole-file encode per row,
+streaming over rows) → roundtripped WAVs + manifest with every other field
+preserved verbatim and source SHA-256 recorded; refuses overwrites and double
+roundtrips. Compare: two `identity_calib` calibrate outputs (real vs codec)
+plus an optional cross-regime apply output (real calibration applied to
+roundtripped audio) → AUC/BA/threshold deltas and the three-regime tiers
+`QUOTABLE` (cross operating point passes: recall ≥0.80, twin FA ≤0.15,
+ΔFA ≤+0.05, coverage ≥0.95, AUC drop ≤0.05) / `CODEC_CALIBRATED` (only
+codec-to-codec passes — recalibrate before use) / `CODEC_FRAGILE`
+(codec-to-codec fails the 0.90/0.85 gates — excluded from confirmatory gates).
+
+**Usage.** `codec_ceiling.py --manifest PANEL.jsonl --out-dir OUT \
+--model-dir M --pocket-root P --phoneme-root R --device cuda [--limit N]`,
+then existing `identity_calib` calibrate/apply on real and roundtripped
+manifests, then `codec_ceiling.py --compare REAL.json CODEC.json \
+--apply-cross APPLY.json --out REPORT.json` (exit 0 PASS / 1 FAIL / 4 INCONCLUSIVE).
+
+**Limits.** Per-panel/per-language ceiling only; PASS does not validate
+generated-speech probes (roundtripped real ≠ generated). The loader passes
+`n_bins=0` where the evaluator derives it from a checkpoint — Mimi identity
+vs the evaluator's is smoke-verified only (4-row DGX smoke PASS, 2026-12-16,
+receipt hashes match the donor manifest). AUC tolerance 0.05 stated, not calibrated.
+
+**Tests.** `tests/test_codec_ceiling.py`. **Place:** §27 D1 prerequisite for
+§17 panels and §13 atlas cells scored on generated audio.
+
+## 23. `activation_capture.py` — layer/routing capture — Experimental (GPU smoke-validated)
+
+**Problem.** Probe P2 localised modifier collapse downstream of the encoder,
+but no tool captured backbone-internal activations or attention routing:
+weight deltas (§5) and loss splits (§9) cannot say where a representation is
+lost or whether the attention cursor stalls, skips, or parks cleanly.
+
+**How.** Monkeypatched pinned-evaluator loop (cfg_tomography pattern, parity
+probe first with hooks inert): captures encoder output, resolved transformer
+layers, flow_net probe outputs at flow timesteps {0.1,0.5,0.9} (observational
+side-band probe along the generated path; backbone/z captures are
+t-independent by construction and stored once at t0.00), z_pre_eos, plus
+SDPA side-band routing summaries per frame — cursor centre-of-mass, entropy,
+final-token mass, target-token mass and value norm (head-mean; real SDPA
+result delegated unchanged, failures counted never fatal). Two modes:
+pair (host/mod matched rows → `<layer>@t<tt>__host|mod` + `@attn__` keys,
+tokens_hash over ordered pair segments) and single (`--mode single`,
+unpaired rows → `__single` keys, own-row hash; no contrast-Δ reading).
+Layer names are discovered at runtime and recorded in `instrument.json`
+(fail-closed listing when resolution fails); frame-count mismatches skip
+counted layers, never silently truncated.
+
+**Usage.** `activation_capture.py --checkpoint CKPT --panel PANEL.jsonl \
+--items ITEMS.json --out-dir DIR --evaluator PINNED.py --model-dir M \
+--pocket-root P --phoneme-root R [--mode single] [--timesteps 0.1,0.5,0.9] \
+[--layers PATTERN] [--weights ema]`. Analysis: `activation_analysis.py` (§20)
+loads these npz files directly (contrast-Δ Procrustes/cosine, compare).
+
+**Limits.** GPU path smoke-validated only (pair smoke: 11,376 routing events,
+0 errors after the singleton-dimension fix; single smoke: 18,672 events).
+Routing wrap target in deployed pocket_tts is the one unverified seam —
+`routing_status`/`routing_events` in instrument.json say so plainly if it
+misses. Observational only: patching is a separate tool (§27 D3) and causal
+claims need its same-checkpoint controls.
+
+**Tests.** `tests/test_activation_capture.py`. **Place:** §26/§27 mechanism
+work beside §§5, 8, 9, 20; measured runs so far in `D3_CAPTURE_FIRST_20261216.md`.
 
 ## Developer guide
 

@@ -283,6 +283,48 @@ capabilities; no ACQUISITION arm is a release candidate (`docs/GENEALOGY_AND_REL
   missing-token bounds are reported beside every rate.
 - **GPU-dependent code of 2026-12-11 is unverified**: read by three review rounds, never executed on a worker.
 
+## Promising leads (2026-12-16; measured components, causal reading still open)
+
+Two results from the December EOS/activation nights are registered here as
+priority scientific leads — not conclusions — because each could generalise
+beyond the checkpoints and languages tested. Each carries its falsifiers;
+§26/§27 of `docs/SUPERVISED_TRACK.md` and PLAN §13.17 own the follow-ups.
+
+**Lead A — EOS stop-decision calibration + temporal stretch.**
+MEASURED: (i) shifting the EOS threshold by −1/−2 logit units (bias-equivalent,
+zero seam: no weight touched) monotonically rescues PV500 clean-ending caps
+at both seeds (calibrated caps 4→2→1 and 6→3→1) at zero measured PER cost,
+with a clean French guard (ΔPER −0.0005 ns, caps 1 vs 1)
+(`reviews/20261215_research/E1_DB_SCAN_20261216.md`); (ii) on the shared cap
+items, B3@500 generations stretch in time (median 125 vs 84 frames vs W2 on
+identical items) with indistinguishable normalised cursor position and
+final-token mass — stretch, not cursor stall. LIMITS: threshold shift is a
+diagnostic, not a serving change (tuning it on PV would need its own
+validation); head weights barely moved (rel-delta 0.009 @4k) so the locus may
+be conditioning-z drift moving effective logits, not the head itself;
+cross-trajectory and transplant controls (S1/S2) not yet run.
+FALSIFIERS: reverse transplant (W2 + child head) does not transfer cap
+polarity; Δb rescue vanishes under the CTRL@2k seam control reading; the
+cross-trajectory audit shows ℓ_c clean on GT/parent trajectories and
+ℓ_p failing on child trajectories (then the locus is teacher-forced-invisible
+trajectory drift, and threshold compensation is symptomatic only).
+
+**Lead B — modifier geometry preserved at the encoder, lost downstream.**
+MEASURED: contrast-Δ (host+modifier − host) alignment W2→K0L over 20 Kabyle
+pairs: encoder_output Procrustes residual median 0.248 with Δ norm amplified
+×1.22 and unchanged Δ-vs-host orientation; downstream (flow probe, last
+transformer block, z_pre_eos) residuals ≈0.7–0.94 where frames align, with
+heavy alignment attrition (26/74 candidate rows) (`D3_CAPTURE_FIRST_20261216.md`,
+consistent with Probe P2). LIMITS: n=1–4 at depth; parent captures use
+null-language conditioning (no kab in W2 mapping); observational geometry,
+not causation — patching not yet run. FALSIFIERS: same-checkpoint
+counterfactual patching (host Δ into mod run at backbone sites) does not move
+realisation toward the donor condition; deeper-layer residuals stay ≈1 even
+on frame-aligned clean pairs after the single-row/measured captures mature
+(then "downstream loss" is alignment attrition, not geometry loss); encoder
+Δ amplification fails to replicate on a second trait (e.g. quantity) once its
+measurer exists.
+
 ## Negative, for the tested form only
 - Donor-share 0.25 over 4,000 steps (B3 seed 11, §25): falsified as 4k rescue —
   PV4000 retention macro FAILs identically (+0.0250 [+0.005,+0.046]) while
