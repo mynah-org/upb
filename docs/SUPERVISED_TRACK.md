@@ -1768,6 +1768,13 @@ FIRST; trainer implementation with pure tests + independent source review
   weighted ratios steps 3–5 ∈ [0.13, 0.24] at λ=0.0012, config limitation
   keys present. Arm ANCHOREOS25-11 (2000 steps) + PV500/PV2000/FR2000 evals
   queued on dgx behind it.
+- **Replication addendum (2026-12-16, after XL2K gates):** seed-23 replication
+  of the λ=0.03 recipe (2000-step schedule, checkpoints 500/2000, PV500/PV2000
+  evals) on dgx2, plus the guided-logit audit of XL2K@500 on dgx. Replication
+  success = PV500 caps ≤3 vs W2 ≤2±multi-seed variation with FR/PV guards
+  clean; failure = caps back at B3 level (≥8) → §28 rescue is seed-specific,
+  no operating-point claim. No B3-seed23 control exists (skipped by design in
+  B1–B3); comparison is vs W2 caps and the seed-11 anchored arm.
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
