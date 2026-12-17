@@ -219,6 +219,38 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
 4. If the task touches the workers: `date -u` on the worker, queue state, budget, disk (`docs/dgx.md`) BEFORE acting.
 5. Read only the `docs/` file for the task at hand.
 
+## Parallel subagents (binding working policy, 2026-12-17)
+
+The coordinator session keeps scientific synthesis, experiment decisions, GPU
+queue governance and Neon coordination. Independent work runs in parallel
+subagents whenever it genuinely is independent — do not serialise it behind
+sleeps or training waits:
+
+- Delegate in parallel: historical recovery, audits and upstream comparison;
+  alternative scientific analyses and CPU diagnostics; bounded tool
+  implementation + tests; result analysis, error decomposition and panel
+  preparation; independent hypothesis/confounder review; Pocket Duplex
+  evidence verification (below).
+- Every subagent gets explicit file ownership (its own `reviews/<date>_<topic>/`
+  dir and/or named new files), read-only scope elsewhere, and must state
+  NOT-verified items. No concurrent edits to the same files; no subagent
+  enqueues GPU jobs autonomously — the coordinator queues.
+- Do not create artificial subagents merely to raise parallelism. One
+  subagent per independently-scoped question; synthesis stays with the coordinator.
+- During long trainings/generations/labelling, subagent CPU work (receipts,
+  decompositions, audits) is the default filler, per the adaptive-wait rule.
+
+## Pocket Duplex evidence interface (standing)
+
+`~/source/personal/pocket-duplex` is an independent research program
+(compact full-duplex S2S), with its own repo, queues and budget — never
+merged into UPB's. Periodically (when its transfer reports update) review
+`research/UPB_TRANSFER.md` and Wave receipts via a delegated subagent;
+verify every claim against UPB's own code, checkpoints and history before
+adopting anything; record confirmed/conflicting/unverifiable verdicts under
+`reviews/<date>_duplex/`. Preliminary duplex results are hypotheses until
+verified on UPB artifacts.
+
 ## Working
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
   touching checkpoints on a worker (`docs/testing.md`).
