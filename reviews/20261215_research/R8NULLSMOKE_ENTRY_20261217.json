@@ -1,0 +1,28 @@
+[
+ {
+  "id": "SA-E1-DGX-R8NULLSMOKE-TRAIN",
+  "command": "UPB_GATE_STAGE=VELDIST8 UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/exp/s1/seqrep_replay/replay_mixed.jsonl UPB_DONOR_MANIFEST=/home/gabriele/upb-runtime/exp/s1/es_dose/R1.jsonl UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/exp/s1/es_dose/dev.jsonl UPB_DONOR_LANGUAGE=es UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/exp/s1/es_dose/R1.receipt.json UPB_STAGE_ESTIMATE_H=0.1 bash /home/gabriele/upb/experiments/nc1/run.sh train {run_dir}/results.json R8NULLSMOKE /home/gabriele/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt --scope joint --max-donor-rows 100000 --max-replay-rows 3000 --donor-share 0.25 --flow-batch-multiplier 4 --seed 11 --twin-weight 0 --parent-weights ema --steps 6 --save-every 6 --no-initial-save --anchor-vel-weight 1.0 --anchor-vel-null-prob 0.5 --anchor-eos-weight 0.01",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "gpu_h": 0.6,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/R8NULLSMOKE/train/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "ckpts",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/R8NULLSMOKE/train/checkpoint_*.pt",
+     "count": 1
+    }
+   ]
+  },
+  "status": "PENDING"
+ }
+]

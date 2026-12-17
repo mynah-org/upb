@@ -2141,3 +2141,14 @@ response + independent seed confirmation of a measured partial effect):
   derived checkpoint: calibrated caps, macro Δ, DE PER guard).
 Third cumulative acquisition (DE→ES→PT-distill) is designed but NOT queued:
 it fires only if a λ operating point passes §37 DE/ES gates on s11.
+
+**SEQDIST2/s23 READ OUT (2026-12-17 night; `reviews/20261217_seqdist2/REPORT.md`):**
+λ=2 branch = STALLS per DESIGN §1 (λ2−λ1 DE paired +0.0007 [−0.0074,+0.0093];
+ES 0.0933 pass at 0.0017 margin; ç FA fails by one token on the real rule).
+No λ=4; operating point λ=1.0. SEQDIST-S23 λ=1 replicates the vs-parent DE
+regression (+0.0139 [+0.0057,+0.0223]) but PV caps valid-only 9 vs parent 0
+FAIL. Next per DESIGN §2 rank-1: **SEQDISTNULL** (exact SEQDIST recipe +
+`--anchor-vel-null-prob 0.5`, λ_vel=1.0; 6-step GPU smoke PASS — fork
+anchor_vel exactly 0.0, null fraction ≈0.5 active). Gates as §37. Rank-2
+(d1) final-z anchor arm waits for the zero-GPU `anchor_z` calibration from
+SEQDIST telemetry (target w_z·anchor_z ≈0.01–0.02×flow).
