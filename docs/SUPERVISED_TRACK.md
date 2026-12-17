@@ -2085,6 +2085,21 @@ Falsifier: offline replay does not cut caps ≥50% at ≤2% early-stop on
 replay split ⇒ D1 does not transfer to UPB-native regime. A refitted
 checkpoint is never a training parent (playbook rule).
 
+## 44. TRIM: target-end trim prevention arm (PREREGISTERED 2026-12-17; stage ANCHOR28)
+
+Upstream lineage (#244/#394/#397/#353): training targets should end at
+linguistic content, not carry trailing silence that teaches late EOS.
+Arm: exact B3 recipe (FR donor, share 0.25, 500 steps saves 100/250/500,
+seeds 11 dgx + 23 dgx2) except donor AND replay audio trimmed at
+speech_bounds energy-end +0.15 s (rows with trail <0.1 s verbatim;
+replay = deterministic 3000-row stride subset, declared deviation).
+Control: B3 (whole-file targets). Evals: FR@500, PV500@500 (+frag@500).
+Gates: PV caps ≤4 both seeds (B3 10/13); FR PER Δ vs B3 ≤+0.01;
+speech_bounds trail>5s rate on FR/PV gens ≤ B3. Falsifier: caps
+unchanged (≥8) ⇒ trailing-silence content is not the caps driver
+(consistent with November experiment-X negative at its dose).
+Combination note: TRIM × D1 evaluated only if TRIM alone shows effect.
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
