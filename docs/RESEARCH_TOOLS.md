@@ -50,6 +50,7 @@ statistics (paired bootstrap core) — UPB tools never reimplement them.
 | `activation_analysis.py` | Diagnostic-only | Saved-activation geometry incl. contrast-Δ alignment; no causal claim |
 | `codec_ceiling.py` | Experimental | Mimi roundtrip + three-regime codec tiers for probe calibration |
 | `activation_capture.py` | Experimental | Layer + attention-routing capture (pair and single-row modes); GPU smoke-validated |
+| `grad_audit.py` | Experimental | Instantaneous per-group gradient cosines at a checkpoint (raw + PV-projected-out, bands, optional activation drift); GPU smoke-validated, drift path pending |
 | `boundary_gaps.py` | Experimental | Boundary-aligned inter-word gaps: reference `words[]` (+source/sidecar joins) or generated wav forced alignment / energy proxy |
 
 Linked, not restated: `AGENTS.md` (rules; symmetric deployment §11), `STATE.md`,
@@ -1505,6 +1506,77 @@ ANCHORXL2KPV500 item `en__14449439516409895989` seed 11 → proxy speech span
 `p_complete 0.38`, verdict `missing` — recorded, not gated, thresholds
 uncalibrated). **Place:** §26-adjacent prosody measurement; calibration input
 for any future boundary panel (night-report N2 step 0), never a gate alone.
+
+## `grad_audit.py` — instantaneous gradient-cosine audit (ARCH-02 Phase A)
+
+**Problem.** Weight-delta cosines (e.g. DE-vs-ES step `+0.0555`) cannot show
+whether gradients conflict at the sequential branch point: shared AdamW
+weight decay, the common W2→finetune shift and adaptive rescaling all inject
+positive common-mode cosine. `grad_audit.py` (Neon #5 Q4,
+`reviews/20261217_neon5/`) computes, at ONE checkpoint with zero weight
+updates and no optimiser (hence no weight decay anywhere), the per-group
+gradients of the trainer's flow+Eos loss on named batches, their raw cosine
+matrices and their `PV_replay`-projected-out matrices, plus band summaries
+and (optionally) per-layer activation drift to a second checkpoint. Numbers
+only: the PCGrad verdict (dead while `cos(g_DE, g_ES) > -0.05` across L0–17;
+promoted at `< -0.10` in ≥4 blocks) lives in the calling pre-registration.
+
+**How it works.** Pure core (numpy, no torch at import): batch-spec parsing
+(`NAME=MANIFEST[:mask=tokens]`), `objective3.group_of`-mirrored grouping
+(`bb_L00`…`bb_L23`, `encoder_cpe`, `flow_net`, `out_eos`, …; subgroups split
+blocks `_attn`/`_mlp`/`_other`), gradient flattening, cosine/projection math
+(zero vectors → `None`, never 0), band concatenation
+(`L0_5`/`L6_11`/`L12_17`/`L18_23`), mean-activation + drift stats, and the
+uniform-segment token-frame mask. Torch runner (lazy): loads model/encoder
+exactly like `upbn/acquire3.py` (`make_model`, base-sha check, EMA overlay,
+`fix_flow_weight`), prepares batches like the trainer (prompt assignment,
+`cache_audio_rows`, featurized packs, `collate`/`assemble`), and computes
+gradients of `objective3.native_loss3` (eval mode, no dropouts, fbm=1) with
+matched noise draws per micro-batch position; micro-batch gradients are
+frame-count weighted. Masked batches mirror `native_loss3`'s body with both
+terms restricted to the token frames (see Limits).
+
+**Usage.** `--help`-verified on the dev machine and on dgx2 (2026-12-17):
+`grad_audit.py --checkpoint CKPT --batch NAME=MANIFEST[:mask=tok,...] ...`
+(repeatable) `--model-dir DIR --pocket-root DIR [--phoneme-root DIR]
+[--evaluator FILE] [--weights ema|raw] --out JSON [--drift-checkpoint CKPT2]
+[--drift-batch NAME] [--project-reference NAME] [--rows 64]
+[--micro-batch-size 8] [--seed 11] [--eos-weight 0.1] [--device cuda]`.
+`--phoneme-root`/`--evaluator` are recorded (existence-checked) for CLI
+symmetry with `activation_capture.py`; v1 loads via the trainer path and
+does not use them. Failures (missing files, unknown encoder language, zero
+rows/frames/gradient, shape mismatches, non-finite values) exit nonzero with
+no output; an existing `--out` is refused.
+
+**I/O.** `upb-grad-audit/1`: checkpoint identity (path/sha/step/weights),
+batch metadata (manifest sha, mask tokens, rows, selected frames, weighted
+losses, `params_without_grad`), per-group norms, raw and projected cosine
+matrices at group + subgroup level, band members + cosines (raw/projected),
+optional activation drift (`rel`/`cos`/norms per block + `encoder_output`),
+config, and the limits below. Deterministic sorted JSON, atomic write.
+
+**Limits.** A gradient at a point is not a training trajectory (no
+optimiser/clipping/schedule/curvature; the `⟨g_DE, dESstep⟩` proxy needs the
+realised step as input, not in v1). Masked frames use uniform per-segment
+duration attribution — no forced alignment exists in the trainer — and rows
+without a mask token are dropped from masked batches. Common-mode removal
+subtracts only the reference (`PV_replay`) direction. Drift is the mean
+hidden state over batch+frames (no subspace/covariance overlap in v1).
+Status: Experimental — pure core tested (`tests/test_grad_audit.py`), one
+tiny GPU smoke run on dgx2 (2026-12-17, `reviews/20261217_gradaudit/REPORT.md`);
+the `--drift-checkpoint` capture path has not yet run on a worker.
+
+**Tests.** `python3 -m pytest -q tests/test_grad_audit.py` (35 pure:
+import discipline, spec parsing/refusals, grouping/banding edges, cosine and
+projection arithmetic incl. zero→`None`, common-mode removal, grouped-set
+validation, band/summary JSON, activation mean/drift incl. zero-reference,
+token-frame mask incl. exact-match rules, CLI `--help`/fail-closed paths).
+
+**Example (dgx2 GPU smoke, 2026-12-17).** 4 rows × (DE_all, DE_cx masked to
+`ç,x`, PV_replay) at DEAR2-S11@500 EMA → JSON written; losses
+`0.287/0.335/0.242`, DE_cx selected 28 frames, all parameters received
+gradients, 31 groups. Plumbing evidence only — no scientific reading at
+4 rows (see the report).
 
 ## Developer guide
 

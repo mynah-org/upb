@@ -23,6 +23,11 @@ deployed `identity_calib.py` on a smoke file, but no review by a second model ha
   verdict **CODEC_CALIBRATED-not-done** (quotable on real speech only, provisional; not F5).
   Applied to the §31 generations: ç judged-positive 0.996 (s11@500) / 0.991 (s23@500) vs
   0.314 zero-shot; x twin share 0.071 / 0.057 vs 0.157 zero-shot (§4).
+- **DE ç|x codec tier (follow-up, §6): QUOTABLE** on the 210-file roundtripped panel —
+  codec→codec AUC 0.9418/BA 0.9291 validated, AUC drop 0.0144 (matched-panel sanity
+  0.0034), cross recall 0.923 / FA 0.033 / ΔFA −0.0045 / coverage 0.994. The §4
+  generation reading no longer carries an unmeasured-codec caveat (the
+  generated-vs-roundtripped domain gap remains).
 - **ES ɾ|r (intervocalic): rejected** on the posterior route (AUC 0.845 [0.781, 0.920],
   BA 0.818, recall 0.653) — verdict **INCONCLUSIVE** for generation claims.
 - **ES lenition β|b, ð|d, ɣ|ɡ: rejected on two instruments** — posterior AUC 0.57–0.63 and
@@ -227,18 +232,19 @@ no audio written on the development machine — then exported with the same neut
 
 Reading: at 500 steps both seeds produce the ich-Laut in ich contexts at ceiling under this
 real-speech-calibrated rule, where the zero-shot parent does so on under a third of tokens;
-ach-Laut tokens are rarely judged ç in any arm. Caveats that bound the claim: (1) the rule is
-Real→Real calibrated — generated audio is codec output and the F5 codec tier was not run, so
-transport of the threshold to generated audio is assumed, not measured (the same provisional
-status the nasal cells had before their codec pass); (2) judged-positive is one-vs-rest
+ach-Laut tokens are rarely judged ç in any arm. Caveats that bound the claim: (1) the rule was
+Real→Real calibrated at the time of this application; the follow-up codec tier (§6, QUOTABLE
+on the roundtripped panel) has since measured Real→Codec transport for this cell, but
+generated speech is codec output plus a generation domain gap the tier does not measure;
+(2) judged-positive is one-vs-rest
 posterior preference, not a listening judgement; (3) this measures the allophone cell in its
 conditioning contexts (§1.3), the use the cell was built for.
 
 ## 5. Limits and what was NOT verified
 
-- **Codec tier not done.** F5 codec calibration needs a Mimi roundtrip queue entry on GPU
-  (`codec_ceiling.py --device cuda`, precedent §4.3); this CPU-only task queues nothing.
-  No cell here is F5-quotable; ç|x is Real→Real validated, provisional.
+- **Codec tier:** DE ç|x is QUOTABLE on the roundtripped panel (§6, follow-up); the ES cells
+  have no tier (rejected on real speech). The roundtrip itself needs a GPU queue entry
+  (`codec_ceiling.py --device cuda`); it was run upstream (`CODEC-D1-DE`) and not re-run here.
 - **Independent review owed** for `contrast_export.py`/`acoustic_lenition.py` before any cell
   is authoritative (`docs/REVIEW_POLICY.md`); agreement with the deployed tools was
   smoke-verified, not reviewed.
@@ -252,10 +258,150 @@ conditioning contexts (§1.3), the use the cell was built for.
 - ɾ|r: the tap/trill contact-count cue on class-blind spans was **not** built; the posterior
   rejection stands as measured for that instrument. Lenition: span-exact acoustic closure
   timing (gem_interval-style) was not attempted (§3.3).
-- DE generation shares (§4) assume Real→codec transport of the threshold; FS0 replay-only
+- DE generation shares (§4): Real→codec transport is now measured for this cell (§6
+  QUOTABLE, this panel); the generated-vs-roundtripped domain gap is not. FS0 replay-only
   generations were not scored (not requested; the calibrated comparison is @500 vs zero-shot).
 - No checkpoint is promoted by this report; §31 promotion gates remain the owner's/coordinator's
   decision using these cells as the contrast leg.
+
+## 6. Codec tier (DE ç|x only) — added 2026-12-17 (follow-up)
+
+Roundtrip input (measured on dgx2): `~/upb-runtime/exp/nc1/CODEC-D1-DE/codec_roundtrip/`
+(`roundtripped.jsonl`, `wav/`, `receipt.json`). Two discrepancies against the task
+statement, recorded: the manifest has **210 rows, not 300** (receipt: input
+`CODEC-D1-DE/panel.jsonl` SHA-256 `b0958b1b…c7e`, rows_in/kept 210/210, 0 skipped,
+device cuda, 24 kHz, foundation `english24l`), and nights-receipt wording aside, all
+210 rows carry a ç token (681 ç / 213 x tokens; 24 speakers, 15/9 per speaker half;
+all 210 filenames ⊆ the R1+R2 real panel). Deployed on dgx2 and byte-identical to this
+checkout: `codec_ceiling.py` SHA-256 `68597509…` and `identity_calib.py` `4a9628a7…`
+(verified by hash before use).
+
+**Settings / deviation.** Exporter settings mirror the §4 generation application
+(pairs `ç:x`, same snapshot/window/feature) with one forced change:
+`--condition codec --role reference` instead of the generation runs'
+`--condition generated --role generated`, because `identity_calib calibrate` admits
+only rows with `condition=="original"` or `role=="reference"`
+(`identity_calib.py:111`) — a literal mirror would calibrate the codec condition on
+zero rows. `apply` accepts any rows, so the single codec export
+(`codec_de_cx.jsonl`: 209/210 files ok, 889/894 tokens read = 0.994 coverage) serves
+both the codec calibration and the cross apply. Codec calibration name/symbols/tokens
+are identical to the real cell (`de_cx`, ç vs x, one-vs-rest), panel = the roundtripped
+manifest (codec_ceiling step-2 contract; speaker halves by the same hash rule).
+
+**Results** (`codec_ceiling.py --compare … --apply-cross …`, JSONs in `calib/`):
+headline verdict **PASS** (exit 0), tier **QUOTABLE**.
+
+| quantity | value | gate |
+|---|---|---|
+| Codec→Codec calib (own threshold −3.717) | validated, AUC 0.9418, BA 0.9291 (fit 420/123, report 257ç/89x) | AUC ≥0.90, BA ≥0.85 ✓ |
+| AUC drop real→codec (headline) | 0.9562 → 0.9418 = 0.0144 | ≤0.05 ✓ |
+| BA delta | −0.0232 | ≥−0.05 ✓ |
+| Cross (real rule on codec audio, pooled): recall | 625/677 = 0.9232 | ≥0.80 ✓ |
+| Cross twin FA | 7/212 = 0.0330 (real FA 0.0375, ΔFA −0.0045) | ≤0.15, Δ≤+0.05 ✓ |
+| Cross coverage | 889/894 = 0.9944 | ≥0.95 ✓ |
+
+Per-symbol (report half, own thresholds): ç judged-positive 0.9421 → 0.9144;
+x 0.0375 → 0.0562. **Sanity computations (own scripts):** (i) cross operating point on
+report-half speakers only, real threshold fixed (`bootstrap_ci.py` with the real
+calibration on codec rows): recall 0.918 [0.874, 0.951], FA 0.056 [0.012, 0.118],
+AUC 0.9418 [0.904, 0.967] — 9 report-half speakers, so treat the CI width accordingly;
+(ii) matched-subset real calibration on the same 210 filenames
+(`calib_de_cx_sub.json`): AUC 0.9452, BA 0.9499, threshold identical to the full-panel
+real threshold (−3.8497) — so the codec-only AUC drop on a matched panel is
+0.9452 → 0.9418 = **0.0034**; most of the headline 0.0144 drop is the panel-subset
+effect (real headline is the full 484-file panel vs the 210-file codec panel), not
+the codec.
+
+**Verdict: QUOTABLE** for DE ç|x on this panel — the real→codec transport of the
+threshold is measured, not assumed, within the limits below. This upgrades the §4
+generation reading: the codec is no longer an unmeasured confound for the ç|x cell
+(the generated-vs-roundtripped-real domain gap remains, per codec_ceiling's own
+limits). ES cells have no codec tier (all rejected on real speech, §3).
+
+**NOT verified (codec section):** (1) transport beyond this panel — 210 files /
+24 speakers, 9 in the report half; the tier is per-panel/per-language; (2) the
+transport assumption in the other direction — QUOTABLE certifies the *real rule on
+codec audio*; generated speech is codec output plus a generation domain gap this
+tier does not measure; (3) pair context-bound allophony (§1.3) is unchanged by the
+codec pass — the cell still measures realised allophones in their conditioning
+contexts; (4) the roundtrip itself (Mimi identity vs the evaluator's loader) is taken
+from the CODEC-D1-DE receipt, smoke-verified there (§22 limits), not re-run here;
+(5) the unverified-exporter provisional status (§1) still applies to the codec rows.
+
+## 7. SEQ decomposition (DE retention regression, Neon #5 Q2 pre-check) — added 2026-12-17
+
+Question: SEQDEES DE500 PER regressed vs DEACQ@500 (mean-utterance PER 0.1207 vs 0.0835,
+Δ +0.0372; pooled 0.1186 vs 0.0790, Δ +0.0397). Where does the delta sit? Neon gate:
+promote temporal/EOS replay only if ≥50% of the regression is truncation/deletions.
+Inputs: SEQDEESR-S11 DE500 generations + both `recognition.json` files (DEACQ-S11E500 and
+SEQDEESR-S11DE500 preserve dirs on dgx), copied to dgx2 scratch (wavs by tar pipe as in §4;
+JSONs byte-size identical after copy). Scorer items carry ref/hyp phone lists, `edits`,
+`hit_max_frames`; the sub/del/ins split is computed (`per_decompose.py`, DP alignment with
+match>sub>del>ins tie preference; computed totals match the scorer `edits` field on
+100/100 items in both systems; ref lists identical across files on all 100 matched items).
+
+**Scorer-alphabet trap (measured, affects component (i)):** the scorer writes ref ç as
+`c` — ref c = 226, x = 70, hyp never emits ç — while the manifest IPA has ç = 226, c = 0
+(verified by re-segmentation at the pin). Component (i) therefore uses TARGET = {c, x} as
+the scorer-alphabet form of ç|x (same ç→c collapse as DONOR_ATLAS §2). A first pass with
+the IPA alphabet {ç, x} misassigned all ç-token subs to "other"; it is superseded by the
+v2 numbers below (totals identical; only the (i)/(ii) split moved).
+
+### 7.1 ç|x cell on SEQ generations (step 1)
+
+Same export/apply settings as §4 (`--condition generated --role generated`, real calibration
+`calib_de_cx.json`, one-vs-rest; 91→89/100 files carry a ç/x token, 296/296 tokens read):
+
+| system | ç judged-positive | x twin share |
+|---|---|---|
+| SEQDEESR s11 DE500 | 218/226 = **0.965** | 6/70 = **0.086** |
+| DEACQ s11 @500 (§4) | 225/226 = 0.996 | 0.071 |
+| DEACQ s23 @500 (§4) | 224/226 = 0.991 | 0.057 |
+| zero-shot W2 (§4) | 71/226 = 0.314 | 0.157 |
+
+The newly acquired contrast is largely retained under SEQ (0.965 vs 0.996; 7 fewer judged
+tokens), far above zero-shot. Scorer-token view agrees in kind: ref-c substitutions
+20-to-other + 2-to-x (SEQ) vs 5 + 1 (DEACQ), ref-x→other 6 vs 3 — a real but small
+degradation (below).
+
+### 7.2 PER decomposition (step 2)
+
+Matched 100 items, ref_len 11,918 both systems. Pooled edit counts
+(SEQ 1,414 vs DEACQ 941, Δ +473):
+
+| component | SEQ | DEACQ | Δ count | Δ mean-PER | share of Δmean | share of Δpooled |
+|---|---|---|---|---|---|---|
+| (i) subs, ref ∈ {c,x} | 28 | 9 | +19 | +0.00141 | **3.8%** | 4.0% |
+| (ii) other subs | 807 | 543 | +264 | +0.02184 | **58.7%** | 55.8% |
+| (iii) deletions | 340 | 241 | +99 | +0.00849 | **22.8%** | 20.9% |
+| (iv) insertions | 239 | 148 | +91 | +0.00544 | **14.6%** | 19.2% |
+
+Within (i): within-pair confusion is negligible (c→x subs 2 vs 1); the increase is
+ref-c→other (20 vs 5) and ref-x→other (6 vs 3). Within (iii): deletions of ref c/x are
+5 vs 3; deletions inside `hit_max_frames` items are 31 (SEQ, 5 cap items) vs 15 (DEACQ,
+3 cap items) — +16 of the +99 pooled deletion increase. Ç/X phones are only
+296/11,918 = 2.5% of ref phones, so even complete loss of the contrast could contribute
+at most ~0.025 pooled PER; the observed cell-level drop (0.996→0.965 judged-positive)
+corresponds to well under the (i) share above.
+
+### 7.3 Verdict (step 3)
+
+**The regression is diffuse and dominated by non-ç/x substitutions (58.7% of Δmean);
+deletions/EOS account for 22.8% — below the Neon ≥50% gate, so promoting temporal/EOS
+replay on the basis of this regression is not justified.** The newly acquired ç|x
+contrast is largely retained under SEQ by both instruments (posterior cell 0.965 vs
+0.996; scorer within-pair subs 2 vs 1). Deletions+insertions combined are 37.4% of
+Δmean — still under the gate.
+
+**NOT verified (SEQ section):** (1) alignment tie ambiguity — at equal edit distance the
+sub/del/ins attribution follows the DP tie preference (match>sub>del>ins); totals are
+exact (verified against the scorer `edits` field) but boundary cases move between
+(i)/(ii)/(iii) by convention; (2) S11 pair only — SEQ S23 and DEACQ S23 recognition
+files were not decomposed; (3) recognition.json files taken as produced on dgx (copied,
+not re-scored); (4) §7.1 generation shares carry the §4 caveats (codec tier now
+QUOTABLE for roundtripped real speech, §6; generated-vs-roundtripped domain gap
+unmeasured); (5) v1 IPA-alphabet decomposition superseded as noted above
+(`per_decompose.py` on the worker scratch retains both output files).
 
 ## Appendix — commands executed
 
@@ -303,6 +449,25 @@ $C $N/make_panels.py gen ~/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl $N/gen
 $C $N/contrast_export.py $N/genpanel_de_<arm>.jsonl $N/gen_de_<arm>.jsonl --pairs "ç:x" --condition generated --role generated --stit-src ~/upb-runtime/stit/8b9631f/src --summary-out $N/gen_de_<arm>.summary.json
 $C ~/upb/experiments/r9/next/identity_calib.py apply $N/apply_de_cx.json $N/calib_de_cx.json "ç,x" s11_500=$N/gen_de_s11_500.jsonl s23_500=$N/gen_de_s23_500.jsonl zs2=$N/gen_de_zs2.jsonl --one-vs-rest
 ```
-Artifacts: `calib/` (calibration, bootstrap, apply, feature-diagnostic JSONs), `summaries/`
-(export/filter/gen-panel summaries), `counts.json`, `counts_r1r2.json`. Full token-level
-extracts remain in the worker scratch dir named above.
+Codec tier (§6; `RT=~/upb-runtime/exp/nc1/CODEC-D1-DE/codec_roundtrip/roundtripped.jsonl`):
+```
+$C $N/count_cells.py $N/codec_panel_counts.json $RT --stit-src ~/upb-runtime/stit/8b9631f/src
+$C $N/contrast_export.py $RT $N/codec_de_cx.jsonl --pairs "ç:x" --condition codec --role reference --model-name de_codec_roundtrip --summary-out $N/codec_de_cx_summary.json --stit-src ~/upb-runtime/stit/8b9631f/src
+$C ~/upb/experiments/r9/next/identity_calib.py calibrate $N/calib_codec_de_cx.json de_cx ç x ç x $RT $N/codec_de_cx.jsonl --one-vs-rest
+$C ~/upb/experiments/r9/next/identity_calib.py apply $N/apply_codec_de_cx.json $N/calib_de_cx.json "ç,x" codec=$N/codec_de_cx.jsonl --one-vs-rest
+$C ~/upb/experiments/prosody/codec_ceiling.py --compare $N/calib_de_cx.json $N/calib_codec_de_cx.json --apply-cross $N/apply_codec_de_cx.json --out $N/codec_compare_de_cx.json
+$C $N/bootstrap_ci.py $N/codec_de_cx.jsonl $RT $N/boot_codec_cross_de_cx.json ç x --cal $N/calib_de_cx.json
+$C ~/upb/experiments/r9/next/identity_calib.py calibrate $N/calib_de_cx_sub.json de_cx_sub ç x ç x $RT $N/real_de_all.jsonl --one-vs-rest
+```
+SEQ decomposition (§7; recognition JSONs and wavs tar/cat-piped dgx→dgx2 scratch):
+```
+ssh dgx 'tar cf - -C ~/upb-runtime/exp/nc1/SEQDEESR-S11DE500-EMA/gen_de500 wav' | ssh dgx2 'tar xf - -C $N/gens_de/seq_s11_500'
+$C $N/make_panels.py gen ~/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl $N/gens_de/seq_s11_500/wav $N/genpanel_de_seq_s11.jsonl
+$C $N/contrast_export.py $N/genpanel_de_seq_s11.jsonl $N/gen_de_seq_s11.jsonl --pairs "ç:x" --condition generated --role generated --model-name de_gen_seq_s11 --summary-out $N/gen_de_seq_s11.summary.json --stit-src ~/upb-runtime/stit/8b9631f/src
+$C ~/upb/experiments/r9/next/identity_calib.py apply $N/apply_seq_de_cx.json $N/calib_de_cx.json "ç,x" seq_s11_500=$N/gen_de_seq_s11.jsonl --one-vs-rest
+$C $N/per_decompose.py $N/seq_decomp/recognition_seq_s11.json $N/seq_decomp/recognition_deacq_s11.json $N/seq_decomp/per_decompose_v2.json
+```
+Artifacts: `calib/` (calibration, bootstrap, apply, codec-compare, feature-diagnostic,
+SEQ-decomposition JSONs),
+`summaries/` (export/filter/gen-panel/codec-panel summaries), `counts.json`,
+`counts_r1r2.json`. Full token-level extracts remain in the worker scratch dir named above.
