@@ -2066,6 +2066,25 @@ Supported iff FR-parent beats DE-parent by ≥0.015 PT PER @100 (CI<0)
 OR S* cut ≥40%, without PV caps >4. Falsified if FR≈DE within ±0.005
 at 100 and 500 (generic warmup only).
 
+## 43. D1-SCREEN: EOS-head refit on UPB-native B3@500 (PREREGISTERED 2026-12-17; inference-only + derived checkpoint)
+
+Historical D1 (Mixed21, Nov 2026; `reviews/20261217_eosrepair/`): refit
+only the linear EOS head by logistic regression on the checkpoint's own
+free-running CFG-combined states (L2 1e-3 to original head, conservative
+audio-derived labels, bias shift calibrated on a separate split) →
+caps .196/.149→0 with zero acoustic-weight changes. Tools ported
+2026-12-11 but never run on UPB-native. Screen here:
+1. Head-silenced dumps of B3@500 (EMA) on PV panel, seeds 11+29.
+2. Content-end labelling (eos_label_dump, ctc_prefix) + fit
+   (eos_fit_adapter, D1 tool unchanged, L2 1e-3 fixed a priori) with
+   speaker-split fit/replay/confirm; offline replay screen first.
+3. Derived checkpoint (head swap only, equality proof) → free-running
+   PV500 gen. Gates: calibrated caps ≤4 (B3@500 = 10), macro Δ vs B3
+   within ±0.015 (head-only ⇒ PER guard), FR500 spot PER unchanged ±0.01.
+Falsifier: offline replay does not cut caps ≥50% at ≤2% early-stop on
+replay split ⇒ D1 does not transfer to UPB-native regime. A refitted
+checkpoint is never a training parent (playbook rule).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
