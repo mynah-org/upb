@@ -1,0 +1,209 @@
+CONFIRMED: END OF INPUT marker received; 6 files read (FILE 1 NIMR H3–H5, FILE 2 BP Dir. 4/6/7, FILE 3 FNX H4 critique, FILE 4 ARCH PROPOSALS_INDEX, FILE 5 night-2 RECEIPT, FILE 6 weight-delta cosines).
+
+---
+
+### Evidence Hygiene & Audit Note (Before Q1–Q5)
+- **[MEASURED] facts anchored in FILE 5 & FILE 6**:
+  - **Dose cross (§33)**: `FR R3` (722 rows / 3.0 h / 72 spk, ~15.0 s/row): PV500 caps `10/13`, PER `0.105`; `FR R1` (238 rows / 0.97 h / 24 spk, ~14.7 s/row): PV500 caps `4/3`, PER `0.132/0.140`; `DE R1` (241 rows / 1.0 h / 24 spk): PV500 caps `1/0`, PER `0.079/0.082`; `DE R2` (484 rows / 2.0 h / 48 spk): PV500 caps `1/1`, PER `0.077/0.075`.
+  - **SEQ-DEES (§34, s11)**: `W2→DE@500→ES@500`: ES PER `0.093` (direct-ES `0.087`; vs ZS2 `-0.043` CI `<0`), DE retention `ΔPER = +0.0372` CI `[+0.027, +0.048]` (past `+0.03` falsifier; abs `0.121` vs ZS `0.226`), PV macro `+0.0169`, PV caps `7`.
+  - **Weight-delta geometry (FILE 6, EMA vs W2)**: `|dDE| = 4.978`, `|dESstep| = 4.706`, `cos(dDE, dESstep) = +0.0555` (`proj = +0.0525`; angle `86.8°`; parallel energy `0.31%`, **perpendicular norm `|dESstep_⊥| = 4.699`, `99.69%` of step energy**). Bands `bb_L0–5 +0.052`, `L6–11 +0.091`, `L12–17 +0.093`, `L18–23 +0.102`, `encoder_cpe +0.024`, `flow_net -0.019`, `eos_head +0.252`. `DE_vs_FR = +0.1411`, `ESstep_vs_FR = +0.1055`.
+  - **Graft locus (prompt context)**: Caps and FR acquisition both reside in `L0–17` (early graft rescues caps, degrades FR `+0.20`; late graft neither).
+  - **T3 fragment donor (§35)**: 704 rows sliced from R3 (~5.0 s/row, ~0.98 h unique, ~1/3 s/step): PV500 caps `3/2`, FR-frag caps `0/98` both seeds (vs B3 `8/98`, W2 `1/98`), full-FR PER `+0.040/+0.037` vs B3; verdict **[INCONCLUSIVE]** due to donor-seconds confound.
+  - **Tamil floor**: Real floor PER `0.479 > 0.40` (`INVALID_EVALUATOR`, coverage `1.000`, `0` retroflex phones emitted).
+  - **Receipt sync discrepancy (flag)**: Prompt Context (5) states `DE c-x cell QUOTABLE incl codec tier`, whereas FILE 5 (`RECEIPT.md`) states `CODEC tier not done` / `codec tier pending` (Real→Real AUC `0.956`, recall `0.942`, FA `0.038`; applied `ç 0.996/0.991` vs `0.314` ZS). Reconcile receipt before citing codec tier as verified.
+- **[HYPOTHESIS] to keep sharply separated from [MEASURED]**:
+  - Positive EMA weight-delta cosine (`+0.0555`) does **not** prove positive instantaneous gradient cosine (`cos(g_DE, g_ES)`). Shared AdamW weight decay (`-λθ`), shared W2→replay domain shift, and adaptive `1/√v` rescaling all inject positive common-mode cosine (supported by `DE_vs_FR = +0.1411` and `ESstep_vs_FR = +0.1055` being `2–2.5×` larger than `DE_vs_ESstep = +0.0555`, because `W2→DE` already traversed part of the common W2→finetune shift).
+  - Conversely, even a strictly orthogonal `90°` update of norm `4.706` induces second-order forgetting `ΔL_DE ≈ ½ dES^T H_DE dES > 0` whenever `ΔW_ES` lands in DE's high-variance activation subspace in `L0–17`.
+
+---
+
+### Q1 — Re-evaluation of ARCH-01 (H4), ARCH-02 (PCGrad), ARCH-03 (Null-Space), ARCH-26 (O-LoRA)
+
+#### 1. ARCH-01: H4 Alignment-Gated Capability Packs (`L12–20`, rank 4/8, AEAM soft gate) → **KEEP DEAD**
+- **Against new evidence**:
+  1. **Wrong locus [MEASURED]**: Graft evidence places both acquisition and caps in `L0–17` (late graft does nothing). `L12–20` misses `L0–11` (causal core) while allocating half its budget to `L18–20` (non-causal for acquisition/caps).
+  2. **Bit-exact claim false under soft gate [MEASURED/structural, FILE 3]**: Softmax AEAM attention `α_t(j) > 0` everywhere, so `g_c(t) > 0` on every frame; preservation is never strictly zero.
+  3. **Hard gate (`argmax` token) vs compositionality mission**:
+     - **Language-token hard gate**: Literally per-language modules by the back door — directly violates UPB's zero-per-language-module objective.
+     - **Capability/symbol-token hard gate**: Still incompatible with UPB's mission and speech physics: (a) violates "no additional inference-time modules"; (b) breaks **coarticulation** — a consonant/vowel cue spans neighboring 80 ms frames (formant transitions, duration), so hard `0/1` frame switching creates boundary discontinuities and misses acoustic cues whenever AEAM shifts by 1 frame; (c) breaks **unseen multi-capability composition** — linearly summing two separately trained gated adapters (`ΔW_1 h + ΔW_2 h`) when two capabilities co-occur on a novel segment is uncalibrated and fragile (FILE 3, `FNX:156–158`).
+  - *Only salvageable piece*: H4's **training-only** contrast-localized supervision (upweighting contrast-bearing items/frames), which requires zero runtime adapters/gates and belongs in Q2(a)/(b).
+- **Cheapest discriminating experiment & falsifier (only if locus question is revisited; do not build gating)**:
+  - Ungated rank-8 LoRA restricted strictly to `L12–20` on `W2→DE@500` (1 seed, ~1.2 GPU-h) vs full-backbone `DE R1` (`PER 0.079`, `ç 0.996`).
+  - **Falsifier**: Fails if `L12–20` LoRA yields `DE PER > 0.110` or `ç < 0.90` (losing `>50%` of `L0–17` gain), definitively falsifying the `L12–20` locus independent of gating.
+
+#### 2. ARCH-02: PCGrad Phase A / Phase B → **MODIFY Phase A (run narrow diagnostic — Q4); KEEP Phase B DEAD (gated on Phase A)**
+- **Against new evidence**:
+  - Weight-delta cosine is `+0.0555` (`+0.052..+0.102` across `L0–23`), and `99.69%` of `dESstep`'s energy is **orthogonal** (`|dESstep_⊥| = 4.699`), not anti-parallel.
+  - Because weight-delta cosine can mask local micro-batch gradient conflict (`[HYPOTHESIS]`), Phase A is still worth `0.3 GPU-h`. However, vanilla Phase B PCGrad only triggers when `⟨g_1, g_2⟩ < 0`; it does **nothing** against orthogonal curvature drift (`½ dES^T H_DE dES`).
+- **Cheapest discriminating experiment & falsifier**:
+  - Run upgraded **Phase A at `θ_DE@500`** (0.3 GPU-h, zero weight updates; details in Q4).
+  - **Falsifier for Phase B**: If weight-decay-free per-layer `cos(g_DE, g_ES) > -0.05` across `L0–17` (and `<25%` of micro-batches have `cos < -0.10`), **keep PCGrad Phase B permanently dead**.
+
+#### 3. ARCH-03: Null-Space Projection → **MODIFY & REVIVE (Track C candidate, behind Q2 replay/distillation)**
+- **Against new evidence**:
+  - Best mechanistic match to the measured geometry: forgetting under a `+0.0555` / `86.8°` update (`|dESstep_⊥| = 4.699`) is driven by **function-space perturbation** `Δh_DE^{(l)} = ΔW_ES^{(l)} h_DE^{(l)}` in `L0–17`.
+  - **Required modification**: Hard null-space projection (zeroing all directions in `span(H_DE)` at `99%` variance) will starve ES of capacity because DE and ES share most low-frequency speech activations (`[HYPOTHESIS]`). Replace hard projection with **soft activation-covariance preconditioning (OWM / K-FAC-like ridge damping)** applied **only to `L0–17` linear layers**:
+    $$\tilde{g}_{\text{ES}}^{(l)} = \left(I + \lambda\, C_{\text{DE}}^{(l)}\right)^{-1} g_{\text{ES}}^{(l)}, \qquad C_{\text{DE}}^{(l)} = \mathbb{E}[h_{\text{DE}}^{(l)} h_{\text{DE}}^{(l)\top}]$$
+    This smoothly attenuates updates along high-variance DE activation axes regardless of gradient cosine sign, folds into **one single shared checkpoint**, and adds **zero inference cost/modules**.
+- **Cheapest discriminating experiment & falsifier**:
+  - **0.15 GPU-h pre-check**: On existing `θ_DE@500` and `θ_DEES@500`, measure per-layer `||h_DE^{(l)}(θ_DEES) - h_DE^{(l)}(θ_DE)||_2 / ||h_DE^{(l)}(θ_DE)||_2` and its correlation with item-level DE PER regression.
+  - **1.5 GPU-h causal test** (1 seed, 500 steps on `W2→DE→ES`, only if Q2(b) replay fails): Apply `(I + λ C_DE)^{-1}` in `L0–17` vs matched SEQ control.
+  - **Falsifier**: Fails if (i) `L0–17` activation drift does not track DE item regression, OR (ii) soft projection fails to cut DE `ΔPER` by `≥50%` (from `+0.0372` to `≤ +0.0185`) while keeping `ES PER ≤ 0.095`.
+
+#### 4. ARCH-26: O-LoRA Folded Updates (`A_new^T A_prev = 0`) → **KEEP DEAD (deprioritized)**
+- **Against new evidence**:
+  - Weight-space updates are **already `86.8°` apart** (`cos = +0.0555`); forcing `90.0°` removes only `0.31%` of update energy.
+  - Critically, weight-row orthogonality `A_ES^T A_DE = 0` for rank `r ∈ {8, 16}` inside `d = 1024` does **not** enforce `ΔW_ES h_DE = 0` (`r/d < 2%` of activation space). Any retention gain from folded O-LoRA is confounded with **low-rank capacity/norm throttling** (`|ΔW| << 4.706`), which risks throttling ES acquisition.
+- **Cheapest discriminating experiment & falsifier (if ever tested, ~2.5 GPU-h for 2 arms, 1 seed)**:
+  - Matched folded `LoRA(L0–17, r=16)` with `λ_orth > 0` vs `λ_orth = 0` (exact same rank and step norm) on `W2→DE→ES`.
+  - **Falsifier**: If `λ_orth > 0` does not beat `λ_orth = 0` by `≥ 0.008` DE PER at matched `ES PER ≤ 0.095`, the orthogonal-subspace mechanism is falsified (any effect was mere low-rank norm shrinkage).
+
+**VERDICT: Keep ARCH-01 (H4 gated packs, soft or hard) and ARCH-26 (O-LoRA) dead; run ARCH-02 Phase A as a 0.3 GPU-h gate (keep Phase B dead unless cos < -0.10); revive ARCH-03 only in modified soft activation-preconditioning form in L0–17 if replay/distillation fail.**
+
+---
+
+### Q2 — Sequential Preservation Arms Ranked by Information / Cost
+
+#### Mandatory 0.0 GPU-h Pre-Check (Before Launching Any Arm)
+1. **Verify §34 replay manifest**: Confirm exact DE row share in `SEQ-DEES` s11 (was DE `0%` in replay, or diluted inside PV?). All arms below hold **total steps = 500**, **parent = frozen `θ_DE@500` (s11)**, **ES donor manifest = exact §34 ES manifest**, **ES batch share `p_ES` = exact §34 share**, and **total replay share `p_rep = 1 - p_ES`** strictly matched to control. (If §34 had `0%` DE in replay, include a uniform-DE-share readout inside Rank 1 or note that Rank 1 reallocates `30%` of `p_rep` to DE while keeping `70%` of `p_rep` on PV.)
+2. **Decompose `DE ΔPER = +0.0372` on existing §34 outputs**: Split into (i) `ç/x` recall/FA drop, (ii) non-`ç/x` substitutions, (iii) deletions/EOS truncations. *Trigger*: Only promote `(c)` Temporal/EOS replay above Rank 5 if `≥50%` of `+0.0372` comes from truncation/cap deletions.
+
+#### Common Acceptance Gates (All Arms, vs `θ_DE@500` & §34 Control)
+- **DE retention**: `ΔPER ≤ +0.015` (95% CI upper `≤ +0.020`; control was `+0.0372` `[+0.027, +0.048]`).
+- **DE `ç|x` cell**: `ç` recall `≥ 0.95` (drop `≤ 0.046` from `0.996`), twin `x` FA `≤ 0.05` (once codec-tier receipt is synced).
+- **ES acquisition**: `ES PER ≤ 0.095` (within `+0.008` of direct-ES `0.087`; vs ZS2 `Δ < -0.035`, CI `< 0`).
+- **PV safety**: `PV macro ΔPER ≤ +0.015` (CI upper `≤ +0.020`; control `+0.0169`) AND `PV500 caps ≤ 3` (control `7`).
+- **Two-stage budget**: Screen 1 seed (`s11`) first; confirm winning arm on `s23` (`+1.5 GPU-h`) before promotion.
+
+#### Ranking by Information / Cost
+
+| Rank | Arm | Exact Definition (Donor, Replay Shares, Steps, Objective) | Why This Rank (Info/Cost) | GPU-h (s11 screen) | Falsifier |
+|---|---|---|---|---|---|
+| **1 (RUN FIRST)** | **(b) Phonetic-capability replay** | Parent `θ_DE@500` s11, `500 steps`, plain flow-matching (`acquire3.py`, zero new loss). Fixed `p_ES` (=§34). Split `p_rep`: `70%` PV anchors + `30%` **DE capability-enriched train pool** (`50%` DE train rows containing newly acquired `ç`/`x` + top-quartile W2→DE training-improvement phones; `50%` speaker-stratified general DE R1/R2 train rows; **0 eval rows**). | **Highest info/cost + Track S compliant**: Tests whether plain LSD with causal, 1-pass, zero-leakage cumulative DE capability replay solves SEQ without adding any new loss/module. Zero code risk; directly answers whether Track S needs an objective change at all. | **~1.4 GPU-h** (+1.4 s23 if pass) | Fails if DE `ΔPER > +0.020` OR `ç < 0.95` OR PV macro `> +0.018` / caps `> 4`. |
+| **2** | **(f) Selective distillation of `θ_DE@500`** | Exact same manifests, shares (`p_ES`, `70%` PV / `30%` DE cap-pool), and `500 steps` as Rank 1, **replacing raw DE LSD** with parent-anchor distillation on DE prompts: `L_DE = ||v_θ(x_t,t) - v_{DE}(x_t,t)||_2^2 + 0.1·||h_θ^{(17)} - h_{DE}^{(17)}||_2^2 + λ_eos·KL(eos_θ || eos_{DE})` (`θ_DE` frozen; `L_ES` and `L_PV` unchanged). | **Directly targets ARCH-24 & curvature drift**: Unlike raw LSD on replay (which can itself drift the basin — ARCH-24), parent distillation has **exact zero gradient at `θ = θ_DE`** and directly minimizes `½ Δh^T H_DE Δh` in `L0–17`. Matched 1-to-1 against Rank 1 isolates *objective* vs *data*. 1-pass deployable, zero inference cost. | **~1.8 GPU-h** (frozen teacher on `30%·p_rep` slice only) | Fails if it does not beat Rank 1 by `≥ 0.008` DE PER (or still exceeds `+0.015`) at `ES PER ≤ 0.095`. |
+| **3** | **(a) Contrastive + regression-guided replay** | Same `p_ES` and `500 steps`; `p_rep` = `70%` PV + `30%` DE **strictly train-only** hard-regression set: `50%` DE train rows with highest `ΔL_train = L(θ_DEES) - L(θ_DE)` + `50%` DE `ç`/`x` minimal-context train rows (zero dev/eval items!). | **Useful diagnostic upper bound, but 2-pass oracle**: Requires already having run `θ_DEES` to identify worst items (not a 1-pass recipe for L3/L4) and risks subtle overfitting to s11 trajectory. Run only if Rank 1 fails and you need to separate *which DE rows* from *how DE is supervised* (Rank 2). | **~1.5 GPU-h** (+0.1 train-loss scoring) | Fails if DE `ΔPER` improves by `< 0.006` over Rank 1 (proving item selection is not the bottleneck). |
+| **4** | **(d) Modified gradient surgery (ARCH-03 soft activation preconditioning; NOT PCGrad)** | Same manifests/steps as §34 control (or Rank 1); apply `(I + λ C_DE)^{-1}` (`λ` tuned on 10-step stability check) to ES gradients in `L0–17` linear projections, using `C_DE` precomputed from DE train activations at `θ_DE@500`. *(Run vanilla PCGrad ONLY if Q4 shows `cos < -0.10` in `≥4` blocks of `L0–17`.)* | **Higher engineering/stability risk**, new optimizer hook, requires validation & independent code review before results are authoritative. Scientifically sound fallback if both Rank 1 and Rank 2 fail to clear `ΔPER ≤ +0.015`. | **~2.0 GPU-h** (incl. `C_DE` extraction + 6-step smoke) | Fails if DE `ΔPER > +0.0185` or `ES PER > 0.098`. |
+| **5** | **(c) Temporal / EOS replay** | Same `p_ES`, `500 steps`; `p_rep` enriched with short/long-boundary DE+PV utterances and `2×` `L_EOS` weight on replay items. | **Targets wrong symptom unless CPU decomposition surprises**: §34's primary failure is segmental DE PER (`+0.0372`), while `eos_head` norm is tiny (FILE 6). Promote to Rank 2 **only** if the 0-GPU decomposition shows `≥50%` of `+0.0372` is truncation/EOS deletions. | **~1.4 GPU-h** | Fails if segmental substitution PER drops `< 0.005` even if PV caps drop to `≤ 3`. |
+| **6** | **(e) O-LoRA folded updates** | Folded rank-16 LoRA on `L0–17` with `λ_orth ||A_ES^T A_DE||_F^2` (plus mandatory `λ_orth = 0` matched-rank control). | **Weakest mechanistic fit**: `dDE` and `dESstep` are already `86.8°` apart; weight-row orthogonality does not zero `ΔW_ES h_DE`; requires 2 arms (~2.5 GPU-h) to separate orthogonality from rank bottleneck. | **~2.5 GPU-h** (2 arms req.) | Fails if `λ_orth > 0` beats `λ_orth = 0` by `< 0.008` DE PER at matched ES PER. |
+
+**Which ONE runs first**: **Rank 1 — (b) Phonetic-capability replay (~1.4 GPU-h, s11)** immediately after the 0.0 GPU-h CPU decomposition of §34's `+0.0372` (and §34 replay-manifest verification). If it passes all 4 gates, confirm on `s23` (~1.4 GPU-h) and keep Track S free of extra losses; if DE `ΔPER` stays `> +0.015`, run **Rank 2 — (f) Selective distillation (~1.8 GPU-h)** on the exact same manifest next.
+
+**VERDICT: Run (b) phonetic-capability replay first (~1.4 GPU-h, zero new loss, Track S compliant), followed strictly if DE ΔPER > +0.015 by (f) selective distillation of θ_DE@500 (~1.8 GPU-h) on the identical manifest.**
+
+---
+
+### Q3 — T3 Matched-Seconds Controls & FR72 / DE3H Attribution Logic
+
+#### Key Quantitative Observation (`[MEASURED]` + `[HYPOTHESIS]`)
+Compare the three existing French runs side by side:
+- `FR R3 (B3)`: `722 rows / 3.0 h / 72 spk` (~15.0 s/row) → PV caps `10/13`, full-FR PER `0.105`, FR-frag caps `8/98`.
+- `FR R1`: `238 rows / 0.97 h / 24 spk` (~14.7 s/row) → PV caps `4/3`, full-FR PER `0.132/0.140` (`+0.027/+0.035` vs B3), FR-frag caps **UNMEASURED**.
+- `T3 frag`: `704 rows / ~0.98 h / ~72 spk` (~5.0 s/row, ~1/3 s/step) → PV caps `3/2`, full-FR PER `+0.040/+0.037` vs B3, FR-frag caps `0/98`.
+
+Notice that **T3's PV caps (`3/2`) and full-FR PER penalty (`+0.037..+0.040`) are almost numerically identical to `FR R1` (`4/3`, `+0.027..+0.035`)**! T3 simultaneously cut (1) utterance length (`15s → 5s`), (2) donor-seconds per step (`~1/3×`), (3) FR-to-replay frame ratio (`~1/3×`), and (4) unique donor hours (`3.0 h → ~1.0 h`), while keeping row count (`704 ≈ 722`) and speaker count (`~72`) near R3.
+
+#### Step 0 — Zero-Train Pre-Checks (~0.1 GPU-h + CPU)
+1. **Score existing `FR R1@500` (s11, s23) on the `FR-frag` 98-item panel** (0.1 GPU-h): If `FR R1` already drops FR-frag caps from `8/98` to `≤ 2/98`, then low donor-hours/dose already explains FR-frag caps too.
+2. **CPU manifest audit of `T3` vs `R3` and `R1`** (0.0 GPU-h): Record exact `mean_dur_s`, `total_h`, `n_spk`, `FR_frame_share_per_step`, **`% nasal-vowel-final` rows** (did trough-cutting change the 16% rate?), and STIT audio/EOS QC on FR speakers #25–72 vs #1–24.
+
+#### Complementary Control Arms (Declared Together; 1 seed `s11` screen each, ~1.4 GPU-h/arm; confirm discriminating winner on `s23`)
+1. **Arm `T3-C1` (Full-Utterance Matched Donor-Seconds/Step — `R3-1/3sec`)**:
+   - **Exact setup**: Use **exact `FR R3` full-utterance manifest** (`722 rows, 3.0 h, 72 spk`), `500 steps`, exact B3 replay rows/step, **reduce FR donor exposure to `1/3` seconds/step** (exact match to T3's cumulative FR donor-seconds ±3%, via `1/3` FR rows per step or `p=1/3` FR-step sampling while keeping replay every step).
+   - **Isolates**: **Fragment structure** vs **donor-seconds/step & FR frame-share** (holding pool = R3, speakers = 72, unique hours = 3h constant).
+2. **Arm `T3-C2` (Fragment Donor Matched to B3 Donor-Seconds/Step — `T3-3x`)**:
+   - **Exact setup**: Use **exact `T3` fragment manifest** (`704 rows, ~5.0 s/row, ~1.0 h, ~72 spk`), `500 steps`, exact B3 replay rows/step, **increase FR fragment rows per step by `3×`** (via `3×` fragment packing or 3 FR micro-batches per 1 replay batch, per-frame normalized) so FR donor-seconds/step and FR-to-replay frame ratio match **B3 1:1**.
+   - **Isolates**: Converse test — can fragments achieve B3's `0.105` full-FR PER *without* B3's `10/13` caps when FR frame exposure matches B3?
+
+#### Joint `T3-C1` + `T3-C2` Decision Matrix
+| `T3-C1` (`R3-1/3sec`) | `T3-C2` (`T3-3x`) | Mechanistic Conclusion |
+|---|---|---|
+| PV caps `≤ 4`, frag `≤ 2/98`, PER `~0.14` | PV caps `≥ 8`, frag `≥ 5/98`, PER `~0.105` | **DONOR-SECONDS CONFOUND PROVEN** (fragment structure falsified; T3 merely under-exposed FR by 3×). |
+| PV caps `≥ 7` OR frag `≥ 5/98` | PV caps `≤ 4`, frag `≤ 2/98`, PER `≤ 0.115` | **FRAGMENT STRUCTURE PROVEN** (fragments prevent caps *and* preserve full-FR acquisition at matched exposure → adopt for Track S). |
+| PV caps `≥ 7` | PV caps `≤ 4`, PER STILL `≥ 0.130` | Fragments block caps **at an intrinsic full-utterance PER cost** (boundary/unique-hours ceiling) — not a free win. |
+
+#### `FR72` (`FR, 1h, 72 spk`) + `DE3H` (`DE, 3h, 72 spk`) 2×2×2 Attribution Logic
+Together with existing `FR R1 (1h/24spk: 4/3)`, `FR R3 (3h/72spk: 10/13)`, `DE R1 (1h/24spk: 1/0)`, `DE R2 (2h/48spk: 1/1)`:
+
+| `FR72` (1h, 72spk) PV caps | `DE3H` (3h, 72spk) PV caps | What Is Proven | Immediate Next Discriminator |
+|---|---|---|---|
+| **LOW (`≤ 4`)** (matches `FR R1 4/3`) | **LOW (`≤ 2`)** (matches `DE R1/R2 1/1`) | **FR content × unique hours (3h)** — neither speaker count (`24→72`) nor a universal `3h` cliff drives caps. | **Nasal-final ablation (~1.4 GPU-h)**: `FR R3` (`3h/72spk`) filtered to `0%` nasal-final vs matched `16%` nasal-final (same hours/spk/dur). If `0%` nasal-final drops caps `10–13 → ≤ 3`, **nasal-final load is causally proven**; if caps stay `≥ 8`, test phone-rate (`10.0` vs `12.8` ph/s) or FR reader prosody. |
+| **HIGH (`≥ 8`)** (approaches `FR R3 10/13`) | **LOW (`≤ 2`)** | **FR speaker diversity OR toxic subset in FR speakers #25–72** (hours `1→3h` not needed). | Inspect STIT QC on FR spk #25–72 vs #1–24; resample `FR R1-alt` (24 spk drawn from #25–72, 1h). |
+| **LOW (`≤ 4`)** | **HIGH (`≥ 7`)** (breaks away from `DE R2 1/1`) | **Universal `3h` unique-hours nonlinear cliff** (language content NOT the cause). | Cap Track S unique donor hours per continuation at `≤ 2h` (or test staged `1h → 1h` continuations). |
+| **HIGH (`≥ 8`)** | **HIGH (`≥ 7`)** | **Universal speaker-count (`72 spk`) effect** across languages. | Cap unique speakers per continuation at `≤ 24–48` or test speaker-balanced sampling. |
+| Intermediate (`5–7` or `3–5`) | Intermediate | Additive hours + speakers + language interaction. | Combine nasal-final ablation with `T3-C1/C2` frame-exposure curve. |
+
+**VERDICT: Run 0.1 GPU-h FR-R1-on-frag eval immediately, then complementary pair T3-C1 (R3 at 1/3 s/step) + T3-C2 (T3 at 3× rows/step) (~2.8 GPU-h total); use FR72 × DE3H to lock in content-vs-hours-vs-speakers before launching any nasal-final ablation.**
+
+---
+
+### Q4 — Is ARCH-02 Phase A (Per-Layer Gradient Cosine Audit) Worth Its GPU Now?
+
+**Yes — ~0.30 GPU-h (0.13% of remaining ~235 GPU-h) is high-value right now**, *specifically because* FILE 6's weight-delta cosine (`+0.0555`) is **not** a valid substitute for instantaneous gradient cosine at the sequential branch point `θ_DE@500` (weight decay + W2→replay common shift + Adam scaling can mask genuine local gradient opposition of `-0.15..-0.30` in `L0–17`). To maximize value, bundle **activation subspace overlap and drift** into the exact same 0.30 GPU-h pass.
+
+#### Exact Protocol (~0.30 GPU-h, Zero Weight Updates)
+- **Checkpoints**: Primary `θ_DE@500` (s11, exact sequential branch point); secondary `θ_W2` (to quantify common-mode shift); plus forward-only pass on existing `θ_DEES@500` (s11) to measure actual layer-wise activation drift `||Δh_DE^{(l)}||`.
+- **6 Batches** (`N = 64` utterances each, fixed seed, eval/no-dropout mode, **zero weight decay**):
+  1. `DE_all` (general DE held-in/dev)
+  2. `DE_cx` (loss masked strictly to `ç`/`x` frames — isolates newly acquired contrast)
+  3. `ES_all` (general ES donor batch)
+  4. `ES_r` (loss masked to ES `r`/`ɾ` frames)
+  5. `PV_replay` (exact PV anchor batch — used both directly and for **common-mode-removed** cosines `g̃ = g - proj_{g_PV}(g)`)
+  6. `FR_R3_nasal` vs `FR_R3_nonnasal` (bonus 0.05 GPU-h: tests whether FR nasal-final utterances conflict with `PV_replay` on `L0–17` or `out_eos`)
+- **27 Parameter Groups**: Every transformer block `bb_L0..bb_L23` (separately `attn` and `mlp` if desired), `encoder_cpe`, `flow_net`, `out_eos`; plus band summaries (`L0–5`, `L6–11`, `L12–17`, `L18–23`) matching FILE 6.
+- **Metrics recorded per layer `l`**:
+  1. `6×6` raw gradient cosine matrix `C^{(l)}_{ab}` AND `g_PV`-projected-out cosine matrix `C̃^{(l)}_{ab}` (and distribution of step-wise mini-batch cosines across 16 micro-batches).
+  2. First-order forgetting proxy `⟨g_DE^{(l)}, dESstep^{(l)}⟩` (signed!).
+  3. Activation-subspace overlap `ρ_act^{(l)} = Tr(U_DE^{(l)T} C_ES^{(l)} U_DE^{(l)}) / Tr(C_ES^{(l)})` (top-`k` capturing `90%` of `C_DE`) AND actual drift `||h_DE^{(l)}(θ_DEES) - h_DE^{(l)}(θ_DE)||_2 / ||h_DE^{(l)}(θ_DE)||_2`.
+
+#### Concrete Decision Changes by Outcome
+1. **`cos(g_DE_all, g_ES_all) < -0.10` or `cos(g_DE_cx, g_ES_all) < -0.15` in `≥4` blocks of `L0–17`** (or `≥30%` of micro-batches `< -0.10`):
+   - **Change**: Proves FILE 6's `+0.0555` was masked by common drift → **promote targeted `L0–17` asymmetric PCGrad** into Q2 Rank 4 (ahead of OWM/ARCH-03).
+2. **`-0.05 ≤ cos ≤ +0.20` across `L0–17` (both raw and `g_PV`-removed), WITH `ρ_act > 0.70` and peak `||Δh_DE||` in `L0–17`**:
+   - **Change**: **Permanently close ARCH-02 Phase B (PCGrad)**; confirms interference is second-order function-space/subspace drift → directs all effort to **Q2(b) replay → Q2(f) distillation → ARCH-03 soft `(I + λ C_DE)^{-1}`** focused strictly on the top-drift blocks of `L0–17`.
+3. **Drift / conflict sharply localized to a narrow sub-band (e.g., only `L0–5` or `L12–17` accounts for `>70%` of `||Δh_DE||` or `⟨g_DE, dESstep⟩`)**:
+   - **Change**: Restrict Q2(f) hidden-state distillation (`h^{(l)}`) and/or ARCH-03 preconditioning (or differential LR) to that exact sub-band instead of all 18 layers.
+4. **`FR_R3_nasal` vs `PV_replay` shows negative cosine or high norm spike specifically in `out_eos` or `L0–11` (absent in `FR_R3_nonnasal`)**:
+   - **Change**: Directly corroborates Q3's nasal-final caps hypothesis before spending GPU on full `FR` filtering runs.
+
+**VERDICT: YES — run the upgraded 0.30 GPU-h Phase A audit at θ_DE@500 (zero weight decay, g_PV-removed cosines + activation overlap/drift bundled) immediately; it cleanly closes or opens PCGrad vs activation-subspace methods at 0.13% of budget.**
+
+---
+
+### Q5 — Next Language (PT vs Others), Anchor-Set Selection Test, and Tamil Alternative Eval
+
+#### 1. Next Language: **PT (Portuguese) First** (at `R1 = 1h / 24 spk`, ~1.4 GPU-h)
+- **Why PT dominates alternatives right now**:
+  1. **Validated floor [MEASURED/prompt]**: Unlike Tamil (`0.479 > 0.40`), PT has a quotable PER floor, so every GPU-hour produces authoritative evidence.
+  2. **High-leverage cross-check for FR caps**: PT possesses phonemic **nasal vowels** (the leading content hypothesis for FR's `16%` nasal-final caps) in an *independent* corpus, reader pool, and speech-rate regime. Running `PT R1 (1h, 24 spk)` directly tests whether nasal vowels drive caps across languages (`PV caps ≥ 4` like `FR R1 4/3`) or stay clean (`≤ 1` like `DE R1 1/0`) — and immediately after STIT QC (recording PT's `% nasal-final`, phones/s, durations, loudness/clipping, and MIT-candidate IPA frontend provenance).
+  3. **Bridges Track S and Track C**: Shares nasal vowels with FR and Romance stops/rhotics with ES, making PT the ideal target for the anchor-transfer test below.
+- **After PT (for typological breadth)**: Select the next floor-valid non-W2 language from the registry that introduces a **genuinely distinct, probe-calibratable phonetic axis** (e.g., vowel length, palatalization, tone, or non-pulmonic contrast — only after its real+codec evaluator passes floor `<0.40`).
+
+#### 2. Does Anchor-Set Selection Measurably Reduce Later Acquisition Cost? — Cheapest Test
+Use **PT (`R1`, 1h, 24 spk)** as the held-out target and existing checkpoints as varied anchor parents:
+- **Stage 0 — Zero-Training Atlas/Transfer Screen (~0.15 GPU-h)**:
+  - Evaluate **zero-shot PT PER** and **PT nasal-vowel probe recall/FA** from 4 *existing* matched-dose (`1h`, 500-step) checkpoints: `θ_W2`, `θ_W2→FR_R1@500` (nasal-vowel anchor — use **R1**, NOT R3, to match dose and avoid R3's `10/13` caps!), `θ_W2→ES@500` (Romance anchor), and `θ_W2→DE_R1@500` (step-matched, non-nasal/non-Romance control).
+  - **Readout**: If `FR_R1` (or `ES`) lowers zero-shot PT PER by `≥ 0.020` (CI `< 0`) relative to `DE_R1` (and boosts PT nasal recall), you already have zero-shot evidence of feature-specific anchor transfer.
+- **Stage 1 — Causal Steps-to-Criterion Test (~4.2 GPU-h = 3 arms × 1.4 GPU-h, s11, dense checkpoints at steps `{50, 100, 200, 350, 500}`)**:
+  - Train `PT R1 (1h)` with identical recipe/manifest/seed from 3 parents:
+    1. `W2 → PT` (baseline)
+    2. `(W2→FR_R1@500) → PT` (**feature-matched nasal anchor**, 1h-matched)
+    3. `(W2→DE_R1@500) → PT` (**step-matched, feature-mismatched anchor control** — eliminates generic fine-tuning warmup confound!)
+  - **Primary metrics**: Steps `S*` to reach `80%` of `W2→PT@500` PER gain, AND `PT PER @100 steps`, AND `PT nasal-vowel contrast recall/FA @100 steps`.
+  - **Falsifier**: Anchor-coverage speedup is **SUPPORTED** only if `(W2→FR_R1)→PT` beats `(W2→DE_R1)→PT` by `≥ 0.015` PT PER at step 100 (CI `< 0`) OR cuts `S*` by `≥ 40%` (`≤ 300` vs `500` steps) without exceeding PV cap gate (`≤ 4`). **FALSIFIED** (for this feature pair) if `(W2→FR_R1)→PT` is within `±0.005` PER of `(W2→DE_R1)→PT` at steps `100` and `500` (proving any speedup was generic adaptation warmup, not phonetic anchor coverage).
+
+#### 3. Tamil Alternative Evaluation (Probe-Based While PER Is `0.479` Invalid) — **DISTRACTION (HOLD)**
+- **Why distraction right now**:
+  1. **A binary probe cannot replace an intelligibility floor**: Per UPB Rule 2, a calibrated retroflex probe (`ʈ|t`, `ɳ|n`) measures one local contrast — it is blind to hallucinations, deletions, vowel collapse, or unintelligible carrier speech. Running Tamil GPU training without a valid full-utterance recogniser produces **unpromotable, unquotable** runs.
+  2. **Severe opportunity cost**: With SEQ interference (`+0.0372`), FR/T3 caps attribution, DE `ç|x` codec receipt, ES `ɾ|r` instrumentation, and floor-valid PT all live and high-signal, building bespoke Tamil probes diverts engineering time into a dead-end evaluation lane.
+- **Exact reopen gate (CPU/inference-only, ~0.2 GPU-h, deferred until after Q2/Q3)**: Do **not** build probe-only Tamil evaluation; instead, test an existing public Tamil ASR/phoneme recogniser (e.g., MMS-1B Tamil / IndicWav2Vec2 + MIT Tamil G2P → IPA) in STIT. Reopen Tamil **only if** a full-utterance recogniser achieves `real floor PER < 0.25` (well below `0.40`) AND emits retroflex phones with `≥ 0.85` real recall — only then add a calibrated retroflex contrast probe as a *supplement*.
+
+**VERDICT: Run PT R1 (1h/24spk) as the next language (double payoff: Track S + cross-language nasal-caps test), run the 0.15 GPU-h zero-shot + 4.2 GPU-h matched-parent (FR_R1 vs DE_R1 vs W2 → PT) anchor-coverage test, and HOLD Tamil as a distraction until a full-utterance recogniser clears real floor PER < 0.25.**
+
+---
+
+### Recommended Execution Sequence (Compact, Budget-Aware: ~10–12 GPU-h Total Before Confirmations)
+1. **0.0–0.25 GPU-h (immediate CPU + eval-only)**: Decompose §34 DE `+0.0372` & verify §34 DE replay share; score existing `FR R1` on `FR-frag`; STIT QC on `T3`, FR spk #25–72, and PT; zero-shot PT transfer across `W2 / FR_R1 / DE_R1 / ES`.
+2. **0.30 GPU-h**: Upgraded **ARCH-02 Phase A** at `θ_DE@500` (Q4).
+3. **1.4 GPU-h**: **Q2 Rank 1 — (b) Phonetic-capability replay** on `W2→DE→ES` s11 (if fail `> +0.015`, immediately run **Rank 2 — (f) Selective distillation**, `1.8 GPU-h`).
+4. **2.8 GPU-h** (in parallel with `FR72`/`DE3H`): **Q3 complementary pair `T3-C1` + `T3-C2`** (s11).
+5. **1.4–4.2 GPU-h**: **`PT R1`** acquisition + matched-parent anchor-transfer test (`W2`, `FR_R1`, `DE_R1 → PT`).
