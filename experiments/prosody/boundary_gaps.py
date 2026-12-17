@@ -103,8 +103,13 @@ def round_or_none(v, nd=4):
 
 
 def classify_gap_s(gap_s):
-    """B0 < 0.10 s, B1 [0.10, 0.30) s, B2 >= 0.30 s. Negative gaps are defects, never classified."""
+    """B0 < 0.10 s, B1 [0.10, 0.30) s, B2 >= 0.30 s. Negative/non-finite gaps are
+    defects and RAISE (Neon #4 Q1.1: never silently classify them). Callers must
+    classify the ROUNDED gap (round to 4 dp) so float subtraction jitter at the
+    exact 0.10/0.30 edges cannot flip the class."""
     g = float(gap_s)
+    if not math.isfinite(g) or g < 0:
+        raise ValueError(f"gap_s must be finite and >= 0, got {gap_s!r}")
     if g < GAP_B1_MIN_S:
         return "B0"
     if g < GAP_B2_MIN_S:
@@ -184,14 +189,17 @@ def _boundary_labels(boundary_events, boundary_known, n_words):
 
 
 def measure_gaps(word_times, phones_by_word=None, boundary_events=None, boundary_known=None,
-                 duration=None):
+                 duration=None, allow_partial=False):
     """Pure gap measurement over validated word times.
 
     Returns {"status": "measured", "words": [...], "gaps": [...]} or
     {"status": "abstained", "reason": <defect>, "defects": [...]}.
     phones_by_word (optional, injected segmentation) enables sec_per_phone_ratio;
-    without it durations are still reported and ratios are null."""
-    defects = validate_word_times(word_times, duration=duration)
+    without it durations are still reported and ratios are null.
+    allow_partial (forced path, Neon #4 Q1.6): words with start/end None are
+    unaligned; gaps only for consecutive aligned pairs (never bridged)."""
+    defects = _validate_partial(word_times, duration) if allow_partial \
+        else validate_word_times(word_times, duration=duration)
     labels, bdef = _boundary_labels(boundary_events, boundary_known, len(word_times or []))
     if bdef:
         defects.append(bdef)
@@ -201,29 +209,39 @@ def measure_gaps(word_times, phones_by_word=None, boundary_events=None, boundary
     if phones_by_word is not None:
         if not isinstance(phones_by_word, list) or len(phones_by_word) != n \
                 or any(not isinstance(p, (list, tuple)) or len(p) == 0 for p in phones_by_word):
-            return {"status": "abstained", "reason": "bad phones_by_word", "defects": ["bad_phones_by_word"]}
+            return {"status": "abstained", "reason": "bad_phones_by_word", "defects": ["bad_phones_by_word"]}
+    present = [_is_number(w.get("start")) and _is_number(w.get("end")) for w in (word_times or [])]
     words = []
     tot_dur, tot_phones = 0.0, 0
     for i, w in enumerate(word_times):
-        dur = float(w["end"]) - float(w["start"])
         nph = len(phones_by_word[i]) if phones_by_word is not None else None
+        if present[i]:
+            dur = float(w["end"]) - float(w["start"])
+            tot_dur += dur
+            tot_phones += nph or 0
+            dur_s = round(float(dur), 4)
+        else:
+            dur_s = None
         words.append({"index": i, "word": str(w["word"]), "start_s": round_or_none(w["start"]),
-                      "end_s": round_or_none(w["end"]), "dur_s": round(float(dur), 4),
+                      "end_s": round_or_none(w["end"]), "dur_s": dur_s,
                       "n_phones": nph, "sec_per_phone_ratio": None})
-        tot_dur += dur
-        tot_phones += nph or 0
     if phones_by_word is not None and tot_phones > 0 and tot_dur > 0:
         utt_spp = tot_dur / tot_phones
         for rec in words:
             rec["sec_per_phone_ratio"] = round((rec["dur_s"] / rec["n_phones"]) / utt_spp, 4) \
-                if rec["n_phones"] else None
-    gaps = []
+                if rec["n_phones"] and rec["dur_s"] is not None else None
+    gaps, skipped = [], 0
     for i in range(n - 1):
-        gap = float(word_times[i + 1]["start"]) - float(word_times[i]["end"])
+        if not (present[i] and present[i + 1]):
+            skipped += 1
+            continue
+        gap_r = round(float(word_times[i + 1]["start"]) - float(word_times[i]["end"]), 4)
+        if gap_r < 0:  # only reachable via the -1e-9 validation tolerance jitter
+            gap_r = 0.0
         gaps.append({
             "index": i, "after_word_index": i, "prev_word": words[i]["word"],
-            "next_word": words[i + 1]["word"], "gap_s": round(float(gap), 4),
-            "class": classify_gap_s(gap),
+            "next_word": words[i + 1]["word"], "gap_s": gap_r,
+            "class": classify_gap_s(gap_r),
             "boundary_event": labels[i] if labels else None,
             "boundary_known": (bool(boundary_known) if isinstance(boundary_known, bool)
                                  else (boundary_known[i] if isinstance(boundary_known, list) else False))
@@ -231,8 +249,49 @@ def measure_gaps(word_times, phones_by_word=None, boundary_events=None, boundary
             "prev_dur_s": words[i]["dur_s"], "prev_n_phones": words[i]["n_phones"],
             "prev_sec_per_phone_ratio": words[i]["sec_per_phone_ratio"],
         })
-    return {"status": "measured", "words": words, "gaps": gaps,
-            "gaps_by_class": dict(sorted(collections.Counter(g["class"] for g in gaps).items()))}
+    if not gaps:
+        return {"status": "abstained", "reason": "missing_times", "defects": ["missing_times"]}
+    out = {"status": "measured", "words": words, "gaps": gaps,
+           "gaps_by_class": dict(sorted(collections.Counter(g["class"] for g in gaps).items()))}
+    if allow_partial:
+        out["unaligned_words"] = present.count(False)
+        out["skipped_pairs"] = skipped
+    return out
+
+
+def _validate_partial(word_times, duration=None):
+    """Defects when some words may be unaligned (start/end None, forced path).
+    Present words checked as in validate_word_times; monotonic/negative checks
+    only across consecutive present pairs (no bridging across unaligned words)."""
+    defects = []
+    if not isinstance(word_times, list) or len(word_times) < 2:
+        return ["too_few_words"]
+    prev = None
+    for i, w in enumerate(word_times):
+        if not isinstance(w, dict) or not isinstance(w.get("word"), str) or not w.get("word"):
+            if "bad_word_entry" not in defects:
+                defects.append("bad_word_entry")
+            continue
+        if w.get("start") is None and w.get("end") is None:
+            continue
+        if not _is_number(w.get("start")) or not _is_number(w.get("end")):
+            if "missing_times" not in defects:
+                defects.append("missing_times")
+            continue
+        s, e = float(w["start"]), float(w["end"])
+        if e < s and "inverted_word" not in defects:
+            defects.append("inverted_word")
+        if prev is not None and prev[0] == i - 1:
+            if s < prev[1] - 1e-9 and "non_monotonic" not in defects:
+                defects.append("non_monotonic")
+            if s < prev[2] - 1e-9 and "negative_gap" not in defects:
+                defects.append("negative_gap")
+        if duration is not None and _is_number(duration):
+            if (s < -0.05 or e < -0.05 or s > float(duration) + 0.05 or e > float(duration) + 0.05) \
+                    and "out_of_bounds" not in defects:
+                defects.append("out_of_bounds")
+        prev = (i, s, e)
+    return defects
 
 
 # --------------------------------------------------------------------------
@@ -244,8 +303,10 @@ def target_word_times(row, source_row):
     row['words'] wins when present (data_N-style row); otherwise the split suffix
     words[words_prompt:] of the joined source row. IPA identity is checked fail-closed."""
     if isinstance(row.get("words"), list) and row["words"]:
+        if not all(isinstance(w, dict) for w in row["words"]):
+            return None, "bad_words_entry"
         wt = [{"word": str(w.get("word", "")), "start": w.get("start"), "end": w.get("end")}
-              for w in row["words"] if isinstance(w, dict)]
+              for w in row["words"]]
         return wt, None
     split = row.get("split")
     if not isinstance(split, dict) or not split:
@@ -274,12 +335,14 @@ def reference_item(row, source_row, sidecar_row, phones_by_word):
         rec["reason"] = defect
         return rec
     expected = str(row.get("ipa") or row.get("transcript") or "").split()
-    if split_words := (row.get("split") or {}).get("words_target"):
-        expected = None  # count checked below against the sliced times instead
-    if expected is not None and [w["word"] for w in wt] != expected:
+    _split = row.get("split") if isinstance(row.get("split"), dict) else {}
+    split_words = _split.get("words_target")
+    if split_words is not None and (isinstance(split_words, bool)
+                                     or not isinstance(split_words, int)
+                                     or split_words != len(wt)):
         rec["reason"] = "word_ipa_mismatch"
         return rec
-    if expected is None and isinstance(split_words, int) and split_words != len(wt):
+    if expected and [w["word"] for w in wt] != expected:
         rec["reason"] = "word_ipa_mismatch"
         return rec
     events = known = None
@@ -299,7 +362,9 @@ def reference_item(row, source_row, sidecar_row, phones_by_word):
     rec.update({"status": "measured", "reason": None, "words": m["words"], "gaps": m["gaps"],
                 "gaps_by_class": m["gaps_by_class"],
                 "boundary_label_source": "sidecar" if sidecar_row is not None else "none",
-                "timing_source": "row_words" if row.get("words") else "source_join"})
+                "timing_source": "row_words" if row.get("words") else "source_join",
+                "time_clock": "row_recording" if row.get("words") else "source_recording",
+                "bounds_checked": bounds_dur is not None})
     return rec
 
 
@@ -356,14 +421,17 @@ def forced_gaps(word_times, phones_by_word, requested_words, coverage, min_cover
         return base
     wt = [{"word": requested_words[w["word_index"]], "start": w["start"], "end": w["end"]}
           for w in word_times]
-    m = measure_gaps(wt, phones_by_word=phones_by_word)
+    m = measure_gaps(wt, phones_by_word=phones_by_word, allow_partial=True)
     if m["status"] != "measured":
         base["reason"] = m["reason"]
         base["defects"] = m["defects"]
         base["word_times"] = word_times
         return base
     base.update({"status": "measured", "reason": None, "words": m["words"], "gaps": m["gaps"],
-                 "gaps_by_class": m["gaps_by_class"]})
+                 "gaps_by_class": m["gaps_by_class"],
+                 "unaligned_words": m.get("unaligned_words", 0),
+                 "skipped_pairs": m.get("skipped_pairs", 0),
+                 "time_clock": "ctc_frames"})
     return base
 
 
@@ -389,7 +457,11 @@ def energy_gaps_from_levels(levels_db, frame_s=FRAME_S, cfg=None, min_gap_s=PROX
     Returns {speech_found, speech_span_s, gaps:[{start_s,end_s,gap_s,class}]} --
     gaps inside the speech span only; edges are lead/trail, never internal gaps."""
     c = {**PROXY_CFG, **(cfg or {})}
-    levels = [float(v) for v in (levels_db or []) if _is_number(v)]
+    raw = list(levels_db or [])
+    if any(not _is_number(v) for v in raw):
+        return {"speech_found": False, "speech_span_s": None, "gaps": [],
+                "defect": "non_finite_levels"}
+    levels = [float(v) for v in raw]
     out = {"speech_found": False, "speech_span_s": None, "gaps": []}
     if len(levels) < 3:
         return out
@@ -402,6 +474,20 @@ def energy_gaps_from_levels(levels_db, frame_s=FRAME_S, cfg=None, min_gap_s=PROX
         return out
     thr = max(noise + c["noise_margin_db"], peak - c["rel_range_db"])
     active = [v > thr for v in levels]
+    # bridge active runs shorter than min_run_frames (Neon #4 Q1.7b): a 1-frame
+    # click must not split one quiet pause into two gaps or erase a short pause
+    _i = 0
+    while _i < len(active):
+        if active[_i]:
+            _j = _i
+            while _j < len(active) and active[_j]:
+                _j += 1
+            if _j - _i < c["min_run_frames"]:
+                for _k in range(_i, _j):
+                    active[_k] = False
+            _i = _j
+        else:
+            _i += 1
     # speech-candidate runs of >= min_run_frames (speech_bounds rule)
     runs, i = [], 0
     while i < len(active):
@@ -489,6 +575,8 @@ def _run_reference(a) -> int:
     if a.source:
         for _, r in _read_jsonl(a.source):
             key = str(r.get("path") or "")
+            if not key:
+                raise SystemExit("source row without path in --source: refusing to index under ''")
             if key in sources and sources[key] != r:
                 raise SystemExit(f"conflicting duplicate source path in --source: {key}")
             sources[key] = r
@@ -508,7 +596,7 @@ def _run_reference(a) -> int:
         if not row.get("words") and split.get("source_audio"):
             source_row = sources.get(str(split["source_audio"]))
         sidecar_row = sidecars.get(str(row.get("filename") or "")) if a.sidecar else None
-        if a.sidecar and row.get("filename") and sidecar_row is None:
+        if a.sidecar and sidecar_row is None:
             sidecar_row = "__missing__"
         wt, defect = target_word_times(row, source_row)
         phones = None
@@ -587,7 +675,9 @@ def _run_generate(a) -> int:
             rec.update({"source": "energy_proxy_speech_bounds", "instrument": "stit.speech_bounds.frame_levels",
                         "vad_ground_truth": False, "boundary_attributed": False,
                         "frame_s": FRAME_S, "total_s": round(len(x) / sr, 4) if sr else 0.0})
-            if not pg["speech_found"]:
+            if pg.get("defect"):
+                rec["reason"] = pg["defect"]
+            elif not pg["speech_found"]:
                 rec["reason"] = "speech_not_found"
             else:
                 rec.update({"status": "measured", "reason": None, "speech_span_s": pg["speech_span_s"],
@@ -607,9 +697,20 @@ def _run_generate(a) -> int:
                         "unmapped": mapped["unmapped"]})
             items.append(rec); reasons[rec["reason"]] += 1
             continue
+        if mapped.get("dropped") or mapped.get("collapsed"):
+            rec.update({"source": "forced_ctc_viterbi", "reason": "phones_dropped_or_collapsed",
+                        "dropped": mapped.get("dropped"), "collapsed": mapped.get("collapsed")})
+            items.append(rec); reasons[rec["reason"]] += 1
+            continue
         import torch as _t
         logits = model(fx(x16, sampling_rate=16000, return_tensors="pt").input_values).logits[0].float()
         lp = _t.log_softmax(logits, -1).numpy()
+        if abs(lp.shape[0] - len(x16) / 16000 / FRAME_S) > 2:
+            rec.update({"source": "forced_ctc_viterbi", "reason": "frame_clock_mismatch",
+                        "n_frames": int(lp.shape[0]),
+                        "expected_frames": round(len(x16) / 16000 / FRAME_S, 2)})
+            items.append(rec); reasons[rec["reason"]] += 1
+            continue
         path = stit["viterbi_states"](lp, mapped["ids"], blank)
         if path is None:
             rec.update({"source": "forced_ctc_viterbi", "reason": "alignment_infeasible"})
@@ -619,8 +720,8 @@ def _run_generate(a) -> int:
         try:
             tv = stit["verify"](lp, mapped["ids"], blank, n_phones=len(flat))
             extra.update({k: tv.get(k) for k in ("fit", "p_complete", "k_hat", "L", "T", "verdict")})
-        except Exception:
-            pass
+        except Exception as _e:  # recorded, never silently swallowed (Neon #4 Q1.7)
+            extra["verify_error"] = f"{type(_e).__name__}: {_e}"[:200]
         word_times, coverage, _n = words_from_viterbi([int(s) for s in path], mapped["owner"],
                                                       phones_by_word)
         rec.update(forced_gaps(word_times, phones_by_word, requested, coverage,
@@ -638,13 +739,17 @@ def _run_generate(a) -> int:
 
 def _report(mode, a, items, reasons, inputs, stit_path, recogniser):
     by_class = collections.Counter()
+    by_clock = {}
     for r in items:
         by_class.update(r.get("gaps_by_class") or {})
+        clock = f"{r.get('source')}|{r.get('time_clock') or r.get('timing_source') or 'n/a'}"
+        by_clock.setdefault(clock, collections.Counter()).update(r.get("gaps_by_class") or {})
     return {
         "schema": SCHEMA, "mode": mode, "inputs": inputs,
         "stit_module": stit_path, "recogniser": recogniser,
         "constants": {"GAP_B1_MIN_S": GAP_B1_MIN_S, "GAP_B2_MIN_S": GAP_B2_MIN_S,
-                      "FRAME_S": FRAME_S, "MIN_COVERAGE": MIN_COVERAGE if mode.startswith("generate") else None,
+                      "FRAME_S": FRAME_S,
+                      "MIN_COVERAGE": getattr(a, "min_coverage", None) if mode.startswith("generate") else None,
                       "PROXY_CFG": PROXY_CFG, "PROXY_MIN_GAP_S": PROXY_MIN_GAP_S,
                       "sec_per_phone_ratio": "(dur_i/n_i)/(sum dur/sum n) over target words"},
         "limits": ["continuous gap_s is the measurement; B-class is a summary; near-edge classes "
@@ -658,7 +763,9 @@ def _report(mode, a, items, reasons, inputs, stit_path, recogniser):
                     "measured": sum(1 for r in items if r["status"] == "measured"),
                     "abstained": sum(1 for r in items if r["status"] != "measured"),
                     "abstain_reasons": dict(sorted(reasons.items())),
-                    "gaps_by_class": dict(sorted(by_class.items()))},
+                    "gaps_by_class": dict(sorted(by_class.items())),
+                    "gaps_by_class_by_clock": {k: dict(sorted(v.items()))
+                                                for k, v in sorted(by_clock.items())}},
         "items": items,
     }
 

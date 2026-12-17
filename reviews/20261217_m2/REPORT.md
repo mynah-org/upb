@@ -119,3 +119,12 @@ $UPB_STAGE/cpu.sh /tmp/m2/boundary_gaps.py generate /tmp/m2/gen1.jsonl --out /tm
   --stit-src ~/upb-runtime/stit/8b9631f/src
 # /tmp/m2/pool1.jsonl and gen1.jsonl are one-row extracts (pool row; results.json record->manifest)
 ```
+
+## Addendum (coordinator, 2026-12-17): Neon #4 fixes
+
+The smoke evidence above is from revision fe4fa4cd… and is SUPERSEDED for
+classification purposes (Neon #4 Q1.1/Q1.2: float-edge B-class flips and a
+words_target identity bypass). Fixed revision e2779e1f… (33 tests, 9 new
+regressions failing on the old code) re-smoked on dgx: reference join
+measured (gaps 0.08/0.10/0.08/0.10 → B0×2/B1×2), forced generation measured
+unchanged (B0×10/B1×2). See reviews/20261217_neon4/RECONCILIATION4_20261217.md.

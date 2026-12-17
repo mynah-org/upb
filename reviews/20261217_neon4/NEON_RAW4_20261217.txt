@@ -1,0 +1,172 @@
+Confirmed `END OF INPUT` marker present; 4 files received and read in full (`experiments/prosody/boundary_gaps.py`, `tests/test_boundary_gaps.py`, `reviews/20261217_m2/REPORT.md`, and `reviews/20261216_prosody_audit/REPORT.md` [labelled `reviews/20261216_pros16_prosody_audit/REPORT.md` in the bundle header]). Read-only independent review: no edits, commands, launches, or GO.
+
+---
+
+## Evidence Classification (`MEASURED` vs `HYPOTHESIS`)
+
+- **MEASURED (directly verified in source/tests or executed in FILE 3/4):**
+  - Source defects in `experiments/prosody/boundary_gaps.py` and test gaps in `tests/test_boundary_gaps.py` cited by line/function below.
+  - Smoke executions in FILE 3 (1 `cs` G1 pool row via `--source` + `--sidecar`; 1 `en` generation `en__14449439516409895989` seed 11 in `proxy` and `forced` modes; 24 unit tests passing).
+  - FILE 4 audit findings: 0/11,412 G1 pool rows, 0/4,085 MIT-sidecar rows, 0/722 FR `R3.jsonl` rows contain punctuation; v2 and v3-none map `, . ? ; !` to identical feature streams; `en__14449439516409895989` seed 29 is a non-cap late stop (16.56 s total, 3.94 s `speech_bounds` effective speech, 12.62 s quiet tail at −56.5…−58.6 dBFS, PER 0.1897), part of a 17/188 (9.0%) late-stop class in PV500; FR manifests carry `split` as a string.
+- **HYPOTHESIS (unmeasured / needs calibration or experiment):**
+  - Exact magnitude of CTC blank inflation on fluent inter-word boundaries and `data_N` word-end spillover into internal pauses (sign and mechanism are analytically established; per-language magnitudes are unmeasured).
+  - Whether FR's lower late-stop rate and larger internal pauses vs PV500 are caused by full-utterance donor training (T3 vs B3) vs eval-time prompt/length conditioning.
+  - Calibration of `B0/B1/B2` thresholds, `MIN_COVERAGE`, and `stit.ctc_tail.verify` (`fit`, `p_complete`) against human-labelled pauses and completion failures.
+
+---
+
+## Q1 — Implementation Defects & Test Coverage Gaps
+
+### Concrete defects in `experiments/prosody/boundary_gaps.py` (FILE 1)
+
+1. **Silent B-class edge misclassification from unrounded binary float subtraction (`measure_gaps`, `classify_gap_s`):**
+   - `measure_gaps` computes `gap = float(word_times[i + 1]["start"]) - float(word_times[i]["end"])`, stores `"gap_s": round(float(gap), 4)`, and calls `classify_gap_s(gap)` on the **unrounded** float.
+   - In IEEE 754 float64, `0.3 - 0.2 = 0.09999999999999998 < 0.10` and `0.7 - 0.4 = 0.29999999999999993 < 0.30`. Exact 0.10 s (5 CTC frames, e.g., `[10, 15)` = `0.20` to `0.30`, or `[13, 18)` = `0.26` to `0.36`) and exact 0.30 s (15 CTC frames, `[20, 35)` = `0.40` to `0.70`) gaps emit `"gap_s": 0.1, "class": "B0"` and `"gap_s": 0.3, "class": "B1"` depending arbitrarily on absolute timestamp.
+   - `classify_gap_s` docstring states *"Negative gaps are defects, never classified"*, yet `classify_gap_s(-0.5)` silently returns `"B0"` and `classify_gap_s(float("nan"))` silently returns `"B2"` (both `<` checks are `False`). Moreover, `validate_word_times`'s `-1e-9` tolerance lets tiny negative gaps (`-5e-10`) reach `classify_gap_s`.
+   - **Fix:** Classify on rounded `gap_s` (or integer milliseconds/frames) and make `classify_gap_s` raise `ValueError` on non-finite or `< 0` values (clamping only validated `[-1e-9, 0)` jitter to `0.0` if tolerance is kept).
+
+2. **Silent IPA word-identity bypass on every row carrying `split.words_target` (`reference_item`):**
+   - Lines 173–181:
+     ```python
+     expected = str(row.get("ipa") or row.get("transcript") or "").split()
+     if split_words := (row.get("split") or {}).get("words_target"):
+         expected = None  # count checked below against the sliced times instead
+     ```
+   - Whenever `split.words_target` is truthy (which is true on G1 pool rows, including the FILE 3 smoke!), the tool **never checks** `[w["word"] for w in wt] == expected` — contradicting `target_word_times`'s docstring (*"IPA identity is checked fail-closed"*). An off-by-one `words_prompt` on a wrong source row or mismatched IPA relabel with matching length silently passes.
+   - Worse, if `split.words_target` is a truthy non-int (e.g., `"5"`), `expected` becomes `None` and `isinstance(split_words, int)` is `False`, bypassing **both** identity and count checks; if it is `True`, `isinstance(True, int)` is `True`.
+   - **Fix:** Always verify `[w["word"] for w in wt] == expected` by default (fail closed); if `words_target` is present, verify `isinstance(words_target, int) and not isinstance(words_target, bool) and words_target == len(wt)` *in addition* to word identity (not instead of it).
+
+3. **Guaranteed crash on FR manifests (`reference_item`):**
+   - FILE 4 explicitly records that FR manifests carry `"split"` as a string (e.g. `"train"`). `_run_reference` and `target_word_times` guard `isinstance(split, dict)`, but `reference_item` line 174 executes `(row.get("split") or {}).get("words_target")`, which raises `AttributeError: 'str' object has no attribute 'get'`.
+
+4. **Off-by-one / suffix-only slicing & silent non-dict drop (`target_word_times`):**
+   - `full[prompt_words:]` always slices to the end of the source recording; it cannot represent a mid-recording slice `[word_start : word_end]` without silently including trailing words (relevant to Q3).
+   - For inline `row["words"]`, line 154 silently drops non-dict entries (`if isinstance(w, dict)`), shifting indices and fabricating gaps across dropped entries (whereas `source_row` fails closed on `not all(isinstance(w, dict) for w in full)`).
+
+5. **Silent `--sidecar` join bypass when `row["filename"]` is absent (`_run_reference`):**
+   - Line 303: `if a.sidecar and row.get("filename") and sidecar_row is None: sidecar_row = "__missing__"`. If `--sidecar` is supplied on a manifest whose rows lack `"filename"` (e.g., `data_N` rows keyed by `"path"`), the row silently proceeds with `boundary_label_source: "none"` instead of abstaining `sidecar_missing`.
+   - Similarly, `--source` does not fail closed if rows lack `"path"` (`sources[""]` silently populated).
+
+6. **Broken `min_coverage` contract & provenance mismatch (`forced_gaps`, `_report`):**
+   - `forced_gaps` gates on `coverage < min_coverage` (default `0.95`), then passes *all* `word_times` (including `start=None, end=None` for unaligned words) straight into `measure_gaps`. For any utterance with ≥20 words and 1 unaligned word (`coverage = 0.95..0.99`), the item passes the coverage gate and then abstains in `measure_gaps` with `reason: "missing_times"`! Thus `MIN_COVERAGE = 0.95` is effectively `1.0` in disguise, splitting abstentions across two reasons. (Note: do **not** "fix" this by filtering out `None` words before `measure_gaps`, which would bridge word `i-1` to `i+1` and turn a missing word into a giant fake pause! Either enforce `coverage == 1.0` explicitly or compute gaps only for consecutive aligned pairs `(i, i+1)`.)
+   - `_report` logs the module constant `MIN_COVERAGE` (`0.95`) instead of the actual CLI argument `a.min_coverage`, and logs it even for `generate-proxy`.
+
+7. **`map_phones` dropped/collapsed blindness, unverified `FRAME_S`, swallowed `verify` errors, and proxy quirks:**
+   - `_run_generate` checks `mapped["unmapped"]`, never `mapped.get("dropped")`. If `map_phones` drops or collapses a flat phone index (so it is absent from `mapped["owner"]`), `words_from_viterbi`'s `all(k in frames for k in idxs)` fails silently and labels the word unaligned (`coverage_below_gate`), rather than distinguishing a phone-map drop/collapse from alignment failure.
+   - `FRAME_S = 0.02` is hardcoded with no sanity check against `len(x16) / 16000` vs `lp.shape[0]`; passing a non-20 ms stride model silently scales all gaps.
+   - `except Exception: pass` around `stit["verify"]` silently hides signature/runtime errors instead of recording `verify_error`.
+   - `measure_gaps` returns `"reason": "bad phones_by_word"` (space) vs `"defects": ["bad_phones_by_word"]` (underscore).
+   - `reference_item`: if `source_row` lacks `"duration"`, `bounds_dur` is `None` and `out_of_bounds` checking is silently disabled. Also, `source_join` emits timestamps on the **source recording clock** without recording a `time_clock` or offset field, and `_report` pools `row_words` and `source_join` items into a single `summary.gaps_by_class` (mixing timing sources if a manifest has both).
+   - `energy_gaps_from_levels`: (a) silently drops non-finite frames (`if _is_number(v)`), compressing the time axis instead of failing closed; (b) defines speech span using `min_run_frames >= 2` (`runs`), but splits internal gaps on raw single-frame `active[i]` spikes — so one 20 ms click/breath splits a 0.40 s `B2` pause into two `B1` pauses or erases a 0.06 s pause.
+
+### What `tests/test_boundary_gaps.py` (FILE 2) does NOT cover
+
+- **Dead tautological test (lines 106–108):**
+  `m = bg.measure_gaps(wt, phones_by_word=[["a"]], boundary_known=True)`
+  `assert m["status"] == "abstained" and m["defects"] == ["bad_phones_by_word"] or m["status"] == "abstained"`
+  Because `boundary_known=True` with `boundary_events=None` fails first on `bad_boundary_events`, `bad_phones_by_word` is never reached, and the `or m["status"] == "abstained"` turns the assertion into a tautology. Empty phone lists (`phones_by_word=[[], ["b"]]`) are also untested.
+- **Float-subtraction B-class edges:** `test_class_thresholds` passes literal floats; `test_lengthening_null_without_segmentation` actually creates `0.3 - 0.2` (`gap_s=0.1, class="B0"`) but never asserts `class`! Negative/NaN `classify_gap_s` is untested.
+- **`split.words_target` and string `split`:** Zero tests include `words_target` or `split: "train"`.
+- **CLI `--source`, `--sidecar`, `--summary-out`, `--max-items`, exit codes 2 and 4:** None tested; missing `filename` with `--sidecar` untested.
+- **Partial coverage `min_coverage <= coverage < 1.0`** (e.g., 19/20 words) and CLI `--min-coverage` reporting: untested.
+- **Multi-phone words & non-identity `owner` in `words_from_viterbi`** (decomposed phones sharing an owner, collapsed/dropped phones missing from `owner`): every Viterbi test uses 1-phone words with identity `owner`.
+- **`--mode forced` execution path:** `unmapped_phones`, `alignment_infeasible`, `verify` failure, empty `ipa`, and resampling are untested.
+- **Proxy edge cases:** 1-frame noise spike inside a quiet run, NaN frames in `levels_db`, corrupt/missing audio in CLI.
+- **Mutation tests:** Only boundary-label-swap is pinned; no mutation tests for ±1 `words_prompt` shift, threshold boundary drift, or silent unaligned-word dropping.
+
+---
+
+## Q2 — Validity of CTC-Viterbi Forced Alignment vs Energy Proxy
+
+### Is CTC-Viterbi (`stit.ctc_tail` composition) defensible at pin `8b9631f`?
+
+- **Conditional YES as an experimental *word-boundary anchor*, NO as a standalone raw pause-duration instrument.**
+- **Relative to `speech_bounds` proxy:** At pin `8b9631f`, `speech_bounds` has no word attribution (`boundary_attributed=False`), conflates voiceless stop closures / low-energy phones with pauses, and breaks pauses on 1-frame spikes; greedy recogniser `times` fail on multi-word items at ~0.20–0.26 PER. Composing `expected_phones -> map_phones -> viterbi_states` is therefore the only defensible *word-attribution* path available at the pin without unpinned code.
+- **Three structural validity threats in raw CTC-Viterbi spans (analytic / HYPOTHESIS until quantified on labelled speech):**
+  1. **Opposite-sign bias vs `data_N` references (CTC blank inflation vs aligner spillover):** CTC emissions are peaky (1–3 frames near phone centers), inserting `<pad>` blanks between adjacent phones even during fluent, pause-free speech. Thus `start_{i+1} - end_i` equals *(unemitted tail of word `i`'s last phone) + (true pause) + (unemitted onset of word `i+1`'s first phone)* — inflating raw gaps by ~50–150 ms (crossing `B0`/`B1` = 0.10 s with zero acoustic silence, strongest near voiceless stops/long vowels). Conversely, `data_N`'s documented +0.4…0.5 s word-end bias shrinks reference gaps and inflates pre-pause word durations. **Raw cross-side comparisons can invert the true sign of pause differences.**
+  2. **`(N-1)/N` phone-count distortion in `prev_sec_per_phone_ratio`:** Under peaky CTC, a 1-phone word spans ~1 frame (20 ms), whereas an `N`-phone word spans `(N-1)` inter-phone intervals + 1 frame. Dividing `dur_s / n_phones` artificially makes 1–2 phone words look 2–5× faster than long words, confounding pre-boundary lengthening unless compared on **matched words** (same word, boundary vs control).
+  3. **Forced alignment always produces `coverage = 1.0` even on wrong/truncated/repeated audio:** As long as `T >= min_ctc_len`, Viterbi outputs a path for every phone (cramming unpronounced words into 1-frame noise spikes). In FILE 3's own smoke, `coverage = 1.0 (13/13)` co-occurred with `verify` `p_complete = 0.3823, verdict = "missing"`. Coverage alone does not validate alignment fidelity.
+- **Recommended pin-compatible upgrade:** Pair the two modes inside `forced`: use CTC-Viterbi to bracket the inter-word window `[end_i, start_{i+1}]`, and measure **energy-quiet frames inside that window** (`speech_bounds` threshold) alongside the raw CTC blank span. That rejects fluent-speech CTC blanks while keeping word attribution.
+
+### Calibration required to make generation-side gaps quotable
+
+1. **Human-labelled pause + completion fixture** (extending the 20-row fixture in `docs/PROSODY_AND_DURATION.md`): manual acoustic pause intervals on both human speech and generations, including deliberate negatives (fluent zero-pause boundaries, voiceless-stop closures, truncated tails, repetitions, babble tails).
+2. **Per-language calibration on real speech:** Run `boundary_gaps.py generate --mode forced` on human references of each target language (and against `data_N` on the same clips) to measure: (a) systematic offset `gap_ctc - gap_human` at fluent vs paused boundaries, (b) B0/B1/B2 confusion matrix, (c) target pause recall **and** twin false-alarm rate at fluent boundaries (AGENTS.md Rule 2). Freeze language-specific thresholds (or hybrid CTC+energy rule) before scoring models.
+3. **Calibrated alignment-fidelity / content gate:** Calibrate `stit.ctc_tail.verify` (`fit`, `p_complete`) and/or recogniser PER + tail-completion on the fixture so misaligned/hallucinated generations are refused rather than scored with `coverage = 1.0`.
+4. **Matched-instrument design:** For reference-vs-generation comparisons, run the **same** calibrated forced/hybrid measurer on both reference wavs and generated wavs (checking for SNR/codec-noise differences), never raw `data_N` vs raw CTC.
+5. **Paired site-vs-control design for causality:** Same utterance/words with swapped boundary site across multiple fixed seeds, reporting paired common-sample differences and missing-sample bounds.
+
+### What must NEVER be claimed from generation-side gaps
+
+- Never equate raw CTC `gap_s` with acoustic silence or human-perceived pause length, especially near the `B0/B1` (0.10 s) edge (inside CTC peakiness + 20 ms frame quantization).
+- Never pool or directly subtract raw `reference_words` (`data_N`) gaps and `forced_ctc_viterbi` gaps (opposite-sign systematic biases).
+- Never treat `coverage == 1.0` as proof of acoustic completion, intelligibility, or accurate word alignment.
+- Never claim `prev_sec_per_phone_ratio > 1` from CTC spans as pre-boundary lengthening without controlling for `n_phones` and phonetic identity (and on `data_N` without ruling out word-end spillover into the following pause).
+- Never claim `proxy` gaps are word-attributed or VAD ground truth, never quote uncalibrated languages as authoritative, and never claim pause *relocation* from marginal pause counts without a paired site-vs-control interaction (recall + twin false alarm + coverage).
+
+---
+
+## Q3 — T3 Unlock: Fragment / Length-Matched FR Donor Build
+
+### Is T3 now well-posed?
+
+**Conditionally YES — blocked by three concrete pre-build checks:**
+1. **Fix M2 first:** `boundary_gaps.py reference` currently crashes on FR manifests (`split` is a string), bypasses IPA identity when `words_target` is present, and only supports suffix slicing.
+2. **Verify FR donor `words[]` quality and cut-boundary acoustics (not yet MEASURED):** Neither FILE 3 nor FILE 4 confirms that `R3.jsonl` (or its source FR `data_N`) carries validated `words[]` matching `R3.jsonl` IPA tokens 1-to-1, or quantifies FR aligner end-bias. Cutting waveforms at raw `words[k].start` / `words[k-1].end` without an acoustic quiet-trough check risks clipping word onsets or leaking adjacent syllables if the FR aligner has end-bias.
+3. **Run a 0-GPU-h-training inference pre-check first:** Before training T3, evaluate existing `B3@500` / `XL2K@500` on a 3–6 s `self_split` FR eval panel (same FR speakers/eval set). If B3 *immediately* develops PV-like late stops and under-pausing under 3–6 s `self_split` inference conditioning, the effect is eval-time conditioning rather than donor-length training — avoiding an unnecessary training run.
+
+### Binding T3 Build Contract
+
+- **Immutability & determinism:** Never modify `R3.jsonl` or original audio. Emit a new derived pool with deterministic RNG seed and verify two-build byte/hash equality (`docs/reproducibility.md`). Verify zero speaker/utterance overlap with `FR500`.
+- **Slice selection (fail-closed):**
+  - Pre-validate every source row with fixed `validate_word_times` + exact token-for-token `[w["word"] for w in words] == source_ipa.split()`. Count and preserve all abstentions by reason.
+  - Target duration window: `3.0–6.0 s` (matching PV500 fragment scale, ~3.88 s median), `>= 4` target words (ensuring internal word boundaries).
+  - **Acoustic cut verification (mandatory):** Every cut boundary `k` (between `words[k-1]` and `words[k]`) must satisfy `words[k].start - words[k-1].end >= 0.10 s` (or `>= 0.15 s`) **AND** contain a `stit.speech_bounds`-verified low-energy trough inside `[end_{k-1} - pad, start_k + pad]`; place the waveform cut at the quietest frame / midpoint of the quiet run (with `<= 5 ms` micro-fade to avoid clicks, no level normalisation that hides defects). Abstain rows with no acoustically clean cut.
+  - **Slice position (`suffix` vs `mid_fragment` — never mix silently):** Default primary arm to **true suffix** (`target = words[k : len(words)]` in 3–6 s, preserving natural utterance-end EOS just like G1 `r9pool7s`). Only build `mid_fragment` (`m < len(words)`) as a separate, explicitly labelled arm, because truncating before sentence end trains mid-sentence EOS.
+  - Match B3's FR update budget, replay mix, parent checkpoint, seed, and speaker balance as closely as feasible; run `stit.audio` (level/clip) and `stit.speech_bounds` (`speech_found=True`) QC on every output clip.
+- **IPA slicing (fail-closed):**
+  - Slice strictly from validated source `words[]`: `target_ipa = " ".join(w["word"] for w in words[word_start:word_end])`, `prompt_ipa = " ".join(w["word"] for w in words[prompt_word_start:prompt_word_end])`.
+  - Keep exact B3 frontend/IPA inventory (no re-phonemization, 0 punctuation, preserved FR stress/length marks). Rebase local `words[]` to slice clock (`t - target_cut_start_s`) while retaining `source_start_s`/`source_end_s`, and assert every derived row passes fixed `boundary_gaps.py reference`.
+- **Prompt policy (lock per arm, separate confounds):**
+  - **Arm T3-self_split (G1-matched bundle):** contiguous preceding words from the same recording (`prompt_policy="self_split"`, 2.0–4.0 s, `stit.prompt_quality` checked, zero audio overlap with target, seam `pause_s` recorded). Note explicitly that this changes both **length/fragmentation** and **prompt policy** vs B3.
+  - **Optional Arm T3-indep (length-only isolation):** identical 3–6 s targets paired with B3's `explicit_independent` same-speaker prompts, isolating length from continuation bias.
+  - Never redistribute corpus audio as public prompts.
+- **Required receipt fields (minimum):**
+  - Dataset & code: `schema`, `dataset_id`, `builder_script`, `builder_sha256`, `stit_commit` (`8b9631f`), `rng_seed`, `two_build_sha256_equal`.
+  - Source lineage: `source_manifest_path`, `source_manifest_sha256`, `source_dataset_name`, `source_url`, `source_revision`, `source_license`, `source_split`.
+  - IPA provenance: `frontend_id`, `frontend_version`, `table_hash`, `route_selected`, `raw_orthography_sha256` (or explicit `unavailable`), `source_ipa_sha256`, `output_ipa_sha256`, `fallback_status`.
+  - Slicing & QC rules: `target_dur_range_s`, `prompt_dur_range_s`, `min_cut_gap_s`, `cut_energy_rule`, `slice_position`, `prompt_policy`, `abstain_counts_by_reason`, `stit.audio`/`stit.speech_bounds` QC summary, M2 reference gap distributions (`gaps_by_class`, median `max_gap_s`) for both source `R3` and derived `T3`.
+  - Per-row split provenance: `source_audio`, `source_audio_sha256`, `source_duration_s`, `word_start`, `word_end`, `prompt_word_start`, `prompt_word_end`, `target_cut_start_s`, `target_cut_end_s`, `prompt_cut_start_s`, `prompt_cut_end_s`, `cut_gap_s`, `cut_energy_dbfs`, `target_audio_sha256`, `prompt_audio_sha256`, rebased `words[]`.
+
+### Falsifier vs B3 (pre-registered before training)
+
+- **Matched comparison:** T3 vs B3 from identical parent checkpoint, recipe, replay mix, step budget, and seed; evaluated across fixed seeds `{11, 23, 29, 47}` on **FR500** (`explicit_independent`, long), **PV500** (`self_split`, fragments), and an optional **FR-frag** (`self_split`, 3–6 s) panel, using identical instruments (`stit.speech_bounds` for `trail_est` & proxy gaps; calibrated hybrid CTC+energy gaps once calibrated; calibrated recogniser PER + coverage).
+- **Falsifies "fragment/self-split donor training drives late-stop tails":** T3 shows no meaningful increase in FR500 non-cap late-stop rate (`trail_est > 5 s`) or p90 `trail_est` over B3 (e.g. paired Δ late-stop rate `<= +2 pp` and Δ p90 `trail_est <= +0.5 s` across seeds, at matched PER and `>= 95%` coverage).
+- **Falsifies "full-utterance donor training is required for FR internal pausing":** T3 retains B3's FR500 internal pause scale (paired T3/B3 median `max_internal_gap_s >= 0.85` and mean `B2` gaps/item `>= 0.85` at matched PER).
+- **Inconclusive guard:** If T3 degrades FR500 or PV500 PER materially vs B3 or drops below measurement coverage gate, the prosody mechanism test is **INCONCLUSIVE** (not a positive or negative result).
+
+---
+
+## Q4 — Verdicts Per File
+
+1. **`experiments/prosody/boundary_gaps.py` — `SHIP-WITH-FIXES`**
+   - **Blocking fixes:**
+     1. Classify `B0/B1/B2` on rounded `gap_s` (or integer ms/frames) so exact `0.10 s` / `0.30 s` float differences cannot silently flip to `B0` / `B1`; make `classify_gap_s` raise on `< 0` or non-finite values.
+     2. Remove the silent IPA identity bypass when `split.words_target` is present in `reference_item` (always check word identity fail-closed; guard `words_target` against non-int/`bool`).
+     3. Guard `isinstance(row.get("split"), dict)` in `reference_item` so string `split` fields (FR manifests) do not crash with `AttributeError`.
+     4. Fail closed on `--sidecar` whenever `sidecar_row is None` (remove `and row.get("filename")` bypass) and on missing `"path"` in `--source`; reject non-dict entries in inline `row["words"]` fail-closed.
+     5. Resolve the `min_coverage` vs `measure_gaps` mismatch (either require `coverage == 1.0` explicitly or compute gaps only on adjacent aligned pairs without bridging across unaligned words) and record actual `a.min_coverage` in `_report`.
+     6. Fail closed (or explicitly account) on `mapped.get("dropped")` / `collapsed` missing from `owner`, verify `FRAME_S` consistency against audio duration vs `lp.shape[0]`, record `verify_error` instead of bare `except Exception: pass`, fix `"bad phones_by_word"` -> `"bad_phones_by_word"`, and fail closed on NaN frames in `energy_gaps_from_levels`.
+
+2. **`tests/test_boundary_gaps.py` — `SHIP-WITH-FIXES`**
+   - **Blocking fixes:**
+     1. Fix the tautological assertion in `test_bad_boundary_events_abstain` (lines 106–108) and actually test `bad_phones_by_word` (length mismatch and empty phone list).
+     2. Add failing-before-fix regression tests for every FILE 1 blocking fix: computed float edges (`0.3 - 0.2`, `0.7 - 0.4`, negative/NaN), `split.words_target` IPA mismatch, string `split`, `--sidecar` missing `filename` + CLI `--source`/`--sidecar` joins, `min_coverage <= coverage < 1.0` + reported `a.min_coverage`, multi-phone words and non-identity/collapsed/dropped `owner` in `words_from_viterbi`, non-dict `row["words"]`, NaN in `energy_gaps_from_levels`, and exit code 4.
+
+3. **`reviews/20261217_m2/REPORT.md` — `SHIP-WITH-FIXES`**
+   - **Blocking fixes:**
+     1. Mark the prior `fe4fa4cd…b33` smoke as `SUPERSEDED / REQUIRES RE-EVALUATION` (its `cs` pool row bypassed word-identity verification via `split.words_target`), re-run tests and worker smokes (including an FR manifest row with string `split`) on the fixed revision, and update the SHA-256.
+     2. State explicitly the **opposite signs** of the two alignment biases (`data_N` word-end spillover shrinks reference gaps and can fabricate pre-boundary lengthening; CTC peakiness inflates generation blank gaps and introduces `(N-1)/N` word-length distortion in `sec_per_phone_ratio`).
+
+4. **`reviews/20261216_prosody_audit/REPORT.md` — `SHIP as Experimental`**
+   - No blocking defects found in the audit report; evidence classes, instrument disagreements (`speech_bounds` vs `stit.acoustic`), FR-vs-PV confounds, and NOT-verified limits are honestly stated (only minor note: bundle header typo `20261216_pros16_prosody_audit`).

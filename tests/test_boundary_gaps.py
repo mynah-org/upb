@@ -116,9 +116,10 @@ def test_bad_boundary_events_abstain():
     assert m["status"] == "abstained" and m["reason"] == "bad_boundary_events"
     m = bg.measure_gaps(wt, boundary_events=["bogus", None], boundary_known=True)
     assert m["status"] == "abstained" and m["reason"] == "bad_boundary_events"
-    m = bg.measure_gaps(wt, phones_by_word=[["a"]], boundary_known=True)
-    assert m["status"] == "abstained" and m["defects"] == ["bad_phones_by_word"] or \
-        m["status"] == "abstained"
+    m = bg.measure_gaps(wt, phones_by_word=[["a"]])
+    assert m["status"] == "abstained" and m["defects"] == ["bad_phones_by_word"]
+    m = bg.measure_gaps(wt, phones_by_word=[[], ["b"]])
+    assert m["status"] == "abstained" and m["defects"] == ["bad_phones_by_word"]
 
 
 def test_target_slice_from_split_source():
@@ -352,6 +353,104 @@ def test_cli_proxy_end_to_end(tmp_path):
     assert it["status"] == "measured" and it["boundary_attributed"] is False
     assert it["vad_ground_truth"] is False
     assert any(g["gap_s"] >= 0.3 for g in it["gaps"]), it
+
+
+# --- Neon #4 regression tests (each fails on the fe4fa4cd revision) ----------
+
+def test_classify_rejects_negative_and_nan():
+    import pytest as _pt
+    with _pt.raises(ValueError):
+        bg.classify_gap_s(-0.5)
+    with _pt.raises(ValueError):
+        bg.classify_gap_s(float("nan"))
+    with _pt.raises(ValueError):
+        bg.classify_gap_s(float("inf"))
+
+
+def test_computed_float_edges_classify_on_rounded_gap():
+    # 0.3 - 0.2 == 0.09999999999999998 unrounded (old code: B0); rounded 0.1 -> B1
+    m = bg.measure_gaps(words(("a", 0.0, 0.2), ("b", 0.3, 0.5)))
+    assert m["status"] == "measured" and m["gaps"][0]["gap_s"] == 0.1
+    assert m["gaps"][0]["class"] == "B1"
+    # 0.7 - 0.4 == 0.29999999999999993 unrounded (old code: B1); rounded 0.3 -> B2
+    m = bg.measure_gaps(words(("a", 0.0, 0.4), ("b", 0.7, 0.9)))
+    assert m["gaps"][0]["gap_s"] == 0.3 and m["gaps"][0]["class"] == "B2"
+
+
+def test_words_target_does_not_bypass_ipa_identity():
+    row = {"filename": "f1", "ipa": "b c", "duration": 2.0,
+           "split": {"source_audio": "/src/a.wav", "words_prompt": 1, "words_target": 2}}
+    src = {"path": "/src/a.wav", "words": words(("a", 0.0, 0.2), ("x", 0.5, 0.7), ("c", 1.0, 1.3))}
+    rec = bg.reference_item(row, src, None, None)
+    assert rec["status"] == "abstained" and rec["reason"] == "word_ipa_mismatch"
+    bad = dict(row, split=dict(row["split"], words_target="2"))
+    rec = bg.reference_item(bad, src, None, None)
+    assert rec["status"] == "abstained" and rec["reason"] == "word_ipa_mismatch"
+    bad2 = dict(row, split=dict(row["split"], words_target=True))
+    rec = bg.reference_item(bad2, src, None, None)
+    assert rec["status"] == "abstained" and rec["reason"] == "word_ipa_mismatch"
+
+
+def test_string_split_does_not_crash_reference_item():
+    row = {"filename": "f1", "ipa": "a b", "duration": 2.0, "split": "train",
+           "words": words(("a", 0.0, 0.2), ("b", 0.5, 0.7))}
+    rec = bg.reference_item(row, None, None, None)
+    assert rec["status"] == "measured", rec
+
+
+def test_inline_non_dict_words_fail_closed():
+    row = {"filename": "f1", "ipa": "a b", "words": [{"word": "a", "start": 0.0, "end": 0.2}, "junk"]}
+    wt, defect = bg.target_word_times(row, None)
+    assert wt is None and defect == "bad_words_entry"
+
+
+def test_partial_coverage_gaps_without_bridging():
+    wt = [{"word": "a", "start": 0.0, "end": 0.2}, {"word": "b", "start": None, "end": None},
+          {"word": "c", "start": 1.0, "end": 1.3}, {"word": "d", "start": 1.6, "end": 1.9}]
+    m = bg.measure_gaps(wt, allow_partial=True)
+    assert m["status"] == "measured", m
+    assert [g["index"] for g in m["gaps"]] == [2]  # only c->d; a->c must NOT bridge over b
+    assert m["unaligned_words"] == 1 and m["skipped_pairs"] == 2
+    assert m["words"][1]["dur_s"] is None
+
+
+def test_forced_partial_coverage_at_gate_measures_pairs():
+    phones = [["a"], ["b"], ["c"], ["d"], ["e"]]
+    wt = [{"word_index": i, "start": (None if i == 2 else i * 0.5),
+           "end": (None if i == 2 else i * 0.5 + 0.2)} for i in range(5)]
+    rec = bg.forced_gaps(wt, phones, list("abcde"), coverage=0.8, min_coverage=0.8)
+    assert rec["status"] == "measured", rec
+    assert rec["unaligned_words"] == 1 and rec["skipped_pairs"] == 2
+    assert [g["index"] for g in rec["gaps"]] == [0, 3]
+
+
+def test_energy_proxy_nonfinite_and_click_bridging():
+    pg = bg.energy_gaps_from_levels([-30.0] * 10 + [float("nan")] + [-30.0] * 10)
+    assert pg.get("defect") == "non_finite_levels" and pg["speech_found"] is False
+    # a 1-frame click inside a long quiet run must not split the pause
+    levels = [-25.0] * 20 + [-60.0] * 30 + [-20.0] + [-60.0] * 30 + [-25.0] * 20
+    pg = bg.energy_gaps_from_levels(levels)
+    assert pg["speech_found"], pg
+    big = [g for g in pg["gaps"] if g["gap_s"] >= 1.0]
+    assert len(big) == 1, pg["gaps"]
+
+
+def test_cli_sidecar_missing_filename_fails_closed(tmp_path):
+    src = _fake_stit_src(tmp_path)
+    man = tmp_path / "man.jsonl"
+    man.write_text(json.dumps({"ipa": "a b", "language": "en",
+                                "words": [{"word": "a", "start": 0.0, "end": 0.2},
+                                          {"word": "b", "start": 0.5, "end": 0.7}]}) + "\n",
+                   encoding="utf-8")
+    side = tmp_path / "side.jsonl"
+    side.write_text(json.dumps({"filename": "other", "boundary_events": [None, None],
+                                "boundary_known": [False, False]}) + "\n", encoding="utf-8")
+    out = tmp_path / "out.json"
+    r = _run_cli(["reference", str(man), "--out", str(out), "--sidecar", str(side),
+                  "--no-segment", "--stit-src", str(src)])
+    assert r.returncode == 4, r.stderr  # measured nothing -> exit 4 (fail-closed abstain)
+    d = json.loads(out.read_text(encoding="utf-8"))
+    assert d["items"][0]["reason"] == "sidecar_missing"
 
 
 def test_cli_generate_forced_requires_model(tmp_path):
