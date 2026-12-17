@@ -1963,6 +1963,25 @@ falsified-as-required if T3 retains B3 FR500 internal-pause scale
 Donor receipt: derived-pool receipt with source hashes, slice rule,
 abstain counts (reproducibility contract; R3 untouched).
 
+## 36. DOSE-X: hours × speakers × content (PREREGISTERED 2026-12-17; stage ANCHOR28)
+
+§33 result: FR R1 (24 spk, 1 h) caps 4/3 vs FR R3 (72 spk, 3 h) 10/13;
+DE R2 (48 spk, 2 h) caps 1/1 unchanged from R1. Corpus comparison
+(night-3, CPU): durations/pause proxies near-identical across donors;
+speakers FR-R3 72 vs DE-R2 48; FR utterances end in nasal vowels 16%
+(a segment class absent from the parent pool); DE phones/s denser
+(12.8 vs 10.0) yet caps low. Crossed arms (B3 recipe, 500 steps):
+- **FR72-1H**: FR donor = R3 rows capped at 3 rows/speaker (72 spk,
+  ≈1 h, ≈216 rows). Caps ≥8 ⇒ speaker diversity/identity load drives
+  caps; caps ≤4 ⇒ unique hours/content mass drives them.
+- **DE3H**: DE donor = all 62 training readers, ≈175 s each (≈3 h,
+  ≈744 rows; build_dose R3 impossible at cap 150 s — custom receipted
+  build, eval readers from de_dose REPORT excluded). Caps ≥8 ⇒ hours
+  threshold between 2–3 h is language-independent; caps ≤2 ⇒ FR content
+  (nasal-final load etc.), not hours, is the driver.
+Evals: target@500 + PV500@500 both seeds where feasible (s11+s23;
+partitioned dgx2-first while dgx disk gate is recovered).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
