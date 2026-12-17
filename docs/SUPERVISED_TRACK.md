@@ -1982,6 +1982,33 @@ speakers FR-R3 72 vs DE-R2 48; FR utterances end in nasal vowels 16%
 Evals: target@500 + PV500@500 both seeds where feasible (s11+s23;
 partitioned dgx2-first while dgx disk gate is recovered).
 
+## 37. SEQREP: phonetic-capability replay for sequential preservation (PREREGISTERED 2026-12-17 per Neon #5 Q2 Rank 1; stage ANCHOR28)
+
+Mandatory pre-checks done: §34 SEQ replay manifest = r9pool7s only ⇒ DE
+share in replay was 0%. Arm: parent DEACQ-S11@500 (EMA), donor ES R1
+share 0.25 (exact §34), 500 steps, replay manifest = mixed file built
+deterministically: 70% PV pool rows + 30% DE capability pool (DE train
+rows containing ç/x plus speaker-stratified general DE R1/R2 rows; 0 eval
+rows), `--max-replay-rows 3000` as control. Control = SEQDEESR-S11 (§34).
+Gates (Neon): DE retention ΔPER ≤+0.015 (CI-upper ≤+0.020); ç recall
+≥0.95 / x FA ≤0.05 (QUOTABLE cell incl. codec tier); ES PER ≤0.095;
+PV macro CI-upper ≤+0.020 and caps ≤3. Screen s11 first; s23 confirm
+only if pass. Falsifier: DE Δ>+0.020 ⇒ plain-LSD capability replay
+insufficient → Rank 2 selective distillation (same manifest).
+
+## 38. T3-C1/C2: matched-seconds controls (PREREGISTERED 2026-12-17 per Neon #5 Q3; stage ANCHOR28)
+
+T3 frag donor exposes ~1/3 donor-seconds/step of B3 (5.0 s vs 14.7 s rows
+at equal draws). Complementary pair (s11 screens, B3 recipe otherwise):
+- **T3-C1 (full-utterance, seconds-matched down)**: FR R3 donor,
+  `--donor-share 0.0833` (≈333 draws × 14.7 s ≈ frag 1000 × 5 s), 500 steps.
+  Replay share rises (declared confound).
+- **T3-C2 (fragment, seconds-matched up)**: T3 frag donor,
+  `--donor-share 0.75` (3000 draws × 5 s ≈ B3 donor-seconds). Replay
+  share falls (declared confound).
+Decision matrix per Neon #5 Q3 (caps/PER patterns → seconds-confound vs
+fragment-structure vs intrinsic-cost). Evals: FR500 full, FR-frag, PV500.
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
