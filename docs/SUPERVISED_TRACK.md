@@ -2038,6 +2038,21 @@ Gates: DE retention ΔPER ≤+0.0185 (≥50% cut vs SEQ +0.0372) AND ES PER
 ≤0.095 AND PV caps ≤4. Falsifier: DE Δ unchanged ⇒ backbone drift alone
 → Rank-2 distillation / ARCH-03 preconditioning decision.
 
+## 41. SEQANCHOR + FRNAS ablation (PREREGISTERED 2026-12-17; stage ANCHOR28)
+
+SEQENC (§40) falsified: encoder freeze cuts DE retention loss only
++0.0372→+0.0324 (gate ≤+0.0185) despite encoder gradient cosine −0.167.
+- **SEQANCHOR**: exact SEQREP arm (DE parent, ES donor, mixed capability
+  replay) + existing §28 parent-anchored EOS-logit matching on replay
+  rows (`--anchor-eos-weight 0.01`, `--anchor-z-weight 0` — anchor eos
+  only; r7 machinery, no new code). Gates as §37. Falsifier: DE Δ still
+  >+0.020 ⇒ existing anchor insufficient → velocity distillation (r8).
+- **FRNAS**: FR donor = R3 rows whose final segment is NOT a nasalized
+  vowel (608 rows, 0% nasal-final vs R3 16%), B3 recipe otherwise, seeds
+  11+23. Control = B3 (16% nasal-final, caps 10/13). If caps ≤4 ⇒
+  nasal-final load causally drives caps (with PT caps 11/12 convergent).
+  Donor receipt: filtered-R3 manifest (rows verbatim from R3).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch

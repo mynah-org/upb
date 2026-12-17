@@ -1,0 +1,90 @@
+{
+  "schema": "upb-codec-ceiling-compare/1",
+  "auc_tolerance": 0.05,
+  "name": "de_cx",
+  "real": {
+    "status": "validated",
+    "schema": "upb-identity-calibration/2"
+  },
+  "codec": {
+    "status": "validated",
+    "schema": "upb-identity-calibration/2"
+  },
+  "headline": {
+    "real_auc": 0.9562,
+    "codec_auc": 0.9418,
+    "auc_delta": -0.0144,
+    "auc_drop": 0.0144,
+    "real_threshold": -3.849728683351119,
+    "codec_threshold": -3.716781217791177,
+    "threshold_delta": 0.132947,
+    "real_balanced_accuracy": 0.9523,
+    "codec_balanced_accuracy": 0.9291,
+    "balanced_accuracy_delta": -0.0232,
+    "verdict": "PASS"
+  },
+  "per_symbol": {
+    "x": {
+      "real_n": 240,
+      "codec_n": 89,
+      "real_judged_positive": 0.0375,
+      "codec_judged_positive": 0.0562,
+      "delta_judged_positive": 0.0187,
+      "present_in_both": true
+    },
+    "ç": {
+      "real_n": 639,
+      "codec_n": 257,
+      "real_judged_positive": 0.9421,
+      "codec_judged_positive": 0.9144,
+      "delta_judged_positive": -0.0277,
+      "present_in_both": true
+    }
+  },
+  "pairs": {
+    "ç|x": {
+      "real_auc": 0.9562,
+      "codec_auc": 0.9418,
+      "auc_delta": -0.0144,
+      "auc_drop": 0.0144,
+      "real_balanced_accuracy": 0.9523,
+      "codec_balanced_accuracy": 0.9291,
+      "balanced_accuracy_delta": -0.0232,
+      "real_n": [
+        639,
+        240
+      ],
+      "codec_n": [
+        257,
+        89
+      ],
+      "verdict": "PASS"
+    }
+  },
+  "codec_ceilings": {
+    "headline": "PASS",
+    "pairs": {
+      "ç|x": "PASS"
+    }
+  },
+  "tiers": {
+    "tier": "QUOTABLE",
+    "codec_to_codec_gates_ok": true,
+    "cross_real_to_codec": {
+      "recall": 0.923191,
+      "false_alarm": 0.033019,
+      "false_alarm_real": 0.0375,
+      "delta_false_alarm": -0.004481,
+      "coverage": 0.994407,
+      "n_positive_read": 677,
+      "n_negative_read": 212
+    },
+    "cross_reasons": [],
+    "rule": "QUOTABLE iff Codec->Codec gates (AUC>=0.90, BA>=0.85) and cross operating gates (recall>=0.80, twin FA<=0.15, dFA<=+0.05, coverage>=0.95, AUC drop<=0.05, BA drop>=-0.05); CODEC_CALIBRATED iff only Codec->Codec passes; CODEC_FRAGILE iff Codec->Codec fails"
+  },
+  "verdict": "PASS",
+  "reasons": [],
+  "limits": "per-panel/per-language codec ceiling only; a PASS does not validate generated-speech probes (roundtripped real speech is not generated speech); auc_tolerance is stated, not calibrated",
+  "calib_real": "/home/gabriele/upb-runtime/readout-input-r0r5/night2/calib_de_cx.json",
+  "calib_codec": "/home/gabriele/upb-runtime/readout-input-r0r5/night2/calib_codec_de_cx.json"
+}
