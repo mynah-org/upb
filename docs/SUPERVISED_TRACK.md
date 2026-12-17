@@ -2104,3 +2104,40 @@ Combination note: TRIM × D1 evaluated only if TRIM alone shows effect.
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
   penalty (ill-posed under teacher-forced flow-matching without rollouts).
+
+## 45. SEQDIST readout + dose escalation (PREREGISTERED 2026-12-17 night session; stage VELDIST8)
+
+SEQDIST s11 (λ_vel=1.0, §37 manifest/recipe, parent DEACQ-S11@500) READ OUT
+(`reviews/20261217_seqdist/REPORT.md`): overall FAIL vs §37 gates — DE Δ
+paired vs parent +0.0144 [+0.0051,+0.0237] (CI-upper >+0.020), PV macro
+CI-upper +0.0287, PV caps valid-only 4 (>3); ç PASS (recall 0.9558, x FA
+0.0429, coverage 296/296), ES PASS (0.0883 ≤0.095). But vs matched controls
+the effect is material: DE Δ −0.0226 [−0.0335,−0.0122] vs SEQREP and
+−0.0217 vs SEQANCH (eos-anchor-only), i.e. residual DE loss ~60% below every
+prior preservation screen (+0.032…+0.037). Telemetry: λ_vel=1.0 contributes
+only ~0.9% of late-training flow loss (weighted ratio median 0.0090) — the
+dose is far from saturation. Residual DE regression is diffuse (other
+subs 78%), not ç|x-specific.
+
+Arms (s11 screen first; envelope justification: result-motivated dose
+response + independent seed confirmation of a measured partial effect):
+- **SEQDIST2 (dgx)**: exact SEQDIST recipe with `--anchor-vel-weight 2.0`
+  (single-variable dose escalation). Gates as §37. Decision: if DE Δ
+  improves monotonically vs λ=1.0 without ES loss (ES ≤0.095), escalate to
+  λ=4 screen; if DE Δ stalls or ES degrades, the operating point is near
+  λ=1–2 and selective-distillation design (per-regime/per-subgroup) follows.
+- **SEQDIST-S23 (dgx2)**: exact SEQDIST recipe, parent DEACQ-S23@500, seed
+  23, λ=1.0. Purpose: seed replication of the partial effect (paired DE Δ
+  vs s23 parent; §37's s23-confirm-only-on-pass is amended here because the
+  s11 effect vs matched controls is CI-excluding-zero while gates fail on
+  margins — recorded deviation, not a gate weakening: §37 gates stand for
+  any promotion claim).
+- **EOSPIPE (dgx2, after SEQDIST-S23)**: head-silenced dumps of SEQDIST-S11
+  EMA on PV11/PV29/DE11 panels (entry drafts
+  `reviews/20261217_eospipe/EOSPIPE_SEQDIST_DUMP_ENTRIES_20261217.json`),
+  then official eos_repair diagnose→fit→validate→export on CPU; post-repair
+  free-running PV+DE gens queued only after export exists. Tool stays
+  Experimental; no promotion on caps alone (full §43-style gates on the
+  derived checkpoint: calibrated caps, macro Δ, DE PER guard).
+Third cumulative acquisition (DE→ES→PT-distill) is designed but NOT queued:
+it fires only if a λ operating point passes §37 DE/ES gates on s11.

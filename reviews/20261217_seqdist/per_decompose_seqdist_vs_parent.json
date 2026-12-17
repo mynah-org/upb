@@ -1,0 +1,166 @@
+{
+ "schema": "upb-per-decompose/1",
+ "stats": {
+  "seq_file": "/home/gabriele/upb-runtime/exp/nc1/SEQDIST-S11DE-EMA/SEQDIST-S11DE-EMA_preserve/recognition.json",
+  "deacq_file": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+  "n_seq_items": 100,
+  "n_deacq_items": 100,
+  "n_matched": 100,
+  "only_seq": [],
+  "only_deacq": [],
+  "seq_agg_reported": {
+   "per": 0.09649270011746937,
+   "mean_utterance_per": 0.09790905654863033,
+   "hit_max_frames_rate": 0.08,
+   "status": "COMPLETE"
+  },
+  "deacq_agg_reported": {
+   "per": 0.07895620070481625,
+   "mean_utterance_per": 0.08353626795748552,
+   "hit_max_frames_rate": 0.03,
+   "status": "COMPLETE"
+  },
+  "ref_mismatch_items": 0,
+  "edits_mismatch_seq": 0,
+  "edits_mismatch_deacq": 0
+ },
+ "systems": {
+  "seq": {
+   "pooled": {
+    "del": 304,
+    "del_target_ref": 3,
+    "detail::del_ref_c": 3,
+    "detail::ins_target_hyp": 2,
+    "detail::match_ref_c": 200,
+    "detail::match_ref_x": 64,
+    "detail::sub_c_to_x": 2,
+    "detail::sub_other_to_target": 3,
+    "detail::sub_ref_c": 23,
+    "detail::sub_ref_c_to_other": 21,
+    "detail::sub_ref_x": 6,
+    "detail::sub_ref_x_to_other": 6,
+    "edits_computed": 1150,
+    "hyp_len": 11740,
+    "ins": 126,
+    "items": 100,
+    "match": 10894,
+    "ref_len": 11918,
+    "sub_other": 691,
+    "sub_target_cx": 29,
+    "sub_target_within_pair": 2
+   },
+   "pooled_per_computed": 0.09649270011746937,
+   "mean_utterance_per_computed": 0.09790905654863032,
+   "mean_components": {
+    "sub_target_cx": 0.0026055305407714003,
+    "sub_other": 0.05977662494932747,
+    "del": 0.02467092580776577,
+    "ins": 0.010855975250765681
+   },
+   "hit_max_frames_items": 8,
+   "del_in_cap_items": 44,
+   "ref_len_in_cap_items": 1098
+  },
+  "deacq": {
+   "pooled": {
+    "del": 241,
+    "del_target_ref": 3,
+    "detail::del_ref_c": 2,
+    "detail::del_ref_x": 1,
+    "detail::ins_target_hyp": 1,
+    "detail::match_ref_c": 218,
+    "detail::match_ref_x": 66,
+    "detail::sub_c_to_x": 1,
+    "detail::sub_other_to_target": 3,
+    "detail::sub_ref_c": 6,
+    "detail::sub_ref_c_to_other": 5,
+    "detail::sub_ref_x": 3,
+    "detail::sub_ref_x_to_other": 3,
+    "edits_computed": 941,
+    "hyp_len": 11825,
+    "ins": 148,
+    "items": 100,
+    "match": 11125,
+    "ref_len": 11918,
+    "sub_other": 543,
+    "sub_target_cx": 9,
+    "sub_target_within_pair": 1
+   },
+   "pooled_per_computed": 0.07895620070481625,
+   "mean_utterance_per_computed": 0.0835362679574855,
+   "mean_components": {
+    "sub_target_cx": 0.0008535735386358947,
+    "sub_other": 0.04850431182063982,
+    "del": 0.020004297618755204,
+    "ins": 0.01417408497945459
+   },
+   "hit_max_frames_items": 3,
+   "del_in_cap_items": 15,
+   "ref_len_in_cap_items": 496
+  }
+ },
+ "delta": {
+  "pooled": {
+   "sub_target_cx": {
+    "delta_per": 0.0016781339150864238,
+    "share_of_delta": 0.09569377990430629,
+    "seq_count": 29,
+    "deacq_count": 9
+   },
+   "sub_other": {
+    "delta_per": 0.012418190971639535,
+    "share_of_delta": 0.7081339712918665,
+    "seq_count": 691,
+    "deacq_count": 543
+   },
+   "del": {
+    "delta_per": 0.0052861218325222364,
+    "share_of_delta": 0.3014354066985649,
+    "seq_count": 304,
+    "deacq_count": 241
+   },
+   "ins": {
+    "delta_per": -0.0018459473065950659,
+    "share_of_delta": -0.10526315789473689,
+    "seq_count": 126,
+    "deacq_count": 148
+   },
+   "total": 0.017536499412653117
+  },
+  "mean_utterance": {
+   "sub_target_cx": {
+    "delta_per": 0.0017519570021355055,
+    "share_of_delta": 0.1218940215411573
+   },
+   "sub_other": {
+    "delta_per": 0.01127231312868765,
+    "share_of_delta": 0.7842815649311513
+   },
+   "del": {
+    "delta_per": 0.004666628189010567,
+    "share_of_delta": 0.3246849530567585
+   },
+   "ins": {
+    "delta_per": -0.003318109728688909,
+    "share_of_delta": -0.23086053952906696
+   },
+   "total": 0.014372788591144811
+  },
+  "deletions_detail": {
+   "seq_del_total": 304,
+   "seq_del_in_hit_max_frames_items": 44,
+   "seq_del_target_ref": 3,
+   "deacq_del_total": 241,
+   "deacq_del_in_hit_max_frames_items": 15,
+   "seq_hit_max_frames_items": 8,
+   "deacq_hit_max_frames_items": 3
+  },
+  "neon_gate": {
+   "mean_delta_total": 0.014372788591144811,
+   "del_share_of_mean_delta": 0.3246849530567585,
+   "sub_target_cx_share_of_mean_delta": 0.1218940215411573,
+   "sub_other_share_of_mean_delta": 0.7842815649311513,
+   "ins_share_of_mean_delta": -0.23086053952906696
+  }
+ }
+}
