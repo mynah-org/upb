@@ -2025,6 +2025,19 @@ contrast cell calibrated (CPU, follow-up) — PER alone never promotes.
 Anchor-transfer Stage-1 (FR_R1/DE_R1/W2 → PT dense checkpoints) runs
 only if Stage-0 direct FR-vs-DE paired screen supports it.
 
+## 40. SEQENC: encoder-freeze sequential step (PREREGISTERED 2026-12-17; stage ANCHOR28)
+
+Phase A gradient audit at SEQ checkpoint (Neon #5 Q4): backbone
+DE-vs-ES gradient cosines ≈0 in all L0–23 bands (PCGrad stays dead);
+**encoder_cpe cosine −0.167** — the only substantial conflict.
+Arm: exact §34 SEQ recipe (parent DEACQ-S11@500 EMA, ES R1 donor share
+0.25, default PV replay, 500 steps, seed 11, dgx) except
+`--lr-encoder 0` (encoder frozen). Hypothesis: encoder drift during the
+ES step drives DE retention loss (diffuse subs, §7 decomposition).
+Gates: DE retention ΔPER ≤+0.0185 (≥50% cut vs SEQ +0.0372) AND ES PER
+≤0.095 AND PV caps ≤4. Falsifier: DE Δ unchanged ⇒ backbone drift alone
+→ Rank-2 distillation / ARCH-03 preconditioning decision.
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
