@@ -50,6 +50,7 @@ statistics (paired bootstrap core) — UPB tools never reimplement them.
 | `activation_analysis.py` | Diagnostic-only | Saved-activation geometry incl. contrast-Δ alignment; no causal claim |
 | `codec_ceiling.py` | Experimental | Mimi roundtrip + three-regime codec tiers for probe calibration |
 | `activation_capture.py` | Experimental | Layer + attention-routing capture (pair and single-row modes); GPU smoke-validated |
+| `boundary_gaps.py` | Experimental | Boundary-aligned inter-word gaps: reference `words[]` (+source/sidecar joins) or generated wav forced alignment / energy proxy |
 
 Linked, not restated: `AGENTS.md` (rules; symmetric deployment §11), `STATE.md`,
 `PLAN.md`, `docs/SUPERVISED_TRACK.md` (track + gates), `docs/STANDALONE.md`
@@ -1430,6 +1431,80 @@ tested by generation (§32 gates), not implied by the tool. Verified:
 `tests/test_blend_subset.py` (10 pure tests, endpoints/subset discipline);
 worker tensor-equality smoke vs the BB1 graft required before panel
 generations (exit 0 is not a pass).
+
+## 29b. `boundary_gaps.py` — boundary-aligned pause/gap measurer (M2) — Experimental
+
+**Problem.** The prosody audits (`reviews/20261216_prosody_audit/REPORT.md` §A3,
+`reviews/20261216_night_prosody/REPORT.md` (i)) found no boundary-aligned pause
+measurer at the STIT pin: `stit.alignment` only validates existing `words[]`,
+`stit.acoustic` gives pause totals, and generation-side gaps had no instrument.
+This tool is that measurer: inter-word gaps at labelled sites vs control sites,
+continuous seconds first, B-class second.
+
+**How.** One gap definition (`next.start − prev.end`), three timing sources.
+*Reference:* rows with `words[]` directly, or pool rows joined by
+`split.source_audio` to a `--source` data_N manifest (the `build_g1_sidecar`
+join; bounds checked on the source clock), optionally labelled by a `--sidecar`
+(`filename`-keyed `boundary_events` + `boundary_known` bool-or-per-word-list,
+target-aligned; unknown stays unknown, never a negative). *Generate `--mode
+forced`:* CTC Viterbi forced alignment of the requested phones — wav2vec2
+log-posteriors → pinned `stit.ctc_tail.expected_phones` (per word) →
+`map_phones` → `viterbi_states` (the `fr_nasal_export.py` pattern; the pin ships
+no packaged wav→word-times function, and the recognition runner's `times` are
+greedy spans of heard phones, not an alignment to the request). Word = aligned
+iff every phone gets ≥1 frame (20 ms); coverage < `--min-coverage` (0.95)
+refuses the item with no gap classes emitted; unmapped phones refuse;
+`fit`/`p_complete`/`k_hat` from `ctc_tail.verify` are recorded, not gated
+(uncalibrated at the pin). *Generate `--mode proxy`:* unattributed internal
+energy gaps from pinned `stit.speech_bounds.frame_levels` (same threshold rule
+as `speech_bounds.measure`), `boundary_attributed: false`,
+`vad_ground_truth: false` — bounds on internal silence, never word attribution.
+Classes B0 <0.10 s / B1 0.10–0.30 s / B2 ≥0.30 s (Neon #3 Q2, fixed pre-calibration).
+Pre-boundary lengthening `sec_per_phone_ratio` = (word dur/phones) ÷ utterance
+(dur/phones), emitted per word and on the following gap. Gap math never reads
+boundary labels (label-swap mutation test-pinned). Fail-closed throughout:
+missing/inverted/non-monotonic times, negative gaps, IPA mismatch, malformed
+joins all abstain with counted reasons.
+
+**Usage.** `--help`-verified (worker CPU via `cpu.sh` for real audio):
+`boundary_gaps.py reference MANIFEST.jsonl --out OUT.json [--source DATA_N.jsonl]
+[--sidecar SIDECAR.jsonl] [--summary-out S.json] [--max-items N] [--stit-src DIR]
+[--no-segment]`; `boundary_gaps.py generate MANIFEST.jsonl --out OUT.json
+--mode {forced,proxy} [--model-dir SNAPSHOT] [--min-coverage 0.95] [--threads 3]
+[...]`. Exit 0 = ≥1 measured item, 4 = none measured, 6 = output exists.
+
+**I/O.** `upb-boundary-gaps/1`: mode, input SHA-256s/row counts, STIT module,
+recogniser identity (forced), constants + limits, summary (measured/abstained/
+reasons/gaps-by-class), items (per-word times/durations/ratios; per-gap
+seconds/class/label/lengthening; forced coverage + align features; proxy span
++ unattributed gaps).
+
+**Limits.** Continuous `gap_s` is the measurement; B-classes near an edge within
+one timing-source resolution step are unreliable. Reference gaps inherit the
+data_N aligner bias (+0.4…0.5 s word-end on CV material, `stit.alignment`);
+generation gaps inherit CTC frame-span compression (20 ms frames, peaky spans)
+— never pool raw gaps across sides without stating the source. Forced spans
+exist even for wrong content (forced alignment always aligns): quote gaps only
+where the recogniser cell is calibrated on real speech of that language.
+**This tool proves no pause-relocation claim** without coverage + calibration +
+paired site-vs-control design (the A1 causal readout's NEGATIVE-for-tested-form
+untouched). Proxy gaps are energy estimates, not VAD ground truth.
+
+**Tests.** `python3 -m pytest -q tests/test_boundary_gaps.py` (24 pure: class
+edges, gap/lengthening arithmetic, label-swap + unknown-not-negative, all
+validation defects, split/source join incl. source-clock bounds regression,
+sidecar bool/list formats, Viterbi→words + coverage gate, proxy gaps/refusals,
+CLI end-to-end on a fake STIT + synthetic WAV, refuse-overwrite).
+
+**Example (worker CPU smokes, 2026-12-17; `reviews/20261217_m2/REPORT.md`).**
+Reference: one G1 pool row joined pool→data_N→g1-a01 sidecar → measured, 5 words,
+gaps B0×3/B1×1, boundary labels carried. Generate proxy and forced on
+ANCHORXL2KPV500 item `en__14449439516409895989` seed 11 → proxy speech span
+[0, 3.62 s]; forced coverage 13/13, gaps B0×10/B1×2, last word ends 3.58 s
+(the two independent instruments agree; `verify` recorded `fit −0.255`,
+`p_complete 0.38`, verdict `missing` — recorded, not gated, thresholds
+uncalibrated). **Place:** §26-adjacent prosody measurement; calibration input
+for any future boundary panel (night-report N2 step 0), never a gate alone.
 
 ## Developer guide
 
