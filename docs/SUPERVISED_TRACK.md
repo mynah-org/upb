@@ -2053,6 +2053,19 @@ SEQENC (§40) falsified: encoder freeze cuts DE retention loss only
   nasal-final load causally drives caps (with PT caps 11/12 convergent).
   Donor receipt: filtered-R3 manifest (rows verbatim from R3).
 
+## 42. PT-ANCHOR Stage-1: matched-parent transfer test (PREREGISTERED 2026-12-17 per Neon #5 Q5; stage ANCHOR28)
+
+Stage-0 screen (zero-shot PT PER by parent@500, paired): W2 0.364,
+FR_R1 0.376 (Δ vs W2 +0.012 ns), DE_R1 0.399 (Δ +0.034 CI>0), ES 0.404;
+direct FR-vs-DE −0.0223 CI [−0.035,−0.009] — screen criterion met
+(magnitude ≥0.020, CI<0) though FR parent remains worse than W2.
+Stage-1 causal arms (s11, PT R1 donor, saves 50/100/200/350/500):
+W2→PT (dgx), DE_R1@500→PT (dgx), FR_R1@500→PT (dgx2). Metrics: PT PER
+@100 (primary), steps-to-80%-gain S*, PT@500, PV500 caps@500.
+Supported iff FR-parent beats DE-parent by ≥0.015 PT PER @100 (CI<0)
+OR S* cut ≥40%, without PV caps >4. Falsified if FR≈DE within ±0.005
+at 100 and 500 (generic warmup only).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
