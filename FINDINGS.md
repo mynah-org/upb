@@ -389,7 +389,17 @@ measurer exists.
   from R1 1/0. Dose reduction is not a universal cap law.
 - Sequential acquisition DE→ES (§34): second step degrades first-language
   retention Δ+0.037 CI>0 (PER 0.079→0.121) while acquiring ES normally —
-  cumulative interference at this recipe, not erasure.
+  cumulative interference at this recipe, not erasure. Screened remedies
+  all fail at s11: phonetic-capability replay Δ+0.037, encoder freeze
+  Δ+0.032, capability replay + EOS anchor Δ+0.036. Regression is diffuse
+  (non-ç/x subs 59%, deletions 23%; ç retained 0.965). Phase A gradients
+  at SEQ θ: backbone cosines ≈0 all bands/subgroups; encoder −0.167.
+- Speaker count excluded as caps driver (§36 cross): FR 72spk/1h caps 4/3
+  = FR 24spk/1h; DE 62spk/3.1h caps 1/2. Nasal-final donor load partially
+  causal: FRNAS (0% nasal-final) caps 7/7 vs B3 10/13 at PER +0.012;
+  PT (13.8% nasal-final) caps 12/11 like FR. T3 fragment structure proven
+  vs seconds (C1 full@⅓sec caps 11; C2 frag@matched sec caps 5/6, PER
+  +0.011/+0.024) — tradeoff curve, no free win.
 - Fragment/self-split FR donor (T3, §35): PV500 caps 3/2 and frag-panel
   caps 0/98 both seeds (B3: 10/13, 8/98) at full-FR PER cost +0.040 —
   caps prevented, tradeoff real; donor-seconds confound unresolved

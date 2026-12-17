@@ -256,6 +256,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   dgx2 `E1-DERIVED-moved-20261217/` (hash-verified). Queues drained.
   **Next blockers:** codec tier for ç; T3 seconds-matched control; ES
   continuancy instrument; Tamil recogniser; M1 human fixture. Budget ≈145/380.
+- **NIGHT-3 2026-12-17 (receipt `reviews/20261217_night3/RECEIPT.md`):**
+  storage structural fix dgx 368→545 GB free (+177 GB verified deletions,
+  receipt `reviews/20261217_storage/RECEIPT.md`); 26 historical arch
+  proposals recovered verbatim (Neon H4 gated packs shelved, never run).
+  SEQ preservation screen all FAIL s11: capability replay Δ+0.037,
+  encoder freeze Δ+0.032, replay+anchor Δ+0.036 (control +0.037).
+  Phase A: backbone grad cosines ≈0 (PCGrad dead), encoder −0.167;
+  drift path buggy/unverified. Dose: FR72 caps 4/3 (speakers excluded),
+  DE3H caps 1/2 (no 3 h cliff), FRNAS caps 7/7 (nasal-final partial),
+  PT caps 12/11 acquired to floor (nasal languages cap-heavy).
+  T3-C1 caps 11 (seconds-matched full) vs T3-C2 caps 5/6 PER +0.01/+0.02:
+  fragment structure proven, tradeoff curve remains. DE ç QUOTABLE
+  incl codec. **Next:** distillation/preconditioning (r8 + Neon review),
+  PT nasal cell (running), T3 share tuning. Queues drained; budget ≈150/380.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
