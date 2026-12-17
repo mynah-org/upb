@@ -1,0 +1,17 @@
+{
+ "entries": 806,
+ "gen_rule0de100_output_refs": 0,
+ "rule0_like_ids_present": [],
+ "rule0_sample_manifest_refs": 0,
+ "snapshot_path": "/home/gabriele/upb-runtime/staging-rule0/queue_snapshot.json",
+ "snapshot_sha256": "7a0d8af2c3c39de9257a93ccdd20be052fb0e1f4c1bacf9d95b72c506b93c550",
+ "status_counts": {
+  "BLOCKED": 133,
+  "FAILED": 91,
+  "INCONCLUSIVE": 55,
+  "PASS": 512,
+  "PENDING": 4,
+  "RUNNING": 1,
+  "SKIPPED": 10
+ }
+}

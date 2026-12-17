@@ -2186,3 +2186,22 @@ Per Neon #9 (Q2/Q3; `reviews/20261217_neon9/RECONCILIATION.md`):
   +0.011/+0.024, or T3@1× caps 3/2 at PER +0.040). Falsifier: caps ≥8
   or FR Δ >+0.02 ⇒ no share point dominates; fragment line closes at
   the measured tradeoff curve.
+
+**§46 ADDENDUM — replay-language defect (MEASURED 2026-12-17 night,
+coordinator-verified on worker configs):** every §37-family arm
+(SEQREP, SEQANCH, SEQDIST, SEQDIST2, SEQDISTNULL, SEQZ1) ran with the
+trainer default `--replay-languages en,it,hi,xh,yo,sw,cs`; the DE slice
+of `replay_mixed.jsonl` (724 of 2824 rows; `replay_rows=2099`, zero `de`
+in `replay_rows_by_language` in all four configs read) NEVER entered
+training or anchoring. Consequences: (i) §37's DE-capability-replay
+hypothesis is UNTESTED — the recorded "falsification" is INVALID and is
+superseded by this addendum (matched comparisons among the arms remain
+valid on the effective PV-only replay); (ii) velocity-distillation gains
+are measured on PV-replay rows only; (iii) Rule-0 as designed in Neon #9
+(rows the anchor trains on) is void for DE and is NOT queued — its
+prepared in-pool panel (reviews/20261217_rule0/) is retained as a
+secondary eval for the corrected arm. **SEQDIST-DEREPLAY screen (dgx):**
+exact SEQDIST λ=1 recipe + `--replay-languages en,it,hi,xh,yo,sw,cs,de`
+(single-variable correction; DE rows then enter replay AND velocity
+anchoring). Gates as §37. This supersedes Rule-0 as the next screen
+under every NULL/Z branch.
