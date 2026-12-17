@@ -1,0 +1,28 @@
+[
+ {
+  "id": "SA-E1-DGX-GRADAUDIT-PHB",
+  "command": "mkdir -p $HOME/upb-runtime/exp/nc1/GRADAUDIT-PHA && PYTHONPATH=/home/gabriele/upb-runtime/staging-night3:$HOME/upb /home/gabriele/upb-env/bin/python /home/gabriele/upb-runtime/staging-night3/experiments/prosody/grad_audit.py --checkpoint $HOME/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt --batch DE_all=$HOME/upb-runtime/exp/s1/de_dose/R1.jsonl --batch DE_cx=$HOME/upb-runtime/exp/s1/de_dose/R1.jsonl:mask=\u00e7,x --batch ES_all=$HOME/upb-runtime/exp/s1/es_dose/R1.jsonl --batch ES_r=$HOME/upb-runtime/exp/s1/es_dose/R1.jsonl:mask=r,\u027e --batch PV_replay=/home/gabriele/fable-upb-staging/data/r9pool7s/train.jsonl --model-dir $HOME/upb-runtime/foundation/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --weights ema --rows 64 --micro-batch-size 8 --seed 11 --device cuda --drift-checkpoint $HOME/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt --drift-batch DE_all --out $HOME/upb-runtime/exp/nc1/GRADAUDIT-PHB/grad_audit_phaseA.json > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 1800,
+  "gpu_h": 0.2,
+  "hypothesis": "F5 codec condition for French nasalisation identity legs (a-tilde/a, o-tilde/o, e-tilde/e validated real-side AUC 0.96-0.996; oe-tilde rejected real-side, excluded from tiering): roundtrip the 190-utt panel_fr_nasal panel through Mimi so Codec->Codec and Real->Codec calibrations can be read per vowel. Report: reviews/20261216_measurers_panels/REPORT.md section 4.",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "instrument",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/GRADAUDIT-PHB/grad_audit_phaseA.json"
+     ]
+    }
+   ]
+  },
+  "status": "PENDING"
+ }
+]
