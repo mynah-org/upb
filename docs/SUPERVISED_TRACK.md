@@ -2226,3 +2226,14 @@ excluded from replay_languages to match the λ1 effective config):
 - **SEQREP-S23-clean (dgx, after SEQQDEREPLAY)**: no-velocity matched
   control at s23 ⇒ verifies the distillation gain across seeds (Neon #9
   Q5.3). Gates as §37 throughout.
+
+**SEQQDEREPLAY s11 READ OUT (`reviews/20261217_seqdereplay/REPORT.md`):**
+DE vs parent −0.0005 [−0.0047,+0.0036] (retention loss eliminated); vs λ1
+−0.0149 CI<0; ES 0.0899 PASS; PV macro CI-upper +0.0148 PASS; ç PASS;
+**PV caps valid-only 5 FAIL (sole failing §37 clause)**. Capability replay
+SUPPORTED for the tested combined form (s11). §48 addendum:
+**SEQQDEREPLAY2 (dgx, queued)**: exact SEQQDEREPLAY recipe with
+`--anchor-vel-weight 2.0` (single variable; λ=2 previously cut PV caps
+4→2 on the broken replay) aimed at the caps clause. Gates as §37
+including caps ≤3. SEQQDEREPLAY s23 confirmation queued on dgx2 (§47
+chain tail).
