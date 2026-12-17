@@ -2158,3 +2158,31 @@ flow 0.301 ⇒ w_z=0.5 ⇒ ≈0.013×flow, inside the DESIGN §2 band; flag exis
 in r8 CLI, default 0). Gates as §37. EOSPIPE: official-tool CPU pipeline on
 SEQDIST-S11 dumps (diagnose→label→fit→validate; export only on validate
 PASS) — tool remains Experimental.
+
+## 46. Rule-0 diagnostic (conditional) + T3 share screen (PREREGISTERED 2026-12-17 night; stage VELDIST8)
+
+Per Neon #9 (Q2/Q3; `reviews/20261217_neon9/RECONCILIATION.md`):
+- **Rule-0 (fires only if SEQDISTNULL and SEQZ1 both stall):** generate +
+  score DEACQ-S11 (parent) vs SEQDIST-S11 (λ=1) on a deterministic
+  100-utterance sample drawn from the DE slice of the seqrep replay
+  manifest (the in-pool DE rows the anchor actually trains on; ~0.3
+  GPU-h, zero trainer code). Decision: in-pool paired DE Δ <+0.005 ⇒
+  residual is out-of-pool generalisation ⇒ zero-code broadened
+  general-DE replay manifest screen next; Δ ≥+0.010 ⇒ anchoring itself
+  insufficient in-pool ⇒ per-language reweighted anchor screen (variant
+  b, acquire3-only change + new trainer revision + review) or PhaseA2
+  audit first. Entries drafted, queued only on the plateau branch.
+- **Third acquisition:** promotable DE→ES→PT chain remains gated on §37
+  DE/ES pass AND parent PV caps ≤3 valid-only (Neon Q4 two-tier rule;
+  D1-derived checkpoints never parents). A quarantined diagnostic-only
+  compounding probe may fire on the plateau branch after Rule-0; never
+  promoted, caps a primary readout.
+- **T3-SHARE (dgx, queued immediately; stage VELDIST8 with all anchor
+  flags off = r7-equivalent behaviour, test-pinned bit-identity):** B3
+  recipe with fragment donor at `--donor-share 0.5` (between T3@1× 0.25
+  and T3-C2 0.75), seed 11, parent W2-HYBRID@8000 EMA. Evals FR500-full,
+  FR-frag, PV500 @500. Gates: PV caps ≤4 AND FR PER Δ vs B3 ≤+0.010
+  (a strictly better tradeoff point than C2's caps 5/6 at PER
+  +0.011/+0.024, or T3@1× caps 3/2 at PER +0.040). Falsifier: caps ≥8
+  or FR Δ >+0.02 ⇒ no share point dominates; fragment line closes at
+  the measured tradeoff curve.
