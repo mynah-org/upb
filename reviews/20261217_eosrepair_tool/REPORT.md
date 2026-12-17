@@ -1,8 +1,17 @@
 # `eos_repair.py` — gated D1 EOS repair tool: build + smoke report
 
 **Date:** 2026-12-17 · **Status:** Experimental (pure core tested, worker CPU
-smokes run; **not** independently/Neon reviewed — promotion of any result
-from this tool waits for that review per `docs/REVIEW_POLICY.md`).
+smokes run; Neon review #6a received 2026-12-17 and its blocking fixes
+applied in the fix pass of §7 below — **re-review still pending**, promotion
+of any result from this tool waits for it per `docs/REVIEW_POLICY.md`).
+**Corrections to the original text below (Neon #6a):** the original
+"all outputs written atomically" claim was false for derivation/config/
+index/labels/stems/extract writes (now fixed, §7.8); original `diagnose`
+read the confirm split offline (now excluded, §7.2); `fit2`'s pooled
+`n=83` screen double-counts repeat seeds s11r/s29r of one panel (honest
+unique pooled replay n = 55–58, §7.4); `DEFAULT_SHIFTS` sign is now
+verified in `eos_replay.stop_frame` (shift ADDED to logits) and the grid
+extended to +4 (§7.4). §4's validate FAIL is superseded by §7.9.
 **Ownership honoured:** only `experiments/prosody/eos_repair.py` (new),
 `tests/test_eos_repair.py` (new), one appended section (§30) in
 `docs/RESEARCH_TOOLS.md`, and this report. No GPU entries queued, no worker
@@ -209,3 +218,61 @@ checkpoint remain a separate coordinator-queued step before any release.
 - Any scientific claim about a specific checkpoint: the smokes reproduce
   `fit2`'s screen and diagnose B3500's pathology; free-running behaviour of
   a refit head was not measured here.
+
+## 7. Fix pass (Neon #6a, 2026-12-17) — fix-by-fix mapping
+
+Authoritative source: `reviews/20261217_neon6/NEON_RAW6A_20261217.txt`
+Q1–Q5. Tests: **45 passed** (`python3 -m pytest -q tests/test_eos_repair.py`).
+Verified in `eos_replay.py` source before redesigning: `stop_frame` adds
+the shift to every logit (`v + shift > threshold`, positive = earlier
+stop), and `classify` assigns exactly one of empty/early/good/late/never
+per judged item (empty checked before early), so `premature = early +
+empty` is disjoint and well-defined.
+
+| # | Neon item | Fix |
+|---|---|---|
+| 7.1 | Export fail-closed (Q1.1, Q5.1.1/1.2) | cfg must equal fit valid_for.cfg (mismatch refuses, tested); `--fit-receipt` + `--validate-receipt` required, validate `pass is True` required unless `--override-validate-fail` (stamped `valid_for.validate_override` + `validate_binding`); head sha256 must match BOTH receipts; supplied diagnose receipt must be EOS_PATHOLOGY (pipeline always supplies); head check vs INPUT head dict reshaped/cast, both tensors values+dtypes. Tests: `test_export_fail_closed_bindings` (9 refusal/override cases). |
+| 7.2 | Diagnose reads confirm (Q1.2.1) | Diagnose evaluates fit+replay only (tables, proof loop, labelled shares); `n_confirm_excluded` recorded. Test pins healthy verdict with confirm nevers present. |
+| 7.3 | `_prepare` hardening (Q1.2.2–4) | Enforces valid_for agreement across regime metas (missing meta = refusal), duplicate item/row ids raise (no silent overwrite; malformed rows propagate), merged-universe speaker/`split_of`/language agreement via the real `adapter.join(verify_split=True)`; only crossing/invalid drops explain missing labels — everything else fails closed. Validate PASS additionally requires `--head-orig` proof (missing ⇒ INCONCLUSIVE). Tests: duplicate-id diagnose CLI, confirm exclusion, wrong-head integrity. |
+| 7.4 | Two-level paired gate (Q2, Q1.3–4) | New `evaluate_validate`: premature=early+empty; per-regime unique judged ≥30 + labelled_share ≥0.50 and pooled unique ≥80 (dedupe by filename, first wins) else INCONCLUSIVE; pooled premature ≤0.03 + CP-upper ≤0.08; per-regime premature ≤0.05 + CP-lower ≤0.02 + paired non-regression (net ≤ max(1,⌊0.02n⌋), exact McNemar p>0.05 via pure-python binomial tails); never ≤1% and ≤ served; pathological Δgood ≥+0.10 + McNemar gain p<0.05, healthy Δgood ≥−0.02, ≥1 pathological significant gain; ONE pooled bias shift on pooled fit split, grid extended to +4 (sign verified), compared only if bias-only passes pooled premature/never safety, refit must lead by Δgood ≥+0.02 else USE_BIAS_ONLY. Precedence FAIL > USE_BIAS_ONLY > INCONCLUSIVE > PASS. Denominator parity vs screen asserted. CP/McNemar pure functions tested at Neon anchors (CP-upper(2,55)=11.0%, CP-lower(1,29)=0.18%, CP-lower(3,29)=2.9%, CP-upper(0,20)=13.9%). |
+| 7.5 | Coverage contract (Q3) | Export `valid_for` gains `covered_languages` (unique judged ≥15 + share ≥0.50 + catastrophe guard + never ≤1%), `unvalidated_languages` with reasons (LOW_LABEL_COVERAGE first), `held_out_languages_checked` (held-out-from-fit guardrail passers; else `scope=CLOSED_LANGUAGE_SET_ONLY`), `validated_duration_range_s=[p05,p95]` (item end_max, fallback frames/12.5), `export_stage=CANDIDATE_PENDING_FREE_RUNNING_CONFIRM`. Pure `coverage_contract` + test. |
+| 7.6 | Receipt provenance (Q4) | fit_receipt records dump dirs + index/meta sha256; ALL receipts record eos_replay/eos_fit_adapter/derive sha256 (`next_sources`); valid_for gains threshold/countdown/lang_mode/unknown_language (explicit null+reason when metas don't record them — serving threshold is the production −1, never the dump's silenced 1e9). |
+| 7.7 | Pipeline (Q1.5.5) | Explicit missing `--items` → FileNotFoundError, CLI exit 2, no work dir, no silent label launch (label stage only when `--items` not given). `--weights`/`--head-set` validated upfront against each other AND dump metas before any stage/fit. Tests pin both. |
+| 7.8 | Atomic writes (Q1.5.4) | derivation/config/index/labels/stems/logs via tmp+fsync+replace (`write_json_atomic`/`write_text_atomic`); `extract_head_to` fsyncs before replace; torch checkpoint save fsynced before proof reload. |
+| 7.9 | Diagnose denominators (Q1.3.1) | Pooled raw AND unique-by-filename counts in diagnose receipt (smoke: raw 316 fit+replay items → unique 188, 128 repeat-seed duplicates dropped). Repeat-seed non-independence noted in docs (fit2 pooled replay 83 judged = 55 unique s11r+fr items at first count; 58 with s29r-only-judged filenames unioned). |
+
+### 7.9-fit2 recomputed under the Q2 gate (worker re-smoke, dgx)
+
+Staged final script sha256 `3470929d…` (identical local/staged).
+`diagnose2`: EOS_PATHOLOGY exit 3 (fit+replay only: s11r judged 55
+never 9.1% premature 3.6%; s29r judged 56 never 14.3%; fr judged 54
+never 1.9%). `validate3` (all three regimes, pathological per diagnose,
+fit2 head, head proof PROVEN): **INCONCLUSIVE exit 4** — exactly Neon's
+expected verdict. No hard gate fails: per-regime premature CP-lowers
+0.18%/0.00%/0.20% ≤ 2%, paired premature non-regression passes
+(net new 0/0/+1 within limit, McNemar harm p 1.0/1.0/0.5), never 0
+everywhere, Δgood +0.655/+0.643/+0.231 with significant paired gains.
+Coverage floors unmet: unique judged 29/28/26 < 30, labelled shares
+0.468/0.452 < 0.50 (multi-lang regimes), pooled unique 58 < 80, pooled
+premature 2/58 = 3.45% with CP-upper 10.5% > 8% recorded as
+underpowered (not hard FAIL). No pooled bias shift qualified
+(`chosen=None` over the extended grid), so the bias gate is
+NOT_APPLICABLE. Coverage by language: only fr (26 unique, share 0.84)
+and it (9) approach floors; hi/xh 0 judged (share 0.0), yo share 0.19 —
+export would stamp them `LOW_LABEL_COVERAGE` unvalidated. fit2 remains
+eligible for widened panels (≥30/regime, ≥80 pooled unique) or an
+explicit coordinator override to free-running confirmation; it is not
+auto-PASS and not FAIL.
+
+### 7.10 Remaining NOT verified (after fix pass)
+
+- Neon re-review of the fixed code (this pass implements #6a; a fresh
+  review round is still required before results are authoritative).
+- Worker execution of `export` on a real checkpoint and of the full
+  `pipeline` (label stage + dump subprocess paths still unexecuted on a
+  worker; builders/dry-run tested). dgx2 staging of the final script.
+- `--neg-rejected` effectiveness (still 0 negative-only items with the
+  current labeller vocabulary; unchanged from §6).
+- CONDITION: pooled bias *selection* sees repeat-seed items repeatedly
+  (upstream `choose_shift` semantics); the bias *comparison* is on the
+  de-duplicated pooled set. Documented in §30.
