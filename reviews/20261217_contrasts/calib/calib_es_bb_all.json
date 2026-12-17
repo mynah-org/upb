@@ -1,0 +1,59 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "es_bb_all",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "β"
+ ],
+ "negative_symbols": [
+  "b"
+ ],
+ "positive_tokens": [
+  "β"
+ ],
+ "negative_tokens": [
+  "b"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 668,
+   "neg": 478
+  },
+  "report": {
+   "pos": 463,
+   "neg": 326
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -0.5322944124047745,
+ "auc": 0.6498,
+ "positive_judged_positive": 0.6091,
+ "negative_judged_negative": 0.6043,
+ "balanced_accuracy": 0.6067,
+ "per_token_report_half": {
+  "b": {
+   "n": 326,
+   "judged_positive": 0.3957
+  },
+  "β": {
+   "n": 463,
+   "judged_positive": 0.6091
+  }
+ },
+ "pairs": {
+  "β|b": {
+   "auc": 0.6498,
+   "balanced_accuracy": 0.6067,
+   "n": [
+    463,
+    326
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.650, balanced accuracy 0.607",
+  "β|b: AUC 0.650, balanced accuracy 0.607"
+ ]
+}

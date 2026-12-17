@@ -1,0 +1,59 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "ac_es_dd_pvutt",
+ "feature": "-closure_share",
+ "positive_symbols": [
+  "ð"
+ ],
+ "negative_symbols": [
+  "d"
+ ],
+ "positive_tokens": [
+  "ð"
+ ],
+ "negative_tokens": [
+  "d"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 1030,
+   "neg": 311
+  },
+  "report": {
+   "pos": 724,
+   "neg": 241
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -0.1923,
+ "auc": 0.5832,
+ "positive_judged_positive": 0.8149,
+ "negative_judged_negative": 0.3361,
+ "balanced_accuracy": 0.5755,
+ "per_token_report_half": {
+  "d": {
+   "n": 241,
+   "judged_positive": 0.6639
+  },
+  "ð": {
+   "n": 724,
+   "judged_positive": 0.8149
+  }
+ },
+ "pairs": {
+  "ð|d": {
+   "auc": 0.5832,
+   "balanced_accuracy": 0.5755,
+   "n": [
+    724,
+    241
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.583, balanced accuracy 0.576",
+  "ð|d: AUC 0.583, balanced accuracy 0.576"
+ ]
+}

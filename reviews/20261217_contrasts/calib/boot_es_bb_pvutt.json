@@ -1,0 +1,50 @@
+{
+ "schema": "upb-contrast-bootstrap/1",
+ "pos_token": "β",
+ "neg_token": "b",
+ "feature": "log max_post(POS) - log max_post(any other symbol), NO_EVIDENCE=-1e9 if POS below floor",
+ "counts": {
+  "pos": 1026,
+  "neg": 423,
+  "unread": 0,
+  "other_sym": 0,
+  "no_speaker": 0
+ },
+ "fit_half0": {
+  "pos_read": 604,
+  "neg_read": 243
+ },
+ "report_half1": {
+  "pos_read": 422,
+  "neg_read": 180,
+  "speakers": 19
+ },
+ "threshold": -0.2237837110504951,
+ "threshold_source": "/home/gabriele/upb-runtime/readout-input-r0r5/night2/calib_es_bb_pvutt.json",
+ "point": {
+  "recall": 0.580568720379147,
+  "twin_false_alarm": 0.5166666666666667,
+  "auc": 0.5660084254870985
+ },
+ "bootstrap_speaker_cluster": {
+  "nboot_requested": 2000,
+  "seed": 12345,
+  "recall_ci95": [
+   0.4036458333333333,
+   0.7441860465116279
+  ],
+  "false_alarm_ci95": [
+   0.3103448275862069,
+   0.7
+  ],
+  "auc_ci95": [
+   0.5061342972943367,
+   0.6414545454545455
+  ],
+  "n_valid_replicates": {
+   "recall": 2000,
+   "false_alarm": 2000,
+   "auc": 2000
+  }
+ }
+}

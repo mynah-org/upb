@@ -1,0 +1,59 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "es_gg_pvutt",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "ɣ"
+ ],
+ "negative_symbols": [
+  "ɡ"
+ ],
+ "positive_tokens": [
+  "ɣ"
+ ],
+ "negative_tokens": [
+  "ɡ"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 215,
+   "neg": 64
+  },
+  "report": {
+   "pos": 123,
+   "neg": 49
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": 0.503923569715695,
+ "auc": 0.6261,
+ "positive_judged_positive": 0.561,
+ "negative_judged_negative": 0.6939,
+ "balanced_accuracy": 0.6274,
+ "per_token_report_half": {
+  "ɡ": {
+   "n": 49,
+   "judged_positive": 0.3061
+  },
+  "ɣ": {
+   "n": 123,
+   "judged_positive": 0.561
+  }
+ },
+ "pairs": {
+  "ɣ|ɡ": {
+   "auc": 0.6261,
+   "balanced_accuracy": 0.6274,
+   "n": [
+    123,
+    49
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.626, balanced accuracy 0.627",
+  "ɣ|ɡ: AUC 0.626, balanced accuracy 0.627"
+ ]
+}

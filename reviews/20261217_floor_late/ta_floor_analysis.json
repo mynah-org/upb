@@ -1,0 +1,136 @@
+{
+ "coverage_hyp_nonempty": {
+  "empty_filenames": [],
+  "n": 257,
+  "n_nonempty": 257,
+  "note": "coverage here = fraction of utterances with a non-empty phone hyp; scorer drops <unk>/<s> tokens before phone_string, so a dropped-<unk> rate is NOT recoverable from recognition.json (not verified).",
+  "rate": 1.0
+ },
+ "edits_total": 6545,
+ "floor_per": 0.4791361639824305,
+ "n_speakers": 11,
+ "n_utterances": 257,
+ "per_speaker": {
+  "ta-taf06796": {
+   "edits": 202,
+   "mean_utterance_per": 0.39,
+   "n": 25,
+   "per_corpus": 0.4106,
+   "ref_len": 492
+  },
+  "ta-taf06958": {
+   "edits": 707,
+   "mean_utterance_per": 0.4512,
+   "n": 25,
+   "per_corpus": 0.4526,
+   "ref_len": 1562
+  },
+  "ta-taf07064": {
+   "edits": 461,
+   "mean_utterance_per": 0.4331,
+   "n": 19,
+   "per_corpus": 0.43,
+   "ref_len": 1072
+  },
+  "ta-taf07894": {
+   "edits": 814,
+   "mean_utterance_per": 0.5015,
+   "n": 25,
+   "per_corpus": 0.5037,
+   "ref_len": 1616
+  },
+  "ta-taf07910": {
+   "edits": 776,
+   "mean_utterance_per": 0.4852,
+   "n": 25,
+   "per_corpus": 0.4949,
+   "ref_len": 1568
+  },
+  "ta-taf09705": {
+   "edits": 738,
+   "mean_utterance_per": 0.4726,
+   "n": 25,
+   "per_corpus": 0.4808,
+   "ref_len": 1535
+  },
+  "ta-tag03191": {
+   "edits": 725,
+   "mean_utterance_per": 0.4653,
+   "n": 25,
+   "per_corpus": 0.4674,
+   "ref_len": 1551
+  },
+  "ta-tag05632": {
+   "edits": 246,
+   "mean_utterance_per": 0.4532,
+   "n": 25,
+   "per_corpus": 0.4843,
+   "ref_len": 508
+  },
+  "ta-tag07879": {
+   "edits": 360,
+   "mean_utterance_per": 0.4547,
+   "n": 13,
+   "per_corpus": 0.4569,
+   "ref_len": 788
+  },
+  "ta-tag08288": {
+   "edits": 756,
+   "mean_utterance_per": 0.527,
+   "n": 25,
+   "per_corpus": 0.5358,
+   "ref_len": 1411
+  },
+  "ta-tag09162": {
+   "edits": 760,
+   "mean_utterance_per": 0.4786,
+   "n": 25,
+   "per_corpus": 0.4881,
+   "ref_len": 1557
+  }
+ },
+ "ref_len_total": 13660,
+ "retroflex_collapse_diagnostic_NOT_scorer_floor": {
+  "note": "diagnostic only: ref retroflexes mapped to alveolar counterparts, hyps unchanged; not a scorer output",
+  "per_corpus_ref_collapsed_hyp_unchanged": 0.42840409956076136
+ },
+ "retroflex_counts": {
+  "ɖ": {
+   "hyp": 0,
+   "ref": 352
+  },
+  "ɭ": {
+   "hyp": 0,
+   "ref": 249
+  },
+  "ɳ": {
+   "hyp": 0,
+   "ref": 142
+  },
+  "ɻ": {
+   "hyp": 0,
+   "ref": 54
+  },
+  "ʂ": {
+   "hyp": 0,
+   "ref": 10
+  },
+  "ʈ": {
+   "hyp": 0,
+   "ref": 274
+  }
+ },
+ "retroflex_ref_total": 1081,
+ "status": "INVALID_EVALUATOR",
+ "ta3_ipa_sensitivity_cached_hyps": {
+  "changed_ref_tokens": 54,
+  "files_with_different_phone_ref": 49,
+  "max_per_shift_bound": 0.003953147877013177,
+  "n": 257,
+  "note": "exact recomputation on cached hyps; transcribe() is ref-independent and floor PER == record PER in scorer output",
+  "per_corpus": 0.47569546120058565
+ },
+ "valid_languages": {
+  "ta": false
+ }
+}

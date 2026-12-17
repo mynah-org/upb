@@ -1,0 +1,4380 @@
+{
+  "schema": "upb-native-free-running-recognition-input/1",
+  "source": "/home/gabriele/fable-upb-staging/run/ta2/ta_eval.jsonl",
+  "source_sha256": "9035dc3663fe9db2d0400d5a92cedc3028aa9d6c36b4c6deb786ed53143ee1ac",
+  "references": [
+    {
+      "filename": "taf_06796_01227296171",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "vˈʌɖʌmˌeːrkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01227296171.wav"
+    },
+    {
+      "filename": "taf_06796_00042395679",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ˈiɹʌɳɖʉ kˈiloːmˌiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00042395679.wav"
+    },
+    {
+      "filename": "taf_06796_01054612481",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "sˈuʈri sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01054612481.wav"
+    },
+    {
+      "filename": "taf_06796_00418445295",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "mˈukkaːl mˈaɪlil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00418445295.wav"
+    },
+    {
+      "filename": "taf_06796_01031399966",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ˈoɹʉ kˈiloːmˌiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01031399966.wav"
+    },
+    {
+      "filename": "taf_06796_00078730005",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ɹˈʌjilil sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00078730005.wav"
+    },
+    {
+      "filename": "taf_06796_01574678473",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "nˈuːʈri ˈaɪmbʌdʉ ˈaɖijil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01574678473.wav"
+    },
+    {
+      "filename": "taf_06796_02020380744",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ˈaɹaɪ mˈaɪlil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02020380744.wav"
+    },
+    {
+      "filename": "taf_06796_01633104277",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "tˈenmeːrkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01633104277.wav"
+    },
+    {
+      "filename": "taf_06796_00480473834",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "pˈʌjʌɳʌm mˈeːrkoɭɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00480473834.wav"
+    },
+    {
+      "filename": "taf_06796_01715263176",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "tˈʌɹʌvʉ ˈiɳaɪppʉ tˈuɳɖikkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01715263176.wav"
+    },
+    {
+      "filename": "taf_06796_02043662216",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "nˈeːɹaːɡʌ sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02043662216.wav"
+    },
+    {
+      "filename": "taf_06796_00671284671",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "lˈeːsaːɡʌ ˈiɖʌdˌʉpʉrʌm vˈʌɭaɪndʉ sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00671284671.wav"
+    },
+    {
+      "filename": "taf_06796_00545012629",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "sˈaːlaɪ pˈiɹijʉm ˈiɖʌttil vˈʌlʌdˌʉpʌkkʌm tˈiɹʉmbˌʌvʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00545012629.wav"
+    },
+    {
+      "filename": "taf_06796_00635374832",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "pɹˈʌt͡ʃːʌnˌaɪjaɪ vˈivʌɹˌittiɖˌʉŋɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00635374832.wav"
+    },
+    {
+      "filename": "taf_06796_00286310711",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ vˈʌlʌppˌʌkkʌmˌiɹʉkkʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00286310711.wav"
+    },
+    {
+      "filename": "taf_06796_01495785219",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "tˈerkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01495785219.wav"
+    },
+    {
+      "filename": "taf_06796_01231936189",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "nˈuːʈri ˈaɪmbʌdʉ ɡˈed͡ʒʌttil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01231936189.wav"
+    },
+    {
+      "filename": "taf_06796_01708852338",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "vˈʌlʌdˌʉpʉrʌm lˈeːsaːɡʌ vˈʌɭaɪndʉ sˈʌɹivil sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01708852338.wav"
+    },
+    {
+      "filename": "taf_06796_01211090225",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "mˈeːrkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01211090225.wav"
+    },
+    {
+      "filename": "taf_06796_01737054861",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ʲˈeɳɳʉrʉ mˈiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01737054861.wav"
+    },
+    {
+      "filename": "taf_06796_01908218385",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "nˈaːnʉrʉ ˈaɖijil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01908218385.wav"
+    },
+    {
+      "filename": "taf_06796_00625974064",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "sˈʌɹivʉb pˈaːdaɪjil tˈoɖʌrndʉ sˈellʌvʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00625974064.wav"
+    },
+    {
+      "filename": "taf_06796_00019711287",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "pˈinnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00019711287.wav"
+    },
+    {
+      "filename": "taf_06796_00344104151",
+      "language": "ta",
+      "speaker": "ta-taf06796",
+      "ipa": "ɹˈʌvʉɳɖˌaːnaːvaɪ ˈuɭɭiɖˌʉɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00344104151.wav"
+    },
+    {
+      "filename": "taf_06958_01311859164",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈaɪeːes ˈamaɪppˌʉkkʉ ʲˈediɹˌaːɡʌ pˈoɹʉɭˌaːdaːɹʌd tˈʌɖaɪ vˈidikkʌ ˈaɪnaː tˈiːrmaːnʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01311859164.wav"
+    },
+    {
+      "filename": "taf_06958_00025598088",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "pˈudijʌ nˈiːdimˌʌnrʌŋɡʌɭ kˈʌʈʈʌppˌʌɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00025598088.wav"
+    },
+    {
+      "filename": "taf_06958_00373673937",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "kɭˈaɪmaːks ʲˈeɖʉttʌ pˈirʌɡʉ ˈiɹʌɳɖʉ nˈaːɭ kˈʌɻit͡ʃːʉ ʲˈenʌkkʉ ˈadʉ ˈavvʌɭˌʌvaː pˈiɖikkˌʌlaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00373673937.wav"
+    },
+    {
+      "filename": "taf_06958_00029022253",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "nˈiɹʌmbˌijʌdʉ vˈaɪɡaɪ ˈaɳaɪ ˈaːʈraɪɡ kˈʌɖʌkkˌʌvʉm kˈuɭikkˌʌvʉm tˈʌɖaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00029022253.wav"
+    },
+    {
+      "filename": "taf_06958_01260677182",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "mˈin ˈiɳaɪppʉ tˈuɳɖikkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01260677182.wav"
+    },
+    {
+      "filename": "taf_06958_00361469887",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "nˈaːn ʲˈennʉɖˌaɪjʌ sˈʌɡoːdˌʌɹijˌʉɖʌn ˈiɳaɪndʉ tˈiɹʉmˌʌɳʌŋɡˌʌɭaɪ pˈorʉppˌeːʈrʉ nˈʌɖʌttiɡ kˈoɖʉkkʉm tˈoɻilˌaɪjʉm sˈejdʉ vˈʌɹʉɡˌireːn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00361469887.wav"
+    },
+    {
+      "filename": "taf_06958_00654001472",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "nˈʌɖiɡʌr sˈʌŋɡʌttˌirkʉ sˈondʌmˌaːnʌ ˈiɖʌttin tˈaːj pˈʌttiɹʌm ʲˈeŋɡʌɭˌiɖʌmdaːn ˈiɹʉkkirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00654001472.wav"
+    },
+    {
+      "filename": "taf_06958_01740464365",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "t͡ʃˈennaɪ kˈaːɲd͡ʒipˌʉɹʌm tˈiɹʉvˌʌɭɭʉr mˈaːvʌʈʈˌʌŋɡʌɭil ˈiɹʉbˌʌtti ˈaɪndʉ sˈenɖi mˈiːʈʈʌɹˌʉkkʉm mˈeːl mˈʌɻaɪ pˈʌdivˌaːɡʌ vˈaːjppiɹˌʉppʌdˌaːɡʌ ˈavʌr kˈurippˌiʈʈaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01740464365.wav"
+    },
+    {
+      "filename": "taf_06958_00315990181",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "kˈuɻaːjɡʌɭ mˈaːʈri ˈamaɪkkˌʌppʌʈʈʌ pˈirʌɡʉ ˈindʌ mˈeːmbaːlʌ pˈʌɳi tˈoɖʌŋɡʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00315990181.wav"
+    },
+    {
+      "filename": "taf_06958_00600557363",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "kˈʌɹibˌijʌn pˈʌɡʉdˌijil pˈʌɖʌɡʉ mˈuːɻɡijˌʌdil pˈʌlʌr ˈirʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00600557363.wav"
+    },
+    {
+      "filename": "taf_06958_01873953266",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "vˈikkˌiliːks nˈirʉvˌʌnʌr ˈasaːnt͡ʃːˌirkʉ ˈiːkkˌʉvʌɖoːr ˈaɹʌsʉ pˈuɡʌlˌiɖʌm ˈaɭittˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01873953266.wav"
+    },
+    {
+      "filename": "taf_06958_00600273062",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "sˈʌbaɪjil pˈeːsʉm pˈoːdʉ kˈuːɖʌ mˈudʌlil pˈeːsʌd tˈʌjʌŋɡˌʉvaːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00600273062.wav"
+    },
+    {
+      "filename": "taf_06958_01157079693",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "sˈiraːr kˈuʈrʌvˌaːɭit͡ʃ sˈʌʈʈʌttil tˈiɹʉttʌm sˈejjʉmvˌʌɹaɪ pˈoːɹaːʈʈʌm tˈoɖʌɹʉm nˈirbʌjˌaːvin tˈaːj",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01157079693.wav"
+    },
+    {
+      "filename": "taf_06958_00248141167",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈavʌɹin nˈaːnɡʉ pˈeɳɡʌɭʉm nˈʌnraːɡʌb pˈʌɖittʉ nˈʌllʌ vˈeːlaɪjil ˈuɭɭʌnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00248141167.wav"
+    },
+    {
+      "filename": "taf_06958_00156240870",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈandʌ ˈaɳijin tˈoɖʌkkʌ ˈaːʈʈʌkkaːɹʌr mˈaːrʈin kˈʌbtil mˈuppʌtti ˈaɪndʉ pˈʌndʉɡˌʌɭil ˈarʉbˌʌdʉ ɹˈʌnɡʌɭ kˈuvittaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00156240870.wav"
+    },
+    {
+      "filename": "taf_06958_01655414903",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "mˈʌleːʂˌijaːvil kˈʌɳidʌ ˈarivˌijʌl pˈaːɖʌŋɡʌɭ mˈʌleː mˈoɻijil kˈʌrpˌikkʌppˌʌɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01655414903.wav"
+    },
+    {
+      "filename": "taf_06958_00956657263",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "tˈiɹʉttˌʌndaɪjin vˈʌɹʉɡˌaɪjaɪ ˈaɖʉttʉ kjˈuːbaːvil pˈunidʌ vˈeɭɭi vˈiɖʉdˌʌlaɪ nˈaːɭaːɡʌ ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00956657263.wav"
+    },
+    {
+      "filename": "taf_06958_00374018116",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈamaɪt͡ʃːˌʌɹin kˈaːɹaɪ vˈʌɻi mˈʌraɪttʉ pˈodʉmˌʌkkʌɭ pˈoːɹaːʈʈʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00374018116.wav"
+    },
+    {
+      "filename": "taf_06958_01878757355",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "nˈaːn ˈoɹʉ pˈeɳ mˈʌʈʈʉndaːn ʲˈenrʉ nˈinaɪkkirˌaːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01878757355.wav"
+    },
+    {
+      "filename": "taf_06958_00681378286",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈindoːnˌeːʂijˌaːvil ˈonbʌdʉ nˈuːʈraːɳɖʉ pˈʌɻʌmˌaɪjaːnʌ ˈindʉɡ kˈoːvil kˈʌɳɖʉpˌiɖikkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00681378286.wav"
+    },
+    {
+      "filename": "taf_06958_01405818442",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈulʌɡʌd tˈʌmiɻ sˈemmoɻi mˈaːnaːʈʈˌinaɪ ˈoʈʈi tˈʌmiɻ vˈikkˌippiːɖˌijaːvˌirkʉ kˈʌʈʈʉɹaɪ ʲˈeɻʉdʉm pˈoːʈʈi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01405818442.wav"
+    },
+    {
+      "filename": "taf_06958_01175892066",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "vˈiɻaːvil pˈeːsijʌ pˈʌɖʌttin nˈaːjʌɡʌn pɹˈʌd͡ʒʌn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01175892066.wav"
+    },
+    {
+      "filename": "taf_06958_01377484962",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈindijˌaːvil sˈirʉvˌʌrɡʌɭ ˈanaɪvˌʌɹʉkkʉm ˈaɖippˌʌɖaɪɡ kˈʌlvi ˈuɹimaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01377484962.wav"
+    },
+    {
+      "filename": "taf_06958_01909196310",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈameɹˌikkˌaːvil vˈaːl sʈɹˈiːɖ ˈaːkkˌiɹʌmˌippʉ pˈoːɹaːʈʈˌʌŋɡʌɭ nˈaːɖeŋɡʉm pˈʌɹʌvˌijʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01909196310.wav"
+    },
+    {
+      "filename": "taf_06958_01627639124",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "kˈʌmboːɖˌijaːvin ˈaŋɡuːr vˈaːɖ kˈoːjil pˈunʌɹˌʌmaɪppʉ nˈiraɪvʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01627639124.wav"
+    },
+    {
+      "filename": "taf_07064_01816215702",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "tˈʌmiɻ tˈelʉŋɡʉ mˈʌlaɪjˌaːɭʌm kˈʌnnʌɖʌm ˈindi sˈiŋɡʌɭʌm ʲˈenʌ ˈaːrʉ mˈoɻiɡˌʌɭilʉm sˈirʌndʌ ɡˈuɳʌt͡ʃːˌittiɹʌ nˈʌɖiɡˌaɪjaːvaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01816215702.wav"
+    },
+    {
+      "filename": "taf_07064_01477396803",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭin kˈaɪdʌʈʈˌʌlʉkkʉ vˈilaɪ nˈirɳʌjˌikkʌ mˈuɖijˌaːdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01477396803.wav"
+    },
+    {
+      "filename": "taf_07064_00203144398",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "mˈinsaːɹʌ ɹˈʌjilˌiliɹˌʉndʉ tˈʌvʌri vˈiɻʉndʉ ˈiɭaɪɲʌr bˈʌli",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00203144398.wav"
+    },
+    {
+      "filename": "taf_07064_01747370214",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "pˈaːkkˌiɡʌɭaɪ ˈalaɪndʉ tˈiɹindʉ vˈʌsʉlˌikkʌ vˈeːɳɖi vˈʌɹʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01747370214.wav"
+    },
+    {
+      "filename": "taf_07064_00525964213",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "ˈindijʌ ɡˈuɹʉ sˈʌttijʌ sˈaːj bˈaːbaː kˈaːlʌmˌaːnaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00525964213.wav"
+    },
+    {
+      "filename": "taf_07064_01870411174",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "kˈeːkkˌirʌ kˈʌdaɪjil nˈaːjʌɡˌikkʉ mˈukkˌijʌttˌʉvʌm ˈiɹʉkkirˌʌdaː ʲˈenrʉdaːn pˈaːrppeːn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01870411174.wav"
+    },
+    {
+      "filename": "taf_07064_01513796513",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "ˈad͡ʒittin tˈʌŋɡaɪjˌaːɡʌ lˈʌkʂmi mˈeːnʌn nˈʌɖittˌʉɭɭaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01513796513.wav"
+    },
+    {
+      "filename": "taf_07064_00933471641",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "kˈirɡittaːn tˈʌlaɪvˌʌɹʉkkʉ ˈulʌɡin tˈuɳit͡ʃːˌʌlaːnʌ pˈeɳɳʉkkaːnʌ vˈiɹʉdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00933471641.wav"
+    },
+    {
+      "filename": "taf_07064_00012413641",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "sˈirʉ mˈudʌlˌiːʈʈaːɭˌʌrɡʌɭaɪ kˈʌvʌɹʌ kˈʌmiʂʌn ˈadiɡˌʌɹippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00012413641.wav"
+    },
+    {
+      "filename": "taf_07064_02027737352",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "ˈaŋɡoːlaː tˈeːrdʌlil ˈaːɭʉm mˈʌkkʌɭ vˈiɖʉdˌʌlaɪ ˈijʌkkʌm vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_02027737352.wav"
+    },
+    {
+      "filename": "taf_07064_00018436857",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "nˈʌɖittʌ ʲˈendʌb pˈʌɖʌttˌilʉm vˈeːdaːɭʌm ˈaɭʌvˌʉkkʉ nˈʌɖippil skˈoːr sˈejdʌdʉ ˈillaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00018436857.wav"
+    },
+    {
+      "filename": "taf_07064_00946389687",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "hˈoːmʌm sˈejjʉm pˈoːdʉ kˈurippˌiʈʈʌ ˈaːvʌrttˌiɡʌɭaɪ ˈut͡ʃːʌɹˌikkʉm sˈʌmʌjˌʌttil nˈuːrʉ sˈʌdʌvˌidʌm ɡˈʌvʌnʌm tˈeːvaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00946389687.wav"
+    },
+    {
+      "filename": "taf_07064_01803330695",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "mˈunaɪvʌr pˈʌʈʈʌ ˈaːjvil nˈuːrʉ vˈʌjʌdʉ ˈindijʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01803330695.wav"
+    },
+    {
+      "filename": "taf_07064_00414079375",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "kˈoːɖaɪ vˈiɖʉmˌʉraɪjil ˈindʌ ɡˈoːɹʌttˌaːɳɖʌvˌʌttaɪ ɹˈʌsiɡˌʌrɡʌɭ tˈiɹaɪjil kˈʌɳɖʉ kˈʌɭikkˌʌlaːm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00414079375.wav"
+    },
+    {
+      "filename": "taf_07064_01913167929",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "vˈʌ ˈu t͡ʃˈidʌmbˌʌɹʌnˌaːɹin nˈinaɪvˌaːɡʌ kˈʌɖʌndʌ ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌdinˌonraːm ˈaːɳɖʉ ˈavʌɹˌʌdʉ pˈejʌr ˈindʌ tˈuraɪmˌʉɡʌttˌʉkkʉ sˈuːʈʈʌppˌʌʈʈʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01913167929.wav"
+    },
+    {
+      "filename": "taf_07064_01075970412",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "pˈʌjʌɳˌʌŋɡʌɭaːl ˈaːdaːjʌm ˈuɳɖʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01075970412.wav"
+    },
+    {
+      "filename": "taf_07064_01676875335",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "tˈaːŋɡʌɭˌaːɡʌveː mˈunvʌndʉ ˈudʌvi sˈejdʌ ɹˈʌd͡ʒini ɹˈʌsiɡˌʌrɡʌɭ ˈijʌkkʉnʌr pˈonɹaːm nˈeɡiɻt͡ʃːi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01676875335.wav"
+    },
+    {
+      "filename": "taf_07064_01987234978",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "d͡ʒˈʌppaːn ˈaɳʉ ˈulaɪɡˌʌɭaɪ mˈuːɖʉɡˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01987234978.wav"
+    },
+    {
+      "filename": "taf_07064_01517441626",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01517441626.wav"
+    },
+    {
+      "filename": "taf_07894_01617005605",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "sˈuːɖaːn vˈimaːnʌ vˈibʌttil ˈamaɪt͡ʃːʌr ˈuɖpʌɖʌ mˈuppʌtti ˈonrʉ pˈeːr ˈujiɹˌiɻʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01617005605.wav"
+    },
+    {
+      "filename": "taf_07894_00844698302",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "tˈuːɳɖilˌʉɖʌn kˈaːttiɹˌʉkkʉm ˈamiːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00844698302.wav"
+    },
+    {
+      "filename": "taf_07894_00854664140",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "vˈiɡneːʂ sˈivʌnˌiɖʌm ˈavʌɹˌʌdʉ tˈiɹʉmˌʌɳʌm kˈurittʉ kˈeːɖkaːdʌ nˈiɹʉbˌʌrɡʌɭ ʲˈennʌ nˈiɹʉbˌʌrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00854664140.wav"
+    },
+    {
+      "filename": "taf_07894_00394467932",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ˈislaːmˌijʌɡ kˈiɭʌrt͡ʃːˌijaːɭˌʌrɡʌɭˌʉɖʌn tˈaːjlaːndʉ ˈamaɪdi ˈuɖʌnpˌaːʈʈil kˈaɪjeɻˌʉttiʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00394467932.wav"
+    },
+    {
+      "filename": "taf_07894_01747959468",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "tˈen ˈaːfɹikkaːvin ˈonbʌdʉ ˈaːɳɖʉɡˌaːlʌ sˈaːdʌnˌaɪkkʉ mˈuʈrʉppˌʉɭɭi ˈindijʌ ˈaɳi ˈabaːɹʌ vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01747959468.wav"
+    },
+    {
+      "filename": "taf_07894_02048576932",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ˈulʌɡin ˈujʌɹˌʌmaːnʌ pˈaːlʌm mˈeɡsikkoːvil ˈamaɪkkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02048576932.wav"
+    },
+    {
+      "filename": "taf_07894_01889424695",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "nˈaːn ɡˈuɳɖaːɡˌʌvʉm kˈuɭɭʌmˌaːɡʌvʉm ˈiɹʉppˌʌdaːɡʌɡ kˈuːrʉɡˌiraːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01889424695.wav"
+    },
+    {
+      "filename": "taf_07894_00383068492",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "kˈenjaː ˈaɹʌsˌʉttʌlˌaɪvʌr tˈeːrdʌlil ˈuɡʉɹʉ kˈenjaːʈʈaː vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00383068492.wav"
+    },
+    {
+      "filename": "taf_07894_00260387840",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "sˈʌɡaːɹaː pˈaːlaɪvˌʌnʌb pˈʌɡʉdˌijilˌiɹʉndʉ sˈuːɹijʌ ˈaːʈrʌl mˈuːlʌm ˈaɪɹoːppˌaːvirkʉ mˈinsaːɹʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00260387840.wav"
+    },
+    {
+      "filename": "taf_07894_00662198144",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "bˈʌɹoːɖaː vˈʌŋɡijil pˈʌttaːm vˈʌɡʉppʉ tˈeːrt͡ʃːi pˈeʈrʌvˌʌrɡʌɭˌʉkkʉ vˈeːlaɪ vˈaːjppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00662198144.wav"
+    },
+    {
+      "filename": "taf_07894_00891838344",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "pˈʌttʉ pˈoɹʉttˌʌŋɡʌɭ pˈaːrttʉ tˈiɹʉmˌʌɳʌm sˈejdʉvˌaɪttʌ pˈʌttaːvˌʌdʉ nˈaːɭilˌeːjeː ɖˈaɪvʌrs sˈejɡirˌaːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00891838344.wav"
+    },
+    {
+      "filename": "taf_07894_01846563648",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "mˈʌlaːlˌaːvʉkkʉ ˈaɪɹoːppˌijʌ ˈonrijˌʌttin sˈaːɡʌɹoːv mˈʌnidʌ ˈuɹimaɪ vˈiɹʉdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01846563648.wav"
+    },
+    {
+      "filename": "taf_07894_01385742331",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "tˈuɹʉkkijil mˈiːɳɖʉm nˈilʌnˌʌɖʉkkʌm pˈʌlʌr ˈujiɹˌiɻʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01385742331.wav"
+    },
+    {
+      "filename": "taf_07894_00909826525",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ˈaːr pˈʌɖʌŋɡˌʌɭil ˈavʌr pˈaːɖʉvˌʌdʉ mˈaːdiɹˌijeː vˈeːrʉ kˈuɹʌlil pˈaːɖʉvaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00909826525.wav"
+    },
+    {
+      "filename": "taf_07894_02040903109",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "kˈoːɖaɪ vˈiɖʉmˌʉraɪjil ˈindʌ kˈoːɹʌdˌaːɳɖʌvˌʌttaɪ ɹˈʌsiɡˌʌrɡʌɭ tˈiɹaɪjil kˈʌɳɖʉ kˈʌɭikkˌʌlaːm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02040903109.wav"
+    },
+    {
+      "filename": "taf_07894_01909982030",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ˈaɳɖaːrkʈikkaːvil sˈikkˌijʌ ɹˈʌʂjʌɡ kˈʌppʌl pˈʌjʌɳˌiɡʌɭ ˈaɪmbʌtti ˈiɹʌɳɖʉ pˈeːɹʉm mˈiːɖkʌppˌʌʈʈʌnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01909982030.wav"
+    },
+    {
+      "filename": "taf_07894_01855865634",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ʲˈenʌveː ˈaɖʉttˌʌɖʉttˌʌdaːɡˌʌvʉm vˈeʈri pˈʌɖʌm kˈoɖʉkkʌ vˈeːɳɖʉm ʲˈenbʌdil ˈurʉdˌijaːɡʌ ˈiɹʉkkireːn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01855865634.wav"
+    },
+    {
+      "filename": "taf_07894_01852185315",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "sˈukkˌiɹʌn mˈoːsʌmˌaːɡʌ ˈiɹʉndaːl kˈaːdʌlil tˈoːlvi tˈiɹʉmˌʌɳʌttˌirkʉ pˈin kˈurʉɡˌijʌ kˈaːlʌttil pˈiɹivʉ pˈoːnrʌ sˈʌmbʌvˌʌŋɡʌɭ ʲˈeːrpʌɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01852185315.wav"
+    },
+    {
+      "filename": "taf_07894_01652720169",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌtti pˈʌdinˌonrʉ tˈuɖʉppˌaːʈʈʌ ˈulʌɡˌʌkkˌoːppaɪ pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01652720169.wav"
+    },
+    {
+      "filename": "taf_07894_02022761714",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "nˈoːjɡʌɭ pˈodʉvˌaːɡʌ sˈuːɻʌl mˈʌɹʌbˌʌɳʉ lˈaɪfsʈaɪl pˈʌɻʌkkˌʌvʌɻˌʌkkʌŋɡʌɭ ˈaːɡijˌʌvʌʈraːl ˈuɹʉvˌaːɡirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02022761714.wav"
+    },
+    {
+      "filename": "taf_07894_01872920788",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi ˈiɹʉbˌʌtti ˈaɪndʉ dˈeːsijʌ vˈaːkkˌaːɭʌr dˈinʌm dˈeːsijʌ sˈuʈrʉlaː dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01872920788.wav"
+    },
+    {
+      "filename": "taf_07894_01667850262",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "mˈudʌl pˈoːʈʈijil tˈen ˈaːfɹikkaː ˈaːrʉ vˈikkeɖ vˈittijˌaːsʌttil vˈeʈri pˈeʈriɹˌʉndʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01667850262.wav"
+    },
+    {
+      "filename": "taf_07894_00556315985",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi pˈʌttʉ ˈulʌɡʌ sˈiɹippʉ dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00556315985.wav"
+    },
+    {
+      "filename": "taf_07894_00874344028",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00874344028.wav"
+    },
+    {
+      "filename": "taf_07894_00184499930",
+      "language": "ta",
+      "speaker": "ta-taf07894",
+      "ipa": "tˈaːnijˌʌŋɡi vˈaːɡʌnˌʌŋɡʌɭ tˈʌjaːɹˌippil ˈindijˌaːvin ɖˈeɖɹaːjɖʉ ʲˈenrʉ ˈaɻaɪkkˌʌppʌɖˌʉɡirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00184499930.wav"
+    },
+    {
+      "filename": "taf_07910_01747768790",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "sˈirʉvˌʌjʌdˌiliɹˌʉndeː pˈaːɖʉvˌʌdil ˈaːrvʌm pˈeʈrʉ vˈiɭʌŋɡˌinaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01747768790.wav"
+    },
+    {
+      "filename": "taf_07910_01775757921",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "mˈʌnnittʉ vˈiɖʉŋɡʌɭ ˈuŋɡʌɭˌʉkkʉ mˈeːrkoɳɖʉ pˈʌlʌn sˈollʌ nˈaːn tˈʌjaːɹˌaːɡʌ ˈillaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01775757921.wav"
+    },
+    {
+      "filename": "taf_07910_00571098681",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "tˈʌmʌnnaː vˈid͡ʒʌj sˈeːdʉpˌʌtijˌʉɖʌn nˈʌɖippˌʌdʉ ˈidʉveː mˈudʌl mˈuraɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00571098681.wav"
+    },
+    {
+      "filename": "taf_07910_01985788724",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ʂˈaːɡiːb spinnʌr bˈʌvʉliŋ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01985788724.wav"
+    },
+    {
+      "filename": "taf_07910_00730298363",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "nˈʌɖiɡaɪ ɹˈoːd͡ʒaː sˈʌspeɳɖ ɹˈʌttʉ sˈejjʌkkoːɹi d͡ʒˈʌnaːdˌibʌdˌijiɖʌm mˈʌnʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00730298363.wav"
+    },
+    {
+      "filename": "taf_07910_00008788458",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "dˈeːsijʌ pˈʌŋɡʉt͡ʃ sˈʌndaɪjʉm nˈipʈi ʲˈeʈʈaːjˌiɹʌm pˈuɭɭiɡˌʌɭaːɡʌ ˈujʌrndˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00008788458.wav"
+    },
+    {
+      "filename": "taf_07910_00740638394",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "kˈʌttʉkkʉʈʈi pˈʌɖʌttˌʉkkˌaːnʌ ˈattʌnaɪ ˈaŋɡiːɡˌaːɹʌmʉm kˈʌɖaɪkkoːɖi vˈivʌsˌaːjiɡˌʌɭʉkkaːnˌʌdʉ ʲˈenraːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00740638394.wav"
+    },
+    {
+      "filename": "taf_07910_00700422697",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ɡˈaːzaːvil ˈisʉɹeːl nˈʌɖʌttˌijʌ vˈaːn tˈaːkkˌʉdʌlil pˈʌnniɹˌʌɳɖʉ pˈaːlʌttˌiːnijˌʌrɡʌɭ ˈujiɹˌiɻʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00700422697.wav"
+    },
+    {
+      "filename": "taf_07910_00266658185",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "bˈuːmikkʉ ˈat͡ʃːʉrˌʉttʌlˌaːnʌ sˈirʉɡˌoːɭɡʌɭaɪɡ kˈʌɳɖʉpˌiɖikkʉm mˈujʌt͡ʃːijil tˈʌnijaːr nˈirʉvˌʌnʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00266658185.wav"
+    },
+    {
+      "filename": "taf_07910_01627048438",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ˈaːjiɹˌʌtti tˈoɭɭaːjˌiɹʌtti pˈʌdinˌaɪndʉ ˈaːrmeːnˌijʌ ˈinʌppˌʌɖʉɡˌolaɪ kˈurittʉ fɹˈeɲd͡ʒ sˈʌʈʈʌmˌʉlʌttˌirkʉ tˈuɹʉkki ʲˈedirppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01627048438.wav"
+    },
+    {
+      "filename": "taf_07910_02140178151",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ˈameɹˌikkaː mˈʌddijʌ ˈaːfɹikkʌɡ kˈuɖijˌʌɹʌsˌʉkkˌaːnʌ tˈʌnʌdʉ tˈuːdʌɹˌʌɡʌttaɪ mˈuːɖijˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02140178151.wav"
+    },
+    {
+      "filename": "taf_07910_00028259894",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "nˈidaːnˌʌmaːɡʌ ˈaːɖijʌ mˈʌʈroɹʉ tˈoɖʌkkʌ ˈaːʈʈʌkkaːɹʌr sˈipaːpaː nˈaːrpʌtti ˈiɹʌɳɖʉ ɹˈʌnɡʌɭ ʲˈeɖʉttaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00028259894.wav"
+    },
+    {
+      "filename": "taf_07910_00710219205",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭˌiɖʌm kˈʌɖʉmˌaɪjaːɡʌ nˈʌɖʌndʉ kˈoɭvʌdˌaːɡʌvʉm sˈolɡirˌaːrɡʌɭeː",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00710219205.wav"
+    },
+    {
+      "filename": "taf_07910_00607340635",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "t͡ʃˈennaɪ ˈuɭɭiʈʈʌ pˈʌlveːrʉ mˈaːvʌʈʈˌʌŋɡʌɭil pˈʌɭɭi kˈʌllʉɹˌiɡʌɭˌʉkkʉ ˈinrʉ vˈiɖʉmˌʉraɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00607340635.wav"
+    },
+    {
+      "filename": "taf_07910_02104467449",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "kˈenjaːvin vˈʌrʌɳɖʌ dˈurɡɡˌaːnaː pˈʌɡʉdˌijil nˈiːrtteːkkʌm kˈʌɳɖʉpˌiɖippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02104467449.wav"
+    },
+    {
+      "filename": "taf_07910_00881906358",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "nˈelsʌn mˈʌɳɖeːlaː vˈiɖʉdˌʌlaɪjin ˈiɹʉbˌʌdʉ ˈaːɳɖʉ nˈiraɪvʉ kˈoɳɖaːɖˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00881906358.wav"
+    },
+    {
+      "filename": "taf_07910_02135815483",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "sˈiɹijaː mˈiːdʉ tˈaːkkˌʉdʌl nˈʌɖʌttʌ mˈeːrkʉ nˈaːɖʉɡʌɭ tˈʌjaːɹˌaːɡinrˌʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02135815483.wav"
+    },
+    {
+      "filename": "taf_07910_01902313674",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭ vˈiɹʉmbʉm ʲˈendʌ vˈeːɖʌttˌilʉm nˈʌɖippeːn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01902313674.wav"
+    },
+    {
+      "filename": "taf_07910_00313956472",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "kˈini pˈisaːvʉ ɹˈaːɳʉvʌm ˈaːɖt͡ʃijaɪ ˈiɖaɪkkaːlʌ ˈaɹʌsˌiɖʌm kˈaɪjʌɭˌittʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00313956472.wav"
+    },
+    {
+      "filename": "taf_07910_00754418127",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "pˈʌɖʌmʉm mˈiɡʌppˌeɹijʌ vˈeʈrijaɪ pˈeʈrʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00754418127.wav"
+    },
+    {
+      "filename": "taf_07910_01501623429",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌnniɹˌʌɳɖʉ ˈulʌɡʌ sˈʌdʉɹˌʌŋɡʌb pˈoːʈʈijil vˈisvʌnˌaːdʌn ˈaːnʌnd vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01501623429.wav"
+    },
+    {
+      "filename": "taf_07910_00339913936",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "vˈʌɹʉm pˈʌɳɖiɡaɪ kˈaːlʌŋɡˌʌɭaɪ mˈunniʈʈʉ pɭˈibɡaːrɖ nˈirʉvˌʌnʌm pˈiɡ bˈillijʌn ɖˈeːs sˈeːl ʲˈenbʌdaɪ ˈaːɹʌmbˌittʉɭɭˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00339913936.wav"
+    },
+    {
+      "filename": "taf_07910_00549771799",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ˈindʌ ɹˈʌjil nˈilaɪjˌʌttin tˈʌɳɖʌvˌaːɭʌŋɡʌɭ sˈʌɹaːsˌʌɹijˌaːɡʌ mˈunnʉrʉ mˈiːʈʈʌrɡʌɭ ˈaɭʌvˌʉɖaɪjˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00549771799.wav"
+    },
+    {
+      "filename": "taf_07910_02130200318",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌtti ˈarʉnˌʉrʉ kˈoːɖi ˈaɭʌvil vˈʌrttʌɡʌm nˈʌɖaɪ pˈeʈrʉɭɭˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02130200318.wav"
+    },
+    {
+      "filename": "taf_07910_00730065008",
+      "language": "ta",
+      "speaker": "ta-taf07910",
+      "ipa": "sˈuːɹijˌʌnaɪ sˈuʈri vˈʌɹʉm pˈudijʌ pˈurʌkkoːɭ kˈʌɳɖʉpˌiɖippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00730065008.wav"
+    },
+    {
+      "filename": "taf_09705_00568089413",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "ʲˈeːbɹʌl ʲˈeːɻʉ ˈulʌɡʌ sˈuɡaːdˌaːɹʌ dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00568089413.wav"
+    },
+    {
+      "filename": "taf_09705_01982205579",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "vˈaːnilaɪ mˈaːʈrʌŋɡʌɭ ʲˈeːrpʌɖʌɡ kˈaːɹʌɳˌʌmaːɡˌinrʌnʌ ʲˈenrʉ ˈindʌ ˈaːjvaːɭˌʌrɡʌɭ kˈuːrʉɡˌinrʌnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01982205579.wav"
+    },
+    {
+      "filename": "taf_09705_00213031034",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "pˈʌlʌ mˈaːɡaːɳˌʌŋɡʌɭˌʉkkʉ pˈeɹʉm tˈiː ˈabaːjʌ ʲˈet͡ʃːʌɹˌikkaɪ vˈiɖʉkkˌʌppʌʈʈˌʉɭɭʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00213031034.wav"
+    },
+    {
+      "filename": "taf_09705_00759370264",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "mˈʌɳʌmˌʌɡʌnˌʉkkʉ tˈʌrpoːdʉ mˈuppʌtti ʲˈeʈʈʉ vˈʌjʌdˌaːɡirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00759370264.wav"
+    },
+    {
+      "filename": "taf_09705_00798797468",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "vˈʌɡaɪjˌaːʈrin kˈurʉkkeː kˈʌʈʈʌppˌʌʈʈʉɭɭʌ pˈeɹijˌaːrʉ ˈaɳaɪjaɪ pˈenni kˈujiɡ ʲˈenbʌvʌr kˈʌʈʈimˌʉɖittaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00798797468.wav"
+    },
+    {
+      "filename": "taf_09705_01421734132",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "sˈʌt͡ʃːinin tˈiːviɹʌ ɹˈʌsiɡʌn nˈaːn ɡˈuːɡʉɭ sˈiioː sˈundʌr pˈit͡ʃːaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01421734132.wav"
+    },
+    {
+      "filename": "taf_09705_00202379033",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "ˈaɪ pˈi ʲˈel kˈiɹikkeɖ pˈoːʈʈijil sˈuːdaːʈʈʌm nˈʌɖʌndˌʌdaːɡʌ kˈuʈrʌt͡ʃːˌaːʈʈʉɡʌɭ ʲˈeɻʉndˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00202379033.wav"
+    },
+    {
+      "filename": "taf_09705_00021478186",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "pˈaːɖʌɡʌr kˈoːvʌnˌʉkkʉ ʲˈediɹˌaːnʌ tˈʌmiɻˌʌɡʌ ˈaɹʌsin mˈʌnʉvaɪ tˈʌɭɭʉbˌʌɖi sˈejdʌdʉ ˈut͡ʃːʌ nˈiːdimˌʌnrʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00021478186.wav"
+    },
+    {
+      "filename": "taf_09705_00719933722",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "ˈulʌɡin ˈujʌɹˌʌmaːnʌ pˈaːlʌm mˈeɡsikkoːvil ˈamaɪkkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00719933722.wav"
+    },
+    {
+      "filename": "taf_09705_00269578426",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "nˈʌɖt͡ʃʌttˌiɹʌb pˈoɹʉttˌʌttaɪb pˈaːrttʉvˌiʈʈʉ d͡ʒˈaːdʌɡʌb pˈoɹʉttˌʌttaɪb pˈaːrkkˌaːmʌl ˈiɹʉndˌʉviɖˌʌlaːɡˌaːdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00269578426.wav"
+    },
+    {
+      "filename": "taf_09705_01885214653",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "mˈuɡʌnʉl sˈʌmʉɡʌ vˈʌlaɪttˌʌɭʌttin mˈʌdippʉ ˈaɪmbʌdʉ bˈillijʌn ɖˈaːlʌrɡˌʌɭaːɡʌ ˈujʌrvʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01885214653.wav"
+    },
+    {
+      "filename": "taf_09705_01169384331",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "mˈʌɳɳin pˈʌɖaɪppaɪɡ kˈoɳɖaːɖˌʉvʌdʉ ʲˈeŋɡʌɭin kˈʌɖʌmaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01169384331.wav"
+    },
+    {
+      "filename": "taf_09705_01867085694",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "ɖˈisʌmbʌr ˈiɹʉbˌʌtti nˈaːnɡaːm tˈeːdi mˈudʌl d͡ʒˈʌnʌvˌʌɹi ˈonrʉ vˈʌɹaɪ pˈʌɭɭiɡˌʌɭʉkkʉ vˈiɖʉmˌʉraɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01867085694.wav"
+    },
+    {
+      "filename": "taf_09705_01815239295",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "tˈʌŋɡʌmˌʌɡʌn ʲˈennʌ mˈaːdiɹˌijaːnʌ pˈʌɖʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01815239295.wav"
+    },
+    {
+      "filename": "taf_09705_00143245771",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "pˈoːlijoː ˈaʈrʌ nˈaːɖaːɡʌ ˈindijaː ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00143245771.wav"
+    },
+    {
+      "filename": "taf_09705_01900382415",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭˌiɖʌm kˈʌɖʉmˌaɪjaːɡʌ nˈʌɖʌndʉ kˈoɭvʌdˌaːɡʌvʉm sˈolɡirˌaːrɡʌɭeː",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01900382415.wav"
+    },
+    {
+      "filename": "taf_09705_01219817840",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "vˈiɹaːɖ ɡˈoːli mˈudʌl vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01219817840.wav"
+    },
+    {
+      "filename": "taf_09705_00294634150",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "d͡ʒˈoːdiɖˌʌttaɪb pˈorʉttˌʌvʌɹaɪ kˈeːɖkʌɡ kˈuːɖaːdʌ kˈeːɭvi ˈallʌdʉ sˈollʌɡ kˈuːɖaːdʌ vˈiʂʌjʌm ʲˈenrʉ ʲˈedʉvʉm kˈiɖaɪjˌaːdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00294634150.wav"
+    },
+    {
+      "filename": "taf_09705_00333212449",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "mˈiːtteːn tˈiʈʈʌm sˈilʌ ˈaːjiɹʌm ˈaɖi ˈaːɻʌttil sˈaːdaːɹˌʌɳʌ nˈilaɪjil ˈiɹʉkkʉm mˈiːtteːn vˈaːjʉvaɪ pˈiɹittʉ ʲˈeɖʉppˌʌdaːɡʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00333212449.wav"
+    },
+    {
+      "filename": "taf_09705_00368861792",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "nˈaːnɡaːvˌʌdʉ ˈaɪ pˈi ʲˈel tˈuɖʉppˌaːʈʈʌb pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00368861792.wav"
+    },
+    {
+      "filename": "taf_09705_00655788867",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "vˈeɭinˌaːʈʈʉb pˈʌjʌɳˌiɡʌɭaɪ kˈʌvʌɹʉm vˈʌɳɳʌm pˈudijʌ vˈimaːnˌʌŋɡʌɭ ˈijʌkkˌʌppʌɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00655788867.wav"
+    },
+    {
+      "filename": "taf_09705_00724072328",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "vˈiɭaɪjˌaːʈʈʉɡˌʌɭil mˈʌdinˌʉɖpʌmˌaːnʌdʉ ʲˈenʌɡ kˈʌɹʉdˌʌppʌɖˌʉvʌdʉ sˈʌdʉɹˌʌŋɡʌm t͡ʃˈes",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00724072328.wav"
+    },
+    {
+      "filename": "taf_09705_00835721057",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "pˈʌdinˌeːɻaːm nˈuːʈraːɳɖin sˈiːnʌd tˈaːmʌɹaɪɡ kˈiɳɳʌm ˈonbʌdʉ mˈillijʌn ɖˈaːlʌɹˌʉkkʉ ʲˈeːlʌttil vˈirpʌnaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00835721057.wav"
+    },
+    {
+      "filename": "taf_09705_01693656241",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "kˈoːɖiːsˌʉvʌɹˌʌrɡʌɭaɪ ˈuɹʉvˌaːkkʌ vˈaːjppʉɭɭʌ nˈaːɖʉɡʌɭ vˈʌɹisˌaɪjil ˈindijaː nˈaːnɡaːvˌʌdʉ ˈiɖʌttil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01693656241.wav"
+    },
+    {
+      "filename": "taf_09705_01468120630",
+      "language": "ta",
+      "speaker": "ta-taf09705",
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi ˈonraːm tˈeːdi vjˈaːɻʌn ˈanrʉ ˈaːŋɡilʌb pˈuttaːɳɖʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01468120630.wav"
+    },
+    {
+      "filename": "tag_03191_01026025549",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "vˈid͡ʒʌj sˈeːdʉpˌʌti nˈʌɖippil ˈaɖʉttʉ vˈʌɹʌvˌiɹʉkkʉm pˈʌɖʌŋɡˌʌɭil mˈukkˌijʌmˌaːnʌdʉ mˈellisaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01026025549.wav"
+    },
+    {
+      "filename": "tag_03191_00980120631",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "kˈuːɖaːppˌʌɻʌkkʌ vˈʌɻʌkkˌʌŋɡʌɭaɪ vˈiʈʈʉ vˈiɖʉŋɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00980120631.wav"
+    },
+    {
+      "filename": "tag_03191_02108765679",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "bˈuːmikkʉɭ ˈadiɡʌ ˈaɻʉttˌʌttil nˈiːr sˈelʉttˌʌppʌɖʉm pˈoːdʉ nˈilʌnˌʌɖʉkkʌm ʲˈeːrpʌɖʉm ˈaːbʌttʉ ˈuɭɭʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_02108765679.wav"
+    },
+    {
+      "filename": "tag_03191_00262593163",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ˈaːjvʉkkuːɖˌʌttil ˈuɹʉvˌaːkkʌppˌʌʈʈʌ sˈirʉnˌiːɹʌɡʌm vˈeʈriɡˌʌɹʌmˌaːɡʌ ʲˈelikkʉb pˈoɹʉttˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00262593163.wav"
+    },
+    {
+      "filename": "tag_03191_00478002566",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "mˈʌɹaːttˌijʌ kˈiːrʌlɡʌɭ pˈʌdinˌonraːm nˈuːʈraːɳɖin kˈʌrkʌɭˌilʉm tˈaːmiɹʌd tˈʌɡʌɖˌʉɡʌɭˌilʉm kˈaːɳʌppˌʌɖʉɡˌinrʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00478002566.wav"
+    },
+    {
+      "filename": "tag_03191_00288524717",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ˈaːfɹikkʌ nˈaːjɡʌɭil kˈiɻʌkkaːsˌijʌ nˈaːjɡʌɭin mˈʌɹʌbˌʌɳʉkkʌɭ kˈʌɳɖʉpˌiɖikkˌʌppʌʈʈˌʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00288524717.wav"
+    },
+    {
+      "filename": "tag_03191_01196493409",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ˈandʌmaːn tˈiːvʉɡˌʌɭin mˈudʌl mˈoɻi ˈaɡʌɹˌaːdi tˈoɡʉkkˌʌppʌʈʈˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01196493409.wav"
+    },
+    {
+      "filename": "tag_03191_01475846989",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "bˈudʌn nˈʌnraːɡʌ ˈamaɪjʌb pˈeʈrʌvˌʌrɡʌɭ sˈujʌmˌaːɡʌ mˈunneːrˌʉvaːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01475846989.wav"
+    },
+    {
+      "filename": "tag_03191_01988180598",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ˈiɳaɪjˌʌdʌɭʌm vˈʌɻijˌaːɡʌ nˈaːm ˈaːrɖʌr kˈoɖʉkkʉm pˈoɹʉɖkˌʌɭaɪ ˈaːɖkʌɭin mˈuːlʌm vˈiːɖʉ tˈeːɖivˌʌndʉ ɖˈelivˌʌɹi sˈejɡirˌaːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01988180598.wav"
+    },
+    {
+      "filename": "tag_03191_01526248912",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "mˈejin ˈaɹʉvˌikkʌɹaɪ pˈʌɡʉdˌijil kˈʌʈʈʌɖʌm kˈʌʈʈʌ ˈaːloːsˌʌnaɪ nˈʌɖʌttˌʌppʌʈʈʉ vˈʌɹʉɡˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01526248912.wav"
+    },
+    {
+      "filename": "tag_03191_01380905830",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "hˈʌɹʌppaː sˈindʉ vˈeɭi pˈʌɡʉdˌijil ˈamaɪndˌiɹʉndʌ pˈʌɳɖaɪjʌ nˈʌɡʌɹˌʌŋɡʌɭil ˈonrʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01380905830.wav"
+    },
+    {
+      "filename": "tag_03191_01621223828",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "pˈʌttʉ ˈaːɳɖʉkkʉ pˈin pˈuːd͡ʒd͡ʒijˌʌttil ˈiɹʉndʉ vˈʌʈʈi vˈiɡidʌm kˈaːl sˈʌdʌvˌiːdʌmˌaːɡʌ ˈujʌrttˌʌppʌʈʈˌʉɭɭʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01621223828.wav"
+    },
+    {
+      "filename": "tag_03191_01015329380",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "kˈeːmʌɹˌaːvaɪ vˈiʈʈʉ vˈeɭijeː vˈʌndʌdʉm nˈaːn sˈaːdaːɹˌʌɳʌ pˈeɳdaːn",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01015329380.wav"
+    },
+    {
+      "filename": "tag_03191_00938139924",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "t͡ʃˈiːnʌ vˈaːnil mˈuːnrʉ sˈuːɹijˌʌnɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00938139924.wav"
+    },
+    {
+      "filename": "tag_03191_01557683803",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "pˈʌɳʌppˌʉɻʌkkʌm ˈoːɹʌɭˌʌvʉ ˈadiɡˌʌɹikkʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01557683803.wav"
+    },
+    {
+      "filename": "tag_03191_01070187495",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "nˈaːn nˈʌɖiɡaɪ ʲˈenbʌdˌʌrkaːɡʌ ˈiɹʉvˌʌtti nˈaːnɡʉ mˈʌɳi nˈeːɹʌmʉm kˈeːmʌɹaː mˈunnaːl ˈiɹʉkkʌ mˈuɖijˌaːdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01070187495.wav"
+    },
+    {
+      "filename": "tag_03191_00197382639",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "nˈiɹʌmbˌijʌdʉ vˈaɪɡaɪ ˈaɳaɪ ˈaːʈraɪɡ kˈʌɖʌkkˌʌvʉm kˈuɭikkˌʌvʉm tˈʌɖaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00197382639.wav"
+    },
+    {
+      "filename": "tag_03191_00302754974",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "mˈʌɻaɪ ʲˈeːrpʌɖˌʉttijʌ bˈaːdippʉ pˈʌʈri sˈollʉŋɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00302754974.wav"
+    },
+    {
+      "filename": "tag_03191_00036079093",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "kɭˈaɪmaːks ʲˈeɖʉttʌ pˈirʌɡʉ ˈiɹʌɳɖʉ nˈaːɭ kˈʌɻit͡ʃːʉ ʲˈenʌkkʉ ˈadʉ ˈavvʌɭˌʌvaː pˈiɖikkˌʌlaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00036079093.wav"
+    },
+    {
+      "filename": "tag_03191_02062257742",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "pˈʌŋɡʉt͡ʃ sˈʌndaɪ kˈurijˌiːʈʈʉ ʲˈeɳ sˈʌɹivʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_02062257742.wav"
+    },
+    {
+      "filename": "tag_03191_01270150631",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "pˈʌdinˌeːɻaːm nˈuːʈraːɳɖʉ ˈilʌŋɡaɪ sˈuŋɡaːn pˈeʈʈi lˈʌɳɖʌnil ˈadiɡʌ vˈilaɪkkʉ ʲˈeːlʌm pˈoːnʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01270150631.wav"
+    },
+    {
+      "filename": "tag_03191_01798920224",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "hˈʌzaːɹˌeːjʉɖʌn pˈeːt͡ʃːʉ nˈʌɖʌttʌd tˈʌjaːɹˌenʌ pɹˈʌdʌmʌr ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01798920224.wav"
+    },
+    {
+      "filename": "tag_03191_01326945414",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ʲˈennʌ nˈʌɖt͡ʃʌttˌiɹʌm ʲˈenrʉdaːn kˈeːɖkʌppˌʌɖʉɡˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01326945414.wav"
+    },
+    {
+      "filename": "tag_03191_00647020589",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "kˈolkʌttaː ɹˈoːɖʉɡˌʌɭil ˈad͡ʒid ˈoːɖijˌʌdʉm ˈittaːli kˈʌppʌlil ɹˈiskkˌaːnʌ kˈaːɖt͡ʃijil nˈʌɖittˌʌdʉm mˈʌrʌkkʌ mˈuɖijˌaːdʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00647020589.wav"
+    },
+    {
+      "filename": "tag_03191_00116023919",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "kˈʌʈʈʉmˌaːnʌb pˈʌɳiɡʌɭ mˈiɡʉndʌ sɹˈʌmʌŋɡˌʌɭʉkkʉ ˈiɖaɪjˌilʌjeː ˈiɖʌmpˌeʈrʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00116023919.wav"
+    },
+    {
+      "filename": "tag_05632_00897031942",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "vˈʌɭaɪvil ˈiɹʌɳɖˌaːvʌdʉ vˈeɭivˌʌɻijeː sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00897031942.wav"
+    },
+    {
+      "filename": "tag_05632_01203832684",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ vˈʌlʌppˌʌkkʌmˌiɹʉkkʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01203832684.wav"
+    },
+    {
+      "filename": "tag_05632_02093589900",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "vˈʌɖʌkkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_02093589900.wav"
+    },
+    {
+      "filename": "tag_05632_00712133187",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "sˈaːlaɪ pˈiɹijʉm ˈiɖʌttil ˈiɖʌdˌʉpʌkkʌm tˈiɹʉmbˌʌvʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00712133187.wav"
+    },
+    {
+      "filename": "tag_05632_00612145708",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈaɪmbʌdʉ mˈiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00612145708.wav"
+    },
+    {
+      "filename": "tag_05632_00491876709",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "tˈerkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00491876709.wav"
+    },
+    {
+      "filename": "tag_05632_00294231354",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "mˈunnʉrʉ ɡˈed͡ʒʌttil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00294231354.wav"
+    },
+    {
+      "filename": "tag_05632_01500001397",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈaɪnʉrʉ mˈiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01500001397.wav"
+    },
+    {
+      "filename": "tag_05632_01465421778",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "nˈiːŋɡʌɭ sˈeːɹʉmˌiɖʌm ˈiɖʌdˌʉpʌkkˌʌmiɹˌʉkkˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01465421778.wav"
+    },
+    {
+      "filename": "tag_05632_00341296711",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "sˈʌɹivʉb pˈaːdaɪjil tˈoɖʌrndʉ sˈellʌvʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00341296711.wav"
+    },
+    {
+      "filename": "tag_05632_01741948007",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "pˈinnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01741948007.wav"
+    },
+    {
+      "filename": "tag_05632_00688472002",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ ˈiɖʌppˌʌkkʌmˌiɹʉkkʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00688472002.wav"
+    },
+    {
+      "filename": "tag_05632_00728684509",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "kˈurʉkkʉmˌaːʈrʌttil sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00728684509.wav"
+    },
+    {
+      "filename": "tag_05632_01249921077",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈaɹaɪ mˈaɪlil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01249921077.wav"
+    },
+    {
+      "filename": "tag_05632_01580724724",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "vˈʌɖʌmˌeːrkʉ nˈoːkki",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01580724724.wav"
+    },
+    {
+      "filename": "tag_05632_02114180751",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈiɖʌdˌʉpʉrʌm tˈiɹʉmbˌʉɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_02114180751.wav"
+    },
+    {
+      "filename": "tag_05632_01901493595",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "sˈuʈri sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01901493595.wav"
+    },
+    {
+      "filename": "tag_05632_00527415060",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "kˈaːl mˈaɪlil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00527415060.wav"
+    },
+    {
+      "filename": "tag_05632_00350797492",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈonrʌɹaɪ kˈiloːmˌiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00350797492.wav"
+    },
+    {
+      "filename": "tag_05632_01651535483",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "mˈunnʉrʉ ˈaɖijil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01651535483.wav"
+    },
+    {
+      "filename": "tag_05632_01728678919",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "nˈiːŋɡʌɭ sˈeːɹʉmˌiɖʌttaɪ vˈʌndʌɖˌaɪviːrɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01728678919.wav"
+    },
+    {
+      "filename": "tag_05632_00622817383",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "nˈuːrʉ mˈiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00622817383.wav"
+    },
+    {
+      "filename": "tag_05632_01182512811",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "nˈeːɹaːɡʌ sˈelɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01182512811.wav"
+    },
+    {
+      "filename": "tag_05632_01979770596",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "ˈoɹʉ kˈiloːmˌiːʈʈʌɹil",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01979770596.wav"
+    },
+    {
+      "filename": "tag_05632_01923796222",
+      "language": "ta",
+      "speaker": "ta-tag05632",
+      "ipa": "pɹˈʌt͡ʃːʌnˌaɪjaɪ vˈivʌɹˌittiɖˌʉŋɡʌɭ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01923796222.wav"
+    },
+    {
+      "filename": "tag_07879_01866770586",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌttʉ ˈulʌɡˌʌkkˌiɳɳʌɡ kˈaːlpʌndʉb pˈoːʈʈiɡʌɭ tˈennaːfˌʌɹikkaːvil ˈaːɹʌmbˌʌmaːɡˌijʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01866770586.wav"
+    },
+    {
+      "filename": "tag_07879_01242971471",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "ɡˈuɹʉbˌʌɡʌvˌaːnin vˈʌkɹʌ kˈaːlʌ pˈʌjʌɳʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01242971471.wav"
+    },
+    {
+      "filename": "tag_07879_02019527321",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "nˈiːlʌm pˈujʌl t͡ʃˈennaɪ kˈʌɖʌlˌʉɹʉkkʉ ˈiɖaɪjeː ˈinrʉ mˈaːlaɪ kˈʌɹaɪjaɪ kˈʌɖʌkkirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_02019527321.wav"
+    },
+    {
+      "filename": "tag_07879_01780930511",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01780930511.wav"
+    },
+    {
+      "filename": "tag_07879_02027385592",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "mˈeː mˈuːnrʉ pˈʌttiɹˌikkaɪ sˈudʌndˌiɹʌ dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_02027385592.wav"
+    },
+    {
+      "filename": "tag_07879_00406567941",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "mˈudʌl ˈoːvʌɹˌileːjeː ˈavʉʈʈˌaːnʌdʉ ˈadirt͡ʃːˌiɡʌɹˌʌmaːɡʌ ˈamaɪndˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00406567941.wav"
+    },
+    {
+      "filename": "tag_07879_00245119053",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "tˈaːŋɡʌɭˌaːɡʌveː mˈunvʌndʉ ˈudʌvi sˈejdʌ ɹˈʌd͡ʒini ɹˈʌsiɡˌʌrɡʌɭ ˈijʌkkʉnʌr pˈonɹaːm nˈeɡiɻt͡ʃːi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00245119053.wav"
+    },
+    {
+      "filename": "tag_07879_00111708720",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "ˈameɹˌikkʌ sˈudʌndˌiɹʌdˌeːvi sˈilaɪjaɪb pˈoːl mˈʌdʉɹˌaɪjil tˈʌmiɻttaːj sˈilaɪ d͡ʒˈejʌlˌʌlitaː ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00111708720.wav"
+    },
+    {
+      "filename": "tag_07879_00951064461",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "ˈulʌɡˌʌkkˌiɳɳʌb pˈoːʈʈiɡˌʌɭaɪ ˈaɖʉttʉ ˈilʌŋɡaɪ tˈuɖʉppˌaːʈʈʌ vˈiːɹʌrɡˌʌɭʉkkʉ sˈʌmbʌɭʌ nˈilʉvaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00951064461.wav"
+    },
+    {
+      "filename": "tag_07879_00136804398",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "sˈʌʈʈʌvˌiɹoːdʌ ɖˈaɪnʌsoːr mˈuʈʈaɪ vˈirpʌnˌaɪjaɪd tˈʌɖaɪ sˈejjʌ ˈindijaː tˈiʈʈʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00136804398.wav"
+    },
+    {
+      "filename": "tag_07879_01400339138",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "nˈʌɖiɡˌaɪkkʉ sˈelibˌiɹiʈʈi ʲˈenrʌ ˈandʌstʉ ʲˈenʌkkʉ pˈiɖikkˌʌvillaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01400339138.wav"
+    },
+    {
+      "filename": "tag_07879_01422767781",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "ˈindijʌd tˈuɖʉppˌaːʈʈʌ vˈiːɹʌr sˈʌt͡ʃːinˌʉkkʉ bˈaːɹʌdʌ ɹˈʌdnaː vˈiɹʉdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01422767781.wav"
+    },
+    {
+      "filename": "tag_07879_01400142579",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "bɹˈiʈʈaːnˌijʌb pɹˈʌdʌmʌr ɖˈeːviɖ kˈeːmʌɹʌn ˈamɹidsʌr pˈʌɖʉɡˌolaɪɡˌʌɭaɪ nˈinaɪvʉ kˈuːrndaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01400142579.wav"
+    },
+    {
+      "filename": "tag_08288_01369621992",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "vˈʌɳiɡʌ ɹˈiːdijˌaːɡʌ tˈuːttʉkkʉɖi tˈuraɪmˌʉɡʌm t͡ʃˈennaɪ tˈuraɪmˌʉɡʌttaɪ vˈiɖʌ mˈiɡʌ ˈadiɡˌʌmaːɡʌ pˈʌjʌnpˌʌɖʉɡˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01369621992.wav"
+    },
+    {
+      "filename": "tag_08288_01353726882",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "sˈʌɡaːɹaː pˈaːlaɪvˌʌnʌb pˈʌɡʉdˌijilˌiɹʉndʉ sˈuːɹijʌ ˈaːʈrʌl mˈuːlʌm ˈaɪɹoːppˌaːvʉkkʉ mˈinsaːɹʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01353726882.wav"
+    },
+    {
+      "filename": "tag_08288_01397420415",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈindʌ tˈuraɪmˌʉɡʌttaɪ sˈaːrndeː tˈuːttʉkkʉɖi pˈʌɡʉdˌijʉm ˈadʌn sˈuʈrijˌʉɭɭʌ pˈʌɡʉdˌiɡʌɭʉm ˈuɭɭʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01397420415.wav"
+    },
+    {
+      "filename": "tag_08288_00449473870",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈad͡ʒittin kˈʌdaːpˌaːttiɹʌm ʲˈennʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00449473870.wav"
+    },
+    {
+      "filename": "tag_08288_01154187906",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "t͡ʃˈilijil pˈeɹʉm nˈilʌnˌʌɖʉkkʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01154187906.wav"
+    },
+    {
+      "filename": "tag_08288_00238985575",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ʲˈeːɖʌn vˈʌɭaɪɡˌʉɖaːvil kˈʌɖʌrkˌoɭɭaɪjaɪ mˈurijˌʌɖittˌʌdʉ mˈʌleːʂˌijʌɡ kˈʌɖʌrpˌʌɖaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00238985575.wav"
+    },
+    {
+      "filename": "tag_08288_02145657149",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "vˈeːdaːɭʌm pˈʌɖʌttil ˈad͡ʒittˌʉkkʉ ˈiɹʌʈʈaɪ vˈeːɖʌmaː",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_02145657149.wav"
+    },
+    {
+      "filename": "tag_08288_00056785345",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈilʌŋɡˌaɪjil sˈiːdaɪkkʉɡ kˈoːjil ˈindijaː ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00056785345.wav"
+    },
+    {
+      "filename": "tag_08288_01012249312",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "tˈen ˈaːfɹikkʌ ˈaɳijin ʲˈeʈʈʉ vˈiːɹʌrɡʌɭ ˈoʈraɪ ˈilʌkkˌʌttaɪ tˈaːɳɖʌvˌillaɪ ʲˈenbʌdʉ kˈurippˌiɖʌttˌʌkkʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01012249312.wav"
+    },
+    {
+      "filename": "tag_08288_00327369641",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "mˈʌnoːɡˌʌɹʌn t͡ʃˈʌndiɹʌn ˈoɹʉvˌʌɹin d͡ʒˈaːdʌɡˌʌttil nˈʌnraːɡʌ ˈiɹʉkkʌ vˈeːɳɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00327369641.wav"
+    },
+    {
+      "filename": "tag_08288_00044426650",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "sˈoːmaːlˌijʌ nˈaːɖaːɭˌʉmʌnrʌ ˈurʉppˌinʌr pˈʌɖʉɡˌolaɪ sˈejjʌppˌʌʈʈaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00044426650.wav"
+    },
+    {
+      "filename": "tag_08288_00288836011",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "d͡ʒˈuːn ˈiɹʉbˌʌtti ʲˈeʈʈʉ ˈulʌɡʌ ʲˈeːɻaɪɡʌɭ dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00288836011.wav"
+    },
+    {
+      "filename": "tag_08288_02021040141",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈiɹʌvil kˈoːlʌmˌiɖʉvˌʌdaɪd tˈʌvirkkʌ vˈeːɳɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_02021040141.wav"
+    },
+    {
+      "filename": "tag_08288_01268076201",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "pˈʌɻʉdˌʌɖaɪndʌ ˈaɹʌsʉb pˈeːɹʉndˌʉɡʌɭ pˈʌjʌɳˌiɡʌɭin ˈujiɹaɪ ˈoɹʉpˌʉrʌm pˈʌrittʉɡ kˈoɳɖʉɭɭˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01268076201.wav"
+    },
+    {
+      "filename": "tag_08288_00113055267",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "vˈiɹaɪvil vˈeɭijˌaːɡʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00113055267.wav"
+    },
+    {
+      "filename": "tag_08288_01808984449",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "vˈikkˌiliːks tˈʌɭʌttˌirkʉ mˈaːʈraːɡʌ ˈoːppʌnliːks ˈiɳaɪjˌʌdʌɭʌm ˈaːɹʌmbˌikkʌppˌʌɖʌvˌiɹʉkkirˌʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01808984449.wav"
+    },
+    {
+      "filename": "tag_08288_01938156562",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "kˈini ˈaːrbbaːʈʈˌʌttil nˈuːʈrʉkkˌʌɳʌkkaːnoːr kˈollʌppˌʌʈʈʌnʌr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01938156562.wav"
+    },
+    {
+      "filename": "tag_08288_01445990874",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌnniɹˌʌɳɖʉ ˈaːstɹeːlˌijʌ tˈirʌndʌ sˈuʈrʉ ˈaːɳɡʌɭ ˈirʉdib pˈoːʈʈijil d͡ʒˈoːkkˌovit͡ʃ vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01445990874.wav"
+    },
+    {
+      "filename": "tag_08288_00668309345",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "kˈʌɹʉɳaːs mˈukkˌijʌ vˈeːɖʌttil nˈʌɖikkiraːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00668309345.wav"
+    },
+    {
+      "filename": "tag_08288_01057111305",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "fˈibɹʌvˌʌɹi ˈiɹʉbˌʌtti ˈaɪndʉ ˈulʌɡʌ kˈaːsʌnoːj dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01057111305.wav"
+    },
+    {
+      "filename": "tag_08288_00243314581",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "mˈeː ˈiɹʉbˌʌtti ˈonbʌdʉ ˈulʌɡʌ dˈʌmbʌdˌijʌr dˈinʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00243314581.wav"
+    },
+    {
+      "filename": "tag_08288_00038016856",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈislaːm mˈʌdʌttˌirkʉ mˈaːrinaːr ˈisaɪjˌʌmaɪppˌaːɭʌr jˈuvʌn ʂˈʌŋkʌr ɹˈaːd͡ʒaː",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00038016856.wav"
+    },
+    {
+      "filename": "tag_08288_01552211064",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "kˈuɖʉmbˌʌttil sˈaːdaːɹˌʌɳʌmˌaːɡʌ pˈeːsʌb pˈoːj sˈʌɳɖaɪjil mˈuɖijʌ vˈaːjppiɹˌʉkkˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01552211064.wav"
+    },
+    {
+      "filename": "tag_08288_00673968519",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "nˈʌɖt͡ʃʌttˌiɹʌttaɪ mˈuɖittʌ pˈinnʌr mˈiːdʌmˌʉɭɭʌ ˈonbʌdʉ ˈiɖʌŋɡˌʌɭaɪjʉm pˈaːrkkʌ vˈeːɳɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00673968519.wav"
+    },
+    {
+      "filename": "tag_08288_01999965767",
+      "language": "ta",
+      "speaker": "ta-tag08288",
+      "ipa": "ˈudaːɹˌʌɳʌmˌaːɡʌ ˈalʉvˌʌlʌɡˌʌttilˌeːjeː sˈirʌndʌ pˈʌɳijˌaːɭʌr ʲˈenʌb pˈejʌr pˈeʈriɹˌʉndaːlʉm pˈʌdʌvi ˈujʌrvʉ kˈiɖaɪkkaːdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01999965767.wav"
+    },
+    {
+      "filename": "tag_09162_00800663915",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈandʌ ˈaɳijil ˈadiɡˌʌpʌɖt͡ʃˌʌmaːɡʌ tˈiɹimˌʌnneː ˈaɪmbʌtti ˈaːrʉ ɹˈʌnɡʌɭ kˈuvittaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00800663915.wav"
+    },
+    {
+      "filename": "tag_09162_00043350406",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈad͡ʒittin nˈʌɖippʉ ʲˈeppʌɖi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00043350406.wav"
+    },
+    {
+      "filename": "tag_09162_01550314369",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈameɹˌikkʌ mˈʌddijʌ vˈʌŋɡi vˈʌʈʈi vˈiɡidˌʌttaɪ pˈuɭɭi ˈaɪndʉ sˈʌdʌvˌiːdʌm ˈujʌrttʌ mˈuɖivʉ sˈejdiɹˌʉppʌdˌaːɡʌ ˈarivˌippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01550314369.wav"
+    },
+    {
+      "filename": "tag_09162_02016717574",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "tˈuɹʉkki vˈimaːnʌd tˈaːkkˌʉdʌlil mˈuppʌtti ˈaɪndʉ kˈurdijʌ ˈinʌttˌʌvʌrɡʌɭ ˈujiɹˌiɻʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_02016717574.wav"
+    },
+    {
+      "filename": "tag_09162_00482075824",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ɖˈisʌmbʌr ˈirʉdˌijil ɡˈuɹʉvin vˈiːɖaːnʌ dˈʌnʉsʉ ɹˈaːsijil bˈudʌn vˈʌɹʉvaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00482075824.wav"
+    },
+    {
+      "filename": "tag_09162_00059740683",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "tˈʌmʌnnaː vˈid͡ʒʌj sˈeːdʉpˌʌtijˌʉɖʌn nˈʌɖippˌʌdʉ ˈidʉveː mˈudʌl mˈuraɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00059740683.wav"
+    },
+    {
+      "filename": "tag_09162_00830555168",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "mˈudʌlil sˈeːɹʉm ˈaːjiɹʌm pˈeːɹʉkkʉ pˈʌjit͡ʃːi kˈʌʈʈʌɳˌʌttil ˈaɪmbʌdʉ vˈiɻʉkkaːɖʉ sˈʌlʉɡaɪ vˈʌɻʌŋɡˌʌppʌɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00830555168.wav"
+    },
+    {
+      "filename": "tag_09162_00379899491",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "sˈiɹijaː vˈeːdijˌijʌl ˈaːjʉdˌʌŋɡʌɭaɪ pˈʌjʌnpˌʌɖʉttˌʉvʌdˌaːɡʌ kˈuʈrʌt͡ʃːˌaːʈʈʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00379899491.wav"
+    },
+    {
+      "filename": "tag_09162_01173709187",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ʲˈendiɹʌn ˈiɹʌɳɖin sˈʌɳɖaɪɡ kˈaːɖt͡ʃijˌilʉm ɹˈʌd͡ʒini mˈuɡʌttaɪ mˈʌʈʈʉm tˈʌndaːl pˈoːdʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01173709187.wav"
+    },
+    {
+      "filename": "tag_09162_01204397852",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ʲˈeɡibtin pˈudijʌ pɹˈʌdʌmˌʌɹaːɡʌ mˈunnaːɭ pɹˈʌdʌmʌr kˈʌmaːl kˈʌnsʉɹi nˈijʌmˌʌnʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01204397852.wav"
+    },
+    {
+      "filename": "tag_09162_00644169305",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "nˈaːn pˈiɖittˌʌmaːdˌiɹi vˈaːɻvʌdˌʌrkʉ mˈuɻʉ ˈuɹimaɪ ˈaɭikkʌ vˈeːɳɖʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00644169305.wav"
+    },
+    {
+      "filename": "tag_09162_00920095445",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "sˈʌmʉɡˌʌttin mˈiːdʉm t͡ʃˈinnʌ t͡ʃˈinnʌ kˈoːvʌmˌellaːm vˈʌndʉ nˈiːŋɡʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00920095445.wav"
+    },
+    {
+      "filename": "tag_09162_00594267093",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈindijʌɡ ɡˈaːndijˌʌvaːdi ˈaɳɳaː hˈʌzaːɹeː ˈuɳɳaːvˌiɹʌdˌʌttaɪɡ kˈaɪviʈʈaːr",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00594267093.wav"
+    },
+    {
+      "filename": "tag_09162_00103884862",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "pˈʌɭɭi mˈaːɳʌvˌʌrɡʌɭ ˈoːvʌrɖaɪm vˈeːlaɪ sˈejjʉm ɹˈoːboːkkʌɭ ˈallʌ ʲˈenɡiraːr ɹˈaːmʌdaːs",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00103884862.wav"
+    },
+    {
+      "filename": "tag_09162_02107428298",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "bˈejɹʉʈ ɡˈuɳɖʉvˌeɖippil lˈebʌnaːn pˈulʌnˌaːjvʉd tˈuraɪd tˈʌlaɪvʌr ˈujiɹˌiɻʌppʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_02107428298.wav"
+    },
+    {
+      "filename": "tag_09162_01564652557",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈaːsttiɹˌeːlijʌ mˈuttʌɹˌʌppʉd tˈoɖʌr ˈirʉdit͡ʃ sˈuʈrʉ ˈiɹʌɳɖaːm pˈoːʈʈijil ˈilʌŋɡaɪ vˈeʈri",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01564652557.wav"
+    },
+    {
+      "filename": "tag_09162_00868987309",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ɹˈaːd͡ʒʌɹˌʌttinˌʌttʉkkʉ nˈʌɖpʉ ɹˈiːdijˌaːɡʌ tˈʌɡʌvˌʌlɡʌɭ vˈʌɻʌŋɡˌijʌdˌaːɡʌ mˈunnaːɭ ˈinɖel ˈadiɡˌaːɹi sˈaːɖt͡ʃijʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00868987309.wav"
+    },
+    {
+      "filename": "tag_09162_00389786254",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "pˈʌɖʌttil dˈiɖiːr tˈiɹʉppˌʌŋɡʌɭ ˈuɳʌrt͡ʃːˌiɡʌɹˌʌmaːnʌ kˈaːɖt͡ʃiɡʌɭ nˈiraɪjʌ nˈʌɡaɪt͡ʃːˌʉvaɪ kˈaːɖt͡ʃiɡʌɭ ˈiɹʉkkʉm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00389786254.wav"
+    },
+    {
+      "filename": "tag_09162_00715299733",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "d͡ʒˈʌllikkˌʌʈʈʉ nˈʌɖʌttˌʉvʌdʉ kˈurittʌ sˈʌʈʈʌ tˈiɹʉttʌm vˈid͡ʒʌjˌʌkaːnt pɹˈʌdʌmʌr mˈoːɖikkʉ kˈʌɖidʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00715299733.wav"
+    },
+    {
+      "filename": "tag_09162_00352980051",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "mˈʌkkʌɭ ʲˈelloːɹʉm nˈondʉ pˈoːjiɹˌʉkkˌaːŋɡʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00352980051.wav"
+    },
+    {
+      "filename": "tag_09162_01759425783",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "kˈʌɹʉŋɡˌʌllil nˈaːdʌsˌʉɹʌm vˈʌɖivˌʌmaɪttʉ nˈaːmʌkkʌl sˈirpi sˈaːdʌnaɪ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01759425783.wav"
+    },
+    {
+      "filename": "tag_09162_00582465434",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "kˈeːɹʌɭaː ˈaɹʌsin kˈʌlaː sˈaːɡʌr vˈiɹʉdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00582465434.wav"
+    },
+    {
+      "filename": "tag_09162_00983613641",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈald͡ʒiːɹˌijaː mˈudʌrdˌʌɖʌvˌaɪjaːɡʌ ˈiɹʌɳɖaːm sˈuʈrʉkkʉd tˈeɹivˌaːnʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00983613641.wav"
+    },
+    {
+      "filename": "tag_09162_00897155811",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "ˈiɹʌɳɖaːm nˈuːʈraːɳɖaɪt͡ʃ sˈeːrndʌ t͡ʃˈiːnʌ mˈʌnnʌnin kˈʌllʌraɪ kˈʌɳɖʉpˌiɖippʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00897155811.wav"
+    },
+    {
+      "filename": "tag_09162_00133394875",
+      "language": "ta",
+      "speaker": "ta-tag09162",
+      "ipa": "pˈodʉ mˈʌkkʌɭˌʉkkˌaːɡʌ nˈaːnɡʉ ˈiɖʌŋɡˌʌɭil nˈʌviːnʌ pˈodʉ kˈʌɻippˌiɖʌŋɡʌɭ ˈamaɪkkˌʌppʌʈʈʉ ˈuɭɭʌnʌ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00133394875.wav"
+    }
+  ],
+  "records": [
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01227296171",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɖʌmˌeːrkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01227296171.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00042395679",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖʉ kˈiloːmˌiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00042395679.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01054612481",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈuʈri sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01054612481.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00418445295",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈukkaːl mˈaɪlil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00418445295.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01031399966",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈoɹʉ kˈiloːmˌiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01031399966.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00078730005",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌjilil sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00078730005.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01574678473",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈuːʈri ˈaɪmbʌdʉ ˈaɖijil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01574678473.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_02020380744",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɹaɪ mˈaɪlil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02020380744.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01633104277",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈenmeːrkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01633104277.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00480473834",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌjʌɳʌm mˈeːrkoɭɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00480473834.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01715263176",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈʌɹʌvʉ ˈiɳaɪppʉ tˈuɳɖikkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01715263176.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_02043662216",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈeːɹaːɡʌ sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02043662216.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00671284671",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "lˈeːsaːɡʌ ˈiɖʌdˌʉpʉrʌm vˈʌɭaɪndʉ sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00671284671.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00545012629",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈaːlaɪ pˈiɹijʉm ˈiɖʌttil vˈʌlʌdˌʉpʌkkʌm tˈiɹʉmbˌʌvʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00545012629.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00635374832",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pɹˈʌt͡ʃːʌnˌaɪjaɪ vˈivʌɹˌittiɖˌʉŋɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00635374832.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00286310711",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ vˈʌlʌppˌʌkkʌmˌiɹʉkkʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00286310711.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01495785219",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈerkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01495785219.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01231936189",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈuːʈri ˈaɪmbʌdʉ ɡˈed͡ʒʌttil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01231936189.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01708852338",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌlʌdˌʉpʉrʌm lˈeːsaːɡʌ vˈʌɭaɪndʉ sˈʌɹivil sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01708852338.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01211090225",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈeːrkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01211090225.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01737054861",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈeɳɳʉrʉ mˈiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01737054861.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_01908218385",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːnʉrʉ ˈaɖijil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01908218385.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00625974064",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌɹivʉb pˈaːdaɪjil tˈoɖʌrndʉ sˈellʌvʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00625974064.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00019711287",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈinnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00019711287.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06796_00344104151",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌvʉɳɖˌaːnaːvaɪ ˈuɭɭiɖˌʉɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00344104151.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01311859164",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɪeːes ˈamaɪppˌʉkkʉ ʲˈediɹˌaːɡʌ pˈoɹʉɭˌaːdaːɹʌd tˈʌɖaɪ vˈidikkʌ ˈaɪnaː tˈiːrmaːnʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01311859164.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00025598088",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈudijʌ nˈiːdimˌʌnrʌŋɡʌɭ kˈʌʈʈʌppˌʌɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00025598088.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00373673937",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kɭˈaɪmaːks ʲˈeɖʉttʌ pˈirʌɡʉ ˈiɹʌɳɖʉ nˈaːɭ kˈʌɻit͡ʃːʉ ʲˈenʌkkʉ ˈadʉ ˈavvʌɭˌʌvaː pˈiɖikkˌʌlaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00373673937.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00029022253",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈiɹʌmbˌijʌdʉ vˈaɪɡaɪ ˈaɳaɪ ˈaːʈraɪɡ kˈʌɖʌkkˌʌvʉm kˈuɭikkˌʌvʉm tˈʌɖaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00029022253.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01260677182",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈin ˈiɳaɪppʉ tˈuɳɖikkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01260677182.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00361469887",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːn ʲˈennʉɖˌaɪjʌ sˈʌɡoːdˌʌɹijˌʉɖʌn ˈiɳaɪndʉ tˈiɹʉmˌʌɳʌŋɡˌʌɭaɪ pˈorʉppˌeːʈrʉ nˈʌɖʌttiɡ kˈoɖʉkkʉm tˈoɻilˌaɪjʉm sˈejdʉ vˈʌɹʉɡˌireːn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00361469887.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00654001472",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖiɡʌr sˈʌŋɡʌttˌirkʉ sˈondʌmˌaːnʌ ˈiɖʌttin tˈaːj pˈʌttiɹʌm ʲˈeŋɡʌɭˌiɖʌmdaːn ˈiɹʉkkirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00654001472.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01740464365",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "t͡ʃˈennaɪ kˈaːɲd͡ʒipˌʉɹʌm tˈiɹʉvˌʌɭɭʉr mˈaːvʌʈʈˌʌŋɡʌɭil ˈiɹʉbˌʌtti ˈaɪndʉ sˈenɖi mˈiːʈʈʌɹˌʉkkʉm mˈeːl mˈʌɻaɪ pˈʌdivˌaːɡʌ vˈaːjppiɹˌʉppʌdˌaːɡʌ ˈavʌr kˈurippˌiʈʈaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01740464365.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00315990181",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈuɻaːjɡʌɭ mˈaːʈri ˈamaɪkkˌʌppʌʈʈʌ pˈirʌɡʉ ˈindʌ mˈeːmbaːlʌ pˈʌɳi tˈoɖʌŋɡʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00315990181.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00600557363",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌɹibˌijʌn pˈʌɡʉdˌijil pˈʌɖʌɡʉ mˈuːɻɡijˌʌdil pˈʌlʌr ˈirʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00600557363.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01873953266",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈikkˌiliːks nˈirʉvˌʌnʌr ˈasaːnt͡ʃːˌirkʉ ˈiːkkˌʉvʌɖoːr ˈaɹʌsʉ pˈuɡʌlˌiɖʌm ˈaɭittˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01873953266.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00600273062",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌbaɪjil pˈeːsʉm pˈoːdʉ kˈuːɖʌ mˈudʌlil pˈeːsʌd tˈʌjʌŋɡˌʉvaːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00600273062.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01157079693",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈiraːr kˈuʈrʌvˌaːɭit͡ʃ sˈʌʈʈʌttil tˈiɹʉttʌm sˈejjʉmvˌʌɹaɪ pˈoːɹaːʈʈʌm tˈoɖʌɹʉm nˈirbʌjˌaːvin tˈaːj",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01157079693.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00248141167",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈavʌɹin nˈaːnɡʉ pˈeɳɡʌɭʉm nˈʌnraːɡʌb pˈʌɖittʉ nˈʌllʌ vˈeːlaɪjil ˈuɭɭʌnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00248141167.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00156240870",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈandʌ ˈaɳijin tˈoɖʌkkʌ ˈaːʈʈʌkkaːɹʌr mˈaːrʈin kˈʌbtil mˈuppʌtti ˈaɪndʉ pˈʌndʉɡˌʌɭil ˈarʉbˌʌdʉ ɹˈʌnɡʌɭ kˈuvittaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00156240870.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01655414903",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌleːʂˌijaːvil kˈʌɳidʌ ˈarivˌijʌl pˈaːɖʌŋɡʌɭ mˈʌleː mˈoɻijil kˈʌrpˌikkʌppˌʌɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01655414903.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00956657263",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈiɹʉttˌʌndaɪjin vˈʌɹʉɡˌaɪjaɪ ˈaɖʉttʉ kjˈuːbaːvil pˈunidʌ vˈeɭɭi vˈiɖʉdˌʌlaɪ nˈaːɭaːɡʌ ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00956657263.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00374018116",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈamaɪt͡ʃːˌʌɹin kˈaːɹaɪ vˈʌɻi mˈʌraɪttʉ pˈodʉmˌʌkkʌɭ pˈoːɹaːʈʈʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00374018116.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01878757355",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːn ˈoɹʉ pˈeɳ mˈʌʈʈʉndaːn ʲˈenrʉ nˈinaɪkkirˌaːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01878757355.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_00681378286",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindoːnˌeːʂijˌaːvil ˈonbʌdʉ nˈuːʈraːɳɖʉ pˈʌɻʌmˌaɪjaːnʌ ˈindʉɡ kˈoːvil kˈʌɳɖʉpˌiɖikkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_00681378286.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01405818442",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈulʌɡʌd tˈʌmiɻ sˈemmoɻi mˈaːnaːʈʈˌinaɪ ˈoʈʈi tˈʌmiɻ vˈikkˌippiːɖˌijaːvˌirkʉ kˈʌʈʈʉɹaɪ ʲˈeɻʉdʉm pˈoːʈʈi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01405818442.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01175892066",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈiɻaːvil pˈeːsijʌ pˈʌɖʌttin nˈaːjʌɡʌn pɹˈʌd͡ʒʌn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01175892066.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01377484962",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindijˌaːvil sˈirʉvˌʌrɡʌɭ ˈanaɪvˌʌɹʉkkʉm ˈaɖippˌʌɖaɪɡ kˈʌlvi ˈuɹimaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01377484962.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01909196310",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈameɹˌikkˌaːvil vˈaːl sʈɹˈiːɖ ˈaːkkˌiɹʌmˌippʉ pˈoːɹaːʈʈˌʌŋɡʌɭ nˈaːɖeŋɡʉm pˈʌɹʌvˌijʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01909196310.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_06958_01627639124",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌmboːɖˌijaːvin ˈaŋɡuːr vˈaːɖ kˈoːjil pˈunʌɹˌʌmaɪppʉ nˈiraɪvʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01627639124.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01816215702",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈʌmiɻ tˈelʉŋɡʉ mˈʌlaɪjˌaːɭʌm kˈʌnnʌɖʌm ˈindi sˈiŋɡʌɭʌm ʲˈenʌ ˈaːrʉ mˈoɻiɡˌʌɭilʉm sˈirʌndʌ ɡˈuɳʌt͡ʃːˌittiɹʌ nˈʌɖiɡˌaɪjaːvaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01816215702.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01477396803",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭin kˈaɪdʌʈʈˌʌlʉkkʉ vˈilaɪ nˈirɳʌjˌikkʌ mˈuɖijˌaːdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01477396803.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00203144398",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈinsaːɹʌ ɹˈʌjilˌiliɹˌʉndʉ tˈʌvʌri vˈiɻʉndʉ ˈiɭaɪɲʌr bˈʌli",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00203144398.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01747370214",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈaːkkˌiɡʌɭaɪ ˈalaɪndʉ tˈiɹindʉ vˈʌsʉlˌikkʌ vˈeːɳɖi vˈʌɹʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01747370214.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00525964213",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindijʌ ɡˈuɹʉ sˈʌttijʌ sˈaːj bˈaːbaː kˈaːlʌmˌaːnaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00525964213.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01870411174",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈeːkkˌirʌ kˈʌdaɪjil nˈaːjʌɡˌikkʉ mˈukkˌijʌttˌʉvʌm ˈiɹʉkkirˌʌdaː ʲˈenrʉdaːn pˈaːrppeːn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01870411174.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01513796513",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈad͡ʒittin tˈʌŋɡaɪjˌaːɡʌ lˈʌkʂmi mˈeːnʌn nˈʌɖittˌʉɭɭaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01513796513.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00933471641",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈirɡittaːn tˈʌlaɪvˌʌɹʉkkʉ ˈulʌɡin tˈuɳit͡ʃːˌʌlaːnʌ pˈeɳɳʉkkaːnʌ vˈiɹʉdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00933471641.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00012413641",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈirʉ mˈudʌlˌiːʈʈaːɭˌʌrɡʌɭaɪ kˈʌvʌɹʌ kˈʌmiʂʌn ˈadiɡˌʌɹippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00012413641.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_02027737352",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaŋɡoːlaː tˈeːrdʌlil ˈaːɭʉm mˈʌkkʌɭ vˈiɖʉdˌʌlaɪ ˈijʌkkʌm vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_02027737352.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00018436857",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖittʌ ʲˈendʌb pˈʌɖʌttˌilʉm vˈeːdaːɭʌm ˈaɭʌvˌʉkkʉ nˈʌɖippil skˈoːr sˈejdʌdʉ ˈillaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00018436857.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00946389687",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "hˈoːmʌm sˈejjʉm pˈoːdʉ kˈurippˌiʈʈʌ ˈaːvʌrttˌiɡʌɭaɪ ˈut͡ʃːʌɹˌikkʉm sˈʌmʌjˌʌttil nˈuːrʉ sˈʌdʌvˌidʌm ɡˈʌvʌnʌm tˈeːvaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00946389687.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01803330695",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈunaɪvʌr pˈʌʈʈʌ ˈaːjvil nˈuːrʉ vˈʌjʌdʉ ˈindijʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01803330695.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_00414079375",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈoːɖaɪ vˈiɖʉmˌʉraɪjil ˈindʌ ɡˈoːɹʌttˌaːɳɖʌvˌʌttaɪ ɹˈʌsiɡˌʌrɡʌɭ tˈiɹaɪjil kˈʌɳɖʉ kˈʌɭikkˌʌlaːm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00414079375.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01913167929",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌ ˈu t͡ʃˈidʌmbˌʌɹʌnˌaːɹin nˈinaɪvˌaːɡʌ kˈʌɖʌndʌ ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌdinˌonraːm ˈaːɳɖʉ ˈavʌɹˌʌdʉ pˈejʌr ˈindʌ tˈuraɪmˌʉɡʌttˌʉkkʉ sˈuːʈʈʌppˌʌʈʈʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01913167929.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01075970412",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌjʌɳˌʌŋɡʌɭaːl ˈaːdaːjʌm ˈuɳɖʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01075970412.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01676875335",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈaːŋɡʌɭˌaːɡʌveː mˈunvʌndʉ ˈudʌvi sˈejdʌ ɹˈʌd͡ʒini ɹˈʌsiɡˌʌrɡʌɭ ˈijʌkkʉnʌr pˈonɹaːm nˈeɡiɻt͡ʃːi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01676875335.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01987234978",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈʌppaːn ˈaɳʉ ˈulaɪɡˌʌɭaɪ mˈuːɖʉɡˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01987234978.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07064_01517441626",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01517441626.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01617005605",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈuːɖaːn vˈimaːnʌ vˈibʌttil ˈamaɪt͡ʃːʌr ˈuɖpʌɖʌ mˈuppʌtti ˈonrʉ pˈeːr ˈujiɹˌiɻʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01617005605.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00844698302",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈuːɳɖilˌʉɖʌn kˈaːttiɹˌʉkkʉm ˈamiːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00844698302.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00854664140",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈiɡneːʂ sˈivʌnˌiɖʌm ˈavʌɹˌʌdʉ tˈiɹʉmˌʌɳʌm kˈurittʉ kˈeːɖkaːdʌ nˈiɹʉbˌʌrɡʌɭ ʲˈennʌ nˈiɹʉbˌʌrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00854664140.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00394467932",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈislaːmˌijʌɡ kˈiɭʌrt͡ʃːˌijaːɭˌʌrɡʌɭˌʉɖʌn tˈaːjlaːndʉ ˈamaɪdi ˈuɖʌnpˌaːʈʈil kˈaɪjeɻˌʉttiʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00394467932.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01747959468",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈen ˈaːfɹikkaːvin ˈonbʌdʉ ˈaːɳɖʉɡˌaːlʌ sˈaːdʌnˌaɪkkʉ mˈuʈrʉppˌʉɭɭi ˈindijʌ ˈaɳi ˈabaːɹʌ vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01747959468.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_02048576932",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈulʌɡin ˈujʌɹˌʌmaːnʌ pˈaːlʌm mˈeɡsikkoːvil ˈamaɪkkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02048576932.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01889424695",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːn ɡˈuɳɖaːɡˌʌvʉm kˈuɭɭʌmˌaːɡʌvʉm ˈiɹʉppˌʌdaːɡʌɡ kˈuːrʉɡˌiraːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01889424695.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00383068492",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈenjaː ˈaɹʌsˌʉttʌlˌaɪvʌr tˈeːrdʌlil ˈuɡʉɹʉ kˈenjaːʈʈaː vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00383068492.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00260387840",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌɡaːɹaː pˈaːlaɪvˌʌnʌb pˈʌɡʉdˌijilˌiɹʉndʉ sˈuːɹijʌ ˈaːʈrʌl mˈuːlʌm ˈaɪɹoːppˌaːvirkʉ mˈinsaːɹʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00260387840.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00662198144",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bˈʌɹoːɖaː vˈʌŋɡijil pˈʌttaːm vˈʌɡʉppʉ tˈeːrt͡ʃːi pˈeʈrʌvˌʌrɡʌɭˌʉkkʉ vˈeːlaɪ vˈaːjppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00662198144.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00891838344",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌttʉ pˈoɹʉttˌʌŋɡʌɭ pˈaːrttʉ tˈiɹʉmˌʌɳʌm sˈejdʉvˌaɪttʌ pˈʌttaːvˌʌdʉ nˈaːɭilˌeːjeː ɖˈaɪvʌrs sˈejɡirˌaːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00891838344.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01846563648",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌlaːlˌaːvʉkkʉ ˈaɪɹoːppˌijʌ ˈonrijˌʌttin sˈaːɡʌɹoːv mˈʌnidʌ ˈuɹimaɪ vˈiɹʉdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01846563648.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01385742331",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈuɹʉkkijil mˈiːɳɖʉm nˈilʌnˌʌɖʉkkʌm pˈʌlʌr ˈujiɹˌiɻʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01385742331.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00909826525",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaːr pˈʌɖʌŋɡˌʌɭil ˈavʌr pˈaːɖʉvˌʌdʉ mˈaːdiɹˌijeː vˈeːrʉ kˈuɹʌlil pˈaːɖʉvaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00909826525.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_02040903109",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈoːɖaɪ vˈiɖʉmˌʉraɪjil ˈindʌ kˈoːɹʌdˌaːɳɖʌvˌʌttaɪ ɹˈʌsiɡˌʌrɡʌɭ tˈiɹaɪjil kˈʌɳɖʉ kˈʌɭikkˌʌlaːm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02040903109.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01909982030",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɳɖaːrkʈikkaːvil sˈikkˌijʌ ɹˈʌʂjʌɡ kˈʌppʌl pˈʌjʌɳˌiɡʌɭ ˈaɪmbʌtti ˈiɹʌɳɖʉ pˈeːɹʉm mˈiːɖkʌppˌʌʈʈʌnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01909982030.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01855865634",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈenʌveː ˈaɖʉttˌʌɖʉttˌʌdaːɡˌʌvʉm vˈeʈri pˈʌɖʌm kˈoɖʉkkʌ vˈeːɳɖʉm ʲˈenbʌdil ˈurʉdˌijaːɡʌ ˈiɹʉkkireːn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01855865634.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01852185315",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈukkˌiɹʌn mˈoːsʌmˌaːɡʌ ˈiɹʉndaːl kˈaːdʌlil tˈoːlvi tˈiɹʉmˌʌɳʌttˌirkʉ pˈin kˈurʉɡˌijʌ kˈaːlʌttil pˈiɹivʉ pˈoːnrʌ sˈʌmbʌvˌʌŋɡʌɭ ʲˈeːrpʌɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01852185315.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01652720169",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌtti pˈʌdinˌonrʉ tˈuɖʉppˌaːʈʈʌ ˈulʌɡˌʌkkˌoːppaɪ pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01652720169.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_02022761714",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈoːjɡʌɭ pˈodʉvˌaːɡʌ sˈuːɻʌl mˈʌɹʌbˌʌɳʉ lˈaɪfsʈaɪl pˈʌɻʌkkˌʌvʌɻˌʌkkʌŋɡʌɭ ˈaːɡijˌʌvʌʈraːl ˈuɹʉvˌaːɡirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_02022761714.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01872920788",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi ˈiɹʉbˌʌtti ˈaɪndʉ dˈeːsijʌ vˈaːkkˌaːɭʌr dˈinʌm dˈeːsijʌ sˈuʈrʉlaː dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01872920788.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_01667850262",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈudʌl pˈoːʈʈijil tˈen ˈaːfɹikkaː ˈaːrʉ vˈikkeɖ vˈittijˌaːsʌttil vˈeʈri pˈeʈriɹˌʉndʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01667850262.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00556315985",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi pˈʌttʉ ˈulʌɡʌ sˈiɹippʉ dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00556315985.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00874344028",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00874344028.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07894_00184499930",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈaːnijˌʌŋɡi vˈaːɡʌnˌʌŋɡʌɭ tˈʌjaːɹˌippil ˈindijˌaːvin ɖˈeɖɹaːjɖʉ ʲˈenrʉ ˈaɻaɪkkˌʌppʌɖˌʉɡirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00184499930.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01747768790",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈirʉvˌʌjʌdˌiliɹˌʉndeː pˈaːɖʉvˌʌdil ˈaːrvʌm pˈeʈrʉ vˈiɭʌŋɡˌinaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01747768790.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01775757921",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌnnittʉ vˈiɖʉŋɡʌɭ ˈuŋɡʌɭˌʉkkʉ mˈeːrkoɳɖʉ pˈʌlʌn sˈollʌ nˈaːn tˈʌjaːɹˌaːɡʌ ˈillaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01775757921.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00571098681",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈʌmʌnnaː vˈid͡ʒʌj sˈeːdʉpˌʌtijˌʉɖʌn nˈʌɖippˌʌdʉ ˈidʉveː mˈudʌl mˈuraɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00571098681.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01985788724",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʂˈaːɡiːb spinnʌr bˈʌvʉliŋ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01985788724.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00730298363",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖiɡaɪ ɹˈoːd͡ʒaː sˈʌspeɳɖ ɹˈʌttʉ sˈejjʌkkoːɹi d͡ʒˈʌnaːdˌibʌdˌijiɖʌm mˈʌnʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00730298363.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00008788458",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "dˈeːsijʌ pˈʌŋɡʉt͡ʃ sˈʌndaɪjʉm nˈipʈi ʲˈeʈʈaːjˌiɹʌm pˈuɭɭiɡˌʌɭaːɡʌ ˈujʌrndˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00008788458.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00740638394",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌttʉkkʉʈʈi pˈʌɖʌttˌʉkkˌaːnʌ ˈattʌnaɪ ˈaŋɡiːɡˌaːɹʌmʉm kˈʌɖaɪkkoːɖi vˈivʌsˌaːjiɡˌʌɭʉkkaːnˌʌdʉ ʲˈenraːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00740638394.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00700422697",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɡˈaːzaːvil ˈisʉɹeːl nˈʌɖʌttˌijʌ vˈaːn tˈaːkkˌʉdʌlil pˈʌnniɹˌʌɳɖʉ pˈaːlʌttˌiːnijˌʌrɡʌɭ ˈujiɹˌiɻʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00700422697.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00266658185",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bˈuːmikkʉ ˈat͡ʃːʉrˌʉttʌlˌaːnʌ sˈirʉɡˌoːɭɡʌɭaɪɡ kˈʌɳɖʉpˌiɖikkʉm mˈujʌt͡ʃːijil tˈʌnijaːr nˈirʉvˌʌnʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00266658185.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01627048438",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaːjiɹˌʌtti tˈoɭɭaːjˌiɹʌtti pˈʌdinˌaɪndʉ ˈaːrmeːnˌijʌ ˈinʌppˌʌɖʉɡˌolaɪ kˈurittʉ fɹˈeɲd͡ʒ sˈʌʈʈʌmˌʉlʌttˌirkʉ tˈuɹʉkki ʲˈedirppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01627048438.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_02140178151",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈameɹˌikkaː mˈʌddijʌ ˈaːfɹikkʌɡ kˈuɖijˌʌɹʌsˌʉkkˌaːnʌ tˈʌnʌdʉ tˈuːdʌɹˌʌɡʌttaɪ mˈuːɖijˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02140178151.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00028259894",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈidaːnˌʌmaːɡʌ ˈaːɖijʌ mˈʌʈroɹʉ tˈoɖʌkkʌ ˈaːʈʈʌkkaːɹʌr sˈipaːpaː nˈaːrpʌtti ˈiɹʌɳɖʉ ɹˈʌnɡʌɭ ʲˈeɖʉttaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00028259894.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00710219205",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭˌiɖʌm kˈʌɖʉmˌaɪjaːɡʌ nˈʌɖʌndʉ kˈoɭvʌdˌaːɡʌvʉm sˈolɡirˌaːrɡʌɭeː",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00710219205.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00607340635",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "t͡ʃˈennaɪ ˈuɭɭiʈʈʌ pˈʌlveːrʉ mˈaːvʌʈʈˌʌŋɡʌɭil pˈʌɭɭi kˈʌllʉɹˌiɡʌɭˌʉkkʉ ˈinrʉ vˈiɖʉmˌʉraɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00607340635.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_02104467449",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈenjaːvin vˈʌrʌɳɖʌ dˈurɡɡˌaːnaː pˈʌɡʉdˌijil nˈiːrtteːkkʌm kˈʌɳɖʉpˌiɖippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02104467449.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00881906358",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈelsʌn mˈʌɳɖeːlaː vˈiɖʉdˌʌlaɪjin ˈiɹʉbˌʌdʉ ˈaːɳɖʉ nˈiraɪvʉ kˈoɳɖaːɖˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00881906358.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_02135815483",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈiɹijaː mˈiːdʉ tˈaːkkˌʉdʌl nˈʌɖʌttʌ mˈeːrkʉ nˈaːɖʉɡʌɭ tˈʌjaːɹˌaːɡinrˌʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02135815483.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01902313674",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭ vˈiɹʉmbʉm ʲˈendʌ vˈeːɖʌttˌilʉm nˈʌɖippeːn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01902313674.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00313956472",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈini pˈisaːvʉ ɹˈaːɳʉvʌm ˈaːɖt͡ʃijaɪ ˈiɖaɪkkaːlʌ ˈaɹʌsˌiɖʌm kˈaɪjʌɭˌittʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00313956472.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00754418127",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌɖʌmʉm mˈiɡʌppˌeɹijʌ vˈeʈrijaɪ pˈeʈrʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00754418127.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_01501623429",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌnniɹˌʌɳɖʉ ˈulʌɡʌ sˈʌdʉɹˌʌŋɡʌb pˈoːʈʈijil vˈisvʌnˌaːdʌn ˈaːnʌnd vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_01501623429.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00339913936",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɹʉm pˈʌɳɖiɡaɪ kˈaːlʌŋɡˌʌɭaɪ mˈunniʈʈʉ pɭˈibɡaːrɖ nˈirʉvˌʌnʌm pˈiɡ bˈillijʌn ɖˈeːs sˈeːl ʲˈenbʌdaɪ ˈaːɹʌmbˌittʉɭɭˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00339913936.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00549771799",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindʌ ɹˈʌjil nˈilaɪjˌʌttin tˈʌɳɖʌvˌaːɭʌŋɡʌɭ sˈʌɹaːsˌʌɹijˌaːɡʌ mˈunnʉrʉ mˈiːʈʈʌrɡʌɭ ˈaɭʌvˌʉɖaɪjˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00549771799.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_02130200318",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌtti ˈarʉnˌʉrʉ kˈoːɖi ˈaɭʌvil vˈʌrttʌɡʌm nˈʌɖaɪ pˈeʈrʉɭɭˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_02130200318.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_07910_00730065008",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈuːɹijˌʌnaɪ sˈuʈri vˈʌɹʉm pˈudijʌ pˈurʌkkoːɭ kˈʌɳɖʉpˌiɖippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07910_00730065008.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00568089413",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈeːbɹʌl ʲˈeːɻʉ ˈulʌɡʌ sˈuɡaːdˌaːɹʌ dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00568089413.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01982205579",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈaːnilaɪ mˈaːʈrʌŋɡʌɭ ʲˈeːrpʌɖʌɡ kˈaːɹʌɳˌʌmaːɡˌinrʌnʌ ʲˈenrʉ ˈindʌ ˈaːjvaːɭˌʌrɡʌɭ kˈuːrʉɡˌinrʌnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01982205579.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00213031034",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌlʌ mˈaːɡaːɳˌʌŋɡʌɭˌʉkkʉ pˈeɹʉm tˈiː ˈabaːjʌ ʲˈet͡ʃːʌɹˌikkaɪ vˈiɖʉkkˌʌppʌʈʈˌʉɭɭʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00213031034.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00759370264",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌɳʌmˌʌɡʌnˌʉkkʉ tˈʌrpoːdʉ mˈuppʌtti ʲˈeʈʈʉ vˈʌjʌdˌaːɡirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00759370264.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00798797468",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɡaɪjˌaːʈrin kˈurʉkkeː kˈʌʈʈʌppˌʌʈʈʉɭɭʌ pˈeɹijˌaːrʉ ˈaɳaɪjaɪ pˈenni kˈujiɡ ʲˈenbʌvʌr kˈʌʈʈimˌʉɖittaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00798797468.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01421734132",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌt͡ʃːinin tˈiːviɹʌ ɹˈʌsiɡʌn nˈaːn ɡˈuːɡʉɭ sˈiioː sˈundʌr pˈit͡ʃːaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01421734132.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00202379033",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɪ pˈi ʲˈel kˈiɹikkeɖ pˈoːʈʈijil sˈuːdaːʈʈʌm nˈʌɖʌndˌʌdaːɡʌ kˈuʈrʌt͡ʃːˌaːʈʈʉɡʌɭ ʲˈeɻʉndˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00202379033.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00021478186",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈaːɖʌɡʌr kˈoːvʌnˌʉkkʉ ʲˈediɹˌaːnʌ tˈʌmiɻˌʌɡʌ ˈaɹʌsin mˈʌnʉvaɪ tˈʌɭɭʉbˌʌɖi sˈejdʌdʉ ˈut͡ʃːʌ nˈiːdimˌʌnrʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00021478186.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00719933722",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈulʌɡin ˈujʌɹˌʌmaːnʌ pˈaːlʌm mˈeɡsikkoːvil ˈamaɪkkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00719933722.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00269578426",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖt͡ʃʌttˌiɹʌb pˈoɹʉttˌʌttaɪb pˈaːrttʉvˌiʈʈʉ d͡ʒˈaːdʌɡʌb pˈoɹʉttˌʌttaɪb pˈaːrkkˌaːmʌl ˈiɹʉndˌʉviɖˌʌlaːɡˌaːdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00269578426.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01885214653",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈuɡʌnʉl sˈʌmʉɡʌ vˈʌlaɪttˌʌɭʌttin mˈʌdippʉ ˈaɪmbʌdʉ bˈillijʌn ɖˈaːlʌrɡˌʌɭaːɡʌ ˈujʌrvʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01885214653.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01169384331",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌɳɳin pˈʌɖaɪppaɪɡ kˈoɳɖaːɖˌʉvʌdʉ ʲˈeŋɡʌɭin kˈʌɖʌmaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01169384331.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01867085694",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɖˈisʌmbʌr ˈiɹʉbˌʌtti nˈaːnɡaːm tˈeːdi mˈudʌl d͡ʒˈʌnʌvˌʌɹi ˈonrʉ vˈʌɹaɪ pˈʌɭɭiɡˌʌɭʉkkʉ vˈiɖʉmˌʉraɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01867085694.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01815239295",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈʌŋɡʌmˌʌɡʌn ʲˈennʌ mˈaːdiɹˌijaːnʌ pˈʌɖʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01815239295.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00143245771",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈoːlijoː ˈaʈrʌ nˈaːɖaːɡʌ ˈindijaː ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00143245771.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01900382415",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈʌsiɡˌʌrɡʌɭˌiɖʌm kˈʌɖʉmˌaɪjaːɡʌ nˈʌɖʌndʉ kˈoɭvʌdˌaːɡʌvʉm sˈolɡirˌaːrɡʌɭeː",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01900382415.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01219817840",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈiɹaːɖ ɡˈoːli mˈudʌl vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01219817840.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00294634150",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈoːdiɖˌʌttaɪb pˈorʉttˌʌvʌɹaɪ kˈeːɖkʌɡ kˈuːɖaːdʌ kˈeːɭvi ˈallʌdʉ sˈollʌɡ kˈuːɖaːdʌ vˈiʂʌjʌm ʲˈenrʉ ʲˈedʉvʉm kˈiɖaɪjˌaːdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00294634150.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00333212449",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈiːtteːn tˈiʈʈʌm sˈilʌ ˈaːjiɹʌm ˈaɖi ˈaːɻʌttil sˈaːdaːɹˌʌɳʌ nˈilaɪjil ˈiɹʉkkʉm mˈiːtteːn vˈaːjʉvaɪ pˈiɹittʉ ʲˈeɖʉppˌʌdaːɡʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00333212449.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00368861792",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːnɡaːvˌʌdʉ ˈaɪ pˈi ʲˈel tˈuɖʉppˌaːʈʈʌb pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00368861792.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00655788867",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈeɭinˌaːʈʈʉb pˈʌjʌɳˌiɡʌɭaɪ kˈʌvʌɹʉm vˈʌɳɳʌm pˈudijʌ vˈimaːnˌʌŋɡʌɭ ˈijʌkkˌʌppʌɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00655788867.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00724072328",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈiɭaɪjˌaːʈʈʉɡˌʌɭil mˈʌdinˌʉɖpʌmˌaːnʌdʉ ʲˈenʌɡ kˈʌɹʉdˌʌppʌɖˌʉvʌdʉ sˈʌdʉɹˌʌŋɡʌm t͡ʃˈes",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00724072328.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_00835721057",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌdinˌeːɻaːm nˈuːʈraːɳɖin sˈiːnʌd tˈaːmʌɹaɪɡ kˈiɳɳʌm ˈonbʌdʉ mˈillijʌn ɖˈaːlʌɹˌʉkkʉ ʲˈeːlʌttil vˈirpʌnaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00835721057.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01693656241",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈoːɖiːsˌʉvʌɹˌʌrɡʌɭaɪ ˈuɹʉvˌaːkkʌ vˈaːjppʉɭɭʌ nˈaːɖʉɡʌɭ vˈʌɹisˌaɪjil ˈindijaː nˈaːnɡaːvˌʌdʉ ˈiɖʌttil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01693656241.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "taf_09705_01468120630",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈʌnʌvˌʌɹi ˈonraːm tˈeːdi vjˈaːɻʌn ˈanrʉ ˈaːŋɡilʌb pˈuttaːɳɖʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01468120630.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01026025549",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈid͡ʒʌj sˈeːdʉpˌʌti nˈʌɖippil ˈaɖʉttʉ vˈʌɹʌvˌiɹʉkkʉm pˈʌɖʌŋɡˌʌɭil mˈukkˌijʌmˌaːnʌdʉ mˈellisaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01026025549.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00980120631",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈuːɖaːppˌʌɻʌkkʌ vˈʌɻʌkkˌʌŋɡʌɭaɪ vˈiʈʈʉ vˈiɖʉŋɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00980120631.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_02108765679",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bˈuːmikkʉɭ ˈadiɡʌ ˈaɻʉttˌʌttil nˈiːr sˈelʉttˌʌppʌɖʉm pˈoːdʉ nˈilʌnˌʌɖʉkkʌm ʲˈeːrpʌɖʉm ˈaːbʌttʉ ˈuɭɭʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_02108765679.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00262593163",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaːjvʉkkuːɖˌʌttil ˈuɹʉvˌaːkkʌppˌʌʈʈʌ sˈirʉnˌiːɹʌɡʌm vˈeʈriɡˌʌɹʌmˌaːɡʌ ʲˈelikkʉb pˈoɹʉttˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00262593163.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00478002566",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌɹaːttˌijʌ kˈiːrʌlɡʌɭ pˈʌdinˌonraːm nˈuːʈraːɳɖin kˈʌrkʌɭˌilʉm tˈaːmiɹʌd tˈʌɡʌɖˌʉɡʌɭˌilʉm kˈaːɳʌppˌʌɖʉɡˌinrʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00478002566.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00288524717",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaːfɹikkʌ nˈaːjɡʌɭil kˈiɻʌkkaːsˌijʌ nˈaːjɡʌɭin mˈʌɹʌbˌʌɳʉkkʌɭ kˈʌɳɖʉpˌiɖikkˌʌppʌʈʈˌʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00288524717.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01196493409",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈandʌmaːn tˈiːvʉɡˌʌɭin mˈudʌl mˈoɻi ˈaɡʌɹˌaːdi tˈoɡʉkkˌʌppʌʈʈˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01196493409.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01475846989",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bˈudʌn nˈʌnraːɡʌ ˈamaɪjʌb pˈeʈrʌvˌʌrɡʌɭ sˈujʌmˌaːɡʌ mˈunneːrˌʉvaːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01475846989.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01988180598",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɳaɪjˌʌdʌɭʌm vˈʌɻijˌaːɡʌ nˈaːm ˈaːrɖʌr kˈoɖʉkkʉm pˈoɹʉɖkˌʌɭaɪ ˈaːɖkʌɭin mˈuːlʌm vˈiːɖʉ tˈeːɖivˌʌndʉ ɖˈelivˌʌɹi sˈejɡirˌaːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01988180598.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01526248912",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈejin ˈaɹʉvˌikkʌɹaɪ pˈʌɡʉdˌijil kˈʌʈʈʌɖʌm kˈʌʈʈʌ ˈaːloːsˌʌnaɪ nˈʌɖʌttˌʌppʌʈʈʉ vˈʌɹʉɡˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01526248912.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01380905830",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "hˈʌɹʌppaː sˈindʉ vˈeɭi pˈʌɡʉdˌijil ˈamaɪndˌiɹʉndʌ pˈʌɳɖaɪjʌ nˈʌɡʌɹˌʌŋɡʌɭil ˈonrʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01380905830.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01621223828",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌttʉ ˈaːɳɖʉkkʉ pˈin pˈuːd͡ʒd͡ʒijˌʌttil ˈiɹʉndʉ vˈʌʈʈi vˈiɡidʌm kˈaːl sˈʌdʌvˌiːdʌmˌaːɡʌ ˈujʌrttˌʌppʌʈʈˌʉɭɭʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01621223828.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01015329380",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈeːmʌɹˌaːvaɪ vˈiʈʈʉ vˈeɭijeː vˈʌndʌdʉm nˈaːn sˈaːdaːɹˌʌɳʌ pˈeɳdaːn",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01015329380.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00938139924",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "t͡ʃˈiːnʌ vˈaːnil mˈuːnrʉ sˈuːɹijˌʌnɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00938139924.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01557683803",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌɳʌppˌʉɻʌkkʌm ˈoːɹʌɭˌʌvʉ ˈadiɡˌʌɹikkʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01557683803.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01070187495",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːn nˈʌɖiɡaɪ ʲˈenbʌdˌʌrkaːɡʌ ˈiɹʉvˌʌtti nˈaːnɡʉ mˈʌɳi nˈeːɹʌmʉm kˈeːmʌɹaː mˈunnaːl ˈiɹʉkkʌ mˈuɖijˌaːdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01070187495.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00197382639",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈiɹʌmbˌijʌdʉ vˈaɪɡaɪ ˈaɳaɪ ˈaːʈraɪɡ kˈʌɖʌkkˌʌvʉm kˈuɭikkˌʌvʉm tˈʌɖaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00197382639.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00302754974",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌɻaɪ ʲˈeːrpʌɖˌʉttijʌ bˈaːdippʉ pˈʌʈri sˈollʉŋɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00302754974.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00036079093",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kɭˈaɪmaːks ʲˈeɖʉttʌ pˈirʌɡʉ ˈiɹʌɳɖʉ nˈaːɭ kˈʌɻit͡ʃːʉ ʲˈenʌkkʉ ˈadʉ ˈavvʌɭˌʌvaː pˈiɖikkˌʌlaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00036079093.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_02062257742",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌŋɡʉt͡ʃ sˈʌndaɪ kˈurijˌiːʈʈʉ ʲˈeɳ sˈʌɹivʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_02062257742.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01270150631",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌdinˌeːɻaːm nˈuːʈraːɳɖʉ ˈilʌŋɡaɪ sˈuŋɡaːn pˈeʈʈi lˈʌɳɖʌnil ˈadiɡʌ vˈilaɪkkʉ ʲˈeːlʌm pˈoːnʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01270150631.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01798920224",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "hˈʌzaːɹˌeːjʉɖʌn pˈeːt͡ʃːʉ nˈʌɖʌttʌd tˈʌjaːɹˌenʌ pɹˈʌdʌmʌr ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01798920224.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_01326945414",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈennʌ nˈʌɖt͡ʃʌttˌiɹʌm ʲˈenrʉdaːn kˈeːɖkʌppˌʌɖʉɡˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01326945414.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00647020589",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈolkʌttaː ɹˈoːɖʉɡˌʌɭil ˈad͡ʒid ˈoːɖijˌʌdʉm ˈittaːli kˈʌppʌlil ɹˈiskkˌaːnʌ kˈaːɖt͡ʃijil nˈʌɖittˌʌdʉm mˈʌrʌkkʌ mˈuɖijˌaːdʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00647020589.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_03191_00116023919",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌʈʈʉmˌaːnʌb pˈʌɳiɡʌɭ mˈiɡʉndʌ sɹˈʌmʌŋɡˌʌɭʉkkʉ ˈiɖaɪjˌilʌjeː ˈiɖʌmpˌeʈrʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00116023919.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00897031942",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɭaɪvil ˈiɹʌɳɖˌaːvʌdʉ vˈeɭivˌʌɻijeː sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00897031942.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01203832684",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ vˈʌlʌppˌʌkkʌmˌiɹʉkkʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01203832684.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_02093589900",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɖʌkkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_02093589900.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00712133187",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈaːlaɪ pˈiɹijʉm ˈiɖʌttil ˈiɖʌdˌʉpʌkkʌm tˈiɹʉmbˌʌvʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00712133187.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00612145708",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɪmbʌdʉ mˈiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00612145708.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00491876709",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈerkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00491876709.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00294231354",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈunnʉrʉ ɡˈed͡ʒʌttil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00294231354.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01500001397",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɪnʉrʉ mˈiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01500001397.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01465421778",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈiːŋɡʌɭ sˈeːɹʉmˌiɖʌm ˈiɖʌdˌʉpʌkkˌʌmiɹˌʉkkˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01465421778.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00341296711",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌɹivʉb pˈaːdaɪjil tˈoɖʌrndʉ sˈellʌvʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00341296711.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01741948007",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈinnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01741948007.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00688472002",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ ˈiɖʌppˌʌkkʌmˌiɹʉkkʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00688472002.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00728684509",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈurʉkkʉmˌaːʈrʌttil sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00728684509.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01249921077",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaɹaɪ mˈaɪlil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01249921077.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01580724724",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɖʌmˌeːrkʉ nˈoːkki",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01580724724.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_02114180751",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɖʌdˌʉpʉrʌm tˈiɹʉmbˌʉɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_02114180751.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01901493595",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈuʈri sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01901493595.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00527415060",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈaːl mˈaɪlil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00527415060.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00350797492",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈonrʌɹaɪ kˈiloːmˌiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00350797492.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01651535483",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈunnʉrʉ ˈaɖijil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01651535483.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01728678919",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈiːŋɡʌɭ sˈeːɹʉmˌiɖʌttaɪ vˈʌndʌɖˌaɪviːrɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01728678919.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_00622817383",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈuːrʉ mˈiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00622817383.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01182512811",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈeːɹaːɡʌ sˈelɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01182512811.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01979770596",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈoɹʉ kˈiloːmˌiːʈʈʌɹil",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01979770596.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_05632_01923796222",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pɹˈʌt͡ʃːʌnˌaɪjaɪ vˈivʌɹˌittiɖˌʉŋɡʌɭ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01923796222.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01866770586",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌttʉ ˈulʌɡˌʌkkˌiɳɳʌɡ kˈaːlpʌndʉb pˈoːʈʈiɡʌɭ tˈennaːfˌʌɹikkaːvil ˈaːɹʌmbˌʌmaːɡˌijʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01866770586.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01242971471",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɡˈuɹʉbˌʌɡʌvˌaːnin vˈʌkɹʌ kˈaːlʌ pˈʌjʌɳʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01242971471.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_02019527321",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈiːlʌm pˈujʌl t͡ʃˈennaɪ kˈʌɖʌlˌʉɹʉkkʉ ˈiɖaɪjeː ˈinrʉ mˈaːlaɪ kˈʌɹaɪjaɪ kˈʌɖʌkkirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_02019527321.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01780930511",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01780930511.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_02027385592",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈeː mˈuːnrʉ pˈʌttiɹˌikkaɪ sˈudʌndˌiɹʌ dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_02027385592.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_00406567941",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈudʌl ˈoːvʌɹˌileːjeː ˈavʉʈʈˌaːnʌdʉ ˈadirt͡ʃːˌiɡʌɹˌʌmaːɡʌ ˈamaɪndˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00406567941.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_00245119053",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈaːŋɡʌɭˌaːɡʌveː mˈunvʌndʉ ˈudʌvi sˈejdʌ ɹˈʌd͡ʒini ɹˈʌsiɡˌʌrɡʌɭ ˈijʌkkʉnʌr pˈonɹaːm nˈeɡiɻt͡ʃːi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00245119053.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_00111708720",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈameɹˌikkʌ sˈudʌndˌiɹʌdˌeːvi sˈilaɪjaɪb pˈoːl mˈʌdʉɹˌaɪjil tˈʌmiɻttaːj sˈilaɪ d͡ʒˈejʌlˌʌlitaː ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00111708720.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_00951064461",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈulʌɡˌʌkkˌiɳɳʌb pˈoːʈʈiɡˌʌɭaɪ ˈaɖʉttʉ ˈilʌŋɡaɪ tˈuɖʉppˌaːʈʈʌ vˈiːɹʌrɡˌʌɭʉkkʉ sˈʌmbʌɭʌ nˈilʉvaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00951064461.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_00136804398",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌʈʈʌvˌiɹoːdʌ ɖˈaɪnʌsoːr mˈuʈʈaɪ vˈirpʌnˌaɪjaɪd tˈʌɖaɪ sˈejjʌ ˈindijaː tˈiʈʈʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_00136804398.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01400339138",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖiɡˌaɪkkʉ sˈelibˌiɹiʈʈi ʲˈenrʌ ˈandʌstʉ ʲˈenʌkkʉ pˈiɖikkˌʌvillaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01400339138.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01422767781",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindijʌd tˈuɖʉppˌaːʈʈʌ vˈiːɹʌr sˈʌt͡ʃːinˌʉkkʉ bˈaːɹʌdʌ ɹˈʌdnaː vˈiɹʉdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01422767781.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_07879_01400142579",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bɹˈiʈʈaːnˌijʌb pɹˈʌdʌmʌr ɖˈeːviɖ kˈeːmʌɹʌn ˈamɹidsʌr pˈʌɖʉɡˌolaɪɡˌʌɭaɪ nˈinaɪvʉ kˈuːrndaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01400142579.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01369621992",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈʌɳiɡʌ ɹˈiːdijˌaːɡʌ tˈuːttʉkkʉɖi tˈuraɪmˌʉɡʌm t͡ʃˈennaɪ tˈuraɪmˌʉɡʌttaɪ vˈiɖʌ mˈiɡʌ ˈadiɡˌʌmaːɡʌ pˈʌjʌnpˌʌɖʉɡˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01369621992.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01353726882",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌɡaːɹaː pˈaːlaɪvˌʌnʌb pˈʌɡʉdˌijilˌiɹʉndʉ sˈuːɹijʌ ˈaːʈrʌl mˈuːlʌm ˈaɪɹoːppˌaːvʉkkʉ mˈinsaːɹʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01353726882.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01397420415",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindʌ tˈuraɪmˌʉɡʌttaɪ sˈaːrndeː tˈuːttʉkkʉɖi pˈʌɡʉdˌijʉm ˈadʌn sˈuʈrijˌʉɭɭʌ pˈʌɡʉdˌiɡʌɭʉm ˈuɭɭʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01397420415.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00449473870",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈad͡ʒittin kˈʌdaːpˌaːttiɹʌm ʲˈennʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00449473870.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01154187906",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "t͡ʃˈilijil pˈeɹʉm nˈilʌnˌʌɖʉkkʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01154187906.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00238985575",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈeːɖʌn vˈʌɭaɪɡˌʉɖaːvil kˈʌɖʌrkˌoɭɭaɪjaɪ mˈurijˌʌɖittˌʌdʉ mˈʌleːʂˌijʌɡ kˈʌɖʌrpˌʌɖaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00238985575.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_02145657149",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈeːdaːɭʌm pˈʌɖʌttil ˈad͡ʒittˌʉkkʉ ˈiɹʌʈʈaɪ vˈeːɖʌmaː",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_02145657149.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00056785345",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈilʌŋɡˌaɪjil sˈiːdaɪkkʉɡ kˈoːjil ˈindijaː ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00056785345.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01012249312",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈen ˈaːfɹikkʌ ˈaɳijin ʲˈeʈʈʉ vˈiːɹʌrɡʌɭ ˈoʈraɪ ˈilʌkkˌʌttaɪ tˈaːɳɖʌvˌillaɪ ʲˈenbʌdʉ kˈurippˌiɖʌttˌʌkkʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01012249312.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00327369641",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌnoːɡˌʌɹʌn t͡ʃˈʌndiɹʌn ˈoɹʉvˌʌɹin d͡ʒˈaːdʌɡˌʌttil nˈʌnraːɡʌ ˈiɹʉkkʌ vˈeːɳɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00327369641.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00044426650",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈoːmaːlˌijʌ nˈaːɖaːɭˌʉmʌnrʌ ˈurʉppˌinʌr pˈʌɖʉɡˌolaɪ sˈejjʌppˌʌʈʈaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00044426650.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00288836011",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈuːn ˈiɹʉbˌʌtti ʲˈeʈʈʉ ˈulʌɡʌ ʲˈeːɻaɪɡʌɭ dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00288836011.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_02021040141",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌvil kˈoːlʌmˌiɖʉvˌʌdaɪd tˈʌvirkkʌ vˈeːɳɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_02021040141.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01268076201",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌɻʉdˌʌɖaɪndʌ ˈaɹʌsʉb pˈeːɹʉndˌʉɡʌɭ pˈʌjʌɳˌiɡʌɭin ˈujiɹaɪ ˈoɹʉpˌʉrʌm pˈʌrittʉɡ kˈoɳɖʉɭɭˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01268076201.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00113055267",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈiɹaɪvil vˈeɭijˌaːɡʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00113055267.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01808984449",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "vˈikkˌiliːks tˈʌɭʌttˌirkʉ mˈaːʈraːɡʌ ˈoːppʌnliːks ˈiɳaɪjˌʌdʌɭʌm ˈaːɹʌmbˌikkʌppˌʌɖʌvˌiɹʉkkirˌʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01808984449.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01938156562",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈini ˈaːrbbaːʈʈˌʌttil nˈuːʈrʉkkˌʌɳʌkkaːnoːr kˈollʌppˌʌʈʈʌnʌr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01938156562.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01445990874",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌttʉ pˈʌnniɹˌʌɳɖʉ ˈaːstɹeːlˌijʌ tˈirʌndʌ sˈuʈrʉ ˈaːɳɡʌɭ ˈirʉdib pˈoːʈʈijil d͡ʒˈoːkkˌovit͡ʃ vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01445990874.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00668309345",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌɹʉɳaːs mˈukkˌijʌ vˈeːɖʌttil nˈʌɖikkiraːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00668309345.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01057111305",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "fˈibɹʌvˌʌɹi ˈiɹʉbˌʌtti ˈaɪndʉ ˈulʌɡʌ kˈaːsʌnoːj dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01057111305.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00243314581",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈeː ˈiɹʉbˌʌtti ˈonbʌdʉ ˈulʌɡʌ dˈʌmbʌdˌijʌr dˈinʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00243314581.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00038016856",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈislaːm mˈʌdʌttˌirkʉ mˈaːrinaːr ˈisaɪjˌʌmaɪppˌaːɭʌr jˈuvʌn ʂˈʌŋkʌr ɹˈaːd͡ʒaː",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00038016856.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01552211064",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈuɖʉmbˌʌttil sˈaːdaːɹˌʌɳʌmˌaːɡʌ pˈeːsʌb pˈoːj sˈʌɳɖaɪjil mˈuɖijʌ vˈaːjppiɹˌʉkkˌirʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01552211064.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_00673968519",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈʌɖt͡ʃʌttˌiɹʌttaɪ mˈuɖittʌ pˈinnʌr mˈiːdʌmˌʉɭɭʌ ˈonbʌdʉ ˈiɖʌŋɡˌʌɭaɪjʉm pˈaːrkkʌ vˈeːɳɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00673968519.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_08288_01999965767",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈudaːɹˌʌɳʌmˌaːɡʌ ˈalʉvˌʌlʌɡˌʌttilˌeːjeː sˈirʌndʌ pˈʌɳijˌaːɭʌr ʲˈenʌb pˈejʌr pˈeʈriɹˌʉndaːlʉm pˈʌdʌvi ˈujʌrvʉ kˈiɖaɪkkaːdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01999965767.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00800663915",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈandʌ ˈaɳijil ˈadiɡˌʌpʌɖt͡ʃˌʌmaːɡʌ tˈiɹimˌʌnneː ˈaɪmbʌtti ˈaːrʉ ɹˈʌnɡʌɭ kˈuvittaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00800663915.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00043350406",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈad͡ʒittin nˈʌɖippʉ ʲˈeppʌɖi",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00043350406.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_01550314369",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈameɹˌikkʌ mˈʌddijʌ vˈʌŋɡi vˈʌʈʈi vˈiɡidˌʌttaɪ pˈuɭɭi ˈaɪndʉ sˈʌdʌvˌiːdʌm ˈujʌrttʌ mˈuɖivʉ sˈejdiɹˌʉppʌdˌaːɡʌ ˈarivˌippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01550314369.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_02016717574",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈuɹʉkki vˈimaːnʌd tˈaːkkˌʉdʌlil mˈuppʌtti ˈaɪndʉ kˈurdijʌ ˈinʌttˌʌvʌrɡʌɭ ˈujiɹˌiɻʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_02016717574.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00482075824",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɖˈisʌmbʌr ˈirʉdˌijil ɡˈuɹʉvin vˈiːɖaːnʌ dˈʌnʉsʉ ɹˈaːsijil bˈudʌn vˈʌɹʉvaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00482075824.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00059740683",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "tˈʌmʌnnaː vˈid͡ʒʌj sˈeːdʉpˌʌtijˌʉɖʌn nˈʌɖippˌʌdʉ ˈidʉveː mˈudʌl mˈuraɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00059740683.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00830555168",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈudʌlil sˈeːɹʉm ˈaːjiɹʌm pˈeːɹʉkkʉ pˈʌjit͡ʃːi kˈʌʈʈʌɳˌʌttil ˈaɪmbʌdʉ vˈiɻʉkkaːɖʉ sˈʌlʉɡaɪ vˈʌɻʌŋɡˌʌppʌɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00830555168.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00379899491",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈiɹijaː vˈeːdijˌijʌl ˈaːjʉdˌʌŋɡʌɭaɪ pˈʌjʌnpˌʌɖʉttˌʉvʌdˌaːɡʌ kˈuʈrʌt͡ʃːˌaːʈʈʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00379899491.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_01173709187",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈendiɹʌn ˈiɹʌɳɖin sˈʌɳɖaɪɡ kˈaːɖt͡ʃijˌilʉm ɹˈʌd͡ʒini mˈuɡʌttaɪ mˈʌʈʈʉm tˈʌndaːl pˈoːdʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01173709187.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_01204397852",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ʲˈeɡibtin pˈudijʌ pɹˈʌdʌmˌʌɹaːɡʌ mˈunnaːɭ pɹˈʌdʌmʌr kˈʌmaːl kˈʌnsʉɹi nˈijʌmˌʌnʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01204397852.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00644169305",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "nˈaːn pˈiɖittˌʌmaːdˌiɹi vˈaːɻvʌdˌʌrkʉ mˈuɻʉ ˈuɹimaɪ ˈaɭikkʌ vˈeːɳɖʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00644169305.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00920095445",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "sˈʌmʉɡˌʌttin mˈiːdʉm t͡ʃˈinnʌ t͡ʃˈinnʌ kˈoːvʌmˌellaːm vˈʌndʉ nˈiːŋɡʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00920095445.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00594267093",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈindijʌɡ ɡˈaːndijˌʌvaːdi ˈaɳɳaː hˈʌzaːɹeː ˈuɳɳaːvˌiɹʌdˌʌttaɪɡ kˈaɪviʈʈaːr",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00594267093.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00103884862",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌɭɭi mˈaːɳʌvˌʌrɡʌɭ ˈoːvʌrɖaɪm vˈeːlaɪ sˈejjʉm ɹˈoːboːkkʌɭ ˈallʌ ʲˈenɡiraːr ɹˈaːmʌdaːs",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00103884862.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_02107428298",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "bˈejɹʉʈ ɡˈuɳɖʉvˌeɖippil lˈebʌnaːn pˈulʌnˌaːjvʉd tˈuraɪd tˈʌlaɪvʌr ˈujiɹˌiɻʌppʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_02107428298.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_01564652557",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈaːsttiɹˌeːlijʌ mˈuttʌɹˌʌppʉd tˈoɖʌr ˈirʉdit͡ʃ sˈuʈrʉ ˈiɹʌɳɖaːm pˈoːʈʈijil ˈilʌŋɡaɪ vˈeʈri",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01564652557.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00868987309",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ɹˈaːd͡ʒʌɹˌʌttinˌʌttʉkkʉ nˈʌɖpʉ ɹˈiːdijˌaːɡʌ tˈʌɡʌvˌʌlɡʌɭ vˈʌɻʌŋɡˌijʌdˌaːɡʌ mˈunnaːɭ ˈinɖel ˈadiɡˌaːɹi sˈaːɖt͡ʃijʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00868987309.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00389786254",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈʌɖʌttil dˈiɖiːr tˈiɹʉppˌʌŋɡʌɭ ˈuɳʌrt͡ʃːˌiɡʌɹˌʌmaːnʌ kˈaːɖt͡ʃiɡʌɭ nˈiraɪjʌ nˈʌɡaɪt͡ʃːˌʉvaɪ kˈaːɖt͡ʃiɡʌɭ ˈiɹʉkkʉm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00389786254.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00715299733",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "d͡ʒˈʌllikkˌʌʈʈʉ nˈʌɖʌttˌʉvʌdʉ kˈurittʌ sˈʌʈʈʌ tˈiɹʉttʌm vˈid͡ʒʌjˌʌkaːnt pɹˈʌdʌmʌr mˈoːɖikkʉ kˈʌɖidʌm",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00715299733.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00352980051",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "mˈʌkkʌɭ ʲˈelloːɹʉm nˈondʉ pˈoːjiɹˌʉkkˌaːŋɡʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00352980051.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_01759425783",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈʌɹʉŋɡˌʌllil nˈaːdʌsˌʉɹʌm vˈʌɖivˌʌmaɪttʉ nˈaːmʌkkʌl sˈirpi sˈaːdʌnaɪ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01759425783.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00582465434",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "kˈeːɹʌɭaː ˈaɹʌsin kˈʌlaː sˈaːɡʌr vˈiɹʉdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00582465434.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00983613641",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈald͡ʒiːɹˌijaː mˈudʌrdˌʌɖʌvˌaɪjaːɡʌ ˈiɹʌɳɖaːm sˈuʈrʉkkʉd tˈeɹivˌaːnʌdʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00983613641.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00897155811",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "ˈiɹʌɳɖaːm nˈuːʈraːɳɖaɪt͡ʃ sˈeːrndʌ t͡ʃˈiːnʌ mˈʌnnʌnin kˈʌllʌraɪ kˈʌɳɖʉpˌiɖippʉ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00897155811.wav",
+      "hit_max_frames": false,
+      "frames": null
+    },
+    {
+      "condition": "real_tamil_ta2",
+      "filename": "tag_09162_00133394875",
+      "language": "ta",
+      "seed": 0,
+      "ipa": "pˈodʉ mˈʌkkʌɭˌʉkkˌaːɡʌ nˈaːnɡʉ ˈiɖʌŋɡˌʌɭil nˈʌviːnʌ pˈodʉ kˈʌɻippˌiɖʌŋɡʌɭ ˈamaɪkkˌʌppʌʈʈʉ ˈuɭɭʌnʌ",
+      "file": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00133394875.wav",
+      "hit_max_frames": false,
+      "frames": null
+    }
+  ],
+  "effective_config": null,
+  "adaptation": "raw ta manifest rows -> references+records glue (see build_ta_recognition_input.py docstring); ipa/audio unchanged"
+}

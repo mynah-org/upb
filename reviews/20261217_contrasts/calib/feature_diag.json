@@ -1,0 +1,44 @@
+{
+ "ð|d": {
+  "fit_half0_n": {
+   "pos": 1030,
+   "neg": 311
+  },
+  "auc_fit_half0": {
+   "posterior_one_vs_rest": 0.6360831018012675,
+   "neg_closure_share": 0.6326538257422033,
+   "neg_dip_db": 0.6417975213061531,
+   "neg_low_share20": 0.6069959104673306,
+   "hf_share": 0.4340757968345144,
+   "zcr_mean": 0.5390644023350919
+  }
+ },
+ "ɣ|ɡ": {
+  "fit_half0_n": {
+   "pos": 215,
+   "neg": 64
+  },
+  "auc_fit_half0": {
+   "posterior_one_vs_rest": 0.662718023255814,
+   "neg_closure_share": 0.5852834302325581,
+   "neg_dip_db": 0.6142441860465117,
+   "neg_low_share20": 0.5424781976744186,
+   "hf_share": 0.5183139534883721,
+   "zcr_mean": 0.5413517441860465
+  }
+ },
+ "β|b": {
+  "fit_half0_n": {
+   "pos": 604,
+   "neg": 243
+  },
+  "auc_fit_half0": {
+   "posterior_one_vs_rest": 0.5447428664867958,
+   "neg_closure_share": 0.5702075327719184,
+   "neg_dip_db": 0.5905417927125065,
+   "neg_low_share20": 0.5664704439538877,
+   "hf_share": 0.4558941760008721,
+   "zcr_mean": 0.5979955304826534
+  }
+ }
+}

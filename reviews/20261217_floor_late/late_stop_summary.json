@@ -1,0 +1,777 @@
+{
+ "class_definitions": "cap=hit_max_frames; late_stop=non-cap trail>5s; trail2_5=non-cap 2<trail<=5s; normal=non-cap trail<=2s (speech_bounds trail_s_est)",
+ "instrument": "stit.speech_bounds (pinned 8b9631f) via quantify_gen.py unchanged sha d586e86744e046af2f504a6b1534146c3ba8ea0bc91871876f9241641af42865",
+ "sets": {
+  "DE-S11-PV500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 2,
+     "late_stop": 9,
+     "n": 94,
+     "normal": 63,
+     "trail2_5": 20
+    },
+    "29": {
+     "cap": 6,
+     "late_stop": 5,
+     "n": 94,
+     "normal": 67,
+     "trail2_5": 16
+    }
+   },
+   "classes": {
+    "cap": 8,
+    "late_stop": 14,
+    "normal": 130,
+    "trail2_5": 36
+   },
+   "effective_median_s": {
+    "max": 10.24,
+    "mean": 3.878,
+    "median": 3.2,
+    "n": 188,
+    "p90": 7.3
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.181,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S11PV500-EMA/gen_pv",
+   "languages": [
+    "cs",
+    "en",
+    "hi",
+    "it",
+    "rw",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "max_gap_median_s": {
+    "max": 1.8,
+    "mean": 0.143,
+    "median": 0.08,
+    "n": 188,
+    "p90": 0.34
+   },
+   "max_gap_median_statistics_s": 0.08,
+   "max_gap_p90_s": 0.34,
+   "n_results_records": 188,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 10.25,
+    "mean": 0.944,
+    "median": 0.85,
+    "n": 186,
+    "p90": 1.013
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/de_s11_pv500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 58,
+   "trail_gt5_incl_caps": 22,
+   "trail_median_all_s": {
+    "max": 16.9,
+    "mean": 2.346,
+    "median": 1.12,
+    "n": 188,
+    "p90": 5.68
+   },
+   "trail_median_all_s_statistics_median": 1.09,
+   "trail_median_noncap_statistics_s": 1.05
+  },
+  "DE-S11-target500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 3,
+     "late_stop": 1,
+     "n": 100,
+     "normal": 92,
+     "trail2_5": 4
+    }
+   },
+   "classes": {
+    "cap": 3,
+    "late_stop": 1,
+    "normal": 92,
+    "trail2_5": 4
+   },
+   "effective_median_s": {
+    "max": 12.34,
+    "mean": 8.643,
+    "median": 8.62,
+    "n": 100,
+    "p90": 10.38
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 1.28,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S11E500-EMA/gen_de500",
+   "languages": [
+    "de"
+   ],
+   "max_gap_median_s": {
+    "max": 1.06,
+    "mean": 0.422,
+    "median": 0.38,
+    "n": 100,
+    "p90": 0.76
+   },
+   "max_gap_median_statistics_s": 0.38,
+   "max_gap_p90_s": 0.76,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.111,
+    "mean": 0.817,
+    "median": 0.81,
+    "n": 100,
+    "p90": 0.989
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/de_s11_de500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 8,
+   "trail_gt5_incl_caps": 4,
+   "trail_median_all_s": {
+    "max": 7.52,
+    "mean": 0.976,
+    "median": 0.6,
+    "n": 100,
+    "p90": 1.66
+   },
+   "trail_median_all_s_statistics_median": 0.59,
+   "trail_median_noncap_statistics_s": 0.58
+  },
+  "DE-S23-PV500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 1,
+     "late_stop": 4,
+     "n": 94,
+     "normal": 70,
+     "trail2_5": 19
+    },
+    "29": {
+     "cap": 11,
+     "late_stop": 6,
+     "n": 94,
+     "normal": 69,
+     "trail2_5": 8
+    }
+   },
+   "classes": {
+    "cap": 12,
+    "late_stop": 10,
+    "normal": 139,
+    "trail2_5": 27
+   },
+   "effective_median_s": {
+    "max": 11.74,
+    "mean": 3.889,
+    "median": 3.22,
+    "n": 188,
+    "p90": 7.28
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.186,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S23PV500-EMA/gen_pv",
+   "languages": [
+    "cs",
+    "en",
+    "hi",
+    "it",
+    "rw",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "max_gap_median_s": {
+    "max": 0.8,
+    "mean": 0.131,
+    "median": 0.08,
+    "n": 188,
+    "p90": 0.36
+   },
+   "max_gap_median_statistics_s": 0.08,
+   "max_gap_p90_s": 0.36,
+   "n_results_records": 188,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 11.2,
+    "mean": 0.952,
+    "median": 0.848,
+    "n": 186,
+    "p90": 1.031
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/de_s23_pv500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 49,
+   "trail_gt5_incl_caps": 22,
+   "trail_median_all_s": {
+    "max": 17.08,
+    "mean": 2.541,
+    "median": 1.1,
+    "n": 188,
+    "p90": 6.08
+   },
+   "trail_median_all_s_statistics_median": 1.1,
+   "trail_median_noncap_statistics_s": 1.06
+  },
+  "DE-S23-target500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 3,
+     "late_stop": 0,
+     "n": 100,
+     "normal": 90,
+     "trail2_5": 7
+    }
+   },
+   "classes": {
+    "cap": 3,
+    "late_stop": 0,
+    "normal": 90,
+    "trail2_5": 7
+   },
+   "effective_median_s": {
+    "max": 13.36,
+    "mean": 8.642,
+    "median": 8.56,
+    "n": 100,
+    "p90": 11.08
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 1.2,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S23E500-EMA/gen_de500",
+   "languages": [
+    "de"
+   ],
+   "max_gap_median_s": {
+    "max": 1.02,
+    "mean": 0.402,
+    "median": 0.42,
+    "n": 100,
+    "p90": 0.74
+   },
+   "max_gap_median_statistics_s": 0.41,
+   "max_gap_p90_s": 0.74,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.095,
+    "mean": 0.816,
+    "median": 0.828,
+    "n": 100,
+    "p90": 0.981
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/de_s23_de500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 10,
+   "trail_gt5_incl_caps": 3,
+   "trail_median_all_s": {
+    "max": 7.54,
+    "mean": 1.017,
+    "median": 0.66,
+    "n": 100,
+    "p90": 2.0
+   },
+   "trail_median_all_s_statistics_median": 0.66,
+   "trail_median_noncap_statistics_s": 0.66
+  },
+  "DE-ZS2-W2": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 12,
+     "late_stop": 2,
+     "n": 100,
+     "normal": 71,
+     "trail2_5": 15
+    }
+   },
+   "classes": {
+    "cap": 12,
+    "late_stop": 2,
+    "normal": 71,
+    "trail2_5": 15
+   },
+   "effective_median_s": {
+    "max": 13.76,
+    "mean": 9.026,
+    "median": 8.96,
+    "n": 100,
+    "p90": 11.32
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 1.1,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEZS2-W2-EMA/gen_de_w2zs2",
+   "languages": [
+    "de"
+   ],
+   "max_gap_median_s": {
+    "max": 0.96,
+    "mean": 0.376,
+    "median": 0.38,
+    "n": 100,
+    "p90": 0.64
+   },
+   "max_gap_median_statistics_s": 0.38,
+   "max_gap_p90_s": 0.64,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.315,
+    "mean": 0.855,
+    "median": 0.857,
+    "n": 100,
+    "p90": 1.0
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/de_zs2.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 29,
+   "trail_gt5_incl_caps": 14,
+   "trail_median_all_s": {
+    "max": 10.72,
+    "mean": 2.251,
+    "median": 1.06,
+    "n": 100,
+    "p90": 7.58
+   },
+   "trail_median_all_s_statistics_median": 1.05,
+   "trail_median_noncap_statistics_s": 1.0
+  },
+  "DEFS0-S23-target500extra": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 10,
+     "late_stop": 2,
+     "n": 100,
+     "normal": 71,
+     "trail2_5": 17
+    }
+   },
+   "classes": {
+    "cap": 10,
+    "late_stop": 2,
+    "normal": 71,
+    "trail2_5": 17
+   },
+   "effective_median_s": {
+    "max": 14.14,
+    "mean": 8.67,
+    "median": 8.7,
+    "n": 100,
+    "p90": 10.9
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.93,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/DEFS0-S23E500-EMA/gen_de500",
+   "languages": [
+    "de"
+   ],
+   "max_gap_median_s": {
+    "max": 1.02,
+    "mean": 0.335,
+    "median": 0.32,
+    "n": 100,
+    "p90": 0.6
+   },
+   "max_gap_median_statistics_s": 0.32,
+   "max_gap_p90_s": 0.6,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.202,
+    "mean": 0.821,
+    "median": 0.819,
+    "n": 100,
+    "p90": 1.007
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/defs0_s23_de500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 29,
+   "trail_gt5_incl_caps": 12,
+   "trail_median_all_s": {
+    "max": 10.38,
+    "mean": 2.198,
+    "median": 1.14,
+    "n": 100,
+    "p90": 6.88
+   },
+   "trail_median_all_s_statistics_median": 1.12,
+   "trail_median_noncap_statistics_s": 1.02
+  },
+  "ES-S11-PV500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 0,
+     "late_stop": 9,
+     "n": 94,
+     "normal": 68,
+     "trail2_5": 17
+    },
+    "29": {
+     "cap": 13,
+     "late_stop": 1,
+     "n": 94,
+     "normal": 68,
+     "trail2_5": 12
+    }
+   },
+   "classes": {
+    "cap": 13,
+    "late_stop": 10,
+    "normal": 136,
+    "trail2_5": 29
+   },
+   "effective_median_s": {
+    "max": 18.0,
+    "mean": 3.91,
+    "median": 3.2,
+    "n": 188,
+    "p90": 7.58
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.207,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/ESACQ-S11PV500-EMA/gen_pv",
+   "languages": [
+    "cs",
+    "en",
+    "hi",
+    "it",
+    "rw",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "max_gap_median_s": {
+    "max": 1.34,
+    "mean": 0.13,
+    "median": 0.08,
+    "n": 188,
+    "p90": 0.34
+   },
+   "max_gap_median_statistics_s": 0.08,
+   "max_gap_p90_s": 0.34,
+   "n_results_records": 188,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 14.85,
+    "mean": 0.968,
+    "median": 0.851,
+    "n": 186,
+    "p90": 1.004
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/es_s11_pv500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 52,
+   "trail_gt5_incl_caps": 23,
+   "trail_median_all_s": {
+    "max": 16.66,
+    "mean": 2.606,
+    "median": 1.12,
+    "n": 188,
+    "p90": 6.4
+   },
+   "trail_median_all_s_statistics_median": 1.12,
+   "trail_median_noncap_statistics_s": 1.06
+  },
+  "ES-S11-target500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 1,
+     "late_stop": 5,
+     "n": 100,
+     "normal": 90,
+     "trail2_5": 4
+    }
+   },
+   "classes": {
+    "cap": 1,
+    "late_stop": 5,
+    "normal": 90,
+    "trail2_5": 4
+   },
+   "effective_median_s": {
+    "max": 12.78,
+    "mean": 8.167,
+    "median": 8.48,
+    "n": 100,
+    "p90": 10.3
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 1.12,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/ESACQ-S11E500-EMA/gen_es500",
+   "languages": [
+    "es"
+   ],
+   "max_gap_median_s": {
+    "max": 0.76,
+    "mean": 0.369,
+    "median": 0.4,
+    "n": 100,
+    "p90": 0.6
+   },
+   "max_gap_median_statistics_s": 0.4,
+   "max_gap_p90_s": 0.6,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.058,
+    "mean": 0.796,
+    "median": 0.802,
+    "n": 95,
+    "p90": 0.948
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/es_s11_de500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 10,
+   "trail_gt5_incl_caps": 6,
+   "trail_median_all_s": {
+    "max": 9.68,
+    "mean": 1.22,
+    "median": 0.64,
+    "n": 100,
+    "p90": 1.88
+   },
+   "trail_median_all_s_statistics_median": 0.64,
+   "trail_median_noncap_statistics_s": 0.64
+  },
+  "ES-S23-PV500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 2,
+     "late_stop": 10,
+     "n": 94,
+     "normal": 65,
+     "trail2_5": 17
+    },
+    "29": {
+     "cap": 14,
+     "late_stop": 7,
+     "n": 94,
+     "normal": 63,
+     "trail2_5": 10
+    }
+   },
+   "classes": {
+    "cap": 16,
+    "late_stop": 17,
+    "normal": 128,
+    "trail2_5": 27
+   },
+   "effective_median_s": {
+    "max": 10.58,
+    "mean": 3.859,
+    "median": 3.12,
+    "n": 188,
+    "p90": 6.9
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.16,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/ESACQ-S23PV500-EMA/gen_pv",
+   "languages": [
+    "cs",
+    "en",
+    "hi",
+    "it",
+    "rw",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "max_gap_median_s": {
+    "max": 0.82,
+    "mean": 0.127,
+    "median": 0.08,
+    "n": 188,
+    "p90": 0.34
+   },
+   "max_gap_median_statistics_s": 0.08,
+   "max_gap_p90_s": 0.34,
+   "n_results_records": 188,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 12.05,
+    "mean": 0.952,
+    "median": 0.837,
+    "n": 186,
+    "p90": 1.031
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/es_s23_pv500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 60,
+   "trail_gt5_incl_caps": 33,
+   "trail_median_all_s": {
+    "max": 16.94,
+    "mean": 3.012,
+    "median": 1.06,
+    "n": 188,
+    "p90": 7.84
+   },
+   "trail_median_all_s_statistics_median": 1.06,
+   "trail_median_noncap_statistics_s": 1.0
+  },
+  "ES-S23-target500": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 1,
+     "late_stop": 4,
+     "n": 100,
+     "normal": 91,
+     "trail2_5": 4
+    }
+   },
+   "classes": {
+    "cap": 1,
+    "late_stop": 4,
+    "normal": 91,
+    "trail2_5": 4
+   },
+   "effective_median_s": {
+    "max": 12.92,
+    "mean": 8.319,
+    "median": 8.8,
+    "n": 100,
+    "p90": 10.56
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 1.13,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/ESACQ-S23E500-EMA/gen_es500",
+   "languages": [
+    "es"
+   ],
+   "max_gap_median_s": {
+    "max": 1.36,
+    "mean": 0.379,
+    "median": 0.38,
+    "n": 100,
+    "p90": 0.62
+   },
+   "max_gap_median_statistics_s": 0.38,
+   "max_gap_p90_s": 0.62,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.066,
+    "mean": 0.808,
+    "median": 0.813,
+    "n": 95,
+    "p90": 0.971
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/es_s23_de500.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 9,
+   "trail_gt5_incl_caps": 5,
+   "trail_median_all_s": {
+    "max": 9.92,
+    "mean": 1.062,
+    "median": 0.56,
+    "n": 100,
+    "p90": 1.28
+   },
+   "trail_median_all_s_statistics_median": 0.56,
+   "trail_median_noncap_statistics_s": 0.56
+  },
+  "ES-ZS2-W2": {
+   "by_generation_seed": {
+    "11": {
+     "cap": 0,
+     "late_stop": 5,
+     "n": 100,
+     "normal": 86,
+     "trail2_5": 9
+    }
+   },
+   "classes": {
+    "cap": 0,
+    "late_stop": 5,
+    "normal": 86,
+    "trail2_5": 9
+   },
+   "effective_median_s": {
+    "max": 12.2,
+    "mean": 8.405,
+    "median": 8.84,
+    "n": 100,
+    "p90": 11.16
+   },
+   "errors": 0,
+   "gaps_ge_0.30_per_item_mean": 0.93,
+   "gen_dir": "/home/gabriele/upb-runtime/exp/nc1/ESZS2-W2-EMA/gen_es_w2zs2",
+   "languages": [
+    "es"
+   ],
+   "max_gap_median_s": {
+    "max": 1.62,
+    "mean": 0.335,
+    "median": 0.36,
+    "n": 100,
+    "p90": 0.56
+   },
+   "max_gap_median_statistics_s": 0.36,
+   "max_gap_p90_s": 0.56,
+   "n_results_records": 100,
+   "paired_effective_ratio_gen_over_ref": {
+    "max": 1.152,
+    "mean": 0.82,
+    "median": 0.825,
+    "n": 95,
+    "p90": 0.986
+   },
+   "quantify_file": "reviews/20261217_floor_late/quantify/es_zs2.json",
+   "speech_bounds_evaluator": {
+    "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+    "name": "speech_bounds",
+    "version": "0",
+    "weights_sha256": null
+   },
+   "trail_gt2_incl_caps": 14,
+   "trail_gt5_incl_caps": 5,
+   "trail_median_all_s": {
+    "max": 9.68,
+    "mean": 1.243,
+    "median": 0.7,
+    "n": 100,
+    "p90": 2.18
+   },
+   "trail_median_all_s_statistics_median": 0.7,
+   "trail_median_noncap_statistics_s": 0.7
+  }
+ }
+}
