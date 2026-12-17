@@ -1691,6 +1691,15 @@ add("AE8-02", AE8, "registration", "MEDIUM", "trainer",
     "8e4f3475", [T8 + "test_vel_positive_leaves_native_terms_and_stream_bit_identical"], [], ["TESTS-WORKER-R8", "R8-VALIDATION"])
 F[-1]["validated_revision"] = DIGEST8
 
+# 2026-12-17 night-6: entry-design defect found by the Rule-0 preparation subagent and
+# coordinator-verified on worker configs (docs/SUPERVISED_TRACK.md section 46 addendum).
+add("SEQ46-01", "Rule-0 preparation audit + coordinator config verification (reviews/20261217_rule0/REPORT.md; dgx train/config.json of SEQREP/SEQANCH/SEQDIST/SEQDISTNULL)",
+    "entry design", "HIGH", "evaluation",
+    "All section-37-family arms (SEQREP, SEQANCH, SEQDIST, SEQDIST2, SEQDISTNULL, SEQZ1) silently excluded the DE slice of the capability replay manifest: the trainer default --replay-languages (en,it,hi,xh,yo,sw,cs) was never overridden in the entries, so 724 DE rows never entered training or anchoring (replay_rows=2099, zero de in replay_rows_by_language).",
+    "CONFIRMED", [NC1],
+    "Retrospective impact: the section-37 DE-capability-replay hypothesis was never tested — its recorded falsification is INVALID (superseded by SUPERVISED_TRACK section 46 addendum). Matched comparisons among the arms remain valid on the effective PV-only replay, and the velocity-distillation gain is measured on PV-replay rows only. Corrected single-variable screen SEQDIST-DEREPLAY (replay-languages plus de) queued 2026-12-17. Future entries that build a mixed-language replay manifest must pass --replay-languages explicitly and the readout must verify replay_rows_by_language against the manifest intent.",
+    "8e4f3475", [], [], [])
+
 
 def _tool():
     import importlib.util

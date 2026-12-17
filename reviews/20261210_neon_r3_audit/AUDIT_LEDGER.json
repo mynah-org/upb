@@ -11240,6 +11240,28 @@
    "mitigation": "",
    "auto_verify": [],
    "validated_revision": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"
+  },
+  {
+   "id": "SEQ46-01",
+   "source": "Rule-0 preparation audit + coordinator config verification (reviews/20261217_rule0/REPORT.md; dgx train/config.json of SEQREP/SEQANCH/SEQDIST/SEQDISTNULL)",
+   "source_ref": "entry design",
+   "severity": "HIGH",
+   "class": "evaluation",
+   "description": "All section-37-family arms (SEQREP, SEQANCH, SEQDIST, SEQDIST2, SEQDISTNULL, SEQZ1) silently excluded the DE slice of the capability replay manifest: the trainer default --replay-languages (en,it,hi,xh,yo,sw,cs) was never overridden in the entries, so 724 DE rows never entered training or anchoring (replay_rows=2099, zero de in replay_rows_by_language).",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Retrospective impact: the section-37 DE-capability-replay hypothesis was never tested — its recorded falsification is INVALID (superseded by SUPERVISED_TRACK section 46 addendum). Matched comparisons among the arms remain valid on the effective PV-only replay, and the velocity-distillation gain is measured on PV-replay rows only. Corrected single-variable screen SEQDIST-DEREPLAY (replay-languages plus de) queued 2026-12-17. Future entries that build a mixed-language replay manifest must pass --replay-languages explicitly and the readout must verify replay_rows_by_language against the manifest intent.",
+   "patch": "8e4f3475",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }
