@@ -1578,6 +1578,157 @@ token-frame mask incl. exact-match rules, CLI `--help`/fail-closed paths).
 gradients, 31 groups. Plumbing evidence only — no scientific reading at
 4 rows (see the report).
 
+## 30. `eos_repair.py` — gated post-training EOS (D1) repair — Experimental
+
+**Problem / scientific basis.** A checkpoint can run to the frame cap with
+long trailing silence even though its backbone states still separate
+"speaking" from "done": training moved the backbone, so the linear EOS
+head (`flow_lm.out_eos`) is calibrated to states the model no longer
+produces free-running. The historical **D1** repair refits ONLY that head
+(item-balanced logistic regression, L2 towards the original head, bias set
+on the fit split at early ≤ 2%) on the checkpoint's own head-silenced
+free-running states and swaps the two tensors into a copy — no acoustic
+weight changes (`reviews/20261217_eosrepair/REPORT.md` §§2–3, §7 mapping;
+November R2h: caps AFR 15–20% → 0, wasted 2.5–3.5 s/item → 0.01–0.02 s).
+December multi-regime screens (`reviews/20261217_night3/RECEIPT.md`;
+EOSDUMP-B3500/DEACQ worker artifacts) showed the refit is regime-specific
+and can harm a healthy checkpoint (DE control), so this tool is gated:
+`diagnose → (skip if healthy) → label → fit → validate → export`,
+fail-closed at the first failed gate. **Experimental until independent
+(Neon) review** — pure core tested and worker CPU smokes run (§Example);
+no GPU path is run by this tool except via optional `dump`/`label`
+subprocesses (coordinator-queued entries).
+
+**How (reuse, no reimplemented fit maths).** Dumps:
+`experiments/r9/next/eos_dump.py` (head silenced at threshold 1e9, states
+via forward hook). Labels: `eos_label_dump.py` (`ctc_prefix` content ends;
+rejected items stay in denominators). Fit: the unchanged historical
+`tools/eos/eos_head_refit.py fit --branch cfg --cfg 1 --l2 1e-3
+--neg-rejected` as a subprocess — bias selection inside that tool on the
+fit split only. Replay/screen: `eos_replay.py` (`replay`/`table`/`screen`).
+Splits: speaker-disjoint `eos_fit_adapter.split_of` (join-verified) PLUS
+text-disjoint filtering here (a text appearing in >1 split drops ALL its
+items and their dump rows, reported). Presentation follows
+`eos_fit_adapter.py` with the 2026-12-17 staging fix: presented `.npz`
+carry `zc` AND `zu` AND `cfg` with `zu = zc = z`; at fit `--cfg 1`,
+`features = zu+1·(zc−zu) = zc` for any `zu`, so `zu=zc` is inert but
+required by the fit tool. Presentation is proved: the original head on
+presented `zc` must reproduce dumped logits within 2e-3. `--neg-rejected`
+is always passed (continue-only frames; rejected items are never made
+positives — note the current labeller's reject vocabulary rarely triggers
+negative-only items: fit2 smoke below had 0). Export reuses
+`derive_eos_ckpt.py` (`replace_head`/`tree_diff`): whole-checkpoint
+bit-exact proof outside the two EOS tensors (optimiser carried verbatim),
+source sha256 before/after. Adapter/replay/derive modules are located via
+`--eos-next-dir` / `$UPB_EOS_NEXT_DIR` / repo `experiments/r9/next`
+(small pure mirrors of the adapter helpers are the single-file fallback;
+replay and derive are required, never reimplemented).
+
+**Usage (verified by `--help` + the smokes below; CPU via worker `cpu.sh`,
+dumps are coordinator-queued GPU entries).**
+
+```bash
+# 0) optional: build a dump entry command (or use --dry-run to print it)
+eos_repair.py dump --evaluator EVAL.py --checkpoint CKPT --panel PANEL.jsonl \
+  --out DUMP_DIR --cfg 2 --seed 11 --lang-mode true --cpe-root CPE \
+  --weights ema --model-dir M --pocket-root P --phoneme-root PH [--dry-run]
+# 1) diagnose the served head (exit 0 HEALTHY/SKIP-REPAIR, 3 PATHOLOGY, 4 inconclusive/integrity)
+eos_repair.py diagnose --dump DUMP_S11 --regime fr=DUMP_FR --items ITEMS.jsonl \
+  --head head_orig.pt --out diagnose.json
+# 2) label dumped items if missing (eos_label_dump subprocess)
+eos_repair.py label --dump DUMP_S11 --dump DUMP_FR --out ITEMS.jsonl
+# 3) fit (new --out-dir; head_refit.pt + fit_receipt.json)
+eos_repair.py fit --dump DUMP_S11 --regime fr=DUMP_FR --items ITEMS.jsonl \
+  --head head_orig.pt --out-dir FIT_DIR --l2 1e-3
+# 4) validate refit vs served per regime on the replay split (exit 0 PASS / 4 FAIL)
+eos_repair.py validate --dump DUMP_S11 --regime fr=DUMP_FR --items ITEMS.jsonl \
+  --head-refit FIT_DIR/head_refit.pt --head-orig head_orig.pt --out validate.json
+# 5) export the derived checkpoint (new dir; source never overwritten)
+eos_repair.py export --checkpoint CKPT --out-dir DERIVED_DIR --head-refit FIT_DIR/head_refit.pt \
+  --weights ema --cfg 2 --fit-receipt FIT_DIR/fit_receipt.json \
+  --validate-receipt validate.json --diagnose-receipt diagnose.json
+# or all of it: pipeline (label stage only when --items is missing/absent;
+# head extracted from --checkpoint --weights when --head is absent)
+eos_repair.py pipeline --dump DUMP_S11 --regime fr=DUMP_FR --items ITEMS.jsonl \
+  --checkpoint CKPT --weights ema --out-dir WORK
+```
+
+**I/O.** All outputs refuse to overwrite (exit 6) and are written atomically
+(tmp + fsync + replace); receipts carry streamed sha256 of inputs/outputs
+and of this tool. `diagnose` → `upb-eos-repair-diagnose/1` (per-regime
+dump/index/meta hashes, head proof max-diff, tables all/by-language,
+labelled share, items-filter drops, gates, verdict/recommendation).
+`fit` → `FIT_DIR/{head_refit.pt, fit_receipt.json (upb-eos-repair-fit/1:
+valid_for, l2, items per split/language before+after filtering, crossing
+drops, labelled shares, prove maxima for dumped and presented states,
+fit-tool command/log/meta, head cosine/biases, replay screen, phase
+costs), d1/{dump,labels_fit.json,stems.json}, fit_tool.log}`.
+`validate` → `upb-eos-repair-validate/1` (per-regime screen verbatim +
+gate checks). `export` → derived dir `{checkpoint_NNNNNN.pt, config.json,
+checkpoint_NNNNNN.json, derivation.json (upb-eos-head-derivation/2),
+receipt.json (upb-eos-repair-export/1: parent→repaired lineage, valid_for,
+gate summaries with receipt hashes, phase costs)}`. `pipeline` →
+`WORK/{pipeline_receipt.json, diagnose.json, items.jsonl?, head_orig.pt?,
+fit/, validate.json, export/}`.
+
+**Gates.**
+
+| mode | gate (all thresholds pre-registered here, not tuned per run) | pass | fail |
+|---|---|---|---|
+| diagnose | every regime: judged > 0 AND never-rate ≤ 0.01 AND early-rate ≤ 0.02 (caps-equivalent never+late reported, not gated) | `EOS_HEALTHY` exit 0, SKIP-REPAIR | `EOS_PATHOLOGY` exit 3; no judged / head-proof fail → `EOS_INCONCLUSIVE`/`INTEGRITY_FAILED` exit 4 |
+| fit | join clean (speaker+text disjoint after drops), original head reproduces dumped AND presented logits ≤ 2e-3, fit tool rc 0 with finite non-zero head; `--l2` fixed before the run (default 1e-3, recorded) | `COMPLETE` exit 0 | exit 4, receipt `FAILED` (failed-fit head moved aside, never left usable) |
+| validate | per regime on replay split: judged ≥ 20, refit good-rate > served, early-rate ≤ 0.02, never == 0, refit good > bias-only good when a bias shift qualified | `PASS` exit 0 | exit 4 (`FAIL`/`INCONCLUSIVE`); <20 judged fails unless `--allow-unjudged-regime` recorded; all-skipped never passes |
+| export | whole-checkpoint diff outside the EOS tensors empty, head written as given, source sha unchanged; `valid_for {checkpoint_sha256, weights, cfg}` must match source + fit receipt | `COMPLETE` exit 0 | exit 4, derivation `FAILED`, no config/index published |
+
+**Limits.** A refitted head is valid for ONE checkpoint sha256, ONE weight
+set, ONE serving cfg — recorded in `valid_for`, `never_a_training_parent`;
+regenerating it needs a new fit per checkpoint/weights/regime. **Fit-regime
+coverage is required**: unseen-language, long-form or other prompt/guidance
+regimes are covered only if present in the fit dumps or explicitly
+validated per regime (validate cannot pass a regime it was not given).
+Labeller selection bias is real (labelled share per language is in every
+receipt; e.g. hi/xh ≈ 5% in the smoke below — those languages' judged rows
+are thin and must be read as such). Offline replay is a screen, not a
+result: free-running confirmation on served generations remains a separate
+coordinator step (November discipline). Diagnose gates on the never-rate,
+so a checkpoint that stops late-but-always reads HEALTHY while wasting
+trailing time (caps-equivalent reported beside it). Export's proof covers
+the checkpoint file; wrappers must still evaluate the derived dir with the
+recorded `--weights` (the pinned evaluator does not read `valid_for`).
+
+**Costs.** Dump (GPU, coordinator entry): historical Mixed23 rate
+≈70 GPU-min per 1,242 trajectories (≈3.4 GPU-s/item, 30 s cap items);
+measure per entry duration on current workers. Label: CPU recogniser pass
+over dumped wavs (minutes per panel on `cpu.sh`). Fit+validate+export:
+CPU seconds-to-minutes (smoke: prove 0.9 s + present 0.9 s + fit 7.0 s +
+screen 0.2 s for 504 trajectories / 161 fit items).
+
+**Tests.** `python3 -m pytest -q tests/test_eos_repair.py` (28: import
+without torch; CLI help; adapter import/mirror agreement; crossing-text
+and invalid-split filtering incl. dump-row drops; presented-npz cfg-1
+identity + proof math; diagnose/validate gate truth tables incl. HEALTHY
+skip and per-regime early failures; command builders; refuse-overwrite;
+synthetic diagnose/validate/fit/export/pipeline end-to-end; fit
+crossing-text regression from the worker smoke).
+
+**Example (worker CPU smokes, 2026-12-17, dgx; `reviews/20261217_eosrepair_tool/REPORT.md`).**
+`extract-head` on B3DONOR25-11@500 ema (sha matches the dump metas).
+`diagnose` on EOSDUMP-B3500 s11r+s29r+fr11 with the union items (504 →
+496 after dropping the 2 crossing texts / 8 items — the coordinator's
+manual `items3` exclusions): **EOS_PATHOLOGY exit 3** (s11r never 8.9%,
+caps-equivalent 74.7%; s29r never 12.2%; fr early 4.5%), head proof
+≤ 2.8e-6. `fit` on the same universe reproduced the coordinator's `fit2`
+exactly (161 presented items, 19,181 frames, cosine 0.64468 vs 0.64467,
+identical replay screen: served good 33/83 → refit 76/83, early 2/83).
+`validate` of that refit per regime (s11r+fr): **FAIL exit 4** — refit
+early-rate 1/29 and 1/26 > 0.02 per regime even though good-rate,
+never==0 and (absent) bias gates pass; the head is therefore NOT
+exportable under the pre-registered gates without a coordinator decision.
+**Place:** the sanctioned end-of-training EOS repair for a promoted
+checkpoint candidate, after ordinary generation readouts and before any
+release export; never a training parent, never a substitute for
+free-running confirmation.
+
 ## Developer guide
 
 **Pure vs torch.** Dev-machine pure: §§1–4, core of 5–7, 9–11 paired (needs `stit.paired`
