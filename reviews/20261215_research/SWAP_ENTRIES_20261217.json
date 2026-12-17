@@ -1,0 +1,294 @@
+[
+ {
+  "id": "SA-E1-DGX-SWAPENC-DE-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SWAPENCDE-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/SWAP-ENC.pt de500 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/gen_fr500e/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/gen_fr500e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/gen_fr500e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPENC-DE-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SWAPENCDE-EMA@$HOME/upb-runtime/exp/nc1/SWAPENCDE-EMA/gen_de500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-SWAPENC-DE-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/SWAPENCDE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/SWAPENCDE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/SWAPENCDE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPENCDE-EMA/SWAPENCDE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPL017-DE-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SWAPL017DE-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/SWAP-L017.pt de500 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/gen_fr500e/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/gen_fr500e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/gen_fr500e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPL017-DE-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SWAPL017DE-EMA@$HOME/upb-runtime/exp/nc1/SWAPL017DE-EMA/gen_de500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-SWAPL017-DE-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/SWAPL017DE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/SWAPL017DE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/SWAPL017DE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL017DE-EMA/SWAPL017DE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPL1823OTH-DE-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SWAPL1823OTHDE-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/SWAP-L1823OTH.pt de500 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/gen_fr500e/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/gen_fr500e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/gen_fr500e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPL1823OTH-DE-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SWAPL1823OTHDE-EMA@$HOME/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/gen_de500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-SWAPL1823OTH-DE-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/SWAPL1823OTHDE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/SWAPL1823OTHDE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/SWAPL1823OTHDE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPL1823OTHDE-EMA/SWAPL1823OTHDE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPFLOW-DE-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SWAPFLOWDE-EMA $HOME/upb-runtime/exp/nc1/E1-DERIVED/SWAP-FLOW.pt de500 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/gen_fr500e/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/gen_fr500e/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/gen_fr500e/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX-SWAPFLOW-DE-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SWAPFLOWDE-EMA@$HOME/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/gen_de500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX-SWAPFLOW-DE-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/SWAPFLOWDE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/SWAPFLOWDE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/SWAPFLOWDE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SWAPFLOWDE-EMA/SWAPFLOWDE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ }
+]
