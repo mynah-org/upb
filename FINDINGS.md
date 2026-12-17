@@ -384,6 +384,16 @@ measurer exists.
   already falsified the same way (B1 D1). Split-loss (arm-independent): 500 steps
   reads retention-preserved acquisition, 4,000 reads donor memorisation
   (`reviews/20261215_research/B2B_D2_READOUT_20261215.md`, B1 addendum).
+- Donor dose is language-specific for caps (§33): FR donor R1 (1 h) caps
+  4/3 vs R3 (3 h) 10/13 at 500 steps; DE donor R2 (2 h) caps 1/1 unchanged
+  from R1 1/0. Dose reduction is not a universal cap law.
+- Sequential acquisition DE→ES (§34): second step degrades first-language
+  retention Δ+0.037 CI>0 (PER 0.079→0.121) while acquiring ES normally —
+  cumulative interference at this recipe, not erasure.
+- Fragment/self-split FR donor (T3, §35): PV500 caps 3/2 and frag-panel
+  caps 0/98 both seeds (B3: 10/13, 8/98) at full-FR PER cost +0.040 —
+  caps prevented, tradeoff real; donor-seconds confound unresolved
+  (mechanism INCONCLUSIVE per preregistered guard).
 - Backbone LR attenuation to 3e-6 over 2,000 steps (LRBB03, seeds 11+23, §30):
   falsified as rescue — calibrated PV500 caps 5/7 vs gate ≤4 (B3 10/13),
   PV2000 caps 6/7 (delayed, not cured), FR500 cost +0.0299 paired CI>0 both

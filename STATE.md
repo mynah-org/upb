@@ -244,7 +244,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Queues drained; dgx worker relaunched after 8h expiry (23:00 UTC).
   **Idle-GPU blocker (exact):** next chains need (i) ç/ɾ|lenition contrast
   calibration (CPU), (ii) T3 fragment donor alignment build (M2 missing),
-  (iii) TA receipts/floor. Nothing authorised-and-ready is pending.
+  iii) TA receipts/floor. Nothing authorised-and-ready is pending.
+- **NIGHT-2 2026-12-16→17 (receipt `reviews/20261217_night2/RECEIPT.md`):**
+  dose is language-specific (FR R1 caps 4/3 vs R3 10/13; DE R2 caps 1/1);
+  SEQ DE→ES interferes (DE retention Δ+0.037); DE ç acquired (0.996 vs
+  0.314 ZS, Real→Real cell, codec tier pending); ES cells INCONCLUSIVE;
+  Tamil floor INVALID (0.479) — gated off; M2 boundary_gaps shipped with
+  Neon #4 fixes (Experimental); T3 frag donor caps 3/2 PV + 0/98 frag at
+  FR PER +0.04 (mechanism INCONCLUSIVE per guard: donor-seconds confound).
+  dgx disk gate incident recovered by moving 25 GB derived checkpoints to
+  dgx2 `E1-DERIVED-moved-20261217/` (hash-verified). Queues drained.
+  **Next blockers:** codec tier for ç; T3 seconds-matched control; ES
+  continuancy instrument; Tamil recogniser; M1 human fixture. Budget ≈145/380.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
