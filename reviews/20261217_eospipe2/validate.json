@@ -1,0 +1,3862 @@
+{
+ "adapter_source": "imported:eos_fit_adapter",
+ "countdown": 1,
+ "coverage": {
+  "checkpoint_languages": [
+   "cs",
+   "de",
+   "en",
+   "es",
+   "hi",
+   "it",
+   "sw",
+   "xh",
+   "yo"
+  ],
+  "duration_buckets": {
+   "long_gt8s": {
+    "judged_unique": 30,
+    "never_count": 0,
+    "premature_count": 7,
+    "premature_rate": 0.2333
+   },
+   "medium_3_8s": {
+    "judged_unique": 17,
+    "never_count": 0,
+    "premature_count": 0,
+    "premature_rate": 0.0
+   },
+   "short_lt3s": {
+    "judged_unique": 11,
+    "never_count": 0,
+    "premature_count": 1,
+    "premature_rate": 0.0909
+   }
+  },
+  "duration_source": "item end_max (s) for judged replay items (cluster mean over seeds); fallback dump index frames/12.5",
+  "fit_duration_range_s": [
+   1.772,
+   10.866
+  ],
+  "held_out_guardrail": "EVALUATED",
+  "languages": {
+   "cs": {
+    "delta_good": 0.8571,
+    "delta_premature": 0.0,
+    "good_rate_refit": 1.0,
+    "good_rate_served": 0.1429,
+    "judged_replay_unique": 7,
+    "labelled_share": 0.875,
+    "n_replay_items": 8,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 0,
+    "premature_rate": 0.0
+   },
+   "de": {
+    "delta_good": 0.2069,
+    "delta_premature": 0.1379,
+    "good_rate_refit": 0.8621,
+    "good_rate_served": 0.6552,
+    "judged_replay_unique": 29,
+    "labelled_share": 0.8529,
+    "n_replay_items": 34,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 4,
+    "premature_rate": 0.1379
+   },
+   "en": {
+    "delta_good": 1.0,
+    "delta_premature": 0.0,
+    "good_rate_refit": 1.0,
+    "good_rate_served": 0.0,
+    "judged_replay_unique": 6,
+    "labelled_share": 0.6667,
+    "n_replay_items": 9,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 0,
+    "premature_rate": 0.0
+   },
+   "hi": {
+    "delta_good": null,
+    "delta_premature": null,
+    "good_rate_refit": null,
+    "good_rate_served": null,
+    "judged_replay_unique": 0,
+    "labelled_share": 0.0,
+    "n_replay_items": 9,
+    "never_count": 0,
+    "never_rate": null,
+    "premature_count": 0,
+    "premature_rate": null
+   },
+   "it": {
+    "delta_good": 0.2222,
+    "delta_premature": 0.3333,
+    "good_rate_refit": 0.7778,
+    "good_rate_served": 0.5556,
+    "judged_replay_unique": 9,
+    "labelled_share": 0.9,
+    "n_replay_items": 10,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 3,
+    "premature_rate": 0.3333
+   },
+   "rw": {
+    "delta_good": 0.25,
+    "delta_premature": 0.0,
+    "good_rate_refit": 1.0,
+    "good_rate_served": 0.75,
+    "judged_replay_unique": 2,
+    "labelled_share": 0.6667,
+    "n_replay_items": 3,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 0,
+    "premature_rate": 0.0
+   },
+   "sw": {
+    "delta_good": 1.0,
+    "delta_premature": 0.0,
+    "good_rate_refit": 1.0,
+    "good_rate_served": 0.0,
+    "judged_replay_unique": 3,
+    "labelled_share": 0.4286,
+    "n_replay_items": 7,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 0,
+    "premature_rate": 0.0
+   },
+   "xh": {
+    "delta_good": null,
+    "delta_premature": null,
+    "good_rate_refit": null,
+    "good_rate_served": null,
+    "judged_replay_unique": 0,
+    "labelled_share": 0.0,
+    "n_replay_items": 8,
+    "never_count": 0,
+    "never_rate": null,
+    "premature_count": 0,
+    "premature_rate": null
+   },
+   "yo": {
+    "delta_good": 0.5,
+    "delta_premature": 0.5,
+    "good_rate_refit": 0.5,
+    "good_rate_served": 0.0,
+    "judged_replay_unique": 2,
+    "labelled_share": 0.25,
+    "n_replay_items": 8,
+    "never_count": 0,
+    "never_rate": 0.0,
+    "premature_count": 1,
+    "premature_rate": 0.5
+   }
+  },
+  "n_pooled_unique_judged_replay": 58,
+  "per_regime_duration_range_s": {
+   "de11": [
+    7.008,
+    12.716
+   ],
+   "pv11": [
+    2.184,
+    9.504
+   ],
+   "pv29": [
+    1.56,
+    9.69
+   ]
+  },
+  "validated_duration_range_s": [
+   2.0455,
+   11.693
+  ]
+ },
+ "gates": {
+  "allow_unjudged_regime": false,
+  "bias_only": {
+   "applicability": "NOT_APPLICABLE_NO_QUALIFYING_POOLED_SHIFT",
+   "delta_good_refit_minus_bias": null,
+   "passes_safety_gates": null,
+   "pooled_shift": null,
+   "present": true,
+   "verdict_use_bias_only": false
+  },
+  "gates": {
+   "alpha": 0.05,
+   "bias_min_delta_good": 0.02,
+   "denominators": "paired common judged clusters by (language, filename)",
+   "healthy_min_delta_good": "-max(0.02, 1/n)",
+   "pathological_min_delta_good": 0.1,
+   "pooled_cp_ceiling": "single monotone 0.08 at n>=60 (no tight tier: n=79->80 cliff removed, #6c Q2.1)",
+   "pooled_max_cp_upper": 0.08,
+   "pooled_max_premature_rate": 0.03,
+   "pooled_min_unique_judged": 60,
+   "precedence": "FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS",
+   "premature_definition": "early+empty (disjoint classes in eos_replay.classify); cluster worst-seed safety, mean good",
+   "regime_max_cp_lower": 0.02,
+   "regime_max_never_rate": 0.01,
+   "regime_max_premature_point": 0.05,
+   "regime_min_labelled_share_covered": 0.5,
+   "regime_min_labelled_share_raw": 0.35,
+   "regime_min_unique_judged": 30,
+   "split": "replay"
+  },
+  "head_orig_proof": "PROVEN",
+  "pass": false,
+  "pooled": {
+   "any_pathological": true,
+   "any_pathological_significant_gain": false,
+   "checks": {
+    "premature_cp_upper": false,
+    "premature_cp_upper_ceiling": 0.08,
+    "premature_point_le_0.03": false,
+    "unique_judged_ge_60": false,
+    "unique_judged_ge_80": false
+   },
+   "hard_fail_reasons": [],
+   "held_out_guardrail_failures": [],
+   "inconclusive_reasons": [
+    "pooled unique judged 26 < 60",
+    "pooled premature point 0.0385 > 0.03 (underpowered: recorded, not hard FAIL)",
+    "pooled premature CP upper 0.169831 > 0.08 (underpowered: recorded, not hard FAIL)",
+    "no pathological regime with significant paired gain"
+   ],
+   "n_deduped_repeat_seeds": 0,
+   "n_seed_items": 26,
+   "n_unique_judged": 26,
+   "premature_cp_ceiling": 0.08,
+   "premature_cp_upper": 0.169831,
+   "premature_rate": 0.0385,
+   "refit_counts": {
+    "good_frac_mean_n": 26,
+    "good_rate": 0.9615,
+    "good_rate_unrounded": 0.9615384615384616,
+    "late": 0,
+    "n": 26,
+    "never": 0,
+    "premature": 1
+   }
+  },
+  "recommendation": null,
+  "regimes": {
+   "de11": {
+    "checks": {
+     "delta_good_ge_0.10": true,
+     "good_mcnemar_p_lt_0.05": false,
+     "never_not_worse_than_served": true,
+     "never_rate_le_0.01": true,
+     "premature_cp_lower_le_0.02": false,
+     "premature_paired_nonregression": false,
+     "premature_point_le_0.05": false,
+     "screen_denominator_parity": true
+    },
+    "coverage_ok": false,
+    "coverage_reasons": [
+     "unique judged 29 < 30"
+    ],
+    "delta_good": 0.2069,
+    "hard_fail_reasons": [
+     "premature CP lower 0.04852 > 0.02 (k=4, n=29)",
+     "paired premature non-regression failed (net new 4 > limit 1 or McNemar p=0.0625 <= 0.05)",
+     "caps-pathological Δgood 0.2069 / McNemar gain p=0.073 fails (+0.1, p<0.05)",
+     "premature CP lower 0.04852 > 0.02 (proven harm, k=4, n=29)"
+    ],
+    "healthy_delta_good_floor": -0.0345,
+    "labelled_share": 0.8529,
+    "labelled_share_covered": 0.8529,
+    "labelled_share_raw": 0.8529,
+    "n_raw_paired": 29,
+    "n_seed_items": 29,
+    "n_unique_judged": 29,
+    "never_rate": 0.0,
+    "paired_good": {
+     "gain_clusters": 9,
+     "loss_clusters": 3,
+     "mcnemar_p_gain": 0.072998
+    },
+    "paired_premature": {
+     "fixed": 0,
+     "limit": 1,
+     "mcnemar_p_harm": 0.0625,
+     "net_new": 4,
+     "new": 4
+    },
+    "pathological": true,
+    "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+    "pathology_kind": "caps",
+    "premature_cp_lower": 0.04852,
+    "premature_cp_upper": 0.288372,
+    "premature_rate": 0.1379,
+    "proven_harm_reasons": [
+     "premature CP lower 0.04852 > 0.02 (proven harm, k=4, n=29)"
+    ],
+    "reasons": [
+     "premature CP lower 0.04852 > 0.02 (k=4, n=29)",
+     "paired premature non-regression failed (net new 4 > limit 1 or McNemar p=0.0625 <= 0.05)",
+     "caps-pathological Δgood 0.2069 / McNemar gain p=0.073 fails (+0.1, p<0.05)",
+     "premature CP lower 0.04852 > 0.02 (proven harm, k=4, n=29)"
+    ],
+    "recorded_hard_reasons_uncovered": [],
+    "refit": {
+     "good_frac_mean_n": 29,
+     "good_rate": 0.8621,
+     "good_rate_unrounded": 0.8620689655172413,
+     "late": 0,
+     "n": 29,
+     "never": 0,
+     "premature": 4
+    },
+    "served": {
+     "good_frac_mean_n": 29,
+     "good_rate": 0.6552,
+     "good_rate_unrounded": 0.6551724137931034,
+     "late": 9,
+     "n": 29,
+     "never": 1,
+     "premature": 0
+    },
+    "served_premature_rate": 0.0,
+    "status": "FAIL"
+   },
+   "pv11": {
+    "checks": {
+     "delta_good_ge_0.10": true,
+     "good_mcnemar_p_lt_0.05": true,
+     "never_not_worse_than_served": true,
+     "never_rate_le_0.01": true,
+     "premature_cp_lower_le_0.02": false,
+     "premature_paired_nonregression": false,
+     "premature_point_le_0.05": false,
+     "screen_denominator_parity": true
+    },
+    "coverage_ok": false,
+    "coverage_reasons": [
+     "unique judged 23 < 30"
+    ],
+    "delta_good": 0.5217,
+    "hard_fail_reasons": [
+     "premature CP lower 0.061676 > 0.02 (k=4, n=23)",
+     "paired premature non-regression failed (net new 4 > limit 1 or McNemar p=0.0625 <= 0.05)",
+     "premature CP lower 0.061676 > 0.02 (proven harm, k=4, n=23)"
+    ],
+    "healthy_delta_good_floor": -0.0435,
+    "labelled_share": 0.6296,
+    "labelled_share_covered": 0.6296,
+    "labelled_share_raw": 0.371,
+    "n_raw_paired": 23,
+    "n_seed_items": 23,
+    "n_unique_judged": 23,
+    "never_rate": 0.0,
+    "paired_good": {
+     "gain_clusters": 13,
+     "loss_clusters": 1,
+     "mcnemar_p_gain": 0.000916
+    },
+    "paired_premature": {
+     "fixed": 0,
+     "limit": 1,
+     "mcnemar_p_harm": 0.0625,
+     "net_new": 4,
+     "new": 4
+    },
+    "pathological": true,
+    "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+    "pathology_kind": "caps",
+    "premature_cp_lower": 0.061676,
+    "premature_cp_upper": 0.354932,
+    "premature_rate": 0.1739,
+    "proven_harm_reasons": [
+     "premature CP lower 0.061676 > 0.02 (proven harm, k=4, n=23)"
+    ],
+    "reasons": [
+     "premature CP lower 0.061676 > 0.02 (k=4, n=23)",
+     "paired premature non-regression failed (net new 4 > limit 1 or McNemar p=0.0625 <= 0.05)",
+     "premature CP lower 0.061676 > 0.02 (proven harm, k=4, n=23)"
+    ],
+    "recorded_hard_reasons_uncovered": [],
+    "refit": {
+     "good_frac_mean_n": 23,
+     "good_rate": 0.8261,
+     "good_rate_unrounded": 0.8260869565217391,
+     "late": 0,
+     "n": 23,
+     "never": 0,
+     "premature": 4
+    },
+    "served": {
+     "good_frac_mean_n": 23,
+     "good_rate": 0.3043,
+     "good_rate_unrounded": 0.30434782608695654,
+     "late": 14,
+     "n": 23,
+     "never": 2,
+     "premature": 0
+    },
+    "served_premature_rate": 0.0,
+    "status": "FAIL"
+   },
+   "pv29": {
+    "checks": {
+     "delta_good_ge_0.10": true,
+     "good_mcnemar_p_lt_0.05": true,
+     "never_not_worse_than_served": true,
+     "never_rate_le_0.01": true,
+     "premature_cp_lower_le_0.02": true,
+     "premature_paired_nonregression": true,
+     "premature_point_le_0.05": true,
+     "screen_denominator_parity": true
+    },
+    "coverage_ok": false,
+    "coverage_reasons": [
+     "unique judged 26 < 30"
+    ],
+    "delta_good": 0.7692,
+    "hard_fail_reasons": [],
+    "healthy_delta_good_floor": -0.0385,
+    "labelled_share": 0.7333,
+    "labelled_share_covered": 0.7333,
+    "labelled_share_raw": 0.4194,
+    "n_raw_paired": 26,
+    "n_seed_items": 26,
+    "n_unique_judged": 26,
+    "never_rate": 0.0,
+    "paired_good": {
+     "gain_clusters": 21,
+     "loss_clusters": 1,
+     "mcnemar_p_gain": 5e-06
+    },
+    "paired_premature": {
+     "fixed": 0,
+     "limit": 1,
+     "mcnemar_p_harm": 0.5,
+     "net_new": 1,
+     "new": 1
+    },
+    "pathological": true,
+    "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+    "pathology_kind": "caps",
+    "premature_cp_lower": 0.001971,
+    "premature_cp_upper": 0.169831,
+    "premature_rate": 0.0385,
+    "proven_harm_reasons": [],
+    "reasons": [
+     "unique judged 26 < 30"
+    ],
+    "recorded_hard_reasons_uncovered": [],
+    "refit": {
+     "good_frac_mean_n": 26,
+     "good_rate": 0.9615,
+     "good_rate_unrounded": 0.9615384615384616,
+     "late": 0,
+     "n": 26,
+     "never": 0,
+     "premature": 1
+    },
+    "served": {
+     "good_frac_mean_n": 26,
+     "good_rate": 0.1923,
+     "good_rate_unrounded": 0.19230769230769232,
+     "late": 20,
+     "n": 26,
+     "never": 1,
+     "premature": 0
+    },
+    "served_premature_rate": 0.0,
+    "status": "INCONCLUSIVE"
+   }
+  },
+  "verdict": "FAIL"
+ },
+ "head_original": {
+  "bias": -0.2941948473453522,
+  "dim": 1024,
+  "kind": "head_file",
+  "path": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/head_orig.pt",
+  "sha256": "453c1e28dac55d3f581b428feeb51de638eb9afe7953586fbb1adff648f2f1f5"
+ },
+ "head_refit": {
+  "bias": 7.751870632171631,
+  "dim": 1024,
+  "kind": "head_file",
+  "path": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/fit/head_refit.pt",
+  "sha256": "22d0795f6bbd8274c7c7fe8be4b85d9129df681092d86a6deb7ddab199e9c0c2"
+ },
+ "integrity_failures_first": [],
+ "items": "/home/gabriele/upb-runtime/staging-eospipe/items.jsonl",
+ "items_filter": {
+  "crossing_texts": [
+   "jˈuːzd ɪn pˈʌblɪk tɹˈænspoːɹt ænd ˈʌðɚ fəsˈɪlᵻɾiz",
+   "osäkä ŋi˥ ɔd͡ʒɔ˥ i˩se˥ɡũ"
+  ],
+  "dropped_crossing_ids": [
+   "upb_true_cfg2|en__14249497764630188382|11",
+   "upb_true_cfg2|en__13179669024205681009|11",
+   "upb_true_cfg2|yo__9385846347160680669|11",
+   "upb_true_cfg2|yo__17203988339870072124|11",
+   "upb_true_cfg2|en__14249497764630188382|29",
+   "upb_true_cfg2|en__13179669024205681009|29",
+   "upb_true_cfg2|yo__9385846347160680669|29",
+   "upb_true_cfg2|yo__17203988339870072124|29"
+  ],
+  "dropped_invalid_split": {},
+  "dropped_invalid_split_ids": [],
+  "dropped_row_ids": [
+   "upb_true_cfg2|en__14249497764630188382|11",
+   "upb_true_cfg2|en__13179669024205681009|11",
+   "upb_true_cfg2|yo__9385846347160680669|11",
+   "upb_true_cfg2|yo__17203988339870072124|11",
+   "upb_true_cfg2|en__14249497764630188382|29",
+   "upb_true_cfg2|en__13179669024205681009|29",
+   "upb_true_cfg2|yo__9385846347160680669|29",
+   "upb_true_cfg2|yo__17203988339870072124|29"
+  ],
+  "n_after": 496,
+  "n_before": 504,
+  "n_index_rows_after_filter": 496,
+  "n_index_rows_dropped_with_items": 8
+ },
+ "items_sha256": "a7332c29685cfe2050c1f8184c220012df518cbe409c6e004fe7eb95786bc385",
+ "next_sources": {
+  "derive_eos_ckpt.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/derive_eos_ckpt.py",
+   "sha256": "e1c16616280b04a50b598932127bfcf708e457039af43b0fee30f49b69044f6a"
+  },
+  "eos_fit_adapter.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_fit_adapter.py",
+   "sha256": "54b8775af1a9f25d8a414107e225f23f8385cf26929e5514c87751419b26bc4f"
+  },
+  "eos_replay.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_replay.py",
+   "sha256": "09db6837e94d2d2cec95a9599c51284845cfe7aa7399e26ff20ad68cb70f5b34"
+  }
+ },
+ "pass": false,
+ "phase_costs_s": {
+  "validate_s": 0.351
+ },
+ "pooled_bias_selection_scope": "ONE shift selected on the pooled fit split across regimes (eos_replay.choose_shift); per-regime screen bias selections are records only",
+ "pooled_bias_shift": null,
+ "pooled_screen": {
+  "bias_selection": {
+   "chosen": null,
+   "grid": [
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.8269,
+     "not_judged": 53,
+     "shift": -3.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.8269,
+     "not_judged": 53,
+     "shift": -2.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.8077,
+     "not_judged": 53,
+     "shift": -2.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.7885,
+     "not_judged": 53,
+     "shift": -1.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.7885,
+     "not_judged": 53,
+     "shift": -1.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.75,
+     "not_judged": 53,
+     "shift": -0.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.7308,
+     "not_judged": 53,
+     "shift": 0.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.7115,
+     "not_judged": 53,
+     "shift": 0.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.6923,
+     "not_judged": 53,
+     "shift": 1.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.6154,
+     "not_judged": 53,
+     "shift": 1.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.5577,
+     "not_judged": 53,
+     "shift": 2.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.5385,
+     "not_judged": 53,
+     "shift": 2.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.4615,
+     "not_judged": 53,
+     "shift": 3.0
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.3846,
+     "not_judged": 53,
+     "shift": 3.5
+    },
+    {
+     "early_or_empty": 0.0,
+     "early_or_empty_by_language": {
+      "de": 0.0
+     },
+     "judged": 52,
+     "late_or_never": 0.3462,
+     "not_judged": 53,
+     "shift": 4.0
+    }
+   ],
+   "max_early": 0.02,
+   "max_unjudged_share": 0.65,
+   "min_judged": 60
+  },
+  "candidates": {
+   "refit": {
+    "fit": {
+     "all": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 52,
+      "good_rate": 1.0,
+      "judged": 52,
+      "late": 0,
+      "late_rate": 0.0,
+      "n": 105,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 53
+     },
+     "by_group": {
+      "de11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 31,
+       "good_rate": 1.0,
+       "judged": 31,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 39,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 8
+      },
+      "pv11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 21,
+       "good_rate": 1.0,
+       "judged": 21,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 66,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 45
+      }
+     },
+     "by_language": {
+      "cs": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 5,
+       "good_rate": 1.0,
+       "judged": 5,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 9,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "de": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 31,
+       "good_rate": 1.0,
+       "judged": 31,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 39,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 8
+      },
+      "en": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 4,
+       "good_rate": 1.0,
+       "judged": 4,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 12,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 8
+      },
+      "hi": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 11,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 11
+      },
+      "it": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 7,
+       "good_rate": 1.0,
+       "judged": 7,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 1
+      },
+      "rw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 2,
+       "good_rate": 1.0,
+       "judged": 2,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 3,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 1
+      },
+      "sw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 3,
+       "good_rate": 1.0,
+       "judged": 3,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 5
+      },
+      "xh": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 5,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 5
+      },
+      "yo": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 10,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 10
+      }
+     }
+    },
+    "replay": {
+     "all": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 8,
+      "early_rate": 0.1538,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 44,
+      "good_rate": 0.8462,
+      "judged": 52,
+      "late": 0,
+      "late_rate": 0.0,
+      "n": 96,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 44
+     },
+     "by_group": {
+      "de11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 4,
+       "early_rate": 0.1379,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 25,
+       "good_rate": 0.8621,
+       "judged": 29,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 34,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 5
+      },
+      "pv11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 4,
+       "early_rate": 0.1739,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 19,
+       "good_rate": 0.8261,
+       "judged": 23,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 62,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 39
+      }
+     },
+     "by_language": {
+      "cs": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 4,
+       "good_rate": 1.0,
+       "judged": 4,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "de": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 4,
+       "early_rate": 0.1379,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 25,
+       "good_rate": 0.8621,
+       "judged": 29,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 34,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 5
+      },
+      "en": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 5,
+       "good_rate": 1.0,
+       "judged": 5,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 9,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "hi": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 9,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 9
+      },
+      "it": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 3,
+       "early_rate": 0.375,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 5,
+       "good_rate": 0.625,
+       "judged": 8,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 10,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 2
+      },
+      "rw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 1,
+       "good_rate": 1.0,
+       "judged": 1,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 3,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 2
+      },
+      "sw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 3,
+       "good_rate": 1.0,
+       "judged": 3,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 7,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "xh": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 8,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 8
+      },
+      "yo": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 1,
+       "early_rate": 0.5,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 1,
+       "good_rate": 0.5,
+       "judged": 2,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 6
+      }
+     }
+    }
+   },
+   "served": {
+    "fit": {
+     "all": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 14,
+      "good_rate": 0.2692,
+      "judged": 52,
+      "late": 33,
+      "late_rate": 0.6346,
+      "n": 105,
+      "never": 5,
+      "never_rate": 0.0962,
+      "rejected": 53
+     },
+     "by_group": {
+      "de11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 11,
+       "good_rate": 0.3548,
+       "judged": 31,
+       "late": 15,
+       "late_rate": 0.4839,
+       "n": 39,
+       "never": 5,
+       "never_rate": 0.1613,
+       "rejected": 8
+      },
+      "pv11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 3,
+       "good_rate": 0.1429,
+       "judged": 21,
+       "late": 18,
+       "late_rate": 0.8571,
+       "n": 66,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 45
+      }
+     },
+     "by_language": {
+      "cs": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 5,
+       "late": 5,
+       "late_rate": 1.0,
+       "n": 9,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "de": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 11,
+       "good_rate": 0.3548,
+       "judged": 31,
+       "late": 15,
+       "late_rate": 0.4839,
+       "n": 39,
+       "never": 5,
+       "never_rate": 0.1613,
+       "rejected": 8
+      },
+      "en": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 4,
+       "late": 4,
+       "late_rate": 1.0,
+       "n": 12,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 8
+      },
+      "hi": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 11,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 11
+      },
+      "it": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 2,
+       "good_rate": 0.2857,
+       "judged": 7,
+       "late": 5,
+       "late_rate": 0.7143,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 1
+      },
+      "rw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 2,
+       "late": 2,
+       "late_rate": 1.0,
+       "n": 3,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 1
+      },
+      "sw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 1,
+       "good_rate": 0.3333,
+       "judged": 3,
+       "late": 2,
+       "late_rate": 0.6667,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 5
+      },
+      "xh": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 5,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 5
+      },
+      "yo": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 10,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 10
+      }
+     }
+    },
+    "replay": {
+     "all": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 26,
+      "good_rate": 0.5,
+      "judged": 52,
+      "late": 23,
+      "late_rate": 0.4423,
+      "n": 96,
+      "never": 3,
+      "never_rate": 0.0577,
+      "rejected": 44
+     },
+     "by_group": {
+      "de11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 19,
+       "good_rate": 0.6552,
+       "judged": 29,
+       "late": 9,
+       "late_rate": 0.3103,
+       "n": 34,
+       "never": 1,
+       "never_rate": 0.0345,
+       "rejected": 5
+      },
+      "pv11": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 7,
+       "good_rate": 0.3043,
+       "judged": 23,
+       "late": 14,
+       "late_rate": 0.6087,
+       "n": 62,
+       "never": 2,
+       "never_rate": 0.087,
+       "rejected": 39
+      }
+     },
+     "by_language": {
+      "cs": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 1,
+       "good_rate": 0.25,
+       "judged": 4,
+       "late": 3,
+       "late_rate": 0.75,
+       "n": 8,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "de": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 19,
+       "good_rate": 0.6552,
+       "judged": 29,
+       "late": 9,
+       "late_rate": 0.3103,
+       "n": 34,
+       "never": 1,
+       "never_rate": 0.0345,
+       "rejected": 5
+      },
+      "en": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 5,
+       "late": 4,
+       "late_rate": 0.8,
+       "n": 9,
+       "never": 1,
+       "never_rate": 0.2,
+       "rejected": 4
+      },
+      "hi": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 9,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 9
+      },
+      "it": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 5,
+       "good_rate": 0.625,
+       "judged": 8,
+       "late": 3,
+       "late_rate": 0.375,
+       "n": 10,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 2
+      },
+      "rw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 1,
+       "good_rate": 1.0,
+       "judged": 1,
+       "late": 0,
+       "late_rate": 0.0,
+       "n": 3,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 2
+      },
+      "sw": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 3,
+       "late": 3,
+       "late_rate": 1.0,
+       "n": 7,
+       "never": 0,
+       "never_rate": 0.0,
+       "rejected": 4
+      },
+      "xh": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": null,
+       "empty": 0,
+       "empty_rate": null,
+       "good": 0,
+       "good_rate": null,
+       "judged": 0,
+       "late": 0,
+       "late_rate": null,
+       "n": 8,
+       "never": 0,
+       "never_rate": null,
+       "rejected": 8
+      },
+      "yo": {
+       "ambiguous": 0,
+       "censored": 0,
+       "early": 0,
+       "early_rate": 0.0,
+       "empty": 0,
+       "empty_rate": 0.0,
+       "good": 0,
+       "good_rate": 0.0,
+       "judged": 2,
+       "late": 1,
+       "late_rate": 0.5,
+       "n": 8,
+       "never": 1,
+       "never_rate": 0.5,
+       "rejected": 6
+      }
+     }
+    }
+   }
+  },
+  "countdown": 1,
+  "rejection_audit": {
+   "fit": {
+    "de11": {
+     "labelled": 31,
+     "labelled_share": 0.7949,
+     "n": 39,
+     "reasons": {
+      "text_never_complete": 8
+     }
+    },
+    "pv11": {
+     "labelled": 21,
+     "labelled_share": 0.3182,
+     "n": 66,
+     "reasons": {
+      "text_never_complete": 41,
+      "unmapped_phone": 4
+     }
+    }
+   },
+   "replay": {
+    "de11": {
+     "labelled": 29,
+     "labelled_share": 0.8529,
+     "n": 34,
+     "reasons": {
+      "text_never_complete": 5
+     }
+    },
+    "pv11": {
+     "labelled": 23,
+     "labelled_share": 0.371,
+     "n": 62,
+     "reasons": {
+      "text_never_complete": 31,
+      "unmapped_phone": 8
+     }
+    }
+   }
+  },
+  "schema": "upb-eos-replay-screen/1",
+  "threshold": -1.0
+ },
+ "prove_status": "PROVEN",
+ "regimes": {
+  "de11": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/de11",
+   "index_sha256": "f16e8fd9e71912de63eb5a92461cf127bcc103ae3b6f447d5b9432e536ff8416",
+   "labelled_share_covered": 0.8529,
+   "labelled_share_raw": 0.8529,
+   "labelled_share_replay": 0.8529,
+   "meta_sha256": "57c9a7f921dd334635c88a3c6a6306c2e76c021c221896eb3d6524eb3aa8f89c",
+   "n_confirm_excluded": 27,
+   "n_joined": 100,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 0,
+   "n_paired_replay_common": 29,
+   "n_replay_unjudged_excluded": 0,
+   "n_rows": 100,
+   "n_screen_items": 73,
+   "pathological": true,
+   "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+   "pathology_kind": "caps",
+   "screen": {
+    "bias_selection": {
+     "chosen": null,
+     "grid": [
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.7419,
+       "not_judged": 8,
+       "shift": -3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.7419,
+       "not_judged": 8,
+       "shift": -2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.7097,
+       "not_judged": 8,
+       "shift": -2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.7097,
+       "not_judged": 8,
+       "shift": -1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.7097,
+       "not_judged": 8,
+       "shift": -1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.6452,
+       "not_judged": 8,
+       "shift": -0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.6452,
+       "not_judged": 8,
+       "shift": 0.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.6129,
+       "not_judged": 8,
+       "shift": 0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.5806,
+       "not_judged": 8,
+       "shift": 1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.5484,
+       "not_judged": 8,
+       "shift": 1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.4839,
+       "not_judged": 8,
+       "shift": 2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.4839,
+       "not_judged": 8,
+       "shift": 2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.4194,
+       "not_judged": 8,
+       "shift": 3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.2903,
+       "not_judged": 8,
+       "shift": 3.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {
+        "de": 0.0
+       },
+       "judged": 31,
+       "late_or_never": 0.2258,
+       "not_judged": 8,
+       "shift": 4.0
+      }
+     ],
+     "max_early": 0.02,
+     "max_unjudged_share": 0.5,
+     "min_judged": 100
+    },
+    "candidates": {
+     "refit": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 31,
+        "good_rate": 1.0,
+        "judged": 31,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 39,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 8
+       },
+       "by_group": {
+        "de11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 31,
+         "good_rate": 1.0,
+         "judged": 31,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 39,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 8
+        }
+       },
+       "by_language": {
+        "de": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 31,
+         "good_rate": 1.0,
+         "judged": 31,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 39,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 8
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 4,
+        "early_rate": 0.1379,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 25,
+        "good_rate": 0.8621,
+        "judged": 29,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 34,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 5
+       },
+       "by_group": {
+        "de11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 4,
+         "early_rate": 0.1379,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 25,
+         "good_rate": 0.8621,
+         "judged": 29,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 34,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 5
+        }
+       },
+       "by_language": {
+        "de": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 4,
+         "early_rate": 0.1379,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 25,
+         "good_rate": 0.8621,
+         "judged": 29,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 34,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 5
+        }
+       }
+      }
+     },
+     "served": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 11,
+        "good_rate": 0.3548,
+        "judged": 31,
+        "late": 15,
+        "late_rate": 0.4839,
+        "n": 39,
+        "never": 5,
+        "never_rate": 0.1613,
+        "rejected": 8
+       },
+       "by_group": {
+        "de11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 11,
+         "good_rate": 0.3548,
+         "judged": 31,
+         "late": 15,
+         "late_rate": 0.4839,
+         "n": 39,
+         "never": 5,
+         "never_rate": 0.1613,
+         "rejected": 8
+        }
+       },
+       "by_language": {
+        "de": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 11,
+         "good_rate": 0.3548,
+         "judged": 31,
+         "late": 15,
+         "late_rate": 0.4839,
+         "n": 39,
+         "never": 5,
+         "never_rate": 0.1613,
+         "rejected": 8
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 19,
+        "good_rate": 0.6552,
+        "judged": 29,
+        "late": 9,
+        "late_rate": 0.3103,
+        "n": 34,
+        "never": 1,
+        "never_rate": 0.0345,
+        "rejected": 5
+       },
+       "by_group": {
+        "de11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 19,
+         "good_rate": 0.6552,
+         "judged": 29,
+         "late": 9,
+         "late_rate": 0.3103,
+         "n": 34,
+         "never": 1,
+         "never_rate": 0.0345,
+         "rejected": 5
+        }
+       },
+       "by_language": {
+        "de": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 19,
+         "good_rate": 0.6552,
+         "judged": 29,
+         "late": 9,
+         "late_rate": 0.3103,
+         "n": 34,
+         "never": 1,
+         "never_rate": 0.0345,
+         "rejected": 5
+        }
+       }
+      }
+     }
+    },
+    "countdown": 1,
+    "rejection_audit": {
+     "fit": {
+      "de11": {
+       "labelled": 31,
+       "labelled_share": 0.7949,
+       "n": 39,
+       "reasons": {
+        "text_never_complete": 8
+       }
+      }
+     },
+     "replay": {
+      "de11": {
+       "labelled": 29,
+       "labelled_share": 0.8529,
+       "n": 34,
+       "reasons": {
+        "text_never_complete": 5
+       }
+      }
+     }
+    },
+    "schema": "upb-eos-replay-screen/1",
+    "threshold": -1.0
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  },
+  "pv11": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/pv11",
+   "index_sha256": "3f44204bf28101eeb7af079d4aa2c0261f6822d10413671ecc633a433ae0be8a",
+   "labelled_share_covered": 0.6296,
+   "labelled_share_raw": 0.371,
+   "labelled_share_replay": 0.6296,
+   "meta_sha256": "764a9780c55fc56322308294690e9a35f9707b66ef676d93137df745202b9a3e",
+   "n_confirm_excluded": 70,
+   "n_joined": 198,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 4,
+   "n_paired_replay_common": 23,
+   "n_replay_unjudged_excluded": 0,
+   "n_rows": 202,
+   "n_screen_items": 128,
+   "pathological": true,
+   "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+   "pathology_kind": "caps",
+   "screen": {
+    "bias_selection": {
+     "chosen": null,
+     "grid": [
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9524,
+       "not_judged": 45,
+       "shift": -3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9524,
+       "not_judged": 45,
+       "shift": -2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9524,
+       "not_judged": 45,
+       "shift": -2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9048,
+       "not_judged": 45,
+       "shift": -1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9048,
+       "not_judged": 45,
+       "shift": -1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.9048,
+       "not_judged": 45,
+       "shift": -0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.8571,
+       "not_judged": 45,
+       "shift": 0.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.8571,
+       "not_judged": 45,
+       "shift": 0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.8571,
+       "not_judged": 45,
+       "shift": 1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.7143,
+       "not_judged": 45,
+       "shift": 1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.6667,
+       "not_judged": 45,
+       "shift": 2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.619,
+       "not_judged": 45,
+       "shift": 2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.5238,
+       "not_judged": 45,
+       "shift": 3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.5238,
+       "not_judged": 45,
+       "shift": 3.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 21,
+       "late_or_never": 0.5238,
+       "not_judged": 45,
+       "shift": 4.0
+      }
+     ],
+     "max_early": 0.02,
+     "max_unjudged_share": 0.5,
+     "min_judged": 100
+    },
+    "candidates": {
+     "refit": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 21,
+        "good_rate": 1.0,
+        "judged": 21,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 66,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 45
+       },
+       "by_group": {
+        "pv11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 21,
+         "good_rate": 1.0,
+         "judged": 21,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 66,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 45
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 1.0,
+         "judged": 5,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 4,
+         "good_rate": 1.0,
+         "judged": 4,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 12,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 8
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 11,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 11
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 7,
+         "good_rate": 1.0,
+         "judged": 7,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 2,
+         "good_rate": 1.0,
+         "judged": 2,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 3,
+         "good_rate": 1.0,
+         "judged": 3,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 5
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 5,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 5
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 10,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 10
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 4,
+        "early_rate": 0.1739,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 19,
+        "good_rate": 0.8261,
+        "judged": 23,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 62,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 39
+       },
+       "by_group": {
+        "pv11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 4,
+         "early_rate": 0.1739,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 19,
+         "good_rate": 0.8261,
+         "judged": 23,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 62,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 39
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 4,
+         "good_rate": 1.0,
+         "judged": 4,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 1.0,
+         "judged": 5,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 9,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 9
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 3,
+         "early_rate": 0.375,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 0.625,
+         "judged": 8,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 10,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 1.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 3,
+         "good_rate": 1.0,
+         "judged": 3,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 7,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 8,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 8
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 1,
+         "early_rate": 0.5,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.5,
+         "judged": 2,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 6
+        }
+       }
+      }
+     },
+     "served": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 3,
+        "good_rate": 0.1429,
+        "judged": 21,
+        "late": 18,
+        "late_rate": 0.8571,
+        "n": 66,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 45
+       },
+       "by_group": {
+        "pv11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 3,
+         "good_rate": 0.1429,
+         "judged": 21,
+         "late": 18,
+         "late_rate": 0.8571,
+         "n": 66,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 45
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 5,
+         "late": 5,
+         "late_rate": 1.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 4,
+         "late": 4,
+         "late_rate": 1.0,
+         "n": 12,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 8
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 11,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 11
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 2,
+         "good_rate": 0.2857,
+         "judged": 7,
+         "late": 5,
+         "late_rate": 0.7143,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 2,
+         "late": 2,
+         "late_rate": 1.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.3333,
+         "judged": 3,
+         "late": 2,
+         "late_rate": 0.6667,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 5
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 5,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 5
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 10,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 10
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 7,
+        "good_rate": 0.3043,
+        "judged": 23,
+        "late": 14,
+        "late_rate": 0.6087,
+        "n": 62,
+        "never": 2,
+        "never_rate": 0.087,
+        "rejected": 39
+       },
+       "by_group": {
+        "pv11": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 7,
+         "good_rate": 0.3043,
+         "judged": 23,
+         "late": 14,
+         "late_rate": 0.6087,
+         "n": 62,
+         "never": 2,
+         "never_rate": 0.087,
+         "rejected": 39
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.25,
+         "judged": 4,
+         "late": 3,
+         "late_rate": 0.75,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 5,
+         "late": 4,
+         "late_rate": 0.8,
+         "n": 9,
+         "never": 1,
+         "never_rate": 0.2,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 9,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 9
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 0.625,
+         "judged": 8,
+         "late": 3,
+         "late_rate": 0.375,
+         "n": 10,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 1.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 3,
+         "late": 3,
+         "late_rate": 1.0,
+         "n": 7,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 8,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 8
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 2,
+         "late": 1,
+         "late_rate": 0.5,
+         "n": 8,
+         "never": 1,
+         "never_rate": 0.5,
+         "rejected": 6
+        }
+       }
+      }
+     }
+    },
+    "countdown": 1,
+    "rejection_audit": {
+     "fit": {
+      "pv11": {
+       "labelled": 21,
+       "labelled_share": 0.3182,
+       "n": 66,
+       "reasons": {
+        "text_never_complete": 41,
+        "unmapped_phone": 4
+       }
+      }
+     },
+     "replay": {
+      "pv11": {
+       "labelled": 23,
+       "labelled_share": 0.371,
+       "n": 62,
+       "reasons": {
+        "text_never_complete": 31,
+        "unmapped_phone": 8
+       }
+      }
+     }
+    },
+    "schema": "upb-eos-replay-screen/1",
+    "threshold": -1.0
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  },
+  "pv29": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/pv29",
+   "index_sha256": "4ef8916bcf96d01b18c428926031dc8d9b84e28b48249fd1e1a9557dbdb935a3",
+   "labelled_share_covered": 0.7333,
+   "labelled_share_raw": 0.4194,
+   "labelled_share_replay": 0.7333,
+   "meta_sha256": "9254a9b74a17b67a84a3ebbf06039f9bf1bf40dd270a322d8e69d39e59db7469",
+   "n_confirm_excluded": 70,
+   "n_joined": 198,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 4,
+   "n_paired_replay_common": 26,
+   "n_replay_unjudged_excluded": 0,
+   "n_rows": 202,
+   "n_screen_items": 128,
+   "pathological": true,
+   "pathological_basis": "explicit pathology map (diagnose receipt kinds)",
+   "pathology_kind": "caps",
+   "screen": {
+    "bias_selection": {
+     "chosen": null,
+     "grid": [
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.8387,
+       "not_judged": 35,
+       "shift": -3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.8387,
+       "not_judged": 35,
+       "shift": -2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.8387,
+       "not_judged": 35,
+       "shift": -2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.8065,
+       "not_judged": 35,
+       "shift": -1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.8065,
+       "not_judged": 35,
+       "shift": -1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.7097,
+       "not_judged": 35,
+       "shift": -0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.7097,
+       "not_judged": 35,
+       "shift": 0.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.6774,
+       "not_judged": 35,
+       "shift": 0.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.6774,
+       "not_judged": 35,
+       "shift": 1.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.6452,
+       "not_judged": 35,
+       "shift": 1.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.6129,
+       "not_judged": 35,
+       "shift": 2.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.5806,
+       "not_judged": 35,
+       "shift": 2.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.5806,
+       "not_judged": 35,
+       "shift": 3.0
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.5806,
+       "not_judged": 35,
+       "shift": 3.5
+      },
+      {
+       "early_or_empty": 0.0,
+       "early_or_empty_by_language": {},
+       "judged": 31,
+       "late_or_never": 0.5161,
+       "not_judged": 35,
+       "shift": 4.0
+      }
+     ],
+     "max_early": 0.02,
+     "max_unjudged_share": 0.5,
+     "min_judged": 100
+    },
+    "candidates": {
+     "refit": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 1,
+        "early_rate": 0.0323,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 30,
+        "good_rate": 0.9677,
+        "judged": 31,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 66,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 35
+       },
+       "by_group": {
+        "pv29": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 1,
+         "early_rate": 0.0323,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 30,
+         "good_rate": 0.9677,
+         "judged": 31,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 66,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 35
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 6,
+         "good_rate": 1.0,
+         "judged": 6,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 3
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 8,
+         "good_rate": 1.0,
+         "judged": 8,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 12,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 11,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 11
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 1,
+         "early_rate": 0.125,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 7,
+         "good_rate": 0.875,
+         "judged": 8,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 0
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 1.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 7,
+         "good_rate": 1.0,
+         "judged": 7,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 5,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 5
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 1.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 10,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 9
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 1,
+        "early_rate": 0.0385,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 25,
+        "good_rate": 0.9615,
+        "judged": 26,
+        "late": 0,
+        "late_rate": 0.0,
+        "n": 62,
+        "never": 0,
+        "never_rate": 0.0,
+        "rejected": 36
+       },
+       "by_group": {
+        "pv29": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 1,
+         "early_rate": 0.0385,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 25,
+         "good_rate": 0.9615,
+         "judged": 26,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 62,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 36
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 6,
+         "good_rate": 1.0,
+         "judged": 6,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 1.0,
+         "judged": 5,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 9,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 9
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 1,
+         "early_rate": 0.1111,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 8,
+         "good_rate": 0.8889,
+         "judged": 9,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 10,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 2,
+         "good_rate": 1.0,
+         "judged": 2,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 3,
+         "good_rate": 1.0,
+         "judged": 3,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 7,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 8,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 8
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 1.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 7
+        }
+       }
+      }
+     },
+     "served": {
+      "fit": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 9,
+        "good_rate": 0.2903,
+        "judged": 31,
+        "late": 20,
+        "late_rate": 0.6452,
+        "n": 66,
+        "never": 2,
+        "never_rate": 0.0645,
+        "rejected": 35
+       },
+       "by_group": {
+        "pv29": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 9,
+         "good_rate": 0.2903,
+         "judged": 31,
+         "late": 20,
+         "late_rate": 0.6452,
+         "n": 66,
+         "never": 2,
+         "never_rate": 0.0645,
+         "rejected": 35
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.1667,
+         "judged": 6,
+         "late": 5,
+         "late_rate": 0.8333,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 3
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.125,
+         "judged": 8,
+         "late": 7,
+         "late_rate": 0.875,
+         "n": 12,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 11,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 11
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 7,
+         "good_rate": 0.875,
+         "judged": 8,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 1,
+         "never_rate": 0.125,
+         "rejected": 0
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 1,
+         "late": 1,
+         "late_rate": 1.0,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 7,
+         "late": 7,
+         "late_rate": 1.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 5,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 5
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 10,
+         "never": 1,
+         "never_rate": 1.0,
+         "rejected": 9
+        }
+       }
+      },
+      "replay": {
+       "all": {
+        "ambiguous": 0,
+        "censored": 0,
+        "early": 0,
+        "early_rate": 0.0,
+        "empty": 0,
+        "empty_rate": 0.0,
+        "good": 5,
+        "good_rate": 0.1923,
+        "judged": 26,
+        "late": 20,
+        "late_rate": 0.7692,
+        "n": 62,
+        "never": 1,
+        "never_rate": 0.0385,
+        "rejected": 36
+       },
+       "by_group": {
+        "pv29": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 5,
+         "good_rate": 0.1923,
+         "judged": 26,
+         "late": 20,
+         "late_rate": 0.7692,
+         "n": 62,
+         "never": 1,
+         "never_rate": 0.0385,
+         "rejected": 36
+        }
+       },
+       "by_language": {
+        "cs": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 6,
+         "late": 6,
+         "late_rate": 1.0,
+         "n": 8,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 2
+        },
+        "en": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 5,
+         "late": 5,
+         "late_rate": 1.0,
+         "n": 9,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "hi": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 9,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 9
+        },
+        "it": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 4,
+         "good_rate": 0.4444,
+         "judged": 9,
+         "late": 5,
+         "late_rate": 0.5556,
+         "n": 10,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "rw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 1,
+         "good_rate": 0.5,
+         "judged": 2,
+         "late": 1,
+         "late_rate": 0.5,
+         "n": 3,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 1
+        },
+        "sw": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 3,
+         "late": 3,
+         "late_rate": 1.0,
+         "n": 7,
+         "never": 0,
+         "never_rate": 0.0,
+         "rejected": 4
+        },
+        "xh": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": null,
+         "empty": 0,
+         "empty_rate": null,
+         "good": 0,
+         "good_rate": null,
+         "judged": 0,
+         "late": 0,
+         "late_rate": null,
+         "n": 8,
+         "never": 0,
+         "never_rate": null,
+         "rejected": 8
+        },
+        "yo": {
+         "ambiguous": 0,
+         "censored": 0,
+         "early": 0,
+         "early_rate": 0.0,
+         "empty": 0,
+         "empty_rate": 0.0,
+         "good": 0,
+         "good_rate": 0.0,
+         "judged": 1,
+         "late": 0,
+         "late_rate": 0.0,
+         "n": 8,
+         "never": 1,
+         "never_rate": 1.0,
+         "rejected": 7
+        }
+       }
+      }
+     }
+    },
+    "countdown": 1,
+    "rejection_audit": {
+     "fit": {
+      "pv29": {
+       "labelled": 31,
+       "labelled_share": 0.4697,
+       "n": 66,
+       "reasons": {
+        "text_never_complete": 31,
+        "unmapped_phone": 4
+       }
+      }
+     },
+     "replay": {
+      "pv29": {
+       "labelled": 26,
+       "labelled_share": 0.4194,
+       "n": 62,
+       "reasons": {
+        "text_never_complete": 28,
+        "unmapped_phone": 8
+       }
+      }
+     }
+    },
+    "schema": "upb-eos-replay-screen/1",
+    "threshold": -1.0
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  }
+ },
+ "schema": "upb-eos-repair-validate/1",
+ "status": "FAIL",
+ "threshold": -1.0,
+ "tool": "experiments/prosody/eos_repair.py",
+ "tool_sha256": "1671dd295080a509933c2e6eb2d4a0f241cb67fcbc87b9e808427823774d8c9a",
+ "valid_for": {
+  "cfg": 2.0,
+  "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+  "countdown": 1,
+  "lang_mode": "true",
+  "lang_mode_reason": null,
+  "never_a_training_parent": true,
+  "threshold": -1.0,
+  "unknown_language": null,
+  "unknown_language_reason": "not recorded in dump meta effective_config",
+  "weights": "ema"
+ },
+ "verdict": "FAIL"
+}

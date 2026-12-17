@@ -1699,6 +1699,12 @@ add("SEQ46-01", "Rule-0 preparation audit + coordinator config verification (rev
     "CONFIRMED", [NC1],
     "Retrospective impact: the section-37 DE-capability-replay hypothesis was never tested — its recorded falsification is INVALID (superseded by SUPERVISED_TRACK section 46 addendum). Matched comparisons among the arms remain valid on the effective PV-only replay, and the velocity-distillation gain is measured on PV-replay rows only. Corrected single-variable screen SEQDIST-DEREPLAY (replay-languages plus de) queued 2026-12-17. Future entries that build a mixed-language replay manifest must pass --replay-languages explicitly and the readout must verify replay_rows_by_language against the manifest intent.",
     "8e4f3475", [], [], [])
+add("SEQ46-02", "Coordinator deployment audit 2026-12-17 night (standalone/run_train.sh hashes dgx 84dcd9bf vs dgx2 b0567aea; reviews/20261217_seqz_t3sh/REPORT.md config diff)",
+    "deployment", "HIGH", "trainer",
+    "dgx2 deployed standalone/run_train.sh hard-coded the replay manifest to r9pool7s, ignoring UPB_REPLAY_MANIFEST (repo and dgx honour the env var; experiments/nc1/run.sh identical on both workers). Entries queued on dgx2 with a custom replay manifest silently trained on r9pool7s instead.",
+    "CONFIRMED", [NC1],
+    "Fixed 2026-12-17 by symmetric deployment of the repo run_train.sh (84dcd9bf) to dgx2 at an idle boundary, hash-verified; no process was active from the tree. Retrospective scope: SEQDIST-S23 ran the r9pool7s replay rather than the section-45 seqrep recipe (vs-parent replication stands, exact-recipe claim withdrawn); SEQZ1 combined r9pool7s with anchor_z 0.5, so its anchor_z attribution is INCONCLUSIVE though its section-37 pass as-run stands. Arms intending the default replay are unaffected. Clean attribution/replication arms queued (section 47). Deployment verification must include standalone/run_train.sh hashes, not only upbn sources.",
+    "8e4f3475", [], [], [])
 
 
 def _tool():

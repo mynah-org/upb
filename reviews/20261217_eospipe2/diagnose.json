@@ -1,0 +1,717 @@
+{
+ "adapter_source": "imported:eos_fit_adapter",
+ "countdown": 1,
+ "gates": {
+  "gates": {
+   "caps_pathology_definition": "never_rate > 0.01 (caps_equivalent never+late reported, not a kind gate)",
+   "max_never_rate": 0.01,
+   "max_premature_rate": 0.02,
+   "min_judged": 20,
+   "min_labelled_share": 0.35,
+   "premature_definition": "early+empty (disjoint classes in eos_replay.classify)",
+   "scope": "per regime, fit+replay splits only (confirm never read offline); per-language rows reported, not gated"
+  },
+  "healthy": false,
+  "pathology_kind": "caps",
+  "recommendation": "PROCEED-TO-REPAIR",
+  "regimes": {
+   "de11": {
+    "caps_equivalent_rate": 0.5,
+    "early_rate": 0.0,
+    "empty_rate": 0.0,
+    "floor_failed": false,
+    "good_rate": 0.5,
+    "healthy": false,
+    "judged": 60,
+    "labelled_share": 0.8219,
+    "late_rate": 0.4,
+    "never_rate": 0.1,
+    "pathology_kind": "caps",
+    "premature_count": 0,
+    "premature_rate": 0.0,
+    "reasons": [
+     "never_rate 0.1 > 0.01"
+    ]
+   },
+   "pv11": {
+    "caps_equivalent_rate": 0.7727,
+    "early_rate": 0.0,
+    "empty_rate": 0.0,
+    "floor_failed": false,
+    "good_rate": 0.2273,
+    "healthy": false,
+    "judged": 44,
+    "labelled_share": 0.3438,
+    "late_rate": 0.7273,
+    "never_rate": 0.0455,
+    "pathology_kind": "caps",
+    "premature_count": 0,
+    "premature_rate": 0.0,
+    "reasons": [
+     "labelled_share 0.3438 < floor 0.35",
+     "never_rate 0.0455 > 0.01"
+    ]
+   },
+   "pv29": {
+    "caps_equivalent_rate": 0.7544,
+    "early_rate": 0.0,
+    "empty_rate": 0.0,
+    "floor_failed": false,
+    "good_rate": 0.2456,
+    "healthy": false,
+    "judged": 57,
+    "labelled_share": 0.4453,
+    "late_rate": 0.7018,
+    "never_rate": 0.0526,
+    "pathology_kind": "caps",
+    "premature_count": 0,
+    "premature_rate": 0.0,
+    "reasons": [
+     "never_rate 0.0526 > 0.01"
+    ]
+   }
+  },
+  "verdict": "EOS_PATHOLOGY"
+ },
+ "head_original": {
+  "bias": -0.2941948473453522,
+  "dim": 1024,
+  "kind": "head_file",
+  "path": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/head_orig.pt",
+  "sha256": "453c1e28dac55d3f581b428feeb51de638eb9afe7953586fbb1adff648f2f1f5"
+ },
+ "integrity_failures_first": [],
+ "items": "/home/gabriele/upb-runtime/staging-eospipe/items.jsonl",
+ "items_filter": {
+  "crossing_texts": [
+   "jˈuːzd ɪn pˈʌblɪk tɹˈænspoːɹt ænd ˈʌðɚ fəsˈɪlᵻɾiz",
+   "osäkä ŋi˥ ɔd͡ʒɔ˥ i˩se˥ɡũ"
+  ],
+  "dropped_crossing_ids": [
+   "upb_true_cfg2|en__14249497764630188382|11",
+   "upb_true_cfg2|en__13179669024205681009|11",
+   "upb_true_cfg2|yo__9385846347160680669|11",
+   "upb_true_cfg2|yo__17203988339870072124|11",
+   "upb_true_cfg2|en__14249497764630188382|29",
+   "upb_true_cfg2|en__13179669024205681009|29",
+   "upb_true_cfg2|yo__9385846347160680669|29",
+   "upb_true_cfg2|yo__17203988339870072124|29"
+  ],
+  "dropped_invalid_split": {},
+  "dropped_invalid_split_ids": [],
+  "dropped_row_ids": [
+   "upb_true_cfg2|en__14249497764630188382|11",
+   "upb_true_cfg2|en__13179669024205681009|11",
+   "upb_true_cfg2|yo__9385846347160680669|11",
+   "upb_true_cfg2|yo__17203988339870072124|11",
+   "upb_true_cfg2|en__14249497764630188382|29",
+   "upb_true_cfg2|en__13179669024205681009|29",
+   "upb_true_cfg2|yo__9385846347160680669|29",
+   "upb_true_cfg2|yo__17203988339870072124|29"
+  ],
+  "n_after": 496,
+  "n_before": 504,
+  "n_index_rows_after_filter": 496,
+  "n_index_rows_dropped_with_items": 8
+ },
+ "items_sha256": "a7332c29685cfe2050c1f8184c220012df518cbe409c6e004fe7eb95786bc385",
+ "next_sources": {
+  "derive_eos_ckpt.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/derive_eos_ckpt.py",
+   "sha256": "e1c16616280b04a50b598932127bfcf708e457039af43b0fee30f49b69044f6a"
+  },
+  "eos_fit_adapter.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_fit_adapter.py",
+   "sha256": "54b8775af1a9f25d8a414107e225f23f8385cf26929e5514c87751419b26bc4f"
+  },
+  "eos_replay.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_replay.py",
+   "sha256": "09db6837e94d2d2cec95a9599c51284845cfe7aa7399e26ff20ad68cb70f5b34"
+  }
+ },
+ "phase_costs_s": {
+  "diagnose_s": 0.166
+ },
+ "pooled": {
+  "note": "repeat seeds of one panel share (language, filename); unique counts are the honest pooled denominators, raw counts are reported for provenance",
+  "raw": {
+   "ambiguous": 0,
+   "censored": 0,
+   "early": 0,
+   "early_rate": 0.0,
+   "empty": 0,
+   "empty_rate": 0.0,
+   "good": 54,
+   "good_rate": 0.3354,
+   "judged": 161,
+   "late": 96,
+   "late_rate": 0.5963,
+   "n": 329,
+   "n_items": 329,
+   "never": 11,
+   "never_rate": 0.0683,
+   "rejected": 168
+  },
+  "unique_by_filename": {
+   "ambiguous": 0,
+   "censored": 0,
+   "early": 0,
+   "early_rate": 0.0,
+   "empty": 0,
+   "empty_rate": 0.0,
+   "good": 40,
+   "good_rate": 0.3846,
+   "judged": 104,
+   "late": 56,
+   "late_rate": 0.5385,
+   "n": 201,
+   "n_deduped_repeat_seeds": 128,
+   "n_items": 201,
+   "never": 8,
+   "never_rate": 0.0769,
+   "rejected": 97
+  }
+ },
+ "recommendation": "PROCEED-TO-REPAIR",
+ "regimes": {
+  "de11": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/de11",
+   "index_sha256": "f16e8fd9e71912de63eb5a92461cf127bcc103ae3b6f447d5b9432e536ff8416",
+   "labelled_share_by_language": {
+    "de": {
+     "labelled": 60,
+     "labelled_share": 0.8219,
+     "n": 73
+    }
+   },
+   "meta_sha256": "57c9a7f921dd334635c88a3c6a6306c2e76c021c221896eb3d6524eb3aa8f89c",
+   "n_confirm_excluded": 27,
+   "n_evaluated_fit_replay": 73,
+   "n_joined": 100,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 0,
+   "n_rows": 100,
+   "prove_failures_first": [],
+   "prove_max_abs_diff": 2.6301861311139874e-06,
+   "prove_status": "PROVEN",
+   "table": {
+    "all": {
+     "ambiguous": 0,
+     "censored": 0,
+     "early": 0,
+     "early_rate": 0.0,
+     "empty": 0,
+     "empty_rate": 0.0,
+     "good": 30,
+     "good_rate": 0.5,
+     "judged": 60,
+     "late": 24,
+     "late_rate": 0.4,
+     "n": 73,
+     "never": 6,
+     "never_rate": 0.1,
+     "rejected": 13
+    },
+    "by_language": {
+     "de": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 30,
+      "good_rate": 0.5,
+      "judged": 60,
+      "late": 24,
+      "late_rate": 0.4,
+      "n": 73,
+      "never": 6,
+      "never_rate": 0.1,
+      "rejected": 13
+     }
+    }
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  },
+  "pv11": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/pv11",
+   "index_sha256": "3f44204bf28101eeb7af079d4aa2c0261f6822d10413671ecc633a433ae0be8a",
+   "labelled_share_by_language": {
+    "cs": {
+     "labelled": 9,
+     "labelled_share": 0.5294,
+     "n": 17
+    },
+    "en": {
+     "labelled": 9,
+     "labelled_share": 0.4286,
+     "n": 21
+    },
+    "hi": {
+     "labelled": 0,
+     "labelled_share": 0.0,
+     "n": 20
+    },
+    "it": {
+     "labelled": 15,
+     "labelled_share": 0.8333,
+     "n": 18
+    },
+    "rw": {
+     "labelled": 3,
+     "labelled_share": 0.5,
+     "n": 6
+    },
+    "sw": {
+     "labelled": 6,
+     "labelled_share": 0.4,
+     "n": 15
+    },
+    "xh": {
+     "labelled": 0,
+     "labelled_share": 0.0,
+     "n": 13
+    },
+    "yo": {
+     "labelled": 2,
+     "labelled_share": 0.1111,
+     "n": 18
+    }
+   },
+   "meta_sha256": "764a9780c55fc56322308294690e9a35f9707b66ef676d93137df745202b9a3e",
+   "n_confirm_excluded": 70,
+   "n_evaluated_fit_replay": 128,
+   "n_joined": 198,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 4,
+   "n_rows": 202,
+   "prove_failures_first": [],
+   "prove_max_abs_diff": 2.468116704790191e-06,
+   "prove_status": "PROVEN",
+   "table": {
+    "all": {
+     "ambiguous": 0,
+     "censored": 0,
+     "early": 0,
+     "early_rate": 0.0,
+     "empty": 0,
+     "empty_rate": 0.0,
+     "good": 10,
+     "good_rate": 0.2273,
+     "judged": 44,
+     "late": 32,
+     "late_rate": 0.7273,
+     "n": 128,
+     "never": 2,
+     "never_rate": 0.0455,
+     "rejected": 84
+    },
+    "by_language": {
+     "cs": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.1111,
+      "judged": 9,
+      "late": 8,
+      "late_rate": 0.8889,
+      "n": 17,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 8
+     },
+     "en": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 0,
+      "good_rate": 0.0,
+      "judged": 9,
+      "late": 8,
+      "late_rate": 0.8889,
+      "n": 21,
+      "never": 1,
+      "never_rate": 0.1111,
+      "rejected": 12
+     },
+     "hi": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": null,
+      "empty": 0,
+      "empty_rate": null,
+      "good": 0,
+      "good_rate": null,
+      "judged": 0,
+      "late": 0,
+      "late_rate": null,
+      "n": 20,
+      "never": 0,
+      "never_rate": null,
+      "rejected": 20
+     },
+     "it": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 7,
+      "good_rate": 0.4667,
+      "judged": 15,
+      "late": 8,
+      "late_rate": 0.5333,
+      "n": 18,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 3
+     },
+     "rw": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.3333,
+      "judged": 3,
+      "late": 2,
+      "late_rate": 0.6667,
+      "n": 6,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 3
+     },
+     "sw": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.1667,
+      "judged": 6,
+      "late": 5,
+      "late_rate": 0.8333,
+      "n": 15,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 9
+     },
+     "xh": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": null,
+      "empty": 0,
+      "empty_rate": null,
+      "good": 0,
+      "good_rate": null,
+      "judged": 0,
+      "late": 0,
+      "late_rate": null,
+      "n": 13,
+      "never": 0,
+      "never_rate": null,
+      "rejected": 13
+     },
+     "yo": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 0,
+      "good_rate": 0.0,
+      "judged": 2,
+      "late": 1,
+      "late_rate": 0.5,
+      "n": 18,
+      "never": 1,
+      "never_rate": 0.5,
+      "rejected": 16
+     }
+    }
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  },
+  "pv29": {
+   "dump_dir": "/home/gabriele/upb-runtime/exp/nc1/EOSDUMP-SEQDIST/pv29",
+   "index_sha256": "4ef8916bcf96d01b18c428926031dc8d9b84e28b48249fd1e1a9557dbdb935a3",
+   "labelled_share_by_language": {
+    "cs": {
+     "labelled": 12,
+     "labelled_share": 0.7059,
+     "n": 17
+    },
+    "en": {
+     "labelled": 13,
+     "labelled_share": 0.619,
+     "n": 21
+    },
+    "hi": {
+     "labelled": 0,
+     "labelled_share": 0.0,
+     "n": 20
+    },
+    "it": {
+     "labelled": 17,
+     "labelled_share": 0.9444,
+     "n": 18
+    },
+    "rw": {
+     "labelled": 3,
+     "labelled_share": 0.5,
+     "n": 6
+    },
+    "sw": {
+     "labelled": 10,
+     "labelled_share": 0.6667,
+     "n": 15
+    },
+    "xh": {
+     "labelled": 0,
+     "labelled_share": 0.0,
+     "n": 13
+    },
+    "yo": {
+     "labelled": 2,
+     "labelled_share": 0.1111,
+     "n": 18
+    }
+   },
+   "meta_sha256": "9254a9b74a17b67a84a3ebbf06039f9bf1bf40dd270a322d8e69d39e59db7469",
+   "n_confirm_excluded": 70,
+   "n_evaluated_fit_replay": 128,
+   "n_joined": 198,
+   "n_missing_label": 0,
+   "n_missing_label_explained_crossing": 4,
+   "n_rows": 202,
+   "prove_failures_first": [],
+   "prove_max_abs_diff": 2.253562193743619e-06,
+   "prove_status": "PROVEN",
+   "table": {
+    "all": {
+     "ambiguous": 0,
+     "censored": 0,
+     "early": 0,
+     "early_rate": 0.0,
+     "empty": 0,
+     "empty_rate": 0.0,
+     "good": 14,
+     "good_rate": 0.2456,
+     "judged": 57,
+     "late": 40,
+     "late_rate": 0.7018,
+     "n": 128,
+     "never": 3,
+     "never_rate": 0.0526,
+     "rejected": 71
+    },
+    "by_language": {
+     "cs": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.0833,
+      "judged": 12,
+      "late": 11,
+      "late_rate": 0.9167,
+      "n": 17,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 5
+     },
+     "en": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.0769,
+      "judged": 13,
+      "late": 12,
+      "late_rate": 0.9231,
+      "n": 21,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 8
+     },
+     "hi": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": null,
+      "empty": 0,
+      "empty_rate": null,
+      "good": 0,
+      "good_rate": null,
+      "judged": 0,
+      "late": 0,
+      "late_rate": null,
+      "n": 20,
+      "never": 0,
+      "never_rate": null,
+      "rejected": 20
+     },
+     "it": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 11,
+      "good_rate": 0.6471,
+      "judged": 17,
+      "late": 5,
+      "late_rate": 0.2941,
+      "n": 18,
+      "never": 1,
+      "never_rate": 0.0588,
+      "rejected": 1
+     },
+     "rw": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 1,
+      "good_rate": 0.3333,
+      "judged": 3,
+      "late": 2,
+      "late_rate": 0.6667,
+      "n": 6,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 3
+     },
+     "sw": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 0,
+      "good_rate": 0.0,
+      "judged": 10,
+      "late": 10,
+      "late_rate": 1.0,
+      "n": 15,
+      "never": 0,
+      "never_rate": 0.0,
+      "rejected": 5
+     },
+     "xh": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": null,
+      "empty": 0,
+      "empty_rate": null,
+      "good": 0,
+      "good_rate": null,
+      "judged": 0,
+      "late": 0,
+      "late_rate": null,
+      "n": 13,
+      "never": 0,
+      "never_rate": null,
+      "rejected": 13
+     },
+     "yo": {
+      "ambiguous": 0,
+      "censored": 0,
+      "early": 0,
+      "early_rate": 0.0,
+      "empty": 0,
+      "empty_rate": 0.0,
+      "good": 0,
+      "good_rate": 0.0,
+      "judged": 2,
+      "late": 0,
+      "late_rate": 0.0,
+      "n": 18,
+      "never": 2,
+      "never_rate": 1.0,
+      "rejected": 16
+     }
+    }
+   },
+   "valid_for": {
+    "cfg": 2.0,
+    "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+    "countdown": 1,
+    "lang_mode": "true",
+    "lang_mode_reason": null,
+    "never_a_training_parent": true,
+    "threshold": -1.0,
+    "unknown_language": null,
+    "unknown_language_reason": "not recorded in dump meta effective_config",
+    "weights": "ema"
+   }
+  }
+ },
+ "schema": "upb-eos-repair-diagnose/1",
+ "status": "COMPLETE",
+ "threshold": -1.0,
+ "tool": "experiments/prosody/eos_repair.py",
+ "tool_sha256": "1671dd295080a509933c2e6eb2d4a0f241cb67fcbc87b9e808427823774d8c9a",
+ "valid_for": {
+  "cfg": 2.0,
+  "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+  "countdown": 1,
+  "lang_mode": "true",
+  "lang_mode_reason": null,
+  "never_a_training_parent": true,
+  "threshold": -1.0,
+  "unknown_language": null,
+  "unknown_language_reason": "not recorded in dump meta effective_config",
+  "weights": "ema"
+ },
+ "verdict": "EOS_PATHOLOGY"
+}

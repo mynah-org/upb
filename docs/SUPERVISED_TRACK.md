@@ -2205,3 +2205,24 @@ exact SEQDIST λ=1 recipe + `--replay-languages en,it,hi,xh,yo,sw,cs,de`
 (single-variable correction; DE rows then enter replay AND velocity
 anchoring). Gates as §37. This supersedes Rule-0 as the next screen
 under every NULL/Z branch.
+
+## 47. Asymmetric run_train.sh on dgx2 + clean attribution arms (2026-12-17 night)
+
+MEASURED: dgx2's deployed `standalone/run_train.sh` (b0567aea…) hard-coded
+the replay manifest to r9pool7s, ignoring `UPB_REPLAY_MANIFEST`
+(repo/dgx 84dcd9bf… honours it; identical `run.sh` everywhere). Fixed
+2026-12-17 by symmetric deployment (dgx2 idle, hash-verified); ledger
+finding SEQ46-02. Retrospective scope: trainings whose entries intended
+the default r9pool7s replay are unaffected; intent-deviating arms are
+SEQDIST-S23 (ran r9pool7s, not the §45 seqrep recipe) and SEQZ1 (r9pool7s
++ anchor_z 0.5 — passes §37 clauses as run but anchor_z attribution
+INCONCLUSIVE, `reviews/20261217_seqz_t3sh/REPORT.md`).
+
+Clean arms queued (exact SEQDIST λ=1 seqrep recipe unless stated; DE
+excluded from replay_languages to match the λ1 effective config):
+- **SEQZ2 (dgx2)**: + `--anchor-z-weight 0.5` only ⇒ isolates anchor_z vs λ1.
+- **SEQDIST-S23-clean (dgx2, behind SEQZ2)**: λ=1 seed 23 exact recipe ⇒
+  s23 replication of the vs-parent residual AND the matched-control basis.
+- **SEQREP-S23-clean (dgx, after SEQQDEREPLAY)**: no-velocity matched
+  control at s23 ⇒ verifies the distillation gain across seeds (Neon #9
+  Q5.3). Gates as §37 throughout.

@@ -1,0 +1,66 @@
+{
+ "diagnose_verdict": "EOS_PATHOLOGY",
+ "effective_weights": "ema",
+ "exit_code": 4,
+ "next_sources": {
+  "derive_eos_ckpt.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/derive_eos_ckpt.py",
+   "sha256": "e1c16616280b04a50b598932127bfcf708e457039af43b0fee30f49b69044f6a"
+  },
+  "eos_fit_adapter.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_fit_adapter.py",
+   "sha256": "54b8775af1a9f25d8a414107e225f23f8385cf26929e5514c87751419b26bc4f"
+  },
+  "eos_replay.py": {
+   "path": "/home/gabriele/upb/experiments/r9/next/eos_replay.py",
+   "sha256": "09db6837e94d2d2cec95a9599c51284845cfe7aa7399e26ff20ad68cb70f5b34"
+  }
+ },
+ "phase_costs_s": {
+  "total_s": 12.47
+ },
+ "regime_pathological": {
+  "de11": true,
+  "pv11": true,
+  "pv29": true
+ },
+ "regime_premature_pathological": {
+  "de11": false,
+  "pv11": false,
+  "pv29": false
+ },
+ "schema": "upb-eos-repair-pipeline/1",
+ "stages": {
+  "diagnose": {
+   "exit_code": 3,
+   "receipt": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/diagnose.json",
+   "verdict": "EOS_PATHOLOGY"
+  },
+  "fit": {
+   "exit_code": 0,
+   "receipt": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/fit/fit_receipt.json",
+   "status": "COMPLETE"
+  },
+  "head": {
+   "checkpoint": "/home/gabriele/upb-runtime/exp/nc1/SEQDIST-S11/train/checkpoint_000500.pt",
+   "checkpoint_sha256": "58af13ac77c85a1aeaaa79e99cb7876b938fafe83d0d5ecffa9be468f48f9846",
+   "dim": 1024,
+   "head": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/head_orig.pt",
+   "head_sha256": "453c1e28dac55d3f581b428feeb51de638eb9afe7953586fbb1adff648f2f1f5",
+   "status": "COMPLETE",
+   "weights": "ema"
+  },
+  "label": {
+   "items": "/home/gabriele/upb-runtime/staging-eospipe/items.jsonl",
+   "status": "SKIPPED_ITEMS_GIVEN"
+  },
+  "validate": {
+   "exit_code": 4,
+   "receipt": "/home/gabriele/upb-runtime/staging-eospipe/pipeline/validate.json",
+   "verdict": "FAIL"
+  }
+ },
+ "status": "FAILED",
+ "tool": "experiments/prosody/eos_repair.py",
+ "tool_sha256": "1671dd295080a509933c2e6eb2d4a0f241cb67fcbc87b9e808427823774d8c9a"
+}
