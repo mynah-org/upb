@@ -2009,6 +2009,22 @@ at equal draws). Complementary pair (s11 screens, B3 recipe otherwise):
 Decision matrix per Neon #5 Q3 (caps/PER patterns → seconds-confound vs
 fragment-structure vs intrinsic-cost). Evals: FR500 full, FR-frag, PV500.
 
+## 39. PT-ACQ: Portuguese R1 acquisition (PREREGISTERED 2026-12-17 per Neon #5 Q5; stage ANCHOR28)
+
+PT is the next informative language: valid floor (0.223-0.229), W2
+zero-shot 0.367 (caps 3/100), nasal vowels shared with FR (caps-content
+cross-check), Romance stops/rhotics shared with ES. Donor: custom build
+(build_dose eligibility yields 0 training readers on the recipe_eu pt
+pool): 196 rows / 28 speakers / 0.81 h, eval readers excluded per
+pt_dose REPORT, receipted (CC0 recorded). Recipe B3-like (share 0.25,
+500 steps, saves 100/250/500), seeds 11+23 on dgx2, FS0-analog control
+s11. Evals: PT@100/250/500, PV500@500. Gates: PT PER within 0.05 of
+floor AND paired vs zero-shot/FS0 CI<0; retention §31 bounds; caps
+reported with late-stop (speech_bounds). Promotion blocked until nasal
+contrast cell calibrated (CPU, follow-up) — PER alone never promotes.
+Anchor-transfer Stage-1 (FR_R1/DE_R1/W2 → PT dense checkpoints) runs
+only if Stage-0 direct FR-vs-DE paired screen supports it.
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
