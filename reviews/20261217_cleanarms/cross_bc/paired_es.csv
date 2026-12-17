@@ -1,0 +1,2 @@
+pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
+ES_SEQDIST23C_vs_SEQREP23R,100,100,100,100,1.0,1.0,0.09149824803840508,0.08677966175488468,0.004718586283520401,-0.0009850656977842347,0.010927093281412734,37,43,20,0,0,0,0

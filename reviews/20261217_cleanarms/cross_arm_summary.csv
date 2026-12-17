@@ -1,0 +1,6 @@
+contrast,delta_mean_ownboot,ci95_lo_ownboot,ci95_hi_ownboot,units_worse,units_tied,units_better,caps_candidate,caps_baseline,note
+s11_lambda1_vs_parent,0.01437278859114482,0.0051300500849026905,0.02338553841343121,60,9,31,8,3,"own bootstrap (20000, seed 20261217); STIT in paired_stit_*.json"
+s23_lambda1_clean_B_vs_parent,0.011526961426768954,0.0034470198305214615,0.01917740507213376,62,7,31,5,3,"own bootstrap (20000, seed 20261217); STIT in paired_stit_*.json"
+s23_control_C_vs_parent,0.029921327443374075,0.019105126904831002,0.04068703110893921,75,8,17,4,3,"own bootstrap (20000, seed 20261217); STIT in paired_stit_*.json"
+s23_gain_B_minus_C,-0.018394366016605122,-0.02656626230979792,-0.010297775728809128,22,10,68,5,4,"own bootstrap (20000, seed 20261217); STIT in paired_stit_*.json"
+s11_gain_lambda1_vs_SEQREP_from_seqdist_report,-0.0226,-0.0335,-0.0122,,,,8,7,STIT values quoted from reviews/20261217_seqdist/REPORT.md sec.1 (SEQDIST vs SEQREP); not recomputed here
