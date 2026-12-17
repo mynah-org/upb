@@ -2152,3 +2152,9 @@ FAIL. Next per DESIGN §2 rank-1: **SEQDISTNULL** (exact SEQDIST recipe +
 anchor_vel exactly 0.0, null fraction ≈0.5 active). Gates as §37. Rank-2
 (d1) final-z anchor arm waits for the zero-GPU `anchor_z` calibration from
 SEQDIST telemetry (target w_z·anchor_z ≈0.01–0.02×flow).
+**SEQDISTZ (dgx2, queued behind EOSPIPE dumps)**: exact SEQDIST recipe +
+`--anchor-z-weight 0.5` (calibration: SEQDIST late-median anchor_z 0.0081,
+flow 0.301 ⇒ w_z=0.5 ⇒ ≈0.013×flow, inside the DESIGN §2 band; flag exists
+in r8 CLI, default 0). Gates as §37. EOSPIPE: official-tool CPU pipeline on
+SEQDIST-S11 dumps (diagnose→label→fit→validate; export only on validate
+PASS) — tool remains Experimental.
