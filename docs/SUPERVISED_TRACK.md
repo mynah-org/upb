@@ -1941,6 +1941,28 @@ paired vs DEACQ-S11@500 with CI; PV500 macro/caps as §31. Falsifier:
 DE retention Δ>+0.03 CI>0 at ES@500 ⇒ second acquisition erases the
 first (cumulative building fails at this recipe/dose).
 
+## 35. T3-FRAG: fragment/self-split FR donor (PREREGISTERED 2026-12-17 night-2; stage ANCHOR28; Neon #4 Q3 contract)
+
+Pre-check (inference-only, this night): B3@500 on the 98-item FR-frag
+panel (3–6 s suffixes, self_split prompts, trough cuts from data_N
+words[]): PER 0.154 caps 8/98 vs W2 0.353 caps 1/98; full-panel B3@500
+PER 0.105 caps ~1/100. Fragment conditioning alone reproduces a PV-like
+cap elevation for B3 but not the full PV500 phenomenon (parent-language
+fragments, caps 10/13) — partial contributor.
+
+Arm: B3 recipe identical except donor = FRAG manifest built from FR R3
+source recordings: suffix target 3–6 s by words[] times, cut gap ≥0.10 s,
+cut at speech_bounds trough, prompt = preceding words same recording
+(self_split, G1-matched bundle; length+prompt confounded by design —
+Neon T3-self_split arm). Seeds 11 (dgx) + 23 (dgx2), 500 steps saves
+100/250/500. Evals: FR500 full @500, FR-frag @500, PV500 @500.
+Falsifiers (Neon #4 Q3): falsified-as-driver if T3 shows no increase in
+FR500 late-stop/p90-trail over B3 (Δ≤+2pp, Δp90≤+0.5 s) at matched PER;
+falsified-as-required if T3 retains B3 FR500 internal-pause scale
+(median max-gap ≥0.85× B3). PER-material degradation ⇒ INCONCLUSIVE.
+Donor receipt: derived-pool receipt with source hashes, slice rule,
+abstain counts (reproducibility contract; R3 untouched).
+
 - **Rejected first arms (recorded):** (b) terminal-margin hinge (blunt,
   can raise global bias → premature crossings/tail deletions); (c) EOS-bias
   fine-tune (symptomatic; S1/S2 falsified head locus); (d) duration/stretch
