@@ -19,7 +19,10 @@ was produced by them. This module holds the corrections verified on 2026-12-10
    An optional frame selection restricts the margin to the frames where the two texts change the conditioning
    most (top fraction of ||z_true - z_twin|| per row, detached).
 4. Function-space anchor. `anchor_terms` keeps the student's conditioning vector and EOS logit on selected rows
-   close to those of a frozen copy of the parent under identical inputs and dropout draws.
+   close to those of a frozen copy of the parent under identical inputs and dropout draws. `anchor_vel_term`
+   (r8) additionally matches the instantaneous flow velocity itself on the selected rows: the parent velocity
+   at the same interpolant point is a zero-variance distillation target (exact at the fork), unlike the
+   ground-truth flow-matching target, and it constrains the flow net that `anchor_terms` cannot see.
 5. `grad_report` gives the gradient norm per parameter group and the clipping decision, for telemetry.
 """
 from __future__ import annotations
@@ -103,7 +106,8 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
                  force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
-    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}.
+    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w} plus the
+    optional r8 keys "vel_weight" (default 0) and "vel_null_prob" (default 0, see below).
     `voice_dropout_rows` (B,) gives each row its own voice-dropout probability (donor rows against replay rows); it
     consumes the same random draw as the scalar whenever the scalar would draw, and one draw when only the per-row
     probabilities are non-zero.
@@ -111,10 +115,19 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     The anchor (docs/SUPERVISED_TRACK.md section 28, ANCHOR-EOS) runs the frozen parent on the SAME inputs and the
     SAME dropout draws (the teacher pass restores both RNG snapshots, so it never shifts the student's stream) and
     adds z_weight * anchor_z + eos_weight * anchor_eos on the selected rows only; either weight may be 0 (EOS-only
-    anchoring leaves the z term computed but unweighted). LIMIT: there is no separate unconditional/CFG pass in this
-    trainer -- `force_null` exists here but no training caller uses it, and the serving-time guided combination
-    (cfg in experiments/nc1/run.sh generation) is NOT anchored; only the single conditioned pass, with its per-row
-    random text/voice dropouts shared with the teacher, is matched. With the anchor active the metrics carry
+    anchoring leaves the z term computed but unweighted). With vel_weight > 0 the frozen parent's instantaneous
+    velocity is matched too (`anchor_vel_term`, same interpolant point for student and teacher, per-dimension
+    units like the native flow term; the velocity noise/time and the null-row draw come from a domain-separated
+    local Generator seeded by one draw from the restored-RNG block, so the student's stream and the native
+    flow/EOS terms are bit-identical to the vel_weight = 0 path and the velocity draws alias no later stream
+    segment). With vel_null_prob > 0 a random subset of the anchor rows additionally gets a sliced
+    student/teacher pass (only the drawn rows) with keep_text forced off, anchoring the unconditional velocity
+    branch that cfg serving combines (`anchor_vel_null`, scaled by the drawn fraction n_null/n_anchor so its
+    expected weight is vel_null_prob * vel_weight at any replay row count); text embeddings are reused from the
+    conditioned pass, which is exact because `assemble` writes no text token for a dropped row. LIMIT: the
+    z/EOS anchors and the guided combination itself are still not anchored -- only the conditioned pass (per-row
+    random text/voice dropouts shared with the teacher) and, when vel_null_prob > 0, the unconditional velocity
+    on the drawn subset are matched. With the anchor active the metrics carry
     `anchor_eos_ratio` = anchor_eos / (eos_weight * eos), the section-28 lambda-calibration audit ratio (0 when the
     denominator is 0); with no anchor the returned dict and total are exactly as before."""
     from functools import partial
@@ -153,6 +166,14 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
            "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
            "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}
     if anchor is not None and bool(anchor["rows"].any()):
+        vel_weight = float(anchor.get("vel_weight", 0.0))       # r8: absent in pre-r8 anchor dicts, where it was off
+        vel_null_prob = float(anchor.get("vel_null_prob", 0.0))
+        if not math.isfinite(vel_weight) or vel_weight < 0:
+            raise ValueError(f"anchor vel_weight must be finite and >= 0, got {vel_weight}")
+        if not 0.0 <= vel_null_prob <= 1.0:
+            raise ValueError(f"anchor vel_null_prob must be in [0, 1], got {vel_null_prob}")
+        if vel_null_prob > 0 and vel_weight == 0:
+            raise ValueError("anchor vel_null_prob needs vel_weight > 0 (it only adds an unconditional pass to the velocity anchor)")
         after = rng_snapshot(normalized.device)
         with torch.no_grad():
             rng_restore(enc_rng)                               # the frozen encoder sees the same dropout draws
@@ -161,15 +182,88 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
             tx, tprefix = assemble(anchor["model"].flow_lm, history, t_emb, lens, voice, vframes, keep_text, keep_voice)
             tz = _backbone_z(anchor["model"].flow_lm, tx, tprefix, T)
             t_logits = anchor["model"].flow_lm.out_eos(tz).squeeze(-1)
-        rng_restore(after)
+        vel_noise = vel_t = vel_null_noise = vel_null_t = vel_null_rows = None
+        rows_cpu = anchor["rows"].detach().cpu()
+        if vel_weight > 0:
+            # Domain-separated local generator (Neon #8): one int64 seed is drawn from the restored stream and
+            # rewound, then every velocity draw comes from a private Generator seeded by it. The student's
+            # stream (CPU and CUDA: rng_snapshot always saves both) is bit-identical after the block, and the
+            # velocity draws alias no segment of any later global-stream consumer (they come from the local
+            # generator, not from re-reading the rewound segment). The seed advances every step because the
+            # native draws between steps advance the stream the seed is drawn from.
+            rng_restore(after)
+            seed = int(torch.randint(0, 2**62, (1,), dtype=torch.int64).item()) ^ 0x5EED5EED
+            gen = torch.Generator(device=normalized.device).manual_seed(seed & ((1 << 63) - 1))
+            sel = mask & anchor["rows"].to(mask.device)[:, None]
+            vel_noise = torch.randn_like(normalized[sel].float(), generator=gen)
+            vel_t = torch.rand((int(sel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
+            if vel_null_prob > 0:
+                draw = torch.rand(rows_cpu.shape[0], device=normalized.device, generator=gen)
+                vel_null_rows = rows_cpu & (draw.cpu() < vel_null_prob)
+                nsel = mask & vel_null_rows.to(mask.device)[:, None]
+                vel_null_noise = torch.randn_like(normalized[nsel].float(), generator=gen)
+                vel_null_t = torch.rand((int(nsel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
+            rng_restore(after)
+        else:
+            rng_restore(after)                                 # as before r8: the teacher pass never shifts the stream
         a_z, a_eos = anchor_terms(z, tz, eos_logits, t_logits, mask, anchor["rows"].to(mask.device))
-        total = total + anchor["eos_weight"] * a_eos
-        if anchor["z_weight"] > 0:                              # never attach 0.0 * a_z to the graph (section-28 EOS-only mode)
+        if anchor.get("eos_weight", 0.0) > 0:                   # never attach 0.0 * a_eos to the graph (as for a_z below)
+            total = total + anchor["eos_weight"] * a_eos
+        if anchor.get("z_weight", 0.0) > 0:                     # never attach 0.0 * a_z to the graph (section-28 EOS-only mode)
             total = total + anchor["z_weight"] * a_z
         denom = eos_weight * float(eos_loss.detach())          # section 28: ratios of the anchor EOS term to the weighted native EOS BCE
         out.update({"anchor_z": float(a_z.detach()), "anchor_eos": float(a_eos.detach()),
                     "anchor_eos_ratio": float(a_eos.detach()) / denom if denom > 0 else 0.0,
-                    "anchor_eos_weighted_ratio": anchor["eos_weight"] * float(a_eos.detach()) / denom if denom > 0 else 0.0})
+                    "anchor_eos_weighted_ratio": anchor.get("eos_weight", 0.0) * float(a_eos.detach()) / denom if denom > 0 else 0.0})
+        if vel_weight > 0:
+            a_vel, vel_rel = anchor_vel_term(model, anchor["model"], z, tz, normalized, mask,
+                                             anchor["rows"].to(mask.device), noise=vel_noise, t=vel_t)
+            total = total + vel_weight * a_vel
+            fdenom = float(flow_loss.detach())                 # ratios of the velocity anchor to the native flow term
+            v = float(a_vel.detach())
+            out.update({"anchor_vel": v,
+                        "anchor_vel_ratio": v / fdenom if fdenom > 0 else 0.0,
+                        "anchor_vel_weighted_ratio": vel_weight * v / fdenom if fdenom > 0 else 0.0,
+                        "anchor_vel_rel": float(vel_rel.detach()) if vel_rel is not None else None})
+            if vel_null_prob > 0:
+                # Sliced null pass (Neon #8): only the drawn rows go through assemble/backbone, so compute and
+                # retained activations scale with n_null, not B. The contribution is scaled by the drawn
+                # fraction n_null/n_anchor, so its expected weight is vel_null_prob * vel_weight times the
+                # per-row term -- invariant to the replay row count (the unscaled form's expected factor was
+                # 1-(1-p)^n_anchor, which silently rescales with batch_size/donor_share). Keys are emitted on
+                # every vel_null_prob > 0 step, including 0-row draws.
+                n_anchor = int(rows_cpu.sum())
+                n_null = int(vel_null_rows.sum()) if vel_null_rows is not None else 0
+                frac = n_null / n_anchor if n_anchor > 0 else 0.0
+                if n_null > 0:
+                    idx_dev, idx_cpu = vel_null_rows.to(mask.device), vel_null_rows
+                    keep_text_sub = torch.zeros(n_null, dtype=torch.bool, device=keep_text.device)
+                    keep_voice_sub = keep_voice[vel_null_rows.to(keep_voice.device)]
+                    rng_restore(body_rng)                      # student/teacher null passes share backbone draws
+                    kx, kprefix = assemble(fl, history[idx_dev], text_emb[idx_dev], lens[idx_cpu],
+                                           voice[idx_dev], vframes[idx_cpu], keep_text_sub, keep_voice_sub)
+                    kz = _backbone_z(fl, kx, kprefix, T)
+                    with torch.no_grad():
+                        rng_restore(body_rng)
+                        ktx, ktprefix = assemble(anchor["model"].flow_lm, history[idx_dev], t_emb[idx_dev], lens[idx_cpu],
+                                                 voice[idx_dev], vframes[idx_cpu], keep_text_sub, keep_voice_sub)
+                        ktz = _backbone_z(anchor["model"].flow_lm, ktx, ktprefix, T)
+                    rng_restore(after)                         # the student's stream is still untouched
+                    a_vel_null, null_rel = anchor_vel_term(
+                        model, anchor["model"], kz, ktz, normalized[idx_dev], mask[idx_dev],
+                        torch.ones(n_null, dtype=torch.bool, device=mask.device),
+                        noise=vel_null_noise, t=vel_null_t)
+                    total = total + vel_weight * frac * a_vel_null
+                    vn = float(a_vel_null.detach())
+                    out.update({"anchor_vel_null": vn,
+                                "anchor_vel_null_ratio": vn / fdenom if fdenom > 0 else 0.0,
+                                "anchor_vel_null_weighted_ratio": vel_weight * frac * vn / fdenom if fdenom > 0 else 0.0,
+                                "anchor_vel_null_rel": float(null_rel.detach()) if null_rel is not None else None,
+                                "anchor_vel_null_rows": n_null, "anchor_vel_null_frac": frac})
+                else:
+                    out.update({"anchor_vel_null": None, "anchor_vel_null_ratio": 0.0,
+                                "anchor_vel_null_weighted_ratio": 0.0, "anchor_vel_null_rel": None,
+                                "anchor_vel_null_rows": 0, "anchor_vel_null_frac": 0.0})
     out["total"] = float(total.detach())
     return total, out
 
@@ -188,6 +282,38 @@ def anchor_terms(z, tz, eos_logits, t_logits, mask, rows):
     e = (shifted & rows[:, None]).float()
     a_eos = ((eos_logits.float() - t_logits.float()).square() * e).sum() / e.sum().clamp_min(1)
     return a_z, a_eos
+
+
+def anchor_vel_term(model, t_model, z, tz, normalized, mask, rows, *, noise, t):
+    """Mean squared instantaneous-velocity distance to the frozen parent on the valid frames of the selected
+    rows, in the same units as `flow_diag_frames`: the student reads its own conditioning `z`, the teacher
+    (under no_grad) reads `tz`, and both read the SAME interpolant x_t = t * x1 + (1 - t) * noise at the same t.
+    Units are per-dimension MSE (mean over frames and latent dims): the native `flow_loss` is likewise
+    per-dimension (the LSD objective sums `flow_diag` over the latent dim and divides by it under the fixed
+    loss weight, as `native_loss3`'s own flow_diag reporting does), so `anchor_vel` and `flow` are directly
+    comparable and a vel_weight is calibrated against the native flow term. `noise` is shaped like the
+    selected x1 frames and `t` is (n_frames, 1). Returns (term, rel) where rel = term / mean(v_teacher^2)
+    is a scale-free diagnostic, None when the teacher velocity is exactly zero or no frame is selected (an
+    exact-zero denominator has no meaningful ratio; these terms are diagnostics, unlike the clamped scale
+    in `anchor_terms`).
+
+    Both flow_net calls are bracketed by an RNG snapshot/restore (student entry state restored before the
+    teacher call and again after it): if a flow net ever gained a stochastic layer in train() mode, student
+    and teacher would still see identical draws and the caller's stream would be untouched."""
+    sel = mask & rows[:, None]
+    if not bool(sel.any()):
+        return z.new_zeros(()), None
+    z_s, z_t, x1 = z[sel].float(), tz[sel].float(), normalized[sel].float()
+    x_t = t * x1 + (1.0 - t) * noise
+    state = rng_snapshot(z.device)
+    v_s = model.flow_lm.flow_net(z_s, t, t, x_t)
+    rng_restore(state)
+    with torch.no_grad():
+        v_t = t_model.flow_lm.flow_net(z_t, t, t, x_t)
+    rng_restore(state)
+    term = (v_s - v_t).square().mean()
+    denom = float(v_t.square().mean().detach())
+    return term, (term.detach() / denom if denom > 0 else None)
 
 
 def flow_diag_frames(model, z_sel: torch.Tensor, target: torch.Tensor, noise: torch.Tensor, t: torch.Tensor) -> torch.Tensor:

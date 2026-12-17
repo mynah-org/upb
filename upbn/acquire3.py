@@ -17,11 +17,16 @@ verification of 2026-12-10 (`reviews/20261210_neon_training_review/VERIFICATION.
   scope            --selective-modules / --freeze-modules name backbone modules besides transformer layers, so
                    the flow head, the input projection and the voice projection can be isolated.
   retention        optional function-space anchor of the replay rows to the frozen parent (--anchor-z-weight,
-                   --anchor-eos-weight); optional noise on the teacher-forced audio history (--history-noise).
-                   Section 28 (ANCHOR-EOS): --anchor-eos-weight alone (z weight 0) matches the child's EOS logits
-                   to the frozen parent's on replay rows, same dropout draws. The trainer has no separate
-                   unconditional/CFG pass (only per-row text/voice dropout in the one conditioned pass), so the
-                   serving-time guided combination is not anchored; this limit is recorded in the run config.
+                   --anchor-eos-weight, --anchor-vel-weight); optional noise on the teacher-forced audio history
+                   (--history-noise). Section 28 (ANCHOR-EOS): --anchor-eos-weight alone (z weight 0) matches the
+                   child's EOS logits to the frozen parent's on replay rows, same dropout draws. r8:
+                   --anchor-vel-weight matches the parent's instantaneous flow velocity on replay rows (same
+                   interpolant point; exact at the fork), and --anchor-vel-null-prob additionally anchors the
+                   velocity of a random subset of replay rows with the text dropped (the unconditional branch
+                   cfg serving combines). The z/EOS anchors and the guided combination itself still have no
+                   unconditional pass (only per-row text/voice dropout in the one conditioned pass, plus the
+                   r8 null-velocity pass), so the serving-time guided combination is not anchored; this limit
+                   is recorded in the run config.
   dev losses       evaluated with the fixed weight and reported per term, so they are comparable across runs.
 
 Symmetric twins need no code: list both directions in --twin-pairs (q:k,k:q,...).
@@ -55,10 +60,12 @@ from upbn.encoder import build_encoder  # noqa: E402
 MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_norm": ("out_norm",), "out_eos": ("out_eos",),
            "speaker_proj": ("speaker_proj_weight",), "bos": ("bos_emb", "bos_before_voice")}
 # arguments that define the experiment: a resume must carry the same values as the checkpoint it continues
+ANCHOR_VEL_KEYS = ("anchor_vel_weight", "anchor_vel_null_prob")   # r8: absent from pre-r8 checkpoints, where both were off (0.0)
 RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
                  "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
                  "freeze_modules", "steps", "batch_size", "donor_share", "contrast_batch", "twin_pairs", "twin_weight",
-                 "twin_margin", "twin_frame_frac", "anchor_z_weight", "anchor_eos_weight", "history_noise",
+                 "twin_margin", "twin_frame_frac", "anchor_z_weight", "anchor_eos_weight", "anchor_vel_weight",
+                 "anchor_vel_null_prob", "history_noise",
                  "flow_batch_multiplier", "text_dropout", "voice_dropout", "donor_voice_dropout", "lr_backbone",
                  "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "eval_every",
                  "seed", "eval_seed", "max_seconds", "prompt_seconds", "allow_existing_language")
@@ -117,6 +124,13 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--anchor-eos-weight", type=float, default=0.0,
                    help="section 28 ANCHOR-EOS: weight lambda of EOS-logit matching to the frozen parent on replay rows, same dropout draws (0 = off); "
                         "conditioned pass only -- no unconditional/CFG pass exists in training, so the serving guided combination is not anchored")
+    p.add_argument("--anchor-vel-weight", type=float, default=0.0,
+                   help="r8: weight of instantaneous-velocity matching to the frozen parent on replay rows, at the same interpolant point "
+                        "for student and teacher (0 = off, bit-identical to the pre-r8 objective); applies to replay rows only, like the other anchors")
+    p.add_argument("--anchor-vel-null-prob", type=float, default=0.0,
+                   help="r8: share of anchor (replay) rows that additionally get a keep_text=False velocity pass against the frozen parent, "
+                        "anchoring the unconditional branch cfg serving combines (0 = off; needs --anchor-vel-weight > 0; effective weight "
+                        "scales with the drawn fraction, expected p x --anchor-vel-weight at any replay row count); EOS/z anchors stay conditioned-only")
     p.add_argument("--history-noise", type=float, default=0.0, help="std of noise on the teacher-forced history (normalised latents)")
     p.add_argument("--flow-batch-multiplier", type=int, default=1)
     p.add_argument("--text-dropout", type=float, default=0.2)
@@ -371,7 +385,10 @@ def options_diff(stored: dict | None, a) -> dict:
     if not stored:
         return {"options": ("not recorded in the checkpoint", "cannot validate the resume")}
     now = locked_options(a)
-    return {k: (stored.get(k), now[k]) for k in RESUME_LOCKED if stored.get(k) != now[k]}
+    # pre-r8 checkpoints have no r8 keys: they were off there, so a missing key reads as 0.0 (resume with the r8
+    # velocity anchor on is still refused, as (0.0, given) differs)
+    return {k: (stored.get(k, 0.0 if k in ANCHOR_VEL_KEYS else None), now[k]) for k in RESUME_LOCKED
+            if stored.get(k, 0.0 if k in ANCHOR_VEL_KEYS else None) != now[k]}
 
 
 def fresh_encoder(cfg_json: dict, state: dict | None = None):
@@ -399,10 +416,16 @@ def main(argv=None) -> int:
         raise SystemExit("--selective-layers / --selective-modules need --scope selective")
     if a.scope != "joint" and frozen:
         raise SystemExit("--freeze-modules needs --scope joint")
-    if not (math.isfinite(a.anchor_z_weight) and math.isfinite(a.anchor_eos_weight)) \
-            or a.anchor_z_weight < 0 or a.anchor_eos_weight < 0:
-        raise SystemExit("--anchor-z-weight and --anchor-eos-weight must be finite and >= 0 (0 = off)")
-    use_anchor = a.anchor_z_weight > 0 or a.anchor_eos_weight > 0
+    if not (math.isfinite(a.anchor_z_weight) and math.isfinite(a.anchor_eos_weight)
+            and math.isfinite(a.anchor_vel_weight) and math.isfinite(a.anchor_vel_null_prob)) \
+            or a.anchor_z_weight < 0 or a.anchor_eos_weight < 0 or a.anchor_vel_weight < 0:
+        raise SystemExit("--anchor-z-weight, --anchor-eos-weight, --anchor-vel-weight and --anchor-vel-null-prob "
+                         "must be finite, the weights >= 0 (0 = off)")
+    if not 0.0 <= a.anchor_vel_null_prob <= 1.0:
+        raise SystemExit("--anchor-vel-null-prob must be in [0, 1] (share of anchor rows anchored with the text dropped)")
+    if a.anchor_vel_null_prob > 0 and a.anchor_vel_weight == 0:
+        raise SystemExit("--anchor-vel-null-prob needs --anchor-vel-weight > 0 (it only adds an unconditional pass to the velocity anchor)")
+    use_anchor = a.anchor_z_weight > 0 or a.anchor_eos_weight > 0 or a.anchor_vel_weight > 0
     if use_anchor and not 0.0 <= a.donor_share <= 1.0:
         raise SystemExit("--donor-share must be in [0, 1] when the anchor is on (anchor rows are the replay rows)")
     if use_anchor and int(round(a.batch_size * a.donor_share)) >= a.batch_size:
@@ -557,8 +580,15 @@ def main(argv=None) -> int:
             raise SystemExit("anchor teacher and student disagree on the language list")
         for p in list(t_model.parameters()) + list(t_enc.parameters()):
             p.requires_grad_(False)
-        t_model.train(); t_enc.train()          # train mode: the frozen encoder must take the student's dropout draws
-        teacher = {"model": t_model, "enc": t_enc, "z_weight": a.anchor_z_weight, "eos_weight": a.anchor_eos_weight}
+        assert not any(p.requires_grad for p in list(t_model.parameters()) + list(t_enc.parameters())), \
+            "the anchor teacher must stay frozen (requires_grad False on model and encoder throughout)"
+        # train mode (NOT eval) on purpose: frozen means requires_grad False plus the no_grad teacher passes in
+        # native_loss3; train mode lets the teacher take the student's dropout draws (enc_rng/body_rng restores),
+        # which is what makes the anchor exactly zero at the fork. eval() would disable teacher dropout and
+        # silently break that identity.
+        t_model.train(); t_enc.train()
+        teacher = {"model": t_model, "enc": t_enc, "z_weight": a.anchor_z_weight, "eos_weight": a.anchor_eos_weight,
+                   "vel_weight": a.anchor_vel_weight, "vel_null_prob": a.anchor_vel_null_prob}
         del pck
 
     from pocket_tts.data.audio_utils import convert_audio
@@ -672,8 +702,14 @@ def main(argv=None) -> int:
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
         **({"anchor_eos_pass": "conditioned_pass_only",
-            "anchor_cfg_limitation": "no unconditional/CFG pass exists in this trainer; the serving-time guided "
-                                     "combination (cfg) is not anchored (section 28)"} if use_anchor else {}),
+            "anchor_cfg_limitation": "no unconditional/CFG pass exists in this trainer for the z/EOS anchors; the "
+                                     "serving-time guided combination (cfg) itself is not anchored (section 28)"} if use_anchor else {}),
+        **({"anchor_vel_pass": "instantaneous velocity matching to the frozen parent on replay rows at the same "
+                               "interpolant point (r8)",
+             **({"anchor_vel_null_pass": "keep_text=False velocity matching on a random subset of anchor rows "
+                                         "(the unconditional branch cfg serving combines); z/EOS anchors remain "
+                                         "conditioned-pass only"} if a.anchor_vel_null_prob > 0 else {})}
+            if a.anchor_vel_weight > 0 else {}),
         "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
     })
     write_json(a.out / "config.json", config)
@@ -746,6 +782,10 @@ def main(argv=None) -> int:
         replay_by_lang.setdefault(str(it.get("language")), []).append(i)
     replay_langs_sorted = sorted(replay_by_lang)
     clip_stats.load(clip_state)
+    # anchor rows are marked BY POSITION in the mixed main batch: rows[:n_donor] are donor rows and rows[n_donor:]
+    # are replay rows (the batch is built donor-first below), so the replay tail is the anchor set for every
+    # anchor term (z, EOS, velocity). There is no per-row flag in the manifests; a row is an anchor row iff it
+    # was drawn from the replay pool into this position.
     anchor_rows = torch.arange(a.batch_size) >= n_donor          # the replay rows of the main batch
     vd_rows = None
     if contrast_vd != a.voice_dropout:
@@ -762,9 +802,13 @@ def main(argv=None) -> int:
         del _cm_loss
         O.rng_restore(st); T.set_flow_rng_state(model, fr)       # the training (and flow) streams continue untouched
         anchor_calibration = {"step": 0, "anchor_z": cm.get("anchor_z"), "anchor_eos": cm.get("anchor_eos"),
+                              "anchor_vel": cm.get("anchor_vel"), "anchor_vel_ratio": cm.get("anchor_vel_ratio"),
+                              "anchor_vel_weighted_ratio": cm.get("anchor_vel_weighted_ratio"),
+                              "anchor_vel_null": cm.get("anchor_vel_null"),
                               "eos": cm["eos"], "anchor_eos_ratio": cm.get("anchor_eos_ratio"),
                               "anchor_eos_weighted_ratio": cm.get("anchor_eos_weighted_ratio"),
                               "anchor_eos_weight": a.anchor_eos_weight, "anchor_z_weight": a.anchor_z_weight,
+                              "anchor_vel_weight": a.anchor_vel_weight, "anchor_vel_null_prob": a.anchor_vel_null_prob,
                               "eos_weight": a.eos_weight, "rows": "first replay rows, all anchored",
                               "note": "fork-identity sanity check only: at the fork the student equals the parent, "
                                       "so the anchor terms are ~0 by construction and this record cannot calibrate "
