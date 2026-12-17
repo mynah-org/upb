@@ -82,10 +82,60 @@ With ``--drift-checkpoint CKPT2`` the per-layer hidden states of blocks
 ``bb_L00``.. plus the mean encoder text embedding are captured on the drift
 batch (default: the first named batch) at the primary checkpoint and at
 CKPT2, each reduced to its mean over batch and valid audio frames, and
-compared per layer (relative L2 drift, cosine, norms). CKPT2 must carry the
-same encoder languages/atomic vocabulary as the primary checkpoint (the
-pre-computed packs are shared); otherwise the run fails closed. Subspace
-overlap (Neon's ``rho_act``) and covariances are NOT computed in v1.
+compared per layer (relative L2 drift, cosine, norms). If CKPT2's encoder
+languages/atomic vocabulary differ from the primary's effective encoder,
+the drift items are re-featurized (re-packed) under CKPT2's encoder instead
+of sharing the primary packs; a drift-batch row whose language CKPT2 does
+not know fails closed. Subspace overlap (Neon's ``rho_act``) and covariances
+are NOT computed in v1.
+
+Drift identity guards (Phase A2, 2026-12-17): the first Phase A run passed
+the SAME checkpoint file as ``--checkpoint`` and ``--drift-checkpoint`` in
+the queue entry, so the "drift" compared a checkpoint to itself (all-zero,
+cos 1.0) while the gradients were measured at the wrong (post-training)
+point. The tool now fails closed before writing any output when the drift
+checkpoint is the primary checkpoint -- same resolved path (checked before
+any model load) or same file sha256, or tensor-identical weights across the
+two loaded instances -- unless ``--allow-identical-drift`` marks a deliberate
+zero-control. The drift JSON records both checkpoint shas and the
+weights-identical verdict.
+
+Branch-point fork mode (``--extend-language LANG[:init1,init2]``)
+------------------------------------------------------------------
+Neon Q4's protocol measures gradients at the sequential branch point
+``theta_DE@500`` -- the parent BEFORE the ES donor-admission fork trains on
+it. At that point the parent encoder does not yet know the donor language,
+so the audit replicates the trainer's fork exactly as ``upbn/acquire3.py``
+does it (donor admission, lines ~514-521): profile
+``schema_v3.profile_from_rows(LANG, donor IPAs)`` computed on the prompted
+donor pool of the first batch carrying ``LANG``, then
+``enc.add_language(LANG, init_from=init or None, profile=profile)`` -- the
+new ``lang_film.w`` row is ZERO (identical to the null row) with no init
+list, or the MEAN of the init languages' rows with one
+(``upbn/encoder.py`` ``add_language``; old rows untouched). The runner
+asserts after the call that every other encoder tensor is bitwise unchanged
+and that the new row matches the pure mirror in this module; any deviation
+fails closed. ``--extend-language es`` is the trainer default (empty
+``--init-language-from``); ``es:fr,de`` mirrors ``--init-language-from
+fr,de``. The extended audit dict (languages before/after, init list,
+profile, new-row norm, unchanged verdict) is recorded in the JSON. The
+profile pool mirrors the trainer's post-prompt-assignment donor pool with
+the audit seed; trainer-side exclude/max-row filters have no audit analogue
+(documented approximation).
+
+Micro-batch cosine distributions (``--microbatch-cosines``)
+------------------------------------------------------------
+After the accumulated summaries, the tool re-runs the two pair batches
+(default ``DE_all,ES_all``; ``--microbatch-pair A,B``) retaining only the
+selected subgroups' per-micro-batch gradients: ``encoder_cpe`` always plus
+the ``--microbatch-topk`` (default 8) worst backbone subgroups by the pair's
+raw accumulated cosine. It reports matched-position (micro-batch i of A vs
+micro-batch i of A) cosines per subgroup -- list, mean, min, fraction below
+-0.10 and below 0 -- because a global ~0 cosine can hide local conflict the
+weight-delta cosine also masks (Neon Q4). The re-run reproduces the first
+pass exactly (same per-micro-batch seeding); a weighted-sum consistency
+check against the accumulated pass-1 gradients is recorded and fails closed
+beyond tolerance. Cost: two extra batch-gradient computations.
 
 Limits
 ------
@@ -109,6 +159,10 @@ CLI
                   --model-dir DIR --pocket-root DIR [--phoneme-root DIR]
                   [--evaluator FILE] [--weights ema|raw] [--out JSON]
                   [--drift-checkpoint CKPT2] [--drift-batch NAME]
+                  [--allow-identical-drift]
+                  [--extend-language LANG[:init,...]]
+                  [--microbatch-cosines [--microbatch-pair A,B]
+                   [--microbatch-topk 8]]
                   [--rows 64] [--micro-batch-size 8] [--seed 11]
                   [--eos-weight 0.1] [--device cuda]
 
@@ -159,6 +213,12 @@ LIMITS = [
     "activation drift is the mean hidden state over batch+frames; no subspace/covariance overlap in v1",
     "eval mode, no dropouts, matched noise draws per micro-batch position; masked loss mirrors "
     "objective3.native_loss3 with the frame selection applied to both flow and EOS terms",
+    "--extend-language replicates the trainer donor-admission fork (zero or mean-init FiLM row, "
+    "donor-pool profile); the profile pool has no trainer exclude/max-row filters",
+    "micro-batch cosines are matched-position pairs for encoder_cpe + worst backbone subgroups "
+    "only (second pass, consistency-checked against the accumulated gradients)",
+    "drift fails closed when the drift checkpoint is the primary checkpoint (path/sha/weights) "
+    "unless --allow-identical-drift; cross-vocabulary drift re-featurizes items under CKPT2",
 ]
 _NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 _STRESS = "ˈˌ"
@@ -571,6 +631,179 @@ def uniform_token_frame_mask(segment_texts, targets, n_frames) -> list:
     return mask
 
 
+# ----------------------------------------------------------------------------- fork extension (pure)
+
+def parse_extend_language(spec) -> tuple:
+    """Parse ``LANG`` or ``LANG:init1,init2`` -> ``(lang, init_tuple)`` (pure, syntax only).
+
+    Mirrors the trainer's ``--donor-language`` + ``--init-language-from`` pair
+    (``upbn/acquire3.py``): no init list -> the new FiLM row is the zero row;
+    an init list -> the mean of those languages' rows. Known-language checks
+    need the loaded checkpoint and live in :func:`validate_extend_against_languages`."""
+    if not isinstance(spec, str) or not spec.strip():
+        raise ValueError("--extend-language must look like LANG or LANG:init1,init2 (non-empty)")
+    text = spec.strip()
+    if ":" in text:
+        lang, initstr = text.split(":", 1)
+        lang, initstr = lang.strip(), initstr.strip()
+        if not initstr:
+            raise ValueError(f"--extend-language {spec!r}: empty init list after ':' "
+                             f"(use plain LANG for the trainer's zero-row default)")
+        init = tuple(x.strip() for x in initstr.split(","))
+        if any(not x for x in init):
+            raise ValueError(f"--extend-language {spec!r}: init list has an empty entry")
+        if len(set(init)) != len(init):
+            raise ValueError(f"--extend-language {spec!r}: duplicate init languages in {list(init)}")
+    else:
+        lang, init = text, ()
+    if not lang or not _NAME_RE.match(lang):
+        raise ValueError(f"--extend-language {spec!r}: language {lang!r} must match {_NAME_RE.pattern}")
+    if lang in init:
+        raise ValueError(f"--extend-language {spec!r}: a language cannot initialise from itself")
+    return lang, init
+
+
+def validate_extend_against_languages(lang, init_from, languages) -> None:
+    """Fail closed unless ``lang`` is absent and every init language is registered (pure)."""
+    known = list(languages)
+    if not known or any(not isinstance(x, str) or not x for x in known):
+        raise ValueError("checkpoint language list is empty or malformed")
+    if len(set(known)) != len(known):
+        raise ValueError(f"checkpoint language list has duplicates: {known}")
+    if lang in known:
+        raise ValueError(f"language {lang!r} is already in the checkpoint encoder {known}; "
+                         f"--extend-language is for the donor-admission fork point only")
+    missing = [x for x in init_from if x not in known]
+    if missing:
+        raise ValueError(f"cannot initialise {lang!r} from unregistered languages {missing} "
+                         f"(registered: {known})")
+
+
+def extended_languages(languages, lang) -> list:
+    """Language list after the fork: append-only, old ids unchanged (pure mirror of ``add_language``)."""
+    validate_extend_against_languages(lang, (), languages)
+    return list(languages) + [lang]
+
+
+def _film_rows(rows, languages) -> np.ndarray:
+    arr = np.asarray(rows)
+    if arr.dtype.kind not in "fibu" or arr.ndim != 2 or arr.shape[0] != len(languages) + 1:
+        raise ValueError(f"lang_film.w rows must be (n_languages+1, rank) = "
+                         f"({len(languages) + 1}, rank), got {list(arr.shape)} dtype {arr.dtype}")
+    out = np.array(arr, dtype=np.float64)
+    if not np.all(np.isfinite(out)):
+        raise ValueError("lang_film.w rows contain non-finite values")
+    return out
+
+
+def new_language_row(rows, languages, init_from) -> np.ndarray:
+    """The fork's new FiLM row (pure mirror of ``upbn.encoder.UPBEncoder.add_language``).
+
+    ``rows`` is ``lang_film.w`` including the null row 0 (language ids are
+    ``index + 1``). No init list -> zeros (identical to null); otherwise the
+    mean of the init languages' rows."""
+    _require_np()
+    langs = list(languages)
+    arr = _film_rows(rows, langs)
+    init = tuple(init_from or ())
+    missing = [x for x in init if x not in langs]
+    if missing:
+        raise ValueError(f"cannot initialise from unregistered languages {missing}")
+    if not init:
+        return np.zeros(arr.shape[1], dtype=np.float64)
+    ids = [langs.index(x) + 1 for x in init]
+    return arr[ids].mean(axis=0)
+
+
+def extend_film_rows(rows, languages, init_from) -> np.ndarray:
+    """``lang_film.w`` after the fork: old rows bitwise unchanged, new row appended (pure)."""
+    _require_np()
+    arr = _film_rows(rows, languages)
+    row = new_language_row(arr, languages, init_from)
+    return np.vstack([arr, row[None, :]])
+
+
+# ----------------------------------------------------------------------------- drift identity (pure)
+
+def drift_identity_violation(ref_path, other_path, ref_sha, other_sha, allow_identical=False):
+    """Message when the drift checkpoint IS the primary checkpoint, else ``None`` (pure).
+
+    Same resolved path or same non-empty sha256 without the deliberate-control
+    flag means the drift would compare a checkpoint to itself -- the Phase A
+    queue-entry failure of 2026-12-17 (same SEQ checkpoint passed twice)."""
+    if allow_identical:
+        return None
+    def _norm(p):
+        return str(Path(p).resolve()) if p else None
+    rp, op = _norm(ref_path), _norm(other_path)
+    if rp is not None and rp == op:
+        return (f"--drift-checkpoint resolves to the primary --checkpoint ({rp}); "
+                f"drift would compare a checkpoint to itself (pass --allow-identical-drift "
+                f"only for a deliberate zero control)")
+    rs, os_ = (str(ref_sha) if ref_sha else None), (str(other_sha) if other_sha else None)
+    if rs is not None and rs == os_:
+        return (f"--drift-checkpoint sha256 equals the primary checkpoint sha256 ({rs[:16]}...); "
+                f"drift would compare a checkpoint to itself (pass --allow-identical-drift "
+                f"only for a deliberate zero control)")
+    return None
+
+
+# ----------------------------------------------------------------------------- micro-batch cosines (pure)
+
+def microbatch_cosine_summary(values) -> dict:
+    """Distribution summary of matched-position micro-batch cosines (pure).
+
+    ``values`` is a list of floats and/or ``None`` (undefined cosine). The
+    summary covers the defined values; ``n_none`` counts the undefined ones
+    so a silent drop cannot masquerade as agreement."""
+    _require_np()
+    if isinstance(values, (str, bytes)) or values is None:
+        raise ValueError("micro-batch cosine values must be a sequence of floats/None")
+    vals = list(values)
+    defined = []
+    for v in vals:
+        if v is None:
+            continue
+        f = float(v)
+        if not math.isfinite(f):
+            raise ValueError(f"non-finite micro-batch cosine {v!r} is refused")
+        defined.append(f)
+    n = len(defined)
+    return {"values": vals, "n": n, "n_none": len(vals) - n,
+            "mean": (sum(defined) / n if n else None),
+            "min": (min(defined) if n else None),
+            "frac_lt_minus_0_10": (sum(1 for v in defined if v < -0.10) / n if n else None),
+            "frac_lt_0": (sum(1 for v in defined if v < 0.0) / n if n else None)}
+
+
+def select_microbatch_subgroups(cosines, pair, topk=8) -> tuple:
+    """Encoder + worst backbone subgroups for the micro-batch pass (pure).
+
+    ``cosines`` is one level's ``{group: {a: {b: cos|None}}}`` matrix and
+    ``pair`` a 2-tuple of batch names. ``encoder_cpe`` is always selected
+    (when present); the worst ``topk`` ``bb_*`` subgroups by raw pair cosine
+    (ascending, ``None`` skipped) follow. Returns ``(selected, selection)``
+    with ``selection`` mapping group -> the cosine that selected it."""
+    a, b = pair
+    first = next(iter(cosines.values()), {})
+    if a not in first or b not in first.get(a, {}):
+        raise ValueError(f"micro-batch pair {pair} not in the cosine matrix batches {sorted(first)}")
+    selected, selection = {}, {}
+    if "encoder_cpe" in cosines:
+        selected["encoder_cpe"] = cosines["encoder_cpe"][a][b]
+    ranked = []
+    for grp, mat in cosines.items():
+        if grp == "encoder_cpe" or not grp.startswith("bb_L"):
+            continue
+        c = mat[a][b]
+        if c is not None:
+            ranked.append((float(c), grp))
+    ranked.sort()
+    for c, grp in ranked[:max(0, int(topk))]:
+        selected[grp] = c
+    return sorted(selected), {g: selected[g] for g in sorted(selected)}
+
+
 # ----------------------------------------------------------------------------- torch runner (lazy)
 
 def _read_manifest_rows(path: Path) -> list:
@@ -780,12 +1013,25 @@ def _chunk_frame_mask(chunk, mask_tokens, seg_cfg, T_collate, device):
 
 
 def _batch_gradients(spec, items, *, model, enc, named_params, device, seed, batch_idx,
-                     micro_size, eos_weight, T, O):
-    """Accumulated (frame-weighted) gradient of the batch loss; zero weight updates (runner side)."""
+                     micro_size, eos_weight, T, O, retain_subgroups=None):
+    """Accumulated (frame-weighted) gradient of the batch loss; zero weight updates (runner side).
+
+    With ``retain_subgroups`` (micro-batch pass), also returns per-micro-batch
+    flattened subgroup vectors (float32, sorted-name layout of
+    :func:`flatten_grads`) in the meta under ``microbatch_subgroup_grads`` --
+    the caller must pop it before serialising. The seeding is identical to
+    the accumulation pass, so retained vectors reproduce it exactly."""
     import torch
 
     model.eval()
     enc.eval()
+    retained = None
+    if retain_subgroups:
+        retained = {}
+        for sg in retain_subgroups:
+            ks = [k for k in sorted(named_params) if subgroup_of(k) == sg]
+            if ks:
+                retained[sg] = ks
     chunks = [items[i:i + micro_size] for i in range(0, len(items), micro_size)]
     seg_cfg = enc.cfg.segmenter
     plans = []
@@ -806,8 +1052,11 @@ def _batch_gradients(spec, items, *, model, enc, named_params, device, seed, bat
     seen_grad = set()
     sums = {"flow": 0.0, "eos": 0.0, "total": 0.0}
     n_frames_selected = 0
+    micro_weights = []
+    micro_vecs = {sg: [] for sg in (retained or {})}
     for ci, (chunk, fmask, sel) in enumerate(plans):
         w = sel / total_sel
+        micro_weights.append(w)
         for p in named_params.values():
             p.grad = None
         torch.manual_seed(seed + batch_idx * 100000 + ci)
@@ -831,6 +1080,15 @@ def _batch_gradients(spec, items, *, model, enc, named_params, device, seed, bat
             if p.grad is not None:
                 seen_grad.add(k)
                 acc[k] += p.grad.detach().float().cpu() * w
+        if retained:
+            for sg, ks in retained.items():
+                parts = []
+                for k in ks:
+                    p = named_params[k]
+                    g = p.grad
+                    parts.append(np.zeros(tuple(p.shape), dtype=np.float32).reshape(-1) if g is None
+                                 else g.detach().float().cpu().numpy().reshape(-1).astype(np.float32))
+                micro_vecs[sg].append(np.concatenate(parts) if len(parts) > 1 else parts[0])
         for key in sums:
             sums[key] += float(m[key]) * w
         n_frames_selected += sel
@@ -844,9 +1102,175 @@ def _batch_gradients(spec, items, *, model, enc, named_params, device, seed, bat
     if total_norm == 0.0:
         raise _err(f"batch {spec.name}: zero total gradient at this checkpoint (refusing a vacuous audit)")
     meta = {"loss": sums, "loss_path": loss_path, "n_microbatches": len(plans),
-            "n_frames_selected": n_frames_selected,
+            "n_frames_selected": n_frames_selected, "microbatch_weights": micro_weights,
+            "microbatch_subgroup_grads": (micro_vecs if retained else None),
             "params_without_grad": sorted(set(named_params) - seen_grad)}
     return named_np, meta
+
+
+def _fork_profile(manifest_path, lang, seed, T):
+    """Donor profile exactly as the trainer computes it at the fork (runner side).
+
+    Mirrors ``acquire3`` lines ~506-515: read the donor manifest, keep the
+    donor language's rows, prompt-assign them with the run seed, then
+    ``schema_v3.profile_from_rows`` over the prompted pool's IPAs. Trainer
+    exclude/max-row filters have no audit analogue (documented)."""
+    import torch  # noqa: F401  (keeps the CPE import context identical to _prepare_batch)
+    from upbn import schema_v3 as v3
+
+    sys.path.insert(0, str(T.CPE_ROOT / "bin"))
+    sys.path.insert(0, str(T.CPE_ROOT))
+    from train_cpe_distill import assign_independent_prompts
+
+    raw = _read_manifest_rows(Path(manifest_path))
+    pool = [r for r in raw if str(r.get("language")) == lang]
+    if not pool:
+        raise _err(f"--extend-language {lang}: no row with language {lang!r} in {manifest_path}; "
+                   f"the trainer's profile needs the donor pool (pass the donor batch)")
+    prompted, dropped = assign_independent_prompts(pool, pool, seed)
+    if not prompted:
+        raise _err(f"--extend-language {lang}: prompt assignment dropped every donor row "
+                   f"(dropped={dropped}); cannot compute the fork profile")
+    profile = v3.profile_from_rows(lang, [str(r["ipa"]) for r in prompted])
+    return profile, len(prompted)
+
+
+def _apply_fork_extension(enc, lang, init_from, profile):
+    """``enc.add_language`` at the branch point, asserted tensor-exact (runner side).
+
+    Snapshots every encoder tensor before the call; afterwards requires the
+    language list to have grown by exactly ``lang``, the FiLM matrix to match
+    the pure mirror (:func:`extend_film_rows`), and every other tensor to be
+    bitwise unchanged. Returns the audit dict recorded in the JSON."""
+    import torch
+
+    languages_before = list(enc.cfg.languages)
+    try:
+        validate_extend_against_languages(lang, init_from, languages_before)
+    except ValueError as exc:
+        raise _err(str(exc)) from exc
+    before = {k: v.detach().cpu().clone() for k, v in enc.named_parameters()}
+    if "lang_film.w" not in before:
+        raise _err("encoder has no lang_film.w parameter; donor-admission fork undefined")
+    mirror = extend_film_rows(before["lang_film.w"].numpy(), languages_before, init_from)
+    enc.add_language(lang, init_from=list(init_from) or None, profile=profile)
+    if list(enc.cfg.languages) != languages_before + [lang]:
+        raise _err(f"fork extension changed the language list unexpectedly: "
+                   f"{languages_before} -> {list(enc.cfg.languages)}")
+    after = dict(enc.named_parameters())
+    if set(after) != set(before):
+        raise _err("fork extension changed the encoder parameter set")
+    mirror_diff = 0.0
+    for k in before:
+        now = after[k].detach().cpu()
+        if k == "lang_film.w":
+            want = torch.as_tensor(mirror, dtype=now.dtype)
+            if tuple(now.shape) != tuple(want.shape):
+                raise _err(f"fork extension: lang_film.w shape {tuple(now.shape)} != mirror {tuple(want.shape)}")
+            mirror_diff = float((now.double() - want.double()).abs().max()) if now.numel() else 0.0
+            if mirror_diff > 1e-6:
+                raise _err(f"fork extension: lang_film.w deviates from the trainer-rule mirror "
+                           f"by {mirror_diff:g} (refusing a non-replica fork)")
+        elif tuple(now.shape) != tuple(before[k].shape) or not torch.equal(now, before[k]):
+            raise _err(f"fork extension mutated encoder tensor {k!r}; refusing (only lang_film.w may grow)")
+    return {"language": lang, "init_from": list(init_from),
+            "languages_before": languages_before, "languages_after": list(enc.cfg.languages),
+            "profile": dict(profile), "new_row_norm": float(np.linalg.norm(mirror[-1])),
+            "other_tensors_unchanged": True, "mirror_max_abs_diff": mirror_diff}
+
+
+def _repack_items(items, enc2, drift_batch_name):
+    """Shallow-copy drift items with packs re-featurized under ``enc2`` (runner side)."""
+    import torch
+
+    out = []
+    for it in items:
+        pk = enc2.featurize_texts([it["ipa"]], [it.get("language")],
+                                  device=torch.device("cpu"), unknown_language="error")
+        n = int(pk["lengths"][0])
+        copied = dict(it)
+        copied["pack"] = {"features": pk["features"][0, :n], "seg_ids": pk["seg_ids"][0, :n],
+                          "lang_id": int(pk["lang_ids"][0])}
+        out.append(copied)
+    return out
+
+
+def _instances_weights_equal(model_a, enc_a, model_b, enc_b) -> bool:
+    """True iff both (model, encoder) instances are tensor-identical (runner side).
+
+    Key/shape mismatches (e.g. fork-grown FiLM, added atomic rows) count as
+    not identical. This is the runtime backstop behind the path/sha guards:
+    two different FILES carrying identical weights would still be caught."""
+    import torch
+
+    for a, b in ((model_a, model_b), (enc_a, enc_b)):
+        sa, sb = a.state_dict(), b.state_dict()
+        if set(sa) != set(sb):
+            return False
+        for k in sa:
+            ta, tb = sa[k], sb[k]
+            if tuple(ta.shape) != tuple(tb.shape):
+                return False
+            if not torch.equal(ta.detach().cpu(), tb.detach().cpu()):
+                return False
+    return True
+
+
+def _microbatch_pair_audit(pair, specs_by_name, items_per_batch, idx_by_name, named_per_batch,
+                           summary_sub, *, model, enc, named_params, device, seed, micro_size,
+                           eos_weight, topk, T, O):
+    """Matched-position micro-batch cosines for the pair (runner side; second pass).
+
+    Selects encoder + worst backbone subgroups from the accumulated
+    subgroup summary, re-runs both pair batches retaining those subgroups,
+    consistency-checks the weighted sums against pass 1, and summarises the
+    matched-position cosine distribution per subgroup."""
+    a_name, b_name = pair
+    try:
+        selected, selection = select_microbatch_subgroups(summary_sub["cosines"], pair, topk)
+    except ValueError as exc:
+        raise _err(str(exc)) from exc
+    if not selected:
+        raise _err("micro-batch pass: no subgroup selected (encoder_cpe absent and no backbone subgroup?)")
+    per_batch = {}
+    for name in pair:
+        spec = specs_by_name[name]
+        _grads2, meta2 = _batch_gradients(spec, items_per_batch[name], model=model, enc=enc,
+                                          named_params=named_params, device=device, seed=seed,
+                                          batch_idx=idx_by_name[name], micro_size=micro_size,
+                                          eos_weight=eos_weight, T=T, O=O,
+                                          retain_subgroups=selected)
+        vecs = meta2.pop("microbatch_subgroup_grads")
+        weights = meta2["microbatch_weights"]
+        flat1 = flatten_grads(named_per_batch[name], "subgroup")
+        consistency = {}
+        for sg in selected:
+            if sg not in vecs or sg not in flat1:
+                raise _err(f"micro-batch pass: subgroup {sg!r} missing for batch {name}")
+            summed = np.zeros_like(np.asarray(vecs[sg][0], dtype=np.float64))
+            for w_i, v_i in zip(weights, vecs[sg]):
+                summed += float(w_i) * np.asarray(v_i, dtype=np.float64)
+            consistency[sg] = float(np.max(np.abs(summed - np.asarray(flat1[sg], dtype=np.float64)))) \
+                if summed.size else 0.0
+            if consistency[sg] > 1e-4:
+                raise _err(f"micro-batch pass: batch {name} subgroup {sg!r} weighted-sum consistency "
+                           f"{consistency[sg]:g} exceeds 1e-4; the re-run did not reproduce pass 1")
+        per_batch[name] = {"vecs": vecs, "weights": weights, "consistency": consistency,
+                           "n_microbatches": meta2["n_microbatches"]}
+    n_pair = min(per_batch[a_name]["n_microbatches"], per_batch[b_name]["n_microbatches"])
+    subgroups = {}
+    for sg in selected:
+        values = [cosine(per_batch[a_name]["vecs"][sg][i], per_batch[b_name]["vecs"][sg][i])
+                  for i in range(n_pair)]
+        subgroups[sg] = {**microbatch_cosine_summary(values),
+                         "accumulated_cosine": selection.get(sg),
+                         "norms": {a_name: [vec_norm(per_batch[a_name]["vecs"][sg][i]) for i in range(n_pair)],
+                                   b_name: [vec_norm(per_batch[b_name]["vecs"][sg][i]) for i in range(n_pair)]}}
+    return {"pair": [a_name, b_name], "n_microbatches_a": per_batch[a_name]["n_microbatches"],
+            "n_microbatches_b": per_batch[b_name]["n_microbatches"], "n_matched": n_pair,
+            "selected_subgroups": selected, "selection_accumulated_cosines": selection,
+            "consistency_max_abs_diff": {name: per_batch[name]["consistency"] for name in pair},
+            "subgroups": subgroups}
 
 
 def _capture_means(model, enc, items, device, micro_size, T):
@@ -953,6 +1377,21 @@ def main(argv=None) -> int:
     ap.add_argument("--max-seconds", type=float, default=20.0)
     ap.add_argument("--prompt-seconds", type=float, default=5.0)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--allow-identical-drift", action="store_true",
+                    help="deliberate zero control: permit --drift-checkpoint == --checkpoint "
+                         "(default: fail closed -- drift would compare a checkpoint to itself)")
+    ap.add_argument("--extend-language", default=None, metavar="LANG[:init,...]",
+                    help="replicate the trainer donor-admission fork at the branch point: "
+                         "add LANG to the checkpoint encoder (zero FiLM row, or mean of the "
+                         "init languages' rows) with the donor-pool profile, as acquire3 does")
+    ap.add_argument("--microbatch-cosines", action="store_true",
+                    help="second pass: matched-position micro-batch cosine distributions for "
+                         "encoder_cpe + worst backbone subgroups of the pair")
+    ap.add_argument("--microbatch-pair", default=None, metavar="A,B",
+                    help="the two batch names for --microbatch-cosines (default: DE_all,ES_all "
+                         "when present, else the first two batches)")
+    ap.add_argument("--microbatch-topk", type=int, default=8,
+                    help="worst backbone subgroups to retain in the micro-batch pass (default 8)")
     args = ap.parse_args(argv)
 
     # ---- validation BEFORE any model work (fail closed, no output)
@@ -988,6 +1427,35 @@ def main(argv=None) -> int:
         ap.error("--rows must be >= 0 and --micro-batch-size >= 1")
     if not math.isfinite(args.eos_weight) or args.eos_weight < 0:
         ap.error("--eos-weight must be finite and >= 0")
+    extend_lang, extend_init = None, ()
+    if args.extend_language is not None:
+        try:
+            extend_lang, extend_init = parse_extend_language(args.extend_language)
+        except ValueError as exc:
+            ap.error(str(exc))
+    micro_pair = None
+    if args.microbatch_cosines:
+        if args.microbatch_topk < 0:
+            ap.error("--microbatch-topk must be >= 0")
+        if args.microbatch_pair:
+            parts = [x.strip() for x in args.microbatch_pair.split(",")]
+            if len(parts) != 2 or parts[0] == parts[1] or any(p not in names for p in parts):
+                ap.error(f"--microbatch-pair {args.microbatch_pair!r} must name two distinct "
+                         f"batches among {names}")
+            micro_pair = tuple(parts)
+        elif "DE_all" in names and "ES_all" in names:
+            micro_pair = ("DE_all", "ES_all")
+        elif len(names) >= 2:
+            micro_pair = (names[0], names[1])
+        else:
+            ap.error("--microbatch-cosines needs at least two named batches")
+    elif args.microbatch_pair:
+        ap.error("--microbatch-pair needs --microbatch-cosines")
+    if args.drift_checkpoint is not None:
+        violation = drift_identity_violation(args.checkpoint, args.drift_checkpoint, None, None,
+                                             args.allow_identical_drift)
+        if violation:
+            raise _err(violation)
 
     import torch
     from upbn import train as T
@@ -1002,6 +1470,24 @@ def main(argv=None) -> int:
 
     model, mimi, enc, ck_meta, _ck = _load_pair(args.checkpoint, args.weights, args.model_dir,
                                                 args.pocket_root, args.micro_batch_size, device, T)
+    fork_extension = None
+    if extend_lang is not None:
+        donor_manifest = None
+        for spec in specs:
+            if any(str(r.get("language")) == extend_lang
+                   for r in _read_manifest_rows(Path(spec.manifest))):
+                donor_manifest = spec.manifest
+                break
+        if donor_manifest is None:
+            raise _err(f"--extend-language {extend_lang}: no named batch's manifest carries "
+                       f"language {extend_lang!r}; the trainer's fork profile needs the donor pool")
+        profile, pool_rows = _fork_profile(donor_manifest, extend_lang, args.seed, T)
+        fork_extension = _apply_fork_extension(enc, extend_lang, extend_init, profile)
+        fork_extension["donor_manifest"] = str(Path(donor_manifest))
+        fork_extension["donor_pool_rows_prompted"] = pool_rows
+        ck_meta["languages"] = list(enc.cfg.languages)  # effective encoder actually audited
+        print(f"[grad_audit] fork extension: +{extend_lang} init={list(extend_init)} "
+              f"profile={profile} donor_pool_rows={pool_rows}")
     for p in mimi.parameters():
         p.requires_grad_(False)
 
@@ -1043,6 +1529,18 @@ def main(argv=None) -> int:
     except ValueError as exc:
         raise _err(str(exc)) from exc
 
+    microbatch_audit = None
+    if micro_pair is not None:
+        microbatch_audit = _microbatch_pair_audit(
+            micro_pair, {s.name: s for s in specs}, items_per_batch,
+            {s.name: i for i, s in enumerate(specs)}, named_per_batch, summary_sub,
+            model=model, enc=enc, named_params=named_params, device=device, seed=args.seed,
+            micro_size=args.micro_batch_size, eos_weight=args.eos_weight,
+            topk=args.microbatch_topk, T=T, O=O)
+        print(f"[grad_audit] micro-batch cosines {micro_pair}: "
+              f"subgroups={microbatch_audit['selected_subgroups']} "
+              f"n_matched={microbatch_audit['n_matched']}")
+
     drift = None
     if args.drift_checkpoint is not None:
         ref_means = _capture_means(model, enc, items_per_batch[drift_batch], device,
@@ -1050,18 +1548,41 @@ def main(argv=None) -> int:
         _m2, _mimi2, enc2, meta2, _ck2 = _load_pair(args.drift_checkpoint, args.weights,
                                                     args.model_dir, args.pocket_root,
                                                     args.micro_batch_size, device, T)
-        if meta2["languages"] != ck_meta["languages"] or meta2["atomic_vocab"] != ck_meta["atomic_vocab"]:
-            raise _err("--drift-checkpoint encoder languages/atomic vocabulary differ from the primary "
-                       "checkpoint; the shared pre-computed packs would be invalid (fail closed)")
-        other_means = _capture_means(_m2, enc2, items_per_batch[drift_batch], device,
+        violation = drift_identity_violation(ck_meta["path"], meta2["path"],
+                                             ck_meta["sha256"], meta2["sha256"],
+                                             args.allow_identical_drift)
+        if violation:
+            raise _err(violation)
+        weights_identical = _instances_weights_equal(model, enc, _m2, enc2)
+        if weights_identical and not args.allow_identical_drift:
+            raise _err("--drift-checkpoint weights are tensor-identical to the primary checkpoint "
+                       "across both loaded instances (different files, same weights); drift would "
+                       "compare a checkpoint to itself (pass --allow-identical-drift only for a "
+                       "deliberate zero control)")
+        drift_items = items_per_batch[drift_batch]
+        repacked = (meta2["languages"] != ck_meta["languages"]
+                    or meta2["atomic_vocab"] != ck_meta["atomic_vocab"])
+        if repacked:
+            try:
+                drift_items = _repack_items(drift_items, enc2, drift_batch)
+            except Exception as exc:
+                raise _err(f"--drift-checkpoint encoder cannot featurize drift batch "
+                           f"{drift_batch!r} under its own languages/vocabulary: {exc}") from exc
+        other_means = _capture_means(_m2, enc2, drift_items, device,
                                      args.micro_batch_size, T)
         try:
             drift = {"batch": drift_batch, "reference_checkpoint": ck_meta["path"],
                      "other_checkpoint": meta2["path"], "other_step": meta2["step"],
+                     "reference_checkpoint_sha256": ck_meta["sha256"],
+                     "other_checkpoint_sha256": meta2["sha256"],
+                     "weights_tensor_identical": weights_identical,
+                     "repacked_under_other_encoder": repacked,
+                     "allow_identical_drift": bool(args.allow_identical_drift),
                      "layers": drift_stats(ref_means, other_means)}
         except ValueError as exc:
             raise _err(str(exc)) from exc
-        print(f"[grad_audit] drift on {drift_batch}: layers={len(drift['layers'])}")
+        print(f"[grad_audit] drift on {drift_batch}: layers={len(drift['layers'])} "
+              f"repacked={repacked} weights_identical={weights_identical}")
 
     report = {
         "schema": SCHEMA,
@@ -1074,12 +1595,19 @@ def main(argv=None) -> int:
                    "rows_per_batch_limit": args.rows, "micro_batch_size": args.micro_batch_size,
                    "max_seconds": args.max_seconds, "prompt_seconds": args.prompt_seconds,
                    "device": str(device), "reference_batch": reference,
+                   "extend_language": ({"language": extend_lang, "init_from": list(extend_init)}
+                                       if extend_lang else None),
+                   "allow_identical_drift": bool(args.allow_identical_drift),
+                   "microbatch_cosines": ({"pair": list(micro_pair), "topk": args.microbatch_topk}
+                                          if micro_pair else None),
                    "model_dir": str(Path(args.model_dir)),
                    "evaluator_recorded_not_used": str(args.evaluator) if args.evaluator else None,
                    "phoneme_root_recorded_not_used": str(args.phoneme_root) if args.phoneme_root else None},
         "batches": batches_meta,
+        "fork_extension": fork_extension,
         "groups": sorted(summary_group["norms"][names[0]]),
         "gradients": {"group": summary_group, "subgroup": summary_sub},
+        "gradients_microbatch": microbatch_audit,
         "activation_drift": drift,
         "limits": LIMITS,
     }

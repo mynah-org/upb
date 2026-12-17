@@ -331,7 +331,9 @@ def test_cli_help_and_spec_refusal():
     assert help_run.returncode == 0, help_run.stderr
     for flag in ("--checkpoint", "--batch", "--model-dir", "--pocket-root", "--weights", "--out",
                  "--drift-checkpoint", "--rows", "--micro-batch-size", "--device",
-                 "--project-reference", "--eos-weight", "--seed"):
+                 "--project-reference", "--eos-weight", "--seed",
+                 "--extend-language", "--allow-identical-drift",
+                 "--microbatch-cosines", "--microbatch-pair", "--microbatch-topk"):
         assert flag in help_run.stdout, flag
 
 
@@ -364,5 +366,186 @@ def test_schema_and_limits_constants():
     assert ga.SCHEMA == "upb-grad-audit/1"
     assert ga.CHECKPOINT_SCHEMA == "upb-native-full-checkpoint/2"
     joined = " ".join(ga.LIMITS)
-    for needle in ("trajectory", "uniform", "PV_replay", "mean hidden"):
+    for needle in ("trajectory", "uniform", "PV_replay", "mean hidden",
+                   "donor-admission fork", "micro-batch", "identical"):
         assert needle in joined
+
+
+# --- fork extension (branch-point mode; pure mirror of encoder.add_language) -----
+
+def test_parse_extend_language_forms():
+    assert ga.parse_extend_language("es") == ("es", ())
+    assert ga.parse_extend_language("es:fr") == ("es", ("fr",))
+    assert ga.parse_extend_language("es:fr,it") == ("es", ("fr", "it"))
+    assert ga.parse_extend_language(" es : fr , de ") == ("es", ("fr", "de"))
+
+
+@pytest.mark.parametrize("bad", ["", "  ", ":fr", "es:", "es:es", "es:fr,fr", "es:fr,,de",
+                                 "e s", "es:fr,", None, 3])
+def test_parse_extend_language_refusals(bad):
+    with pytest.raises(ValueError):
+        ga.parse_extend_language(bad)
+
+
+def test_extend_validation_against_languages():
+    langs = ["cs", "en", "de"]
+    ga.validate_extend_against_languages("es", ("de",), langs)
+    assert ga.extended_languages(langs, "es") == ["cs", "en", "de", "es"]
+    with pytest.raises(ValueError):
+        ga.validate_extend_against_languages("de", (), langs)       # already present
+    with pytest.raises(ValueError):
+        ga.validate_extend_against_languages("es", ("pt",), langs)  # init not registered
+    with pytest.raises(ValueError):
+        ga.extended_languages(["de", "de"], "es")                   # malformed registry
+
+
+def test_new_language_row_trainer_rule():
+    rows = np.array([[0.0, 0.0],        # null row 0
+                     [2.0, 4.0],        # de (id 1)
+                     [4.0, 8.0]])       # fr (id 2)
+    langs = ["de", "fr"]
+    assert np.allclose(ga.new_language_row(rows, langs, ()), [0, 0])          # trainer default: zero row
+    assert np.allclose(ga.new_language_row(rows, langs, ("de",)), [2, 4])
+    assert np.allclose(ga.new_language_row(rows, langs, ("fr", "de")), [3, 6])  # mean of init rows
+    with pytest.raises(ValueError):
+        ga.new_language_row(rows, langs, ("es",))
+    with pytest.raises(ValueError):
+        ga.new_language_row(rows[:2], langs, ())                              # rows != langs+1 (null row counts)
+    grown = ga.extend_film_rows(rows, langs, ("fr", "de"))
+    assert grown.shape == (4, 2)
+    assert np.array_equal(grown[:3], rows)                                    # old rows untouched
+    assert np.allclose(grown[3], [3, 6])
+    grown[0, 0] = 99.0
+    assert rows[0, 0] == 0.0                                                  # copy, not alias
+
+
+def test_fork_extension_replicates_encoder_add_language():
+    # The exact code path acquire3's donor-admission fork calls
+    # (upbn/acquire3.py: enc.add_language(lang, init_from=init or None, profile=profile)).
+    torch = pytest.importorskip("torch")
+    from upbn.encoder import EncoderConfig, UPBEncoder
+
+    def tiny():
+        enc = UPBEncoder(EncoderConfig(arm="flat_v2", d_enc=16, d_model=32, lang_rank=4,
+                                       languages=["de", "fr"]))
+        with torch.no_grad():
+            enc.lang_film.w.copy_(torch.arange(12, dtype=torch.float32).reshape(3, 4))
+        return enc
+
+    enc = tiny()
+    before = enc.lang_film.w.detach().numpy().copy()
+    enc.add_language("es", init_from=["de", "fr"], profile={"stress": "known"})
+    want = ga.extend_film_rows(before, ["de", "fr"], ("de", "fr"))
+    assert np.allclose(enc.lang_film.w.detach().numpy(), want)
+    assert enc.cfg.languages == ["de", "fr", "es"]
+    assert enc.cfg.profiles["es"] == {"stress": "known"}
+
+    enc2 = tiny()
+    enc2.add_language("es", init_from=None, profile=None)   # trainer default: empty --init-language-from
+    got2 = enc2.lang_film.w.detach().numpy()
+    assert np.allclose(got2, ga.extend_film_rows(before, ["de", "fr"], ()))
+    assert np.allclose(got2[3], 0.0)
+
+
+# --- drift identity guards (Phase A queue-entry regression) ------------------------
+
+def test_drift_identity_violation_paths_and_shas(tmp_path):
+    a = tmp_path / "SEQDEESR-S11" / "checkpoint_000500.pt"
+    b = tmp_path / "DEACQ-S11" / "checkpoint_000500.pt"
+    sha_a, sha_b = "a" * 64, "b" * 64
+    msg = ga.drift_identity_violation(a, a, sha_a, sha_a)
+    assert msg and "itself" in msg                                   # the 2026-12-17 entry failure
+    msg2 = ga.drift_identity_violation(a, b, sha_a, sha_a)
+    assert msg2 and "sha256" in msg2                                 # same file, different path/copy
+    assert ga.drift_identity_violation(a, b, sha_a, sha_b) is None   # the intended audit
+    assert ga.drift_identity_violation(a, a, sha_a, sha_a, allow_identical=True) is None
+    assert ga.drift_identity_violation(a, b, None, None) is None     # pre-load: path-only check
+
+
+def test_synthetic_two_model_drift_is_nonzero():
+    # Two different "models" on the same inputs must not drift by zero: this is
+    # the synthetic reproduction the Phase A entry failure bypassed.
+    caps_a = {"bb_L00": [np.array([[1.0, 0.0], [3.0, 0.0]])],
+              "encoder_output": [np.array([[2.0, 2.0]])]}
+    caps_b = {"bb_L00": [np.array([[1.0, 2.0], [3.0, 2.0]])],
+              "encoder_output": [np.array([[4.0, 2.0]])]}
+    d = ga.drift_stats(ga.mean_activation(caps_a), ga.mean_activation(caps_b))
+    assert d["bb_L00"]["rel"] > 0.0 and d["bb_L00"]["cos"] < 1.0
+    assert d["encoder_output"]["rel"] > 0.0
+    same = ga.drift_stats(ga.mean_activation(caps_a), ga.mean_activation(caps_a))
+    assert same["bb_L00"]["rel"] == 0.0 and same["bb_L00"]["cos"] == 1.0  # identical control still exact
+
+
+# --- micro-batch cosine core --------------------------------------------------------
+
+def test_microbatch_cosine_summary():
+    s = ga.microbatch_cosine_summary([0.1, -0.2, None, 0.0, -0.05])
+    assert s["n"] == 4 and s["n_none"] == 1
+    assert s["mean"] == pytest.approx((0.1 - 0.2 + 0.0 - 0.05) / 4)
+    assert s["min"] == pytest.approx(-0.2)
+    assert s["frac_lt_minus_0_10"] == pytest.approx(0.25)
+    assert s["frac_lt_0"] == pytest.approx(0.5)
+    empty = ga.microbatch_cosine_summary([None, None])
+    assert empty["n"] == 0 and empty["mean"] is None and empty["frac_lt_0"] is None
+    with pytest.raises(ValueError):
+        ga.microbatch_cosine_summary([np.inf])
+    with pytest.raises(ValueError):
+        ga.microbatch_cosine_summary("0.1")
+
+
+def test_select_microbatch_subgroups():
+    def mat(c):
+        return {"DE_all": {"DE_all": 1.0, "ES_all": c}, "ES_all": {"DE_all": c, "ES_all": 1.0}}
+    cosines = {"encoder_cpe": mat(-0.17), "bb_L00_attn": mat(0.02), "bb_L01_attn": mat(-0.06),
+               "bb_L01_mlp": mat(0.30), "bb_L02_mlp": mat(None), "flow_net": mat(-0.50)}
+    sel, got = ga.select_microbatch_subgroups(cosines, ("DE_all", "ES_all"), topk=1)
+    assert sel == ["bb_L01_attn", "encoder_cpe"]          # encoder always; worst bb only; flow_net excluded
+    assert got["encoder_cpe"] == pytest.approx(-0.17) and got["bb_L01_attn"] == pytest.approx(-0.06)
+    sel0, _ = ga.select_microbatch_subgroups(cosines, ("DE_all", "ES_all"), topk=0)
+    assert sel0 == ["encoder_cpe"]
+    with pytest.raises(ValueError):
+        ga.select_microbatch_subgroups(cosines, ("DE_all", "ZZ"), topk=1)
+
+
+# --- CLI fail-closed paths for the new guards (no model load) -----------------------
+
+def _cli(tmp_path):
+    ck = tmp_path / "ck.pt"
+    ck.write_bytes(b"dummy")
+    model_dir = tmp_path / "model"
+    model_dir.mkdir()
+    (model_dir / "model.safetensors").write_bytes(b"dummy")
+    pocket = tmp_path / "pocket"
+    pocket.mkdir()
+    manifest = tmp_path / "m.jsonl"
+    manifest.write_text('{"filename": "r1", "language": "de", "audio": "a.wav", "ipa": "a"}\n')
+    return ck, model_dir, pocket, manifest
+
+
+def test_cli_refuses_identical_drift_checkpoint_before_loading(tmp_path):
+    ck, model_dir, pocket, manifest = _cli(tmp_path)
+    out = tmp_path / "audit.json"
+    proc = subprocess.run([sys.executable, "-m", "experiments.prosody.grad_audit",
+                           "--checkpoint", str(ck), "--drift-checkpoint", str(ck),
+                           "--batch", f"DE_all={manifest}", "--model-dir", str(model_dir),
+                           "--pocket-root", str(pocket), "--device", "cpu",
+                           "--out", str(out)],
+                          cwd=REPO, capture_output=True, text=True, timeout=120)
+    assert proc.returncode != 0
+    assert "itself" in proc.stderr
+    assert not out.exists()
+
+
+def test_cli_refuses_malformed_extend_and_pair_before_loading(tmp_path):
+    ck, model_dir, pocket, manifest = _cli(tmp_path)
+    out = tmp_path / "audit.json"
+    base = [sys.executable, "-m", "experiments.prosody.grad_audit",
+            "--checkpoint", str(ck), "--batch", f"DE_all={manifest}",
+            "--model-dir", str(model_dir), "--pocket-root", str(pocket),
+            "--device", "cpu", "--out", str(out)]
+    proc = subprocess.run(base + ["--extend-language", "es:es"], cwd=REPO,
+                          capture_output=True, text=True, timeout=120)
+    assert proc.returncode != 0 and not out.exists()
+    proc = subprocess.run(base + ["--microbatch-cosines", "--microbatch-pair", "DE_all,ZZ"],
+                          cwd=REPO, capture_output=True, text=True, timeout=120)
+    assert proc.returncode != 0 and not out.exists()
