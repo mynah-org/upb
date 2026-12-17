@@ -282,6 +282,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   all fail; PT anchor-transfer falsified; PT nasal cell INCONCLUSIVE.
   **Next:** Neon #6b verdict → tool pipeline smoke on fresh checkpoint;
   distillation (r8) for SEQ; T3 share tuning. Budget ≈155/380, queues drained.
+- **NIGHT-5 2026-12-17 (receipt `reviews/20261217_night5/RECEIPT.md`):**
+  D1 screens complete (B3/PT/T3C2 PASS in-regime, DE healthy HARMED);
+  eos_repair tool Neon #6c BLOCKED→surgical pass in flight, candidate
+  confirmed free-running. SEQ causal swaps: L0–17 = 103% of interference,
+  encoder 0%. Branch-point audit: backbone cosines small-negative,
+  drift peaks L6–17. r8 velocity distillation implemented + Neon #8
+  fixes applied (34 tests), pending #8b confirm → register → smoke →
+  SEQ screen. TRIM caps 1/7 seed-variable. M1 fixture awaits owner labels.
+  Queues drained; budget ≈160/380.
 - **TOOL UPDATE 2026-12-17:** eos_repair hardened (67 tests, deployed
   symmetric 1705b82a…); tool-exported candidate confirmed free-running
   (PV caps 0, FR +0.0035). Neon #6c verdict BLOCKED (surgical pass B1–B7
