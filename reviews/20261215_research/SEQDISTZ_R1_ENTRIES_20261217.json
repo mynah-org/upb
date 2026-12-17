@@ -73,7 +73,7 @@
    "PASS"
   ],
   "depends": [
-   "SA-E1-DGX2-SEQDISTZ23-DE500-GEN"
+   "SA-E1-DGX2-SEQDISTZ23R1-DE500-GEN"
   ],
   "timeout_s": 3600,
   "gpu_h": 0.0,
@@ -146,7 +146,7 @@
    "PASS"
   ],
   "depends": [
-   "SA-E1-DGX2-SEQDISTZ23-E500-GEN"
+   "SA-E1-DGX2-SEQDISTZ23R1-E500-GEN"
   ],
   "timeout_s": 3600,
   "gpu_h": 0.0,
@@ -214,7 +214,7 @@
    "PASS"
   ],
   "depends": [
-   "SA-E1-DGX2-SEQDISTZ23-PV500-GEN"
+   "SA-E1-DGX2-SEQDISTZ23R1-PV500-GEN"
   ],
   "timeout_s": 3600,
   "gpu_h": 0.0,
