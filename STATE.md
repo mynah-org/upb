@@ -298,6 +298,28 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   promotion until the pass lands + re-review. D1 evidence across
   B3/PT/T3C2 PASS in-regime, DE healthy control HARMED — diagnose-first
   is mandatory. Receipt night-4 stands with this addendum.
+- **NIGHT-6 2026-12-17→18 (owner-autonomous session; budget guard
+  155.169/380 used, 224.831 remaining at start):** SEQDIST s11 READ OUT
+  (`reviews/20261217_seqdist/REPORT.md`): §37 gates FAIL overall (DE Δ
+  paired +0.0144 CI-upper +0.0237 >+0.020; PV macro CI-upper +0.0287;
+  PV caps valid-only 4 >3) but ç PASS (0.9558/0.0429), ES PASS (0.0883),
+  and vs matched controls DE Δ −0.0226 (SEQREP) / −0.0217 (SEQANCH) —
+  residual DE loss ~60% below all prior screens. λ_vel=1.0 is only ~0.9%
+  of late flow loss ⇒ dose-response open. §45 preregistered: SEQDIST2
+  λ=2.0 s11 on dgx + SEQDIST-S23 λ=1.0 seed confirmation on dgx2 (both
+  RUNNING from 20:25 UTC), EOSPIPE SEQDIST dumps queued behind on dgx2.
+  eos_repair #6c (`1671dd29…`) deployed symmetric (workers held stale
+  `1705b82a…`); pipeline CPU stages validated on B3 control (77/77 tests
+  both sides), SEQDIST diagnose blocked on dumps by design.
+  Subagents: selective-distill DESIGN (null-branch p=0.5 rank-1 zero-code
+  variant; ARCH-03 Rule-2 0/4, stays held), next-language ranking (PT 3rd
+  cumulative #1; ka conditional; rw NOT in anchor set — 7 anchors),
+  M1 prep (fixture complete; word timings dropped at pool builders
+  0/11,412; punctuation erased upstream of schema), Pocket Duplex
+  recheck (no new UPB-affecting claims; sw-<unk> posture unchanged).
+  **Next:** λ2/s23 readouts → branch per DESIGN §1 (λ4 / null-branch /
+  stop); EOSPIPE fit+export after dumps; third cumulative PT only if a
+  λ point passes §37 DE/ES gates. M1 owner labelling pending (morning).
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
