@@ -1,0 +1,186 @@
+Confirmed: `END OF INPUT` marker received; 3 files reviewed (`experiments/prosody/eos_repair.py`, `reviews/20261217_eosrepair_tool/REPORT.md`, `docs/RESEARCH_TOOLS.md` §30).
+
+**Review scope & unverified dependencies (not inlined in bundle):** `tests/test_eos_repair.py`, `tools/eos/eos_head_refit.py`, and `experiments/r9/next/{eos_replay,eos_fit_adapter,derive_eos_ckpt,eos_dump,eos_label_dump}.py` were not provided. All findings below about those modules' internals, the 28 unit tests, and external free-running FR/PV/PT/DE metrics are explicitly marked **UNVERIFIED FROM SOURCE** where they rely on reports rather than direct code inspection.
+
+---
+
+## Fact Classification: MEASURED vs HYPOTHESIS
+
+### MEASURED (from source inspection & quoted receipts in Files 1–3)
+- **Code facts (directly inspected in `experiments/prosody/eos_repair.py`):**
+  - `run_diagnose` evaluates on all splits combined (`fit + replay + confirm`), reading `confirm` offline.
+  - `_prepare` (used by `diagnose` and `validate`) does not call `adapter.join`, does not check speaker-disjointness or `split_of`, does not check `eos_dump.json` / `valid_for` agreement across regimes, silently overwrites duplicate `item_id`s in `by_id`, and counts missing labels without failing closed.
+  - `run_export` never checks `cfg == vf_fit["cfg"]`, never requires or validates `validate_receipt["pass"]`, never verifies `head_refit` SHA-256 against `fit_receipt` or `validate_receipt`, checks `b[group][kw]` against mutated `ck` rather than the input `head` dict, omits bias dtype comparison, and writes `derivation.json`, `config.json`, and `checkpoint_NNNNNN.json` non-atomically.
+  - `run_fit` omits dump directories and `index_sha256`/`meta_sha256` from `fit_receipt.json`, and runs `replay.screen` pooled (`group="head_silenced_dump"`) whereas `run_validate` runs `replay.screen` separately per regime.
+  - `run_pipeline` silently launches `eos_label_dump.py` when an explicitly passed `--items` path does not exist.
+  - `evaluate_validate` does not gate `empty_rate`, does not verify denominator equality between `refit`/`served`/`bias_only`, and compares `refit.good_rate > bias_only.good_rate` without checking whether `bias_only` passed early/never gates.
+- **Worker CPU smoke measurements (reported in File 2 §4, dgx, B3DONOR25-11@500 ema):**
+  - `diagnose` on `s11r+s29r+fr11` (504 → 496 items after 2 crossing texts / 8 items dropped): `EOS_PATHOLOGY` (exit 3), head proof `<= 2.8e-6`; `s11r` judged 79 (never 8.86%, early 3.80%, caps-eq 74.68%), `s29r` judged 82 (never 12.20%, early 1.22%, caps-eq 79.27%), `fr11` judged 88 (never 1.14%, early 4.55%, caps-eq 43.18%).
+  - `fit` reproduced `fit2`: 161 presented items, 82 labelled fit items, `n_neg_only_items=0`, cosine 0.64468, bias `-0.2942 -> +1.9313` (`+2.2255`), pooled replay screen: served good `33/83` (never 7) → refit good `76/83` (never 0, early `2/83`). Labelled shares: `fr 0.88`, `it 0.89`, `cs 0.65`, `en 0.54`, `sw 0.57`, `rw 0.60`, `yo 0.16`, `hi 0.05`, `xh 0.05`.
+  - `validate` on `s11r + fr11`: `FAIL` (exit 4); `s11r` judged 29 (`good 0.24 -> 0.90`, `early 1/29`, `never 0`), `fr11` judged 26 (`good 0.73 -> 0.96`, `early 1/26`, `never 0`), `bias_only chosen=None`.
+- **Context measurements (reported in prompt; primary logs not in bundle):** B3@500 multi-regime refit eliminated PV caps (0 vs 10) with FR PER `+0.0035`; PT refit eliminated PV caps (0 vs 12) but broke unseen FR (`+0.13` PER, premature stops); DE healthy control refit harmed (`+0.04` PER, early stops).
+
+### HYPOTHESIS / UNVERIFIED
+- **Hypothesis:** `eos_head_refit.py --branch cfg --cfg 1` uses `zu + cfg*(zc - zu)` (and nothing else depending on `zc - zu` or the `.npz`'s stored `cfg` array) — **unverified** without inspecting `eos_head_refit.py`.
+- **Hypothesis:** `DEFAULT_SHIFTS = [-3.0, ..., +1.0]` is a *threshold* shift (negative = lower threshold = earlier stop) rather than a *logit* shift — **unverified** without inspecting `eos_replay.py`; if it is a logit shift, the sign is inverted for caps repair.
+- **Hypothesis:** `empty` in `eos_replay.table` is disjoint from `early` — **unverified** without inspecting `eos_replay.py`.
+- **Hypothesis:** `fit2`'s offline `early` rate (`1/29`, `1/26`) reflects true rate `<= 2%` + small-sample noise rather than an elevated premature-stop rate (with `n=55` unique items, `p=0.30` against `2%`, but 95% upper bound is `11.0%`).
+- **Hypothesis:** `derive_eos_ckpt.tree_diff` checks all tensor dtypes, NaNs, and nested optimizer/metadata structures, and `replace_head` reshapes 1-D `extract_head_to` weights back to `[1, D]` — **unverified** without inspecting `derive_eos_ckpt.py`.
+
+---
+
+## Q1 — Implementation Defects & Silent Wrong-Number Risks
+
+**Verdict: MULTIPLE REAL DEFECTS (7 blocking / high-severity issues found in `eos_repair.py`).**
+
+### 1. Presentation equivalence (`zc=zu`, `--cfg 1`, and serving `cfg != 2`)
+- **What `prove_max_abs <= 2e-3` DOES prove:** On the dumped trajectories, the original head applied to presented `zc` reproduces the hooked `logit` tensor within `2e-3` (`<= 2.8e-6` observed). Because `zu = zc = z`, any linear combination `zu + c*(zc - zu)` or logit blend `head(zu) + c*(head(zc) - head(zu))` algebraically reduces to `zc` / `head(zc)` for **any** finite `c`, even if `eos_head_refit.py` read the `.npz`'s `cfg` array instead of CLI `--cfg 1.0`.
+- **What it does NOT prove:**
+  1. It does **not** prove `eos_head_refit.py` ignores `zc - zu` or `.npz["cfg"]` for anything else (e.g. feature scaling, branch checks, or assertions) — `cfg_features()` in `eos_repair.py` is only a self-contained mirror, not a test of `eos_head_refit.py`.
+  2. It does **not** prove that the hooked `logit` equals the final EOS decision scalar if the serving loop post-processes `out_eos` outputs across CFG streams outside the hooked module.
+- **What breaks if serving `cfg != 2` (or `cfg != dump_cfg`):**
+  1. **Autoregressive state-distribution shift:** Changing serving `cfg` alters the guided acoustic latents fed back at every step, shifting the backbone hidden states `z_t` out of distribution for the refitted linear head. A refit dumped at `cfg=2` is invalid at `cfg=1` or `cfg=3`.
+  2. **Silent `cfg` overwrite bug in `run_export`:** `cfg_value = cfg if cfg is not None else vf_fit.get("cfg")` checks `checkpoint_sha256` and `weights` against `fit_receipt["valid_for"]`, **but never checks `cfg == vf_fit["cfg"]`**. Passing `--cfg 1.5` with a `cfg=2.0` fit receipt silently stamps `valid_for.cfg = 1.5` and exits 0.
+  3. **Zero runtime enforcement:** As File 3 admits, evaluators do not read `valid_for`, so serving with the wrong `--cfg` or `--weights` fails silently.
+
+### 2. Split filtering, universe integrity, and leakage risks
+1. **`run_diagnose` reads the `confirm` split (leakage bug):** Unlike `run_fit` and `run_validate` (which explicitly skip `split == "confirm"` because it is reserved for free-running confirmation), `run_diagnose` feeds all splits (`fit`, `replay`, `confirm`) into `replay.table`. This leaks `confirm` into the `SKIP-REPAIR` vs `PROCEED-TO-REPAIR` decision and inflates `diagnose` denominators ~3× relative to `validate`.
+2. **`_prepare` (used by `diagnose` & `validate`) bypasses `adapter.join`:**
+   - **No speaker-disjointness or `split_of` verification** in `validate` — corrupted or speaker-leaked `items.jsonl` can PASS `validate`.
+   - **No `valid_for` consistency check across regimes** — `diagnose` and `validate` never read `d["meta"]` (`eos_dump.json`), so dumps from different checkpoints, `weights` (`raw` vs `ema`), or `cfg` values are silently mixed.
+   - **Duplicate IDs silently overwrite** in `by_id = {it.get("id"): it for it in kept_items}` and `filter_items_crossing`'s `by_id[fn(r)] = r`. If two regime dumps share `(condition, filename, seed)`, labels from one regime silently attach to the other.
+   - **Silent missing-label dilution:** `n_missing_label` conflates intentional crossing-text drops with unlabelled trajectories and never fails closed; a 70%-missing items file can still return `EOS_HEALTHY` or `PASS`.
+3. **Subset crossing-text omission:** If `validate` is invoked on a subset of the `fit` dumps (as in File 2 §4: `fit` on `s11r+s29r+fr11`, `validate` on `s11r+fr11`), and IPA lives only in `dump_index.jsonl` (not `items.jsonl`), `text_key_for(it, None)` returns `None` for items from the omitted dump — silently failing to drop texts that crossed between the omitted dump and the validated dump. Also, `text_key_for` uses raw string equality (no whitespace/Unicode normalization) and silently degrades to a no-op if `ipa`/`text` are absent.
+4. **Silent exception swallowing:** `filter_items_crossing` and `run_fit` catch `Exception` around `item_id(r)` and skip malformed dump rows instead of failing closed.
+
+### 3. Gate denominators & correlated pooling
+1. **Repeat-seed non-independence:** `s11r` and `s29r` are two seeds of the same panel (same speakers and texts, hashed to the same splits by `split_of`). Pooled `fit2` `replay` `n = 83` is **not** 83 independent trials (`s11r` 29 + `fr11` 26 = **55 unique items**, with `s29r` repeating `s11r`). Pooling them inflates apparent precision and double-weights the multi-lang panel in `fit` relative to single-seed `fr11`.
+2. **`empty_rate` is ungated:** `empty_table_row()` includes `empty` and `empty_rate`, but neither `evaluate_diagnose` nor `evaluate_validate` checks it. If `empty` (frame-0 / immediate stop) is disjoint from `early` in `eos_replay.py`, a catastrophic immediate-stop head could pass `early_rate <= 0.02` and `never == 0` whenever `served.good_rate` was very low (e.g., `0.24 -> 0.30` with `empty_rate = 0.70`).
+3. **Unpaired / unverified denominator parity:** `evaluate_validate` reads `judged = refit.get("judged")` without asserting `refit["judged"] == served["judged"] == bias["judged"]`. If `censored` depends on stop time, candidate rates have different denominators (violating paired common-sample rules).
+4. **Severe labeller selection bias ungated:** `hi` (5%), `xh` (5%), `yo` (16%) are almost completely excluded from `judged`, yet `validate` gates only regime-pooled `all` with no `labelled_share` floor.
+
+### 4. Bias selection asymmetry & sign check
+1. **Per-regime vs pooled asymmetry:** `run_fit` screens pooled across all regimes, whereas `run_validate` calls `replay.screen` separately per regime. That grants `bias_only` $K$ regime-specific bias parameters against `refit`'s single shared head (or starves per-regime `bias_only` selection on small `fit` splits).
+2. **CRITICAL UNVERIFIED SIGN CHECK on `DEFAULT_SHIFTS = [-3.0, ..., +1.0]`:** `fit2` increased bias by `+2.23` (`-0.29 -> +1.93`) to stop caps. If `eos_replay.screen` applies shift to the **threshold** (`logit >= threshold + shift`), then `[-3.0 .. +1.0]` covers earlier firing (up to `-3.0` threshold reduction). If it adds shift to **logits**, the grid has the **wrong sign** for caps repair (explaining `chosen = None`). Must verify in `eos_replay.py` and document explicitly.
+3. **`bias_only` replay safety unchecked:** `evaluate_validate` rejects `refit` whenever `refit.good_rate <= bias_only.good_rate` even if `bias_only` violated `early_rate` or `never == 0` on `replay`.
+
+### 5. Export bit-exactness proof scope & pipeline defects
+1. **Standalone `export` is NOT fail-closed:** `--validate-receipt`, `--fit-receipt`, and `--diagnose-receipt` are optional and only passed to `_gate_summary()`. `export` happily exports and exits 0 given a **FAILED** `validate.json`, a `validate.json` for a **different** head, or no validation at all.
+2. **Incomplete head-replacement proof:** `replaced_ok` compares `b[group][kw]` to the mutated `ck[group][kw]` (not the input `head` tensor!) and checks `b[group][kw].dtype == a[group][kw].dtype` while omitting `b[group][kb].dtype == a[group][kb].dtype`.
+3. **Dual-weight hazard:** Exported `.pt` keeps the *other* weight set (`raw` when `weights="ema"`, or vice versa) with the **un-repaired** head and keeps stale `optimizer` tensors verbatim — easy to misuse as a wrong-weights inference model or a training parent.
+4. **False atomic-write claim:** `derivation.json`, `config.json`, `checkpoint_NNNNNN.json`, `labels_fit.json`, and `stems.json` are written directly (not via `write_json_atomic`), and `extract_head_to` omits `fsync` before `os.replace`.
+5. **Silent `--items` fallback in `run_pipeline`:** `if not items or not Path(items).exists():` silently invokes `eos_label_dump.py` if a user passes a typo'd `--items` path instead of raising `FileNotFoundError`. Also `--weights` / `--head-set` validation happens *after* fit/validate instead of upfront.
+6. **Missing provenance in `fit_receipt.json`:** `run_fit` does not record the input dump directories or their `index_sha256`/`meta_sha256` (unlike `diagnose` and `validate`), and none of the receipts record `eos_replay.py` or `eos_fit_adapter.py` SHA-256s.
+7. **`load_head_arrays` silent default:** Passing a checkpoint `.pt` without `weights` silently loads `raw` rather than failing; `run_diagnose` / `run_validate` omit `--head` by default (`not_proven_no_head`).
+
+---
+
+## Q2 — Principled Gate Design & Verdict on `fit2`
+
+**Verdict on current gate: STATISTICALLY BROKEN AT `n=26..29` (0-event cliff + under-powered lower floor).**  
+**Verdict on `fit2` under principled gate: `INCONCLUSIVE` (under-powered for automatic offline PASS, NOT `FAIL` — eligible for free-running confirmation or panel widening).**
+
+### Why the current gate fails statistically
+- At `n = 26..29`, `early_rate <= 0.02` requires `early == 0` (`0.02 × 29 = 0.58 < 1`). Even if a refitted head achieves the exact target true rate $p = 0.02$, the false-rejection probability is $1 - 0.98^{29} = 44.3\%$ on one regime and $1 - 0.98^{55} = 67.1\%$ across two regimes.
+- Simultaneously, `VAL_MIN_JUDGED = 20` is too small to certify safety: `0/20` still has a one-sided 95% Clopper-Pearson upper bound of `13.9%`.
+
+### Proposed Principled Two-Level Paired Gate (Offline Replay Screen)
+Define `premature = early + empty` (confirming `eos_replay.py` disjointness) and compute all candidate comparisons on **paired common judged items** (de-duplicated across repeated seeds for pooled CIs; seeds of the same utterance are clustered, not independent trials):
+
+1. **Sample-size & coverage floor (fail `INCONCLUSIVE` if unmet):**
+   - Per regime: `judged >= 30` (unique utterances) AND `labelled_share >= 0.50` (for regimes claiming validated status).
+   - Pooled unique replay items across regimes: `judged_unique >= 80` (for offline screen → confirmation; `>= 100` if tighter 5% bound desired).
+2. **Premature-stop gate (CI upper bound pooled + catastrophe & paired non-regression per regime):**
+   - **Pooled (unique items):** point estimate `premature_rate <= 0.03` **AND** one-sided 95% Clopper-Pearson upper bound $U_{95}(\text{premature}) \le 0.08$.
+   - **Per regime (avoids 1-event cliff while catching PT→FR / DE-control regressions):**
+     - Point estimate `premature_rate <= 0.05` **AND** one-sided 95% Clopper-Pearson **lower** bound $L_{95}(\text{premature}) \le 0.02$ (no statistical rejection of $H_0: p \le 0.02$; at `n=29`, `k=1` gives $L_{95}=0.18\%$ PASS, `k=3` gives $L_{95}=2.9\%$ FAIL), **AND**
+     - **Paired non-regression vs `served`:** net new premature stops $(\text{served non-premature} \to \text{refit premature}) - (\text{served premature} \to \text{refit non-premature}) \le \max(1, \lfloor 0.02 \cdot n_{\text{common}} \rfloor)$ and exact one-sided McNemar $p > 0.05$.
+3. **Never-stop gate:**
+   - Per regime: `never_rate <= 0.01` (equals `never == 0` for `n < 100`) AND `refit.never <= served.never`.
+4. **Good-rate improvement margin vs `served` (split pathological vs healthy guardrail regimes):**
+   - **Pathological regimes** (failed `diagnose`): paired $\Delta_{\text{good}} \ge +0.10$ (or $\ge 80\%$ reduction in `never+late`) with one-sided paired McNemar $p < 0.05$.
+   - **Healthy / guardrail regimes** (passed `diagnose`): **non-regression** paired $\Delta_{\text{good}} \ge -0.02$ (do **not** require strict `>` on an already-healthy regime!).
+   - Overall: at least one pathological regime must show significant paired gain.
+5. **Margin vs `bias_only` (pooled, symmetric, safety-filtered):**
+   - Select **one pooled** shift on the pooled `fit` split (matching `refit`'s single shared head, after verifying `DEFAULT_SHIFTS` sign/range).
+   - Compare against `bias_only` **only if** `bias_only` itself passes the replay premature/never gates above.
+   - If `bias_only` passes safety gates, require pooled paired $\Delta_{\text{good}}(\text{refit} - \text{bias\_only}) \ge +0.02$ (else prefer the 1-parameter bias shift: `USE_BIAS_ONLY`).
+
+### Applying the Proposed Gate to `fit2`
+- **`s11r` (`n=29`, pathological):** `good 0.24 -> 0.90` (`+65.5 pp`, PASS), `never 0/29` (PASS), `early 1/29 = 3.45%` ($L_{95}=0.18\% \le 2\%$, exact $p=0.44$ against 2%, PASS catastrophe guard), **but `n=29 < 30` (borderline INCONCLUSIVE)**.
+- **`fr11` (`n=26`, diagnosed pathology on early 4.55% / never 1.14%):** `good 0.73 -> 0.96` (`+23.1 pp`, PASS), `never 0/26` (PASS), `early 1/26 = 3.85%` ($L_{95}=0.20\% \le 2\%$, $p=0.41$ against 2%, PASS catastrophe guard), **but `n=26 < 30` (INCONCLUSIVE)**.
+- **Pooled unique items (`s11r + fr11`, `n=55`, excluding repeat-seed `s29r`):** `early = 2/55 = 3.64%` (`> 3%`), **one-sided 95% upper bound $U_{95}(2/55) = 11.0\% > 8\%$**, and `n=55 < 80`. (Even naive seed-pooled `2/83` has $U_{95}=7.4\%$, but treating `s11r` and `s29r` as independent is statistically invalid.)
+- **Missing fields needed to finalize:** `empty_rate`, paired McNemar early deltas vs `served`, and `DEFAULT_SHIFTS` sign verification.
+- **Outcome on `fit2`:** **`INCONCLUSIVE` (under-powered for auto-PASS; NOT `FAIL`)**. Unlike the current tool's hard `FAIL`, there is no statistical evidence of early-stop pathology ($p = 0.30$ against 2%), so `fit2` should not be discarded — either widen replay panels to `>= 30`/regime (`>= 80` unique pooled) to certify offline, or proceed under coordinator override to free-running `confirm` (which the prompt reports already passed on FR and PV).
+
+---
+
+## Q3 — Minimal Regime Coverage Contract Before Export
+
+**Verdict: ENFORCE EXPLICIT COVERAGE FLOOR + MANDATORY HELD-OUT-LANGUAGE & LENGTH-STRATIFIED CHECKS; SCOPE `valid_for` STRICTLY TO COVERED SLICES.**
+
+Given the two measured failure modes — **PT→FR unseen-language blowup (`+0.13` PER, premature stops)** and **DE healthy-control harm (`+0.04` PER, early stops)** — plus the measured **labeller dropout (`hi 5%`, `xh 5%`, `yo 16%`)**, `eos_repair.py export` should enforce:
+
+1. **Mandatory `EOS_PATHOLOGY` diagnose receipt (blocks DE-control harm):** Refuse export if `diagnose` returned `EOS_HEALTHY` or `EOS_INCONCLUSIVE` on the target checkpoint.
+2. **Per-language coverage & labeller-share floor (blocks silent unvalidated languages):**
+   - A language is added to `valid_for.covered_languages` **only if** it has `judged_replay >= 15` (unique items) **AND** `labelled_share >= 0.50` AND passes the per-language catastrophe guard (`premature_rate <= 0.05` or $L_{95} \le 0.02$, `never_rate <= 0.01`).
+   - Languages with `labelled_share < 0.50` (`hi`, `xh`, `yo` in `fit2`) are explicitly listed in `valid_for.unvalidated_languages` with reason `LOW_LABEL_COVERAGE`, never silently subsumed into a passing regime aggregate.
+3. **Mandatory held-out-language guardrail check (blocks PT→FR overfitting):**
+   - Require at least **one held-out-from-fit language** (with `judged_replay >= 20`, `labelled_share >= 0.50`) in `validate` passing the healthy/guardrail non-regression gate (`never == 0`, paired $\Delta_{\text{premature}} \le +0.02$, $\Delta_{\text{good}} \ge -0.02$).
+   - If the checkpoint is meant to serve unseen languages or general multilingual speech, missing this guardrail **blocks export** (or restricts `valid_for.scope = "CLOSED_LANGUAGE_SET_ONLY"`).
+4. **Length-stratified replay minimums (blocks short-utterance `empty` cutoffs & long-form internal-pause stops):**
+   - Stratify replay items by reference/speech duration (e.g., short `< 3 s`, medium `3–8 s`, long `> 8 s` / multi-clause).
+   - Require `judged >= 15` per served duration bucket and enforce the premature-stop catastrophe guard in **both** the shortest and longest buckets.
+   - Record `valid_for.validated_duration_range_s = [p05, p95]` (hard cap on claimed length generalization).
+5. **Regime / prompt / guidance completeness:**
+   - Every served `(cfg, lang_mode, prompt_regime)` combination must have its own validated dump; `export` refuses to claim coverage outside the validated tuple.
+6. **Two-stage export label:**
+   - Offline `validate` PASS produces `export_stage = "CANDIDATE_PENDING_FREE_RUNNING_CONFIRM"`. Promotion requires a separate free-running `confirm`-split confirmation receipt (PER/WER, caps, premature stops on pathological + healthy + held-out regimes).
+
+---
+
+## Q4 — Repeatability Across Acquisitions & Receipt/`valid_for` Adequacy
+
+**Verdict: REPEATABLE ONLY FROM UN-REPAIRED TRAINING ANCHORS WITH FULL RE-VALIDATION; CURRENT `valid_for` AND RECEIPTS HAVE SIGNIFICANT GAPS.**
+
+### Accumulation risks across generations ($G_k \to G_{k+1} \to \dots$)
+1. **Training-parent contamination:** Resuming acquisition from a repaired checkpoint $G_k^{\text{rep}}$ corrupts training both via stale Adam optimizer moments (verbatim-copied) and via L2-prior / gradient drift from the jumped head (`cosine = 0.64`, `Δbias = +2.23`). **Hard rule:** $G_{k+1}$ must always branch from the un-repaired training anchor $G_k^{\text{base}}$, and any repair on $G_{k+1}$ must fit fresh from $G_{k+1}$'s own head-silenced dumps and $G_{k+1}$'s own original `out_eos` as L2 prior.
+2. **Masking backbone separability decay:** Repeatedly applying D1 repair can conceal progressive loss of linear EOS separability in the shared backbone across generations. Track pre-repair `diagnose` rates, offline linear separability, `cosine_to_original`, and `|Δbias|` across generations; monotonic degradation is a training-recipe failure, not something to patch indefinitely.
+3. **Adaptive panel overfitting:** Because `split_of` uses a fixed salt (`"upb-eos-split/1"`), repeatedly inspecting `replay`/`confirm` outcomes across generations leaks human tuning decisions into the fixed speakers/texts. Periodically rotate or add fresh confirmation panels.
+4. **Stale dump panels after new-language acquisition:** Reusing $G_k$'s dump manifests on $G_{k+1}$ omits newly acquired languages, risking a PT→FR-style unseen-language failure on the new language (or catastrophic regression on retained languages if only the new language is dumped).
+5. **Unenforced `never_a_training_parent`:** Carrying `optimizer` verbatim inside the derived `.pt` while recording `never_a_training_parent: True` only in JSON makes accidental resume easy unless trainers actively reject derived checkpoints (or inference-only exports omit/flag optimizer keys).
+
+### Required re-validation scope after each new acquisition
+Every new generation requires a **full fresh cycle** (no head or gate carries over):
+1. Fresh head-silenced dumps covering **all retained languages + newly acquired language(s) + at least one held-out guardrail language + length strata**.
+2. Fresh `diagnose` (if `EOS_HEALTHY`, **SKIP-REPAIR** — never repair reflexively).
+3. If `EOS_PATHOLOGY`: fresh `fit` anchored to $G_{k+1}$'s own head, fresh `validate`, and fresh free-running confirmation on `confirm` verifying both non-regression vs $G_k^{\text{rep}}$ and improvement over $G_{k+1}^{\text{base}}$.
+
+### Adequacy of current receipts & `valid_for`
+- **Adequate:** Parent→repaired SHA-256 lineage, `checkpoint_sha256`/`weights`/`cfg`, `never_a_training_parent`, `cosine_to_original`, `items_filter`, `labelled_share_by_language`, `fit_tool`/`derive_tool`/`eos_repair.py` SHA-256s.
+- **Inadequate (gaps to add):**
+  1. `fit_receipt.json` is **missing** input dump paths and `dump_index.jsonl` / `eos_dump.json` SHA-256s.
+  2. All receipts are **missing** `eos_replay.py` and `eos_fit_adapter.py` SHA-256s (required by symmetric-deployment / milestone-integrity rules).
+  3. `valid_for` is **missing** serving-critical parameters (`threshold`, `countdown`, `lang_mode`, `unknown_language`) and coverage scope (`covered_languages`, `unvalidated_languages`, `held_out_languages_checked`, `validated_duration_range_s`, `export_stage`).
+  4. `export` receipt does **not** enforce cryptographic binding to a passing `validate` receipt, a matching `fit` receipt, and an `EOS_PATHOLOGY` `diagnose` receipt.
+  5. Receipts embed raw host paths and non-deterministic `phase_costs_s` (acceptable for worker-local runtime artifacts, but must be documented as non-committable to the public repo to align with the Developer Guide in File 3).
+
+---
+
+## Q5 — Verdict Per File
+
+### FILE 1: `experiments/prosody/eos_repair.py` — **SHIP-WITH-FIXES** (remains **Experimental** until blocking fixes + external dependency audit + worker `export`/`pipeline` smoke)
+**Blocking fixes:**
+1. **`run_export` fail-closed enforcement:** Check `cfg == vf_fit["cfg"]`; require `--validate-receipt` with `pass is True` (unless explicit override stamped into `valid_for`), verify `head_refit.sha256` matches both `fit` and `validate` receipts, verify `diagnose` verdict is `EOS_PATHOLOGY`; check exported head tensors against input `head` (not mutated `ck`) and verify bias dtype equality.
+2. **Exclude `confirm` split from `run_diagnose`** so `confirm` is never read offline.
+3. **Harden `_prepare` / `diagnose` / `validate`:** Enforce `valid_for` agreement across regime dumps, fail on duplicate `item_id` or dump-row ID collisions, enforce speaker-disjointness / `split_of` / language agreement in `validate`, distinguish crossing drops from unexpected missing labels (fail closed on unlabelled rows), and require `--head-orig` proof for `validate PASS`.
+4. **Verify `eos_replay.py` & fix validate gates:** Confirm `DEFAULT_SHIFTS` sign and `empty` semantics in `eos_replay.py`; gate `premature = early + empty`; assert common paired denominators across candidates; replace the `n~26` `early <= 0.02` cliff and healthy-regime `>` requirement with the Q2 two-level paired/CI gate + symmetric pooled safety-checked `bias_only` comparison.
+5. **Fix `run_fit` & receipt provenance:** Record dump dirs + `index_sha256`/`meta_sha256` in `fit_receipt.json`, record `eos_replay.py`/`eos_fit_adapter.py` SHA-256s in receipts, and add serving/coverage fields from Q3/Q4 to `valid_for`.
+6. **Fix `run_pipeline` silent fallback:** Fail closed (`FileNotFoundError`) if an explicit `--items` path does not exist instead of silently launching `label`; validate `--weights` / `--head-set` compatibility upfront.
+7. **Fix atomic writes:** Use tmp+fsync+replace (`write_json_atomic`) for `derivation.json`, `config.json`, `checkpoint_NNNNNN.json`, `labels_fit.json`, `stems.json`, and add `fsync` in `extract_head_to`.
+
+### FILE 2: `reviews/20261217_eosrepair_tool/REPORT.md` — **SHIP-WITH-FIXES**
+- Accurate and candid about limits, but requires minor factual corrections after File 1 fixes: remove the overbroad "all outputs written atomically (tmp+fsync+replace)" claim until fixed, note `s11r`/`s29r` repeat-seed non-independence in `fit2`'s `n=83` pooled screen, and note the `confirm`-split read in `diagnose` and `DEFAULT_SHIFTS` sign verification.
+
+### FILE 3: `docs/RESEARCH_TOOLS.md` (§30) — **SHIP-WITH-FIXES**
+- Update in the same commit as File 1 fixes: align the atomic-write claim, `diagnose` split scope, updated Q2 gate table, Q3/Q4 `valid_for` coverage/serving fields, and mandatory `validate` binding in `export`; note that worker receipts carry local paths/timings and are not committed raw to the public repo.

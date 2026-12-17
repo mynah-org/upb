@@ -270,6 +270,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   fragment structure proven, tradeoff curve remains. DE ç QUOTABLE
   incl codec. **Next:** distillation/preconditioning (r8 + Neon review),
   PT nasal cell (running), T3 share tuning. Queues drained; budget ≈150/380.
+- **NIGHT-4 2026-12-17 (receipt `reviews/20261217_night4/RECEIPT.md`):**
+  historical D1 EOS-head refit recovered verbatim (Mixed21 caps→0) and
+  replicated on UPB-native: B3 multi-regime PASS (PV caps 0, FR Δ+0.0035),
+  PT PASS in-regime / FAIL unseen-language FR, DE healthy control HARMED
+  (+0.04 PER) ⇒ diagnose-first mandatory. Official gated tool
+  `experiments/prosody/eos_repair.py` shipped (Neon #6a fixes; #6b pending),
+  deployed symmetric. Upstream Kyutai audit: foundation current but UPB
+  serving bypasses #319/#334; target-end-truth lineage absent. Pocket
+  Duplex sw-<unk> verified NOT a UPB confounder. SEQ preservation screen
+  all fail; PT anchor-transfer falsified; PT nasal cell INCONCLUSIVE.
+  **Next:** Neon #6b verdict → tool pipeline smoke on fresh checkpoint;
+  distillation (r8) for SEQ; T3 share tuning. Budget ≈155/380, queues drained.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

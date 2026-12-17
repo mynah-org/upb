@@ -394,6 +394,12 @@ measurer exists.
   Δ+0.032, capability replay + EOS anchor Δ+0.036. Regression is diffuse
   (non-ç/x subs 59%, deletions 23%; ç retained 0.965). Phase A gradients
   at SEQ θ: backbone cosines ≈0 all bands/subgroups; encoder −0.167.
+- D1 EOS-head refit (historical Mixed21 repair, replicated §43): refit of
+  ONLY the linear EOS head on the checkpoint's own free-running states
+  eliminates PV caps on B3@500 (10→0, FR PER +0.0035 multi-regime fit),
+  PTACQ (12→0 in-regime; unseen-language FR breaks +0.13), T3C2 (5→0);
+  HARMS healthy DEACQ (+0.04 PER) ⇒ diagnose-first, regime-coverage and
+  early-stop gates are mandatory (tool: experiments/prosody/eos_repair.py).
 - Speaker count excluded as caps driver (§36 cross): FR 72spk/1h caps 4/3
   = FR 24spk/1h; DE 62spk/3.1h caps 1/2. Nasal-final donor load partially
   causal: FRNAS (0% nasal-final) caps 7/7 vs B3 10/13 at PER +0.012;
