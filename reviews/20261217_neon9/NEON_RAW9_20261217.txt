@@ -1,0 +1,110 @@
+Confirmed: `===== END OF INPUT =====` marker received; **4 files** received (`reviews/20261217_seqdist/REPORT.md`, `reviews/20261217_seqdist2/REPORT.md`, `reviews/20261217_seldistill/DESIGN.md`, `docs/SUPERVISED_TRACK.md` §§37–45). Read-only review; no files edited, no commands run, no GO granted.
+
+---
+
+### Q1. Dose-response interpretation (λ=1 operating point, λ=2 stall, 1.43× scaling) & alternative mechanisms
+
+**Evidence classification**
+- **MEASURED:**
+  - DE ΔPER vs parent (paired, s11, `n=100`): λ=0 (`SEQANCH`, eos-only) `+0.0360 [+0.0255, +0.0471]` → λ=1 (`SEQDIST`) `+0.0144 [+0.0051, +0.0237]` (paired vs `SEQANCH` `−0.0217 [−0.0329, −0.0114]`) → λ=2 (`SEQDIST2`) `+0.0151 [+0.0070, +0.0237]` (paired λ2−λ1 `+0.0007 [−0.0074, +0.0093]`, sign `p=1.0`).
+  - Telemetry (20 aggregated rows, median ≥step 50): `anchor_vel` fell 29% (`0.00272 → 0.00192`, `0.71×`; RMS `4.25% → 3.59%`), so `anchor_vel_weighted_ratio` rose `0.00902 → 0.01294` (`1.43×`; step 500 `1.54×`). Aggregate batch `flow` was flat (`0.3012 → 0.3017`, `Δ +0.0005`).
+  - Divergence across non-DE metrics from λ=1 → λ=2: PV macro improved nominally (`+0.0145 → +0.0055`, paired `−0.0090 [−0.0242, +0.0054]`), PV valid caps dropped (`4 → 2`), DE caps dropped (`8 → 4`, `p=0.125`), and ç recall rose (`216/226 → 221/226`); meanwhile ES pooled rose toward the ceiling (`0.0883 → 0.0933`, margin `0.0017`; paired ES mean-utt `+0.0062 [−0.0028, +0.0159]`, `p=0.46`).
+- **NEGATIVE (scoped):** Doubling `λ_vel` from 1 to 2 fails to improve DE retention on this recipe/panel/seed.
+- **HYPOTHESIS / UNVERIFIED:** Per-term gradient norms (`‖λ∇L_vel‖/‖∇L_flow‖`), ES-donor-only flow loss, and whether the residual `+0.015` is a hard floor vs slow hyperbolic decay.
+
+**Assessment of the dose-response interpretation**
+1. **Operational choice (`λ=1` operating point, no `λ=4`): SOUND.** Under pre-committed `DESIGN.md §1.2`, `STALLS` fires cleanly, ES margin is down to `0.0017`, and `λ=4` has poor expected information.
+2. **Mechanistic reading ("0.9% loss share + 1.43× scaling proves saturation"): OVERSTATED.** Two mathematical points separate loss magnitude from optimization dynamics:
+   - *Irreducible-variance denominator fallacy:* `flow ≈ 0.30` is dominated by irreducible conditional flow-matching target noise (`u_t = x_1 − x_0`), whereas `anchor_vel = E[‖v_θ − v_parent‖²]` is **noise-free** (matched `x_t, t`, dropout). A ~1% loss ratio can already carry a large *coherent* gradient-signal ratio, especially under Adam where `m_t / √v_t` amplifies low-variance gradients.
+   - *Power vs hyperbolic diminishing returns:* On a simple `Δ(λ) = Δ_0 / (1 + cλ)` curve fit to λ=0 (`+0.0360`) and λ=1 (`+0.0144`, giving `c = 1.5`), λ=2 predicts `Δ(2) = +0.0090`, i.e., a paired gain of only **`−0.0054`**. That `−0.0054` lies well inside the observed 95% CI `[−0.0074, +0.0093]` (SE ≈ `0.0043`). Thus λ=2 rules out a large linear drop (`≥ 0.008`), **not** slow hyperbolic diminishing returns.
+
+**Alternative mechanisms for DE stall + ES margin erosion at λ=2 (all HYPOTHESES)**
+1. **Off-support / unanchored pathway floor (best fit to the multi-metric divergence):** λ=2 *did* tighten conditioned replay velocity (`0.71×`), PV macro (`−0.0090`), PV/DE caps (`4→2`, `8→4`), and ç recall (`216→221`), yet general DE PER stalled (`+0.0144 → +0.0151`, 78% diffuse other-subs). That pattern points squarely at what conditioned replay velocity does *not* cover:
+   - (a) **Unconditional CFG branch drift** (`v_uncond` untouched at `null_prob=0`, amplified at `cfg=2`);
+   - (b) **Replay-support / 70-30 composition dilution** (70% of the doubled anchor budget went to PV — which improved — and the 30% DE pool is enriched for ç/x — which improved — while general DE phonetic contexts outside replay stayed unanchored and extra global stiffness taxed ES);
+   - (c) **Free-running exposure bias** (teacher-forced latent matching misses student-rollout state shift).
+2. **Adam per-parameter normalization saturation:** In directions where low-variance `∇L_vel` already dominates `v_t`, doubling `λ` is partially divided out by `√v_t` (explaining why raw `anchor_vel` shrinks only 29% rather than 50%), whereas in ES-dominated directions where `v_t` is set by noisy ES `flow`, doubling `λ` genuinely doubles the restoring pull and nudges ES up (`+0.0062`).
+3. **Why aggregate `flow` telemetry stayed flat (`+0.0005`) despite ES PER rising (`+0.0062`):** `flow` averages 75% replay + 25% ES donor over irreducible variance `~0.30`; an ES-donor-only loss increase of `+0.008` shifts aggregate `flow` by only `+0.002`, invisible in 20 noisy rows. Flat aggregate `flow` does **not** rule out ES plasticity tax.
+4. **Conditioning (`z`) compensation:** `flow_net` may partially absorb residual upstream `z` drift on replay rows while leaving off-replay `z` drift exposed at inference.
+
+---
+
+### Q2. Lever ranking by expected information & single next screen per NULL/Z branch
+
+**Ranking of the 6 named levers (expected causal information per GPU-h + code/review risk)**
+1. **Null-branch velocity distillation (`SEQDISTNULL`, `null_prob=0.5`, running):** Zero code; probes a completely unanchored inference pathway (`v_uncond`). Highest orthogonal information. *(Readout check: inspect `anchor_vel_null_rel` vs `anchor_vel_rel`; at `p=0.5`, `n_null ~ Bin(6, 0.5)` gives only `0.5·λ` expected weight with step variance.)*
+2. **Final-`z` anchor (`SEQDISTZ`, `w_z=0.5`, running):** Zero code; cleanly tests whether upstream `z` drift persists under `flow_net` compensation. *(Readout check: verify `anchor_z` actually dropped in telemetry — `w_z=0.5` was loss-share calibrated, not gradient-calibrated, and `anchor_z` has zero gradient into `flow_net`.)*
+3. **DE-rows-only anchoring (`acquire3`-only mask, variant (b)):** Smallest unbuilt code surface (`objective3.py` untouched); directly tests whether 70% PV anchoring is diluting DE and spending ES plasticity. **Critical design caveat:** because PV macro *already* failed at λ=1 (`+0.0145`) and improved at λ=2 (`+0.0055`, caps `4→2`), dropping PV velocity anchoring to `0` risks blowing up PV. Implement it as **per-language anchor weights** (e.g., `de=2.0, pv=1.0` alongside pure `de=1.0, pv=0.0` as a special case) — nearly identical `acquire3.py` diff, far higher decision value.
+4. **Two-phase acquire-then-consolidate (`acquire3` `--anchor-teacher-parent`, variant (e)):** Moderate code/provenance cost (two-checkpoint resume locking). Only high-information if **plasticity/rigidity** is actually binding; currently ES passes at both λ=1 (`0.0883`) and λ=2 (`0.0933`). Jumps ahead of (b) *only* if NULL or Z triggers ES failure (`>0.095`) while improving DE.
+5. **Intermediate hidden-state distillation (variant (d2)/(c), capture hooks):** High code/review/VRAM cost, unverified external `pocket_tts` layer hook path (`fl.transformer.layers`), and **zero localization evidence** (64-row branch-point audit still pending; SEQ-point cosines are near-zero across L0–23).
+6. **ARCH-03 soft preconditioning:** Last. Highest engineering/review burden (offline `C_DE`, regularized inverses, Adam-interaction design), staler metric (`C_DE` at `θ_0` vs dynamic Gauss-Newton `J_DE^T J_DE` in velocity distillation), and **0/4 Rule-2 conditions met** (condition 4 has contrary evidence).
+
+**Missing zero-code lever omitted from `DESIGN.md §2`:** **Rule-0 replay-support audit** (cited in `DESIGN.md §3–4`, never run). Evaluating `DEACQ` parent vs `SEQDIST-S11` on a 100-row sample of *in-pool DE replay utterances* (`~0.3 GPU-h`, zero code) discriminates **replay-coverage deficit** (in-pool Δ < `+0.005`, held-out `+0.0144` → fix via broader general-DE replay manifest, zero code) from **in-pool optimization/pathway deficit** (in-pool Δ ≈ `+0.014` → code levers (b)/(e) justified).
+
+**Single next screen under each NULL / Z outcome branch**
+- **Branch A — NULL or Z passes §37 DE/ES/ç gates (PV caps ≤ 3, or PV caps-only marginal while EOSPIPE is evaluated):**
+  → **s23 confirmation of the winning arm** (after fixing the `gen_fr500e` expect-path bug in queue templates). No new mechanism screen.
+- **Branch B1 — NULL improves DE (`Δ vs λ1 ≤ −0.005` to `−0.008` with `anchor_vel_null_rel > anchor_vel_rel` and ES headroom `≤ 0.092`), Z flat, still short of §37 DE CI-upper:**
+  → **Zero-code `SEQDISTNULL` at `null_prob=1.0`, `λ=1.0`** (doubles expected null weight to `1.0`, removes `Bin(6,0.5)` variance).
+- **Branch B2 — Z improves DE (`≤ −0.005` to `−0.008`, `anchor_z` drops, ES headroom), NULL flat, still short of §37:**
+  → **Zero-code higher calibrated `w_z`** (single dose step, e.g., `w_z=1.5–2.0`).
+- **Branch B3 — Both NULL and Z improve DE independently (`≤ −0.005` each) without clearing §37 alone, ES passes:**
+  → **Zero-code combined `NULL + Z`** (`null_prob=0.5, w_z=0.5, λ=1.0`) to test pathway additivity.
+- **Branch C — Either NULL or Z improves DE (`≤ −0.008`) BUT pushes ES `> 0.095` (rigidity trigger fires):**
+  → **Variant (e) two-phase acquire-then-consolidate** (Phase 2 from existing `SEQDEESR-S11` with frozen `DEACQ-S11` teacher).
+- **Branch D — Both NULL and Z stall (`< 0.008` DE gain, telemetry confirms both terms were active):**
+  → **Rule-0 in-pool DE replay-support diagnostic (~0.3 GPU-h, zero code)** first — NOT a trainer revision. If in-pool DE Δ `< +0.005`, next training screen is a **zero-code broadened general-DE replay manifest**; if in-pool DE Δ `≥ +0.010`, run **PhaseA2 64-row branch-point audit** + **variant (b) per-language reweighted anchoring**.
+
+---
+
+### Q3. Holding `DE→ES→PT` vs testing compounding now with λ=1 distill
+
+- **Immediate decision (while NULL and Z are running): HOLD is strictly right.** Launching `DE→ES→PT` today on `SEQDIST-S11` risks spending ~2.5+ GPU-h on a step-2 parent that could be superseded within hours by `SEQDISTNULL` or `SEQDISTZ`.
+- **Post-NULL/Z decision — separate *promotion* from *diagnostic compounding*:**
+  - **For a Track-S *promotable* chain:** Holding behind §37 DE/ES gates (and calibrated PT nasal contrast cell, §39) is **mandatory**. Starting a promoted generation from a parent with `+0.014` DE drift and 4–9 PV caps violates gate discipline.
+  - **If BOTH NULL and Z fail to pass §37 DE CI-upper (plateau at `~+0.014`):** After the cheap Rule-0 check, running **one explicitly pre-registered, non-promotable diagnostic `DE→ES→PT` probe** at the best available recipe (with DE+ES+PV in replay) IS scientifically valuable — because it distinguishes **linear compounding** (step 3 adds another `+0.015` to DE → single-step residual is fatal) from a **one-time specialist→multilingual shift** (step 3 adds `≈ 0` to DE → `+0.014` is a fixed tax, not exponential decay). That probe must be quarantined as diagnostic-only, never promoted, and note the structural confound that anchoring step 3 to the step-2 checkpoint freezes step 2's `+0.014` DE drift as the new teacher baseline.
+
+---
+
+### Q4. PV caps: veto-on-escalation-only vs blocking the cumulative chain
+
+**Measured facts:** Valid-only PV caps are seed-variable and non-trivial: parent `1` (s11) / `0` (s23); `SEQDIST λ=1` `4` (s11) / **`9` (s23, sign `p=0.0156`, 7.5% of valid items; plus DE caps `8` s11 / `7` s23 vs parent `3`)**; `SEQDIST2 λ=2` **`2` (s11)**; `SEQANCH` (`λ_eos=0.01`, no vel) `10` (s11).
+
+**Two critical points that change how caps must be treated:**
+1. **`DESIGN.md §1.2`'s assumption that "caps sit purely on the EOS pathway, outside velocity dose" is an UNPROVEN HYPOTHESIS partially contradicted by λ=2.** Raising `λ_vel` 1→2 at fixed `λ_eos=0.01` cut PV valid caps `4→2` and DE caps `8→4`, whereas `λ_eos=0.01` alone (`SEQANCH`) had `10` PV caps and wild telemetry jitter (`anchor_eos_weighted_ratio` `0.30–5.52`). EOS is read off free-running backbone trajectories; acoustic/CFG drift can push rollouts into non-stopping states even with an anchored EOS head.
+2. **Post-hoc EOS repair (`EOSPIPE` / D1) CANNOT rescue an intermediate training parent.** `docs/SUPERVISED_TRACK.md §43` explicitly states: *"A refitted checkpoint is never a training parent (playbook rule)."* If you advance a parent with 9/120 PV caps into step 3 (`PT`, which itself has nasal vowels and high native caps `11/12` per §41), step 3's `--anchor-eos` literally distills the degraded EOS behavior and compounds non-stopping failures into backbone weights.
+
+**Right role of PV caps (two-tier rule):**
+- **Single-step s11 mechanism screens:** Keep PV caps as **veto-on-escalation + tracked clause** (not an instant kill on acoustic-retention hypotheses, because 4 vs 3 on 120 items has high seed variance).
+- **Promotable cumulative chain (`DE→ES→PT` Track-S lineage) and §37 promotion:** **PV caps MUST block the chain** (`≤ 3` valid-only on both seeds in the *training parent itself*, achieved via training-time prevention — e.g., `SEQDISTNULL`, `TRIM`, `FRNAS`, or `anchor_eos` audit — NOT post-hoc D1 head refit). Only a quarantined, non-promotable diagnostic compounding probe may bypass caps (and must treat caps explosion as a primary readout).
+
+---
+
+### Q5. Flaws in the evidence chain and whether they change decisions
+
+1. **DEACQ parent itself FAILS the §37 `ç|x` FA gate + one-token granularity + rule flip (CHANGES `ç|x` interpretation — HIGH):**
+   - **MEASURED:** `DEACQ-S11` parent has `x` FA = **`5/70 = 0.0714`** (`seqdist/REPORT.md §6`), which *already exceeds* `≤ 0.05` (`≤ 3/70`). With only `70` `x` tokens (`1.43%` per token), `SEQDIST2`'s primary-rule "FAIL" (`4/70 = 0.0571`, better than parent's `5/70`!) flips to `1/70 = 0.0143` (PASS) under the codec threshold (`−3.7168` vs `−3.8497`). Furthermore, the `ç|x` exporter/calibration chain is still **provisional / unreviewed**, and `s23` `ç|x` was not run.
+   - *Decision impact:* Do not weaken §37 retroactively, but **do not branch on a 1-token `x` FA flip (`3/70` vs `4/70`)**. Before promotion relies on `ç|x`, independently review the exporter/calibration chain and reconcile the `n=70` denominator / parent baseline (`5/70`) via a pre-registered update (e.g., paired vs-parent FA delta or expanded `x`-token panel).
+2. **`n=100` DE panel power & CI half-width vs §37 gate arithmetic (CHANGES interpretation of "CI-upper FAIL" and "STALLS" — HIGH):**
+   - **MEASURED:** Paired DE 95% CI half-width is `±0.0084–0.0093` (`SEQDIST s11` `+0.0144 [+0.0051, +0.0237]`; `s23` `+0.0139 [+0.0057, +0.0223]`).
+   - *Consequence:* Passing `CI-upper ≤ +0.020` requires a point estimate `≤ +0.011` (true Δ `≤ +0.007–0.008` for 80% power), and `DESIGN §1.2`'s `−0.008` rule is under-powered for `−0.005` hyperbolic gains. Keep the `n=100` panel unchanged for historical continuity, do not weaken §37, but account for this power floor when reading `SEQDISTNULL` and `SEQDISTZ` (an arm at `+0.009` with CI-upper `+0.018` is a real pass; an arm at `+0.010` vs `+0.014` is noisy on `n=100` single-seed).
+3. **No matched control at seed 23 (CHANGES confidence in seed replication — HIGH for attribution, LOW for immediate NULL/Z):**
+   - **MEASURED:** `SEQDIST-S23` replicates the *vs-parent* residual (`+0.0139` vs `+0.0144`), **not** the `−0.022` distillation gain over `SEQREP`/`SEQANCH` (neither exists at s23). Given the §28 seed-lottery precedent (`s11` rescue, `s23` inert), s23 replication of the velocity gain remains **UNVERIFIED**. Before promoting any winning distillation arm, verify a paired gain over `SEQDIST-S23` (or run a matched s23 control).
+4. **Telemetry blind spots (MODERATE — limits mechanistic inference, does not flip Q1/Q2):**
+   - 20 aggregated rows only, no per-term gradient norms, no donor-vs-replay `flow` split (masking ES interference), `anchor_z` omitted from readout CSV, and serving `cfg` value (`upb_true_cfg2` assumed `cfg=2`) flagged unverified against the evaluator invocation (`DESIGN.md §5`) — verify `cfg=2` immediately since `SEQDISTNULL`'s mechanism depends on CFG!
+5. **Operational & provenance gaps (LOW for Q1–Q4 screens, HIGH before promotion):**
+   - `SEQDIST-S23` DE/ES queue entries remain `INCONCLUSIVE`/`BLOCKED` due to the `gen_fr500e` expect-path template bug (manual `preserve_score.sh` recovery produced valid MEASURED artifacts, but the template bug must be fixed before s23 confirmation or `DE→ES→PT`).
+   - PV panel has only `12` sentences/valid language (`60` valid units; λ=2 PV macro CI-upper sits on the exact boundary: `+0.0208` STIT vs `+0.0200` stratified bootstrap), `DEACQ-S23` PV is `PARTIAL`, EMA export hashes were not re-verified beyond train config parentage, wall times (`563 s`, scoring `0`) are unverified in-repo, and no listening/STIT audio QC has been run.
+
+---
+
+### Verdicts & One Recommended Next Screen
+
+- **Q1 Verdict — PARTIALLY SOUND (operational choice SOUND; mechanistic saturation OVERSTATED):** Keeping `λ=1` and skipping `λ=4` is right, but `0.9%` loss share and `1.43×` scaling do not prove a hard floor on `n=100` (consistent with both an off-support/unconditional/replay-dilution floor and slow hyperbolic diminishing returns + Adam normalization). Flat batch `flow` does not exclude ES-donor rigidity.
+- **Q2 Verdict — SOUND RANKING WITH ONE CRITICAL OMISSION:** Ranking `null-branch > final-z > DE-reweighted anchor (b) > two-phase (e) > hidden-state (d2) > ARCH-03` is right (with (b) generalized to per-language weights to protect PV), **but Rule-0 in-pool DE replay-support check must precede any code-changing lever if NULL and Z both stall.**
+- **Q3 Verdict — HOLD NOW (SOUND); CONDITIONAL DIAGNOSTIC PROBE ONLY ON PLATEAU:** Hold `DE→ES→PT` while NULL/Z run and hold any *promotable* chain behind §37 DE/ES gates. Only if NULL and Z both plateau near `+0.014` (and after Rule-0) is a quarantined, non-promotable diagnostic `DE→ES→PT` compounding probe justified.
+- **Q4 Verdict — TWO-TIER ROLE (BLOCK PROMOTABLE CHAINS; VETO-ONLY ON SCREENS):** Caps-as-veto-on-escalation is right for single-step s11 screens, **but PV caps (`≤ 3` valid-only in the training parent itself) MUST block any promotable cumulative chain**, because D1/EOSPIPE checkpoints cannot be training parents (§43) and `λ=1` s23 hit `9/120` valid caps (`p=0.0156`).
+- **Q5 Verdict — THREE MATERIAL EVIDENCE-CHAIN FLAWS:** (1) `DEACQ` parent itself fails `x` FA (`5/70`) on a 70-token, unreviewed, threshold-sensitive `ç|x` chain; (2) `n=100` CI half-widths (`±0.009`) require true DE Δ `≤ +0.008` to pass §37 reliably and under-power `−0.005` comparisons; (3) no s23 matched control exists to verify the distillation gain across seeds. Plus confirm evaluator `cfg=2` and fix the `gen_fr500e` expect-path bug before s23 confirmation.
+
+**One Recommended Next Screen (immediately following `SEQDISTNULL` and `SEQDISTZ` readouts):**
+- **Default (if neither NULL nor Z passes §37 outright and neither shows a clear `≤ −0.005` zero-code extension signal):** **Rule-0 in-pool DE replay-support diagnostic** (generate + score `DEACQ-S11` parent vs `SEQDIST-S11` on a 100-utterance sample drawn from the DE slice of `seqrep_replay/replay_mixed.jsonl`, `~0.3 GPU-h`, zero trainer code) — this single cheap check decides whether the residual `+0.014` requires a **zero-code broadened general-DE replay manifest** (if in-pool Δ `< +0.005`) or a **code-changing `acquire3` per-language anchor screen** (if in-pool Δ `≥ +0.010`), preventing premature trainer engineering. *(Override: if NULL or Z passes §37 DE/ES/ç gates, skip directly to **s23 confirmation** of that arm after fixing the `gen_fr500e` queue template bug; if one/both show partial `≤ −0.005` DE gain with ES headroom, run zero-code `null_prob=1.0` or `NULL+Z` before any code change.)*
