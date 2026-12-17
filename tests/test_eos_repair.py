@@ -289,16 +289,16 @@ def test_prove_max_abs():
 
 def test_evaluate_diagnose_healthy_and_pathology():
     healthy = er.evaluate_diagnose({
-        "A": {"all": _row(100, never=1, early=2, late=10, good=87)},
-        "B": {"all": _row(50, never=0, early=1, late=0, good=49)}})
+        "A": {"all": _row(100, never=1, early=2, late=10, good=87), "labelled_share": 0.9},
+        "B": {"all": _row(50, never=0, early=1, late=0, good=49), "labelled_share": 0.9}})
     assert healthy["verdict"] == "EOS_HEALTHY" and healthy["recommendation"] == "SKIP-REPAIR"
     assert healthy["regimes"]["A"]["caps_equivalent_rate"] == 0.11  # reported, not gated
     assert healthy["regimes"]["A"]["premature_rate"] == 0.02
 
-    never_fail = er.evaluate_diagnose({"A": {"all": _row(100, never=2, early=0, good=98)}})
+    never_fail = er.evaluate_diagnose({"A": {"all": _row(100, never=2, early=0, good=98), "labelled_share": 0.9}})
     assert never_fail["verdict"] == "EOS_PATHOLOGY" and not never_fail["healthy"]
 
-    early_fail = er.evaluate_diagnose({"A": {"all": _row(100, never=0, early=3, good=97)}})
+    early_fail = er.evaluate_diagnose({"A": {"all": _row(100, never=0, early=3, good=97), "labelled_share": 0.9}})
     assert early_fail["verdict"] == "EOS_PATHOLOGY"
 
 
@@ -306,20 +306,21 @@ def test_evaluate_diagnose_premature_includes_empty():
     # empty (frame-0 stop) is disjoint from early in eos_replay.classify and
     # must count as premature: 3 empties / 100 fails the 2% diagnose gate
     # even with zero early.
-    out = er.evaluate_diagnose({"A": {"all": _row(100, never=0, early=0, empty=3, good=97)}})
+    out = er.evaluate_diagnose({"A": {"all": _row(100, never=0, early=0, empty=3, good=97), "labelled_share": 0.9}})
     assert out["verdict"] == "EOS_PATHOLOGY"
     assert out["regimes"]["A"]["premature_rate"] == 0.03
     assert out["regimes"]["A"]["premature_count"] == 3
 
 
 def test_evaluate_diagnose_inconclusive_and_per_language_not_gated():
-    unjudged = er.evaluate_diagnose({"A": {"all": _row(100, good=100)}, "B": {"all": _row(0)}})
+    unjudged = er.evaluate_diagnose({"A": {"all": _row(100, good=100), "labelled_share": 0.9},
+                                     "B": {"all": _row(0), "labelled_share": 0.9}})
     assert unjudged["verdict"] == "EOS_INCONCLUSIVE"
     assert er.evaluate_diagnose({})["verdict"] == "EOS_INCONCLUSIVE"
     # a small language with a bad early rate does not gate the regime verdict
     # (documented scope: regime-level judged rates; per-language rows reported)
     lang_bad = er.evaluate_diagnose({"A": {
-        "all": _row(100, never=0, early=1, good=99),
+        "all": _row(100, never=0, early=1, good=99), "labelled_share": 0.9,
         "by_language": {"xx": _row(2, early=2)}}})
     assert lang_bad["verdict"] == "EOS_HEALTHY"
 
@@ -538,7 +539,7 @@ def test_diagnose_cli_refuses_existing_out(tmp_path):
 
 def test_diagnose_healthy_cli(tmp_path):
     pytest.importorskip("torch")
-    specs = _specs_plan([("good", "fit")] * 5 + [("good", "replay")] * 5)
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
     dump = _make_dump(tmp_path, "s11r", specs)
     items = _write_items(tmp_path, specs)
     head = _write_head(tmp_path / "head_orig.pt")
@@ -554,14 +555,14 @@ def test_diagnose_healthy_cli(tmp_path):
     assert body["valid_for"]["weights"] == "ema" and body["valid_for"]["cfg"] == 2.0
     reg = body["regimes"]["s11r"]
     assert reg["prove_status"] == "PROVEN" and reg["prove_max_abs_diff"] <= er.PROVE_TOLERANCE
-    assert reg["table"]["all"]["judged"] == 10 and reg["table"]["all"]["good"] == 10
-    assert body["items_filter"]["n_after"] == 10
-    assert body["pooled"]["unique_by_filename"]["n_items"] == 10
+    assert reg["table"]["all"]["judged"] == 24 and reg["table"]["all"]["good"] == 24
+    assert body["items_filter"]["n_after"] == 24
+    assert body["pooled"]["unique_by_filename"]["n_items"] == 24
 
 
 def test_diagnose_pathology_cli(tmp_path):
     pytest.importorskip("torch")
-    specs = _specs_plan([("good", "fit")] * 4 + [("good", "replay")] * 4
+    specs = _specs_plan([("good", "fit")] * 11 + [("good", "replay")] * 11
                         + [("never", "fit"), ("never", "replay")])
     dump = _make_dump(tmp_path, "s11r", specs)
     items = _write_items(tmp_path, specs)
@@ -572,13 +573,13 @@ def test_diagnose_pathology_cli(tmp_path):
     assert proc.returncode == 3, (proc.stdout, proc.stderr)
     body = json.loads(out.read_text())
     assert body["verdict"] == "EOS_PATHOLOGY"
-    assert body["gates"]["regimes"]["s11r"]["never_rate"] == 0.2
+    assert body["gates"]["regimes"]["s11r"]["never_rate"] == 0.0833
     assert body["regimes"]["s11r"]["table"]["by_language"]["fr"]["never"] == 2
 
 
 def test_diagnose_excludes_confirm_split(tmp_path):
     pytest.importorskip("torch")
-    specs = _specs_plan([("good", "fit")] * 5 + [("good", "replay")] * 5
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12
                         + [("never", "confirm")] * 4)
     dump = _make_dump(tmp_path, "s11r", specs)
     items = _write_items(tmp_path, specs)
@@ -590,7 +591,7 @@ def test_diagnose_excludes_confirm_split(tmp_path):
     body = json.loads(out.read_text())
     assert body["verdict"] == "EOS_HEALTHY"
     assert body["regimes"]["s11r"]["n_confirm_excluded"] == 4
-    assert body["regimes"]["s11r"]["table"]["all"]["judged"] == 10
+    assert body["regimes"]["s11r"]["table"]["all"]["judged"] == 24
 
 
 def test_diagnose_duplicate_item_ids_fail_closed(tmp_path):
@@ -610,7 +611,7 @@ def test_diagnose_duplicate_item_ids_fail_closed(tmp_path):
 
 def test_diagnose_pooled_dedupes_repeat_seeds(tmp_path):
     pytest.importorskip("torch")
-    plan = [("good", "fit")] * 3 + [("good", "replay")] * 3
+    plan = [("good", "fit")] * 12 + [("good", "replay")] * 12
     specs11 = _specs_plan(plan)
     dumps, all_specs = [], []
     for seed, name in ((11, "s11r"), (29, "s29r")):
@@ -628,14 +629,14 @@ def test_diagnose_pooled_dedupes_repeat_seeds(tmp_path):
     proc = _run_cli(args)
     assert proc.returncode == 0, (proc.stdout, proc.stderr)
     body = json.loads(out.read_text())
-    assert body["pooled"]["raw"]["n_items"] == 12
-    assert body["pooled"]["unique_by_filename"]["n_items"] == 6
-    assert body["pooled"]["unique_by_filename"]["n_deduped_repeat_seeds"] == 6
+    assert body["pooled"]["raw"]["n_items"] == 48
+    assert body["pooled"]["unique_by_filename"]["n_items"] == 24
+    assert body["pooled"]["unique_by_filename"]["n_deduped_repeat_seeds"] == 24
 
 
 def test_diagnose_wrong_head_is_integrity_failure(tmp_path):
     pytest.importorskip("torch")
-    specs = _specs_plan([("good", "fit")] * 2 + [("good", "replay")] * 2)
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
     dump = _make_dump(tmp_path, "s11r", specs)
     items = _write_items(tmp_path, specs)
     head = _write_head(tmp_path / "head_orig.pt", weight=(2.0, 0.0, 0.0, 0.0))  # wrong head
@@ -648,7 +649,7 @@ def test_diagnose_wrong_head_is_integrity_failure(tmp_path):
 
 def test_pipeline_healthy_skips_repair(tmp_path):
     pytest.importorskip("torch")
-    specs = _specs_plan([("good", "fit")] * 5 + [("good", "replay")] * 5)
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
     dump = _make_dump(tmp_path, "s11r", specs)
     items = _write_items(tmp_path, specs)
     head = _write_head(tmp_path / "head_orig.pt")
@@ -840,6 +841,7 @@ def _export_receipts(tmp_path, head, source_sha, *, validate_pass=True, fit_head
     head_sha = er.sha256_streamed(head)
     fit_body = {
         "schema": er.SCHEMA_FIT, "status": "COMPLETE",
+        "fit_labelled_by_language": {"fr": 10},
         "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg,
                       "threshold": -1.0, "countdown": 1, "lang_mode": "true",
                       "unknown_language": None,
@@ -851,7 +853,9 @@ def _export_receipts(tmp_path, head, source_sha, *, validate_pass=True, fit_head
         "schema": er.SCHEMA_VALIDATE, "status": "PASS" if validate_pass else "FAIL",
         "pass": validate_pass, "verdict": "PASS" if validate_pass else "INCONCLUSIVE",
         "threshold": -1.0, "countdown": 1,
-        "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg},
+        "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg,
+                      "threshold": -1.0, "countdown": 1},
+        "prove_status": "PROVEN",
         "head_refit": {"sha256": val_head_sha if val_head_sha is not None else head_sha},
         "coverage": {"languages": {"fr": {"judged_replay_unique": 20, "n_replay_items": 22,
                                           "labelled_share": 0.9, "premature_count": 0,
@@ -860,7 +864,8 @@ def _export_receipts(tmp_path, head, source_sha, *, validate_pass=True, fit_head
                      "validated_duration_range_s": [1.0, 5.0],
                      "duration_source": "test fixture"},
     }
-    diag_body = {"schema": er.SCHEMA_DIAGNOSE, "verdict": diagnose_verdict}
+    diag_body = {"schema": er.SCHEMA_DIAGNOSE, "verdict": diagnose_verdict,
+                 "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg}}
     paths = {}
     for name, body in (("fit_receipt.json", fit_body), ("validate.json", val_body),
                        ("diagnose.json", diag_body)):
@@ -1010,7 +1015,7 @@ def test_coverage_contract_pure():
         "it": {"judged_replay_unique": 20, "labelled_share": 0.05, "premature_count": 0,
                "premature_rate": 0.0, "never_count": 0, "never_rate": 0.0,
                "delta_good": 0.1, "delta_premature": 0.0},
-        "de": {"judged_replay_unique": 25, "labelled_share": 0.8, "premature_count": 0,
+        "de": {"judged_replay_unique": 35, "labelled_share": 0.8, "premature_count": 0,
                "premature_rate": 0.0, "never_count": 0, "never_rate": 0.0,
                "delta_good": 0.0, "delta_premature": 0.01},
     }, "validated_duration_range_s": [0.5, 9.0]}}
@@ -1020,3 +1025,462 @@ def test_coverage_contract_pure():
     assert cov["held_out_languages_checked"] == ["de"]  # in validate, absent from fit-presented
     assert cov["scope"] == "HELD_OUT_GUARDRAIL_PASSED"
     assert cov["export_stage"] == er.EXPORT_STAGE
+
+
+# ------------------------------------------------- Neon #6b regressions (B1-B7)
+
+def test_validate_empty_counts_as_premature():
+    # empty (frame-0 stop) must gate as premature in validate too
+    items = _vitems(90, "late", lambda i: "empty" if i < 6 else "good")
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["regimes"]["R"]["refit"]["premature"] == 6
+    assert out["verdict"] == "FAIL"  # point 6.7% > 5% at covered n
+
+
+def test_validate_paired_premature_nonregression_alone():
+    # n=120, 5 new premature: point 4.2% and CP-lower pass, but net_new=5 >
+    # limit ceil(0.03*120)=4 and McNemar harm p=0.031 -> paired gate alone fails
+    items = _vitems(120, "late", lambda i: "early" if i < 5 else "good")
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["verdict"] == "FAIL"
+    assert any("paired premature" in r for r in out["regimes"]["R"]["hard_fail_reasons"])
+    assert out["regimes"]["R"]["checks"]["premature_point_le_0.05"] is True
+
+
+def test_validate_pathological_mcnemar_fails_despite_delta():
+    # delta_good = +0.10 exactly but 5 gains vs 2 losses is not significant
+    def served(i):
+        return "good" if i in (0, 1) else "late"
+    def refit(i):
+        return "good" if i in (2, 3, 4, 5, 6) else "late"
+    items = _vitems(30, served, refit)
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["regimes"]["R"]["delta_good"] == 0.1
+    assert out["verdict"] == "FAIL"
+    assert any("caps-pathological" in r for r in out["regimes"]["R"]["hard_fail_reasons"])
+
+
+def test_validate_pooled_premature_fails_at_covered_n():
+    items = _vitems(90, "late", lambda i: "early" if i < 3 else "good")
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["verdict"] == "FAIL"
+    assert any("pooled premature point" in r for r in out["pooled"]["hard_fail_reasons"])
+
+
+def test_validate_never_not_worse_than_served():
+    def served(i):
+        return "good" if i == 0 else "late"
+    def refit(i):
+        return "never" if i == 0 else "good"
+    items = _vitems(100, served, refit)
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["regimes"]["R"]["checks"]["never_rate_le_0.01"] is True  # 1/100 = 1%
+    assert out["verdict"] == "FAIL"
+    assert any("never 1 > served never 0" in r for r in out["regimes"]["R"]["hard_fail_reasons"])
+
+
+def test_validate_screen_denominator_parity():
+    items = _vitems(90, "late", "good")
+    out = er.evaluate_validate({"R": _vregime(items, screen_judged=999)})
+    assert out["verdict"] == "FAIL"
+    assert any("denominator" in r or "screen refit" in r for r in out["regimes"]["R"]["hard_fail_reasons"])
+
+
+def test_validate_b1_unjudged_regime_is_inconclusive_not_fail():
+    out = er.evaluate_validate({"R": _vregime([], pathological=True)})
+    assert out["regimes"]["R"]["status"] == "INCONCLUSIVE"
+    assert out["verdict"] == "INCONCLUSIVE"
+    out2 = er.evaluate_validate({"R": _vregime([], pathological=True)}, allow_unjudged_regime=True)
+    assert out2["regimes"]["R"]["status"] == "SKIPPED_ALLOW_UNJUDGED"
+    # n=3 pathological with perfect gains: McNemar p=0.125 must NOT hard-fail pre-coverage
+    items = _vitems(3, "late", "good")
+    out3 = er.evaluate_validate({"R": _vregime(items)})
+    assert out3["regimes"]["R"]["status"] == "INCONCLUSIVE"
+    assert out3["regimes"]["R"]["hard_fail_reasons"] == []
+
+
+def test_validate_labelled_share_covered_and_raw_floors():
+    items = _vitems(90, "late", "good")
+    d = _vregime(items)
+    d["labelled_share_covered"] = 0.4
+    d["labelled_share_raw"] = 0.9
+    out = er.evaluate_validate({"R": d})
+    assert out["regimes"]["R"]["status"] == "INCONCLUSIVE"
+    d2 = _vregime(items)
+    d2["labelled_share_covered"] = 0.9
+    d2["labelled_share_raw"] = 0.3  # below raw 0.35 selection-bias floor
+    out2 = er.evaluate_validate({"R": d2})
+    assert out2["regimes"]["R"]["status"] == "INCONCLUSIVE"
+    assert any("raw" in r for r in out2["regimes"]["R"]["coverage_reasons"])
+
+
+def test_validate_healthy_delta_floor_one_over_n():
+    # n=40: one net good->late flip is allowed (-max(0.02, 1/40) = -0.025)
+    items = _vitems(40, "good", lambda i: "good" if i < 39 else "late")
+    out = er.evaluate_validate({"R": _vregime(items, pathological=False)})
+    assert out["regimes"]["R"]["checks"]["delta_good_ge_floor"] is True
+    assert out["regimes"]["R"]["status"] == "PASS"  # regime itself passes at n=40
+    assert out["verdict"] == "INCONCLUSIVE"  # pooled <60 and no pathological regime
+
+
+def test_validate_precedence_inconclusive_over_use_bias_only():
+    items = _vitems(90, "good", "good", bias="good")
+    out = er.evaluate_validate({"R": _vregime(items, pathological=False)},
+                               pooled_bias_items=items, pooled_bias_shift=1.0)
+    assert out["bias_only"]["verdict_use_bias_only"] is True
+    assert out["verdict"] == "INCONCLUSIVE"  # FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS
+
+
+def test_validate_bias_extended_grid_and_per_regime_safety():
+    # bias prem=0 pooled but breaks the second regime -> safety fails, no USE_BIAS_ONLY
+    a = _vitems(45, "late", "good", bias="good", start=0)
+    b = _vitems(45, "good", "good", bias=lambda i: "early" if i < 10 else "good", start=100)
+    for it in a:
+        it["_regime"] = "A"
+    for it in b:
+        it["_regime"] = "B"
+    out = er.evaluate_validate(
+        {"A": _vregime(a), "B": _vregime(b, pathological=False)},
+        pooled_bias_items=a + b, pooled_bias_shift=2.5)
+    assert out["bias_only"]["passes_safety_gates"] is False
+    assert out["bias_only"]["per_regime_safety"]["B"]["passes"] is False
+    assert out["verdict"] != "USE_BIAS_ONLY"
+
+
+def test_coverage_contract_failure_branches():
+    fit_body = {"fit_labelled_by_language": {"fr": 10}}
+    def lang(judged, share=0.9, prem_n=0, never_n=0, dgood=0.5, dprem=0.0):
+        return {"judged_replay_unique": judged, "labelled_share": share,
+                "premature_count": prem_n, "premature_rate": (prem_n / judged if judged else None),
+                "never_count": never_n, "never_rate": (never_n / judged if judged else None),
+                "delta_good": dgood, "delta_premature": dprem}
+    val_body = {"coverage": {"languages": {
+        "fr": lang(20),
+        "aa": lang(25, prem_n=2),                    # 8% premature: AND-guard fails
+        "bb": lang(20, never_n=1),                   # never_rate 5%
+        "cc": lang(10),                              # insufficient judged
+        "ff": lang(20, dgood=-0.5),                  # good-rate collapse
+        "dd": lang(30, dgood=-0.3),                  # held-out regression
+        "ee": lang(30, dgood=0.0, dprem=0.01),       # held-out pass
+    }, "validated_duration_range_s": [1.0, 5.0]}}
+    cov = er.coverage_contract(fit_body, val_body)
+    assert "aa" not in cov["covered_languages"]
+    assert cov["unvalidated_languages"]["aa"] == "CATASTROPHE_GUARD_FAILED"
+    assert cov["unvalidated_languages"]["bb"] == "NEVER_GUARD_FAILED"
+    assert cov["unvalidated_languages"]["cc"] == "INSUFFICIENT_JUDGED_REPLAY"
+    assert cov["unvalidated_languages"]["ff"] == "GOOD_REGRESSION_GUARD_FAILED"
+    assert cov["held_out_guardrail_failed_languages"] == ["bb", "dd", "ff"]  # all held-out regressors
+    assert cov["held_out_languages_checked"] == ["ee"]
+    assert cov["scope"] == "HELD_OUT_GUARDRAIL_FAILED"  # any held-out failure dominates a pass
+    assert cov["covered_languages"] == ["ee", "fr"]
+
+
+def test_diagnose_minimum_floor_blocks_healthy():
+    # judged=1 good of 100: thin evidence must not read EOS_HEALTHY
+    out = er.evaluate_diagnose({"A": {"all": _row(1, good=1), "labelled_share": 0.01}})
+    assert out["verdict"] == "EOS_INCONCLUSIVE"
+    # caps vs premature kinds are distinguished
+    caps = er.evaluate_diagnose({"A": {"all": _row(100, never=5, good=95), "labelled_share": 0.9}})
+    assert caps["verdict"] == "EOS_PATHOLOGY" and caps["pathology_kind"] == "caps"
+    prem = er.evaluate_diagnose({"A": {"all": _row(100, early=3, good=97), "labelled_share": 0.9}})
+    assert prem["pathology_kind"] == "premature"
+
+
+def _edit_json(path, fn):
+    body = json.loads(Path(path).read_text())
+    fn(body)
+    Path(path).write_text(json.dumps(body), encoding="utf-8")
+    return body
+
+
+def test_export_binding_mismatches(tmp_path):
+    pytest.importorskip("torch")
+    src, ckpt, _ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+
+    def fresh(tag, **kw):
+        d = tmp_path / tag
+        d.mkdir()
+        return _export_receipts(d, head, src_sha, **kw)
+
+    def attempt(tag, fit_p, val_p, diag_p, **kw):
+        args = dict(source_dir=str(src), step=500, out_dir=str(tmp_path / tag),
+                    head_path=str(head), weights="ema",
+                    fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                    diagnose_receipt_path=str(diag_p))
+        args.update(kw)
+        return er.run_export(**args)
+
+    # fit head sha mismatch
+    f1, v1, d1 = fresh("m1", fit_head_sha="0" * 64)
+    with pytest.raises(ValueError, match="fit receipt head_refit"):
+        attempt("o1", f1, v1, d1)
+    # fit checkpoint sha mismatch
+    f2, v2, d2 = fresh("m2")
+    _edit_json(f2, lambda b: b["valid_for"].__setitem__("checkpoint_sha256", "1" * 64))
+    with pytest.raises(ValueError, match="checkpoint_sha256"):
+        attempt("o2", f2, v2, d2)
+    # fit weights mismatch
+    f3, v3, d3 = fresh("m3")
+    _edit_json(f3, lambda b: b["valid_for"].__setitem__("weights", "raw"))
+    with pytest.raises(ValueError, match="weights"):
+        attempt("o3", f3, v3, d3)
+    # fit status not COMPLETE
+    f4, v4, d4 = fresh("m4")
+    _edit_json(f4, lambda b: b.__setitem__("status", "FAILED"))
+    with pytest.raises(ValueError, match="COMPLETE"):
+        attempt("o4", f4, v4, d4)
+    # validate checkpoint/weights/cfg/threshold mismatches
+    for tag, key, val in (("m5", "checkpoint_sha256", "2" * 64), ("m6", "weights", "raw"),
+                          ("m7", "cfg", 3.0), ("m8", "threshold", -2.0), ("m9", "countdown", 2)):
+        fx, vx, dx = fresh(tag)
+        _edit_json(vx, lambda b, k=key, v=val: b["valid_for"].__setitem__(k, v))
+        with pytest.raises(ValueError):
+            attempt("o" + tag, fx, vx, dx)
+    # diagnose checkpoint mismatch
+    f10, v10, d10 = fresh("m10")
+    _edit_json(d10, lambda b: b["valid_for"].__setitem__("checkpoint_sha256", "3" * 64))
+    with pytest.raises(ValueError, match="diagnose receipt"):
+        attempt("o10", f10, v10, d10)
+    # held-out guardrail failure refuses unless closed scope declared
+    f11, v11, d11 = fresh("m11")
+    _edit_json(v11, lambda b: b["coverage"]["languages"].__setitem__(
+        "zz", {"judged_replay_unique": 30, "labelled_share": 0.9, "premature_count": 0,
+               "premature_rate": 0.0, "never_count": 0, "never_rate": 0.0,
+               "delta_good": -0.4, "delta_premature": 0.0}))
+    with pytest.raises(ValueError, match="guardrail FAILED"):
+        attempt("o11", f11, v11, d11)
+    receipt, code = attempt("o11b", f11, v11, d11, closed_language_scope=["fr"])
+    assert code == 0 and receipt["valid_for"]["scope"] == "CLOSED_LANGUAGE_SET_ONLY"
+    assert receipt["valid_for"]["closed_language_scope"] == ["fr"]
+
+
+def test_export_cli_and_extract_head_cli(tmp_path):
+    pytest.importorskip("torch")
+    src, ckpt, ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha)
+    # extract-head CLI
+    out_head = tmp_path / "extracted.pt"
+    proc = _run_cli(["extract-head", "--checkpoint", str(ckpt), "--weights", "ema", "--out", str(out_head)])
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    torch = pytest.importorskip("torch")
+    got = torch.load(str(out_head), map_location="cpu", weights_only=False)
+    assert torch.equal(got["weight"].flatten(), ck["ema"]["model.flow_lm.out_eos.weight"].flatten())
+    # export CLI happy path + cfg mismatch exit 4
+    proc = _run_cli(["export", "--checkpoint", str(ckpt), "--out-dir", str(tmp_path / "exp1"),
+                     "--head-refit", str(head), "--weights", "ema",
+                     "--fit-receipt", str(fit_p), "--validate-receipt", str(val_p),
+                     "--diagnose-receipt", str(diag_p)])
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    assert (tmp_path / "exp1" / "receipt.json").exists()
+    proc = _run_cli(["export", "--checkpoint", str(ckpt), "--out-dir", str(tmp_path / "exp2"),
+                     "--head-refit", str(head), "--weights", "ema", "--cfg", "1.5",
+                     "--fit-receipt", str(fit_p), "--validate-receipt", str(val_p),
+                     "--diagnose-receipt", str(diag_p)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    assert not (tmp_path / "exp2").exists()
+
+
+def test_export_dtype_and_nan_head(tmp_path):
+    torch = pytest.importorskip("torch")
+    src = tmp_path / "train16"
+    src.mkdir()
+    ck = {"model": {"flow_lm.out_eos.weight": torch.tensor([[1.0, 2.0]]),
+                    "flow_lm.out_eos.bias": torch.tensor([0.5])},
+          "ema": {"model.flow_lm.out_eos.weight": torch.tensor([[9.0, 9.0]], dtype=torch.float16),
+                  "model.flow_lm.out_eos.bias": torch.tensor([0.9], dtype=torch.float16)},
+          "optimizer": {}, "step": 500}
+    ckpt = src / "checkpoint_000500.pt"
+    torch.save(ck, str(ckpt))
+    (src / "config.json").write_text("{}", encoding="utf-8")
+    (src / "checkpoint_000500.json").write_text("{}", encoding="utf-8")
+    head = tmp_path / "head32.pt"
+    torch.save({"weight": torch.tensor([[1.0, 3.0]]), "bias": torch.tensor([1.5])}, str(head))
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha)
+    receipt, code = er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "exp16"),
+                                  head_path=str(head), weights="ema",
+                                  fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                                  diagnose_receipt_path=str(diag_p))
+    assert code == 0
+    derived = torch.load(str(tmp_path / "exp16" / "checkpoint_000500.pt"),
+                         map_location="cpu", weights_only=False)
+    assert derived["ema"]["model.flow_lm.out_eos.weight"].dtype == torch.float16
+    assert derived["ema"]["model.flow_lm.out_eos.bias"].dtype == torch.float16
+    assert derived["ema"]["model.flow_lm.out_eos.weight"].float().tolist() == [[1.0, 3.0]]
+    # NaN head refuses (replace_head finite check) and publishes nothing usable
+    bad = tmp_path / "head_nan.pt"
+    torch.save({"weight": torch.tensor([[float("nan"), 1.0]]), "bias": torch.tensor([0.0])}, str(bad))
+    with pytest.raises(Exception):
+        er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "expnan"),
+                      head_path=str(bad), weights="ema",
+                      fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p))
+
+
+def _healthy_dump_items(tmp_path, name="s11r"):
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
+    return _make_dump(tmp_path, name, specs), _write_items(tmp_path, specs)
+
+
+def test_prepare_failure_modes(tmp_path):
+    pytest.importorskip("torch")
+    head = _write_head(tmp_path / "head_orig.pt")
+    dump, items = _healthy_dump_items(tmp_path)
+    out = tmp_path / "d.json"
+    # duplicate dump-row ids across regimes (same dir under a second name)
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--regime", f"other={dump}",
+                     "--items", str(items), "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4 and not out.exists()
+    # missing eos_dump.json
+    dump2 = _make_dump(tmp_path, "nometa", _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12), meta=False)
+    specs2 = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
+    proc = _run_cli(["diagnose", "--dump", str(dump2), "--items", str(_write_items(tmp_path, specs2, "i2.jsonl")),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4
+    # unexplained missing label (one item line removed)
+    lines = items.read_text().splitlines()
+    bad_items = tmp_path / "bad_items.jsonl"
+    bad_items.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(bad_items),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4
+    # split_of mismatch (flip one item's split)
+    rows = [json.loads(x) for x in lines]
+    rows[0]["split"] = "replay" if rows[0]["split"] == "fit" else "fit"
+    bad2 = tmp_path / "bad2.jsonl"
+    bad2.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(bad2),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4
+    # language mismatch
+    rows[0]["language"] = "de"
+    bad3 = tmp_path / "bad3.jsonl"
+    bad3.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(bad3),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4
+
+
+def test_diagnose_confirm_corrupt_npz_still_healthy(tmp_path):
+    pytest.importorskip("torch")
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12
+                        + [("never", "confirm")] * 3)
+    dump = _make_dump(tmp_path, "s11r", specs)
+    items = _write_items(tmp_path, specs)
+    head = _write_head(tmp_path / "head_orig.pt")
+    for i in range(len(specs) - 3, len(specs)):  # corrupt confirm trajectories
+        (dump / "dump" / f"{i:05d}.npz").unlink()
+    out = tmp_path / "diagnose.json"
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(items),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+
+
+def test_validate_wrong_head_orig_integrity_cli(tmp_path):
+    pytest.importorskip("torch")
+    dump, items_p, _ho, head_refit = _validate_fixture(tmp_path, 30, 85)
+    wrong = _write_head(tmp_path / "wrong_orig.pt", weight=(2.0, 0.0, 0.0, 0.0))
+    out = tmp_path / "validate.json"
+    proc = _run_cli(["validate", "--dump", str(dump), "--items", str(items_p),
+                     "--head-refit", str(head_refit), "--head-orig", str(wrong),
+                     "--regime-pathological", "s11r", "--out", str(out)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    assert json.loads(out.read_text())["verdict"] == "INTEGRITY_FAILED"
+
+
+def test_validate_unknown_regime_name_exit2(tmp_path):
+    pytest.importorskip("torch")
+    dump, items_p, head_orig, head_refit = _validate_fixture(tmp_path, 30, 85)
+    proc = _run_cli(["validate", "--dump", str(dump), "--items", str(items_p),
+                     "--head-refit", str(head_refit), "--head-orig", str(head_orig),
+                     "--regime-pathological", "typo-regime", "--out", str(tmp_path / "v.json")])
+    assert proc.returncode == 2, (proc.stdout, proc.stderr)
+
+
+def test_validate_bias_extended_grid_cli(tmp_path):
+    # served logits need a +1.5..+2.5 shift to fire well: pattern crosses at
+    # frame 13 only under a shift beyond the OLD +1.0 grid edge.
+    pytest.importorskip("torch")
+    pat = [-3.5] * 13 + [-2.0] * 12
+    specs = _specs_plan([("late", "fit")] * 70 + [("late", "replay")] * 85)
+    for s in specs:
+        s["logits"] = pat
+    dump = _make_dump(tmp_path, "s11r", specs)
+    items_p = tmp_path / "items.jsonl"
+    items_p.write_text("".join(json.dumps(r) + "\n" for r in _items(specs)), encoding="utf-8")
+    head_orig = _write_head(tmp_path / "head_orig.pt")
+    head_refit = _write_head(tmp_path / "head_refit.pt", bias=2.5)
+    out = tmp_path / "validate.json"
+    proc = _run_cli(["validate", "--dump", str(dump), "--items", str(items_p),
+                     "--head-refit", str(head_refit), "--head-orig", str(head_orig),
+                     "--regime-pathological", "s11r", "--out", str(out)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    body = json.loads(out.read_text())
+    assert body["pooled_bias_shift"] is not None and body["pooled_bias_shift"] >= 1.5
+    assert body["verdict"] == "USE_BIAS_ONLY"  # bias shift is equally perfect here
+
+
+def _make_dump_timed(tmp_path, name, specs, sha="cafe" * 16):
+    """Dump whose z carries a time feature (col1 = t/T) beside the logit
+    column, so a refit can learn a time-based stop the dumped head lacks."""
+    dump = tmp_path / name
+    (dump / "dump").mkdir(parents=True)
+    index = []
+    pat_late = [-2.0] * 13 + [-1.5] * 9 + [0.0] * 3
+    for i, s in enumerate(specs):
+        logits = np.asarray(pat_late if s["kind"] == "late" else [-2.0] * 25, dtype="float32")
+        z = np.zeros((25, 4), dtype="float32")
+        z[:, 0] = logits
+        z[:, 1] = np.arange(25) / 24.0
+        fn = f"dump/{i:05d}.npz"
+        np.savez(dump / fn, z=z, logit=logits)
+        index.append({"condition": "upb_true_cfg2", "filename": s["filename"], "seed": 11,
+                      "language": s["language"], "speaker": s["speaker"], "ipa": s["ipa"],
+                      "frames": 25, "file": fn, "wav_file": f"wav/{s['filename']}.wav"})
+    (dump / "dump_index.jsonl").write_text("".join(json.dumps(r) + "\n" for r in index), encoding="utf-8")
+    (dump / "eos_dump.json").write_text(json.dumps({
+        "schema": "upb-eos-dump/1", "status": "COMPLETE", "trajectories": len(specs),
+        "effective_config": {"cfg": [2.0], "lang_modes": ["true"]},
+        "checkpoint": {"sha256": sha, "weights": "ema", "step": 500,
+                       "training": {"languages": ["fr"]}}}), encoding="utf-8")
+    return dump
+
+
+def test_pipeline_pathology_to_export_e2e(tmp_path):
+    pytest.importorskip("torch")
+    torch = pytest.importorskip("torch")
+    specs = _specs_plan([("late", "fit")] * 38 + [("never", "fit")] * 2
+                        + [("late", "replay")] * 81 + [("never", "replay")] * 4)
+    src = tmp_path / "train"
+    src.mkdir()
+    ck = {"model": {"flow_lm.out_eos.weight": torch.tensor([[1.0, 0.0, 0.0, 0.0]]),
+                    "flow_lm.out_eos.bias": torch.tensor([0.0])},
+          "ema": {"model.flow_lm.out_eos.weight": torch.tensor([[1.0, 0.0, 0.0, 0.0]]),
+                  "model.flow_lm.out_eos.bias": torch.tensor([0.0])},
+          "optimizer": {}, "step": 500}
+    ckpt = src / "checkpoint_000500.pt"
+    torch.save(ck, str(ckpt))
+    dump = _make_dump_timed(tmp_path, "s11r", specs, sha=er.sha256_streamed(ckpt))
+    items_p = tmp_path / "items.jsonl"
+    rows = []
+    for s in specs:
+        rows.append({"id": f"upb_true_cfg2|{s['filename']}|11", "split": s["split"],
+                     "language": "fr", "speaker": s["speaker"], "group": "head_silenced_dump",
+                     "censored_at": None, "end_min": 0.8, "end_max": 0.88, "reject": None})
+    items_p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    (src / "config.json").write_text("{}", encoding="utf-8")
+    (src / "checkpoint_000500.json").write_text("{}", encoding="utf-8")
+    work = tmp_path / "pipe"
+    proc = _run_cli(["pipeline", "--dump", str(dump), "--items", str(items_p),
+                     "--checkpoint", str(ckpt), "--weights", "ema", "--out-dir", str(work)])
+    assert proc.returncode == 0, (proc.stdout, proc.stderr)
+    body = json.loads((work / "pipeline_receipt.json").read_text())
+    assert body["diagnose_verdict"] == "EOS_PATHOLOGY"
+    assert body["stages"]["validate"]["verdict"] == "PASS"
+    assert body["stages"]["export"]["status"] == "COMPLETE"
+    exp = json.loads((work / "export" / "receipt.json").read_text())
+    assert exp["valid_for"]["covered_languages"] == ["fr"]
+    assert exp["valid_for"]["export_stage"] == "CANDIDATE_PENDING_FREE_RUNNING_CONFIRM"
+    assert exp["valid_for"]["fit_labelled_languages"] == ["fr"]
+    assert (work / "export" / "checkpoint_000500.pt").exists()

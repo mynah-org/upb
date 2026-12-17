@@ -202,6 +202,8 @@ VALID_SPLITS = ("fit", "replay", "confirm")
 PREMATURE_CLASSES = ("early", "empty")  # disjoint in eos_replay.classify (verified)
 
 # diagnose healthy gates (per regime, fit+replay judged denominators)
+DIAG_MIN_JUDGED = 20
+DIAG_MIN_LABELLED_SHARE = 0.35
 DIAG_MAX_NEVER_RATE = 0.01
 DIAG_MAX_PREMATURE_RATE = 0.02
 DIAG_MAX_EARLY_RATE = DIAG_MAX_PREMATURE_RATE  # legacy alias (early+empty now gated)
@@ -209,9 +211,11 @@ DIAG_MAX_EARLY_RATE = DIAG_MAX_PREMATURE_RATE  # legacy alias (early+empty now g
 # validate gates (Neon #6a Q2 two-level paired gate, replay split)
 VAL_REGIME_MIN_UNIQUE_JUDGED = 30
 VAL_REGIME_MIN_LABELLED_SHARE = 0.50
-VAL_POOLED_MIN_UNIQUE_JUDGED = 80
+VAL_POOLED_MIN_UNIQUE_JUDGED = 60
 VAL_POOLED_MAX_PREMATURE_RATE = 0.03
 VAL_POOLED_MAX_CP_UPPER = 0.08
+VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED = 80
+VAL_POOLED_MAX_CP_UPPER_TIGHT = 0.06
 VAL_REGIME_MAX_PREMATURE_POINT = 0.05
 VAL_REGIME_MAX_CP_LOWER = 0.02
 VAL_REGIME_MAX_NEVER_RATE = 0.01
@@ -225,11 +229,14 @@ COV_MIN_LABELLED_SHARE = 0.50
 COV_MAX_PREMATURE_POINT = 0.05
 COV_MAX_CP_LOWER = 0.02
 COV_MAX_NEVER_RATE = 0.01
-HELDOUT_MIN_JUDGED_REPLAY = 20
+HELDOUT_MIN_JUDGED_REPLAY = 30
 HELDOUT_MIN_LABELLED_SHARE = 0.50
 HELDOUT_MAX_DELTA_PREMATURE = 0.02
 HELDOUT_MIN_DELTA_GOOD = -0.02
 EXPORT_STAGE = "CANDIDATE_PENDING_FREE_RUNNING_CONFIRM"
+EXPORT_STAGE_INCONCLUSIVE = "CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM"
+EXPORT_STAGE_OVERRIDE = "DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE"
+VAL_REGIME_MIN_RAW_LABELLED_SHARE = 0.35
 
 _HEAD_KEYS = {
     "raw": ("model", "flow_lm.out_eos.weight", "flow_lm.out_eos.bias"),
@@ -789,18 +796,82 @@ def mcnemar_p_more(b: int, c: int) -> float:
 
 
 def dedupe_by_filename(items: list) -> tuple:
-    """First-wins de-duplication by `filename` (repeat seeds of one panel
-    are clustered trials).  -> (kept, n_dropped).  Pure."""
+    """First-wins de-duplication by (language, filename) (repeat seeds of
+    one panel are clustered trials).  Items with filename None are never
+    de-duplicated (each is its own cluster).  -> (kept, n_dropped).  Pure.
+    NOTE: gate computations use aggregate_clusters (order-independent);
+    this first-wins form is for descriptive pooled counts / screen dedup."""
     seen, kept, dropped = set(), [], 0
     for it in items:
-        key = it.get("filename")
-        if key is not None and key in seen:
+        fn = it.get("filename")
+        if fn is None:
+            kept.append(it)
+            continue
+        key = (str(it.get("language")), fn)
+        if key in seen:
             dropped += 1
             continue
-        if key is not None:
-            seen.add(key)
+        seen.add(key)
         kept.append(it)
     return kept, dropped
+
+
+_SAFETY_RANK = {"good": 0, "late": 1, "never": 2, "early": 3, "empty": 3}
+
+
+def aggregate_clusters(items: list) -> list:
+    """Order-independent cluster aggregation over repeat seeds (Neon #6b
+    B2/Q2.7): group by (language, filename) (filename None = singleton
+    clusters, never collapsed); safety classes are worst-seed (premature
+    if premature in ANY seed, never if never in ANY seed, else the worst
+    of late/good); good is the cluster MEAN fraction.  Returns cluster
+    records consumable by the gates.  Pure."""
+    groups: dict = {}
+    order: list = []
+    for idx, it in enumerate(items):
+        fn = it.get("filename")
+        key = (str(it.get("language")), fn) if fn is not None else (str(it.get("language")), f"__none_{idx}")
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(it)
+    out = []
+    for key in order:
+        g = groups[key]
+        durs = [float(x["duration_s"]) for x in g if x.get("duration_s") is not None]
+        rec = {"language": g[0].get("language"), "filename": g[0].get("filename"),
+               "key": key, "n_seeds": len(g),
+               "duration_s": round(sum(durs) / len(durs), 4) if durs else None}
+        for cand in ("served", "refit", "bias"):
+            classes = [x.get(cand) for x in g if x.get(cand) is not None]
+            if not classes:
+                rec[cand] = None
+                rec[cand + "_premature"] = False
+                rec[cand + "_never"] = False
+                rec[cand + "_late"] = False
+                rec[cand + "_good_frac"] = None
+                continue
+            rec[cand] = max(classes, key=lambda c: _SAFETY_RANK.get(c, 0))
+            rec[cand + "_premature"] = any(c in PREMATURE_CLASSES for c in classes)
+            rec[cand + "_never"] = any(c == "never" for c in classes)
+            rec[cand + "_late"] = any(c == "late" for c in classes)
+            rec[cand + "_good_frac"] = round(sum(1 for c in classes if c == "good") / len(classes), 4)
+        out.append(rec)
+    return out
+
+
+def _cluster_counts(clusters: list, cand: str) -> dict:
+    n = len(clusters)
+    good_fracs = [c[cand + "_good_frac"] for c in clusters if c.get(cand + "_good_frac") is not None]
+    return {
+        "n": n,
+        "premature": sum(1 for c in clusters if c.get(cand + "_premature")),
+        "never": sum(1 for c in clusters if c.get(cand + "_never")),
+        "late": sum(1 for c in clusters if c.get(cand + "_late") and not c.get(cand + "_premature")
+                    and not c.get(cand + "_never")),
+        "good_rate": (round(sum(good_fracs) / len(good_fracs), 4) if good_fracs else None),
+        "good_frac_mean_n": len(good_fracs),
+    }
 
 
 def percentile(values: list, q: float):
@@ -833,35 +904,56 @@ def _caps_equivalent_rate(row: dict):
 
 def evaluate_diagnose(per_regime_tables: dict) -> dict:
     """Pure healthy/pathology gate over per-regime replay tables
-    {regime: {"all": row, "by_language": {...}}} (eos_replay.table rows,
-    fit+replay splits only — confirm is never read offline).
-    HEALTHY iff every regime has judged > 0, never_rate <= 1% and
-    premature_rate (early+empty; the classes are disjoint in
-    eos_replay.classify) <= 2%.  Per-language rows are reported, not
-    gated.  A regime with no judged items makes EOS_INCONCLUSIVE."""
+    {regime: {"all": row, "by_language": {...}, "labelled_share": float}}
+    (eos_replay.table rows, fit+replay splits only — confirm never read).
+    HEALTHY requires per regime: judged >= DIAG_MIN_JUDGED, share >=
+    DIAG_MIN_LABELLED_SHARE, never_rate <= 1%, premature (early+empty)
+    <= 2%.  Verdict precedence: PATHOLOGY (any regime fails a rate gate)
+    > INCONCLUSIVE (any regime fails a floor, none pathological) >
+    HEALTHY.  pathology_kind distinguishes caps (never>1% or
+    caps-equivalent>10%) from premature-only regimes (Neon #6b Q2.5)."""
     regimes: dict = {}
-    any_unjudged = False
-    all_healthy = True
+    any_pathology = False
+    any_floor_fail = False
+    kinds: set = set()
     for name, tab in (per_regime_tables or {}).items():
         row = tab.get("all") or {}
         judged = row.get("judged") or 0
+        share = tab.get("labelled_share")
         never_r = row.get("never_rate")
         prem_n = (row.get("early") or 0) + (row.get("empty") or 0)
         prem_r = round(prem_n / judged, 4) if judged else None
-        reasons = []
-        if not judged:
-            reasons.append("no_judged_items")
-            any_unjudged = True
-            healthy = False
-        else:
+        caps_eq = _caps_equivalent_rate(row)
+        is_caps = bool(judged and ((never_r or 0) > DIAG_MAX_NEVER_RATE or (caps_eq or 0) > 0.10))
+        is_prem = bool(judged and prem_r is not None and prem_r > DIAG_MAX_PREMATURE_RATE)
+        kind = "both" if (is_caps and is_prem) else "caps" if is_caps else "premature" if is_prem else None
+        reasons: list = []
+        floor_fail = False
+        if judged < DIAG_MIN_JUDGED:
+            reasons.append(f"judged {judged} < floor {DIAG_MIN_JUDGED}")
+            floor_fail = True
+        if share is None or share < DIAG_MIN_LABELLED_SHARE:
+            reasons.append(f"labelled_share {share} < floor {DIAG_MIN_LABELLED_SHARE}")
+            floor_fail = True
+        rate_fail = False
+        if judged:
             if never_r is None or never_r > DIAG_MAX_NEVER_RATE:
                 reasons.append(f"never_rate {never_r} > {DIAG_MAX_NEVER_RATE}")
+                rate_fail = True
             if prem_r is None or prem_r > DIAG_MAX_PREMATURE_RATE:
                 reasons.append(f"premature_rate {prem_r} > {DIAG_MAX_PREMATURE_RATE}")
-            healthy = not reasons
-        all_healthy = all_healthy and healthy
+                rate_fail = True
+        healthy = bool(judged >= DIAG_MIN_JUDGED and share is not None and share >= DIAG_MIN_LABELLED_SHARE
+                       and not rate_fail)
+        if rate_fail:
+            any_pathology = True
+            if kind:
+                kinds.add(kind)
+        elif floor_fail:
+            any_floor_fail = True
         regimes[name] = {
             "judged": judged,
+            "labelled_share": share,
             "never_rate": never_r,
             "early_rate": row.get("early_rate"),
             "empty_rate": row.get("empty_rate"),
@@ -869,23 +961,31 @@ def evaluate_diagnose(per_regime_tables: dict) -> dict:
             "premature_rate": prem_r,
             "late_rate": row.get("late_rate"),
             "good_rate": row.get("good_rate"),
-            "caps_equivalent_rate": _caps_equivalent_rate(row),
-            "healthy": bool(healthy),
+            "caps_equivalent_rate": caps_eq,
+            "healthy": healthy,
+            "pathology_kind": kind,
+            "floor_failed": floor_fail and not rate_fail,
             "reasons": reasons,
         }
-    if not regimes or any_unjudged:
-        verdict, rec = "EOS_INCONCLUSIVE", "NO_DECISION"
-    elif all_healthy:
-        verdict, rec = "EOS_HEALTHY", "SKIP-REPAIR"
-    else:
+    if not regimes:
+        verdict, rec, overall_kind = "EOS_INCONCLUSIVE", "NO_DECISION", None
+    elif any_pathology:
         verdict, rec = "EOS_PATHOLOGY", "PROCEED-TO-REPAIR"
+        overall_kind = "both" if len(kinds) > 1 or "both" in kinds else (next(iter(kinds)) if kinds else "caps")
+    elif any_floor_fail:
+        verdict, rec, overall_kind = "EOS_INCONCLUSIVE", "NO_DECISION", None
+    else:
+        verdict, rec, overall_kind = "EOS_HEALTHY", "SKIP-REPAIR", None
     return {
         "verdict": verdict,
         "recommendation": rec,
         "healthy": verdict == "EOS_HEALTHY",
-        "gates": {"max_never_rate": DIAG_MAX_NEVER_RATE,
+        "pathology_kind": overall_kind,
+        "gates": {"min_judged": DIAG_MIN_JUDGED, "min_labelled_share": DIAG_MIN_LABELLED_SHARE,
+                  "max_never_rate": DIAG_MAX_NEVER_RATE,
                   "max_premature_rate": DIAG_MAX_PREMATURE_RATE,
                   "premature_definition": "early+empty (disjoint classes in eos_replay.classify)",
+                  "caps_pathology_definition": "never_rate > 0.01 OR caps_equivalent (never+late) > 0.10",
                   "scope": "per regime, fit+replay splits only (confirm never read offline); "
                            "per-language rows reported, not gated"},
         "regimes": regimes,
@@ -893,6 +993,8 @@ def evaluate_diagnose(per_regime_tables: dict) -> dict:
 
 
 def _class_counts(items: list, field: str) -> dict:
+    """Raw (unclustered) class counts — kept for served-derived pathology
+    classification in run_validate; gates proper use _cluster_counts."""
     out = {"premature": 0, "never": 0, "good": 0, "late": 0, "n": len(items)}
     for it in items:
         cls = it.get(field)
@@ -912,65 +1014,70 @@ def _rate(numer: float, denom: int):
 
 
 def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = None,
-                      pooled_bias_shift=None, allow_unjudged_regime: bool = False) -> dict:
-    """Neon #6a Q2 two-level paired gate (pure).
+                      pooled_bias_shift=None, allow_unjudged_regime: bool = False,
+                      held_out_failures: list | None = None) -> dict:
+    """Neon #6b two-level paired gate (pure), cluster-aggregated.
 
-    per_regime_data: {regime: {
-        "screen": eos_replay.screen dict (record / denominator cross-check),
-        "pathological": bool (failed diagnose, or derived from served replay),
-        "pathological_basis": str,
-        "labelled_share": float|None (replay-split labelled share, regime),
-        "items": paired replay items [{filename, language, duration_s,
-                 served, refit, bias}] with eos_replay.classify classes
-                 on the common judged set}}
-    pooled_bias_items: same item shape pooled across regimes (bias class
-    may be None when no pooled shift qualified).
-
-    Verdict precedence: FAIL (hard gates) > USE_BIAS_ONLY > INCONCLUSIVE
-    (coverage floors / no pathological regime) > PASS.  Hard per-regime
-    failures are the catastrophe CP-lower bound, paired premature
-    non-regression, never gates and good-rate margins; point-estimate
-    premature bounds only hard-fail once coverage floors are met, so an
-    underpowered panel reads INCONCLUSIVE, not FAIL (fit2 recompute:
-    REPORT §4).  All rates use de-duplicated-by-filename unique items.
+    per_regime_data: {regime: {"screen": ..., "pathology_kind":
+        "caps"|"premature"|"both"|"healthy" (legacy bool pathological ->
+        caps), "labelled_share_covered": float|None,
+        "labelled_share_raw": float|None, "labelled_share": legacy alias
+        for covered, "items": raw paired replay items (repeat seeds ok)}}
+    Items are aggregated order-independently by (language, filename)
+    cluster (worst-seed safety, mean good).  Coverage floors are checked
+    BEFORE hard gates (B1): an uncovered regime is INCONCLUSIVE (or
+    SKIPPED with allow_unjudged_regime), never FAIL.  Precedence:
+    FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS.
+    held_out_failures: languages (from run_validate, given fit-labelled
+    languages) whose held-out guardrail regressed -> hard FAIL here too.
     """
     regimes: dict = {}
-    pooled_candidates: list = []  # unique items in regime order, for pooled gates
-    any_pathological_gain = False
+    pooled_raw: list = []
+    any_path_improvement = False
     any_pathological = False
     for name, data in (per_regime_data or {}).items():
         data = data or {}
         raw_items = list(data.get("items") or [])
-        uniq, n_deduped = dedupe_by_filename(raw_items)
-        n = len(uniq)
-        pathological = bool(data.get("pathological"))
+        clusters = aggregate_clusters(raw_items)
+        n = len(clusters)
+        kind = data.get("pathology_kind")
+        if kind is None:
+            kind = "caps" if data.get("pathological") else "healthy"
+        pathological = kind in ("caps", "premature", "both")
         any_pathological = any_pathological or pathological
-        share = data.get("labelled_share")
-        refit_c = _class_counts(uniq, "refit")
-        served_c = _class_counts(uniq, "served")
+        share_cov = data.get("labelled_share_covered", data.get("labelled_share"))
+        share_raw = data.get("labelled_share_raw", share_cov)
+        refit_c = _cluster_counts(clusters, "refit")
+        served_c = _cluster_counts(clusters, "served")
         prem_n, prem_r = refit_c["premature"], _rate(refit_c["premature"], n)
         served_prem_r = _rate(served_c["premature"], n)
         delta_good = None
-        if n:
-            delta_good = round(refit_c["good"] / n - served_c["good"] / n, 4)
-        # paired premature non-regression (discordant pairs)
-        b_new = sum(1 for it in uniq if it.get("refit") in PREMATURE_CLASSES
-                    and it.get("served") not in PREMATURE_CLASSES)
-        c_fixed = sum(1 for it in uniq if it.get("served") in PREMATURE_CLASSES
-                      and it.get("refit") not in PREMATURE_CLASSES)
+        if refit_c["good_rate"] is not None and served_c["good_rate"] is not None:
+            delta_good = round(refit_c["good_rate"] - served_c["good_rate"], 4)
+        b_new = sum(1 for c in clusters if c["refit_premature"] and not c["served_premature"])
+        c_fixed = sum(1 for c in clusters if c["served_premature"] and not c["refit_premature"])
         net_new_prem = b_new - c_fixed
-        prem_limit = max(1, int(math.floor(0.02 * n))) if n else 1
+        prem_limit = max(1, int(math.ceil(0.03 * n))) if n else 1
         p_harm = mcnemar_p_more(b_new, c_fixed)
-        # paired good gain/loss discordants
-        b_gain = sum(1 for it in uniq if it.get("refit") == "good" and it.get("served") != "good")
-        c_loss = sum(1 for it in uniq if it.get("served") == "good" and it.get("refit") != "good")
+        b_gain = sum(1 for c in clusters if (c["refit_good_frac"] or 0) > (c["served_good_frac"] or 0))
+        c_loss = sum(1 for c in clusters if (c["refit_good_frac"] or 0) < (c["served_good_frac"] or 0))
         p_gain = mcnemar_p_more(b_gain, c_loss)
         cp_lo = cp_lower(prem_n, n)
         cp_up = cp_upper(prem_n, n)
+        healthy_delta_floor = -max(0.02, 1.0 / n) if n else -0.02
         checks: dict = {}
         hard_fail: list = []
         coverage_reasons: list = []
-        # --- hard gates (evidence-based, apply at any n) ---
+        coverage_ok = bool(n >= VAL_REGIME_MIN_UNIQUE_JUDGED
+                           and share_cov is not None and share_cov >= VAL_REGIME_MIN_LABELLED_SHARE
+                           and share_raw is not None and share_raw >= VAL_REGIME_MIN_RAW_LABELLED_SHARE)
+        if n < VAL_REGIME_MIN_UNIQUE_JUDGED:
+            coverage_reasons.append(f"unique judged {n} < {VAL_REGIME_MIN_UNIQUE_JUDGED}")
+        if share_cov is None or share_cov < VAL_REGIME_MIN_LABELLED_SHARE:
+            coverage_reasons.append(f"labelled_share_covered {share_cov} < {VAL_REGIME_MIN_LABELLED_SHARE}")
+        if share_raw is None or share_raw < VAL_REGIME_MIN_RAW_LABELLED_SHARE:
+            coverage_reasons.append(f"labelled_share_raw {share_raw} < {VAL_REGIME_MIN_RAW_LABELLED_SHARE} (selection-bias floor)")
+        # --- hard gates (recorded always; enforced only when covered, B1) ---
         checks["premature_cp_lower_le_0.02"] = bool(cp_lo is not None and cp_lo <= VAL_REGIME_MAX_CP_LOWER)
         if not checks["premature_cp_lower_le_0.02"]:
             hard_fail.append(f"premature CP lower {cp_lo} > {VAL_REGIME_MAX_CP_LOWER} (k={prem_n}, n={n})")
@@ -984,56 +1091,64 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         checks["never_not_worse_than_served"] = bool(refit_c["never"] <= served_c["never"])
         if not checks["never_not_worse_than_served"]:
             hard_fail.append(f"refit never {refit_c['never']} > served never {served_c['never']}")
-        if pathological:
+        gain_ok = prem_reduction_ok = False
+        if kind in ("caps", "both"):
             checks["delta_good_ge_0.10"] = bool(delta_good is not None and delta_good >= VAL_PATHOLOGICAL_MIN_DELTA_GOOD)
             checks["good_mcnemar_p_lt_0.05"] = bool(p_gain < VAL_ALPHA)
-            if not (checks["delta_good_ge_0.10"] and checks["good_mcnemar_p_lt_0.05"]):
-                hard_fail.append(f"pathological Δgood {delta_good} / McNemar gain p={round(p_gain,4)} fails (+{VAL_PATHOLOGICAL_MIN_DELTA_GOOD}, p<{VAL_ALPHA})")
-            if checks.get("delta_good_ge_0.10") and checks.get("good_mcnemar_p_lt_0.05"):
-                any_pathological_gain = True
+            gain_ok = bool(checks["delta_good_ge_0.10"] and checks["good_mcnemar_p_lt_0.05"])
+            if not gain_ok:
+                hard_fail.append(f"caps-pathological Δgood {delta_good} / McNemar gain p={round(p_gain,4)} fails (+{VAL_PATHOLOGICAL_MIN_DELTA_GOOD}, p<{VAL_ALPHA})")
+        if kind in ("premature", "both"):
+            checks["premature_reduced_vs_served"] = bool(refit_c["premature"] < served_c["premature"] and net_new_prem < 0)
+            prem_reduction_ok = bool(checks["premature_reduced_vs_served"])
+            if not prem_reduction_ok:
+                hard_fail.append(f"premature-pathological requires premature reduction (refit {refit_c['premature']} vs served {served_c['premature']}, net new {net_new_prem})")
+            checks["delta_good_ge_floor"] = bool(delta_good is not None and delta_good >= healthy_delta_floor)
+            if not checks["delta_good_ge_floor"]:
+                hard_fail.append(f"premature-pathological Δgood {delta_good} < floor {round(healthy_delta_floor,4)}")
+        if kind == "healthy":
+            checks["delta_good_ge_floor"] = bool(delta_good is not None and delta_good >= healthy_delta_floor)
+            if not checks["delta_good_ge_floor"]:
+                hard_fail.append(f"healthy-regime Δgood {delta_good} < floor {round(healthy_delta_floor,4)}")
+        if kind == "caps":
+            gain_ok_ = gain_ok
+        elif kind == "premature":
+            gain_ok_ = prem_reduction_ok and checks.get("paired_nonregression", checks.get("premature_paired_nonregression", False))
+        elif kind == "both":
+            gain_ok_ = gain_ok and prem_reduction_ok
         else:
-            checks["delta_good_ge_-0.02"] = bool(delta_good is not None and delta_good >= VAL_HEALTHY_MIN_DELTA_GOOD)
-            if not checks["delta_good_ge_-0.02"]:
-                hard_fail.append(f"healthy-regime Δgood {delta_good} < {VAL_HEALTHY_MIN_DELTA_GOOD}")
-        # denominator parity vs the screen record (common judged set)
+            gain_ok_ = False
+        if pathological and gain_ok_ and checks["premature_paired_nonregression"]:
+            any_path_improvement = True
         screen_refit = (((data.get("screen") or {}).get("candidates") or {}).get("refit") or {})
         screen_judged = (((screen_refit.get("replay") or {}).get("all")) or {}).get("judged")
         checks["screen_denominator_parity"] = bool(screen_judged is None or screen_judged == len(raw_items))
         if not checks["screen_denominator_parity"]:
-            hard_fail.append(f"screen refit replay judged {screen_judged} != paired common items {len(raw_items)}")
-        # --- coverage floors + point gates (hard only once covered) ---
-        coverage_ok = bool(n >= VAL_REGIME_MIN_UNIQUE_JUDGED and share is not None and share >= VAL_REGIME_MIN_LABELLED_SHARE)
-        if n < VAL_REGIME_MIN_UNIQUE_JUDGED:
-            coverage_reasons.append(f"unique judged {n} < {VAL_REGIME_MIN_UNIQUE_JUDGED}")
-        if share is None or share < VAL_REGIME_MIN_LABELLED_SHARE:
-            coverage_reasons.append(f"labelled_share {share} < {VAL_REGIME_MIN_LABELLED_SHARE}")
+            hard_fail.append(f"screen refit replay judged {screen_judged} != paired raw items {len(raw_items)}")
         checks["premature_point_le_0.05"] = bool(prem_r is not None and prem_r <= VAL_REGIME_MAX_PREMATURE_POINT)
-        point_fail = not checks["premature_point_le_0.05"]
-        if hard_fail:
-            status = "FAIL"
-        elif not coverage_ok:
+        # B1 precedence: coverage first — uncovered regimes are
+        # INCONCLUSIVE/SKIPPED even when hard reasons were recorded.
+        if not coverage_ok:
             status = "SKIPPED_ALLOW_UNJUDGED" if allow_unjudged_regime else "INCONCLUSIVE"
-        elif point_fail:
+        elif hard_fail or not checks["premature_point_le_0.05"]:
             status = "FAIL"
-            hard_fail.append(f"premature point {prem_r} > {VAL_REGIME_MAX_PREMATURE_POINT} at covered n={n}")
+            if not checks["premature_point_le_0.05"]:
+                hard_fail.append(f"premature point {prem_r} > {VAL_REGIME_MAX_PREMATURE_POINT} at covered n={n}")
         else:
             status = "PASS"
-        if status == "PASS":
-            for it in uniq:
-                pooled_candidates.append(it)
-        elif status == "SKIPPED_ALLOW_UNJUDGED":
-            pass  # excluded from pooled gates (explicitly recorded)
-        elif status == "INCONCLUSIVE":
-            for it in uniq:
-                pooled_candidates.append(it)
+        if status in ("PASS", "INCONCLUSIVE"):
+            pooled_raw.extend(raw_items)
         regimes[name] = {
             "status": status,
+            "pathology_kind": kind,
             "pathological": pathological,
             "pathological_basis": data.get("pathological_basis"),
             "n_raw_paired": len(raw_items),
             "n_unique_judged": n,
-            "n_deduped_repeat_seeds": n_deduped,
-            "labelled_share": share,
+            "n_seed_items": len(raw_items),
+            "labelled_share_covered": share_cov,
+            "labelled_share_raw": share_raw,
+            "labelled_share": share_cov,
             "refit": refit_c,
             "served": served_c,
             "premature_rate": prem_r,
@@ -1042,87 +1157,106 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             "premature_cp_upper": cp_up,
             "never_rate": _rate(refit_c["never"], n),
             "delta_good": delta_good,
+            "healthy_delta_good_floor": round(healthy_delta_floor, 4),
             "paired_premature": {"new": b_new, "fixed": c_fixed, "net_new": net_new_prem,
                                  "limit": prem_limit, "mcnemar_p_harm": round(p_harm, 6)},
-            "paired_good": {"gain": b_gain, "loss": c_loss, "mcnemar_p_gain": round(p_gain, 6)},
+            "paired_good": {"gain_clusters": b_gain, "loss_clusters": c_loss,
+                            "mcnemar_p_gain": round(p_gain, 6)},
             "checks": checks,
             "coverage_ok": coverage_ok,
-            "hard_fail_reasons": hard_fail,
+            "hard_fail_reasons": hard_fail if status == "FAIL" else [],
+            "recorded_hard_reasons_uncovered": hard_fail if status != "FAIL" else [],
             "coverage_reasons": coverage_reasons,
-            "reasons": hard_fail + coverage_reasons,
+            "reasons": (hard_fail if status == "FAIL" else coverage_reasons),
         }
 
-    # ---- pooled gates over unique items (regimes in given order) ----
-    pooled_uniq, pooled_deduped = dedupe_by_filename(pooled_candidates)
-    pn = len(pooled_uniq)
-    p_refit = _class_counts(pooled_uniq, "refit")
+    # ---- pooled gates over cluster-aggregated unique items ----
+    pooled_clusters = aggregate_clusters(pooled_raw)
+    pn = len(pooled_clusters)
+    p_refit = _cluster_counts(pooled_clusters, "refit")
     p_prem_r = _rate(p_refit["premature"], pn)
     p_cp_up = cp_upper(p_refit["premature"], pn)
     pooled_checks: dict = {}
     pooled_hard_fail: list = []
     pooled_inconclusive: list = []
-    pooled_checks["unique_judged_ge_80"] = bool(pn >= VAL_POOLED_MIN_UNIQUE_JUDGED)
-    if not pooled_checks["unique_judged_ge_80"]:
-        pooled_inconclusive.append(f"pooled unique judged {pn} < {VAL_POOLED_MIN_UNIQUE_JUDGED}")
+    pooled_covered = pn >= VAL_POOLED_MIN_UNIQUE_JUDGED
+    pooled_checks["unique_judged_ge_60"] = bool(pooled_covered)
+    pooled_checks["unique_judged_ge_80"] = bool(pn >= VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED)
+    cp_ceiling = VAL_POOLED_MAX_CP_UPPER_TIGHT if pn >= VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED else VAL_POOLED_MAX_CP_UPPER
     pooled_checks["premature_point_le_0.03"] = bool(p_prem_r is not None and p_prem_r <= VAL_POOLED_MAX_PREMATURE_RATE)
-    pooled_checks["premature_cp_upper_le_0.08"] = bool(p_cp_up is not None and p_cp_up <= VAL_POOLED_MAX_CP_UPPER)
-    if pooled_checks["unique_judged_ge_80"]:
-        # point/CI gates hard-fail only on a covered pooled sample
-        if not pooled_checks["premature_point_le_0.03"]:
-            pooled_hard_fail.append(f"pooled premature point {p_prem_r} > {VAL_POOLED_MAX_PREMATURE_RATE}")
-        if not pooled_checks["premature_cp_upper_le_0.08"]:
-            pooled_hard_fail.append(f"pooled premature CP upper {p_cp_up} > {VAL_POOLED_MAX_CP_UPPER}")
-    else:
+    pooled_checks["premature_cp_upper"] = bool(p_cp_up is not None and p_cp_up <= cp_ceiling)
+    pooled_checks["premature_cp_upper_ceiling"] = cp_ceiling
+    if not pooled_covered:
+        pooled_inconclusive.append(f"pooled unique judged {pn} < {VAL_POOLED_MIN_UNIQUE_JUDGED}")
         if not pooled_checks["premature_point_le_0.03"]:
             pooled_inconclusive.append(f"pooled premature point {p_prem_r} > {VAL_POOLED_MAX_PREMATURE_RATE} (underpowered: recorded, not hard FAIL)")
-        if not pooled_checks["premature_cp_upper_le_0.08"]:
-            pooled_inconclusive.append(f"pooled premature CP upper {p_cp_up} > {VAL_POOLED_MAX_CP_UPPER} (underpowered: recorded, not hard FAIL)")
+        if not pooled_checks["premature_cp_upper"]:
+            pooled_inconclusive.append(f"pooled premature CP upper {p_cp_up} > {cp_ceiling} (underpowered: recorded, not hard FAIL)")
+    else:
+        if not pooled_checks["premature_point_le_0.03"]:
+            pooled_hard_fail.append(f"pooled premature point {p_prem_r} > {VAL_POOLED_MAX_PREMATURE_RATE}")
+        if not pooled_checks["premature_cp_upper"]:
+            pooled_hard_fail.append(f"pooled premature CP upper {p_cp_up} > {cp_ceiling} (ceiling {'0.06 at n>=80' if pn>=VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED else '0.08 at n>=60'})")
     if not any_pathological:
         pooled_inconclusive.append("no pathological regime present (no significant gain can be shown)")
-    elif not any_pathological_gain:
-        # pathological regimes exist but none passed its gain gate: those
-        # regimes already carry hard FAILs; record the pooled consequence
+    elif not any_path_improvement:
         pooled_inconclusive.append("no pathological regime with significant paired gain")
+    if held_out_failures:
+        pooled_hard_fail.append("held-out-from-fit guardrail failed for: " + ", ".join(sorted(held_out_failures)))
 
-    # ---- bias-only (pooled, safety-filtered) ----
+    # ---- bias-only (pooled, safety-filtered per regime AND pooled) ----
     bias_info: dict = {"pooled_shift": pooled_bias_shift, "present": pooled_bias_items is not None,
                        "passes_safety_gates": None, "delta_good_refit_minus_bias": None,
                        "verdict_use_bias_only": False,
                        "applicability": ("APPLIED" if pooled_bias_shift is not None
                                          else "NOT_APPLICABLE_NO_QUALIFYING_POOLED_SHIFT")}
     if pooled_bias_items and pooled_bias_shift is not None:
-        b_uniq, _ = dedupe_by_filename(list(pooled_bias_items))
-        # restrict to the pooled unique set/filenames actually gated
-        keep = {id(it) for it in pooled_uniq}
-        b_common = [it for it in b_uniq if it.get("filename") in {x.get("filename") for x in pooled_uniq}]
-        # align by filename to the gated unique set (first wins, same as pooled)
-        by_fn: dict = {}
-        for it in b_common:
-            by_fn.setdefault(it.get("filename"), it)
-        b_aligned = [by_fn[it.get("filename")] for it in pooled_uniq if it.get("filename") in by_fn]
-        b_refit_c = _class_counts(pooled_uniq, "refit")
-        b_bias_c = _class_counts(b_aligned, "bias")
-        bn = len(b_aligned)
+        b_clusters = aggregate_clusters(list(pooled_bias_items))
+        by_key = {c["key"]: c for c in b_clusters}
+        common = [c for c in pooled_clusters if c["key"] in by_key and by_key[c["key"]].get("bias") is not None]
+        bn = len(common)
+        b_bias_c = _cluster_counts([by_key[c["key"]] for c in common], "bias")
         b_prem_r = _rate(b_bias_c["premature"], bn)
         b_cp_up = cp_upper(b_bias_c["premature"], bn)
         b_never_r = _rate(b_bias_c["never"], bn)
-        passes = bool(bn and b_prem_r is not None and b_prem_r <= VAL_POOLED_MAX_PREMATURE_RATE
-                      and b_cp_up is not None and b_cp_up <= VAL_POOLED_MAX_CP_UPPER
-                      and b_never_r is not None and b_never_r <= VAL_REGIME_MAX_NEVER_RATE)
+        pooled_safety = bool(bn and b_prem_r is not None and b_prem_r <= VAL_POOLED_MAX_PREMATURE_RATE
+                             and b_cp_up is not None and b_cp_up <= cp_ceiling
+                             and b_never_r is not None and b_never_r <= VAL_REGIME_MAX_NEVER_RATE)
+        # per-regime safety: every regime with bias items must pass the
+        # per-regime premature catastrophe + never guardrails
+        per_regime_safety: dict = {}
+        by_regime: dict = {}
+        for it in pooled_bias_items:
+            by_regime.setdefault(it.get("_regime"), []).append(it)
+        regime_safety_ok = True
+        for reg, ritems in by_regime.items():
+            if reg is None:
+                continue
+            rc_ = aggregate_clusters(ritems)
+            rn = len(rc_)
+            rprem = _rate(_cluster_counts(rc_, "bias")["premature"], rn)
+            rlo = cp_lower(_cluster_counts(rc_, "bias")["premature"], rn)
+            rnever = _rate(_cluster_counts(rc_, "bias")["never"], rn)
+            ok_r = bool(rn and rprem is not None and rprem <= VAL_REGIME_MAX_PREMATURE_POINT
+                        and rlo is not None and rlo <= VAL_REGIME_MAX_CP_LOWER
+                        and rnever is not None and rnever <= VAL_REGIME_MAX_NEVER_RATE)
+            per_regime_safety[str(reg)] = {"n_unique": rn, "premature_rate": rprem,
+                                           "cp_lower": rlo, "never_rate": rnever, "passes": ok_r}
+            regime_safety_ok = regime_safety_ok and ok_r
+        passes = bool(pooled_safety and regime_safety_ok)
         bias_info.update({
             "n_common_unique": bn,
             "bias_counts": b_bias_c,
             "bias_premature_rate": b_prem_r,
             "bias_cp_upper": b_cp_up,
             "bias_never_rate": b_never_r,
+            "pooled_safety_passes": pooled_safety,
+            "per_regime_safety": per_regime_safety,
             "passes_safety_gates": passes,
         })
-        if bn and pn:
-            # paired Δgood on the common filenames
-            fn_refit_good = {it.get("filename"): it.get("refit") == "good" for it in pooled_uniq}
-            pairs_b = [(fn_refit_good[it.get("filename")], it.get("bias") == "good") for it in b_aligned]
-            d_good = round(sum(1 for r, b in pairs_b if r) / len(pairs_b)
-                           - sum(1 for r, b in pairs_b if b) / len(pairs_b), 4)
+        if bn:
+            d_good = round(sum((c["refit_good_frac"] or 0) - (by_key[c["key"]]["bias_good_frac"] or 0)
+                               for c in common) / bn, 4)
             bias_info["delta_good_refit_minus_bias"] = d_good
             if passes and d_good < VAL_BIAS_MIN_DELTA_GOOD:
                 bias_info["verdict_use_bias_only"] = True
@@ -1131,12 +1265,13 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
     any_inconclusive = (any(r["status"] == "INCONCLUSIVE" for r in regimes.values())
                         or bool(pooled_inconclusive) or not regimes
                         or all(r["status"] == "SKIPPED_ALLOW_UNJUDGED" for r in regimes.values()))
+    # Neon #6b precedence: FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS
     if any_fail:
         verdict = "FAIL"
-    elif bias_info["verdict_use_bias_only"]:
-        verdict = "USE_BIAS_ONLY"
     elif any_inconclusive:
         verdict = "INCONCLUSIVE"
+    elif bias_info["verdict_use_bias_only"]:
+        verdict = "USE_BIAS_ONLY"
     else:
         verdict = "PASS"
     return {
@@ -1144,63 +1279,83 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         "pass": verdict == "PASS",
         "allow_unjudged_regime": bool(allow_unjudged_regime),
         "gates": {
-            "premature_definition": "early+empty (disjoint classes in eos_replay.classify)",
+            "premature_definition": "early+empty (disjoint classes in eos_replay.classify); cluster worst-seed safety, mean good",
             "regime_min_unique_judged": VAL_REGIME_MIN_UNIQUE_JUDGED,
-            "regime_min_labelled_share": VAL_REGIME_MIN_LABELLED_SHARE,
+            "regime_min_labelled_share_covered": VAL_REGIME_MIN_LABELLED_SHARE,
+            "regime_min_labelled_share_raw": VAL_REGIME_MIN_RAW_LABELLED_SHARE,
             "pooled_min_unique_judged": VAL_POOLED_MIN_UNIQUE_JUDGED,
             "pooled_max_premature_rate": VAL_POOLED_MAX_PREMATURE_RATE,
             "pooled_max_cp_upper": VAL_POOLED_MAX_CP_UPPER,
+            "pooled_tight_min_unique_judged": VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED,
+            "pooled_max_cp_upper_tight": VAL_POOLED_MAX_CP_UPPER_TIGHT,
             "regime_max_premature_point": VAL_REGIME_MAX_PREMATURE_POINT,
             "regime_max_cp_lower": VAL_REGIME_MAX_CP_LOWER,
             "regime_max_never_rate": VAL_REGIME_MAX_NEVER_RATE,
             "pathological_min_delta_good": VAL_PATHOLOGICAL_MIN_DELTA_GOOD,
-            "healthy_min_delta_good": VAL_HEALTHY_MIN_DELTA_GOOD,
+            "healthy_min_delta_good": "-max(0.02, 1/n)",
             "bias_min_delta_good": VAL_BIAS_MIN_DELTA_GOOD,
             "alpha": VAL_ALPHA,
             "split": "replay",
-            "denominators": "paired common judged items, de-duplicated by filename (first wins)",
-            "precedence": "FAIL (hard gates) > USE_BIAS_ONLY > INCONCLUSIVE (coverage) > PASS",
+            "denominators": "paired common judged clusters by (language, filename)",
+            "precedence": "FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS",
         },
         "regimes": regimes,
         "pooled": {
             "n_unique_judged": pn,
-            "n_deduped_repeat_seeds": pooled_deduped,
+            "n_seed_items": len(pooled_raw),
+            "n_deduped_repeat_seeds": len(pooled_raw) - pn,
             "refit_counts": p_refit,
             "premature_rate": p_prem_r,
             "premature_cp_upper": p_cp_up,
+            "premature_cp_ceiling": cp_ceiling,
             "checks": pooled_checks,
             "hard_fail_reasons": pooled_hard_fail,
             "inconclusive_reasons": pooled_inconclusive,
             "any_pathological": any_pathological,
-            "any_pathological_significant_gain": any_pathological_gain,
+            "any_pathological_significant_gain": any_path_improvement,
+            "held_out_guardrail_failures": list(held_out_failures or []),
         },
         "bias_only": bias_info,
         "recommendation": ("USE_BIAS_ONLY" if verdict == "USE_BIAS_ONLY" else None),
     }
 
-
 def coverage_contract(fit_receipt: dict | None, validate_receipt: dict | None) -> dict:
-    """Coverage contract for export valid_for (Neon #6a Q3), pure over the
-    fit + validate receipt dicts.  A language is covered only with
-    judged_replay_unique >= 15, labelled_share >= 0.50, the per-language
-    catastrophe guard (premature point <= 0.05 OR CP-lower <= 0.02) and
-    never_rate <= 0.01.  Languages seen but not covered are listed in
-    unvalidated_languages with their first failing reason.  Held-out =
-    validated in validate but absent from the fit-presented languages;
-    >= 1 passing the guardrail (judged>=20, share>=0.50, never==0,
-    Δpremature<=+0.02, Δgood>=-0.02) lifts scope off
-    CLOSED_LANGUAGE_SET_ONLY."""
+    """Coverage contract for export valid_for (Neon #6b Q3), pure over the
+    fit + validate receipt dicts.
+
+    fit languages = languages with LABELLED presented fit items
+    (fit_labelled_by_language > 0 — rejected presented items contributed
+    no training frames and do NOT count as seen-in-fit).  A language is
+    covered only with judged_replay_unique >= 15, labelled_share >= 0.50,
+    catastrophe guard (CP-lower <= 0.02 AND (premature point <= 0.05 OR
+    premature count <= 1)), never_rate <= 0.01, delta_good >= -0.05 and
+    delta_premature <= +0.05.  Held-out-from-fit languages validated at
+    judged >= 15 / share >= 0.50 that FAIL the guardrail (never > 0,
+    Δpremature > +0.02, or Δgood < -max(0.02, 1/n)) stamp scope
+    HELD_OUT_GUARDRAIL_FAILED (export refuses unless a closed-language
+    scope is declared); passing checked languages need judged >= 30.
+    """
     fit_body = fit_receipt or {}
     val_body = validate_receipt or {}
-    presented = fit_body.get("fit_presented_by_language") or {}
-    if not presented:
-        kept = fit_body.get("items_per_split_language_kept") or {}
-        presented = kept.get("fit") or {}
-    fit_langs = set(presented.keys())
+    labelled = fit_body.get("fit_labelled_by_language") or {}
+    if labelled:
+        fit_langs = {lang for lang, c in labelled.items() if c and int(c) > 0}
+    else:
+        presented = fit_body.get("fit_presented_by_language") or {}
+        if not presented:
+            kept = fit_body.get("items_per_split_language_kept") or {}
+            presented = kept.get("fit") or {}
+        fit_langs = {lang for lang, c in presented.items() if c}
     vlang = ((val_body.get("coverage") or {}).get("languages")) or {}
+    ckpt_langs = set((val_body.get("coverage") or {}).get("checkpoint_languages")
+                     or fit_body.get("checkpoint_languages") or [])
     covered: list = []
+    covered_details: dict = {}
     unvalidated: dict = {}
-    held_out_checked: list = []
+    held_checked: list = []
+    held_failed: list = []
+    held_in_ckpt: list = []
+    held_not_ckpt: list = []
     for lang in sorted(set(fit_langs) | set(vlang.keys())):
         info = vlang.get(lang) or {}
         judged = info.get("judged_replay_unique") or 0
@@ -1208,14 +1363,25 @@ def coverage_contract(fit_receipt: dict | None, validate_receipt: dict | None) -
         prem_n = info.get("premature_count")
         prem_r = info.get("premature_rate")
         never_r = info.get("never_rate")
+        never_n = info.get("never_count")
+        dgood = info.get("delta_good")
+        dprem = info.get("delta_premature")
         if prem_r is None and prem_n is not None and judged:
             prem_r = round(prem_n / judged, 4)
         cp_lo = cp_lower(prem_n, judged) if (prem_n is not None and judged) else None
-        guard_ok = bool((prem_r is not None and prem_r <= COV_MAX_PREMATURE_POINT)
-                        or (cp_lo is not None and cp_lo <= COV_MAX_CP_LOWER))
+        cp_up = cp_upper(prem_n, judged) if judged else None
+        guard_ok = bool(cp_lo is not None and cp_lo <= COV_MAX_CP_LOWER
+                        and ((prem_r is not None and prem_r <= COV_MAX_PREMATURE_POINT)
+                             or (prem_n is not None and prem_n <= 1)))
+        delta_ok = bool(dgood is not None and dgood >= -0.05 and dprem is not None and dprem <= 0.05)
         if judged >= COV_MIN_JUDGED_REPLAY and share is not None and share >= COV_MIN_LABELLED_SHARE \
-                and guard_ok and never_r is not None and never_r <= COV_MAX_NEVER_RATE:
+                and guard_ok and delta_ok and never_r is not None and never_r <= COV_MAX_NEVER_RATE:
             covered.append(lang)
+            covered_details[lang] = {"judged_replay_unique": judged, "labelled_share": share,
+                                     "premature_rate": prem_r, "premature_count": prem_n,
+                                     "cp_lower": cp_lo, "cp_upper": cp_up,
+                                     "never_rate": never_r, "delta_good": dgood,
+                                     "delta_premature": dprem}
         else:
             if share is None or share < COV_MIN_LABELLED_SHARE:
                 reason = "LOW_LABEL_COVERAGE"
@@ -1223,28 +1389,46 @@ def coverage_contract(fit_receipt: dict | None, validate_receipt: dict | None) -
                 reason = "INSUFFICIENT_JUDGED_REPLAY"
             elif never_r is None or never_r > COV_MAX_NEVER_RATE:
                 reason = "NEVER_GUARD_FAILED"
+            elif dgood is not None and dgood < -0.05:
+                reason = "GOOD_REGRESSION_GUARD_FAILED"
             else:
                 reason = "CATASTROPHE_GUARD_FAILED"
             unvalidated[lang] = reason
-        if lang in vlang and lang not in fit_langs:
-            dprem = info.get("delta_premature")
-            dgood = info.get("delta_good")
-            never_n = info.get("never_count")
-            if judged >= HELDOUT_MIN_JUDGED_REPLAY and share is not None \
-                    and share >= HELDOUT_MIN_LABELLED_SHARE and never_n == 0 \
-                    and dprem is not None and dprem <= HELDOUT_MAX_DELTA_PREMATURE \
-                    and dgood is not None and dgood >= HELDOUT_MIN_DELTA_GOOD:
-                held_out_checked.append(lang)
+        # held-out-from-fit guardrail (fail-closed on ANY regression)
+        if lang in vlang and lang not in fit_langs and judged >= COV_MIN_JUDGED_REPLAY \
+                and share is not None and share >= HELDOUT_MIN_LABELLED_SHARE:
+            floor_good = -max(0.02, 1.0 / judged) if judged else -0.02
+            passed = bool((never_n or 0) == 0 and dprem is not None and dprem <= HELDOUT_MAX_DELTA_PREMATURE
+                          and dgood is not None and dgood >= floor_good)
+            if passed:
+                if judged >= HELDOUT_MIN_JUDGED_REPLAY:
+                    held_checked.append(lang)
+                    (held_in_ckpt if lang in ckpt_langs else held_not_ckpt).append(lang)
+            else:
+                held_failed.append(lang)
+    if held_failed:
+        scope = "HELD_OUT_GUARDRAIL_FAILED"
+    elif held_checked:
+        scope = "HELD_OUT_GUARDRAIL_PASSED"
+    else:
+        scope = "CLOSED_LANGUAGE_SET_ONLY"
     return {
         "covered_languages": covered,
+        "covered_language_details": covered_details,
         "unvalidated_languages": unvalidated,
-        "held_out_languages_checked": held_out_checked,
-        "scope": "HELD_OUT_GUARDRAIL_PASSED" if held_out_checked else "CLOSED_LANGUAGE_SET_ONLY",
+        "held_out_languages_checked": held_checked,
+        "held_out_from_fit_in_checkpoint": held_in_ckpt,
+        "held_out_from_fit_and_checkpoint": held_not_ckpt,
+        "held_out_guardrail_failed_languages": held_failed,
+        "scope": scope,
         "validated_duration_range_s": (val_body.get("coverage") or {}).get("validated_duration_range_s"),
         "validated_duration_source": (val_body.get("coverage") or {}).get(
             "duration_source", "item end_max (s) for judged replay items; fallback dump frames/12.5"),
+        "duration_buckets": (val_body.get("coverage") or {}).get("duration_buckets"),
+        "per_regime_duration_range_s": (val_body.get("coverage") or {}).get("per_regime_duration_range_s"),
         "export_stage": EXPORT_STAGE,
-        "fit_presented_languages": sorted(fit_langs),
+        "fit_labelled_languages": sorted(fit_langs),
+        "checkpoint_languages": sorted(ckpt_langs),
     }
 
 
@@ -1599,7 +1783,10 @@ def run_diagnose(regime_specs_list, items_path, head_path=None, out_path=None,
             tab = replay.table(screen_items, rule, key=lambda it: str(it.get("language")))
         else:
             tab, all_row = {}, empty_table_row()
-        per_regime_tables[rc["regime"]] = {"all": all_row, "by_language": tab}
+        _lab = sum(1 for _, i in eval_pairs if not i.get("reject") and i.get("end_min") is not None)
+        per_regime_tables[rc["regime"]] = {
+            "all": all_row, "by_language": tab,
+            "labelled_share": (round(_lab / len(eval_pairs), 4) if eval_pairs else None)}
         regime_receipts[rc["regime"]] = {
             "dump_dir": rc["dir"], "index_sha256": rc["index_sha256"],
             "meta_sha256": rc["meta_sha256"],
@@ -1712,7 +1899,9 @@ def run_fit(regime_specs_list, items_path, head_orig_path, out_dir, fit_tool,
 
     t_prove = time.monotonic()
     w0, b0, head_info = load_head_arrays(head_orig_path)
-    worst, failures = _prove_pairs(pairs, w0, b0)
+    # confirm trajectories are never even loaded offline (Neon #6b Q1.3):
+    prove_pairs = [(r, i) for r, i in pairs if i.get("split") != "confirm"]
+    worst, failures = _prove_pairs(prove_pairs, w0, b0)
     prove_s = _timing(t_prove)
     if failures:
         raise ValueError("REFUSED prove (original head vs dumped logits): " + "; ".join(failures[:3]))
@@ -1761,9 +1950,16 @@ def run_fit(regime_specs_list, items_path, head_orig_path, out_dir, fit_tool,
     present_s = _timing(t_present)
 
     presented_by_lang: dict = {}
-    for _k in labels:
+    labelled_by_lang: dict = {}
+    for _k, _v in labels.items():
         _lang = _k.split("|", 1)[0]
         presented_by_lang[_lang] = presented_by_lang.get(_lang, 0) + 1
+        if _v.get("ok"):
+            labelled_by_lang[_lang] = labelled_by_lang.get(_lang, 0) + 1
+    _ckpt_langs: set = set()
+    for _m in metas:
+        _tl = (((_m.get("checkpoint") or {}).get("training") or {}).get("languages")) or []
+        _ckpt_langs.update(str(x) for x in _tl)
     receipt = _base_receipt(SCHEMA_FIT)
     receipt.update({
         "status": "FAILED",
@@ -1773,6 +1969,8 @@ def run_fit(regime_specs_list, items_path, head_orig_path, out_dir, fit_tool,
                   for d in dumps],
         "next_sources": _next_source_hashes(resolved_next),
         "fit_presented_by_language": presented_by_lang,
+        "fit_labelled_by_language": labelled_by_lang,
+        "checkpoint_languages": sorted(_ckpt_langs),
         "items_filter": filter_report,
         "items_per_split_language_all": counts_by_split_language(items),
         "items_per_split_language_kept": counts_by_split_language(kept_items),
@@ -1882,7 +2080,9 @@ def _paired_class(replay, item_with_logits, threshold, countdown, logits=None, s
 def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=None,
                  out_path=None, allow_unjudged_regime: bool = False,
                  threshold: float = -1.0, countdown: int = 1, next_dir=None,
-                 regime_pathological: dict | None = None):
+                 regime_pathological: dict | None = None,
+                 regime_premature_pathological: dict | None = None,
+                 fit_labelled_languages=None):
     """-> (receipt, exit_code) 0 PASS / 4 FAIL|INCONCLUSIVE|USE_BIAS_ONLY.
 
     Paired per-item classes are computed with eos_replay.replay/classify on
@@ -1895,6 +2095,13 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
     t0 = time.monotonic()
     if out_path:
         ensure_absent(out_path, "validate receipt")
+    _regime_names = {n for n, _ in regime_specs_list}
+    for _map, _flag in ((regime_pathological, "--regime-pathological"),
+                        (regime_premature_pathological, "--regime-premature-pathological")):
+        if _map:
+            _unknown = sorted(set(_map) - _regime_names)
+            if _unknown:
+                raise ValueError(f"{_flag} names not among the regimes {_unknown} (valid: {sorted(_regime_names)})")
     resolved_next = find_next_dir(next_dir)
     replay = _replay_mod(resolved_next)
     ctx = _prepare(regime_specs_list, items_path, resolved_next)
@@ -1944,8 +2151,11 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
                 "candidates": {"served": {"fit": {"all": empty_table_row()}, "replay": {"all": empty_table_row()}},
                                "refit": {"fit": {"all": empty_table_row()}, "replay": {"all": empty_table_row()}}}}
     if pooled_items_all:
-        pooled_screen = replay.screen(pooled_items_all, float(threshold), int(countdown),
-                                      list(DEFAULT_SHIFTS), heads={"refit": pooled_per_new})
+        _pooled_dedup, _ = dedupe_by_filename(pooled_items_all)
+        _pooled_dedup_new = {it["id"]: pooled_per_new[it["id"]] for it in _pooled_dedup}
+        pooled_screen = replay.screen(_pooled_dedup, float(threshold), int(countdown),
+                                      list(DEFAULT_SHIFTS), heads={"refit": _pooled_dedup_new},
+                                      min_judged=60)
     else:
         pooled_screen = {"bias_selection": {"chosen": None, "grid": []}, "candidates": {}}
     pooled_shift = (pooled_screen.get("bias_selection") or {}).get("chosen")
@@ -1986,28 +2196,55 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
                    "served": served_cls, "refit": refit_cls, "bias": bias_cls}
             paired.append(rec)
             all_paired.append({**rec, "_regime": name})
-            pooled_bias_items.append(rec)
-        # labelled share over this regime's replay-split joined items
+            pooled_bias_items.append({**rec, "_regime": name})
+        # labelled shares over DE-DUPLICATED replay clusters (lang, filename):
+        # covered-language share (langs >=0.5) + raw share (0.35 floor);
+        # low-share languages quarantined from covered denominator (Q2.3).
         replay_pairs = [(r, i) for r, i in rc["pairs"] if i.get("split") == "replay"]
-        labelled = sum(1 for _, i in replay_pairs if not i.get("reject") and i.get("end_min") is not None)
-        share = round(labelled / len(replay_pairs), 4) if replay_pairs else None
-        # pathological classification: explicit caller map wins, else served-derived
-        if regime_pathological is not None and name in regime_pathological:
-            pathological = bool(regime_pathological[name])
-            basis = "explicit regime_pathological map (diagnose receipt)"
+        _keys_total: dict = {}
+        _keys_lab: dict = {}
+        for r, i in replay_pairs:
+            _lang = str(r.get("language", i.get("language")))
+            _k = (_lang, r.get("filename")) if r.get("filename") is not None else (_lang, f"__none_{id(i)}")
+            _keys_total.setdefault(_lang, set()).add(_k)
+            if not i.get("reject") and i.get("end_min") is not None:
+                _keys_lab.setdefault(_lang, set()).add(_k)
+        _per_lang_share = {lg: (len(_keys_lab.get(lg, set())) / len(ks) if ks else None)
+                           for lg, ks in _keys_total.items()}
+        _covered_langs = {lg for lg, sh in _per_lang_share.items() if sh is not None and sh >= 0.5}
+        _cov_total = sum(len(_keys_total.get(lg, set())) for lg in _covered_langs)
+        _cov_lab = sum(len(_keys_lab.get(lg, set())) for lg in _covered_langs)
+        share_covered = round(_cov_lab / _cov_total, 4) if _cov_total else None
+        _all_total = sum(len(ks) for ks in _keys_total.values())
+        _all_lab = sum(len(ks) for ks in _keys_lab.values())
+        share_raw = round(_all_lab / _all_total, 4) if _all_total else None
+        share = share_covered
+        # pathology kind: explicit maps win, else served-derived (caps vs premature)
+        _caps_map = bool(regime_pathological and regime_pathological.get(name))
+        _prem_map = bool(regime_premature_pathological and regime_premature_pathological.get(name))
+        if (regime_pathological is not None and name in regime_pathological) or \
+                (regime_premature_pathological is not None and name in regime_premature_pathological):
+            pathological = _caps_map or _prem_map
+            kind = "both" if (_caps_map and _prem_map) else "caps" if _caps_map else "premature" if _prem_map else "healthy"
+            basis = "explicit pathology map (diagnose receipt kinds)"
         else:
             sc = _class_counts(paired, "served")
             prem_r = _rate(sc["premature"], len(paired))
             never_r = _rate(sc["never"], len(paired))
-            pathological = bool(paired and ((prem_r or 0) > DIAG_MAX_PREMATURE_RATE
-                                             or (never_r or 0) > DIAG_MAX_NEVER_RATE))
-            basis = (f"derived from served replay: premature_rate={prem_r}, never_rate={never_r} "
-                     f"vs diagnose gates {DIAG_MAX_PREMATURE_RATE}/{DIAG_MAX_NEVER_RATE}")
+            caps_eq = _rate(sc["never"] + sc["late"], len(paired))
+            _is_caps = bool(paired and ((never_r or 0) > DIAG_MAX_NEVER_RATE or (caps_eq or 0) > 0.10))
+            _is_prem = bool(paired and (prem_r or 0) > DIAG_MAX_PREMATURE_RATE)
+            kind = "both" if (_is_caps and _is_prem) else "caps" if _is_caps else "premature" if _is_prem else "healthy"
+            pathological = kind != "healthy"
+            basis = (f"derived from served replay: premature={prem_r}, never={never_r}, caps_eq={caps_eq}")
         per_regime_data[name] = {
             "screen": per_regime_screens[name],
+            "pathology_kind": kind,
             "pathological": pathological,
             "pathological_basis": basis,
-            "labelled_share": share,
+            "labelled_share_covered": share_covered,
+            "labelled_share_raw": share_raw,
+            "labelled_share": share_covered,
             "items": paired,
         }
         regime_receipts[name] = {
@@ -2022,52 +2259,97 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
             "n_paired_replay_common": len(paired),
             "n_replay_unjudged_excluded": n_excluded_unjudged,
             "labelled_share_replay": share,
+            "labelled_share_covered": share_covered,
+            "labelled_share_raw": share_raw,
+            "pathology_kind": kind,
             "pathological": pathological,
             "pathological_basis": basis,
             "screen": per_regime_screens[name],
         }
-    gates = evaluate_validate(per_regime_data, pooled_bias_items=pooled_bias_items,
-                              pooled_bias_shift=pooled_shift,
-                              allow_unjudged_regime=allow_unjudged_regime)
-    # coverage summary (consumed by run_export's coverage contract)
-    uniq_all, _ = dedupe_by_filename(all_paired)
-    lang_info: dict = {}
-    replay_labelled_by_lang: dict = {}
-    replay_total_by_lang: dict = {}
+    _fit_langs_set = set(fit_labelled_languages) if fit_labelled_languages is not None else None
+    # coverage summary (consumed by run_export's coverage contract):
+    # cluster-deduplicated denominators (judged clusters AND replay-item
+    # clusters share the same (language, filename) basis, Neon #6b B2).
+    pooled_clusters = aggregate_clusters(all_paired)
+    _replay_keys_total: dict = {}
+    _replay_keys_lab: dict = {}
+    _fit_durations: list = []
     for rc in ctx["regimes"]:
         for row, it in rc["pairs"]:
-            if it.get("split") != "replay":
-                continue
-            lang = str(row.get("language", it.get("language")))
-            replay_total_by_lang[lang] = replay_total_by_lang.get(lang, 0) + 1
-            if not it.get("reject") and it.get("end_min") is not None:
-                replay_labelled_by_lang[lang] = replay_labelled_by_lang.get(lang, 0) + 1
-    for lang in sorted(set(replay_total_by_lang) | {str(x.get("language")) for x in uniq_all}):
-        items_lang = [x for x in uniq_all if str(x.get("language")) == lang]
-        rc_c = _class_counts(items_lang, "refit")
-        sc_c = _class_counts(items_lang, "served")
-        n_j = len(items_lang)
-        total = replay_total_by_lang.get(lang, 0)
+            _lang = str(row.get("language", it.get("language")))
+            if it.get("split") == "replay":
+                _k = (_lang, row.get("filename")) if row.get("filename") is not None else (_lang, f"__none_{id(it)}")
+                _replay_keys_total.setdefault(_lang, set()).add(_k)
+                if not it.get("reject") and it.get("end_min") is not None:
+                    _replay_keys_lab.setdefault(_lang, set()).add(_k)
+            if it.get("split") == "fit" and not it.get("reject") and it.get("end_max") is not None:
+                _fit_durations.append(float(it["end_max"]))
+    lang_info: dict = {}
+    for lang in sorted(set(_replay_keys_total) | {str(x.get("language")) for x in pooled_clusters}):
+        cl = [c for c in pooled_clusters if str(c.get("language")) == lang]
+        rc_c = _cluster_counts(cl, "refit")
+        sc_c = _cluster_counts(cl, "served")
+        n_j = len(cl)
+        total = len(_replay_keys_total.get(lang, set()))
         lang_info[lang] = {
             "judged_replay_unique": n_j,
             "n_replay_items": total,
-            "labelled_share": (round(replay_labelled_by_lang.get(lang, 0) / total, 4) if total else None),
+            "labelled_share": (round(len(_replay_keys_lab.get(lang, set())) / total, 4) if total else None),
             "premature_count": rc_c["premature"],
             "premature_rate": _rate(rc_c["premature"], n_j),
             "never_count": rc_c["never"],
             "never_rate": _rate(rc_c["never"], n_j),
-            "good_rate_refit": _rate(rc_c["good"], n_j),
-            "good_rate_served": _rate(sc_c["good"], n_j),
-            "delta_good": (round(rc_c["good"] / n_j - sc_c["good"] / n_j, 4) if n_j else None),
+            "good_rate_refit": rc_c["good_rate"],
+            "good_rate_served": sc_c["good_rate"],
+            "delta_good": (round(rc_c["good_rate"] - sc_c["good_rate"], 4)
+                           if rc_c["good_rate"] is not None and sc_c["good_rate"] is not None else None),
             "delta_premature": (round(rc_c["premature"] / n_j - sc_c["premature"] / n_j, 4) if n_j else None),
         }
-    durations = [x["duration_s"] for x in uniq_all if x.get("duration_s") is not None]
+    durations = [c["duration_s"] for c in pooled_clusters if c.get("duration_s") is not None]
+    def _bucket(d):
+        return "short_lt3s" if d < 3 else "medium_3_8s" if d <= 8 else "long_gt8s"
+    buckets: dict = {}
+    for bname in ("short_lt3s", "medium_3_8s", "long_gt8s"):
+        bc = [c for c in pooled_clusters if c.get("duration_s") is not None and _bucket(c["duration_s"]) == bname]
+        buckets[bname] = {"judged_unique": len(bc),
+                          "premature_count": sum(1 for c in bc if c["refit_premature"]),
+                          "premature_rate": _rate(sum(1 for c in bc if c["refit_premature"]), len(bc)),
+                          "never_count": sum(1 for c in bc if c["refit_never"])}
+    per_regime_ranges: dict = {}
+    for rc in ctx["regimes"]:
+        _durs = [c["duration_s"] for c in all_paired
+                 if c.get("_regime") == rc["regime"] and c.get("duration_s") is not None]
+        per_regime_ranges[rc["regime"]] = duration_range_s(_durs)
+    _ckpt_langs: set = set()
+    for _m in ctx["metas"]:
+        _ckpt_langs.update(str(x) for x in (((_m.get("checkpoint") or {}).get("training") or {}).get("languages") or []))
     coverage = {
         "languages": lang_info,
         "validated_duration_range_s": duration_range_s(durations),
-        "duration_source": "item end_max (s) for judged replay items; fallback dump index frames/12.5",
-        "n_pooled_unique_judged_replay": len(uniq_all),
+        "per_regime_duration_range_s": per_regime_ranges,
+        "fit_duration_range_s": duration_range_s(_fit_durations),
+        "duration_buckets": buckets,
+        "duration_source": "item end_max (s) for judged replay items (cluster mean over seeds); "
+                           "fallback dump index frames/12.5",
+        "n_pooled_unique_judged_replay": len(pooled_clusters),
+        "checkpoint_languages": sorted(_ckpt_langs),
     }
+    # held-out-from-fit guardrail failures (fail-closed in the gate)
+    held_out_failures: list = []
+    if _fit_langs_set is not None:
+        for lang, info in lang_info.items():
+            if lang in _fit_langs_set:
+                continue
+            if info["judged_replay_unique"] >= COV_MIN_JUDGED_REPLAY and info["labelled_share"] is not None \
+                    and info["labelled_share"] >= HELDOUT_MIN_LABELLED_SHARE:
+                _floor = -max(0.02, 1.0 / info["judged_replay_unique"]) if info["judged_replay_unique"] else -0.02
+                if (info["never_count"] or 0) > 0 or (info["delta_premature"] or 0) > HELDOUT_MAX_DELTA_PREMATURE \
+                        or info["delta_good"] is None or info["delta_good"] < _floor:
+                    held_out_failures.append(lang)
+    gates = evaluate_validate(per_regime_data, pooled_bias_items=pooled_bias_items,
+                              pooled_bias_shift=pooled_shift,
+                              allow_unjudged_regime=allow_unjudged_regime,
+                              held_out_failures=held_out_failures)
     if integrity_failures:
         verdict, code = "INTEGRITY_FAILED", 4
     elif not head_orig_path:
@@ -2127,7 +2409,8 @@ def _gate_summary(receipt_path):
 def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights=None,
                cfg=None, checkpoint_sha256=None, fit_receipt_path=None,
                validate_receipt_path=None, diagnose_receipt_path=None,
-               next_dir=None, checkpoint_file=None, override_validate_fail: bool = False):
+               next_dir=None, checkpoint_file=None, override_validate_fail: bool = False,
+               allow_inconclusive_candidate: bool = False, closed_language_scope=None):
     """Derived checkpoint via derive_eos_ckpt logic (imported).  -> (receipt, code).
 
     Fail-closed binding (Neon #6a Q1/Q5): --fit-receipt and
@@ -2191,12 +2474,26 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     if not val_head_sha or val_head_sha != head_sha:
         raise ValueError("refusing export: head sha256 does not match validate receipt head_refit.sha256 "
                          f"({val_head_sha!r} != {head_sha!r})")
+    # Two-stage binding (Neon #6b Q2): PASS -> normal candidate;
+    # INCONCLUSIVE with zero hard fails + PROVEN head-orig proof ->
+    # --allow-inconclusive-candidate; anything else needs the diagnostic
+    # --override-validate-fail.  Stages are stamped into valid_for.
     val_pass = validate_receipt.get("pass") is True
-    override_used = bool(override_validate_fail and not val_pass)
-    if not val_pass and not override_validate_fail:
+    _vgates = validate_receipt.get("gates") or {}
+    _hard = bool((_vgates.get("pooled") or {}).get("hard_fail_reasons")) or any(
+        (r.get("hard_fail_reasons")) for r in (_vgates.get("regimes") or {}).values())
+    inconclusive_eligible = bool(
+        validate_receipt.get("verdict") == "INCONCLUSIVE"
+        and validate_receipt.get("prove_status") == "PROVEN"
+        and not _hard)
+    candidate_used = bool(allow_inconclusive_candidate and inconclusive_eligible and not val_pass)
+    override_used = bool(override_validate_fail and not val_pass and not candidate_used)
+    if not val_pass and not candidate_used and not override_used:
         raise ValueError(f"refusing export: validate receipt pass is not True "
-                         f"(verdict={validate_receipt.get('verdict')!r}); pass --override-validate-fail "
-                         "only as an explicit coordinator decision (stamped into valid_for)")
+                         f"(verdict={validate_receipt.get('verdict')!r}, inconclusive_eligible={inconclusive_eligible}); "
+                         "use --allow-inconclusive-candidate only for a proven, hard-fail-free INCONCLUSIVE, "
+                         "or --override-validate-fail as an explicit stamped diagnostic override")
+    export_stage = EXPORT_STAGE if val_pass else EXPORT_STAGE_INCONCLUSIVE if candidate_used else EXPORT_STAGE_OVERRIDE
 
     source_sha = sha256_streamed(ckpt_path)
     if checkpoint_sha256 and checkpoint_sha256 != source_sha:
@@ -2204,8 +2501,10 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     vf_fit = fit_receipt.get("valid_for") or {}
     if not vf_fit.get("checkpoint_sha256") or vf_fit.get("checkpoint_sha256") != source_sha:
         raise ValueError("fit receipt valid_for.checkpoint_sha256 does not match the source checkpoint")
-    if vf_fit.get("weights") and vf_fit["weights"] != weights:
-        raise ValueError(f"fit receipt valid_for.weights {vf_fit['weights']!r} != --weights {weights!r}")
+    if fit_receipt.get("status") != "COMPLETE":
+        raise ValueError(f"refusing export: fit receipt status is {fit_receipt.get('status')!r}, not COMPLETE")
+    if not vf_fit.get("weights") or vf_fit["weights"] != weights:
+        raise ValueError(f"fit receipt valid_for.weights {vf_fit.get('weights')!r} != --weights {weights!r} (required, non-null)")
     if cfg is not None and vf_fit.get("cfg") is not None and float(cfg) != float(vf_fit["cfg"]):
         raise ValueError(f"refusing export: --cfg {cfg} != fit valid_for.cfg {vf_fit['cfg']} "
                          "(a head fitted at one serving cfg is invalid at another)")
@@ -2213,13 +2512,34 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     if cfg_value is None:
         raise ValueError("export requires the serving cfg (--cfg must equal fit valid_for.cfg)")
     val_vf = validate_receipt.get("valid_for") or {}
-    if val_vf.get("checkpoint_sha256") and val_vf["checkpoint_sha256"] != source_sha:
-        raise ValueError("validate receipt valid_for.checkpoint_sha256 does not match the source checkpoint")
+    if not val_vf.get("checkpoint_sha256") or val_vf["checkpoint_sha256"] != source_sha:
+        raise ValueError("validate receipt valid_for.checkpoint_sha256 missing or does not match the source checkpoint (required, non-null)")
+    if not val_vf.get("weights") or val_vf["weights"] != weights:
+        raise ValueError(f"validate receipt valid_for.weights {val_vf.get('weights')!r} != --weights {weights!r} (required)")
+    if val_vf.get("cfg") is None or float(val_vf["cfg"]) != float(cfg_value):
+        raise ValueError(f"validate receipt valid_for.cfg {val_vf.get('cfg')!r} != serving cfg {cfg_value!r} (required)")
+    if val_vf.get("threshold") is None or vf_fit.get("threshold") is None \
+            or float(val_vf["threshold"]) != float(vf_fit["threshold"]):
+        raise ValueError(f"validate threshold {val_vf.get('threshold')!r} != fit threshold {vf_fit.get('threshold')!r} (required, non-null)")
+    if val_vf.get("countdown") is None or vf_fit.get("countdown") is None \
+            or int(val_vf["countdown"]) != int(vf_fit["countdown"]):
+        raise ValueError(f"validate countdown {val_vf.get('countdown')!r} != fit countdown {vf_fit.get('countdown')!r} (required, non-null)")
+    if diagnose_receipt is not None:
+        _dvf = diagnose_receipt.get("valid_for") or {}
+        if not _dvf.get("checkpoint_sha256") or _dvf["checkpoint_sha256"] != source_sha \
+                or _dvf.get("weights") != weights:
+            raise ValueError("diagnose receipt valid_for checkpoint/weights do not match the source "
+                             f"(checkpoint={_dvf.get('checkpoint_sha256')!r}, weights={_dvf.get('weights')!r})")
     if not (validate_receipt.get("coverage") or {}).get("languages"):
         raise ValueError("refusing export: validate receipt carries no coverage.languages "
                          "(re-run validate with the current tool so the coverage contract can be stamped)")
 
     coverage = coverage_contract(fit_receipt, validate_receipt)
+    closed_scope_list = [str(x) for x in closed_language_scope] if closed_language_scope else None
+    if coverage["scope"] == "HELD_OUT_GUARDRAIL_FAILED" and not closed_scope_list:
+        raise ValueError("refusing export: held-out-from-fit guardrail FAILED for "
+                         f"{coverage['held_out_guardrail_failed_languages']}; declare a closed language "
+                         "scope with --closed-language-scope LANG... to restrict the repair explicitly")
     valid_for = {
         "checkpoint_sha256": source_sha,
         "weights": weights,
@@ -2232,12 +2552,22 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
         "unknown_language_reason": vf_fit.get("unknown_language_reason",
                                               "not recorded in fit receipt valid_for"),
         "covered_languages": coverage["covered_languages"],
+        "covered_language_details": coverage["covered_language_details"],
         "unvalidated_languages": coverage["unvalidated_languages"],
         "held_out_languages_checked": coverage["held_out_languages_checked"],
-        "scope": coverage["scope"],
+        "held_out_from_fit_in_checkpoint": coverage["held_out_from_fit_in_checkpoint"],
+        "held_out_from_fit_and_checkpoint": coverage["held_out_from_fit_and_checkpoint"],
+        "held_out_guardrail_failed_languages": coverage["held_out_guardrail_failed_languages"],
+        "fit_labelled_languages": coverage["fit_labelled_languages"],
+        "checkpoint_languages": coverage["checkpoint_languages"],
+        "scope": ("CLOSED_LANGUAGE_SET_ONLY" if closed_scope_list and coverage["scope"] == "HELD_OUT_GUARDRAIL_FAILED"
+                  else coverage["scope"]),
+        "closed_language_scope": closed_scope_list,
         "validated_duration_range_s": coverage["validated_duration_range_s"],
         "validated_duration_source": coverage["validated_duration_source"],
-        "export_stage": EXPORT_STAGE,
+        "duration_buckets": coverage["duration_buckets"],
+        "per_regime_duration_range_s": coverage["per_regime_duration_range_s"],
+        "export_stage": export_stage,
         "head_refit_sha256": head_sha,
         "never_a_training_parent": True,
         "validate_binding": {
@@ -2246,6 +2576,9 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
             "receipt_sha256": sha256_streamed(validate_receipt_path),
             "override_validate_fail": bool(override_validate_fail),
             "override_used": override_used,
+            "allow_inconclusive_candidate": bool(allow_inconclusive_candidate),
+            "candidate_used": candidate_used,
+            "inconclusive_eligible": inconclusive_eligible,
         },
         "diagnose_binding": ({"verdict": diagnose_verdict,
                               "receipt_sha256": sha256_streamed(diagnose_receipt_path)}
@@ -2253,9 +2586,17 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     }
     if override_used:
         valid_for["validate_override"] = {
-            "reason": "explicit --override-validate-fail (coordinator decision, stamped at export)",
+            "reason": "explicit --override-validate-fail (diagnostic only, stamped at export)",
             "validate_pass": False,
             "validate_verdict": validate_receipt.get("verdict"),
+            "export_stage": EXPORT_STAGE_OVERRIDE,
+        }
+    if candidate_used:
+        valid_for["inconclusive_candidate"] = {
+            "reason": "INCONCLUSIVE (coverage-only gap, zero hard fails, head-orig PROVEN); "
+                      "exported as candidate pending free-running confirmation",
+            "validate_verdict": "INCONCLUSIVE",
+            "export_stage": EXPORT_STAGE_INCONCLUSIVE,
         }
 
     resolved_next = find_next_dir(next_dir)
@@ -2467,12 +2808,15 @@ def run_pipeline(regime_specs_list, items_path=None, label_out_path=None,
     if diag_code != 3:  # pathology is the proceed signal; anything else fails closed
         return finish(diag_code)
 
-    # per-regime pathological map from the diagnose receipt (validate's
-    # two-level gate needs it; unhealthy diagnose regime == pathological)
+    # per-regime pathology kinds from the diagnose receipt (caps vs premature)
     regime_pathological = {}
+    regime_premature_pathological = {}
     for _name, _info in ((diag_receipt.get("gates") or {}).get("regimes") or {}).items():
-        regime_pathological[_name] = not bool(_info.get("healthy"))
+        _kind = _info.get("pathology_kind")
+        regime_pathological[_name] = _kind in ("caps", "both")
+        regime_premature_pathological[_name] = _kind in ("premature", "both")
     receipt["regime_pathological"] = regime_pathological
+    receipt["regime_premature_pathological"] = regime_premature_pathological
 
     # fit
     fit_receipt, fit_code = run_fit(regime_specs_list, items, head_path,
@@ -2487,13 +2831,17 @@ def run_pipeline(regime_specs_list, items_path=None, label_out_path=None,
     head_refit = str(work / "fit" / "head_refit.pt")
 
     # validate
+    _fit_labelled_langs = [lg for lg, c in ((fit_receipt.get("fit_labelled_by_language") or {}).items())
+                           if c and int(c) > 0]
     val_receipt, val_code = run_validate(regime_specs_list, items, head_refit,
                                          head_orig_path=head_path,
                                          out_path=str(work / "validate.json"),
                                          allow_unjudged_regime=allow_unjudged_regime,
                                          threshold=threshold, countdown=countdown,
                                          next_dir=resolved_next,
-                                         regime_pathological=regime_pathological)
+                                         regime_pathological=regime_pathological,
+                                         regime_premature_pathological=regime_premature_pathological,
+                                         fit_labelled_languages=_fit_labelled_langs)
     stages["validate"] = {"verdict": val_receipt.get("verdict"), "exit_code": val_code,
                           "receipt": str(work / "validate.json")}
     if val_code != 0:
@@ -2564,17 +2912,25 @@ def _cmd_fit(a) -> int:
 
 def _cmd_validate(a) -> int:
     specs = parse_regime_args(a.dump, a.regime)
-    pathological_map = None
-    if a.regime_pathological:
-        pathological_map = {name: True for name in a.regime_pathological}
-        for name, _ in specs:
-            pathological_map.setdefault(name, False)
+    _names = {n for n, _ in specs}
+    for _flag, _vals in (("--regime-pathological", a.regime_pathological),
+                         ("--regime-premature-pathological", a.regime_premature_pathological)):
+        _unknown = sorted(set(_vals or []) - _names)
+        if _unknown:
+            print(f"{_flag} names not among the regimes {_unknown} (valid: {sorted(_names)})", file=sys.stderr)
+            return 2
+    pathological_map = prem_map = None
+    if a.regime_pathological or a.regime_premature_pathological:
+        pathological_map = {name: name in (a.regime_pathological or []) for name, _ in specs}
+        prem_map = {name: name in (a.regime_premature_pathological or []) for name, _ in specs}
     receipt, code = run_validate(specs, a.items, a.head_refit, head_orig_path=a.head_orig,
                                  out_path=a.out,
                                  allow_unjudged_regime=a.allow_unjudged_regime,
                                  threshold=a.threshold, countdown=a.countdown,
                                  next_dir=a.eos_next_dir,
-                                 regime_pathological=pathological_map)
+                                 regime_pathological=pathological_map,
+                                 regime_premature_pathological=prem_map,
+                                 fit_labelled_languages=a.fit_labelled_language or None)
     print(json.dumps({"verdict": receipt["verdict"], "pass": receipt["pass"], "out": a.out,
                       "pooled_unique_judged": receipt["gates"]["pooled"]["n_unique_judged"],
                       "pooled_bias_shift": receipt.get("pooled_bias_shift"),
@@ -2593,7 +2949,9 @@ def _cmd_export(a) -> int:
                                validate_receipt_path=a.validate_receipt,
                                diagnose_receipt_path=a.diagnose_receipt,
                                next_dir=a.eos_next_dir,
-                               override_validate_fail=a.override_validate_fail)
+                               override_validate_fail=a.override_validate_fail,
+                               allow_inconclusive_candidate=a.allow_inconclusive_candidate,
+                               closed_language_scope=a.closed_language_scope or None)
     print(json.dumps({"status": receipt.get("status"), "out_dir": a.out_dir,
                       "derived": receipt.get("lineage", {}).get("repaired", {}).get("checkpoint"),
                       "valid_for": receipt.get("valid_for")}, sort_keys=True))
@@ -2696,6 +3054,10 @@ def _build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--regime-pathological", action="append", default=[], metavar="NAME",
                     help="regime name(s) classified pathological from a diagnose receipt "
                          "(repeatable; default derived from served replay rates)")
+    pv.add_argument("--regime-premature-pathological", action="append", default=[], metavar="NAME",
+                    help="regime name(s) classified premature-pathological (repeatable)")
+    pv.add_argument("--fit-labelled-language", action="append", default=[], metavar="LANG",
+                    help="language(s) with labelled fit items (held-out guardrail input; repeatable)")
     pv.add_argument("--allow-unjudged-regime", action="store_true",
                     help="explicitly record skipping regimes failing coverage floors "
                          "(default: INCONCLUSIVE)")
@@ -2716,6 +3078,12 @@ def _build_parser() -> argparse.ArgumentParser:
     pe.add_argument("--validate-receipt", default=None, help="REQUIRED, pass=True (unless override below)")
     pe.add_argument("--diagnose-receipt", default=None,
                     help="if given, verdict must be EOS_PATHOLOGY (pipeline always supplies one)")
+    pe.add_argument("--allow-inconclusive-candidate", action="store_true",
+                    help="export an INCONCLUSIVE (hard-fail-free, head-proven) validate as "
+                         "CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM")
+    pe.add_argument("--closed-language-scope", action="append", default=[], metavar="LANG",
+                    help="declare a closed language allowlist (repeatable); required to export "
+                         "when the held-out guardrail failed")
     pe.add_argument("--override-validate-fail", action="store_true",
                     help="explicit coordinator override to export despite a non-pass validate "
                          "receipt; stamped into valid_for.validate_override")

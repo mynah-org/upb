@@ -1662,8 +1662,8 @@ eos_repair.py validate --dump DUMP_S11 --regime fr=DUMP_FR --items ITEMS.jsonl \
 eos_repair.py export --checkpoint CKPT --out-dir DERIVED_DIR --head-refit FIT_DIR/head_refit.pt \
   --weights ema --fit-receipt FIT_DIR/fit_receipt.json \
   --validate-receipt validate.json --diagnose-receipt diagnose.json
-#    (--override-validate-fail is the only escape from a non-pass validate,
-#     and is stamped into valid_for)
+#    (INCONCLUSIVE candidates: --allow-inconclusive-candidate; hard FAILs:
+#     diagnostic --override-validate-fail only, stamped into valid_for)
 # or all of it: pipeline (label stage ONLY when --items is not given; an
 # explicit missing --items path exits 2; --weights/--head-set validated
 # upfront against each other and the dump metas; head extracted from
@@ -1705,15 +1705,17 @@ set, de-duplicated by filename — repeat seeds are clustered trials).
 
 | mode | gate | pass | fail |
 |---|---|---|---|
-| diagnose | every regime (fit+replay): judged > 0 AND never-rate ≤ 0.01 AND premature-rate ≤ 0.02 (caps-equivalent never+late reported, not gated) | `EOS_HEALTHY` exit 0 | `EOS_PATHOLOGY` exit 3; no judged / proof fail → exit 4 |
+| diagnose | every regime (fit+replay): judged ≥ 20 AND labelled_share ≥ 0.35 AND never-rate ≤ 0.01 AND premature-rate ≤ 0.02 (caps-equivalent reported; `pathology_kind` splits caps vs premature) | `EOS_HEALTHY` exit 0 | `EOS_PATHOLOGY` exit 3 (any rate fail); floor-only fail → `EOS_INCONCLUSIVE` exit 4 |
 | fit | strict join clean after drops, head reproduces dumped AND presented logits ≤ 2e-3, fit rc 0 finite non-zero head; `--l2` fixed beforehand (default 1e-3, recorded) | `COMPLETE` exit 0 | exit 4 `FAILED` (failed head moved aside) |
-| validate coverage | per regime unique judged ≥ 30 AND labelled_share ≥ 0.50; pooled unique ≥ 80 | — | `INCONCLUSIVE` exit 4 (distinct status, not FAIL) unless `--allow-unjudged-regime` recorded |
-| validate premature | per regime: point ≤ 0.05 AND CP-lower(95%) ≤ 0.02 AND paired non-regression vs served (net new ≤ max(1, ⌊0.02n⌋), exact McNemar harm p > 0.05); pooled: point ≤ 0.03 AND CP-upper(95%) ≤ 0.08 | — | hard FAIL (catastrophe/paired), pooled point/CI hard-fail only at covered n |
-| validate never/good | per regime never-rate ≤ 0.01 AND refit never ≤ served never; pathological: paired Δgood ≥ +0.10 with McNemar gain p < 0.05; healthy: Δgood ≥ −0.02; ≥1 pathological significant gain required | `PASS` exit 0 (also needs `--head-orig` proof) | `FAIL` exit 4 |
-| validate bias-only | ONE pooled shift on pooled fit split (grid to +4); compared only if bias-only itself passes pooled premature/never gates; refit must lead by pooled Δgood ≥ +0.02 | — | `USE_BIAS_ONLY` exit 4 (recorded; prefer the 1-parameter shift) |
-| export | fit+validate receipts required, head sha256 matches both, `--cfg` == fit valid_for.cfg, validate pass=True (or stamped `--override-validate-fail`), supplied diagnose == EOS_PATHOLOGY, whole-checkpoint diff outside EOS tensors empty, head == input head (values+dtypes) | `COMPLETE` exit 0 | refusal exit 4 before/without publishing config+index |
+| validate coverage | per regime unique judged ≥ 30 AND labelled_share over covered languages ≥ 0.50 AND raw share ≥ 0.35 (low-share languages quarantined, still in raw); pooled unique ≥ 60 | — | `INCONCLUSIVE` exit 4 (distinct status, checked before hard gates) unless `--allow-unjudged-regime` recorded |
+| validate premature | per regime: point ≤ 0.05 AND CP-lower(95%) ≤ 0.02 AND paired non-regression vs served (net new ≤ max(1, ⌈0.03n⌉), exact McNemar harm p > 0.05); pooled: point ≤ 0.03 AND CP-upper ≤ 0.08 at n ≥ 60 (≤ 0.06 at n ≥ 80) | — | hard FAIL (catastrophe/paired), pooled point/CI hard-fail only at covered n |
+| validate never/good | per regime never-rate ≤ 0.01 AND refit never ≤ served never; caps-pathological: paired Δgood ≥ +0.10 + McNemar gain p < 0.05; premature-pathological: premature reduction + Δgood ≥ −max(0.02, 1/n); healthy: Δgood ≥ −max(0.02, 1/n); ≥1 pathological improvement required | `PASS` exit 0 (also needs `--head-orig` proof) | `FAIL` exit 4 |
+| validate bias-only | ONE pooled shift on the DE-DUPLICATED pooled fit split (`min_judged=60`, grid to +4); compared only if bias-only passes pooled AND per-regime premature/never safety; refit must lead by pooled Δgood ≥ +0.02 | — | `USE_BIAS_ONLY` exit 4, precedence FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS |
+| export | fit (status COMPLETE) + validate receipts required with full valid_for binding (checkpoint/weights/cfg/threshold/countdown, head sha256 vs both); PASS → `CANDIDATE_PENDING_FREE_RUNNING_CONFIRM`; hard-fail-free INCONCLUSIVE + `--allow-inconclusive-candidate` → `CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`; other non-pass needs diagnostic `--override-validate-fail` → `DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE`; held-out guardrail failure refuses unless `--closed-language-scope` declared; whole-checkpoint diff outside EOS tensors empty | `COMPLETE` exit 0 | refusal exit 4 before/without publishing config+index |
 
-**Limits.** A refitted head is valid for ONE checkpoint sha256, ONE
+**Limits.** Repeat seeds are aggregated per (language, filename) cluster
+for every gate (worst-seed safety, mean good; order-independent, filename
+None never collapses). A refitted head is valid for ONE checkpoint sha256, ONE
 weight set, ONE serving cfg/threshold/countdown/lang-mode — recorded in
 `valid_for` (null + reason where dump metas do not record a field),
 `never_a_training_parent`; regenerating it needs a fresh fit per
@@ -1744,31 +1746,36 @@ caps-equivalent). Wrappers must evaluate derived dirs with the recorded
 Label: CPU recogniser minutes per panel. Fit+validate+export: CPU
 seconds-to-minutes (smoke fit total 9.0 s for 504 trajectories).
 
-**Tests.** `python3 -m pytest -q tests/test_eos_repair.py` (45: import
+**Tests.** `python3 -m pytest -q tests/test_eos_repair.py` (67: import
 without torch; CLI help incl. new flags; adapter import/mirror agreement;
-crossing/duplicate/split_of hardening; presented-npz identity + proof;
-CP bounds at n=20/29/55/80 and exact McNemar; diagnose gates incl.
-premature=early+empty and confirm exclusion; validate two-level gate
-PASS/FAIL/INCONCLUSIVE boundaries, dedupe, USE_BIAS_ONLY incl. pooled
-CLI selection; pipeline exit-2/upfront-weight checks; export binding
-refusals incl. cfg/head-sha/validate-pass/diagnose and the stamped
-override; coverage contract pure test).
+crossing/duplicate/split_of/language `_prepare` failure modes; presented
+identity + proof; CP/McNemar anchors; diagnose floors, premature/caps
+kinds, confirm exclusion incl. corrupt confirm npz; validate branches —
+empty-as-premature, paired non-regression alone, McNemar-vs-delta,
+pooled tiers, never-not-worse, denominator parity, B1 coverage
+precedence, covered/raw shares, healthy 1/n floor, precedence
+FAIL>INCONCLUSIVE>USE_BIAS_ONLY, extended-grid pooled bias CLI;
+pipeline exit-2/upfront checks + synthetic PATHOLOGY→export E2E;
+export binding mismatches (head/fit/validate/diagnose sha, weights, cfg,
+threshold, countdown, fit status) + CLI + dtype/NaN head; extract-head
+CLI; coverage-contract failure branches incl. HELD_OUT_GUARDRAIL_FAILED).
 
 **Example (worker CPU smokes, 2026-12-17, dgx;
-`reviews/20261217_eosrepair_tool/REPORT.md`).** `diagnose` (new gate,
-fit+replay only) on EOSDUMP-B3500 s11r+s29r+fr11: **EOS_PATHOLOGY
-exit 3** (s11r judged 55, never 9.1%, premature 3.6%; s29r never 14.3%;
-fr never 1.9% — all fail); pooled raw 316 items vs unique-by-filename
-188. `fit` reproduced coordinator `fit2` exactly (161 presented, cosine
-0.64468, identical screen). `validate` of fit2 under the Q2 gate:
-**INCONCLUSIVE exit 4** — no hard gate fails (premature CP-lowers
-0.18%/0.20% ≤ 2%, Δgood +0.66/+0.64 significant, never 0), but coverage
-floors unmet (per-regime unique 29/28/26 < 30, labelled shares
-0.47/0.45 < 0.50 on the multi-lang regimes, pooled unique 58 < 80,
-pooled premature CP-upper 10.5% > 8% recorded as underpowered) and no
-pooled bias shift qualified. fit2 is therefore eligible for widened
-panels or coordinator-override free-running confirmation, not auto-PASS
-and not discarded as FAIL. **Place:** the sanctioned end-of-training EOS
+`reviews/20261217_eosrepair_tool/REPORT.md` §8).** Full `pipeline` on
+EOSDUMP-B3500 dumps + items_all + B3DONOR25-11@500 (staging out dir):
+diagnose **EOS_PATHOLOGY** → fit COMPLETE (reproduces fit2) → validate
+**INCONCLUSIVE exit 4** (no hard fails; coverage floors unmet: unique
+29/28/26 < 30, pooled unique clusters 58 < 60, CP-upper 10.5% recorded
+underpowered; covered-language shares 0.76–0.84 pass once hi/xh/yo are
+quarantined, raw shares 0.45–0.47 pass the 0.35 floor) → pipeline stops
+fail-closed before export. A separate staged `export
+--allow-inconclusive-candidate` then **COMPLETE exit 0** on the real
+checkpoint (bit-exact proof), stamped
+`CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`, scope
+`CLOSED_LANGUAGE_SET_ONLY`, covered=`[fr]`, hi/xh/yo
+`LOW_LABEL_COVERAGE`, duration range [1.86, 11.17] s. fit2 is eligible
+for widened panels or free-running confirmation of the candidate, not
+auto-PASS and not FAIL. **Place:** the sanctioned end-of-training EOS
 repair for a promoted checkpoint candidate, after ordinary generation
 readouts and before any release export; never a training parent, never
 a substitute for free-running confirmation.

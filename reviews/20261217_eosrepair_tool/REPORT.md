@@ -276,3 +276,56 @@ auto-PASS and not FAIL.
 - CONDITION: pooled bias *selection* sees repeat-seed items repeatedly
   (upstream `choose_shift` semantics); the bias *comparison* is on the
   de-duplicated pooled set. Documented in §30.
+
+## 8. Second fix pass (Neon #6b, 2026-12-17) — B1–B7 + Q2/Q3
+
+Authoritative: `reviews/20261217_neon6/NEON_RAW6B_20261217.txt`. Tests:
+**67 passed**. Staged script sha256 `1705b82a…` (dgx staging; re-staged
+after the final bias-applicability fix the sha in receipts is the staged
+one — local/staged identical at smoke time).
+
+| bug | fix |
+|---|---|
+| B1 n==0 precedence | Coverage floors checked **before** hard gates in `evaluate_validate`: uncovered regimes are INCONCLUSIVE/SKIPPED even with recorded hard reasons (`recorded_hard_reasons_uncovered`). Regression: n=0 and n=3-pathological now INCONCLUSIVE, not FAIL. |
+| B2 dedup keys | All dedup/clustering keyed `(language, filename)`; `filename=None` never collapses (singleton clusters). Order-independent `aggregate_clusters`: worst-seed safety (premature/never if any seed), mean-good fraction; pooled/regime/coverage denominators all cluster-based. |
+| B3 coverage false scope | `guard_ok` is now AND (`CP-lower≤0.02 AND (point≤0.05 OR count≤1)`); covered also requires Δgood ≥−0.05 and Δpremature ≤+0.05; `fit_langs` from **`fit_labelled_by_language`** (rejected presented items excluded — recorded in fit receipt, pipeline passes it to validate); ANY held-out-from-fit regression stamps `HELD_OUT_GUARDRAIL_FAILED` and export refuses unless `--closed-language-scope` declared; held-out checked needs judged ≥30; subtypes in/out-of-checkpoint from dump-meta training languages; per-language CP bounds recorded. |
+| B4 export bindings | Non-null required matches for validate checkpoint/weights/cfg/threshold/countdown vs fit+source; fit `status==COMPLETE`; diagnose checkpoint/weights must match when supplied. Regression tests for every mismatch + CLI export. |
+| B5 typo'd regime names | `--regime-pathological`/`--regime-premature-pathological` names validated against specs (unknown → exit 2 CLI / ValueError API); pipeline derives kinds from diagnose receipt instead of replay-only fallback. |
+| B6 bias-only | Per-regime **and** pooled safety required; pooled fit deduped before `choose_shift` with `min_judged=60`; precedence **FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS**. |
+| B7 diagnose floor | HEALTHY requires judged ≥20 and labelled_share ≥0.35 per regime (thin evidence ⇒ INCONCLUSIVE); pathology kinds split caps vs premature (diagnose + validate gates differ accordingly). |
+| Q2 recalibration | Paired limit `max(1, ceil(0.03n))`; healthy Δgood floor `−max(0.02, 1/n)`; pooled CP ceiling 0.08 at n≥60, tightened 0.06 at n≥80 (genuinely binding); regime labelled_share over **covered languages** + raw ≥0.35 selection-bias floor (hi/xh/yo quarantine no longer permanently traps multi-lang regimes); `empty` gated via premature in validate (tested). |
+| Q3 duration | Buckets (short<3s / medium 3–8s / long>8s judged counts + premature) and per-regime + fit/replay duration ranges recorded in validate coverage and export valid_for. |
+| Two-stage export | `--allow-inconclusive-candidate` (INCONCLUSIVE + zero hard fails + PROVEN proof only) → `CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`; `--override-validate-fail` reserved diagnostic → `DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE`; PASS → `CANDIDATE_PENDING_FREE_RUNNING_CONFIRM`. |
+| fit confirm leak | `run_fit` proof loop excludes confirm trajectories entirely (never loaded offline); regression test corrupts confirm npz (diagnose) and fit proof path is split-filtered. |
+
+### Worker verification (dgx CPU staging, 2026-12-17)
+
+Staging copy `~/upb-runtime/staging-eosrepair/eos_repair.py` updated
+(sha256 `1705b82a…`); all outputs under `~/upb-runtime/staging-eosrepair/`
+(new dirs only; no `exp/nc1` derived checkpoint touched):
+
+- **pipeline** (s11r+s29r+fr11 dumps, items_all, B3DONOR25-11@500 ema,
+  out `pipeline_smoke2`): head extract COMPLETE → diagnose
+  **EOS_PATHOLOGY** → fit COMPLETE (fit2 reproduction) → validate
+  **INCONCLUSIVE exit 4** (pipeline status FAILED, exit 4; export not
+  reached — correct fail-closed). Validate detail: per-regime unique
+  29/28/26, covered-language shares 0.757/0.767/0.839 (raw 0.468/0.452/
+  0.839 — hi/xh/yo quarantined from covered denominator), pooled unique
+  clusters 58 < 60, pooled premature 2/58 CP-upper 10.5% recorded
+  underpowered, zero hard fails, Δgood +0.66/+0.64/+0.23, pooled bias
+  shift None (deduped fit judged <60 qualifying).
+- **export --allow-inconclusive-candidate** (out `export_smoke2`):
+  **COMPLETE exit 0** on the real checkpoint — bit-exact derivation
+  proof passed; derived sha256 `6d402f11…`; valid_for:
+  `export_stage=CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`,
+  `scope=CLOSED_LANGUAGE_SET_ONLY`, covered=`[fr]`,
+  unvalidated hi/xh/yo=`LOW_LABEL_COVERAGE`, cs/en/it/rw/sw=
+  `INSUFFICIENT_JUDGED_REPLAY`, duration range [1.86, 11.17] s, buckets
+  short 12 / medium 14 / long 32 judged.
+
+This satisfies Neon Q4.3 partially: real-checkpoint `export` and full
+`pipeline` now executed on dgx. **Still coordinator's deploy step:**
+dgx2 staging + symmetric fingerprint verification (AGENTS rule 11), and
+Neon re-review before Stable. The `label`/`dump` subprocess paths were
+still not worker-executed (pipeline smoke supplied items + dumps);
+`--neg-rejected` remains inert with the current labeller vocabulary.
