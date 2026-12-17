@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "e281f9b3",
-  "repo_tree_digest": "d94da2c8575cffeda83f49d4758f6840ed138e9412de1c9c0f5d81baad030ea2"
+  "repo_tree_digest": "75d35097cd45aad6341587a6ba454e9d73c93c397cebc177fd8e10202d75ce86"
  },
  "revisions": {
   "r4": {
@@ -42,6 +42,10 @@
   "r7": {
    "sources_digest": "277f5540eb7f8c8c51dc2eb438629a26247c70d09119215f349f430ab67e6508",
    "sources_file": "v7/SOURCES.sha256"
+  },
+  "r8": {
+   "sources_digest": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343",
+   "sources_file": "v8/SOURCES.sha256"
   }
  },
  "stage_revision": {
@@ -49,7 +53,8 @@
   "C6ZA": "r5",
   "NC1": "r5",
   "R6P": "r6",
-  "ANCHOR28": "r7"
+  "ANCHOR28": "r7",
+  "VELDIST8": "r8"
  },
  "stages": [
   "R10_RELEASE",
@@ -85,7 +90,8 @@
   "P2H",
   "NC1",
   "R6P",
-  "ANCHOR28"
+  "ANCHOR28",
+  "VELDIST8"
  ],
  "stage_includes": {
   "C1": [
@@ -205,6 +211,10 @@
    "LATER_ARMS"
   ],
   "ANCHOR28": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "VELDIST8": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -338,6 +348,10 @@
   "ANCHOR28": [
    "TESTS-WORKER-R7",
    "R7-VALIDATION"
+  ],
+  "VELDIST8": [
+   "TESTS-WORKER-R8",
+   "R8-VALIDATION"
   ]
  },
  "evidence_by_worker": {
@@ -414,6 +428,9 @@
    },
    "R7-VALIDATION": {
     "path": "runs/AUDIT-EVIDENCE/r7_validation_M2.json"
+   },
+   "R8-VALIDATION": {
+    "path": "runs/AUDIT-EVIDENCE/r8_validation_M2.json"
    }
   }
  },
@@ -757,6 +774,18 @@
    "sources_bound": true,
    "revision": "r7",
    "path": "runs/AUDIT-EVIDENCE/r7_validation_M1.json"
+  },
+  "TESTS-WORKER-R8": {
+   "kind": "tests",
+   "where": "worker",
+   "revision": "r8",
+   "path": "runs/AUDIT-EVIDENCE/tests_worker_v8.json"
+  },
+  "R8-VALIDATION": {
+   "kind": "record",
+   "sources_bound": true,
+   "revision": "r8",
+   "path": "runs/AUDIT-EVIDENCE/r8_validation_M1.json"
   }
  },
  "findings": [
@@ -11153,6 +11182,64 @@
    "mitigation": "",
    "auto_verify": [],
    "validated_revision": "277f5540eb7f8c8c51dc2eb438629a26247c70d09119215f349f430ab67e6508"
+  },
+  {
+   "id": "AE8-01",
+   "source": "Neon r8 implementation + fix-confirm reviews (reviews/20261217_neon8/NEON_RAW8_20261217.txt, NEON_RAW8B_20261217.txt)",
+   "source_ref": "velocity distillation option (reviewed)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Revision 8 adds anchor_vel_term: frozen-parent instantaneous-velocity matching on replay rows (the section-42 SEQ consolidation candidate), with optional unconditional-branch null rows. Risks: RNG-stream interference, interpolant mismatch student/teacher, silent no-op when masked rows are empty.",
+   "status": "VERIFIED",
+   "blocks": [
+    "VELDIST8"
+   ],
+   "verification": "Implemented per Neon #7 Q4 spec (~30 lines objective3 + CLI wiring); Neon #8 surgical fixes applied (domain-separated RNG draws bit-identical when off, null weight invariant to replay count, sliced null pass, units verified per-dim on real pocket source). Worker evidence: tests_worker_v8.json 156 passed 0 failed both workers (digest 48f38c1c...); GPU smokes SA-E1-DGX-R8SMOKE / SA-E1-DGX2-R8SMOKE22: anchor_vel exactly 0.0 at fork step 1 on both workers, growing smoothly thereafter. Flag-off equivalence through native_loss3 test-pinned (bit-identical total/dict/stream).",
+   "patch": "8e4f3475",
+   "regression_tests": [
+    "tests/test_anchor_vel.py::test_anchor_vel_term_zero_at_identity_and_zero_grads",
+    "tests/test_anchor_vel.py::test_vel_zero_is_bit_identical_to_the_pre_r8_anchor_dict",
+    "tests/test_anchor_vel.py::test_anchor_vel_null_is_zero_at_identity"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-WORKER-R8",
+    "R8-VALIDATION"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "validated_revision": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"
+  },
+  {
+   "id": "AE8-02",
+   "source": "Neon r8 implementation + fix-confirm reviews (reviews/20261217_neon8/NEON_RAW8_20261217.txt, NEON_RAW8B_20261217.txt)",
+   "source_ref": "registration",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Trainer revision 8 must differ from revision 7 only by the velocity-distillation option: any other file drift would silently change the trainer the stage's evidence vouches for.",
+   "status": "VERIFIED",
+   "blocks": [
+    "VELDIST8"
+   ],
+   "verification": "v8/SOURCES.sha256 is v7 with exactly the upbn/objective3.py and upbn/acquire3.py digests updated (2750ad38..., 9dc709db...); deployed identical on both workers (digest 48f38c1c...); v8's run_audit_evidence.sh additionally runs tests/test_anchor_vel.py (not a pinned source). With vel_weight=0 the trainer behaviour is revision 7 (test-pinned bit-identity).",
+   "patch": "8e4f3475",
+   "regression_tests": [
+    "tests/test_anchor_vel.py::test_vel_positive_leaves_native_terms_and_stream_bit_identical"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-WORKER-R8",
+    "R8-VALIDATION"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "validated_revision": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"
   }
  ]
 }

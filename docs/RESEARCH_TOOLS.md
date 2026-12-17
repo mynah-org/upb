@@ -1699,18 +1699,19 @@ coverage contract, gate summaries with receipt hashes, phase costs)}`.
 head_orig.pt?, fit/, validate.json, export/}`.
 
 **Gates** (`premature = early+empty`, disjoint classes in
-`eos_replay.classify`; verdict precedence FAIL > USE_BIAS_ONLY >
-INCONCLUSIVE > PASS; all comparisons paired on the common judged replay
-set, de-duplicated by filename — repeat seeds are clustered trials).
+`eos_replay.classify`; verdict precedence FAIL > INCONCLUSIVE >
+USE_BIAS_ONLY > PASS; all comparisons paired on the common judged replay
+clusters by (language, filename), aggregated worst-seed-safety /
+mean-good — repeat seeds are clustered trials).
 
 | mode | gate | pass | fail |
 |---|---|---|---|
 | diagnose | every regime (fit+replay): judged ≥ 20 AND labelled_share ≥ 0.35 AND never-rate ≤ 0.01 AND premature-rate ≤ 0.02 (caps-equivalent reported; `pathology_kind` splits caps vs premature) | `EOS_HEALTHY` exit 0 | `EOS_PATHOLOGY` exit 3 (any rate fail); floor-only fail → `EOS_INCONCLUSIVE` exit 4 |
 | fit | strict join clean after drops, head reproduces dumped AND presented logits ≤ 2e-3, fit rc 0 finite non-zero head; `--l2` fixed beforehand (default 1e-3, recorded) | `COMPLETE` exit 0 | exit 4 `FAILED` (failed head moved aside) |
 | validate coverage | per regime unique judged ≥ 30 AND labelled_share over covered languages ≥ 0.50 AND raw share ≥ 0.35 (low-share languages quarantined, still in raw); pooled unique ≥ 60 | — | `INCONCLUSIVE` exit 4 (distinct status, checked before hard gates) unless `--allow-unjudged-regime` recorded |
-| validate premature | per regime: point ≤ 0.05 AND CP-lower(95%) ≤ 0.02 AND paired non-regression vs served (net new ≤ max(1, ⌈0.03n⌉), exact McNemar harm p > 0.05); pooled: point ≤ 0.03 AND CP-upper ≤ 0.08 at n ≥ 60 (≤ 0.06 at n ≥ 80) | — | hard FAIL (catastrophe/paired), pooled point/CI hard-fail only at covered n |
+| validate premature | per regime: point ≤ 0.05 AND CP-lower(95%) ≤ 0.02 AND paired non-regression vs served (net new ≤ max(1, ⌈0.03n⌉), exact McNemar harm p > 0.05); pooled: point ≤ 0.03 AND CP-upper ≤ 0.08 (single monotone ceiling at every covered n ≥ 60; the n=79→80 step cliff was removed) | — | hard FAIL (catastrophe/paired; proven harm FAILs even below coverage), pooled point/CI hard-fail only at covered n |
 | validate never/good | per regime never-rate ≤ 0.01 AND refit never ≤ served never; caps-pathological: paired Δgood ≥ +0.10 + McNemar gain p < 0.05; premature-pathological: premature reduction + Δgood ≥ −max(0.02, 1/n); healthy: Δgood ≥ −max(0.02, 1/n); ≥1 pathological improvement required | `PASS` exit 0 (also needs `--head-orig` proof) | `FAIL` exit 4 |
-| validate bias-only | ONE pooled shift on the DE-DUPLICATED pooled fit split (`min_judged=60`, grid to +4); compared only if bias-only passes pooled AND per-regime premature/never safety; refit must lead by pooled Δgood ≥ +0.02 | — | `USE_BIAS_ONLY` exit 4, precedence FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS |
+| validate bias-only | ONE pooled shift on the deterministically sorted DE-DUPLICATED pooled fit split (`min_judged=60`, `max_unjudged_share=0.65` aligned with the 0.35 raw floor, grid to +4); compared only if bias-only passes pooled AND per-regime premature/never safety; refit must lead by pooled Δgood ≥ +0.02 | — | `USE_BIAS_ONLY` exit 4, precedence FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS |
 | export | fit (status COMPLETE) + validate receipts required with full valid_for binding (checkpoint/weights/cfg/threshold/countdown, head sha256 vs both); PASS → `CANDIDATE_PENDING_FREE_RUNNING_CONFIRM`; hard-fail-free INCONCLUSIVE + `--allow-inconclusive-candidate` → `CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`; other non-pass needs diagnostic `--override-validate-fail` → `DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE`; held-out guardrail failure refuses unless `--closed-language-scope` declared; whole-checkpoint diff outside EOS tensors empty | `COMPLETE` exit 0 | refusal exit 4 before/without publishing config+index |
 
 **Limits.** Repeat seeds are aggregated per (language, filename) cluster
@@ -1726,14 +1727,23 @@ only languages with judged_replay_unique ≥ 15, labelled_share ≥ 0.50,
 per-language catastrophe guard passing and never_rate ≤ 0.01; the rest
 are `unvalidated_languages` with reasons (`LOW_LABEL_COVERAGE` etc.).
 `held_out_languages_checked` names held-out-from-fit languages passing
-the guardrail (judged ≥ 20, share ≥ 0.50, never == 0, Δpremature ≤
-+0.02, Δgood ≥ −0.02); without one, `scope=CLOSED_LANGUAGE_SET_ONLY`.
+the guardrail (judged ≥ 30, share ≥ 0.50, never == 0, Δpremature ≤
++0.02, Δgood ≥ −max(0.02, 1/n)); ANY held-out-from-fit language at
+judged ≥ 15 / share ≥ 0.50 that regresses stamps
+`scope=HELD_OUT_GUARDRAIL_FAILED` and export refuses unless a
+`--closed-language-scope` subset of `covered_languages` is declared.
 `validated_duration_range_s=[p05,p95]` (judged replay items; duration =
 item `end_max`, fallback dump frames/12.5) bounds claimed lengths, and
-`export_stage=CANDIDATE_PENDING_FREE_RUNNING_CONFIRM` always — offline
-PASS is a candidate, never promotion. Repeat-seed pooled counts in
-`fit2`-style screens (`n=83`) double-count one panel: pooled honest
-denominators are unique-by-filename (fit2 pooled replay unique = 55).
+`export_stage` is one of three stamps (PASS →
+`CANDIDATE_PENDING_FREE_RUNNING_CONFIRM`; proven hard-fail-free
+INCONCLUSIVE + `--allow-inconclusive-candidate` →
+`CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`; diagnostic
+`--override-validate-fail` → `DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE`) —
+offline gates never promote. Repeat-seed pooled counts in `fit2`-style
+screens (`n=83` judged) double-count one panel: honest pooled
+denominators are (language, filename) clusters — fit2 across
+s11r+s29r+fr11 is 58 unique judged replay clusters (union by filename
+across the repeat seeds; 55 was the s11r+fr-only count).
 Labeller selection bias is gated, not just reported (labelled_share
 floors above; hi/xh ≈ 5% in the smoke). Offline replay is a screen, not
 a result: free-running confirmation remains a separate coordinator step.
@@ -1746,7 +1756,7 @@ caps-equivalent). Wrappers must evaluate derived dirs with the recorded
 Label: CPU recogniser minutes per panel. Fit+validate+export: CPU
 seconds-to-minutes (smoke fit total 9.0 s for 504 trajectories).
 
-**Tests.** `python3 -m pytest -q tests/test_eos_repair.py` (67: import
+**Tests.** `python3 -m pytest -q tests/test_eos_repair.py` (77: import
 without torch; CLI help incl. new flags; adapter import/mirror agreement;
 crossing/duplicate/split_of/language `_prepare` failure modes; presented
 identity + proof; CP/McNemar anchors; diagnose floors, premature/caps

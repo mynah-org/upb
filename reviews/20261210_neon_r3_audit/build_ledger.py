@@ -1661,6 +1661,36 @@ add("AE28-03", AE28, "registration", "MEDIUM", "trainer",
     "8e4f3475", [T28 + "test_flag_off_is_numerically_unchanged_at_the_loss_dict_level"], [], ["TESTS-WORKER-R7", "R7-VALIDATION"])
 F[-1]["validated_revision"] = DIGEST7
 
+# 2026-12-17: trainer revision 8 (v8/ beside v7; velocity distillation anchor, sections 37/42 design),
+# Neon implementation reviews #8 + #8b (reviews/20261217_neon8/). Revision 8 differs from revision 7 only in
+# upbn/objective3.py and upbn/acquire3.py (anchor_vel_term + CLI wiring, off by default); v8's
+# run_audit_evidence.sh additionally runs tests/test_anchor_vel.py. Deployed identical on both workers.
+DIGEST8 = "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"    # sha256 of the deployed v8/SOURCES.sha256
+REVISIONS["r8"] = {"sources_digest": DIGEST8, "sources_file": "v8/SOURCES.sha256"}
+EVIDENCE.update({
+    "TESTS-WORKER-R8": {"kind": "tests", "where": "worker", "revision": "r8", "path": "runs/AUDIT-EVIDENCE/tests_worker_v8.json"},
+    "R8-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r8", "path": "runs/AUDIT-EVIDENCE/r8_validation_M1.json"}})
+EVIDENCE_BY_WORKER["w2"]["R8-VALIDATION"] = {"path": "runs/AUDIT-EVIDENCE/r8_validation_M2.json"}
+VELDIST8 = "VELDIST8"
+STAGES += [VELDIST8]
+STAGE_INCLUDES[VELDIST8] = [R10, LATER]
+STAGE_REVISION[VELDIST8] = "r8"
+STAGE_EVIDENCE[VELDIST8] = ["TESTS-WORKER-R8", "R8-VALIDATION"]
+AE8 = "Neon r8 implementation + fix-confirm reviews (reviews/20261217_neon8/NEON_RAW8_20261217.txt, NEON_RAW8B_20261217.txt)"
+T8 = "tests/test_anchor_vel.py::"
+add("AE8-01", AE8, "velocity distillation option (reviewed)", "HIGH", "trainer",
+    "Revision 8 adds anchor_vel_term: frozen-parent instantaneous-velocity matching on replay rows (the section-42 SEQ consolidation candidate), with optional unconditional-branch null rows. Risks: RNG-stream interference, interpolant mismatch student/teacher, silent no-op when masked rows are empty.",
+    "VERIFIED", [VELDIST8],
+    "Implemented per Neon #7 Q4 spec (~30 lines objective3 + CLI wiring); Neon #8 surgical fixes applied (domain-separated RNG draws bit-identical when off, null weight invariant to replay count, sliced null pass, units verified per-dim on real pocket source). Worker evidence: tests_worker_v8.json 156 passed 0 failed both workers (digest 48f38c1c...); GPU smokes SA-E1-DGX-R8SMOKE / SA-E1-DGX2-R8SMOKE22: anchor_vel exactly 0.0 at fork step 1 on both workers, growing smoothly thereafter. Flag-off equivalence through native_loss3 test-pinned (bit-identical total/dict/stream).",
+    "8e4f3475", [T8 + "test_anchor_vel_term_zero_at_identity_and_zero_grads", T8 + "test_vel_zero_is_bit_identical_to_the_pre_r8_anchor_dict", T8 + "test_anchor_vel_null_is_zero_at_identity"], [], ["TESTS-WORKER-R8", "R8-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST8
+add("AE8-02", AE8, "registration", "MEDIUM", "trainer",
+    "Trainer revision 8 must differ from revision 7 only by the velocity-distillation option: any other file drift would silently change the trainer the stage's evidence vouches for.",
+    "VERIFIED", [VELDIST8],
+    "v8/SOURCES.sha256 is v7 with exactly the upbn/objective3.py and upbn/acquire3.py digests updated (2750ad38..., 9dc709db...); deployed identical on both workers (digest 48f38c1c...); v8's run_audit_evidence.sh additionally runs tests/test_anchor_vel.py (not a pinned source). With vel_weight=0 the trainer behaviour is revision 7 (test-pinned bit-identity).",
+    "8e4f3475", [T8 + "test_vel_positive_leaves_native_terms_and_stream_bit_identical"], [], ["TESTS-WORKER-R8", "R8-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST8
+
 
 def _tool():
     import importlib.util

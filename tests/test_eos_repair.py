@@ -865,7 +865,8 @@ def _export_receipts(tmp_path, head, source_sha, *, validate_pass=True, fit_head
                      "duration_source": "test fixture"},
     }
     diag_body = {"schema": er.SCHEMA_DIAGNOSE, "verdict": diagnose_verdict,
-                 "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg}}
+                 "valid_for": {"checkpoint_sha256": source_sha, "weights": "ema", "cfg": cfg,
+                               "threshold": -1.0, "countdown": 1}}
     paths = {}
     for name, body in (("fit_receipt.json", fit_body), ("validate.json", val_body),
                        ("diagnose.json", diag_body)):
@@ -1484,3 +1485,156 @@ def test_pipeline_pathology_to_export_e2e(tmp_path):
     assert exp["valid_for"]["export_stage"] == "CANDIDATE_PENDING_FREE_RUNNING_CONFIRM"
     assert exp["valid_for"]["fit_labelled_languages"] == ["fr"]
     assert (work / "export" / "checkpoint_000500.pt").exists()
+
+
+# ------------------------------------------------- Neon #6c regressions
+
+def test_validate_proven_harm_fails_below_coverage():
+    # 14/28 premature: CP-lower >> 0.02 is proven harm -> FAIL even though n<30
+    items = _vitems(28, "late", lambda i: "early" if i < 14 else "good")
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["regimes"]["R"]["status"] == "FAIL"
+    assert out["regimes"]["R"]["proven_harm_reasons"]
+    assert out["verdict"] == "FAIL"
+    # parity failure is likewise proven harm at any n
+    items2 = _vitems(10, "late", "good")
+    out2 = er.evaluate_validate({"R": _vregime(items2, screen_judged=999)})
+    assert out2["regimes"]["R"]["status"] == "FAIL"
+    assert any("screen" in r for r in out2["regimes"]["R"]["proven_harm_reasons"])
+
+
+def test_validate_skipped_regime_never_grants_pass():
+    small = _vitems(10, "late", "good", start=500)          # uncovered pathological "gain"
+    big = _vitems(90, "good", "good", start=0)              # covered healthy only
+    out = er.evaluate_validate(
+        {"SMALL": _vregime(small), "BIG": _vregime(big, pathological=False)},
+        allow_unjudged_regime=True)
+    assert out["regimes"]["SMALL"]["status"] == "SKIPPED_ALLOW_UNJUDGED"
+    assert out["pooled"]["any_pathological_significant_gain"] is False
+    assert out["verdict"] == "INCONCLUSIVE"  # never PASS on a skipped regime's gain
+
+
+def test_pooled_cp_ceiling_monotone_scan():
+    # single constant ceiling: for fixed k, passing at n implies passing at n+1
+    for k in range(0, 9):
+        prev = False
+        for n in range(60, 121):
+            cur = er.cp_upper(k, n) <= er.pooled_cp_ceiling(n)
+            assert not (prev and not cur), f"non-monotone at k={k} n={n}"
+            prev = cur
+    assert er.pooled_cp_ceiling(79) == er.pooled_cp_ceiling(80) == 0.08
+
+
+def test_validate_delta_good_unrounded_floor():
+    # n=30 served 29/30 refit 28/30: exact delta -1/30 must meet -max(0.02,1/30)
+    def served(i):
+        return "good" if i < 29 else "late"
+    def refit(i):
+        return "good" if i < 28 else "late"
+    items = _vitems(30, served, refit)
+    out = er.evaluate_validate({"R": _vregime(items, pathological=False)})
+    assert out["regimes"]["R"]["checks"]["delta_good_ge_floor"] is True
+
+
+def test_validate_premature_pathological_requires_significance():
+    # 1-item reduction (10 -> 9, McNemar p=0.5) is not a gain
+    def served(i):
+        return "early" if i < 10 else "good"
+    def refit(i):
+        return "early" if 1 <= i < 10 else "good"
+    items = _vitems(90, served, refit)
+    d = _vregime(items)
+    d["pathology_kind"] = "premature"
+    out = er.evaluate_validate({"R": d})
+    assert out["regimes"]["R"]["checks"]["premature_reduced_vs_served"] is False
+    # significant reduction (20 -> 2) passes the premature component
+    def served2(i):
+        return "early" if i < 20 else "good"
+    def refit2(i):
+        return "early" if i < 2 else "good"
+    items2 = _vitems(90, served2, refit2)
+    d2 = _vregime(items2)
+    d2["pathology_kind"] = "premature"
+    out2 = er.evaluate_validate({"R": d2})
+    assert out2["regimes"]["R"]["checks"]["premature_reduced_vs_served"] is True
+
+
+def test_aggregate_clusters_none_filename_keyed_by_id():
+    a = {"id": "c|f1|11", "language": "fr", "filename": None, "duration_s": 1.0,
+         "served": "late", "refit": "good", "bias": "good"}
+    b = {"id": "c|f2|11", "language": "fr", "filename": None, "duration_s": 1.0,
+         "served": "late", "refit": "early", "bias": "good"}
+    c1 = er.aggregate_clusters([a, b])
+    c2 = er.aggregate_clusters([b, a])  # reversed order: same keys by id
+    assert [c["key"] for c in c1] == [c["key"] for c in reversed(c2)]
+    assert len(c1) == 2  # distinct ids never collapse
+
+
+def test_diagnose_kind_aligned_with_healthy():
+    # late-heavy but never/premature-clean: HEALTHY and kind None (no caps stamp)
+    out = er.evaluate_diagnose({"A": {"all": _row(100, late=50, good=50), "labelled_share": 0.9}})
+    assert out["verdict"] == "EOS_HEALTHY"
+    assert out["regimes"]["A"]["pathology_kind"] is None
+    assert out["regimes"]["A"]["healthy"] is True
+
+
+def test_export_candidate_blocked_by_recorded_hard_reasons(tmp_path):
+    pytest.importorskip("torch")
+    src, ckpt, _ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha, validate_pass=False)
+    _edit_json(val_p, lambda b: b.__setitem__(
+        "gates", {"regimes": {"R": {"recorded_hard_reasons_uncovered": ["premature-pathological requires reduction"]}},
+                  "pooled": {"hard_fail_reasons": []}}))
+    with pytest.raises(ValueError, match="inconclusive_eligible|pass is not True"):
+        er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "cand_blocked"),
+                      head_path=str(head), weights="ema",
+                      fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                      diagnose_receipt_path=str(diag_p), allow_inconclusive_candidate=True)
+    # diagnostic override still works and stamps the override stage
+    receipt, code = er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "cand_override"),
+                                  head_path=str(head), weights="ema",
+                                  fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                                  diagnose_receipt_path=str(diag_p), override_validate_fail=True)
+    assert code == 0 and receipt["valid_for"]["export_stage"] == er.EXPORT_STAGE_OVERRIDE
+
+
+def test_export_closed_scope_must_be_subset_of_covered(tmp_path):
+    pytest.importorskip("torch")
+    src, ckpt, _ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha)
+    with pytest.raises(ValueError, match="subset of covered"):
+        er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "cs_bad"),
+                      head_path=str(head), weights="ema",
+                      fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                      diagnose_receipt_path=str(diag_p), closed_language_scope=["de"])
+
+
+def test_validate_choose_shift_share_path_cli(tmp_path):
+    # fit raw labelled share 70/150 = 0.467 (in [0.35, 0.50)): with the old
+    # max_unjudged_share=0.50 the pooled shift would silently refuse; with
+    # 0.65 it qualifies and the bias comparison is actually reached.
+    pytest.importorskip("torch")
+    specs = _specs_plan([("late", "fit")] * 70 + [("late", "fit")] * 80 + [("late", "replay")] * 85)
+    dump = _make_dump(tmp_path, "s11r", specs)
+    items_p = tmp_path / "items.jsonl"
+    rows = []
+    for idx, s in enumerate(specs):
+        rejected = 70 <= idx < 150  # the middle 80 fit items are unlabelled
+        rows.append({"id": f"upb_true_cfg2|{s['filename']}|11", "split": s["split"],
+                     "language": "fr", "speaker": s["speaker"], "group": "head_silenced_dump",
+                     "censored_at": None,
+                     "end_min": None if rejected else 1.0, "end_max": None if rejected else 1.08,
+                     "reject": "text_never_complete" if rejected else None})
+    items_p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    head_orig = _write_head(tmp_path / "head_orig.pt")
+    head_refit = _write_head(tmp_path / "head_refit.pt", bias=1.0)
+    out = tmp_path / "validate.json"
+    proc = _run_cli(["validate", "--dump", str(dump), "--items", str(items_p),
+                     "--head-refit", str(head_refit), "--head-orig", str(head_orig),
+                     "--regime-pathological", "s11r", "--out", str(out)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    body = json.loads(out.read_text())
+    assert body["pooled_bias_shift"] == 1.0  # comparison reached despite share < 0.50
+    assert body["verdict"] == "USE_BIAS_ONLY"

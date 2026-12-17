@@ -329,3 +329,46 @@ dgx2 staging + symmetric fingerprint verification (AGENTS rule 11), and
 Neon re-review before Stable. The `label`/`dump` subprocess paths were
 still not worker-executed (pipeline smoke supplied items + dumps);
 `--neg-rejected` remains inert with the current labeller vocabulary.
+
+## 9. Third fix pass (Neon #6c, 2026-12-17) — narrow surgical items
+
+Authoritative: `reviews/20261217_neon6/NEON_RAW6C_20261217.txt` (verdict
+BLOCKED, narrow pass). Tests: **77 passed**. Staged sha256 `1671dd29…`
+(local = dgx staging, identical).
+
+| #6c item | fix |
+|---|---|
+| B1 candidate export on proven harm | Proven harm (`CP-lower>0.02`, significant McNemar harm `p≤0.05`, screen parity failure) is now `proven_harm_reasons` and **FAILs at any n**, coverage floors notwithstanding. `run_export` candidate eligibility additionally requires **zero** `proven_harm_reasons` AND zero `recorded_hard_reasons_uncovered` in the validate receipt — any recorded hard reason blocks `--allow-inconclusive-candidate` (diagnostic `--override-validate-fail` remains the stamped escape). |
+| B1 `any_path_improvement` leak | Improvement is only credited from **covered** regimes; a SKIPPED_ALLOW_UNJUDGED pathological regime can no longer grant PASS (regression test). |
+| B6 `choose_shift` share bypass | Pooled screen now passes `max_unjudged_share=0.65` (aligned with the 0.35 raw floor) and dedups the pooled fit split **deterministically** (sorted by (language, filename, id) before dedup — regime order can no longer change the chosen shift). Regression: fit raw share 0.467 reaches bias comparison and verdicts USE_BIAS_ONLY. |
+| B5 premature gain too weak | Premature-pathological improvement now requires McNemar gain `p<0.05` **or** an explicit minimum reduction (≥3 clusters AND ≥50% relative). A 3→2 flip (p=0.50) no longer satisfies it. |
+| B2 `filename=None` key | Cluster key uses the item **id** (stable across lists), never list position — bias joins cannot pair unrelated items. |
+| Q2 pooled CP cliff | Two-tier ceiling removed: **single monotone 0.08 ceiling** at every covered n (`pooled_cp_ceiling`). Test scans n=60..120 × k=0..8 asserting pass-monotonicity (the old n=79 PASS → n=80 FAIL flip is gone). |
+| Q2 delta rounding | `delta_good` gate comparisons use **unrounded** cluster means (1e-9 tolerance); n=30 served 29/30 vs refit 28/30 now correctly meets the `−max(0.02,1/n)` floor. |
+| B3 closed scope | `--closed-language-scope` must be a non-empty **subset of `covered_languages`** and disjoint from held-out failures, else refusal (tested). Standalone validate without `--fit-labelled-language` now stamps `coverage.held_out_guardrail=NOT_EVALUATED_...` explicitly (export still fail-closes via the contract). |
+| B4 bindings | Non-null `vf_fit.cfg` required even with `--cfg`; diagnose receipt bound on cfg/threshold/countdown as well as checkpoint/weights. |
+| B5/B7 diagnose kind | `pathology_kind="caps"` only when the regime actually fails the never gate (late-heavy healthy regimes stamp kind=None); validate derivation aligned. |
+| Docs sync (Q3) | §30 + module docstring corrected: single precedence `FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS` everywhere; held-out `judged≥30`, `Δgood≥−max(0.02,1/n)`, fail-closed at ≥15; three `export_stage` values; fit2 pooled count stated with its dedup definition (58 clusters across s11r+s29r+fr11; 55 was s11r+fr only); docstring pooled ≥60 / cluster aggregation / deduped sorted bias selection. |
+
+### Worker smoke3 (dgx staging, new dirs only)
+
+- **pipeline** (`pipeline_smoke3`, staged sha `1671dd29…`): diagnose
+  EOS_PATHOLOGY → fit COMPLETE → validate **INCONCLUSIVE exit 4**
+  (no proven harm anywhere; s11r `both` kind records the uncovered
+  premature-reduction failure `refit 1 vs served 1, net new 0, McNemar
+  gain p=1.0`; pooled unique 58, single CP ceiling 0.08, bias shift
+  None). Pipeline stops fail-closed before export, as designed.
+- **export --allow-inconclusive-candidate** (`export_smoke3` attempt):
+  **REFUSED exit 4** — `inconclusive_eligible=False` because of the
+  recorded s11r premature-reduction reason; no output dir created.
+  This is the #6c B1 block working as intended on a real artifact: the
+  pass-2 candidate export (`export_smoke2`) would now be refused on the
+  same receipts; the diagnostic `--override-validate-fail` path remains
+  available and stamped `DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE`.
+
+### Remaining NOT verified
+
+Neon re-review (#6c clearance) and dgx2 symmetric staging/fingerprint
+(coordinator deploy step — untouched this pass); `label`/`dump`
+subprocess worker paths; `--neg-rejected` effectiveness; free-running
+confirmation of any candidate.

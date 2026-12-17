@@ -56,13 +56,15 @@ diagnose   Offline replay of the ORIGINAL (dumped) head per regime/language
            reserved for free-running confirmation).  EOS_HEALTHY (exit 0,
            recommendation SKIP-REPAIR) iff in EVERY regime the judged
            never-rate <= 1% and premature-rate (early+empty, disjoint in
-           `eos_replay.classify`) <= 2%; EOS_PATHOLOGY (exit 3) otherwise;
-           EOS_INCONCLUSIVE (exit 4) when a regime has no judged items or
-           the head proof fails.  The caps-equivalent rate
+           `eos_replay.classify`) <= 2%, with floors judged >= 20 and
+           labelled_share >= 0.35; EOS_PATHOLOGY (exit 3) on any rate
+           failure (`pathology_kind` caps vs premature, aligned with the
+           healthy gate); EOS_INCONCLUSIVE (exit 4) on floor-only failure
+           or head-proof failure.  The caps-equivalent rate
            (never+late)/judged is reported per regime and language but is
            not the healthy gate.  Pooled stats are reported both raw and
-           de-duplicated by filename (repeat seeds of one panel are
-           clustered, not independent trials).
+           cluster-de-duplicated by (language, filename) (repeat seeds of
+           one panel are clustered, not independent trials).
 fit        Present + prove + fit (see above).  Outputs ``head_refit.pt``
            and ``fit_receipt.json`` in a new ``--out-dir``: dump dirs +
            index/meta hashes, items per split/language, crossing-text
@@ -72,19 +74,25 @@ validate   Two-level paired gate (Neon #6a Q2) over `eos_replay.screen`
            records + per-item paired classes on the replay split
            (confirm never read offline; --head-orig proof required for
            PASS).  premature = early+empty (disjoint classes in
-           `eos_replay.classify`).  Coverage floors (per-regime unique
-           judged >= 30 and labelled_share >= 0.50; pooled unique >= 80)
-           fail INCONCLUSIVE, distinct from hard FAIL gates (per-regime
-           premature point/CP-lower catastrophe bound, paired premature
-           non-regression vs served, never, good-rate margins; pooled
-           premature point + one-sided 95% Clopper-Pearson upper bound).
-           Bias-only: ONE pooled shift selected on the pooled fit split
-           (grid extended to +4; in `eos_replay.stop_frame` the shift is
-           ADDED to logits, verified in source), compared only when
-           bias-only itself passes the pooled premature/never gates;
-           refit must beat a passing bias-only by pooled Δgood >= +0.02
-           else verdict USE_BIAS_ONLY.  Exit 0 PASS, 4 FAIL/INCONCLUSIVE/
-           USE_BIAS_ONLY (status field distinguishes them).
+           `eos_replay.classify`).  Items are aggregated per
+           (language, filename) cluster (worst-seed safety, mean good;
+           filename=None keyed by item id).  Coverage floors (per-regime
+           unique >= 30, covered-language share >= 0.50, raw share >= 0.35;
+           pooled unique >= 60) fail INCONCLUSIVE, checked BEFORE hard
+           gates EXCEPT proven harm (CP-lower catastrophe, significant
+           McNemar harm, screen parity), which FAILs at any n.  Pooled
+           premature: point <= 0.03 AND one-sided 95% CP-upper <= 0.08
+           (single monotone ceiling at every covered n).  Verdict
+           precedence FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS.
+           Bias-only: ONE pooled shift selected on the deterministically
+           sorted, de-duplicated pooled fit split (min_judged=60,
+           max_unjudged_share=0.65 aligned with the raw-share floor; grid
+           to +4, shift ADDED to logits in `eos_replay.stop_frame`),
+           compared only when bias-only passes pooled AND per-regime
+           safety; refit must beat it by pooled Δgood >= +0.02 else
+           USE_BIAS_ONLY.  Premature-pathological gain requires McNemar
+           p < 0.05 or an explicit >=3-cluster >=50% reduction.  Exit 0
+           PASS, 4 FAIL/INCONCLUSIVE/USE_BIAS_ONLY (status distinguishes).
 export     Derived checkpoint (one weight set) via the derive logic:
            every non-EOS tensor proved bit-exact against the source
            (optimiser key carried verbatim), source sha256 before/after,
@@ -93,13 +101,18 @@ export     Derived checkpoint (one weight set) via the derive logic:
            --validate-receipt with pass True are required and their
            head_refit sha256 must match the exported head; a supplied
            --diagnose-receipt must be EOS_PATHOLOGY (pipeline always
-           supplies one).  `--override-validate-fail` is the only escape
-           and is stamped into valid_for.  valid_for carries serving
+           supplies one, with matching checkpoint/weights/cfg/
+           threshold/countdown).  Three export stages: PASS ->
+           CANDIDATE_PENDING_FREE_RUNNING_CONFIRM; hard-fail-free,
+           proof-proven INCONCLUSIVE + `--allow-inconclusive-candidate`
+           -> CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM (any proven or
+           recorded hard reason blocks this); other non-pass needs the
+           diagnostic `--override-validate-fail` ->
+           DIAGNOSTIC_OVERRIDE_DO_NOT_PROMOTE.  All stamped.  valid_for carries serving
            params (threshold/countdown/lang_mode/unknown_language, null
            + reason when unrecorded) and the coverage contract
            (covered/unvalidated languages, held-out guardrail languages,
-           validated duration range, export_stage=
-           CANDIDATE_PENDING_FREE_RUNNING_CONFIRM).  Refuses source == out
+           validated duration range, the export_stage above).  Refuses source == out
            and any existing output; the source is never overwritten.
 pipeline   diagnose -> (skip if healthy) -> label (only when --items is
            NOT given; an explicit missing --items path is FileNotFound
@@ -147,11 +160,11 @@ Limits (labelled Experimental until independent review)
   always stops reads HEALTHY here while wasting trailing time (reported
   as caps-equivalent).
 * Repeat seeds of one panel are clustered trials, not independent
-  samples: pooled gates and diagnose pooled stats de-duplicate by
-  filename (first occurrence wins, regime order as given).  Bias-shift
-  *selection* on the pooled fit split still sees every seed's items
-  (upstream `eos_replay.choose_shift` semantics) — recorded, and the
-  comparison itself is on the de-duplicated pooled set.
+  samples: gates aggregate per (language, filename) cluster
+  (order-independent; filename=None keyed by item id).  Bias-shift
+  *selection* runs on the deterministically sorted, de-duplicated
+  pooled fit split (min_judged=60, max_unjudged_share=0.65), and the
+  comparison itself is on cluster-aggregated pooled items.
 * A refitted checkpoint is never a training parent (Neon #6a Q4): the
   next generation branches from the un-repaired anchor and refits fresh
   from that generation's own dumps/head, with full re-validation.
@@ -214,8 +227,16 @@ VAL_REGIME_MIN_LABELLED_SHARE = 0.50
 VAL_POOLED_MIN_UNIQUE_JUDGED = 60
 VAL_POOLED_MAX_PREMATURE_RATE = 0.03
 VAL_POOLED_MAX_CP_UPPER = 0.08
-VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED = 80
-VAL_POOLED_MAX_CP_UPPER_TIGHT = 0.06
+
+
+def pooled_cp_ceiling(n: int):
+    """Single pooled CP-upper ceiling (Neon #6c Q2.1): 0.08 for every
+    covered n.  The #6b two-tier ceiling (0.08 below n=80, 0.06 at n>=80)
+    was NON-MONOTONE: (k=2, n=79) passed while (k=2, n=80) failed — adding
+    a good item flipped PASS->FAIL.  Any step-down ceiling repeats that
+    for some k, so the ceiling is constant.  Monotonicity is test-scanned
+    for n=60..120, k=0..8."""
+    return VAL_POOLED_MAX_CP_UPPER if n >= VAL_POOLED_MIN_UNIQUE_JUDGED else None
 VAL_REGIME_MAX_PREMATURE_POINT = 0.05
 VAL_REGIME_MAX_CP_LOWER = 0.02
 VAL_REGIME_MAX_NEVER_RATE = 0.01
@@ -830,7 +851,10 @@ def aggregate_clusters(items: list) -> list:
     order: list = []
     for idx, it in enumerate(items):
         fn = it.get("filename")
-        key = (str(it.get("language")), fn) if fn is not None else (str(it.get("language")), f"__none_{idx}")
+        # filename=None clusters key on the item ID (stable across lists,
+        # so bias-only joins align); list position is only a last resort.
+        key = (str(it.get("language")), fn) if fn is not None else \
+            (str(it.get("language")), f"__none_{it.get('id', idx)}")
         if key not in groups:
             groups[key] = []
             order.append(key)
@@ -863,13 +887,15 @@ def aggregate_clusters(items: list) -> list:
 def _cluster_counts(clusters: list, cand: str) -> dict:
     n = len(clusters)
     good_fracs = [c[cand + "_good_frac"] for c in clusters if c.get(cand + "_good_frac") is not None]
+    _gr = (sum(good_fracs) / len(good_fracs)) if good_fracs else None
     return {
         "n": n,
         "premature": sum(1 for c in clusters if c.get(cand + "_premature")),
         "never": sum(1 for c in clusters if c.get(cand + "_never")),
         "late": sum(1 for c in clusters if c.get(cand + "_late") and not c.get(cand + "_premature")
                     and not c.get(cand + "_never")),
-        "good_rate": (round(sum(good_fracs) / len(good_fracs), 4) if good_fracs else None),
+        "good_rate": (round(_gr, 4) if _gr is not None else None),
+        "good_rate_unrounded": _gr,
         "good_frac_mean_n": len(good_fracs),
     }
 
@@ -924,7 +950,10 @@ def evaluate_diagnose(per_regime_tables: dict) -> dict:
         prem_n = (row.get("early") or 0) + (row.get("empty") or 0)
         prem_r = round(prem_n / judged, 4) if judged else None
         caps_eq = _caps_equivalent_rate(row)
-        is_caps = bool(judged and ((never_r or 0) > DIAG_MAX_NEVER_RATE or (caps_eq or 0) > 0.10))
+        # kind aligns with the healthy gate: caps iff never_rate fails.
+        # caps_equivalent (late-heavy) is reported but does NOT stamp a
+        # caps kind on an otherwise healthy regime (Neon #6c B5/B7).
+        is_caps = bool(judged and (never_r or 0) > DIAG_MAX_NEVER_RATE)
         is_prem = bool(judged and prem_r is not None and prem_r > DIAG_MAX_PREMATURE_RATE)
         kind = "both" if (is_caps and is_prem) else "caps" if is_caps else "premature" if is_prem else None
         reasons: list = []
@@ -985,7 +1014,7 @@ def evaluate_diagnose(per_regime_tables: dict) -> dict:
                   "max_never_rate": DIAG_MAX_NEVER_RATE,
                   "max_premature_rate": DIAG_MAX_PREMATURE_RATE,
                   "premature_definition": "early+empty (disjoint classes in eos_replay.classify)",
-                  "caps_pathology_definition": "never_rate > 0.01 OR caps_equivalent (never+late) > 0.10",
+                  "caps_pathology_definition": "never_rate > 0.01 (caps_equivalent never+late reported, not a kind gate)",
                   "scope": "per regime, fit+replay splits only (confirm never read offline); "
                            "per-language rows reported, not gated"},
         "regimes": regimes,
@@ -1052,8 +1081,12 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         prem_n, prem_r = refit_c["premature"], _rate(refit_c["premature"], n)
         served_prem_r = _rate(served_c["premature"], n)
         delta_good = None
-        if refit_c["good_rate"] is not None and served_c["good_rate"] is not None:
-            delta_good = round(refit_c["good_rate"] - served_c["good_rate"], 4)
+        delta_raw = None
+        if refit_c.get("good_rate_unrounded") is not None and served_c.get("good_rate_unrounded") is not None:
+            # unrounded means for gate comparisons (Neon #6c Q2.2: 4dp
+            # rounding flipped -1/30 across the -max(0.02,1/n) floor)
+            delta_raw = refit_c["good_rate_unrounded"] - served_c["good_rate_unrounded"]
+            delta_good = round(delta_raw, 4)
         b_new = sum(1 for c in clusters if c["refit_premature"] and not c["served_premature"])
         c_fixed = sum(1 for c in clusters if c["served_premature"] and not c["refit_premature"])
         net_new_prem = b_new - c_fixed
@@ -1092,22 +1125,37 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         if not checks["never_not_worse_than_served"]:
             hard_fail.append(f"refit never {refit_c['never']} > served never {served_c['never']}")
         gain_ok = prem_reduction_ok = False
+        proven_harm: list = []
+        if cp_lo is not None and not checks["premature_cp_lower_le_0.02"]:
+            proven_harm.append(f"premature CP lower {cp_lo} > {VAL_REGIME_MAX_CP_LOWER} (proven harm, k={prem_n}, n={n})")
+        if p_harm <= VAL_ALPHA:
+            proven_harm.append(f"McNemar harm p={round(p_harm,6)} <= {VAL_ALPHA} (proven harm, new={b_new} fixed={c_fixed})")
         if kind in ("caps", "both"):
-            checks["delta_good_ge_0.10"] = bool(delta_good is not None and delta_good >= VAL_PATHOLOGICAL_MIN_DELTA_GOOD)
+            checks["delta_good_ge_0.10"] = bool(delta_raw is not None and delta_raw >= VAL_PATHOLOGICAL_MIN_DELTA_GOOD - 1e-9)
             checks["good_mcnemar_p_lt_0.05"] = bool(p_gain < VAL_ALPHA)
             gain_ok = bool(checks["delta_good_ge_0.10"] and checks["good_mcnemar_p_lt_0.05"])
             if not gain_ok:
                 hard_fail.append(f"caps-pathological Δgood {delta_good} / McNemar gain p={round(p_gain,4)} fails (+{VAL_PATHOLOGICAL_MIN_DELTA_GOOD}, p<{VAL_ALPHA})")
         if kind in ("premature", "both"):
-            checks["premature_reduced_vs_served"] = bool(refit_c["premature"] < served_c["premature"] and net_new_prem < 0)
+            # gain requires significance OR an explicit minimum reduction
+            # (>=3 clusters AND >=50% relative), never a 1-item flip (Q5.1)
+            _p_prem_gain = mcnemar_p_more(c_fixed, b_new)
+            _reduction = served_c["premature"] - refit_c["premature"]
+            _rel = (round(_reduction / served_c["premature"], 4) if served_c["premature"] else None)
+            checks["premature_reduction"] = _reduction
+            checks["premature_reduction_relative"] = _rel
+            checks["premature_gain_mcnemar_p"] = round(_p_prem_gain, 6)
+            checks["premature_reduced_vs_served"] = bool(
+                refit_c["premature"] < served_c["premature"] and net_new_prem < 0
+                and (_p_prem_gain < VAL_ALPHA or (_reduction >= 3 and (_rel or 0) >= 0.5)))
             prem_reduction_ok = bool(checks["premature_reduced_vs_served"])
             if not prem_reduction_ok:
-                hard_fail.append(f"premature-pathological requires premature reduction (refit {refit_c['premature']} vs served {served_c['premature']}, net new {net_new_prem})")
-            checks["delta_good_ge_floor"] = bool(delta_good is not None and delta_good >= healthy_delta_floor)
+                hard_fail.append(f"premature-pathological requires significant premature reduction (refit {refit_c['premature']} vs served {served_c['premature']}, net new {net_new_prem}, McNemar gain p={round(_p_prem_gain,4)}, reduction {_reduction})")
+            checks["delta_good_ge_floor"] = bool(delta_raw is not None and delta_raw >= healthy_delta_floor - 1e-9)
             if not checks["delta_good_ge_floor"]:
                 hard_fail.append(f"premature-pathological Δgood {delta_good} < floor {round(healthy_delta_floor,4)}")
         if kind == "healthy":
-            checks["delta_good_ge_floor"] = bool(delta_good is not None and delta_good >= healthy_delta_floor)
+            checks["delta_good_ge_floor"] = bool(delta_raw is not None and delta_raw >= healthy_delta_floor - 1e-9)
             if not checks["delta_good_ge_floor"]:
                 hard_fail.append(f"healthy-regime Δgood {delta_good} < floor {round(healthy_delta_floor,4)}")
         if kind == "caps":
@@ -1118,17 +1166,27 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             gain_ok_ = gain_ok and prem_reduction_ok
         else:
             gain_ok_ = False
-        if pathological and gain_ok_ and checks["premature_paired_nonregression"]:
+        # improvement counts ONLY from covered regimes (a skipped/uncovered
+        # regime must never grant PASS, Neon #6c B1.2)
+        if pathological and coverage_ok and gain_ok_ and checks["premature_paired_nonregression"]:
             any_path_improvement = True
         screen_refit = (((data.get("screen") or {}).get("candidates") or {}).get("refit") or {})
         screen_judged = (((screen_refit.get("replay") or {}).get("all")) or {}).get("judged")
         checks["screen_denominator_parity"] = bool(screen_judged is None or screen_judged == len(raw_items))
         if not checks["screen_denominator_parity"]:
-            hard_fail.append(f"screen refit replay judged {screen_judged} != paired raw items {len(raw_items)}")
+            _parity_reason = f"screen refit replay judged {screen_judged} != paired raw items {len(raw_items)}"
+            hard_fail.append(_parity_reason)
+            proven_harm.append(_parity_reason + " (proven harm)")
         checks["premature_point_le_0.05"] = bool(prem_r is not None and prem_r <= VAL_REGIME_MAX_PREMATURE_POINT)
-        # B1 precedence: coverage first — uncovered regimes are
-        # INCONCLUSIVE/SKIPPED even when hard reasons were recorded.
-        if not coverage_ok:
+        # B1 precedence as amended by #6c: coverage first EXCEPT proven
+        # harm (CP-lower catastrophe / significant McNemar harm / parity
+        # failure), which FAILs at any n and blocks candidate export.
+        if proven_harm:
+            status = "FAIL"
+            for _ph in proven_harm:
+                if _ph not in hard_fail:
+                    hard_fail.append(_ph)
+        elif not coverage_ok:
             status = "SKIPPED_ALLOW_UNJUDGED" if allow_unjudged_regime else "INCONCLUSIVE"
         elif hard_fail or not checks["premature_point_le_0.05"]:
             status = "FAIL"
@@ -1165,6 +1223,7 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             "checks": checks,
             "coverage_ok": coverage_ok,
             "hard_fail_reasons": hard_fail if status == "FAIL" else [],
+            "proven_harm_reasons": proven_harm,
             "recorded_hard_reasons_uncovered": hard_fail if status != "FAIL" else [],
             "coverage_reasons": coverage_reasons,
             "reasons": (hard_fail if status == "FAIL" else coverage_reasons),
@@ -1181,8 +1240,8 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
     pooled_inconclusive: list = []
     pooled_covered = pn >= VAL_POOLED_MIN_UNIQUE_JUDGED
     pooled_checks["unique_judged_ge_60"] = bool(pooled_covered)
-    pooled_checks["unique_judged_ge_80"] = bool(pn >= VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED)
-    cp_ceiling = VAL_POOLED_MAX_CP_UPPER_TIGHT if pn >= VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED else VAL_POOLED_MAX_CP_UPPER
+    pooled_checks["unique_judged_ge_80"] = bool(pn >= 80)
+    cp_ceiling = VAL_POOLED_MAX_CP_UPPER  # single monotone ceiling (pooled_cp_ceiling)
     pooled_checks["premature_point_le_0.03"] = bool(p_prem_r is not None and p_prem_r <= VAL_POOLED_MAX_PREMATURE_RATE)
     pooled_checks["premature_cp_upper"] = bool(p_cp_up is not None and p_cp_up <= cp_ceiling)
     pooled_checks["premature_cp_upper_ceiling"] = cp_ceiling
@@ -1196,7 +1255,7 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         if not pooled_checks["premature_point_le_0.03"]:
             pooled_hard_fail.append(f"pooled premature point {p_prem_r} > {VAL_POOLED_MAX_PREMATURE_RATE}")
         if not pooled_checks["premature_cp_upper"]:
-            pooled_hard_fail.append(f"pooled premature CP upper {p_cp_up} > {cp_ceiling} (ceiling {'0.06 at n>=80' if pn>=VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED else '0.08 at n>=60'})")
+            pooled_hard_fail.append(f"pooled premature CP upper {p_cp_up} > {cp_ceiling} (single monotone ceiling 0.08 at n>=60)")
     if not any_pathological:
         pooled_inconclusive.append("no pathological regime present (no significant gain can be shown)")
     elif not any_path_improvement:
@@ -1231,7 +1290,7 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         regime_safety_ok = True
         for reg, ritems in by_regime.items():
             if reg is None:
-                continue
+                reg = "__none__"  # bare-API items without _regime: their own safety bucket, never skipped
             rc_ = aggregate_clusters(ritems)
             rn = len(rc_)
             rprem = _rate(_cluster_counts(rc_, "bias")["premature"], rn)
@@ -1286,8 +1345,7 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             "pooled_min_unique_judged": VAL_POOLED_MIN_UNIQUE_JUDGED,
             "pooled_max_premature_rate": VAL_POOLED_MAX_PREMATURE_RATE,
             "pooled_max_cp_upper": VAL_POOLED_MAX_CP_UPPER,
-            "pooled_tight_min_unique_judged": VAL_POOLED_TIGHT_MIN_UNIQUE_JUDGED,
-            "pooled_max_cp_upper_tight": VAL_POOLED_MAX_CP_UPPER_TIGHT,
+            "pooled_cp_ceiling": "single monotone 0.08 at n>=60 (no tight tier: n=79->80 cliff removed, #6c Q2.1)",
             "regime_max_premature_point": VAL_REGIME_MAX_PREMATURE_POINT,
             "regime_max_cp_lower": VAL_REGIME_MAX_CP_LOWER,
             "regime_max_never_rate": VAL_REGIME_MAX_NEVER_RATE,
@@ -2151,11 +2209,18 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
                 "candidates": {"served": {"fit": {"all": empty_table_row()}, "replay": {"all": empty_table_row()}},
                                "refit": {"fit": {"all": empty_table_row()}, "replay": {"all": empty_table_row()}}}}
     if pooled_items_all:
-        _pooled_dedup, _ = dedupe_by_filename(pooled_items_all)
+        # deterministic pooled-fit dedup across regime order (Neon #6c B2.2:
+        # sort by (language, filename, id) BEFORE first-wins dedup), and
+        # choose_shift aligned with the Q2.3 raw-share floor: at raw
+        # labelled share in [0.35, 0.50) the upstream default
+        # max_unjudged_share=0.50 would silently refuse every shift.
+        _pooled_sorted = sorted(pooled_items_all,
+                                key=lambda it: (str(it.get("language")), str(it.get("filename")), str(it.get("id"))))
+        _pooled_dedup, _ = dedupe_by_filename(_pooled_sorted)
         _pooled_dedup_new = {it["id"]: pooled_per_new[it["id"]] for it in _pooled_dedup}
         pooled_screen = replay.screen(_pooled_dedup, float(threshold), int(countdown),
                                       list(DEFAULT_SHIFTS), heads={"refit": _pooled_dedup_new},
-                                      min_judged=60)
+                                      min_judged=60, max_unjudged_share=0.65)
     else:
         pooled_screen = {"bias_selection": {"chosen": None, "grid": []}, "candidates": {}}
     pooled_shift = (pooled_screen.get("bias_selection") or {}).get("chosen")
@@ -2232,7 +2297,7 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
             prem_r = _rate(sc["premature"], len(paired))
             never_r = _rate(sc["never"], len(paired))
             caps_eq = _rate(sc["never"] + sc["late"], len(paired))
-            _is_caps = bool(paired and ((never_r or 0) > DIAG_MAX_NEVER_RATE or (caps_eq or 0) > 0.10))
+            _is_caps = bool(paired and (never_r or 0) > DIAG_MAX_NEVER_RATE)
             _is_prem = bool(paired and (prem_r or 0) > DIAG_MAX_PREMATURE_RATE)
             kind = "both" if (_is_caps and _is_prem) else "caps" if _is_caps else "premature" if _is_prem else "healthy"
             pathological = kind != "healthy"
@@ -2333,6 +2398,10 @@ def run_validate(regime_specs_list, items_path, head_refit_path, head_orig_path=
                            "fallback dump index frames/12.5",
         "n_pooled_unique_judged_replay": len(pooled_clusters),
         "checkpoint_languages": sorted(_ckpt_langs),
+        "held_out_guardrail": ("EVALUATED" if _fit_langs_set is not None
+                               else "NOT_EVALUATED_NO_FIT_LANGUAGES_DECLARED "
+                                    "(standalone validate without --fit-labelled-language; "
+                                    "export still fail-closes via coverage_contract)"),
     }
     # held-out-from-fit guardrail failures (fail-closed in the gate)
     held_out_failures: list = []
@@ -2482,10 +2551,14 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     _vgates = validate_receipt.get("gates") or {}
     _hard = bool((_vgates.get("pooled") or {}).get("hard_fail_reasons")) or any(
         (r.get("hard_fail_reasons")) for r in (_vgates.get("regimes") or {}).values())
+    _recorded = []
+    for _r in (_vgates.get("regimes") or {}).values():
+        _recorded += list(_r.get("proven_harm_reasons") or [])
+        _recorded += list(_r.get("recorded_hard_reasons_uncovered") or [])
     inconclusive_eligible = bool(
         validate_receipt.get("verdict") == "INCONCLUSIVE"
         and validate_receipt.get("prove_status") == "PROVEN"
-        and not _hard)
+        and not _hard and not _recorded)
     candidate_used = bool(allow_inconclusive_candidate and inconclusive_eligible and not val_pass)
     override_used = bool(override_validate_fail and not val_pass and not candidate_used)
     if not val_pass and not candidate_used and not override_used:
@@ -2505,7 +2578,9 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
         raise ValueError(f"refusing export: fit receipt status is {fit_receipt.get('status')!r}, not COMPLETE")
     if not vf_fit.get("weights") or vf_fit["weights"] != weights:
         raise ValueError(f"fit receipt valid_for.weights {vf_fit.get('weights')!r} != --weights {weights!r} (required, non-null)")
-    if cfg is not None and vf_fit.get("cfg") is not None and float(cfg) != float(vf_fit["cfg"]):
+    if vf_fit.get("cfg") is None:
+        raise ValueError("refusing export: fit receipt valid_for.cfg is null/missing (required, non-null)")
+    if cfg is not None and float(cfg) != float(vf_fit["cfg"]):
         raise ValueError(f"refusing export: --cfg {cfg} != fit valid_for.cfg {vf_fit['cfg']} "
                          "(a head fitted at one serving cfg is invalid at another)")
     cfg_value = cfg if cfg is not None else vf_fit.get("cfg")
@@ -2530,12 +2605,26 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
                 or _dvf.get("weights") != weights:
             raise ValueError("diagnose receipt valid_for checkpoint/weights do not match the source "
                              f"(checkpoint={_dvf.get('checkpoint_sha256')!r}, weights={_dvf.get('weights')!r})")
+        if _dvf.get("cfg") is None or float(_dvf["cfg"]) != float(cfg_value):
+            raise ValueError(f"diagnose receipt valid_for.cfg {_dvf.get('cfg')!r} != serving cfg {cfg_value!r} (required)")
+        if _dvf.get("threshold") is None or vf_fit.get("threshold") is None \
+                or float(_dvf["threshold"]) != float(vf_fit["threshold"]):
+            raise ValueError(f"diagnose threshold {_dvf.get('threshold')!r} != fit threshold {vf_fit.get('threshold')!r} (required)")
+        if _dvf.get("countdown") is None or vf_fit.get("countdown") is None \
+                or int(_dvf["countdown"]) != int(vf_fit["countdown"]):
+            raise ValueError(f"diagnose countdown {_dvf.get('countdown')!r} != fit countdown {vf_fit.get('countdown')!r} (required)")
     if not (validate_receipt.get("coverage") or {}).get("languages"):
         raise ValueError("refusing export: validate receipt carries no coverage.languages "
                          "(re-run validate with the current tool so the coverage contract can be stamped)")
 
     coverage = coverage_contract(fit_receipt, validate_receipt)
     closed_scope_list = [str(x) for x in closed_language_scope] if closed_language_scope else None
+    if closed_scope_list:
+        _not_covered = sorted(set(closed_scope_list) - set(coverage["covered_languages"]))
+        _failed_named = sorted(set(closed_scope_list) & set(coverage["held_out_guardrail_failed_languages"]))
+        if _not_covered or _failed_named:
+            raise ValueError("refusing export: --closed-language-scope must be a subset of covered_languages "
+                             f"and disjoint from held-out failures (not covered: {_not_covered}, failed: {_failed_named})")
     if coverage["scope"] == "HELD_OUT_GUARDRAIL_FAILED" and not closed_scope_list:
         raise ValueError("refusing export: held-out-from-fit guardrail FAILED for "
                          f"{coverage['held_out_guardrail_failed_languages']}; declare a closed language "
