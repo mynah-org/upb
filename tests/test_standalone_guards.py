@@ -150,6 +150,23 @@ def test_case_a_trainer_file_unknown_to_the_pinned_list_is_refused(tmp_path):
     assert rc != 0 and "upbn/sub/loss.py" in err
 
 
+def test_replay_manifest_override_env_is_honoured_and_fail_closed(tmp_path):
+    """UPB_REPLAY_MANIFEST override (SEQREP arm): missing override file must refuse (rc4)
+    BEFORE the trainer starts; a present one is accepted; the default path is unchanged."""
+    src = open(os.path.join(ROOT, "standalone", "run_train.sh")).read()
+    assert 'REPLAY=${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}' in src
+    assert 'test -s "$REPLAY"' in src
+    snippet = 'REPLAY=${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}; test -s "$REPLAY" || exit 4'
+    good = tmp_path / "replay.jsonl"; good.write_text("{}\n")
+    base = {k: v for k, v in os.environ.items() if not k.startswith("UPB_")}
+    r = subprocess.run(["bash", "-c", snippet], env={**base, "UPB_REPLAY_MANIFEST": str(good)}, capture_output=True, text=True)
+    assert r.returncode == 0
+    r = subprocess.run(["bash", "-c", snippet], env={**base, "UPB_REPLAY_MANIFEST": str(tmp_path / "nope.jsonl")}, capture_output=True, text=True)
+    assert r.returncode == 4
+    r = subprocess.run(["bash", "-c", snippet], env={**base, "UPB_STAGE": str(tmp_path / "nostage")}, capture_output=True, text=True)
+    assert r.returncode == 4  # default path missing -> still fail-closed
+
+
 def run_args(*args):
     r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_args "$@"', "x", *args], capture_output=True, text=True)
     return r.returncode, r.stderr

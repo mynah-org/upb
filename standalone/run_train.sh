@@ -39,7 +39,8 @@ upb_guard_budget "$RUN/guards" || exit 4                 # every GPU stage goes 
 # a schedule (a long run that needs recovery points); after its evaluations the arm is reduced to a snapshot with
 # standalone/retain.py
 (( HAS_SAVE )) || set -- "$@" --save-every "$STEPS" --no-initial-save
-REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl
+REPLAY=${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}
+test -s "$REPLAY" || { echo "replay manifest missing: $REPLAY" >&2; exit 4; }
 # donor data: the Kabyle set of the campaign by default; another donor set (supervised track) through
 # UPB_DONOR_MANIFEST / UPB_DONOR_DEV_MANIFEST / UPB_DONOR_LANGUAGE, and then ONLY with its receipt (UPB_DONOR_RECEIPT)
 DONOR=${UPB_DONOR_MANIFEST:-$UPB_STAGE/run/kab1b/kab_train.jsonl}; DONOR_DEV=${UPB_DONOR_DEV_MANIFEST:-$UPB_STAGE/run/kab1b/kab_eval.jsonl}; DONOR_LANG=${UPB_DONOR_LANGUAGE:-kab}
