@@ -1,0 +1,147 @@
+=== ITEM1 caps v2 (primary arms DE+PV) ===
+primary_all_langs: n=105 types={'A': 85, 'B': 20}
+   ('A', 'A_silent'): 85
+   ('B', 'incomplete_scattered'): 20
+primary_valid_only: n=53 types={'A': 53}
+   ('A', 'A_silent'): 53
+primary_valid_HIGH: n=50 types={'A': 50}
+   ('A', 'A_silent'): 50
+
+by arm/panel (primary, valid-only, v2):
+  ('SEQDIST-S11', 'DE'): A=8 B=0 AMBIG=0 total=8
+  ('SEQDIST-S11', 'PV'): A=4 B=0 AMBIG=0 total=4
+  ('SEQQDEREPLAY-S11', 'DE'): A=2 B=0 AMBIG=0 total=2
+  ('SEQQDEREPLAY-S11', 'PV'): A=5 B=0 AMBIG=0 total=5
+  ('SEQQDEREPLAY-S23', 'DE'): A=1 B=0 AMBIG=0 total=1
+  ('SEQQDEREPLAY-S23', 'PV'): A=3 B=0 AMBIG=0 total=3
+  ('SEQSTEP3-S11', 'DE'): A=8 B=0 AMBIG=0 total=8
+  ('SEQSTEP3-S11', 'PV'): A=12 B=0 AMBIG=0 total=12
+  ('SEQSTEP3-S23', 'DE'): A=5 B=0 AMBIG=0 total=5
+  ('SEQSTEP3-S23', 'PV'): A=5 B=0 AMBIG=0 total=5
+
+by arm/panel (primary, ALL langs incl invalid, v2) [invalid = LOW quality, orientative]:
+  ('SEQDIST-S11', 'DE'): A=8 B=0 AMBIG=0
+  ('SEQDIST-S11', 'PV'): A=12 B=3 AMBIG=0
+  ('SEQQDEREPLAY-S11', 'DE'): A=2 B=0 AMBIG=0
+  ('SEQQDEREPLAY-S11', 'PV'): A=10 B=6 AMBIG=0
+  ('SEQQDEREPLAY-S23', 'DE'): A=1 B=0 AMBIG=0
+  ('SEQQDEREPLAY-S23', 'PV'): A=9 B=3 AMBIG=0
+  ('SEQSTEP3-S11', 'DE'): A=8 B=0 AMBIG=0
+  ('SEQSTEP3-S11', 'PV'): A=19 B=5 AMBIG=0
+  ('SEQSTEP3-S23', 'DE'): A=5 B=0 AMBIG=0
+  ('SEQSTEP3-S23', 'PV'): A=11 B=3 AMBIG=0
+
+v1->v2 reclassifications: 35 of 113 (v1 strict last-5 rule)
+trail_s: min overall 2.18 | caps with speech_found!=True: 0 | loop_repeat>=8: 0 | wav missing: 0
+B_v2 valid items (detail):
+
+supplementary ES/PT caps (not task-primary): Counter({('SEQSTEP3-S11', 'PT', 'A'): 3, ('SEQSTEP3-S23', 'PT', 'A'): 3, ('SEQSTEP3-S23', 'ES', 'A'): 2})
+
+=== ITEM2 trajectories ===
+rows 1728 arms [('s11', 'DEACQ-S11', 'DE'), ('s11', 'DEACQ-S11', 'PV'), ('s11', 'SEQQDEREPLAY-S11', 'DE'), ('s11', 'SEQQDEREPLAY-S11', 'PV'), ('s11', 'SEQSTEP3-S11', 'DE'), ('s11', 'SEQSTEP3-S11', 'PV'), ('s23', 'DEACQ-S23', 'DE'), ('s23', 'DEACQ-S23', 'PV'), ('s23', 'SEQQDEREPLAY-S23', 'DE'), ('s23', 'SEQQDEREPLAY-S23', 'PV'), ('s23', 'SEQSTEP3-S23', 'DE'), ('s23', 'SEQSTEP3-S23', 'PV')]
+seeds DE: ['11'] seeds PV: ['11', '29']
+end_agree share overall: 0.8657 | by arm:
+  ('s11', 'DEACQ-S11', 'DE'): n=100 agree=0.890 capped=3 trail_med=0.59
+  ('s11', 'DEACQ-S11', 'PV'): n=188 agree=0.851 capped=8 trail_med=1.09
+  ('s11', 'SEQQDEREPLAY-S11', 'DE'): n=100 agree=0.900 capped=2 trail_med=0.61
+  ('s11', 'SEQQDEREPLAY-S11', 'PV'): n=188 agree=0.856 capped=16 trail_med=1.08
+  ('s11', 'SEQSTEP3-S11', 'DE'): n=100 agree=0.890 capped=8 trail_med=0.64
+  ('s11', 'SEQSTEP3-S11', 'PV'): n=188 agree=0.840 capped=24 trail_med=1.05
+  ('s23', 'DEACQ-S23', 'DE'): n=100 agree=0.900 capped=3 trail_med=0.66
+  ('s23', 'DEACQ-S23', 'PV'): n=188 agree=0.846 capped=12 trail_med=1.1
+  ('s23', 'SEQQDEREPLAY-S23', 'DE'): n=100 agree=0.910 capped=1 trail_med=0.61
+  ('s23', 'SEQQDEREPLAY-S23', 'PV'): n=188 agree=0.840 capped=12 trail_med=1.06
+  ('s23', 'SEQSTEP3-S23', 'DE'): n=100 agree=0.900 capped=5 trail_med=0.7
+  ('s23', 'SEQSTEP3-S23', 'PV'): n=188 agree=0.856 capped=14 trail_med=1.09
+
+paired complete-case (never capped at any step), trail_s (speech_bounds substitute):
+s11 DE valid_only: n_complete=92 mono_up=16 mono_down=15 flat_|d31|<0.1=33
+   trail med step1/2/3 = [0.57, 0.6, 0.59]
+   d21 med=0.02 bootCI=(-0.04, 0) | d32 med=0.0 bootCI=(-0.06, 0) | d31 med=0.0 bootCI=(-0.06, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.38, -0.14, 0.18, 0.38] share d31>0.25s=0.130 share d31<-0.25s=0.152
+s11 PV valid_only: n_complete=107 mono_up=26 mono_down=22 flat_|d31|<0.1=56
+   trail med step1/2/3 = [0.78, 0.86, 0.84]
+   d21 med=0.0 bootCI=(0.0, 0) | d32 med=0.0 bootCI=(-0.02, 0) | d31 med=0.0 bootCI=(0.0, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.26, -0.06, 0.16, 0.46] share d31>0.25s=0.178 share d31<-0.25s=0.103
+s11 PV all_langs: n_complete=161 mono_up=41 mono_down=31 flat_|d31|<0.1=83
+   trail med step1/2/3 = [0.96, 0.94, 0.94]
+   d21 med=0.0 bootCI=(0.0, 0) | d32 med=0.0 bootCI=(0.0, 0) | d31 med=0.0 bootCI=(0.0, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.28, -0.08, 0.1, 0.4] share d31>0.25s=0.168 share d31<-0.25s=0.130
+   PV cs: n=22 d31_med=0.0 CI=(-0.05, 0)
+   PV en: n=18 d31_med=0.06 CI=(-0.01, 1)
+   PV it: n=23 d31_med=0.0 CI=(-0.08, 0)
+   PV sw: n=22 d31_med=0.02 CI=(0.0, 0)
+   PV xh: n=22 d31_med=0.02 CI=(-0.06, 0)
+s23 DE valid_only: n_complete=95 mono_up=23 mono_down=16 flat_|d31|<0.1=37
+   trail med step1/2/3 = [0.64, 0.58, 0.68]
+   d21 med=-0.04 bootCI=(-0.1, 0) | d32 med=0.06 bootCI=(0.0, 0) | d31 med=0.02 bootCI=(-0.06, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.56, -0.14, 0.16, 0.4] share d31>0.25s=0.200 share d31<-0.25s=0.158
+s23 PV valid_only: n_complete=114 mono_up=25 mono_down=29 flat_|d31|<0.1=44
+   trail med step1/2/3 = [0.96, 1.0, 0.91]
+   d21 med=0.0 bootCI=(0.0, 0) | d32 med=0.0 bootCI=(-0.04, 0) | d31 med=0.0 bootCI=(-0.02, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.38, -0.16, 0.18, 0.56] share d31>0.25s=0.175 share d31<-0.25s=0.149
+s23 PV all_langs: n_complete=170 mono_up=42 mono_down=39 flat_|d31|<0.1=59
+   trail med step1/2/3 = [1.05, 1.02, 1.0]
+   d21 med=0.0 bootCI=(0.0, 0) | d32 med=0.0 bootCI=(-0.02, 0) | d31 med=0.0 bootCI=(0.0, 0)
+   d31 quantiles p10/p25/p75/p90 = [-0.38, -0.12, 0.24, 0.84] share d31>0.25s=0.224 share d31<-0.25s=0.135
+   PV cs: n=24 d31_med=-0.01 CI=(-0.06, 0)
+   PV en: n=21 d31_med=0.04 CI=(0.0, 0)
+   PV it: n=23 d31_med=0.02 CI=(-0.24, 0)
+   PV sw: n=24 d31_med=-0.01 CI=(-0.14, 0)
+   PV xh: n=22 d31_med=-0.01 CI=(-0.12, 0)
+
+eos_margin PROXY paired (complete cases with end_margin at all 3 steps):
+  s11 DE: n=79 margin med=[1.187, 1.283, 1.526] d31_med=0.126 CI=(-0.476, 0) mono_nonincreasing=13
+  s11 PV: n=91 margin med=[0.219, 0.604, 0.402] d31_med=-0.021 CI=(-0.452, 0) mono_nonincreasing=26
+  s23 DE: n=84 margin med=[1.2545, 1.7395, 1.3495] d31_med=0.064 CI=(-0.353, 0) mono_nonincreasing=13
+  s23 PV: n=95 margin med=[0.14, 0.196, 0.247] d31_med=0.131 CI=(-0.241, 0) mono_nonincreasing=16
+
+=== ITEM3 manifests (from manifest_summary.csv) ===
+{'manifest': 'es_dose_R1', 'language': 'es', 'scope': 'raw', 'n': '241', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '241', 'frac_trail_gt_0_25': '0.7261', 'frac_trail_gt_0_5': '0.2946', 'frac_trail_gt_1_0': '0.0456', 'trail_median_s': '0.36', 'trail_p90_s': '0.8'}
+{'manifest': 'es_dose_R1', 'language': 'es', 'scope': 'dedup', 'n': '241', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '241', 'frac_trail_gt_0_25': '0.7261', 'frac_trail_gt_0_5': '0.2946', 'frac_trail_gt_1_0': '0.0456', 'trail_median_s': '0.36', 'trail_p90_s': '0.8'}
+{'manifest': 'pt_dose_R1', 'language': 'pt', 'scope': 'raw', 'n': '196', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '196', 'frac_trail_gt_0_25': '0.6939', 'frac_trail_gt_0_5': '0.2806', 'frac_trail_gt_1_0': '0.0969', 'trail_median_s': '0.37', 'trail_p90_s': '0.96'}
+{'manifest': 'pt_dose_R1', 'language': 'pt', 'scope': 'dedup', 'n': '196', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '196', 'frac_trail_gt_0_25': '0.6939', 'frac_trail_gt_0_5': '0.2806', 'frac_trail_gt_1_0': '0.0969', 'trail_median_s': '0.37', 'trail_p90_s': '0.96'}
+{'manifest': 'replay_dees', 'language': 'cs', 'scope': 'raw', 'n': '340', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '340', 'frac_trail_gt_0_25': '0.9441', 'frac_trail_gt_0_5': '0.6441', 'frac_trail_gt_1_0': '0.1706', 'trail_median_s': '0.616', 'trail_p90_s': '1.14'}
+{'manifest': 'replay_dees', 'language': 'cs', 'scope': 'dedup', 'n': '340', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '340', 'frac_trail_gt_0_25': '0.9441', 'frac_trail_gt_0_5': '0.6441', 'frac_trail_gt_1_0': '0.1706', 'trail_median_s': '0.616', 'trail_p90_s': '1.14'}
+{'manifest': 'replay_dees', 'language': 'de', 'scope': 'raw', 'n': '724', 'n_missing': '0', 'n_no_speech_found': '40', 'n_measured': '724', 'frac_trail_gt_0_25': '0.7417', 'frac_trail_gt_0_5': '0.3481', 'frac_trail_gt_1_0': '0.0912', 'trail_median_s': '0.38', 'trail_p90_s': '0.96'}
+{'manifest': 'replay_dees', 'language': 'de', 'scope': 'dedup', 'n': '484', 'n_missing': '0', 'n_no_speech_found': '20', 'n_measured': '484', 'frac_trail_gt_0_25': '0.7417', 'frac_trail_gt_0_5': '0.3471', 'frac_trail_gt_1_0': '0.0826', 'trail_median_s': '0.39', 'trail_p90_s': '0.91'}
+{'manifest': 'replay_dees', 'language': 'en', 'scope': 'raw', 'n': '327', 'n_missing': '0', 'n_no_speech_found': '9', 'n_measured': '327', 'frac_trail_gt_0_25': '0.9419', 'frac_trail_gt_0_5': '0.8135', 'frac_trail_gt_1_0': '0.3578', 'trail_median_s': '0.794', 'trail_p90_s': '2.37'}
+{'manifest': 'replay_dees', 'language': 'en', 'scope': 'dedup', 'n': '327', 'n_missing': '0', 'n_no_speech_found': '9', 'n_measured': '327', 'frac_trail_gt_0_25': '0.9419', 'frac_trail_gt_0_5': '0.8135', 'frac_trail_gt_1_0': '0.3578', 'trail_median_s': '0.794', 'trail_p90_s': '2.37'}
+{'manifest': 'replay_dees', 'language': 'es', 'scope': 'raw', 'n': '241', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '241', 'frac_trail_gt_0_25': '0.7261', 'frac_trail_gt_0_5': '0.2946', 'frac_trail_gt_1_0': '0.0456', 'trail_median_s': '0.36', 'trail_p90_s': '0.8'}
+{'manifest': 'replay_dees', 'language': 'es', 'scope': 'dedup', 'n': '241', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '241', 'frac_trail_gt_0_25': '0.7261', 'frac_trail_gt_0_5': '0.2946', 'frac_trail_gt_1_0': '0.0456', 'trail_median_s': '0.36', 'trail_p90_s': '0.8'}
+{'manifest': 'replay_dees', 'language': 'hi', 'scope': 'raw', 'n': '284', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '284', 'frac_trail_gt_0_25': '0.9683', 'frac_trail_gt_0_5': '0.8697', 'frac_trail_gt_1_0': '0.2324', 'trail_median_s': '0.78', 'trail_p90_s': '1.32'}
+{'manifest': 'replay_dees', 'language': 'hi', 'scope': 'dedup', 'n': '284', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '284', 'frac_trail_gt_0_25': '0.9683', 'frac_trail_gt_0_5': '0.8697', 'frac_trail_gt_1_0': '0.2324', 'trail_median_s': '0.78', 'trail_p90_s': '1.32'}
+{'manifest': 'replay_dees', 'language': 'it', 'scope': 'raw', 'n': '374', 'n_missing': '0', 'n_no_speech_found': '2', 'n_measured': '374', 'frac_trail_gt_0_25': '0.8396', 'frac_trail_gt_0_5': '0.4599', 'frac_trail_gt_1_0': '0.1658', 'trail_median_s': '0.471', 'trail_p90_s': '1.496'}
+{'manifest': 'replay_dees', 'language': 'it', 'scope': 'dedup', 'n': '374', 'n_missing': '0', 'n_no_speech_found': '2', 'n_measured': '374', 'frac_trail_gt_0_25': '0.8396', 'frac_trail_gt_0_5': '0.4599', 'frac_trail_gt_1_0': '0.1658', 'trail_median_s': '0.471', 'trail_p90_s': '1.496'}
+{'manifest': 'replay_dees', 'language': 'sw', 'scope': 'raw', 'n': '360', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '360', 'frac_trail_gt_0_25': '0.8333', 'frac_trail_gt_0_5': '0.5417', 'frac_trail_gt_1_0': '0.1694', 'trail_median_s': '0.53', 'trail_p90_s': '1.26'}
+{'manifest': 'replay_dees', 'language': 'sw', 'scope': 'dedup', 'n': '360', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '360', 'frac_trail_gt_0_25': '0.8333', 'frac_trail_gt_0_5': '0.5417', 'frac_trail_gt_1_0': '0.1694', 'trail_median_s': '0.53', 'trail_p90_s': '1.26'}
+{'manifest': 'replay_dees', 'language': 'xh', 'scope': 'raw', 'n': '70', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '70', 'frac_trail_gt_0_25': '0.9714', 'frac_trail_gt_0_5': '0.6714', 'frac_trail_gt_1_0': '0.1286', 'trail_median_s': '0.62', 'trail_p90_s': '1.12'}
+{'manifest': 'replay_dees', 'language': 'xh', 'scope': 'dedup', 'n': '70', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '70', 'frac_trail_gt_0_25': '0.9714', 'frac_trail_gt_0_5': '0.6714', 'frac_trail_gt_1_0': '0.1286', 'trail_median_s': '0.62', 'trail_p90_s': '1.12'}
+{'manifest': 'replay_dees', 'language': 'yo', 'scope': 'raw', 'n': '345', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '345', 'frac_trail_gt_0_25': '0.9507', 'frac_trail_gt_0_5': '0.9101', 'frac_trail_gt_1_0': '0.5797', 'trail_median_s': '1.22', 'trail_p90_s': '2.94'}
+{'manifest': 'replay_dees', 'language': 'yo', 'scope': 'dedup', 'n': '345', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '345', 'frac_trail_gt_0_25': '0.9507', 'frac_trail_gt_0_5': '0.9101', 'frac_trail_gt_1_0': '0.5797', 'trail_median_s': '1.22', 'trail_p90_s': '2.94'}
+{'manifest': 'replay_mixed', 'language': 'cs', 'scope': 'raw', 'n': '340', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '340', 'frac_trail_gt_0_25': '0.9441', 'frac_trail_gt_0_5': '0.6441', 'frac_trail_gt_1_0': '0.1706', 'trail_median_s': '0.616', 'trail_p90_s': '1.14'}
+{'manifest': 'replay_mixed', 'language': 'cs', 'scope': 'dedup', 'n': '340', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '340', 'frac_trail_gt_0_25': '0.9441', 'frac_trail_gt_0_5': '0.6441', 'frac_trail_gt_1_0': '0.1706', 'trail_median_s': '0.616', 'trail_p90_s': '1.14'}
+{'manifest': 'replay_mixed', 'language': 'de', 'scope': 'raw', 'n': '724', 'n_missing': '0', 'n_no_speech_found': '40', 'n_measured': '724', 'frac_trail_gt_0_25': '0.7417', 'frac_trail_gt_0_5': '0.3481', 'frac_trail_gt_1_0': '0.0912', 'trail_median_s': '0.38', 'trail_p90_s': '0.96'}
+{'manifest': 'replay_mixed', 'language': 'de', 'scope': 'dedup', 'n': '484', 'n_missing': '0', 'n_no_speech_found': '20', 'n_measured': '484', 'frac_trail_gt_0_25': '0.7417', 'frac_trail_gt_0_5': '0.3471', 'frac_trail_gt_1_0': '0.0826', 'trail_median_s': '0.39', 'trail_p90_s': '0.91'}
+{'manifest': 'replay_mixed', 'language': 'en', 'scope': 'raw', 'n': '327', 'n_missing': '0', 'n_no_speech_found': '9', 'n_measured': '327', 'frac_trail_gt_0_25': '0.9419', 'frac_trail_gt_0_5': '0.8135', 'frac_trail_gt_1_0': '0.3578', 'trail_median_s': '0.794', 'trail_p90_s': '2.37'}
+{'manifest': 'replay_mixed', 'language': 'en', 'scope': 'dedup', 'n': '327', 'n_missing': '0', 'n_no_speech_found': '9', 'n_measured': '327', 'frac_trail_gt_0_25': '0.9419', 'frac_trail_gt_0_5': '0.8135', 'frac_trail_gt_1_0': '0.3578', 'trail_median_s': '0.794', 'trail_p90_s': '2.37'}
+{'manifest': 'replay_mixed', 'language': 'hi', 'scope': 'raw', 'n': '284', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '284', 'frac_trail_gt_0_25': '0.9683', 'frac_trail_gt_0_5': '0.8697', 'frac_trail_gt_1_0': '0.2324', 'trail_median_s': '0.78', 'trail_p90_s': '1.32'}
+{'manifest': 'replay_mixed', 'language': 'hi', 'scope': 'dedup', 'n': '284', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '284', 'frac_trail_gt_0_25': '0.9683', 'frac_trail_gt_0_5': '0.8697', 'frac_trail_gt_1_0': '0.2324', 'trail_median_s': '0.78', 'trail_p90_s': '1.32'}
+{'manifest': 'replay_mixed', 'language': 'it', 'scope': 'raw', 'n': '374', 'n_missing': '0', 'n_no_speech_found': '2', 'n_measured': '374', 'frac_trail_gt_0_25': '0.8396', 'frac_trail_gt_0_5': '0.4599', 'frac_trail_gt_1_0': '0.1658', 'trail_median_s': '0.471', 'trail_p90_s': '1.496'}
+{'manifest': 'replay_mixed', 'language': 'it', 'scope': 'dedup', 'n': '374', 'n_missing': '0', 'n_no_speech_found': '2', 'n_measured': '374', 'frac_trail_gt_0_25': '0.8396', 'frac_trail_gt_0_5': '0.4599', 'frac_trail_gt_1_0': '0.1658', 'trail_median_s': '0.471', 'trail_p90_s': '1.496'}
+{'manifest': 'replay_mixed', 'language': 'sw', 'scope': 'raw', 'n': '360', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '360', 'frac_trail_gt_0_25': '0.8333', 'frac_trail_gt_0_5': '0.5417', 'frac_trail_gt_1_0': '0.1694', 'trail_median_s': '0.53', 'trail_p90_s': '1.26'}
+{'manifest': 'replay_mixed', 'language': 'sw', 'scope': 'dedup', 'n': '360', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '360', 'frac_trail_gt_0_25': '0.8333', 'frac_trail_gt_0_5': '0.5417', 'frac_trail_gt_1_0': '0.1694', 'trail_median_s': '0.53', 'trail_p90_s': '1.26'}
+{'manifest': 'replay_mixed', 'language': 'xh', 'scope': 'raw', 'n': '70', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '70', 'frac_trail_gt_0_25': '0.9714', 'frac_trail_gt_0_5': '0.6714', 'frac_trail_gt_1_0': '0.1286', 'trail_median_s': '0.62', 'trail_p90_s': '1.12'}
+{'manifest': 'replay_mixed', 'language': 'xh', 'scope': 'dedup', 'n': '70', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '70', 'frac_trail_gt_0_25': '0.9714', 'frac_trail_gt_0_5': '0.6714', 'frac_trail_gt_1_0': '0.1286', 'trail_median_s': '0.62', 'trail_p90_s': '1.12'}
+{'manifest': 'replay_mixed', 'language': 'yo', 'scope': 'raw', 'n': '345', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '345', 'frac_trail_gt_0_25': '0.9507', 'frac_trail_gt_0_5': '0.9101', 'frac_trail_gt_1_0': '0.5797', 'trail_median_s': '1.22', 'trail_p90_s': '2.94'}
+{'manifest': 'replay_mixed', 'language': 'yo', 'scope': 'dedup', 'n': '345', 'n_missing': '0', 'n_no_speech_found': '0', 'n_measured': '345', 'frac_trail_gt_0_25': '0.9507', 'frac_trail_gt_0_5': '0.9101', 'frac_trail_gt_1_0': '0.5797', 'trail_median_s': '1.22', 'trail_p90_s': '2.94'}
+
+=== ITEM4 cx recall (real+codec) ===
+SEQREPLAYC-S11 real: ç 225/226 read=226 recall=0.9956
+SEQREPLAYC-S11 codec: ç 225/226 read=226 recall=0.9956
+SEQSTEP3-S11 real: ç 223/226 read=226 recall=0.9867
+SEQSTEP3-S11 codec: ç 223/226 read=226 recall=0.9867
+SEQSTEP3-S23 real: ç 223/226 read=226 recall=0.9867
+SEQSTEP3-S23 codec: ç 223/226 read=226 recall=0.9867
+
+DONE

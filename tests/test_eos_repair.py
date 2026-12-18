@@ -1638,3 +1638,121 @@ def test_validate_choose_shift_share_path_cli(tmp_path):
     body = json.loads(out.read_text())
     assert body["pooled_bias_shift"] == 1.0  # comparison reached despite share < 0.50
     assert body["verdict"] == "USE_BIAS_ONLY"
+
+
+# ------------------------------------------------- Neon #6c confirm fixes (FIX-FIRST 1-4)
+
+def test_validate_skipped_recorded_never_harm_not_pass_and_export_blocked(tmp_path):
+    # B1 construction 1: covering PASS regime + SKIPPED regime whose refit
+    # introduces 20% nevers (recorded, not proven harm) must not PASS, and a
+    # forged clean-PASS receipt carrying those gates must not export
+    pytest.importorskip("torch")
+    big = _vitems(90, "late", "good", start=0)
+    small = _vitems(10, "good", lambda i: "never" if i < 2 else "good", start=500)
+    out = er.evaluate_validate(
+        {"BIG": _vregime(big), "SMALL": _vregime(small)}, allow_unjudged_regime=True)
+    assert out["regimes"]["BIG"]["status"] == "PASS"
+    assert out["regimes"]["SMALL"]["status"] == "SKIPPED_ALLOW_UNJUDGED"
+    assert out["regimes"]["SMALL"]["recorded_hard_reasons_uncovered"]
+    assert out["regimes"]["SMALL"]["proven_harm_reasons"] == []
+    assert any("never" in r for r in out["regimes"]["SMALL"]["recorded_hard_reasons_uncovered"])
+    assert out["verdict"] == "INCONCLUSIVE" and not out["pass"]
+
+    src, ckpt, _ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha)  # forged pass=True/verdict=PASS/PROVEN
+    _edit_json(val_p, lambda b: b.__setitem__("gates", out))
+    with pytest.raises(ValueError, match="not a clean PASS"):
+        er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "exp_skipped_recorded"),
+                      head_path=str(head), weights="ema",
+                      fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                      diagnose_receipt_path=str(diag_p))
+    assert not (tmp_path / "exp_skipped_recorded").exists()
+
+
+def test_validate_premature_point_uncovered_blocks_candidate(tmp_path):
+    # B1 construction 2: single uncovered regime, premature point 10% with
+    # every other check passing -> recorded regime + pooled reasons, and
+    # the inconclusive-candidate export path stays blocked
+    pytest.importorskip("torch")
+    items = _vitems(10, "late", lambda i: "early" if i == 0 else "good")
+    out = er.evaluate_validate({"R": _vregime(items)})
+    assert out["regimes"]["R"]["status"] == "INCONCLUSIVE"
+    assert out["regimes"]["R"]["checks"]["premature_point_le_0.05"] is False
+    assert any("premature point" in r for r in out["regimes"]["R"]["recorded_hard_reasons_uncovered"])
+    assert any("pooled premature point" in r for r in out["pooled"]["recorded_hard_reasons"])
+    assert out["verdict"] == "INCONCLUSIVE" and not out["pass"]
+
+    src, ckpt, _ck, head = _export_fixture(tmp_path)
+    src_sha = er.sha256_streamed(ckpt)
+    fit_p, val_p, diag_p = _export_receipts(tmp_path, head, src_sha, validate_pass=False)
+    _edit_json(val_p, lambda b: b.__setitem__("gates", out))
+    with pytest.raises(ValueError, match="not a clean PASS|inconclusive_eligible"):
+        er.run_export(source_dir=str(src), step=500, out_dir=str(tmp_path / "exp_prem_point"),
+                      head_path=str(head), weights="ema",
+                      fit_receipt_path=str(fit_p), validate_receipt_path=str(val_p),
+                      diagnose_receipt_path=str(diag_p), allow_inconclusive_candidate=True)
+    assert not (tmp_path / "exp_prem_point").exists()
+
+
+def test_validate_pooled_union_includes_fail_regime():
+    # pooled honesty: a FAIL regime's clusters stay in the pooled union, so
+    # n_unique_judged cannot shrink and its harm reaches pooled reasons
+    a = _vitems(90, "late", "good", start=0)
+    b = _vitems(40, "late", lambda i: "early" if i < 10 else "good", start=200)
+    out = er.evaluate_validate({"PASSREG": _vregime(a), "FAILREG": _vregime(b)})
+    assert out["regimes"]["PASSREG"]["status"] == "PASS"
+    assert out["regimes"]["FAILREG"]["status"] == "FAIL"
+    assert out["pooled"]["n_unique_judged"] == 130
+    assert set(out["pooled"]["included_regimes"]) == {"PASSREG", "FAILREG"}
+    assert any("pooled premature point" in r for r in out["pooled"]["hard_fail_reasons"])
+    assert any("pooled premature point" in r for r in out["pooled"]["recorded_hard_reasons"])
+    assert out["verdict"] == "FAIL"
+
+
+def test_diagnose_cluster_floor_blocks_seed_repetition(tmp_path):
+    # 7 unique filenames x 3 seeds = 21 raw judged but only 7 clusters:
+    # seed repetition must not earn the judged>=20 diagnose floor
+    pytest.importorskip("torch")
+    specs, counter = [], [0]
+
+    def speaker_for(split):
+        while True:
+            spk = f"clspk{counter[0]}"
+            counter[0] += 1
+            if er._mirror_split_of("fr", spk) == split:
+                return spk
+
+    for idx in range(7):
+        split = "fit" if idx < 4 else "replay"
+        spk = speaker_for(split)
+        for seed in (11, 29, 37):
+            specs.append({"filename": f"dup{idx}", "language": "fr", "speaker": spk,
+                          "ipa": f"txt{idx}-{seed}", "kind": "good", "split": split, "seed": seed})
+    dump = _make_dump(tmp_path, "s11r", specs)
+    items = _write_items(tmp_path, specs)
+    head = _write_head(tmp_path / "head_orig.pt")
+    out = tmp_path / "diagnose.json"
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(items),
+                     "--head", str(head), "--out", str(out)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    body = json.loads(out.read_text())
+    assert body["verdict"] == "EOS_INCONCLUSIVE"
+    assert body["gates"]["regimes"]["s11r"]["judged"] == 7
+    assert body["regimes"]["s11r"]["n_cluster_unique_items"] == 7
+    assert body["regimes"]["s11r"]["n_seed_items_evaluated"] == 21
+
+
+def test_diagnose_headless_never_healthy(tmp_path):
+    # standalone diagnose without --head: adequate clean evidence still
+    # cannot emit EOS_HEALTHY (pipeline always supplies a head)
+    specs = _specs_plan([("good", "fit")] * 12 + [("good", "replay")] * 12)
+    dump = _make_dump(tmp_path, "s11r", specs)
+    items = _write_items(tmp_path, specs)
+    out = tmp_path / "diagnose.json"
+    proc = _run_cli(["diagnose", "--dump", str(dump), "--items", str(items), "--out", str(out)])
+    assert proc.returncode == 4, (proc.stdout, proc.stderr)
+    body = json.loads(out.read_text())
+    assert body["verdict"] == "EOS_INCONCLUSIVE" and body["verdict"] != "EOS_HEALTHY"
+    assert body["regimes"]["s11r"]["prove_status"] == "not_proven_no_head"
+    assert body["gates"]["regimes"]["s11r"]["judged"] == 24

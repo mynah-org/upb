@@ -1,0 +1,28 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "de_cx",
+ "calibration_status": "validated",
+ "systems": {
+  "seqreplayc_s11": {
+   "ç": {
+    "tokens": 226,
+    "read": 226,
+    "judged_positive": 225,
+    "share": 0.9956,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   },
+   "x": {
+    "tokens": 70,
+    "read": 70,
+    "judged_positive": 3,
+    "share": 0.0429,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

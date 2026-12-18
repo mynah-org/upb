@@ -1,0 +1,7 @@
+arm,rule,tokens_selected,tokens_read,judged_positive,recall_selected
+SEQREPLAYC-S11,real,226,226,225,0.9956
+SEQREPLAYC-S11,codec,226,226,225,0.9956
+SEQSTEP3-S11,real,226,226,223,0.9867
+SEQSTEP3-S11,codec,226,226,223,0.9867
+SEQSTEP3-S23,real,226,226,223,0.9867
+SEQSTEP3-S23,codec,226,226,223,0.9867

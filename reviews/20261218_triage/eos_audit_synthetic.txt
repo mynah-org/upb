@@ -1,0 +1,24 @@
+=== validate.json as recorded ===
+verdict: FAIL
+  de11: status=FAIL n=29 refit_prem=4 cp_lo=0.04852 dgood=0.2069 p_gain=0.072998
+  pv11: status=FAIL n=23 refit_prem=4 cp_lo=0.061676 dgood=0.5217 p_gain=0.000916
+  pv29: status=INCONCLUSIVE n=26 refit_prem=1 cp_lo=0.001971 dgood=0.7692 p_gain=5e-06
+  POOL: n=26 prem=1 rate=0.0385 hard=[] incon=['pooled unique judged 26 < 60', 'pooled premature point 0.0385 > 0.03 (underpowered: recorded, not hard FAIL)', 'pooled premature CP upper 0.169831 > 0.08 (underpowered: recorded, not hard FAIL)', 'no pathological regime with significant paired gain']
+  coverage.n_pooled_unique_judged_replay = 58
+  coverage premature by language: de:4, it:3, yo:1
+  sum of per-regime refit premature = 9 (pv11/pv29 share clusters)
+  correct pooled (coverage basis): 8/58 = 0.1379, CP-upper=0.235137, CP-lower=0.070526
+  recorded pooled: 1/26 = 0.0385, CP-upper=0.169831 (exact pv29 values)
+
+=== synthetic reproduction through evaluate_validate ===
+  de11: status=FAIL n=29 prem=4 p_gain=0.0
+  pv11: status=FAIL n=23 prem=4 p_gain=2e-06
+  pv29: status=INCONCLUSIVE n=26 prem=1 p_gain=0.0
+  POOL: n_unique_judged=26 n_seed_items=26 prem=1 rate=0.0385
+  pooled hard_fail=[]
+  pooled inconclusive=['pooled unique judged 26 < 60', 'pooled premature point 0.0385 > 0.03 (underpowered: recorded, not hard FAIL)', 'pooled premature CP upper 0.169831 > 0.08 (underpowered: recorded, not hard FAIL)', 'no pathological regime with significant paired gain']
+  any_pathological_significant_gain=False
+  verdict=FAIL  (FAIL here only via regime proven harm)
+
+REPRODUCED: pooled block sees only the INCONCLUSIVE regime (pv29-like, n=26, prem=1);
+FAIL regimes pv11/de11 contribute 0 items. Source: eos_repair.py:1197-1198

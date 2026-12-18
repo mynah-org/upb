@@ -936,8 +936,8 @@ def evaluate_diagnose(per_regime_tables: dict) -> dict:
     DIAG_MIN_LABELLED_SHARE, never_rate <= 1%, premature (early+empty)
     <= 2%.  Verdict precedence: PATHOLOGY (any regime fails a rate gate)
     > INCONCLUSIVE (any regime fails a floor, none pathological) >
-    HEALTHY.  pathology_kind distinguishes caps (never>1% or
-    caps-equivalent>10%) from premature-only regimes (Neon #6b Q2.5)."""
+    HEALTHY.  pathology_kind distinguishes caps (never>1% only;
+    caps-equivalent is reported, not gated) from premature-only regimes."""
     regimes: dict = {}
     any_pathology = False
     any_floor_fail = False
@@ -1178,6 +1178,11 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             hard_fail.append(_parity_reason)
             proven_harm.append(_parity_reason + " (proven harm)")
         checks["premature_point_le_0.05"] = bool(prem_r is not None and prem_r <= VAL_REGIME_MAX_PREMATURE_POINT)
+        if not checks["premature_point_le_0.05"]:
+            # recorded BEFORE the coverage branch like every other hard
+            # check (#6c fix 2): an uncovered regime exposes it via
+            # recorded_hard_reasons_uncovered and can never be a candidate
+            hard_fail.append(f"premature point {prem_r} > {VAL_REGIME_MAX_PREMATURE_POINT} (k={prem_n}, n={n})")
         # B1 precedence as amended by #6c: coverage first EXCEPT proven
         # harm (CP-lower catastrophe / significant McNemar harm / parity
         # failure), which FAILs at any n and blocks candidate export.
@@ -1189,13 +1194,14 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
         elif not coverage_ok:
             status = "SKIPPED_ALLOW_UNJUDGED" if allow_unjudged_regime else "INCONCLUSIVE"
         elif hard_fail or not checks["premature_point_le_0.05"]:
-            status = "FAIL"
-            if not checks["premature_point_le_0.05"]:
-                hard_fail.append(f"premature point {prem_r} > {VAL_REGIME_MAX_PREMATURE_POINT} at covered n={n}")
+            status = "FAIL"  # premature-point reason already in hard_fail above
         else:
             status = "PASS"
-        if status in ("PASS", "INCONCLUSIVE"):
-            pooled_raw.extend(raw_items)
+        # Pooled honesty (#6c fix 3): pooled is the union over ALL regimes
+        # (FAIL/SKIPPED included) so pooled.n_unique_judged and the pooled
+        # reasons can never silently shrink by excluding a harmed regime.
+        # Per-regime gates above are unchanged.
+        pooled_raw.extend(raw_items)
         regimes[name] = {
             "status": status,
             "pathology_kind": kind,
@@ -1245,6 +1251,14 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
     pooled_checks["premature_point_le_0.03"] = bool(p_prem_r is not None and p_prem_r <= VAL_POOLED_MAX_PREMATURE_RATE)
     pooled_checks["premature_cp_upper"] = bool(p_cp_up is not None and p_cp_up <= cp_ceiling)
     pooled_checks["premature_cp_upper_ceiling"] = cp_ceiling
+    # pooled recorded list (#6c fix 2): premature failures are recorded
+    # regardless of pooled coverage (hard FAIL when covered, inconclusive
+    # when underpowered) so export candidate eligibility can consult them
+    pooled_recorded: list = []
+    if not pooled_checks["premature_point_le_0.03"]:
+        pooled_recorded.append(f"pooled premature point {p_prem_r} > {VAL_POOLED_MAX_PREMATURE_RATE}")
+    if not pooled_checks["premature_cp_upper"]:
+        pooled_recorded.append(f"pooled premature CP upper {p_cp_up} > {cp_ceiling}")
     if not pooled_covered:
         pooled_inconclusive.append(f"pooled unique judged {pn} < {VAL_POOLED_MIN_UNIQUE_JUDGED}")
         if not pooled_checks["premature_point_le_0.03"]:
@@ -1323,7 +1337,11 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
     any_fail = any(r["status"] == "FAIL" for r in regimes.values()) or bool(pooled_hard_fail)
     any_inconclusive = (any(r["status"] == "INCONCLUSIVE" for r in regimes.values())
                         or bool(pooled_inconclusive) or not regimes
-                        or all(r["status"] == "SKIPPED_ALLOW_UNJUDGED" for r in regimes.values()))
+                        or all(r["status"] == "SKIPPED_ALLOW_UNJUDGED" for r in regimes.values())
+                        # SKIPPED recorded harm must never PASS (#6c fix 1)
+                        or any(r["status"] == "SKIPPED_ALLOW_UNJUDGED"
+                               and (r["recorded_hard_reasons_uncovered"] or r["proven_harm_reasons"])
+                               for r in regimes.values()))
     # Neon #6b precedence: FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS
     if any_fail:
         verdict = "FAIL"
@@ -1368,6 +1386,8 @@ def evaluate_validate(per_regime_data: dict, pooled_bias_items: list | None = No
             "premature_cp_ceiling": cp_ceiling,
             "checks": pooled_checks,
             "hard_fail_reasons": pooled_hard_fail,
+            "recorded_hard_reasons": pooled_recorded,
+            "included_regimes": list(regimes.keys()),
             "inconclusive_reasons": pooled_inconclusive,
             "any_pathological": any_pathological,
             "any_pathological_significant_gain": any_path_improvement,
@@ -1835,10 +1855,37 @@ def run_diagnose(regime_specs_list, items_path, head_path=None, out_path=None,
         pooled_items.extend(screen_items)
         if failures:
             integrity_failures += [f"{rc['regime']}:{f}" for f in failures]
-        if screen_items:
+        # Cluster floor (#6c fix 4): repeat seeds are ONE trial. The gated
+        # table runs on the worst-seed representative of each
+        # (language, filename) cluster (filename=None keyed by item id,
+        # like aggregate_clusters), so seed repetition can never earn the
+        # judged>=20 floor. Pooled raw counts above stay as provenance.
+        _diag_clusters: dict = {}
+        _diag_order: list = []
+        for _dit in screen_items:
+            _dfn = _dit.get("filename")
+            _dkey = (str(_dit.get("language")), _dfn) if _dfn is not None else \
+                (str(_dit.get("language")), f"__none_{_dit.get('id')}")
+            if _dkey not in _diag_clusters:
+                _diag_clusters[_dkey] = []
+                _diag_order.append(_dkey)
+            _diag_clusters[_dkey].append(_dit)
+        cluster_items = []
+        for _dkey in _diag_order:
+            _grp = _diag_clusters[_dkey]
+            _best, _best_rank = _grp[0], -1
+            for _dit in _grp:
+                if _dit.get("reject") or _dit.get("end_min") is None:
+                    continue  # unjudged seed: never the cluster representative when a judged seed exists
+                _dcls = _paired_class(replay, _dit, threshold, countdown)
+                _drank = _SAFETY_RANK.get(_dcls, 0) if _dcls is not None else -1
+                if _drank > _best_rank:
+                    _best, _best_rank = _dit, _drank
+            cluster_items.append(_best)
+        if cluster_items:
             rule = lambda it: replay.replay(it, threshold, countdown)  # noqa: E731
-            all_row = replay.table(screen_items, rule).get("all") or empty_table_row()
-            tab = replay.table(screen_items, rule, key=lambda it: str(it.get("language")))
+            all_row = replay.table(cluster_items, rule).get("all") or empty_table_row()
+            tab = replay.table(cluster_items, rule, key=lambda it: str(it.get("language")))
         else:
             tab, all_row = {}, empty_table_row()
         _lab = sum(1 for _, i in eval_pairs if not i.get("reject") and i.get("end_min") is not None)
@@ -1852,6 +1899,8 @@ def run_diagnose(regime_specs_list, items_path, head_path=None, out_path=None,
             "n_rows": len(rc["rows"]), "n_joined": len(rc["pairs"]),
             "n_confirm_excluded": rc.get("n_confirm", 0),
             "n_evaluated_fit_replay": len(eval_pairs),
+            "n_seed_items_evaluated": len(screen_items),
+            "n_cluster_unique_items": len(cluster_items),
             "n_missing_label": rc.get("n_missing_label", 0),
             "n_missing_label_explained_crossing": rc.get("n_missing_label_explained_crossing", 0),
             "prove_status": ("not_proven_no_head" if head_w is None
@@ -1877,6 +1926,10 @@ def run_diagnose(regime_specs_list, items_path, head_path=None, out_path=None,
     }
     if integrity_failures:
         verdict, recommendation, code = "INTEGRITY_FAILED", "DO_NOT_PROCEED", 4
+    elif gates["verdict"] == "EOS_HEALTHY" and head_w is None:
+        # standalone diagnose without head proof can never claim HEALTHY
+        # (#6c fix 4); the pipeline always supplies/extracts a head
+        verdict, recommendation, code = "EOS_INCONCLUSIVE", "NO_DECISION", 4
     elif gates["verdict"] == "EOS_HEALTHY":
         verdict, recommendation, code = "EOS_HEALTHY", "SKIP-REPAIR", 0
     elif gates["verdict"] == "EOS_PATHOLOGY":
@@ -2555,18 +2608,36 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
     for _r in (_vgates.get("regimes") or {}).values():
         _recorded += list(_r.get("proven_harm_reasons") or [])
         _recorded += list(_r.get("recorded_hard_reasons_uncovered") or [])
+    # pooled recorded/inconclusive premature reasons also block (#6c fix 2):
+    # current receipts carry recorded_hard_reasons; legacy receipts recorded
+    # underpowered pooled premature failures only as inconclusive reasons
+    _pooled_gates = _vgates.get("pooled") or {}
+    _recorded += list(_pooled_gates.get("recorded_hard_reasons") or [])
+    _recorded += list(_pooled_gates.get("recorded_premature_reasons") or [])
+    for _pr in (_pooled_gates.get("inconclusive_reasons") or []):
+        if "premature point" in str(_pr) or "premature CP upper" in str(_pr):
+            _recorded.append(_pr)
+    # defensive PASS branch (#6c fix 1): a PASS claim carrying any hard or
+    # recorded harm, an unproven head, or a non-PASS verdict never exports
+    # at the normal stage (stale/forged receipts included)
+    pass_ok = bool(val_pass and validate_receipt.get("verdict") == "PASS"
+                   and validate_receipt.get("prove_status") == "PROVEN"
+                   and (_vgates.get("verdict") in (None, "PASS"))
+                   and not _hard and not _recorded)
     inconclusive_eligible = bool(
         validate_receipt.get("verdict") == "INCONCLUSIVE"
         and validate_receipt.get("prove_status") == "PROVEN"
         and not _hard and not _recorded)
-    candidate_used = bool(allow_inconclusive_candidate and inconclusive_eligible and not val_pass)
-    override_used = bool(override_validate_fail and not val_pass and not candidate_used)
-    if not val_pass and not candidate_used and not override_used:
-        raise ValueError(f"refusing export: validate receipt pass is not True "
-                         f"(verdict={validate_receipt.get('verdict')!r}, inconclusive_eligible={inconclusive_eligible}); "
+    candidate_used = bool(allow_inconclusive_candidate and inconclusive_eligible and not pass_ok)
+    override_used = bool(override_validate_fail and not pass_ok and not candidate_used)
+    if not pass_ok and not candidate_used and not override_used:
+        raise ValueError(f"refusing export: validate receipt pass is not a clean PASS "
+                         f"(pass={val_pass}, verdict={validate_receipt.get('verdict')!r}, "
+                         f"prove_status={validate_receipt.get('prove_status')!r}, hard_fail={_hard}, "
+                         f"recorded_hard_reasons={_recorded!r}, inconclusive_eligible={inconclusive_eligible}); "
                          "use --allow-inconclusive-candidate only for a proven, hard-fail-free INCONCLUSIVE, "
                          "or --override-validate-fail as an explicit stamped diagnostic override")
-    export_stage = EXPORT_STAGE if val_pass else EXPORT_STAGE_INCONCLUSIVE if candidate_used else EXPORT_STAGE_OVERRIDE
+    export_stage = EXPORT_STAGE if pass_ok else EXPORT_STAGE_INCONCLUSIVE if candidate_used else EXPORT_STAGE_OVERRIDE
 
     source_sha = sha256_streamed(ckpt_path)
     if checkpoint_sha256 and checkpoint_sha256 != source_sha:
@@ -2660,7 +2731,7 @@ def run_export(source_dir=None, step=None, out_dir=None, head_path=None, weights
         "head_refit_sha256": head_sha,
         "never_a_training_parent": True,
         "validate_binding": {
-            "pass": val_pass,
+            "pass": pass_ok,
             "verdict": validate_receipt.get("verdict"),
             "receipt_sha256": sha256_streamed(validate_receipt_path),
             "override_validate_fail": bool(override_validate_fail),
