@@ -2293,3 +2293,35 @@ caps 5→0 at step 2 s11) — tests caps cure at step 3 on the failing s11
 lineage. Gates: PV caps valid-only ≤3 and macro CI-upper ≤+0.020, DE/ES
 retention analogs, PT §39-form. ç cell on EXP panel for any λ2 candidate
 before promotion use (n=70 FA resolution insufficient, cxreview).
+
+## 52. SEQTRIM corrected screen (PREREGISTERED 2026-12-18; stage VELDIST8)
+
+**SEQSTEP3L2 READ OUT (`reviews/20261218_step3l2/REPORT.md`):** PV macro
+repaired (CI-upper +0.0164 PASS) but caps valid-only 11 FAIL — λ2 cure
+does not replicate at step 3. **SEQTRIM (dgx)**: exact SEQQDEREPLAY λ=1
+recipe with §44-trimmed donor+replay manifests (builder
+`experiments/r9/build_trim_manifests.py` mirroring the measured TRIM
+treatment: `stit.audio.analyze` energy-end+0.15s, trim iff trail>0.25s;
+two-build byte-identical, shas 0ea6b94f/c047bd4d). Single variable =
+target-end trimming. Gates §37 incl caps ≤3. Retrospective audit
+(`reviews/20261218_retro46/`): TRIM-S23 was donor-only trimmed
+(SEQ46-02) — §44 two-seed reading INCONCLUSIVE, s11 fully treated only
+(ledger SEQ46-03).
+
+## 53. Scalable replay screens + cumulative gates (PREREGISTERED 2026-12-18 per Neon #10)
+
+- **SEQDEREPLAY-PROP25-S11 (dgx2)**: exact SEQQDEREPLAY recipe with a
+  deterministic 25% proportional stratified replay pool (M≈646 of the
+  2583 effective rows; selection by sha256(filename) within language),
+  matched 3000 draws. Endpoint: paired DE Δ CI-upper ≤+0.020, ES ≤0.095,
+  PV macro CI-upper ≤+0.020, caps reported; EXP ç if DE passes.
+  Branch: PASS → 10% screen + coverage-selected 25% (Q1d); FAIL →
+  coverage-selected 25% next. No λ variation (λ=2 falsified at step 3).
+- **Cumulative anti-ratchet gates (adopted):** every step-k readout also
+  reports Δ vs the frozen step-0/step-2 anchors, not only vs immediate
+  parent. Fixed-size pool (M≤3000) is the default scaling hypothesis;
+  draw-share dilution is the named limit (Neon Q2).
+- **0-GPU-h CPU triage bundle (parallel):** Type-A/B cap decomposition,
+  paired eos_margin trajectories step1→2→3, manifest trailing-silence
+  audit, ç RECALL on existing SEQREPLAYC/SEQSTEP3 DE500 wavs,
+  eos_repair pooling audit (Neon Q3/Q5 items).
