@@ -1,0 +1,29 @@
+Fri Dec 18 06:10:54 PM UTC 2026
+{
+ "audio": {
+  "missing": 0,
+  "missing_examples": [],
+  "rows_with_field": 647
+ },
+ "prompt_audio": {
+  "missing": 0,
+  "missing_examples": [],
+  "rows_with_field": 501
+ }
+}
+AUDIO_PATHS_ALL_PRESENT
+EXIT=0
+---PROP25-FOR-COMPARISON---
+{
+ "audio": {
+  "missing": 0,
+  "missing_examples": [],
+  "rows_with_field": 647
+ },
+ "prompt_audio": {
+  "missing": 0,
+  "missing_examples": [],
+  "rows_with_field": 494
+ }
+}
+AUDIO_PATHS_ALL_PRESENT

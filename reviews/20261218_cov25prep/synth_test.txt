@@ -1,0 +1,9 @@
+SYNTHETIC REGRESSION TEST (dev machine, pure python, fabricated 6-row fixture in synth/)
+CMD: python3 reviews/20261218_cov25prep/build_cov25.py --source synth/src.jsonl --prop25 synth/prop.jsonl --out synth/out/replay_cov25.jsonl --receipt synth/out/receipt.json --phonetics-v2 upbn/phonetics_v2.py --targets aa=1,bb=1
+counts {'aa': 1, 'bb': 1} total 2
+sha256 c5b8798cc271acce16c0dbd73afd39ef257d09cf3489921a888c92868b3af503
+receipt reviews/20261218_cov25prep/synth/out/receipt.json
+selected:
+{"filename": "aa_3", "ipa": "ˈʃa t͡ʃa ŋa", "language": "aa", "duration": 12.0, "speaker": "s2"}
+{"filename": "bb_2", "ipa": "mˤa ɦa", "language": "bb", "duration": 5.0, "speaker": "s3"}
+assertions exercised: dedup dropped 1 duplicate filename (aa_3 dup); stress-stripped segment universe aa=6 (k from ka and ˈka counted once); greedy picked aa_3 (gain 7 = 4 seg + 3 bigram) over aa_1/aa_2 and bb_2 over bb_1; targets-vs-prop-counts assert path present in code (real-pool build exercised it)
