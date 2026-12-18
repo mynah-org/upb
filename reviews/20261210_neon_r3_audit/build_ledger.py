@@ -1705,6 +1705,12 @@ add("SEQ46-02", "Coordinator deployment audit 2026-12-17 night (standalone/run_t
     "CONFIRMED", [NC1],
     "Fixed 2026-12-17 by symmetric deployment of the repo run_train.sh (84dcd9bf) to dgx2 at an idle boundary, hash-verified; no process was active from the tree. Retrospective scope: SEQDIST-S23 ran the r9pool7s replay rather than the section-45 seqrep recipe (vs-parent replication stands, exact-recipe claim withdrawn); SEQZ1 combined r9pool7s with anchor_z 0.5, so its anchor_z attribution is INCONCLUSIVE though its section-37 pass as-run stands. Arms intending the default replay are unaffected. Clean attribution/replication arms queued (section 47). Deployment verification must include standalone/run_train.sh hashes, not only upbn sources.",
     "8e4f3475", [], [], [])
+add("SEQ46-03", "Retrospective SEQ46 sweep (reviews/20261218_retro46/REPORT.md, 122 arms scanned)",
+    "entry design", "HIGH", "evaluation",
+    "TRIM-S23 (dgx2, section 44) was donor-only trimmed: the entry intended a trimmed replay manifest but SEQ46-02 silently substituted the untrimmed r9pool7s replay. The recorded two-seed TRIM reading (caps 1/7, seed-variable) is confounded.",
+    "CONFIRMED", [NC1],
+    "Retrospective impact: section-44 TRIM verdict is INCONCLUSIVE (only s11 fully treated: caps valid-only 1; s23 donor-only caps 7 cannot attribute to trimming completeness). STATE night-5 wording superseded by SUPERVISED_TRACK section 52 addendum reference. Corrected SEQTRIM screen (both manifests trimmed, verified inputs) queued 2026-12-18. Sweep otherwise: SEQ46-01 signature confined to the 5 intended-DE section-37 arms (+3 by-design PV-only clean arms + 2 smokes, unaffected); SEQ46-02 confined to 4 trained dgx2 arms (2026-12-17 window); B1/B3/PTACQ/FRNAS dgx2 families verified unaffected.",
+    "8e4f3475", [], [], [])
 
 
 def _tool():
