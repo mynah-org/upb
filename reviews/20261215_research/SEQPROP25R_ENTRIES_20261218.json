@@ -1,0 +1,242 @@
+[
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-TRAIN",
+  "command": "UPB_GATE_STAGE=VELDIST8 UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/staging-prop25/replay_prop25.jsonl UPB_DONOR_MANIFEST=/home/gabriele/upb-runtime/exp/s1/es_dose/R1.jsonl UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/exp/s1/es_dose/dev.jsonl UPB_DONOR_LANGUAGE=es UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/exp/s1/es_dose/R1.receipt.json UPB_STAGE_ESTIMATE_H=1.3 bash /home/gabriele/upb/experiments/nc1/run.sh train {run_dir}/results.json SEQPROP25R-S11 /home/gabriele/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt --scope joint --replay-languages en,it,hi,xh,yo,sw,cs,de --max-donor-rows 100000 --max-replay-rows 3000 --donor-share 0.25 --flow-batch-multiplier 4 --seed 11 --twin-weight 0 --parent-weights ema --steps 500 --save-every 500 --no-initial-save --anchor-vel-weight 1.0 --anchor-vel-null-prob 0.0 --anchor-eos-weight 0.01",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "gpu_h": 0.6,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11/train/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "ckpts",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11/train/checkpoint_*.pt",
+     "count": 1
+    }
+   ]
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-DE500-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SEQPROP25R-S11DE-EMA $HOME/upb-runtime/exp/nc1/SEQPROP25R-S11/train/checkpoint_000500.pt de500 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/gen_de500/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/gen_de500/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/gen_de500/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-DE500-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SEQPROP25R-S11DE-EMA@$HOME/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/gen_de500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX2-SEQPROP25R-11-DE500-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-E500-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=es UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json SEQPROP25R-S11ES-EMA $HOME/upb-runtime/exp/nc1/SEQPROP25R-S11/train/checkpoint_000500.pt es500 /home/gabriele/upb-runtime/exp/s1/es_dose/eval_manifest.jsonl e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.3,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/gen_es500/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/gen_es500/standalone_provenance.txt"
+     ]
+    },
+    {
+     "name": "audio",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/gen_es500/wav/*.wav",
+     "count": 100
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-E500-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SEQPROP25R-S11ES-EMA@$HOME/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/gen_es500 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX2-SEQPROP25R-11-E500-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-PV500-GEN",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 UPB_EVAL_UPBN_REV=e58f996 UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json SEQPROP25R-S11PV500-EMA $HOME/upb-runtime/exp/nc1/SEQPROP25R-S11/train/checkpoint_000500.pt e58f996",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "timeout_s": 7200,
+  "gpu_h": 0.15,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/gen_pv/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "provenance",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/gen_pv/standalone_provenance.txt"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ },
+ {
+  "id": "SA-E1-DGX2-SEQPROP25R-11-PV500-SCORE",
+  "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh SEQPROP25R-S11PV500-EMA@$HOME/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/gen_pv > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "depends": [
+   "SA-E1-DGX2-SEQPROP25R-11-PV500-GEN"
+  ],
+  "timeout_s": 3600,
+  "gpu_h": 0.0,
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "scored",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/recognition.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/recognition_input.json",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/recognition.complete",
+      "/home/gabriele/upb-runtime/exp/nc1/SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/source_hashes.sha256"
+     ]
+    }
+   ],
+   "parent": {
+    "status": [
+     "COMPLETE"
+    ]
+   }
+  },
+  "status": "PENDING"
+ }
+]
