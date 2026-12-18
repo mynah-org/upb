@@ -1,0 +1,89 @@
+{
+ "schema": "upb-exp-panel-receipt/1",
+ "built_at_utc": "2026-12-18T00:29:56+00:00",
+ "selection_rule": "v3a train_ipa rows with path containing 'mls_dev/audio/', dedup by de__<base> first-in-file-order; reader in REPORT.json eval_readers; filename not in eval100+dev21; 2.0<=duration<=14.0 s; source order kept",
+ "prompt_rule": "first same-speaker row in manifest order other than self; prompt_policy=explicit_independent",
+ "builder": {
+  "path": "/home/gabriele/upb-runtime/staging-exp/build_exp.py",
+  "sha256": "4017af4a5f4705efa476d01f3ed27bbc2329d380db90783d616d33f03f799ed2"
+ },
+ "stit": {
+  "src": "/home/gabriele/upb-runtime/stit/8b9631f/src",
+  "ctc_tail_sha256": "4d59cad208712847ad8b4381f598e92078e886bfbfe5ca65c00cda9caa4af645"
+ },
+ "sources": {
+  "/home/gabriele/frankenstein-lab/phon/v3_060/v3a/train_ipa.jsonl": {
+   "sha256": "65cfaf4b1f247eaf76a89a49b183333af5129321534f10eb57092f81a227187b",
+   "matches_report_json": true
+  },
+  "/home/gabriele/upb-runtime/exp/s1/de_dose/REPORT.json": {
+   "sha256": "eaa1ddd24041c92a8b4fc2ee07d8ba25db533577dd8199bed6f3ad8f4f255fca"
+  },
+  "/home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl": {
+   "sha256": "6b670a80613abef2a6c7cd08651e12eb82177193096e2a105dbed84c91a54023",
+   "rows": 100
+  },
+  "/home/gabriele/upb-runtime/exp/s1/de_dose/dev.jsonl": {
+   "sha256": "69a45a13e5f9c108a141918b60f7818e062ce9ba05b0b0211a952af4e769be31",
+   "rows": 21
+  }
+ },
+ "stage_counts": {
+  "source_lines": 135960,
+  "not_mls_dev": 131104,
+  "mls_dev_rows": 4856,
+  "other_reader_files": 3978,
+  "kept_files": 757,
+  "kept_c": 2098,
+  "kept_x": 767,
+  "kept_dur_ok_files": 274,
+  "kept_dur_ok_c": 615,
+  "kept_dur_ok_x": 210,
+  "eval_reader_excluded_files": 121
+ },
+ "length_variants_kept": {},
+ "length_variants_dur_ok": {},
+ "output": {
+  "path": "/home/gabriele/upb-runtime/staging-exp/exp_de274.jsonl",
+  "sha256": "1880f62cc07ac55d317c72f19e9d8e542fc5746b0c901e7213515ac13b055bbd",
+  "rows": 274,
+  "speakers_n": 16,
+  "speakers_per_row_counts": {
+   "de-10179": 14,
+   "de-1091": 20,
+   "de-12461": 4,
+   "de-1474": 28,
+   "de-1897": 23,
+   "de-1998": 7,
+   "de-2158": 26,
+   "de-3503": 21,
+   "de-3731": 19,
+   "de-4533": 8,
+   "de-4536": 16,
+   "de-5244": 15,
+   "de-5283": 19,
+   "de-5324": 19,
+   "de-5405": 17,
+   "de-5424": 18
+  },
+  "duration_min_s": 10.0,
+  "duration_max_s": 14.0,
+  "c_tokens_ipa_recount": 615,
+  "x_tokens_ipa_recount": 210,
+  "length_variants": {},
+  "prompts_distinct": 32,
+  "prompts_max_reuse": 27,
+  "checks": {
+   "rows_eq_build": true,
+   "c_eq_build": true,
+   "x_eq_build": true,
+   "filenames_unique": true,
+   "durations_in_window": true,
+   "disjoint_from_exclusions": true,
+   "prompts_in_panel": true,
+   "prompts_same_speaker": true,
+   "prompts_not_self": true,
+   "prompt_policy_all_explicit": true
+  }
+ }
+}

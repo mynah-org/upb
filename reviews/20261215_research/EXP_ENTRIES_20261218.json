@@ -1,0 +1,84 @@
+[
+  {
+    "id": "SA-E1-DGX-EXPDACQ11-EXP274-GEN",
+    "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json EXPDACQ-S11-EMA $HOME/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt expde274 /home/gabriele/upb-runtime/staging-exp/exp_de274.jsonl e58f996",
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "timeout_s": 7200,
+    "gpu_h": 0.3,
+    "status": "PENDING",
+    "expect": {
+      "version": 1,
+      "stages": [
+        {"name": "producer", "results": "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/gen_expde274/results.json", "status": "COMPLETE"},
+        {"name": "provenance", "nonempty": ["/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/gen_expde274/standalone_provenance.txt"]},
+        {"name": "audio", "glob": "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/gen_expde274/wav/*.wav", "count": 274}
+      ],
+      "parent": {"status": ["COMPLETE"]}
+    }
+  },
+  {
+    "id": "SA-E1-DGX-EXPDACQ11-EXP274-SCORE",
+    "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh EXPDACQ-S11-EMA@$HOME/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/gen_expde274 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "allow_dependency_status": ["PASS"],
+    "depends": ["SA-E1-DGX-EXPDACQ11-EXP274-GEN"],
+    "timeout_s": 3600,
+    "gpu_h": 0.0,
+    "status": "PENDING",
+    "expect": {
+      "version": 1,
+      "stages": [
+        {"name": "scored", "nonempty": [
+          "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/EXPDACQ-S11-EMA_preserve/recognition.json",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/EXPDACQ-S11-EMA_preserve/recognition_input.json",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/EXPDACQ-S11-EMA_preserve/recognition.complete",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPDACQ-S11-EMA/EXPDACQ-S11-EMA_preserve/source_hashes.sha256"
+        ]}
+      ],
+      "parent": {"status": ["COMPLETE"]}
+    }
+  },
+  {
+    "id": "SA-E1-DGX-EXPSEQDEREPLAY11-EXP274-GEN",
+    "command": "UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json EXPSEQDEREPLAY-S11-EMA $HOME/upb-runtime/exp/nc1/SEQDEREPLAY-S11/train/checkpoint_000500.pt expde274 /home/gabriele/upb-runtime/staging-exp/exp_de274.jsonl e58f996",
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "timeout_s": 7200,
+    "gpu_h": 0.3,
+    "status": "PENDING",
+    "expect": {
+      "version": 1,
+      "stages": [
+        {"name": "producer", "results": "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/gen_expde274/results.json", "status": "COMPLETE"},
+        {"name": "provenance", "nonempty": ["/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/gen_expde274/standalone_provenance.txt"]},
+        {"name": "audio", "glob": "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/gen_expde274/wav/*.wav", "count": 274}
+      ],
+      "parent": {"status": ["COMPLETE"]}
+    }
+  },
+  {
+    "id": "SA-E1-DGX-EXPSEQDEREPLAY11-EXP274-SCORE",
+    "command": "bash $HOME/upb/experiments/nc1/preserve_score.sh EXPSEQDEREPLAY-S11-EMA@$HOME/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/gen_expde274 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc",
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "allow_dependency_status": ["PASS"],
+    "depends": ["SA-E1-DGX-EXPSEQDEREPLAY11-EXP274-GEN"],
+    "timeout_s": 3600,
+    "gpu_h": 0.0,
+    "status": "PENDING",
+    "expect": {
+      "version": 1,
+      "stages": [
+        {"name": "scored", "nonempty": [
+          "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/EXPSEQDEREPLAY-S11-EMA_preserve/recognition.json",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/EXPSEQDEREPLAY-S11-EMA_preserve/recognition_input.json",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/EXPSEQDEREPLAY-S11-EMA_preserve/recognition.complete",
+          "/home/gabriele/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S11-EMA/EXPSEQDEREPLAY-S11-EMA_preserve/source_hashes.sha256"
+        ]}
+      ],
+      "parent": {"status": ["COMPLETE"]}
+    }
+  }
+]

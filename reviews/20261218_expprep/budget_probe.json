@@ -1,0 +1,37 @@
+{
+ "schema": "upb-budget-guard/1",
+ "status": "COMPLETE",
+ "generated_at": "2026-12-18T00:30:32Z",
+ "ceiling_h": 380.0,
+ "ceiling_h_on_command": 0.0,
+ "authorisation": {
+  "file": "/home/gabriele/fable-upb-staging/regression/upb_native_r9/audit/budget_ceiling.json",
+  "ceiling_h": 380.0,
+  "authorised": "owner, 2026-12-13 (afternoon): cumulative HARD ceiling 180 GPU-hours, inclusive of all hours already consumed; 140 remains the SOFT cap; the 40 hours above it are a scientific reserve for follow-ups motivated by results, independent confirmations, discriminating ablations and promising new hypotheses, with pre-registration, review and gates unchanged; a maximum, not a utilisation target. Supersedes: owner, 2026-12-12 (evening): GO for 60 GPU-hours beyond the 80-hour authorisation, cumulative ceiling 140, inclusive of all hours already consumed; indicative split 30 supervised track / 24 research track / 6 shared reserve; a maximum, not a utilisation target Superseded in part 2026-12-15 (owner, coordinator takeover): additional +200 GPU-h research-phase envelope authorised; cumulative HARD ceiling now 380 GPU-hours inclusive of all hours already consumed (116.79 used at takeover, fully preserved in accounting); the former 180 ceiling becomes the soft checkpoint. Training inside the envelope requires pre-registration and Neon High scientific validation; publications and uploads remain subject to separate owner GO. A maximum, not a utilisation target."
+ },
+ "peer_margin_h": 0.5,
+ "used_h": 160.622,
+ "stage_estimate_h": 0.6,
+ "remaining_after_stage_h": 218.778,
+ "queues": {
+  "/home/gabriele/upb-runtime/guard/local_merged.json": {
+   "hours": 88.561,
+   "entries": 1133
+  },
+  "/home/gabriele/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json": {
+   "hours": 31.41,
+   "entries": 142
+  },
+  "/home/gabriele/upb-runtime/guard/peer/standalone.json": {
+   "hours": 40.151,
+   "entries": 934
+  }
+ },
+ "unreadable": [],
+ "stale_peer_snapshots_charged_h": {},
+ "started_without_finish": {},
+ "prefixes": [
+  "R10",
+  "SA"
+ ]
+}
