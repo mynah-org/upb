@@ -1,0 +1,30 @@
+{
+  "name": "prop25l0_dgx2",
+  "arms": {
+    "L0": {
+      "DE": "SEQPROP25L0-S11DE-EMA/SEQPROP25L0-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQPROP25L0-S11ES-EMA/SEQPROP25L0-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQPROP25L0-S11PV500-EMA/SEQPROP25L0-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PROP25R": {
+      "DE": "SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "L0", "PARENT"], ["DE", "L0", "PROP25R"], ["ES", "L0", "PROP25R"]],
+  "pv_pairs": [["L0", "PARENT"], ["L0", "PROP25R"]],
+  "telemetry": {
+    "L0": "SEQPROP25L0-S11/train/train_telemetry.jsonl",
+    "PROP25R": "SEQPROP25R-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "L0": "SEQPROP25L0-S11/train/config.json",
+    "PROP25R": "SEQPROP25R-S11/train/config.json",
+    "PARENT": "DEACQ-S11/train/config.json"
+  }
+}
