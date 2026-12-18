@@ -2268,3 +2268,16 @@ worse than its matched parent. §37 verdicts unchanged retroactively.
   sensitivity. Gate form per cxreview §6 dual reporting (absolute on EXP
   ≤10/210 FA + paired ΔFA/recall with McNemar + file/speaker cluster CIs);
   locked before EXP scoring.
+
+**Step-3/EXP READ OUT (`reviews/20261218_step3readout/REPORT.md`):**
+SEQSTEP3-S23 retains DE (−0.0023 [−0.0081,+0.0034]) and ES (+0.0015
+[−0.0073,+0.0094]) vs step-2 parent and acquires PT (0.2416, §39-form
+PASS); PV macro PASS-analog, caps valid-only 5 vs parent 3 (FAIL-analog
+by 2). EXP: arm passes absolute ç gate on EXP under both rules (codec FA
+4/210 primary, real 6/210), parent passes codec (5/210); paired ΔFA
+−0.0048, no measurable worsening. §50 addendum: **SEQSTEP3-S11 (dgx)**
+second-seed lineage replication (parent SEQQDEREPLAY λ1 s11, same replay
+manifest sha b415a6e4…), and **SEQREPLAYC-S11 (dgx2)**: plain corrected
+replay attribution control (DE-inclusive replay, velocity+eos anchors
+off, otherwise exact SEQQDEREPLAY recipe) — separates flow-replay from
+distillation contributions to the step-2 gain. Gates as §37/§39 analogs.
