@@ -335,10 +335,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   EOSPIPE on SEQDIST: validate FAIL (premature harm), no export.
   T3 share-0.5 FAIL (FR clause). Storage tranche B executed with hash
   receipts (dgx 374→416G, dgx2 382→443G; E1-DERIVED held for owner).
-  **Running at close:** SEQSTEP3L2-S11 on dgx (λ2 caps screen, §51);
-  PT-nasal instrument subagent CPU. dgx2 idle — blocker: next chain
-  awaits step3L2 readout + PT nasal calibration (CPU). Budget ≈161/380.
-  M1 owner labelling pending (morning; fixture verified complete).
+  **Close state:** SEQSTEP3L2 READ OUT — PV macro repaired (+0.0164) but
+  caps valid-only 11 FAIL; λ2 cure does not replicate at step 3 (receipt
+  reviews/20261218_night6/RECEIPT.md). PT nasal hidden probes QUOTABLE
+  (fresh eval speakers, codec PASS; code PROVISIONAL pending review; ũ
+  identity still blocked, CPU fix specified). TRIM×corrected-replay
+  screen BLOCKED on missing trimmed manifests (CPU build specified).
+  Both queues drained, GPUs idle — exact blockers: caps-prevention
+  inputs not built + PT-nasal independent review owed; nothing
+  reviewed-and-ready pending (idle-with-blocker is correct).
+  Budget 163.42/380 used (216.58 remaining). Disk dgx 416G / dgx2 443G
+  free (E1-DERIVED owner-tier decision pending). M1 owner labelling
+  pending (morning; fixture verified complete).
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
