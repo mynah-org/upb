@@ -1,0 +1,2340 @@
+{
+ "target_file": "de__5283_4428_000564",
+ "arms": {
+  "STEP3TRIM2-S11": {
+   "dir": "SEQSTEP3TRIM2-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 125,
+    "max": 5.262,
+    "argmax": 124,
+    "first_above0_frame": 124,
+    "last_value": 5.262,
+    "values_frames_18_30": [
+     -7.114,
+     -2.208,
+     -1.906,
+     -2.068,
+     -1.687,
+     -2.085,
+     -1.609,
+     -2.227,
+     -2.757,
+     -3.382,
+     -1.891,
+     -3.861,
+     -3.859
+    ],
+    "values_frames_0_5": [
+     -13.488,
+     -11.789,
+     -12.487,
+     -12.68,
+     -12.525,
+     -13.39
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 124,
+    "duration_s": 9.92,
+    "duration_ratio": 0.7447447447447447,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə",
+     "m",
+     "a",
+     "n",
+     "h",
+     "a",
+     "t",
+     "ɛ",
+     "c",
+     "d",
+     "ə",
+     "r",
+     "i",
+     "ː",
+     "d",
+     "n",
+     "a",
+     "b",
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə",
+     "n",
+     "e",
+     "ː",
+     "n",
+     "ɜ",
+     "a",
+     "n",
+     "k",
+     "r",
+     "a",
+     "t",
+     "s",
+     "t"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə m a n h a t ɛ c d ə r i ː d n a b a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə n e ː n ɜ a n k r a t s t",
+    "ref_len": 14,
+    "hyp_len": 58,
+    "edits": 44,
+    "PER": 3.1429,
+    "frames": 124,
+    "hit_max_frames": false,
+    "align_dist": 44,
+    "n_match": 14,
+    "n_sub": 0,
+    "n_del": 0,
+    "n_ins": 44,
+    "ref_occurrences_in_hyp_hamming<=1": [
+     {
+      "pos": 0,
+      "hamming_to_ref": 1
+     },
+     {
+      "pos": 31,
+      "hamming_to_ref": 1
+     }
+    ],
+    "hyp_prefix_is_ref_with_hamming": 1
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM2-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 9.92,
+    "sf_samplerate": 24000,
+    "sf_frames": 238080,
+    "bounds": {
+     "total_s": 9.92,
+     "speech_start_s_est": 0.28,
+     "speech_end_s_est": 9.4,
+     "effective_speech_s_est": 9.12,
+     "lead_s_est": 0.28,
+     "trail_s_est": 0.52,
+     "speech_found": true,
+     "peak_dbfs_p99": -19.14,
+     "noise_floor_dbfs_p10": -70.11
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 1,
+    "n_PER_gt_0.5": 2,
+    "top5_PER": [
+     [
+      3.143,
+      "de__5283_4428_000564",
+      14,
+      44,
+      58,
+      false
+     ],
+     [
+      0.684,
+      "de__5244_11039_000114",
+      38,
+      26,
+      53,
+      false
+     ],
+     [
+      0.298,
+      "de__2158_2130_000028",
+      121,
+      36,
+      144,
+      false
+     ],
+     [
+      0.279,
+      "de__5244_11039_000032",
+      122,
+      34,
+      145,
+      false
+     ],
+     [
+      0.2,
+      "de__5283_4428_000418",
+      150,
+      30,
+      149,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 1031
+   }
+  },
+  "TRIM-S11(parent,step2)": {
+   "dir": "SEQTRIM-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 26,
+    "max": -0.336,
+    "argmax": 25,
+    "first_above0_frame": null,
+    "last_value": -0.336,
+    "values_frames_18_30": [
+     -7.026,
+     -3.12,
+     -3.17,
+     -2.862,
+     -1.957,
+     -2.06,
+     -1.247,
+     -0.336
+    ],
+    "values_frames_0_5": [
+     -13.4,
+     -12.453,
+     -12.772,
+     -12.785,
+     -12.542,
+     -13.501
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 25,
+    "duration_s": 2.0,
+    "duration_ratio": 0.15015015015015015,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 14,
+    "edits": 1,
+    "PER": 0.0714,
+    "frames": 25,
+    "hit_max_frames": false,
+    "align_dist": 1,
+    "n_match": 13,
+    "n_sub": 1,
+    "n_del": 0,
+    "n_ins": 0,
+    "ref_occurrences_in_hyp_hamming<=1": [
+     {
+      "pos": 0,
+      "hamming_to_ref": 1
+     }
+    ],
+    "hyp_prefix_is_ref_with_hamming": 1
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 2.0,
+    "sf_samplerate": 24000,
+    "sf_frames": 48000,
+    "bounds": {
+     "total_s": 2.0,
+     "speech_start_s_est": 0.28,
+     "speech_end_s_est": 1.32,
+     "effective_speech_s_est": 1.04,
+     "lead_s_est": 0.28,
+     "trail_s_est": 0.68,
+     "speech_found": true,
+     "peak_dbfs_p99": -18.99,
+     "noise_floor_dbfs_p10": -70.04
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.304,
+      "de__1897_1639_000067",
+      92,
+      28,
+      113,
+      false
+     ],
+     [
+      0.253,
+      "de__1897_1639_000079",
+      99,
+      25,
+      114,
+      false
+     ],
+     [
+      0.247,
+      "de__5424_10388_000033",
+      85,
+      21,
+      97,
+      false
+     ],
+     [
+      0.237,
+      "de__5244_11039_000114",
+      38,
+      9,
+      37,
+      false
+     ],
+     [
+      0.185,
+      "de__1474_723_000046",
+      81,
+      15,
+      78,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 977
+   }
+  },
+  "STEP3TRIM-S11": {
+   "dir": "SEQSTEP3TRIM-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 26,
+    "max": -0.613,
+    "argmax": 25,
+    "first_above0_frame": null,
+    "last_value": -0.613,
+    "values_frames_18_30": [
+     -9.346,
+     -6.458,
+     -3.081,
+     -2.205,
+     -1.444,
+     -1.988,
+     -1.066,
+     -0.613
+    ],
+    "values_frames_0_5": [
+     -13.574,
+     -11.78,
+     -12.459,
+     -12.571,
+     -11.455,
+     -12.872
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 25,
+    "duration_s": 2.0,
+    "duration_ratio": 0.15015015015015015,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 14,
+    "edits": 1,
+    "PER": 0.0714,
+    "frames": 25,
+    "hit_max_frames": false,
+    "align_dist": 1,
+    "n_match": 13,
+    "n_sub": 1,
+    "n_del": 0,
+    "n_ins": 0,
+    "ref_occurrences_in_hyp_hamming<=1": [
+     {
+      "pos": 0,
+      "hamming_to_ref": 1
+     }
+    ],
+    "hyp_prefix_is_ref_with_hamming": 1
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 2.0,
+    "sf_samplerate": 24000,
+    "sf_frames": 48000,
+    "bounds": {
+     "total_s": 2.0,
+     "speech_start_s_est": 0.34,
+     "speech_end_s_est": 1.4,
+     "effective_speech_s_est": 1.06,
+     "lead_s_est": 0.34,
+     "trail_s_est": 0.6,
+     "speech_found": true,
+     "peak_dbfs_p99": -18.34,
+     "noise_floor_dbfs_p10": -70.08
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.254,
+      "de__5244_11039_000032",
+      122,
+      31,
+      138,
+      false
+     ],
+     [
+      0.237,
+      "de__5244_11039_000114",
+      38,
+      9,
+      37,
+      false
+     ],
+     [
+      0.235,
+      "de__5424_10388_000033",
+      85,
+      20,
+      97,
+      false
+     ],
+     [
+      0.212,
+      "de__2158_2130_000036",
+      113,
+      24,
+      95,
+      false
+     ],
+     [
+      0.187,
+      "de__5283_4428_000418",
+      150,
+      28,
+      150,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 962
+   }
+  },
+  "STEP3-S11(L1)": {
+   "dir": "SEQSTEP3-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 26,
+    "max": -0.92,
+    "argmax": 25,
+    "first_above0_frame": null,
+    "last_value": -0.92,
+    "values_frames_18_30": [
+     -9.414,
+     -7.519,
+     -6.005,
+     -4.426,
+     -3.06,
+     -2.63,
+     -1.576,
+     -0.92
+    ],
+    "values_frames_0_5": [
+     -13.676,
+     -12.214,
+     -12.873,
+     -12.978,
+     -11.705,
+     -12.96
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 25,
+    "duration_s": 2.0,
+    "duration_ratio": 0.15015015015015015,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 14,
+    "edits": 1,
+    "PER": 0.0714,
+    "frames": 25,
+    "hit_max_frames": false,
+    "align_dist": 1,
+    "n_match": 13,
+    "n_sub": 1,
+    "n_del": 0,
+    "n_ins": 0,
+    "ref_occurrences_in_hyp_hamming<=1": [
+     {
+      "pos": 0,
+      "hamming_to_ref": 1
+     }
+    ],
+    "hyp_prefix_is_ref_with_hamming": 1
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 2.0,
+    "sf_samplerate": 24000,
+    "sf_frames": 48000,
+    "bounds": {
+     "total_s": 2.0,
+     "speech_start_s_est": 0.32,
+     "speech_end_s_est": 1.4,
+     "effective_speech_s_est": 1.08,
+     "lead_s_est": 0.32,
+     "trail_s_est": 0.6,
+     "speech_found": true,
+     "peak_dbfs_p99": -17.15,
+     "noise_floor_dbfs_p10": -70.69
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.262,
+      "de__5244_11039_000032",
+      122,
+      32,
+      140,
+      false
+     ],
+     [
+      0.248,
+      "de__3503_2124_000076",
+      125,
+      31,
+      150,
+      false
+     ],
+     [
+      0.247,
+      "de__5424_10388_000033",
+      85,
+      21,
+      95,
+      false
+     ],
+     [
+      0.211,
+      "de__5244_11039_000114",
+      38,
+      8,
+      37,
+      false
+     ],
+     [
+      0.18,
+      "de__5283_4428_000418",
+      150,
+      27,
+      148,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 966
+   }
+  },
+  "QDEREPLAY2-S11(corrected)": {
+   "dir": "SEQQDEREPLAY2-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 25,
+    "max": -0.956,
+    "argmax": 24,
+    "first_above0_frame": null,
+    "last_value": -0.956,
+    "values_frames_18_30": [
+     -5.438,
+     -4.152,
+     -4.811,
+     -4.115,
+     -2.83,
+     -2.427,
+     -0.956
+    ],
+    "values_frames_0_5": [
+     -13.374,
+     -12.472,
+     -12.803,
+     -12.432,
+     -11.514,
+     -13.015
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 24,
+    "duration_s": 1.92,
+    "duration_ratio": 0.14414414414414414,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "i",
+     "ː",
+     "l",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ i ː l v a x ə",
+    "ref_len": 14,
+    "hyp_len": 14,
+    "edits": 3,
+    "PER": 0.2143,
+    "frames": 24,
+    "hit_max_frames": false,
+    "align_dist": 3,
+    "n_match": 11,
+    "n_sub": 3,
+    "n_del": 0,
+    "n_ins": 0,
+    "ref_occurrences_in_hyp_hamming<=1": [],
+    "hyp_prefix_is_ref_with_hamming": 3
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQQDEREPLAY2-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 1.92,
+    "sf_samplerate": 24000,
+    "sf_frames": 46080,
+    "bounds": {
+     "total_s": 1.92,
+     "speech_start_s_est": 0.32,
+     "speech_end_s_est": 1.24,
+     "effective_speech_s_est": 0.92,
+     "lead_s_est": 0.32,
+     "trail_s_est": 0.68,
+     "speech_found": true,
+     "peak_dbfs_p99": -18.81,
+     "noise_floor_dbfs_p10": -70.65
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.289,
+      "de__5244_11039_000114",
+      38,
+      11,
+      36,
+      false
+     ],
+     [
+      0.259,
+      "de__5424_10388_000033",
+      85,
+      22,
+      95,
+      false
+     ],
+     [
+      0.223,
+      "de__10179_10656_000021",
+      130,
+      29,
+      148,
+      false
+     ],
+     [
+      0.214,
+      "de__5283_4428_000564",
+      14,
+      3,
+      14,
+      false
+     ],
+     [
+      0.2,
+      "de__5283_4428_000418",
+      150,
+      30,
+      150,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 1006
+   }
+  },
+  "SEQDEREPLAY-S11": {
+   "dir": "SEQDEREPLAY-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 25,
+    "max": -0.77,
+    "argmax": 24,
+    "first_above0_frame": null,
+    "last_value": -0.77,
+    "values_frames_18_30": [
+     -9.363,
+     -7.038,
+     -5.819,
+     -4.14,
+     -2.933,
+     -2.151,
+     -0.77
+    ],
+    "values_frames_0_5": [
+     -13.544,
+     -12.625,
+     -12.917,
+     -12.631,
+     -11.593,
+     -12.911
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 24,
+    "duration_s": 1.92,
+    "duration_ratio": 0.14414414414414414,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "i",
+     "ː",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ i ː l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 15,
+    "edits": 3,
+    "PER": 0.2143,
+    "frames": 24,
+    "hit_max_frames": false,
+    "align_dist": 3,
+    "n_match": 12,
+    "n_sub": 2,
+    "n_del": 0,
+    "n_ins": 1,
+    "ref_occurrences_in_hyp_hamming<=1": [],
+    "hyp_prefix_is_ref_with_hamming": 7
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQDEREPLAY-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 1.92,
+    "sf_samplerate": 24000,
+    "sf_frames": 46080,
+    "bounds": {
+     "total_s": 1.92,
+     "speech_start_s_est": 0.32,
+     "speech_end_s_est": 1.4,
+     "effective_speech_s_est": 1.08,
+     "lead_s_est": 0.32,
+     "trail_s_est": 0.52,
+     "speech_found": true,
+     "peak_dbfs_p99": -17.44,
+     "noise_floor_dbfs_p10": -70.79
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.316,
+      "de__5244_11039_000114",
+      38,
+      12,
+      35,
+      false
+     ],
+     [
+      0.235,
+      "de__1474_723_000046",
+      81,
+      19,
+      75,
+      false
+     ],
+     [
+      0.224,
+      "de__5424_10388_000033",
+      85,
+      19,
+      94,
+      false
+     ],
+     [
+      0.214,
+      "de__5283_4428_000564",
+      14,
+      3,
+      15,
+      false
+     ],
+     [
+      0.16,
+      "de__1474_723_000094",
+      94,
+      15,
+      94,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 934
+   }
+  },
+  "DEACQ-S11(step0)": {
+   "dir": "DEACQ-S11E500-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 23,
+    "max": -0.953,
+    "argmax": 22,
+    "first_above0_frame": null,
+    "last_value": -0.953,
+    "values_frames_18_30": [
+     -5.764,
+     -3.295,
+     -2.745,
+     -2.264,
+     -0.953
+    ],
+    "values_frames_0_5": [
+     -13.075,
+     -12.143,
+     -12.357,
+     -12.246,
+     -11.569,
+     -13.095
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 22,
+    "duration_s": 1.76,
+    "duration_ratio": 0.13213213213213212,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "i",
+     "ː",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ i ː l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 15,
+    "edits": 3,
+    "PER": 0.2143,
+    "frames": 22,
+    "hit_max_frames": false,
+    "align_dist": 3,
+    "n_match": 12,
+    "n_sub": 2,
+    "n_del": 0,
+    "n_ins": 1,
+    "ref_occurrences_in_hyp_hamming<=1": [],
+    "hyp_prefix_is_ref_with_hamming": 7
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/DEACQ-S11E500-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 1.76,
+    "sf_samplerate": 24000,
+    "sf_frames": 42240,
+    "bounds": {
+     "total_s": 1.76,
+     "speech_start_s_est": 0.3,
+     "speech_end_s_est": 1.3,
+     "effective_speech_s_est": 1.0,
+     "lead_s_est": 0.3,
+     "trail_s_est": 0.46,
+     "speech_found": true,
+     "peak_dbfs_p99": -15.54,
+     "noise_floor_dbfs_p10": -70.61
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.342,
+      "de__5244_11039_000114",
+      38,
+      13,
+      37,
+      false
+     ],
+     [
+      0.247,
+      "de__5424_10388_000033",
+      85,
+      21,
+      95,
+      false
+     ],
+     [
+      0.214,
+      "de__5283_4428_000564",
+      14,
+      3,
+      15,
+      false
+     ],
+     [
+      0.198,
+      "de__1474_723_000046",
+      81,
+      16,
+      79,
+      false
+     ],
+     [
+      0.167,
+      "de__5283_4428_000426",
+      108,
+      18,
+      108,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 941
+   }
+  },
+  "STEP3L2-S11": {
+   "dir": "SEQSTEP3L2-S11DE-EMA",
+   "recognition_exists": true,
+   "status": "COMPLETE",
+   "valid_languages": {
+    "de": true
+   },
+   "max_real_per": 0.4,
+   "n_items": 100,
+   "eval_manifest_target": {
+    "filename": "de__5283_4428_000564",
+    "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "language": "de",
+    "duration": 13.32,
+    "speaker": "de-5283",
+    "split": "eval",
+    "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+    "prompt_policy": "explicit_independent"
+   },
+   "eos_target": {
+    "len": 26,
+    "max": -0.497,
+    "argmax": 25,
+    "first_above0_frame": null,
+    "last_value": -0.497,
+    "values_frames_18_30": [
+     -9.836,
+     -7.943,
+     -6.222,
+     -4.601,
+     -3.104,
+     -2.6,
+     -1.482,
+     -0.497
+    ],
+    "values_frames_0_5": [
+     -13.798,
+     -12.496,
+     -13.122,
+     -13.124,
+     -11.398,
+     -13.686
+    ]
+   },
+   "results_top_keys": [
+    "status",
+    "schema",
+    "experiment",
+    "arm",
+    "checkpoint_step",
+    "contract",
+    "effective_config",
+    "summary",
+    "elapsed_s",
+    "records"
+   ],
+   "results_target": {
+    "condition": "upb_true_cfg2",
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "speaker": "de-5283",
+    "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+    "seed": 11,
+    "wav_file": "wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "frames": 25,
+    "duration_s": 2.0,
+    "duration_ratio": 0.15015015015015015,
+    "hit_max_frames": false,
+    "prompt_policy": "explicit_independent",
+    "requested_lang": "de",
+    "segments": 14,
+    "unknown_atomic_segments": 0,
+    "atomic_fallback_base": 0,
+    "zero_feature_segments": 0
+   },
+   "target_item": {
+    "filename": "de__5283_4428_000564",
+    "language": "de",
+    "seed": 11,
+    "condition": "upb_true_cfg2",
+    "ref": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "d",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "ref_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə",
+    "hyp": [
+     "a",
+     "ʊ",
+     "f",
+     "d",
+     "ɛ",
+     "ɾ",
+     "ʃ",
+     "ɪ",
+     "l",
+     "t",
+     "v",
+     "a",
+     "x",
+     "ə"
+    ],
+    "hyp_ipa_joined": "a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə",
+    "ref_len": 14,
+    "hyp_len": 14,
+    "edits": 1,
+    "PER": 0.0714,
+    "frames": 25,
+    "hit_max_frames": false,
+    "align_dist": 1,
+    "n_match": 13,
+    "n_sub": 1,
+    "n_del": 0,
+    "n_ins": 0,
+    "ref_occurrences_in_hyp_hamming<=1": [
+     {
+      "pos": 0,
+      "hamming_to_ref": 1
+     }
+    ],
+    "hyp_prefix_is_ref_with_hamming": 1
+   },
+   "wav_target": {
+    "path": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3L2-S11DE-EMA/gen_de500/wav/upb_true_cfg2__de__5283_4428_000564__s11.wav",
+    "exists": true,
+    "sf_duration_s": 2.0,
+    "sf_samplerate": 24000,
+    "sf_frames": 48000,
+    "bounds": {
+     "total_s": 2.0,
+     "speech_start_s_est": 0.32,
+     "speech_end_s_est": 1.4,
+     "effective_speech_s_est": 1.08,
+     "lead_s_est": 0.32,
+     "trail_s_est": 0.6,
+     "speech_found": true,
+     "peak_dbfs_p99": -18.18,
+     "noise_floor_dbfs_p10": -70.88
+    }
+   },
+   "panel": {
+    "n_PER_gt_1": 0,
+    "n_PER_gt_0.5": 0,
+    "top5_PER": [
+     [
+      0.289,
+      "de__5244_11039_000114",
+      38,
+      11,
+      38,
+      false
+     ],
+     [
+      0.247,
+      "de__5424_10388_000033",
+      85,
+      21,
+      95,
+      false
+     ],
+     [
+      0.238,
+      "de__5244_11039_000032",
+      122,
+      29,
+      142,
+      false
+     ],
+     [
+      0.173,
+      "de__5424_10388_000134",
+      127,
+      22,
+      119,
+      false
+     ],
+     [
+      0.168,
+      "de__5283_4428_000129",
+      101,
+      17,
+      99,
+      false
+     ]
+    ],
+    "target_ref_len_rank_ascending": 1,
+    "n_units_ref_len_le_20": 1,
+    "min_ref_len": 14,
+    "median_ref_len": 120,
+    "total_ref_phones": 11918,
+    "total_edits": 979
+   }
+  }
+ },
+ "have_stit": true,
+ "have_soundfile": true,
+ "manifest_consistency": {
+  "STEP3TRIM2-S11": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "TRIM-S11(parent,step2)": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "STEP3TRIM-S11": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "STEP3-S11(L1)": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "QDEREPLAY2-S11(corrected)": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "SEQDEREPLAY-S11": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "DEACQ-S11(step0)": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  },
+  "STEP3L2-S11": {
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+   "prompt_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+   "duration_field": 13.32,
+   "speaker": "de-5283",
+   "ipa": "aʊf dɛɾ ʃˈɪldvaxə",
+   "prompt_policy": "explicit_independent",
+   "split": "eval"
+  }
+ },
+ "ref_audio_info": {
+  "path": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000564.flac",
+  "exists": true,
+  "sf_duration_s": 13.3202,
+  "sf_samplerate": 16000,
+  "sf_frames": 213124,
+  "bounds": {
+   "total_s": 13.32,
+   "speech_start_s_est": 1.32,
+   "speech_end_s_est": 6.9,
+   "effective_speech_s_est": 5.58,
+   "lead_s_est": 1.32,
+   "trail_s_est": 6.42,
+   "speech_found": true,
+   "peak_dbfs_p99": -15.19,
+   "noise_floor_dbfs_p10": -84.12
+  }
+ },
+ "prompt_audio_info": {
+  "path": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/5283_4428_000733.flac",
+  "exists": true,
+  "sf_duration_s": 10.41,
+  "sf_samplerate": 16000,
+  "sf_frames": 166560,
+  "bounds": {
+   "total_s": 10.41,
+   "speech_start_s_est": 0.54,
+   "speech_end_s_est": 9.9,
+   "effective_speech_s_est": 9.36,
+   "lead_s_est": 0.54,
+   "trail_s_est": 0.51,
+   "speech_found": true,
+   "peak_dbfs_p99": -14.86,
+   "noise_floor_dbfs_p10": -62.44
+  }
+ },
+ "manifest_duration_check": {
+  "n": 100,
+  "shortest10": [
+   {
+    "filename": "de__5283_4428_000564",
+    "duration_field": 13.32,
+    "ref_len": 14
+   },
+   {
+    "filename": "de__5244_11039_000114",
+    "duration_field": 10.563,
+    "ref_len": 38
+   },
+   {
+    "filename": "de__1474_723_000132",
+    "duration_field": 11.04,
+    "ref_len": 71
+   },
+   {
+    "filename": "de__2158_2130_000065",
+    "duration_field": 11.09,
+    "ref_len": 75
+   },
+   {
+    "filename": "de__1474_723_000046",
+    "duration_field": 11.16,
+    "ref_len": 81
+   },
+   {
+    "filename": "de__12461_12836_000026",
+    "duration_field": 10.16,
+    "ref_len": 85
+   },
+   {
+    "filename": "de__5424_10388_000033",
+    "duration_field": 11.11,
+    "ref_len": 85
+   },
+   {
+    "filename": "de__5244_11039_000225",
+    "duration_field": 10.11,
+    "ref_len": 85
+   },
+   {
+    "filename": "de__12461_12836_000019",
+    "duration_field": 10.05,
+    "ref_len": 85
+   },
+   {
+    "filename": "de__5324_3957_000194",
+    "duration_field": 10.04,
+    "ref_len": 86
+   }
+  ],
+  "target": [
+   {
+    "filename": "de__5283_4428_000564",
+    "duration_field": 13.32,
+    "ref_len": 14
+   }
+  ]
+ },
+ "base_rate_scan": [],
+ "gate_sensitivity": {
+  "vs_SEQTRIM_step2parent": {
+   "n": 100,
+   "forms": {
+    "mean_utt_PREREGISTERED": {
+     "point": 0.0328,
+     "ci95": [
+      -0.0071,
+      0.1026
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "pooled": {
+     "point": 0.0045,
+     "ci95": [
+      -0.0062,
+      0.0172
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed5pct_symmetric": {
+     "point": -0.0006,
+     "ci95": [
+      -0.0079,
+      0.0094
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed1pct_symmetric": {
+     "point": 0.0041,
+     "ci95": [
+      -0.0084,
+      0.0751
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "winsorized5pct": {
+     "point": -0.0003,
+     "ci95": [
+      -0.0091,
+      0.0151
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "per_clipped_at_1.0": {
+     "point": 0.0114,
+     "ci95": [
+      -0.0071,
+      0.0367
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "loo": {
+     "mean_utt_without_target": 0.0021,
+     "pooled_without_target": 0.0009,
+     "loo_mean_range": [
+      0.0021,
+      0.0351
+     ],
+     "loo_pooled_range": [
+      0.0009,
+      0.0061
+     ],
+     "n_loo_mean_pass_analog_point_only": 1
+    },
+    "top_diffs": [
+     {
+      "key": [
+       "de",
+       "de__5283_4428_000564",
+       "11"
+      ],
+      "diff": 3.071,
+      "cper": 3.143,
+      "bper": 0.071,
+      "ref": 14,
+      "cedits": 44,
+      "bedits": 1
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000114",
+       "11"
+      ],
+      "diff": 0.447,
+      "cper": 0.684,
+      "bper": 0.237,
+      "ref": 38,
+      "cedits": 26,
+      "bedits": 9
+     },
+     {
+      "key": [
+       "de",
+       "de__2158_2130_000028",
+       "11"
+      ],
+      "diff": 0.174,
+      "cper": 0.298,
+      "bper": 0.124,
+      "ref": 121,
+      "cedits": 36,
+      "bedits": 15
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000032",
+       "11"
+      ],
+      "diff": 0.164,
+      "cper": 0.279,
+      "bper": 0.115,
+      "ref": 122,
+      "cedits": 34,
+      "bedits": 14
+     },
+     {
+      "key": [
+       "de",
+       "de__2158_2130_000036",
+       "11"
+      ],
+      "diff": 0.088,
+      "cper": 0.186,
+      "bper": 0.097,
+      "ref": 113,
+      "cedits": 21,
+      "bedits": 11
+     },
+     {
+      "key": [
+       "de",
+       "de__5424_10388_000070",
+       "11"
+      ],
+      "diff": 0.068,
+      "cper": 0.095,
+      "bper": 0.027,
+      "ref": 147,
+      "cedits": 14,
+      "bedits": 4
+     }
+    ],
+    "W_T_B": [
+     45,
+     10,
+     45
+    ],
+    "target_share_of_mean_delta_pct": 93.7,
+    "target_share_of_pooled_excess_edits_pct": 79.6,
+    "pooled_counts": {
+     "cand_edits": 1031,
+     "base_edits": 977,
+     "refs": 11918,
+     "cand_pooled": 0.0865,
+     "base_pooled": 0.082
+    }
+   },
+   "loo_mean_sorted_extremes": null
+  },
+  "vs_DEACQ_step0anchor": {
+   "n": 100,
+   "forms": {
+    "mean_utt_PREREGISTERED": {
+     "point": 0.0349,
+     "ci95": [
+      -0.0018,
+      0.1003
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "pooled": {
+     "point": 0.0076,
+     "ci95": [
+      -0.0021,
+      0.0192
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed5pct_symmetric": {
+     "point": 0.0007,
+     "ci95": [
+      -0.0059,
+      0.0108
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed1pct_symmetric": {
+     "point": 0.0065,
+     "ci95": [
+      -0.0037,
+      0.0732
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "winsorized5pct": {
+     "point": 0.0024,
+     "ci95": [
+      -0.0056,
+      0.0179
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "per_clipped_at_1.0": {
+     "point": 0.0135,
+     "ci95": [
+      -0.0018,
+      0.0346
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "loo": {
+     "mean_utt_without_target": 0.0057,
+     "pooled_without_target": 0.0041,
+     "loo_mean_range": [
+      0.0057,
+      0.036
+     ],
+     "loo_pooled_range": [
+      0.0041,
+      0.0083
+     ],
+     "n_loo_mean_pass_analog_point_only": 1
+    },
+    "top_diffs": [
+     {
+      "key": [
+       "de",
+       "de__5283_4428_000564",
+       "11"
+      ],
+      "diff": 2.929,
+      "cper": 3.143,
+      "bper": 0.214,
+      "ref": 14,
+      "cedits": 44,
+      "bedits": 3
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000114",
+       "11"
+      ],
+      "diff": 0.342,
+      "cper": 0.684,
+      "bper": 0.342,
+      "ref": 38,
+      "cedits": 26,
+      "bedits": 13
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000032",
+       "11"
+      ],
+      "diff": 0.205,
+      "cper": 0.279,
+      "bper": 0.074,
+      "ref": 122,
+      "cedits": 34,
+      "bedits": 9
+     },
+     {
+      "key": [
+       "de",
+       "de__2158_2130_000028",
+       "11"
+      ],
+      "diff": 0.149,
+      "cper": 0.298,
+      "bper": 0.149,
+      "ref": 121,
+      "cedits": 36,
+      "bedits": 18
+     },
+     {
+      "key": [
+       "de",
+       "de__2158_2130_000036",
+       "11"
+      ],
+      "diff": 0.124,
+      "cper": 0.186,
+      "bper": 0.062,
+      "ref": 113,
+      "cedits": 21,
+      "bedits": 7
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000119",
+       "11"
+      ],
+      "diff": 0.087,
+      "cper": 0.127,
+      "bper": 0.04,
+      "ref": 126,
+      "cedits": 16,
+      "bedits": 5
+     }
+    ],
+    "W_T_B": [
+     37,
+     18,
+     45
+    ],
+    "target_share_of_mean_delta_pct": 83.8,
+    "target_share_of_pooled_excess_edits_pct": 45.6,
+    "pooled_counts": {
+     "cand_edits": 1031,
+     "base_edits": 941,
+     "refs": 11918,
+     "cand_pooled": 0.0865,
+     "base_pooled": 0.079
+    }
+   },
+   "loo_mean_sorted_extremes": null
+  },
+  "vs_STEP3TRIM_untrimmed_donor": {
+   "n": 100,
+   "forms": {
+    "mean_utt_PREREGISTERED": {
+     "point": 0.0345,
+     "ci95": [
+      -0.0037,
+      0.1029
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "pooled": {
+     "point": 0.0058,
+     "ci95": [
+      -0.0032,
+      0.0171
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed5pct_symmetric": {
+     "point": -0.0003,
+     "ci95": [
+      -0.0059,
+      0.0069
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "trimmed1pct_symmetric": {
+     "point": 0.0048,
+     "ci95": [
+      -0.0052,
+      0.0744
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "winsorized5pct": {
+     "point": -0.0009,
+     "ci95": [
+      -0.0064,
+      0.0135
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": true
+    },
+    "per_clipped_at_1.0": {
+     "point": 0.0131,
+     "ci95": [
+      -0.0037,
+      0.0374
+     ],
+     "analog_gate_point<=0.015_CIup<=0.020": false
+    },
+    "loo": {
+     "mean_utt_without_target": 0.0039,
+     "pooled_without_target": 0.0022,
+     "loo_mean_range": [
+      0.0039,
+      0.0358
+     ],
+     "loo_pooled_range": [
+      0.0022,
+      0.0067
+     ],
+     "n_loo_mean_pass_analog_point_only": 1
+    },
+    "top_diffs": [
+     {
+      "key": [
+       "de",
+       "de__5283_4428_000564",
+       "11"
+      ],
+      "diff": 3.071,
+      "cper": 3.143,
+      "bper": 0.071,
+      "ref": 14,
+      "cedits": 44,
+      "bedits": 1
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000114",
+       "11"
+      ],
+      "diff": 0.447,
+      "cper": 0.684,
+      "bper": 0.237,
+      "ref": 38,
+      "cedits": 26,
+      "bedits": 9
+     },
+     {
+      "key": [
+       "de",
+       "de__2158_2130_000028",
+       "11"
+      ],
+      "diff": 0.19,
+      "cper": 0.298,
+      "bper": 0.107,
+      "ref": 121,
+      "cedits": 36,
+      "bedits": 13
+     },
+     {
+      "key": [
+       "de",
+       "de__4533_3792_000607",
+       "11"
+      ],
+      "diff": 0.053,
+      "cper": 0.152,
+      "bper": 0.099,
+      "ref": 171,
+      "cedits": 26,
+      "bedits": 17
+     },
+     {
+      "key": [
+       "de",
+       "de__5283_4428_000805",
+       "11"
+      ],
+      "diff": 0.046,
+      "cper": 0.085,
+      "bper": 0.038,
+      "ref": 130,
+      "cedits": 11,
+      "bedits": 5
+     },
+     {
+      "key": [
+       "de",
+       "de__5244_11039_000119",
+       "11"
+      ],
+      "diff": 0.04,
+      "cper": 0.127,
+      "bper": 0.087,
+      "ref": 126,
+      "cedits": 16,
+      "bedits": 11
+     }
+    ],
+    "W_T_B": [
+     44,
+     15,
+     41
+    ],
+    "target_share_of_mean_delta_pct": 88.9,
+    "target_share_of_pooled_excess_edits_pct": 62.3,
+    "pooled_counts": {
+     "cand_edits": 1031,
+     "base_edits": 962,
+     "refs": 11918,
+     "cand_pooled": 0.0865,
+     "base_pooled": 0.0807
+    }
+   },
+   "loo_mean_sorted_extremes": null
+  }
+ }
+}
