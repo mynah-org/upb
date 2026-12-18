@@ -1,0 +1,309 @@
+{
+ "builder_sha256": "b94bb35584d7ec9ba84731f87d189af38a6891f75b0a601b5e17b9c0c4741286",
+ "method": "per-language smallest sha256(filename) prefix of the deduped trimmed step-3 source whose simulated assign_independent_prompts effective count (replay seed 13 = train seed 11 + 2) equals the 17% effective target; prefix extension adds same-speaker rows that rescue singleton primaries; output sorted by sha256(filename)",
+ "output": {
+  "basename": "replay_dees_trim17p.jsonl",
+  "dropped_in_pool_simulated": 30,
+  "effective_by_language": {
+   "cs": 58,
+   "de": 82,
+   "en": 56,
+   "es": 41,
+   "hi": 48,
+   "it": 64,
+   "sw": 61,
+   "xh": 12,
+   "yo": 59
+  },
+  "effective_rows_simulated": 481,
+  "final_chain_stages": {
+   "after_cap_rows": 511,
+   "cap_applied": false,
+   "deduped_rows": 511,
+   "filtered_out_rows": 0,
+   "filtered_rows": 511
+  },
+  "pool_by_language": {
+   "cs": 58,
+   "de": 95,
+   "en": 56,
+   "es": 50,
+   "hi": 48,
+   "it": 72,
+   "sw": 61,
+   "xh": 12,
+   "yo": 59
+  },
+  "pool_rows": 511,
+  "sha256": "12a3446de856a4b3e71418485cf479e9ec13f20ed58aa7667ec6dbf010fd4de1"
+ },
+ "per_language": {
+  "cs": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 12.11,
+   "pool_rows_prefix": 58,
+   "simulated_effective": 58,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 340,
+   "source_rows_raw": 340,
+   "source_self_prompt_exempt": 340,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 340,
+   "target_effective": 58
+  },
+  "de": {
+   "dropped_in_pool": 13,
+   "dropped_in_pool_filenames": [
+    "de__10148_10119_000353",
+    "de__13626_14339_000036",
+    "de__143_82_000227",
+    "de__1724_2130_000029",
+    "de__1920_931_000010",
+    "de__2034_1599_000015",
+    "de__2497_1614_000319",
+    "de__253_545_000245",
+    "de__2946_2086_000088",
+    "de__327_172_000000",
+    "de__3631_1614_000002",
+    "de__3990_3469_000194",
+    "de__5406_3957_000010"
+   ],
+   "max_manifest_duration_s": 19.99,
+   "pool_rows_prefix": 95,
+   "simulated_effective": 82,
+   "source_non_self_prompt": 484,
+   "source_rows_deduped": 484,
+   "source_rows_raw": 724,
+   "source_self_prompt_exempt": 0,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 48,
+   "target_effective": 82
+  },
+  "en": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 18.656,
+   "pool_rows_prefix": 56,
+   "simulated_effective": 56,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 327,
+   "source_rows_raw": 327,
+   "source_self_prompt_exempt": 327,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 327,
+   "target_effective": 56
+  },
+  "es": {
+   "dropped_in_pool": 9,
+   "dropped_in_pool_filenames": [
+    "es__10827_11991_000063",
+    "es__12367_10604_000029",
+    "es__12692_11991_000014",
+    "es__13664_11991_000007",
+    "es__1474_1378_000065",
+    "es__2305_1378_000019",
+    "es__2675_1378_000067",
+    "es__6447_4369_000321",
+    "es__7393_6686_000976"
+   ],
+   "max_manifest_duration_s": 18.35,
+   "pool_rows_prefix": 50,
+   "simulated_effective": 41,
+   "source_non_self_prompt": 241,
+   "source_rows_deduped": 241,
+   "source_rows_raw": 241,
+   "source_self_prompt_exempt": 0,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 24,
+   "target_effective": 41
+  },
+  "hi": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 19.0,
+   "pool_rows_prefix": 48,
+   "simulated_effective": 48,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 284,
+   "source_rows_raw": 284,
+   "source_self_prompt_exempt": 284,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 284,
+   "target_effective": 48
+  },
+  "it": {
+   "dropped_in_pool": 8,
+   "dropped_in_pool_filenames": [
+    "it__10191_9630_000001",
+    "it__10842_10011_000133",
+    "it__13092_11418_000027",
+    "it__4018_9630_000002",
+    "it__4705_4125_000086",
+    "it__4975_4125_000139",
+    "it__8207_6815_000068",
+    "it__8828_7877_000146"
+   ],
+   "max_manifest_duration_s": 15.97,
+   "pool_rows_prefix": 72,
+   "simulated_effective": 64,
+   "source_non_self_prompt": 86,
+   "source_rows_deduped": 374,
+   "source_rows_raw": 374,
+   "source_self_prompt_exempt": 288,
+   "source_singleton_non_self_rows": 1,
+   "source_speakers": 188,
+   "target_effective": 64
+  },
+  "sw": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 7.33,
+   "pool_rows_prefix": 61,
+   "simulated_effective": 61,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 360,
+   "source_rows_raw": 360,
+   "source_self_prompt_exempt": 360,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 360,
+   "target_effective": 61
+  },
+  "xh": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 7.64,
+   "pool_rows_prefix": 12,
+   "simulated_effective": 12,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 70,
+   "source_rows_raw": 70,
+   "source_self_prompt_exempt": 70,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 70,
+   "target_effective": 12
+  },
+  "yo": {
+   "dropped_in_pool": 0,
+   "dropped_in_pool_filenames": [],
+   "max_manifest_duration_s": 19.08,
+   "pool_rows_prefix": 59,
+   "simulated_effective": 59,
+   "source_non_self_prompt": 0,
+   "source_rows_deduped": 345,
+   "source_rows_raw": 345,
+   "source_self_prompt_exempt": 345,
+   "source_singleton_non_self_rows": 0,
+   "source_speakers": 345,
+   "target_effective": 59
+  }
+ },
+ "schema": "upb-trim17p-replay/1",
+ "simulation_validation": {
+  "chain_stages": {
+   "after_cap_rows": 2825,
+   "cap_applied": false,
+   "deduped_rows": 2825,
+   "filtered_out_rows": 0,
+   "filtered_rows": 2825
+  },
+  "config_dropped_prompt": [
+   2,
+   0,
+   1,
+   0
+  ],
+  "config_path": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM2-S11/train/config.json",
+  "config_replay_rows": 2824,
+  "config_replay_rows_by_language": {
+   "cs": 340,
+   "de": 484,
+   "en": 327,
+   "es": 241,
+   "hi": 284,
+   "it": 373,
+   "sw": 360,
+   "xh": 70,
+   "yo": 345
+  },
+  "config_sha256": "e8b6b7661281b93b8a8bb12c6276e0478fe9ac78f4e321062b396f989379b456",
+  "expected_dropped_prompt_replay": 1,
+  "expected_replay_rows": 2824,
+  "match": true,
+  "replay_seed": 13,
+  "simulated_dropped_prompt_replay": 1,
+  "simulated_effective_by_language": {
+   "cs": 340,
+   "de": 484,
+   "en": 327,
+   "es": 241,
+   "hi": 284,
+   "it": 373,
+   "sw": 360,
+   "xh": 70,
+   "yo": 345
+  },
+  "simulated_effective_total": 2824
+ },
+ "source": {
+  "effective_by_language_step3trim2": {
+   "cs": 340,
+   "de": 484,
+   "en": 327,
+   "es": 241,
+   "hi": 284,
+   "it": 373,
+   "sw": 360,
+   "xh": 70,
+   "yo": 345
+  },
+  "load": {
+   "blank_lines": 0,
+   "duplicate_filenames_dropped": 240,
+   "raw_rows": 3065
+  },
+  "path": "/home/gabriele/upb-runtime/staging-trim3/replay_dees_trim.jsonl",
+  "pool_by_language_deduped": {
+   "cs": 340,
+   "de": 484,
+   "en": 327,
+   "es": 241,
+   "hi": 284,
+   "it": 374,
+   "sw": 360,
+   "xh": 70,
+   "yo": 345
+  },
+  "rows_after_dedup": 2825,
+  "rows_raw": 3065,
+  "sha256": "b745ae4ed6b7ebb653f7a4ac83975e8993350db413d28fe553b46f7e160cbd2a"
+ },
+ "targets_effective": {
+  "cs": 58,
+  "de": 82,
+  "en": 56,
+  "es": 41,
+  "hi": 48,
+  "it": 64,
+  "sw": 61,
+  "xh": 12,
+  "yo": 59
+ },
+ "totals": {
+  "pool_rows": 511,
+  "simulated_dropped_in_pool": 30,
+  "simulated_effective": 481,
+  "source_rows_deduped": 2825,
+  "source_rows_raw": 3065,
+  "step3trim2_effective": 2824,
+  "target_effective": 481
+ },
+ "trainer_rule": {
+  "admission": "upbn/acquire3.py:513-524 (language filter, then --max-replay-rows 3000 cap sorted by sha256(filename); cap is a no-op at 2825 deduped rows for validation and at the new pool size)",
+  "dedup": "read_manifest first-occurrence filename dedup (train_cpe_distill.py:100-117)",
+  "mate_rule": "non-self row kept iff another in-pool row shares (language, speaker) with different filename (train_cpe_distill.py:129-137)",
+  "not_simulated": "cache_audio_rows actual-duration >20s drop (train_cpe_distill.py:162-179; manifest duration field checked <=20.0 instead; actual durations audited separately)",
+  "prompt_assignment": "upbn/acquire3.py:531 -> runtime/cpe/bin/train_cpe_distill.py:120-138",
+  "self_prompt_exempt": "self_prompt and prompt_audio truthy -> kept unconditionally (train_cpe_distill.py:126)"
+ }
+}

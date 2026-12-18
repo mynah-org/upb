@@ -1,0 +1,29 @@
+CMD: cp ~/upb-runtime/queues/standalone.json ~/upb-runtime/staging-trim17p/queue_snapshot.json
+ven 18 dic 2026, 23:02:47, UTC
+faf2e18318ecf8550116bb6b0d61cb5b98ac9b61968b2c1fb6f10c9d56d10d9d  queue_snapshot.json
+{
+ "draft_ids": [
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-TRAIN",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-DE500-GEN",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-DE500-SCORE",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-ES500-GEN",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-ES500-SCORE",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-PT500-GEN",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-PT500-SCORE",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-PV500-GEN",
+  "SA-E1-DGX-SEQSTEP3TRIM17P-11-PV500-SCORE"
+ ],
+ "draft_ids_in_snapshot": [],
+ "snapshot_entries": 912,
+ "snapshot_path": "/home/gabriele/upb-runtime/staging-trim17p/queue_snapshot.json",
+ "snapshot_sha256": "faf2e18318ecf8550116bb6b0d61cb5b98ac9b61968b2c1fb6f10c9d56d10d9d",
+ "snapshot_status_counts": {
+  "BLOCKED": 137,
+  "FAILED": 96,
+  "INCONCLUSIVE": 55,
+  "PASS": 613,
+  "RUNNING": 1,
+  "SKIPPED": 10
+ },
+ "trim17p_ids_in_snapshot": []
+}

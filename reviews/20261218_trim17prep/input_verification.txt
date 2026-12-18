@@ -1,0 +1,26 @@
+ven 18 dic 2026, 23:02:53, UTC
+run_train_sha256=84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6
+b745ae4ed6b7ebb653f7a4ac83975e8993350db413d28fe553b46f7e160cbd2a  /home/gabriele/upb-runtime/staging-trim3/replay_dees_trim.jsonl
+4068d2f0fed89301f9b5c37c2f924b9be7fc2919d7f26877bb6b67e197877a80  /home/gabriele/upb-runtime/staging-trim3/replay_dees_trim.receipt.json
+12a3446de856a4b3e71418485cf479e9ec13f20ed58aa7667ec6dbf010fd4de1  /home/gabriele/upb-runtime/staging-trim17p/replay_dees_trim17p.jsonl
+42e17ef4e82f9b7573b8c7bba82e998ced912f40682ce591b6a2f3fb6eeebb18  /home/gabriele/upb-runtime/staging-trim4/pt_dose/R1.jsonl
+46bb6bdf11be8de84f50dd0b9d30b6595cbf3d93e185128be4c6c5203527a5cf  /home/gabriele/upb-runtime/staging-trim4/pt_dose/R1.receipt.json
+ddd1a390641626a361b1e0a7df428af4e11a4c6b31170ea2c68b9e26ebeee2c1  /home/gabriele/upb-runtime/exp/s1/pt_dose/dev.jsonl
+42ca04f8e6aea07a8e75fc183bce15c98302068409185001d6d0cdc9557b732f  /home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11/train/checkpoint_000500.pt
+6b670a80613abef2a6c7cd08651e12eb82177193096e2a105dbed84c91a54023  /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl
+0ae8835c52e02dc6fc661de7114c766994701ac11027d40536ad455151097ab8  /home/gabriele/upb-runtime/exp/s1/es_dose/eval_manifest.jsonl
+8d4c8585cc6969f8784e05d743a849d106a2ef311db41b59b99f2c4ef36e0303  /home/gabriele/upb-runtime/exp/s1/pt_dose/eval_manifest.jsonl
+6b1915d196c8de39d3e93f6bec92606ddd77187b5abea7d0d83e18cdb0936d07  /home/gabriele/upb/experiments/nc1/run.sh
+d23ad76b42d34103a0726f25768272e6e76aca769c6816283f253ef243bc7606  /home/gabriele/upb/experiments/nc1/preserve_score.sh
+c69486cf736af95b6402edaf903102f4f236e792d169389c8cd3a665b346edae  /home/gabriele/upb/experiments/nc1/entry_preflight.py
+a30a5962afc56f0a31dd3476c067d341a9a8f0f72becfbe4e3369f1d15d4f772  /home/gabriele/upb/experiments/r9/exposure_contract.py
+9dc709db3732d4798f70115b9b0d30b01ff0b71cec63c8a6d87133a721f76fa9  /home/gabriele/upb/upbn/acquire3.py
+84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6  /home/gabriele/upb/standalone/run_train.sh
+e8b6b7661281b93b8a8bb12c6276e0478fe9ac78f4e321062b396f989379b456  /home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM2-S11/train/config.json
+b94bb35584d7ec9ba84731f87d189af38a6891f75b0a601b5e17b9c0c4741286  build_trim17p.py
+3b5fdf9531c4c6c48623c94ee72aa174110058950269e382a16bd14a9885c900  audit_trim17p.py
+337b04de15d7bff3bd2123ea1cf251fdcc894375a5fc0020fbced63f77aa76fd  make_entries_trim17p.py
+disk:
+/dev/nvme0n1p2  3,7T  3,0T    682G  82% /
+queue_live_sha_after:
+faf2e18318ecf8550116bb6b0d61cb5b98ac9b61968b2c1fb6f10c9d56d10d9d  /home/gabriele/upb-runtime/queues/standalone.json
