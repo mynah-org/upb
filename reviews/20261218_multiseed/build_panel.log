@@ -1,0 +1,26 @@
+{
+ "panel_test8_sha256": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+ "panel_pv8_94_sha256": "970afab19ae59bb35c291df4eb24fdae1c0bbd8de32b2d2be48374ba5e2c9470",
+ "n": 94,
+ "per_language": {
+  "cs": 12,
+  "en": 12,
+  "hi": 12,
+  "it": 12,
+  "rw": 10,
+  "sw": 12,
+  "xh": 12,
+  "yo": 12
+ },
+ "valid_languages_n": 60,
+ "valid_per_language": {
+  "cs": 12,
+  "en": 12,
+  "it": 12,
+  "sw": 12,
+  "xh": 12
+ },
+ "invalid_languages_n": 34,
+ "filenames_unique": true,
+ "eval_manifest_ordered_equality_both_arms": true
+}

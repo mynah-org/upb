@@ -1,0 +1,2 @@
+pool,manifest,manifest_rows_raw,manifest_rows_deduped,pool_seconds_deduped,effective_rows_simulated,effective_seconds_simulated,dropped_prompt_simulated,config_replay_rows,config_dropped_prompt_total,config_dropped_prompt,steps,replay_rows_per_step,draws,mean_repetitions_per_row,mean_duration_s,expected_presented_seconds,effective_match_config
+PROP17PS23,staging-prop17p/replay_prop17p.jsonl,461,461,3927.983,440,3652.913,21,440,21,"[0, 0, 21, 0]",500,6,3000,6.818181818181818,8.302075,24906.225000000002,True

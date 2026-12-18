@@ -1,0 +1,3 @@
+pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
+DE_PROP17PS23_vs_PARENT23,100,100,100,100,1.0,1.0,0.08712466126485217,0.086588389637497,0.0005362716273551836,-0.007135472038082753,0.00817949610025253,43,40,17,4,3,1,0
+DE_PROP17PS23_vs_PROP17PS11,100,100,100,100,1.0,1.0,0.08712466126485217,0.08869023107046382,-0.0015655698056116516,-0.010834547307628208,0.007181034045978393,39,42,19,4,6,1,3

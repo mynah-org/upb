@@ -1,0 +1,9 @@
+pool202 n_sim 94 prompt_diffs_vs_baseline 0
+pool202 policies Counter({'self_split': 82, 'speaker_mate': 12})
+pool94filtered n_sim 88 prompt_diffs_vs_baseline 5
+  DIFF ('it__12428_11418_000089', 'it', ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000034.flac', 'speaker_mate'), ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000064.flac', 'speaker_mate'))
+  DIFF ('it__12428_11418_000034', 'it', ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000099.flac', 'speaker_mate'), ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000044.flac', 'speaker_mate'))
+  DIFF ('it__12428_11418_000044', 'it', ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000099.flac', 'speaker_mate'), ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000034.flac', 'speaker_mate'))
+  DIFF ('it__12428_11418_000064', 'it', ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000034.flac', 'speaker_mate'), ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000089.flac', 'speaker_mate'))
+  DIFF ('it__4261_2532_000014', 'it', ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/4261_2532_000006.flac', 'speaker_mate'), ('/home/gabriele/frankenstein-lab/phon/mls_itv/audio/4261_2532_000002.flac', 'speaker_mate'))
+pool94filtered policies Counter({'self_split': 82, 'speaker_mate': 6})
