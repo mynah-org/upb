@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE",
+  "real_speech_floor": {
+    "ar": {
+      "per": 0.25375453133091663,
+      "mean_utterance_per": 0.26576415642468537,
+      "ci95_utterance_per": [
+        0.24858175334887886,
+        0.2840511596632395
+      ],
+      "utterances": 198
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "ar": true
+  },
+  "by_condition_language": {},
+  "paired_per_delta": {}
+}
