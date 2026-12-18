@@ -169,3 +169,54 @@ def test_doubled_braces_and_run_dir_pass(tmp_path):
     e["command"] += """; python3 -c 'import json,sys; json.dump({{"status":"COMPLETE"}},open(sys.argv[1],"w"))' {run_dir}/results.json"""
     rep = pf.preflight([e], home=str(tmp_path))
     assert not errs(rep, "format_braces") and rep["ok"], rep["errors"]
+
+
+# --- effective-exposure contract wiring (SEQ46-01/02; additive, opt-in) ---
+
+def _exposure_fixtures(tmp_path):
+    replay = tmp_path / "replay_mixed.jsonl"
+    replay.write_text("\n".join(
+        json.dumps({"language": lg, "duration": 1.0, "filename": f"{lg}{i}"})
+        for lg in ("en", "de") for i in range(2)) + "\n")
+    donor = tmp_path / "donor.jsonl"
+    donor.write_text(json.dumps({"language": "es", "duration": 2.0, "filename": "d0"}) + "\n")
+    acq = tmp_path / "acquire3.py"
+    acq.write_text('p.add_argument("--replay-languages", default="en,it,hi,xh,yo,sw,cs")\n')
+    launcher = tmp_path / "run_train.sh"
+    launcher.write_text("#!/usr/bin/env bash\n"
+                       "REPLAY=${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}\n")
+    return replay, donor, acq, launcher
+
+
+def _train_entry(tmp_path, replay, donor, extra_args="", extra_fields=None):
+    e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
+         "command": (f"UPB_REPLAY_MANIFEST={replay} UPB_DONOR_MANIFEST={donor} "
+                     f"UPB_DONOR_LANGUAGE=es bash $HOME/upb/experiments/nc1/run.sh train "
+                     f"{{run_dir}}/results.json ARM1 $HOME/parent.pt --steps 500 {extra_args}")}
+    if extra_fields:
+        e.update(extra_fields)
+    return e
+
+
+def test_exposure_wiring_blocks_seq46_01_shape(tmp_path):
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    e = _train_entry(tmp_path, replay, donor)  # no --replay-languages: default excludes de
+    ctx = {"acquire3": str(acq), "run_train_script": str(launcher)}
+    rep = pf.preflight([e], home=str(tmp_path), exposure=ctx)
+    assert not rep["ok"] and errs(rep, "exposure_contract"), rep
+    # Same entry WITHOUT a context: preflight behaviour unchanged (additive only).
+    rep2 = pf.preflight([e], home=str(tmp_path))
+    assert not errs(rep2, "exposure_contract"), rep2
+
+
+def test_exposure_wiring_passes_corrected_and_declared(tmp_path):
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    ctx = {"acquire3": str(acq), "run_train_script": str(launcher)}
+    ok = _train_entry(tmp_path, replay, donor, "--replay-languages en,it,hi,xh,yo,sw,cs,de")
+    rep = pf.preflight([ok], home=str(tmp_path), exposure=ctx)
+    assert rep["ok"], rep["errors"]
+    declared = _train_entry(tmp_path, replay, donor,
+                            extra_fields={"exposure_allow_excluded_languages": ["de"]})
+    rep2 = pf.preflight([declared], home=str(tmp_path), exposure=ctx)
+    assert rep2["ok"], rep2["errors"]
+    assert any(w["check"] == "exposure_contract" for w in rep2["warnings"]), rep2["warnings"]

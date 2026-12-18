@@ -28,7 +28,15 @@ violated in production (each guarded here has a regression test):
   (root/evac/coord/runtime/run_dir/python/pocket/training/metadata/host) may
   appear unescaped — a literal ``{...}`` dict in an inline ``python3 -c``
   otherwise dies as WORKER_EXCEPTION before anything runs (2026-12-16 D1
-  incident; literal braces must be doubled).
+  incident; literal braces must be doubled);
+- effective-exposure contract (OPTIONAL, only when an ``exposure`` context
+  is passed to ``preflight()`` or the ``--acquire3``/``--run-train-script``
+  CLI flags are given): training entries are also checked by
+  ``experiments/r9/exposure_contract.py`` -- replay/donor manifest
+  existence + languages vs the resolved ``--replay-languages`` (entry flag
+  or the trainer default parsed from acquire3 source; SEQ46-01) and the
+  deployed ``run_train.sh`` honouring ``UPB_REPLAY_MANIFEST`` (SEQ46-02).
+  Without a context nothing changes (the standalone tool remains the gate).
 
 Pure stdlib. ``preflight(entries, queue_entries=(), home="~")`` returns
 ``{"ok": bool, "errors": [...], "warnings": [...], "checked": n}``; the CLI
@@ -217,6 +225,61 @@ def _panel_manifest(entry, home):
     return None
 
 
+_EXPOSURE_CONTRACT = None
+
+
+def _load_exposure_contract():
+    """Load experiments/r9/exposure_contract.py by path (sibling pattern)."""
+    global _EXPOSURE_CONTRACT
+    if _EXPOSURE_CONTRACT is None:
+        import importlib.util
+        here = Path(__file__).resolve()
+        cand = here.parent.parent / "r9" / "exposure_contract.py"
+        spec = importlib.util.spec_from_file_location("upb_exposure_contract", str(cand))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _EXPOSURE_CONTRACT = mod
+    return _EXPOSURE_CONTRACT
+
+
+def _exposure_preflight(entry, eid, home, exposure):
+    """Effective-exposure contract for one entry (additive; SEQ46-01/02).
+
+    Returns (errors, warnings) in this module's shape. Non-training entries
+    are skipped. Any loader/resolution failure is an error (fail-closed)
+    because the caller explicitly requested the context."""
+    try:
+        ec = _load_exposure_contract()
+    except Exception as ex:
+        return ([{"id": eid, "check": "exposure_contract",
+                  "detail": f"exposure_contract module unloadable: {type(ex).__name__}: {ex}"}], [])
+    if not ec.is_train_entry(entry):
+        return [], []
+    scripts = exposure.get("run_train_scripts") or ()
+    if exposure.get("run_train_script"):
+        scripts = (exposure["run_train_script"],) + tuple(scripts)
+    try:
+        rep = ec.check_pre_train(
+            entry, home=home, acquire3_path=exposure.get("acquire3"),
+            stage_dir=exposure.get("stage_dir"), replay_default=exposure.get("replay_default"),
+            run_train_scripts=tuple(scripts),
+            expected_run_train_sha256=exposure.get("expected_run_train_sha256"),
+            allow_excluded=tuple(exposure.get("allow_excluded") or ()))
+    except Exception as ex:
+        return ([{"id": eid, "check": "exposure_contract",
+                  "detail": f"exposure contract raised {type(ex).__name__}: {ex}"}], [])
+    errors = [{"id": eid, "check": "exposure_contract",
+               "detail": f"{c['check']}: {c['detail']}"}
+              for c in rep["checks"] if c["status"] == "FAIL"]
+    warnings = []
+    if rep["verdict"] == "PASS_WITH_EXCLUSIONS":
+        warnings.append({"id": eid, "check": "exposure_contract",
+                         "detail": f"declared replay-language exclusion(s) recorded: "
+                                   f"{rep.get('excluded_languages')} "
+                                   f"(sources: {rep.get('excluded_sources')})"})
+    return errors, warnings
+
+
 def _manifest_stats(path):
     names, rows = [], 0
     with open(path, encoding="utf-8") as f:
@@ -232,7 +295,7 @@ def _manifest_stats(path):
     return rows, names
 
 
-def preflight(entries, queue_entries=(), home="~"):
+def preflight(entries, queue_entries=(), home="~", exposure=None):
     errors, warnings = [], []
     entries = list(entries or [])
     queue = list(queue_entries or [])
@@ -315,6 +378,13 @@ def preflight(entries, queue_entries=(), home="~"):
                                "detail": f"output dir {outdir} also used by {out_paths[outdir]}"})
             out_paths[outdir] = eid
 
+        # Effective-exposure contract (only when a context was supplied;
+        # additive -- existing callers without one see no behaviour change).
+        if exposure is not None:
+            exp_errors, exp_warnings = _exposure_preflight(e, eid, home, exposure)
+            errors.extend(exp_errors)
+            warnings.extend(exp_warnings)
+
         # Panel cardinality + filename uniqueness (when derivable/resolvable)
         kind = _template(tok)
         if kind in ("run_generate", "run_gen"):
@@ -373,6 +443,7 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     entries_path = argv[0] if argv else None
     queue_path, home = None, "~"
+    exposure = None
     rest = argv[1:]
     i = 0
     while i < len(rest):
@@ -380,17 +451,36 @@ def main(argv=None):
             queue_path = rest[i + 1]; i += 2
         elif rest[i] == "--home" and i + 1 < len(rest):
             home = rest[i + 1]; i += 2
+        elif rest[i] in ("--acquire3", "--run-train-script", "--expected-run-train-sha256") \
+                and i + 1 < len(rest):
+            if exposure is None:
+                exposure = {}
+            if rest[i] == "--acquire3":
+                exposure["acquire3"] = rest[i + 1]
+            elif rest[i] == "--run-train-script":
+                exposure["run_train_script"] = rest[i + 1]
+            else:
+                exp_map = exposure.setdefault("expected_run_train_sha256", {})
+                val = rest[i + 1]
+                if "=" in val:
+                    k, v = val.split("=", 1)
+                    exp_map[k] = v.lower()
+                else:
+                    exp_map["*"] = val.lower()
+            i += 2
         else:
             print(f"entry_preflight: bad argument {rest[i]!r}", file=sys.stderr)
             return 2
     if entries_path is None:
-        print("usage: entry_preflight.py ENTRIES.json [--queue QUEUE.json] [--home DIR]", file=sys.stderr)
+        print("usage: entry_preflight.py ENTRIES.json [--queue QUEUE.json] [--home DIR] "
+              "[--acquire3 ACQUIRE3.py] [--run-train-script run_train.sh] "
+              "[--expected-run-train-sha256 HEX|PATH=HEX]", file=sys.stderr)
         return 2
     entries = json.load(open(entries_path, encoding="utf-8"))
     queue = json.load(open(queue_path, encoding="utf-8")) if queue_path else []
     if isinstance(queue, dict):
         queue = queue.get("entries", [])
-    report = preflight(entries, queue, home=home)
+    report = preflight(entries, queue, home=home, exposure=exposure)
     print(json.dumps(report, indent=1, ensure_ascii=False))
     return 0 if report["ok"] else 1
 
