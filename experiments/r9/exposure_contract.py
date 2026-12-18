@@ -63,7 +63,23 @@ PRE-TRAIN (``--entry ENTRIES.json``; a single entry dict, a list, or
   ``exposure_contract.allow_excluded_languages: [...]`` or env
   ``UPB_EXPOSURE_ALLOW_EXCLUDED=a,b``; ``--allow-excluded`` on this CLI
   also counts and is recorded). Declared-and-absent -> verdict
-  PASS_WITH_EXCLUSIONS (exit 0) with the exclusion recorded.
+  PASS_WITH_EXCLUSIONS (exit 0) with the exclusion recorded. Entry flags
+  are resolved with argparse abbreviation semantics against acquire3's
+  option strings (parsed from source, unioned with a canonical fallback
+  list): an unambiguous abbreviation such as ``--replay-lang en`` resolves
+  to ``--replay-languages`` exactly as the trainer would, and an ambiguous
+  abbreviation FAILs (``flag_abbreviation_ambiguous``).
+- ``replay_effective_rows_positive`` -- covered replay rows (manifest
+  languages intersect resolved replay languages) must be > 0: an empty
+  manifest, or one whose every language is excluded/undeclared, FAILs
+  pre-train unless ``--allow-zero-replay`` is explicitly given (WARN,
+  recorded).
+- ``replay_cap_preserves_coverage`` -- when the entry passes
+  ``--max-replay-rows`` (> 0; 0/absent is uncapped in the trainer), the
+  trainer's cap is simulated exactly (``sha256(filename)`` order,
+  ``upbn/acquire3.py``; stratified per-language quota otherwise): a cap
+  that drops a covered language, or zeroes the pool (stratified quota 0),
+  FAILs pre-train instead of wasting the run.
 - ``donor_manifest_exists`` / ``donor_language_match`` -- resolved donor
   manifest exists, and every row's language equals the resolved donor
   language (env ``UPB_DONOR_LANGUAGE``, else entry ``--donor-language``,
@@ -71,12 +87,17 @@ PRE-TRAIN (``--entry ENTRIES.json``; a single entry dict, a list, or
   donor manifest FAILs: the trainer silently drops the other languages.
 - ``run_train_env_honouring`` / ``run_train_hash`` -- for launcher
   entries: the deployed ``run_train.sh`` (``--run-train-script``,
-  repeatable; default this repo's) must assign its replay manifest from
-  ``UPB_REPLAY_MANIFEST`` (pattern check; a hard-coded
-  ``REPLAY=...r9pool7s...`` assignment without the env var FAILs -- the
-  SEQ46-02 shape), and its sha256 must equal the expected hash when one
-  is supplied (``--expected-run-train-sha256 HEX`` or ``PATH=HEX``,
-  repeatable, or ``--run-train-sha256-map MAP.json``).
+  repeatable; default this repo's) is parsed for anchored ``REPLAY=``
+  assignments (comments and ``echo`` lines do not count; bash
+  last-assignment-wins, so the *effective* last assignment must honour
+  ``UPB_REPLAY_MANIFEST`` -- an honour line overridden later, or a
+  hard-coded literal assignment, FAILs, the SEQ46-02 shape). Its sha256
+  must equal a pinned expected hash (gate mode is REQUIRED:
+  ``--expected-run-train-sha256 HEX`` or ``PATH=HEX``, repeatable, or
+  ``--run-train-sha256-map MAP.json``; no matching entry -- including a
+  supplied map whose key spelling misses -- FAILs, listing the received
+  keys). The only opt-out is the explicit recorded
+  ``--allow-unpinned-run-train`` (WARN).
 
 POST-TRAIN (``--run-dir DIR`` where DIR is an arm dir, its ``train/``
 subdir, or a ``config.json`` path):
@@ -98,6 +119,11 @@ subdir, or a ``config.json`` path):
   ``replay_manifest_sha_recorded`` -- config records the parent, donor
   manifest and replay manifest sha256; when the manifest file is
   readable its recomputed sha must match the recorded one.
+- ``replay_manifest_rows_wellformed`` /
+  ``replay_rows_by_language_positive`` -- the recorded replay manifest
+  holds no ``<missing>``-language rows and every sampled-language count
+  is > 0. ``donor_language_match`` also FAILs a mixed-language donor
+  manifest (exclusivity, not mere presence of the donor language).
 - ``during_telemetry_languages`` (ADVISORY) -- ``train_telemetry.jsonl``
   records only sampler pass counts. Stratified runs carry
   ``replay:<lang>`` keys, which this check verifies against the expected
@@ -116,11 +142,18 @@ subset of ``replay_rows_by_language`` keys. CSV columns:
 manifest_sha256_actual,manifest_languages,config_replay_languages,
 replay_rows_by_language,replay_rows,donor_rows,donor_seconds,
 missing_languages,extra_languages,status`` with status one of
-``SEQ46_01_SIGNATURE``, ``UNEXPECTED_LANGUAGES``, ``OK``,
-``UNRESOLVABLE_MANIFEST``, ``UNREADABLE_CONFIG``, ``NO_REPLAY_FIELDS``.
-The scanner is a report, not a gate: it exits 0 when the scan completed
-(signatures are rows in the CSV, for the coordinator's retrospective
-audit). Sorted arm order; ``--arm-glob``/``--max-arms`` bound the sweep.
+``SEQ46_01_SIGNATURE``, ``SHA_MISMATCH`` (recorded != actual sha256 when
+both are present; outranks ``OK``), ``GARBAGE_ROWS`` (``<missing>`` rows
+or non-positive sampled counts), ``UNEXPECTED_LANGUAGES``, ``OK``,
+``UNRESOLVABLE_MANIFEST``, ``UNREADABLE_MANIFEST``,
+``UNREADABLE_CONFIG``, ``NO_REPLAY_FIELDS``. ``OK`` requires coverage,
+sha match (when both present) and positive counts. The scanner is a
+report by default: it exits 0 when the scan completed (signatures are
+rows in the CSV, for the coordinator's retrospective audit). With
+``--fail-on-signature`` it exits 1 when any row is
+``SEQ46_01_SIGNATURE`` (CI gate use). Per-arm manifest read failures are
+isolated to that arm's row. Sorted arm order;
+``--arm-glob``/``--max-arms`` bound the sweep.
 
 Verdicts (pre/post): ``PASS`` / ``PASS_WITH_EXCLUSIONS`` (exit 0), ``FAIL``
 (exit 1; any FAIL check, or any UNKNOWN in a non-advisory required check --
@@ -136,11 +169,35 @@ principle empty a language's pool slice; the post-train sampled check
 then FAILs and the operator declares the exclusion explicitly -- that is
 the fail-closed intent, not a silent pass. Paths recorded for a worker
 (``/home/<user>/...``) are remapped onto ``--home`` when the as-written
-path does not exist here.
+path does not exist here. Known limits (2026-12-18 review): entry token
+scanning is whole-command (shell ``;`` segments are not separated, so a
+flag after ``;`` in a synthetic entry would be attributed to the trainer
+invocation); only ``run_train.sh`` itself -- not the sourced
+``env.sh``/``guards.sh`` or ``experiments/nc1/run.sh`` forwarding layer --
+is inside the hash/honouring boundary; relative manifest paths resolve
+against the checker's cwd; for direct acquire3 entries the donor language
+is taken from the ``--donor-language`` flag only (the trainer's required
+flag), never from ``UPB_DONOR_LANGUAGE``; an empty
+``--replay-languages ""`` resolves to no languages here (safe-direction
+divergence: the trainer's ``filtered()`` treats an empty set as keep-all);
+post-train exclusions must be repeated via the post CLI
+``--allow-excluded`` (the entry declaration does not carry over); only the
+three recognised train shapes (``run.sh train``, ``run_train.sh``,
+``acquire3.py``) are gated -- ``run.sh smoke`` and indirect/variable-mediated
+invocations are SKIP/other and unchecked, so a mixed file can PASS with an
+unchecked smoke/indirect entry (smoke weights are discarded, but there is no
+early warning); launcher assignment parsing is file-order last-assignment-
+wins and does not evaluate bash conditionals.
 
 Usage (verified):
   python3 experiments/r9/exposure_contract.py --entry ENTRIES.json \
-      --acquire3 upbn/acquire3.py --run-train-script standalone/run_train.sh
+      --acquire3 upbn/acquire3.py --run-train-script standalone/run_train.sh \
+      --expected-run-train-sha256 84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6 \
+      [--stage "$UPB_STAGE"] [--allow-excluded de] [--allow-zero-replay] \
+      [--allow-unpinned-run-train]
+  # exit 0 = PASS / PASS_WITH_EXCLUSIONS, 1 = FAIL, 2 = unreadable input.
+  # The pinned launcher hash is REQUIRED in gate mode unless the explicit
+  # --allow-unpinned-run-train opt-out is given.
   python3 experiments/r9/exposure_contract.py --run-dir ~/upb-runtime/exp/nc1/ARM
   python3 experiments/r9/exposure_contract.py --scan-root ~/upb-runtime/exp/nc1 \
       --arm-glob 'SEQ*' --max-arms 16 --out /tmp/exposure_scan.csv
@@ -151,6 +208,7 @@ Pure stdlib. No trainer changes, no GPU, read-only on scanned roots.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import fnmatch
 import hashlib
@@ -183,14 +241,46 @@ LAUNCHER_SET_FLAGS = ("--replay-manifest", "--donor-manifest", "--donor-language
 
 _ENV_RE = re.compile(r"^([A-Z_][A-Z0-9_]*)=(.*)$")
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
-# REPLAY=${UPB_REPLAY_MANIFEST:-<default>}  (env honoured, default may be r9pool7s)
+# REPLAY=${UPB_REPLAY_MANIFEST:-<default>}  (env honoured, default may be r9pool7s).
+# Legacy mention pattern, retained only for reference; the gate parses anchored
+# assignments via _replay_assignments (comments/echoes do not count).
 _HONOUR_RE = re.compile(r"REPLAY\s*=.*(?:\$\{\s*UPB_REPLAY_MANIFEST|\$UPB_REPLAY_MANIFEST\b)")
-# REPLAY=...r9pool7s... on a line that does NOT reference the env var (SEQ46-02 shape)
-_HARDCODED_RE = re.compile(r"^\s*(?:export\s+)?REPLAY\s*=\s*\"?[^\s\"']*r9pool7s")
+_HONOUR_VALUE_RE = re.compile(r"\$\{\s*UPB_REPLAY_MANIFEST|\$UPB_REPLAY_MANIFEST\b")
+# Anchored REPLAY= assignment at line start (or after a ';' segment start),
+# optionally via export. Deliberately NOT a bare substring search: an
+# `echo REPLAY=...` line or a comment must never count as an assignment.
+_REPLAY_ASSIGN_RE = re.compile(r"(?:^|;)\s*(?:export\s+)?REPLAY\s*=\s*([^\n;]*)")
+# Trainer default, anchored to the add_argument call so a comment mentioning
+# --replay-languages cannot poison the parse (2026-12-18 review P23); the
+# [^)]* span also covers a multi-line call.
 _REPLAY_DEFAULT_RES = (
-    re.compile(r"""--replay-languages["']\s*,\s*default\s*=\s*"([^"]*)\""""),
-    re.compile(r"""--replay-languages["']\s*,\s*default\s*=\s*'([^']*)'"""),
-    re.compile(r"""--replay-languages[^)\n]*?default\s*=\s*"([^"]*)\""""),
+    re.compile(r"""add_argument\(\s*["']--replay-languages["'][^)]*?default\s*=\s*"([^"]*)\""""),
+    re.compile(r"""add_argument\(\s*["']--replay-languages["'][^)]*?default\s*=\s*'([^']*)'"""),
+)
+_ADD_ARGUMENT_OPTION_RE = re.compile(r"""add_argument\(\s*["'](--[a-z0-9][a-z0-9-]*)["']""")
+# Canonical acquire3 long options (current upbn/acquire3.py), used as a union
+# fallback so abbreviation resolution stays fail-closed even when the supplied
+# acquire3 source parse yields a minimal option set (e.g. a test fake).
+_FALLBACK_ACQUIRE3_OPTIONS = (
+    "--parent", "--parent-weights", "--model-dir", "--pocket-root",
+    "--donor-manifest", "--donor-dev-manifest", "--donor-language",
+    "--allow-existing-language", "--init-language-from", "--replay-manifest",
+    "--replay-dev-manifest", "--replay-languages", "--exclude-donor-segments",
+    "--atomic-add-donor-segments", "--max-donor-rows", "--max-replay-rows",
+    "--max-dev-rows", "--replay-stratified", "--out", "--scope",
+    "--selective-layers", "--selective-modules", "--freeze-modules",
+    "--steps", "--batch-size", "--donor-share", "--contrast-batch",
+    "--twin-pairs", "--twin-weight", "--twin-margin", "--twin-frame-frac",
+    "--twin-detach", "--twin-keep-weight",
+    "--retain-pairs", "--retain-weight", "--retain-frame-frac",
+    "--anchor-z-weight", "--anchor-eos-weight", "--anchor-vel-weight",
+    "--anchor-vel-null-prob", "--history-noise", "--flow-batch-multiplier",
+    "--text-dropout", "--voice-dropout", "--donor-voice-dropout",
+    "--lr-backbone", "--lr-encoder", "--lr-min-ratio", "--warmup",
+    "--weight-decay", "--clip", "--ema-decay", "--eos-weight", "--eval-every",
+    "--save-every", "--seed", "--eval-seed", "--max-seconds", "--prompt-seconds",
+    "--device", "--resume", "--stop-at", "--no-initial-save", "--recipe",
+    "--help",
 )
 
 
@@ -223,20 +313,216 @@ def _env_prefix(tokens):
     return env, rest
 
 
-def _arg_values(tokens, name):
-    """All values for --name / --name=value, in order (argparse: last wins)."""
+def acquire3_options(acquire3_path=None):
+    """Long-option universe for argparse abbreviation resolution: options parsed
+    from the acquire3 source (``add_argument("--...")``), unioned with the
+    canonical fallback list and ``--help``. The union keeps resolution
+    fail-closed for minimal sources (test fakes) where a prefix such as
+    ``--replay`` would otherwise look unambiguous."""
+    opts = set(_FALLBACK_ACQUIRE3_OPTIONS)
+    opts.add("--help")
+    try:
+        text = Path(acquire3_path).read_text(encoding="utf-8") if acquire3_path else ""
+    except Exception:
+        text = ""
+    for m in _ADD_ARGUMENT_OPTION_RE.finditer(text or ""):
+        opts.add(m.group(1))
+    return sorted(opts)
+
+
+def _resolve_long_flag(flag, options):
+    """Argparse prefix resolution for one ``--flag`` token (no ``=value``).
+
+    Returns ``(canonical_or_None, candidates)``: exact match wins; otherwise
+    the sorted options having ``flag`` as a proper prefix. ``canonical`` is
+    that sole candidate, or None when zero (unknown) or >1 (ambiguous)."""
+    if not options or flag in options:
+        return flag, [flag] if options else []
+    cands = sorted(o for o in options if o.startswith(flag))
+    return (cands[0] if len(cands) == 1 else None), cands
+
+
+def _arg_values(tokens, name, options=None):
+    """All values for --name / --name=value, in order (argparse: last wins).
+
+    With ``options`` supplied, tokens are resolved through argparse
+    abbreviation semantics first (``--replay-lang en`` counts as
+    ``--replay-languages``); ambiguous tokens resolve to nothing here and are
+    reported separately by ``_ambiguous_abbreviations``."""
     vals = []
     for i, t in enumerate(tokens):
-        if t == name and i + 1 < len(tokens):
+        if not isinstance(t, str) or not t.startswith("--"):
+            continue
+        flag, eq, inline = t.partition("=")
+        if options:
+            canon, _cands = _resolve_long_flag(flag, options)
+            if canon != name:
+                continue
+        elif flag != name:
+            continue
+        if eq:
+            vals.append(inline)
+        elif i + 1 < len(tokens):
             vals.append(tokens[i + 1])
-        elif t.startswith(name + "="):
-            vals.append(t.split("=", 1)[1])
     return vals
 
 
-def _arg_last(tokens, name):
-    vals = _arg_values(tokens, name)
+def _arg_last(tokens, name, options=None):
+    vals = _arg_values(tokens, name, options)
     return vals[-1] if vals else None
+
+
+def _flag_present(tokens, name, options=None):
+    """True when a token resolves to ``name`` (store_true style flags)."""
+    for t in tokens:
+        if not isinstance(t, str) or not t.startswith("--"):
+            continue
+        flag = t.partition("=")[0]
+        if options:
+            canon, _ = _resolve_long_flag(flag, options)
+            if canon == name:
+                return True
+        elif flag == name:
+            return True
+    return False
+
+
+def _flag_form(tokens, name, options=None):
+    """The literal flag token (before ``=``) of the LAST occurrence resolving
+    to ``name`` -- e.g. ``--replay-lang`` for an abbreviated spelling."""
+    found = None
+    for t in tokens:
+        if not isinstance(t, str) or not t.startswith("--"):
+            continue
+        flag = t.partition("=")[0]
+        if options:
+            canon, _ = _resolve_long_flag(flag, options)
+            if canon == name:
+                found = flag
+        elif flag == name:
+            found = flag
+    return found
+
+
+def _ambiguous_abbreviations(tokens, options):
+    """Long tokens that are ambiguous prefixes of >= 2 known options."""
+    out = []
+    if not options:
+        return out
+    seen = set()
+    for t in tokens:
+        if not isinstance(t, str) or not t.startswith("--") or len(t) <= 2:
+            continue
+        flag = t.partition("=")[0]
+        if flag in options or flag in seen:
+            continue
+        _canon, cands = _resolve_long_flag(flag, options)
+        if len(cands) > 1:
+            seen.add(flag)
+            out.append({"token": flag, "candidates": cands})
+    return out
+
+
+def _resolved_abbreviations(tokens, options):
+    """Long tokens resolved to a canonical option via a proper prefix."""
+    out = []
+    if not options:
+        return out
+    seen = set()
+    for t in tokens:
+        if not isinstance(t, str) or not t.startswith("--") or len(t) <= 2:
+            continue
+        flag = t.partition("=")[0]
+        if flag in options or flag in seen:
+            continue
+        canon, cands = _resolve_long_flag(flag, options)
+        if canon is not None and len(cands) == 1:
+            seen.add(flag)
+            out.append({"token": flag, "resolved": canon})
+    return out
+
+
+def _strip_bash_comment(rhs):
+    """Drop a trailing ``#`` comment that bash would treat as a comment
+    (unquoted ``#`` at start or preceded by whitespace)."""
+    in_single = in_double = False
+    i = 0
+    while i < len(rhs):
+        ch = rhs[i]
+        if ch == "\\" and not in_single and i + 1 < len(rhs):
+            i += 2
+            continue
+        if ch == "'" and not in_double:
+            in_single = not in_single
+        elif ch == '"' and not in_single:
+            in_double = not in_double
+        elif ch == "#" and not in_single and not in_double and (
+                i == 0 or rhs[i - 1] in " \t"):
+            return rhs[:i].rstrip()
+        i += 1
+    return rhs
+
+
+def _replay_assignments(text):
+    """Parse anchored ``REPLAY=`` assignments in script order.
+
+    Comment-only lines are skipped, ``echo`` lines never match (the regex is
+    anchored at line/segment start), and a trailing comment on the assignment
+    line itself is stripped before testing for an env reference -- so a
+    mention in a comment or echo cannot masquerade as honouring the env.
+    Returns [{line, rhs, honours_env}]."""
+    out = []
+    for lineno, ln in enumerate((text or "").splitlines(), start=1):
+        if ln.lstrip().startswith("#"):
+            continue
+        for m in _REPLAY_ASSIGN_RE.finditer(ln):
+            rhs = _strip_bash_comment(m.group(1).strip())
+            out.append({"line": lineno, "rhs": rhs[:200],
+                        "honours_env": bool(_HONOUR_VALUE_RE.search(rhs))})
+    return out
+
+
+def _manifest_cap_simulation(path, covered_languages, max_replay_rows, stratified):
+    """Exact trainer cap simulation over the filtered replay pool.
+
+    Mirrors ``upbn/acquire3.py``: rows ordered by ``sha256(filename)``;
+    stratified keeps a per-language quota of
+    ``max_replay_rows // n_distinct_pool_languages``, otherwise the first
+    ``max_replay_rows`` rows. Read-only; only (language) of covered rows is
+    retained, as counts summary -- per-row data never leaves this helper."""
+    covered = set(covered_languages)
+    keyed = []
+    with open(path, "rb") as f:
+        for raw in f:
+            line = raw.decode("utf-8", "replace").strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except Exception:
+                continue
+            if not isinstance(row, dict):
+                continue
+            lang = str(row.get("language")) if row.get("language") is not None else None
+            if lang is None or lang not in covered:
+                continue
+            key = hashlib.sha256(str(row.get("filename", "")).encode()).hexdigest()
+            keyed.append((key, lang))
+    keyed.sort(key=lambda kv: kv[0])
+    quota = None
+    if stratified:
+        distinct = len({lang for _k, lang in keyed})
+        quota = int(max_replay_rows) // max(distinct, 1)
+        seen, kept = {}, []
+        for _k, lang in keyed:
+            if seen.get(lang, 0) < quota:
+                seen[lang] = seen.get(lang, 0) + 1
+                kept.append(lang)
+    else:
+        kept = [lang for _k, lang in keyed[:int(max_replay_rows)]]
+    return {"pool_rows": len(keyed), "capped_rows": len(kept),
+            "capped_languages": sorted(set(kept)),
+            "stratified_quota": quota}
 
 
 def parse_lang_list(value):
@@ -251,8 +537,34 @@ def parse_lang_list(value):
 
 
 def parse_trainer_replay_default(acquire3_path):
-    """Parse the --replay-languages default out of acquire3 source. Raises ValueError."""
+    """Parse the --replay-languages default out of acquire3 source. Raises ValueError.
+
+    AST-based (2026-12-18 review P23): a comment mentioning
+    ``add_argument("--replay-languages", default=...)`` cannot poison the
+    parse, and a multi-line call parses as well as a single-line one. The
+    anchored regexes are only a fallback when the source does not parse as
+    Python at all."""
     text = Path(acquire3_path).read_text(encoding="utf-8")
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        tree = None
+    if tree is not None:
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "add_argument"
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value == "--replay-languages"):
+                continue
+            for kw in node.keywords:
+                if (kw.arg == "default" and isinstance(kw.value, ast.Constant)
+                        and isinstance(kw.value.value, str)):
+                    return {"value": kw.value.value,
+                            "languages": parse_lang_list(kw.value.value),
+                            "source": str(acquire3_path)}
+        raise ValueError(f"no --replay-languages default found in {acquire3_path}")
     for rx in _REPLAY_DEFAULT_RES:
         m = rx.search(text)
         if m:
@@ -384,20 +696,39 @@ def _overall(checks, excluded_effective=()):
     return "PASS"
 
 
-def _expected_sha_for(script, expected):
-    """expected: str hex | dict path->hex (keys: exact path, basename, '*')."""
+def _expected_sha_match(script, expected):
+    """Resolve the expected sha for ``script``.
+
+    Returns ``(want_or_None, received_keys, matched_key_or_None)`` where
+    expected is a bare hex str (key ``'*'``) or a dict path->hex whose keys
+    are tried as exact script path, basename, then ``'*'``."""
     if not expected:
-        return None
+        return None, [], None
     if isinstance(expected, str):
-        return expected.lower()
+        return expected.lower(), ["*"], "*"
+    received = sorted(str(k) for k in expected.keys())
     for key in (str(script), Path(script).name, "*"):
         if key in expected:
-            return str(expected[key]).lower()
-    return None
+            return str(expected[key]).lower(), received, key
+    return None, received, None
 
 
-def check_run_train_script(script, expected=None):
-    """Env-honouring + hash checks for one deployed run_train.sh. Returns check list."""
+def _expected_sha_for(script, expected):
+    """expected: str hex | dict path->hex (keys: exact path, basename, '*')."""
+    want, _received, _matched = _expected_sha_match(script, expected)
+    return want
+
+
+def check_run_train_script(script, expected=None, *, allow_unpinned=False):
+    """Env-honouring + hash checks for one deployed run_train.sh. Returns check list.
+
+    Gate mode (default): an expected sha256 is REQUIRED -- missing entirely,
+    or a supplied map whose key spelling matches neither the script path as
+    passed, its basename, nor ``'*'``, FAILs (the miss case lists the
+    received keys). ``allow_unpinned=True`` is the explicit recorded opt-out
+    (missing hash downgrades to WARN; a *mismatching* pinned hash still
+    FAILs). Env honouring is judged on the effective (last, anchored,
+    non-comment) ``REPLAY=`` assignment only."""
     checks = []
     p = Path(script)
     if not p.is_file():
@@ -407,49 +738,77 @@ def check_run_train_script(script, expected=None):
                              f"launcher script not readable: {script}"))
         return checks
     text = p.read_text(encoding="utf-8", errors="replace")
-    lines = text.splitlines()
-    honour_lines = [ln.strip() for ln in lines if _HONOUR_RE.search(ln)]
-    hardcoded = [ln.strip() for ln in lines
-                 if _HARDCODED_RE.search(ln) and "UPB_REPLAY_MANIFEST" not in ln]
+    assignments = _replay_assignments(text)
     actual = sha256_file(p)
-    if honour_lines:
-        checks.append(_check("run_train_env_honouring", "PASS",
-                             "replay manifest assignment honours UPB_REPLAY_MANIFEST",
-                             {"script": str(script), "honouring_line": honour_lines[0][:200]}))
-    elif hardcoded:
+    if not assignments:
         checks.append(_check("run_train_env_honouring", "FAIL",
-                             "hard-coded replay manifest assignment ignores "
-                             f"UPB_REPLAY_MANIFEST (SEQ46-02 shape): {hardcoded[0][:200]}",
-                             {"script": str(script), "hardcoded_line": hardcoded[0][:200]}))
+                             "no anchored REPLAY assignment found (fail-closed; "
+                             "comments/echoes do not count; other assignment "
+                             "forms need review)",
+                             {"script": str(script), "assignments": []}))
     else:
-        checks.append(_check("run_train_env_honouring", "FAIL",
-                             "no REPLAY assignment honouring UPB_REPLAY_MANIFEST found "
-                             "(fail-closed; other assignment forms need review)",
-                             {"script": str(script)}))
-    want = _expected_sha_for(script, expected)
-    if want is None:
-        checks.append(_check("run_train_hash", "WARN",
-                             "no expected sha256 supplied; recorded actual only",
-                             {"script": str(script), "sha256": actual}))
+        effective = assignments[-1]
+        data = {"script": str(script), "assignments": assignments,
+                "effective_assignment": effective}
+        if effective["honours_env"]:
+            checks.append(_check("run_train_env_honouring", "PASS",
+                                 "effective (last) REPLAY assignment honours "
+                                 "UPB_REPLAY_MANIFEST", data))
+        else:
+            overridden = any(a["honours_env"] for a in assignments[:-1])
+            detail = ("effective (last) REPLAY assignment does not honour "
+                      "UPB_REPLAY_MANIFEST (SEQ46-02 shape): "
+                      f"REPLAY={effective['rhs']}")
+            if overridden:
+                detail += ("; an earlier honouring assignment is overridden "
+                           "by this later hard assignment (bash "
+                           "last-assignment-wins)")
+            checks.append(_check("run_train_env_honouring", "FAIL", detail, data))
+    want, received_keys, matched_key = _expected_sha_match(script, expected)
+    hash_data = {"script": str(script), "sha256": actual,
+                 "received_expected_keys": received_keys,
+                 "matched_expected_key": matched_key}
+    if not expected:
+        if allow_unpinned:
+            checks.append(_check("run_train_hash", "WARN",
+                                 "no expected sha256 supplied; accepted only via "
+                                 "explicit --allow-unpinned-run-train opt-out",
+                                 hash_data))
+        else:
+            checks.append(_check("run_train_hash", "FAIL",
+                                 "no expected sha256 supplied; a pinned launcher "
+                                 "hash is REQUIRED in gate mode (pass "
+                                 "--expected-run-train-sha256/--run-train-sha256-map, "
+                                 "or the explicit --allow-unpinned-run-train opt-out)",
+                                 hash_data))
+    elif want is None:
+        checks.append(_check("run_train_hash", "FAIL",
+                             f"expected-hash map has no entry matching launcher "
+                             f"script {script!r} (tried exact path, basename, '*'); "
+                             f"received keys: {received_keys}",
+                             hash_data))
     elif not _HEX64_RE.match(want or ""):
+        hash_data["expected"] = want
         checks.append(_check("run_train_hash", "FAIL",
                              f"expected sha256 is not 64 hex chars: {want!r}",
-                             {"script": str(script), "sha256": actual, "expected": want}))
+                             hash_data))
     elif actual == want:
+        hash_data["expected"] = want
         checks.append(_check("run_train_hash", "PASS",
-                             "launcher sha256 matches expected",
-                             {"script": str(script), "sha256": actual, "expected": want}))
+                             "launcher sha256 matches expected", hash_data))
     else:
+        hash_data["expected"] = want
         checks.append(_check("run_train_hash", "FAIL",
                              f"launcher sha256 {actual[:12]}... != expected {want[:12]}... "
                              "(asymmetric deployment, SEQ46-02 class)",
-                             {"script": str(script), "sha256": actual, "expected": want}))
+                             hash_data))
     return checks
 
 
 def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
                     replay_default=None, run_train_scripts=(), expected_run_train_sha256=None,
-                    allow_excluded=()):
+                    allow_excluded=(), allow_zero_replay=False,
+                    allow_unpinned_run_train=False):
     kind, env, tok = entry_kind(entry)
     checks = []
     ctx = {"entry_id": entry.get("id") if isinstance(entry, dict) else None, "launcher": kind}
@@ -464,16 +823,19 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
     declared = declared_exclusions(entry, env, allow_excluded)
 
     # --- trainer default (parsed, never hard-coded) ---
-    entry_langs_raw = _arg_last(tok, "--replay-languages")
-    default_info, default_error = None, None
     acq = Path(acquire3_path) if acquire3_path else DEFAULT_ACQUIRE3
+    options = acquire3_options(acq)
+    entry_langs_raw = _arg_last(tok, "--replay-languages", options)
+    default_info, default_error = None, None
     try:
         default_info = parse_trainer_replay_default(acq)
     except Exception as exc:  # unreadable/unparseable source
         default_error = f"{type(exc).__name__}: {exc}"
     if entry_langs_raw is not None:
         resolved_langs = parse_lang_list(entry_langs_raw)
-        lang_source = "entry --replay-languages"
+        _form = _flag_form(tok, "--replay-languages", options)
+        lang_source = ("entry --replay-languages" if _form == "--replay-languages"
+                       else f"entry --replay-languages (via abbreviation {_form})")
         if default_info:
             checks.append(_check("trainer_default_resolved", "PASS",
                                  "entry overrides --replay-languages; trainer default parsed for the record",
@@ -496,11 +858,20 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
                              {"acquire3": str(acq)}))
     ctx.update({"replay_languages_resolved": resolved_langs, "replay_languages_source": lang_source,
                 "trainer_default": default_info["value"] if default_info else None})
+    # --- argparse abbreviation resolution (2026-12-18 review finding 3) ---
+    ctx["flag_abbreviations_resolved"] = _resolved_abbreviations(tok, options)
+    ambiguous = _ambiguous_abbreviations(tok, options)
+    if ambiguous:
+        checks.append(_check("flag_abbreviation_ambiguous", "FAIL",
+                             "entry flag token(s) are ambiguous abbreviations of "
+                             "multiple trainer options (argparse would refuse "
+                             f"them): {ambiguous}",
+                             {"ambiguous": ambiguous}))
 
     is_launcher = kind.startswith("launcher")
     # --- launcher-set flags must not be overridden by the entry ---
     if is_launcher:
-        overridden = [f for f in LAUNCHER_SET_FLAGS if _arg_values(tok, f)]
+        overridden = [f for f in LAUNCHER_SET_FLAGS if _arg_values(tok, f, options)]
         if overridden:
             checks.append(_check("launcher_arg_override", "FAIL",
                                  f"entry passes launcher-set flag(s) {overridden}; "
@@ -519,10 +890,11 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
                 replay_raw = str(Path(stage_dir) / "data" / "r9pool7s" / "train.jsonl")
                 replay_source = "--stage launcher default ($UPB_STAGE/data/r9pool7s/train.jsonl)"
     else:
-        replay_raw = _arg_last(tok, "--replay-manifest")
+        replay_raw = _arg_last(tok, "--replay-manifest", options)
         replay_source = "entry --replay-manifest"
     ctx["replay_manifest_source"] = replay_source if replay_raw else "unresolved"
     manifest_counts = None
+    replay_resolved_path = None
     if replay_raw is None:
         checks.append(_check("replay_manifest_exists", "UNKNOWN",
                              "no UPB_REPLAY_MANIFEST in entry and no --stage/--replay-default "
@@ -535,6 +907,7 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
             checks.append(_check("replay_manifest_exists", "FAIL",
                                  f"replay manifest not found: {replay_raw} (resolved: {rpath})"))
         else:
+            replay_resolved_path = rpath
             manifest_counts = manifest_language_counts(rpath)
             ctx["replay_manifest_sha256"] = manifest_counts["sha256"]
             ctx["replay_manifest_counts"] = manifest_counts
@@ -581,19 +954,122 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
             checks.append(_check("replay_languages_covers_manifest", "PASS",
                                  "resolved replay_languages cover every manifest language", data))
 
+    # --- effective-zero replay + cap simulation (2026-12-18 review) ---
+    max_replay_raw = _arg_last(tok, "--max-replay-rows", options)
+    replay_stratified = _flag_present(tok, "--replay-stratified", options)
+    ctx.update({"max_replay_rows": max_replay_raw, "replay_stratified": replay_stratified,
+                "allow_zero_replay": bool(allow_zero_replay)})
+    if manifest_counts is None:
+        checks.append(_check("replay_effective_rows_positive", "UNKNOWN",
+                             "covered replay rows unknown (see replay_manifest_exists)"))
+        checks.append(_check("replay_cap_preserves_coverage", "UNKNOWN",
+                             "--max-replay-rows effect unknown (see replay_manifest_exists)"))
+    else:
+        _covered_langs = sorted((set(manifest_counts["rows_by_language"])
+                                 & set(resolved_langs)) - {"<missing>"})
+        _covered_rows = sum(manifest_counts["rows_by_language"].get(lg, 0)
+                            for lg in _covered_langs)
+        _ez_data = {"covered_replay_rows": _covered_rows,
+                    "covered_languages": _covered_langs,
+                    "manifest_languages": sorted(
+                        set(manifest_counts["rows_by_language"]) - {"<missing>"}),
+                    "resolved_replay_languages": sorted(set(resolved_langs)),
+                    "excluded_languages": excluded_effective,
+                    "allow_zero_replay": bool(allow_zero_replay)}
+        if _covered_rows > 0:
+            checks.append(_check("replay_effective_rows_positive", "PASS",
+                                 f"effective (covered) replay rows = {_covered_rows} > 0",
+                                 _ez_data))
+        elif allow_zero_replay:
+            checks.append(_check("replay_effective_rows_positive", "WARN",
+                                 "effective (covered) replay rows = 0 accepted only "
+                                 "because --allow-zero-replay was explicitly given",
+                                 _ez_data))
+        else:
+            checks.append(_check("replay_effective_rows_positive", "FAIL",
+                                 "effective (covered) replay rows = 0 (empty manifest "
+                                 "or every manifest language excluded); nothing would "
+                                 "be replayed -- pass --allow-zero-replay explicitly "
+                                 "for a declared replay-only/zero intent",
+                                 _ez_data))
+        # --- cap: does --max-replay-rows change effective coverage? ---
+        if max_replay_raw is None:
+            checks.append(_check("replay_cap_preserves_coverage", "PASS",
+                                 "no --max-replay-rows cap in entry (trainer uncapped)",
+                                 {"max_replay_rows": 0, "replay_stratified": replay_stratified,
+                                  "covered_pool_rows": _covered_rows}))
+        else:
+            try:
+                max_replay_rows = int(str(max_replay_raw).strip())
+            except (TypeError, ValueError):
+                checks.append(_check("replay_cap_preserves_coverage", "FAIL",
+                                     f"--max-replay-rows value {max_replay_raw!r} is not an "
+                                     "integer (trainer argparse type=int would refuse it)",
+                                     {"max_replay_rows_raw": max_replay_raw}))
+                max_replay_rows = None
+            if max_replay_rows is not None and max_replay_rows == 0:
+                checks.append(_check("replay_cap_preserves_coverage", "PASS",
+                                     "--max-replay-rows 0 means uncapped in the trainer",
+                                     {"max_replay_rows": 0,
+                                      "replay_stratified": replay_stratified,
+                                      "covered_pool_rows": _covered_rows}))
+            elif max_replay_rows is not None and max_replay_rows < 0:
+                checks.append(_check("replay_cap_preserves_coverage", "FAIL",
+                                     f"--max-replay-rows {max_replay_rows} is negative",
+                                     {"max_replay_rows": max_replay_rows}))
+            elif max_replay_rows is not None:
+                sim = _manifest_cap_simulation(replay_resolved_path, _covered_langs,
+                                               max_replay_rows, replay_stratified)
+                dropped = sorted(set(_covered_langs) - set(sim["capped_languages"]))
+                cap_data = {"max_replay_rows": max_replay_rows,
+                            "replay_stratified": replay_stratified,
+                            "stratified_quota": sim["stratified_quota"],
+                            "covered_pool_rows": sim["pool_rows"],
+                            "capped_rows": sim["capped_rows"],
+                            "capped_languages": sim["capped_languages"],
+                            "dropped_languages": dropped,
+                            "covered_languages": _covered_langs}
+                if dropped:
+                    _strat_note = (f", stratified quota {sim['stratified_quota']}"
+                                   if replay_stratified else "")
+                    checks.append(_check("replay_cap_preserves_coverage", "FAIL",
+                                         f"--max-replay-rows {max_replay_rows} cap simulation "
+                                         f"(sha256(filename) order{_strat_note}) "
+                                         f"drops covered language(s) {dropped}; those rows would "
+                                         "never be trained on (post-train coverage would FAIL "
+                                         "after GPU spend)", cap_data))
+                else:
+                    checks.append(_check("replay_cap_preserves_coverage", "PASS",
+                                         f"--max-replay-rows {max_replay_rows} cap preserves "
+                                         "every covered language", cap_data))
+
     # --- donor manifest + language ---
-    donor_raw = env.get("UPB_DONOR_MANIFEST") if is_launcher else _arg_last(tok, "--donor-manifest")
+    donor_raw = env.get("UPB_DONOR_MANIFEST") if is_launcher else _arg_last(tok, "--donor-manifest", options)
     donor_source = "env UPB_DONOR_MANIFEST" if is_launcher else "entry --donor-manifest"
     donor_is_default = False
     if donor_raw is None and is_launcher and stage_dir:
         donor_raw = str(Path(stage_dir) / "run" / "kab1b" / "kab_train.jsonl")
         donor_source = "--stage launcher default donor"
         donor_is_default = True
-    donor_lang = _arg_last(tok, "--donor-language") or env.get("UPB_DONOR_LANGUAGE") \
-        or ("kab" if donor_is_default else None)
-    donor_lang_source = ("entry --donor-language" if _arg_last(tok, "--donor-language")
-                         else "env UPB_DONOR_LANGUAGE" if env.get("UPB_DONOR_LANGUAGE")
-                         else "launcher default kab" if donor_is_default else "unresolved")
+    donor_lang_flag = _arg_last(tok, "--donor-language", options)
+    if is_launcher:
+        donor_lang = donor_lang_flag or env.get("UPB_DONOR_LANGUAGE") \
+            or ("kab" if donor_is_default else None)
+        donor_lang_source = ("entry --donor-language" if donor_lang_flag
+                             else "env UPB_DONOR_LANGUAGE" if env.get("UPB_DONOR_LANGUAGE")
+                             else "launcher default kab" if donor_is_default else "unresolved")
+    else:
+        # Direct acquire3: the trainer takes donor language ONLY from its
+        # required --donor-language flag; UPB_DONOR_LANGUAGE is a launcher
+        # env and is ignored there (review probe P19).
+        donor_lang = donor_lang_flag or ("kab" if donor_is_default else None)
+        donor_lang_source = ("entry --donor-language" if donor_lang_flag
+                             else "launcher default kab" if donor_is_default
+                             else "unresolved (UPB_DONOR_LANGUAGE env ignored for "
+                                  "direct entries; --donor-language flag required)")
+        if donor_lang_flag and _flag_form(tok, "--donor-language", options) != "--donor-language":
+            donor_lang_source = (f"entry --donor-language (via abbreviation "
+                                 f"{_flag_form(tok, '--donor-language', options)})")
     ctx.update({"donor_manifest_as_written": donor_raw, "donor_manifest_source": donor_source,
                 "donor_language": donor_lang, "donor_language_source": donor_lang_source})
     donor_counts = None
@@ -623,8 +1099,7 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
                              "donor languages unknown (see donor_manifest_exists)"))
     elif donor_lang is None:
         checks.append(_check("donor_language_match", "UNKNOWN",
-                             "donor language unresolved (no --donor-language, no "
-                             "UPB_DONOR_LANGUAGE, not the launcher default donor)"))
+                             f"donor language unresolved ({donor_lang_source})"))
     else:
         donor_langs = {k: v for k, v in donor_counts["rows_by_language"].items() if k != "<missing>"}
         bad = {k: v for k, v in donor_langs.items() if k != donor_lang}
@@ -648,7 +1123,9 @@ def check_pre_train(entry, *, home="~", acquire3_path=None, stage_dir=None,
         scripts = [str(s) for s in run_train_scripts] or [str(DEFAULT_RUN_TRAIN)]
         ctx["run_train_scripts"] = scripts
         for s in scripts:
-            checks.extend(check_run_train_script(s, expected_run_train_sha256))
+            checks.extend(check_run_train_script(
+                s, expected_run_train_sha256,
+                allow_unpinned=allow_unpinned_run_train))
 
     verdict = _overall(checks, excluded_effective)
     return {"mode": "pre-train", "verdict": verdict, "ok": verdict != "FAIL",
@@ -823,6 +1300,18 @@ def check_post_train(run_dir, *, home="~", replay_manifest=None, allow_excluded=
             ctx["replay_manifest_sha256_actual"] = manifest_counts["sha256"]
     manifest_langs = (set(manifest_counts["rows_by_language"]) - {"<missing>"}
                       if manifest_counts else set())
+    if manifest_counts is not None:
+        if manifest_counts["n_missing_language"]:
+            checks.append(_check("replay_manifest_rows_wellformed", "FAIL",
+                                 f"{manifest_counts['n_missing_language']} replay row(s) "
+                                 "without a language field in the recorded manifest; the "
+                                 "trainer filter would silently drop them",
+                                 {"n_missing_language": manifest_counts["n_missing_language"],
+                                  "n_rows": manifest_counts["n_rows"]}))
+        else:
+            checks.append(_check("replay_manifest_rows_wellformed", "PASS",
+                                 "every replay manifest row carries a language field",
+                                 {"n_rows": manifest_counts["n_rows"]}))
 
     if not isinstance(by_lang, dict) or not by_lang:
         checks.append(_check("replay_manifest_coverage", "FAIL",
@@ -908,6 +1397,21 @@ def check_post_train(run_dir, *, home="~", replay_manifest=None, allow_excluded=
     else:
         checks.append(_check("replay_rows_by_language_sum", "UNKNOWN",
                              "replay_rows / replay_rows_by_language not both present"))
+    if isinstance(by_lang, dict) and by_lang:
+        bad_counts = {str(k): v for k, v in by_lang.items()
+                      if not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0}
+        if bad_counts:
+            checks.append(_check("replay_rows_by_language_positive", "FAIL",
+                                 f"replay_rows_by_language holds non-positive count(s) "
+                                 f"{bad_counts}; key presence alone is not exposure "
+                                 "(the trainer derives keys from languages present)",
+                                 {"non_positive_counts": bad_counts}))
+        else:
+            checks.append(_check("replay_rows_by_language_positive", "PASS",
+                                 "every replay_rows_by_language count is > 0"))
+    else:
+        checks.append(_check("replay_rows_by_language_positive", "UNKNOWN",
+                             "replay_rows_by_language unavailable"))
 
     def _positive(name, key, allow_zero, label):
         v = config.get(key)
@@ -977,12 +1481,25 @@ def check_post_train(run_dir, *, home="~", replay_manifest=None, allow_excluded=
         if dexists:
             dcounts = manifest_language_counts(dpath)
             n = dcounts["rows_by_language"].get(str(donor_lang), 0)
-            if n > 0:
-                checks.append(_check("donor_language_match", "PASS",
-                                     f"donor manifest holds {n} rows of donor_language {donor_lang!r}"))
-            else:
+            other = {k: v for k, v in dcounts["rows_by_language"].items()
+                     if k != str(donor_lang) and k != "<missing>"}
+            ddata = {"donor_language": str(donor_lang), "rows_by_language": dcounts["rows_by_language"],
+                     "n_missing_language": dcounts["n_missing_language"]}
+            if n == 0:
                 checks.append(_check("donor_language_match", "FAIL",
-                                     f"donor manifest holds zero rows of donor_language {donor_lang!r}"))
+                                     f"donor manifest holds zero rows of donor_language {donor_lang!r}",
+                                     ddata))
+            elif other or dcounts["n_missing_language"]:
+                checks.append(_check("donor_language_match", "FAIL",
+                                     f"donor manifest is mixed: {other} besides "
+                                     f"donor_language {donor_lang!r} "
+                                     f"({dcounts['n_missing_language']} <missing>-language rows); "
+                                     "the trainer silently drops those rows (exclusivity, "
+                                     "not mere presence)", ddata))
+            else:
+                checks.append(_check("donor_language_match", "PASS",
+                                     f"donor manifest holds {n} rows, every row is "
+                                     f"donor_language {donor_lang!r}", ddata))
         else:
             checks.append(_check("donor_language_match", "UNKNOWN",
                                  f"donor manifest not readable here: {donor_raw}"))
@@ -1063,7 +1580,12 @@ def scan_root(root, *, home="~", arm_glob=None, max_arms=None):
             row["status"] = "UNRESOLVABLE_MANIFEST"
             rows.append(row)
             continue
-        counts = manifest_language_counts(mpath)
+        try:
+            counts = manifest_language_counts(mpath)
+        except Exception:
+            row["status"] = "UNREADABLE_MANIFEST"
+            rows.append(row)
+            continue
         row["manifest_sha256_actual"] = counts["sha256"]
         manifest_langs = sorted(set(counts["rows_by_language"]) - {"<missing>"})
         row["manifest_languages"] = ";".join(manifest_langs)
@@ -1072,8 +1594,18 @@ def scan_root(root, *, home="~", arm_glob=None, max_arms=None):
         extra = sorted(by_keys - set(manifest_langs))
         row["missing_languages"] = ";".join(missing)
         row["extra_languages"] = ";".join(extra)
+        sha_mismatch = bool(recorded_sha and counts["sha256"] != str(recorded_sha))
+        garbage = (
+            counts["n_missing_language"] > 0
+            or "<missing>" in by_keys
+            or any(not isinstance(v, (int, float)) or isinstance(v, bool) or v <= 0
+                   for v in by_lang.values()))
         if missing:
             row["status"] = "SEQ46_01_SIGNATURE"
+        elif sha_mismatch:
+            row["status"] = "SHA_MISMATCH"
+        elif garbage:
+            row["status"] = "GARBAGE_ROWS"
         elif extra:
             row["status"] = "UNEXPECTED_LANGUAGES"
         else:
@@ -1141,10 +1673,19 @@ def build_parser():
     p.add_argument("--expected-run-train-sha256", action="append", default=[],
                    help="expected launcher sha256: HEX64 or PATH=HEX64 (repeatable)")
     p.add_argument("--run-train-sha256-map", default=None, help="JSON {path: sha256} expected-hash map")
+    p.add_argument("--allow-unpinned-run-train", action="store_true",
+                   help="pre-train: explicit recorded opt-out from the REQUIRED pinned "
+                        "launcher hash (missing hash downgrades to WARN; a mismatching "
+                        "pinned hash still FAILs)")
     p.add_argument("--allow-excluded", action="append", default=[],
                    help="declared excluded replay language(s), comma-separated (repeatable)")
     p.add_argument("--allow-zero-donor", action="store_true", help="post-train: accept donor_rows/donor_seconds == 0")
-    p.add_argument("--allow-zero-replay", action="store_true", help="post-train: accept replay_rows == 0")
+    p.add_argument("--allow-zero-replay", action="store_true",
+                   help="pre-train: accept zero covered replay rows (empty/all-excluded manifest); "
+                        "post-train: accept replay_rows == 0")
+    p.add_argument("--fail-on-signature", action="store_true",
+                   help="scan: exit 1 when any row status is SEQ46_01_SIGNATURE (CI gate use; "
+                        "default scan exit remains 0)")
     p.add_argument("--arm-glob", default=None, help="scan: fnmatch pattern on arm names")
     p.add_argument("--max-arms", type=int, default=None, help="scan: bound the sweep to the first N arms (sorted)")
     p.add_argument("--out", default=None, help="also write the JSON verdict (or CSV in scan mode) to this file")
@@ -1165,6 +1706,8 @@ def main(argv=None):
                 Path(args.out).write_text(text, encoding="utf-8")
             else:
                 sys.stdout.write(text)
+            if args.fail_on_signature and any(r.get("status") == "SEQ46_01_SIGNATURE" for r in rows):
+                return 1
             return 0
         if args.entry:
             entries = _load_entries(args.entry)
@@ -1173,7 +1716,9 @@ def main(argv=None):
                 entries, home=args.home, acquire3_path=args.acquire3, stage_dir=args.stage,
                 replay_default=args.replay_default,
                 run_train_scripts=tuple(args.run_train_script),
-                expected_run_train_sha256=expected, allow_excluded=tuple(args.allow_excluded))
+                expected_run_train_sha256=expected, allow_excluded=tuple(args.allow_excluded),
+                allow_zero_replay=args.allow_zero_replay,
+                allow_unpinned_run_train=args.allow_unpinned_run_train)
         else:
             report = check_post_train(
                 args.run_dir, home=args.home, replay_manifest=args.replay_manifest,

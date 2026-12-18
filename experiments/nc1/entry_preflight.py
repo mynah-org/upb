@@ -30,13 +30,37 @@ violated in production (each guarded here has a regression test):
   otherwise dies as WORKER_EXCEPTION before anything runs (2026-12-16 D1
   incident; literal braces must be doubled);
 - effective-exposure contract (OPTIONAL, only when an ``exposure`` context
-  is passed to ``preflight()`` or the ``--acquire3``/``--run-train-script``
-  CLI flags are given): training entries are also checked by
-  ``experiments/r9/exposure_contract.py`` -- replay/donor manifest
-  existence + languages vs the resolved ``--replay-languages`` (entry flag
-  or the trainer default parsed from acquire3 source; SEQ46-01) and the
-  deployed ``run_train.sh`` honouring ``UPB_REPLAY_MANIFEST`` (SEQ46-02).
-  Without a context nothing changes (the standalone tool remains the gate).
+  is passed to ``preflight()`` or any exposure CLI flag is given): training
+  entries are also checked by ``experiments/r9/exposure_contract.py`` --
+  replay/donor manifest existence + languages vs the resolved
+  ``--replay-languages`` (entry flag, abbreviations resolved as argparse
+  would, or the trainer default parsed from acquire3 source; SEQ46-01),
+  effective-zero/capped replay, and the deployed ``run_train.sh`` honouring
+  ``UPB_REPLAY_MANIFEST`` with a REQUIRED pinned sha256 (SEQ46-02).
+  Fail-closed: when a context is supplied, EVERY non-PASS exposure check
+  (FAIL, UNKNOWN or WARN) becomes a preflight error, and an empty/invalid
+  context is an error rather than a silent skip. The exact context object
+  production must pass is::
+
+      exposure = {
+          "acquire3": "<path to upbn/acquire3.py>",
+          "run_train_script": "<path>",            # and/or repeatable
+          "run_train_scripts": ["<path>", ...],    # deployed run_train.sh copies
+          "expected_run_train_sha256": "<hex64>" | {"<path|basename|*>": "<hex64>"},
+          "stage_dir": "<UPB_STAGE>",               # launcher defaults for
+          "replay_default": "<path>",               # env-less launcher entries
+          "allow_excluded": ["de"],                 # optional declarations
+          "allow_zero_replay": False,               # explicit zero-replay intent
+          "allow_unpinned_run_train": False,        # explicit recorded opt-out
+      }
+
+  (``stage`` is accepted as an alias for ``stage_dir``.) Via the CLI, supply
+  ``--acquire3/--run-train-script/--expected-run-train-sha256/--stage/
+  --replay-default/--allow-excluded/--allow-zero-replay/
+  --allow-unpinned-run-train`` (scripts and hashes repeatable). Without a
+  context nothing changes in ``ok`` semantics (the standalone tool remains
+  the gate), but train entries now draw a warning that the exposure
+  contract was not run.
 
 Pure stdlib. ``preflight(entries, queue_entries=(), home="~")`` returns
 ``{"ok": bool, "errors": [...], "warnings": [...], "checked": n}``; the CLI
@@ -246,8 +270,28 @@ def _exposure_preflight(entry, eid, home, exposure):
     """Effective-exposure contract for one entry (additive; SEQ46-01/02).
 
     Returns (errors, warnings) in this module's shape. Non-training entries
-    are skipped. Any loader/resolution failure is an error (fail-closed)
-    because the caller explicitly requested the context."""
+    are skipped. The caller explicitly requested the context, so everything
+    fails closed (2026-12-18 review finding 1):
+
+    - an empty or non-dict context is an error, never a silent skip;
+    - loader/run failures are errors;
+    - EVERY non-PASS check (FAIL, UNKNOWN and WARN alike) is an error --
+      UNKNOWN means an input could not be resolved here, and WARN means a
+      recorded opt-out/soft condition; neither may pass silently in the
+      wiring even though the standalone verdict treats WARN as non-failing;
+    - a FAIL verdict with (defensively) no mapped check still errors.
+
+    Context keys (see module docstring for the exact production object):
+    ``acquire3``, ``run_train_script``/``run_train_scripts``,
+    ``expected_run_train_sha256``, ``stage_dir`` (alias ``stage``),
+    ``replay_default``, ``allow_excluded``, ``allow_zero_replay``,
+    ``allow_unpinned_run_train``."""
+    if not isinstance(exposure, dict) or not exposure:
+        return ([{"id": eid, "check": "exposure_contract",
+                  "detail": "exposure context requested but empty/invalid: supply a "
+                            "non-empty context dict with acquire3, run_train_script(s), "
+                            "expected_run_train_sha256 and stage_dir/replay_default as "
+                            "needed (fail-closed; no silent skip)"}], [])
     try:
         ec = _load_exposure_contract()
     except Exception as ex:
@@ -255,29 +299,53 @@ def _exposure_preflight(entry, eid, home, exposure):
                   "detail": f"exposure_contract module unloadable: {type(ex).__name__}: {ex}"}], [])
     if not ec.is_train_entry(entry):
         return [], []
-    scripts = exposure.get("run_train_scripts") or ()
+    scripts = []
     if exposure.get("run_train_script"):
-        scripts = (exposure["run_train_script"],) + tuple(scripts)
+        scripts.append(exposure["run_train_script"])
+    _extra = exposure.get("run_train_scripts") or ()
+    if isinstance(_extra, (str, Path)):
+        _extra = (_extra,)
+    scripts.extend(_extra)
+    scripts = tuple(dict.fromkeys(str(s) for s in scripts))
+    _allow_excluded = exposure.get("allow_excluded") or ()
+    if isinstance(_allow_excluded, str):
+        _allow_excluded = (_allow_excluded,)
     try:
         rep = ec.check_pre_train(
             entry, home=home, acquire3_path=exposure.get("acquire3"),
-            stage_dir=exposure.get("stage_dir"), replay_default=exposure.get("replay_default"),
-            run_train_scripts=tuple(scripts),
+            stage_dir=exposure.get("stage_dir") or exposure.get("stage"),
+            replay_default=exposure.get("replay_default"),
+            run_train_scripts=scripts,
             expected_run_train_sha256=exposure.get("expected_run_train_sha256"),
-            allow_excluded=tuple(exposure.get("allow_excluded") or ()))
+            allow_excluded=tuple(_allow_excluded),
+            allow_zero_replay=bool(exposure.get("allow_zero_replay")),
+            allow_unpinned_run_train=bool(exposure.get("allow_unpinned_run_train")))
     except Exception as ex:
         return ([{"id": eid, "check": "exposure_contract",
                   "detail": f"exposure contract raised {type(ex).__name__}: {ex}"}], [])
     errors = [{"id": eid, "check": "exposure_contract",
-               "detail": f"{c['check']}: {c['detail']}"}
-              for c in rep["checks"] if c["status"] == "FAIL"]
+               "detail": f"{c.get('check')}: [{c.get('status')}] {c.get('detail')}"}
+              for c in rep.get("checks", []) if c.get("status") != "PASS"]
+    if rep.get("verdict") == "FAIL" and not errors:
+        errors.append({"id": eid, "check": "exposure_contract",
+                       "detail": f"exposure verdict FAIL with no mapped non-PASS check "
+                                 f"(checks={rep.get('checks')})"})
     warnings = []
-    if rep["verdict"] == "PASS_WITH_EXCLUSIONS":
+    if rep.get("verdict") == "PASS_WITH_EXCLUSIONS":
         warnings.append({"id": eid, "check": "exposure_contract",
                          "detail": f"declared replay-language exclusion(s) recorded: "
                                    f"{rep.get('excluded_languages')} "
                                    f"(sources: {rep.get('excluded_sources')})"})
     return errors, warnings
+
+
+def _is_train_command(tokens):
+    """Train-entry shapes recognised by the exposure contract, without loading
+    it (used only for the no-context warning)."""
+    joined = " ".join(tokens)
+    return ("run_train.sh" in joined
+            or ("run.sh" in joined and " train " in f" {joined} ")
+            or "acquire3.py" in joined)
 
 
 def _manifest_stats(path):
@@ -379,11 +447,19 @@ def preflight(entries, queue_entries=(), home="~", exposure=None):
             out_paths[outdir] = eid
 
         # Effective-exposure contract (only when a context was supplied;
-        # additive -- existing callers without one see no behaviour change).
+        # additive -- existing callers without one see no behaviour change in
+        # `ok`, but a train entry without a context is visibly unchecked).
         if exposure is not None:
             exp_errors, exp_warnings = _exposure_preflight(e, eid, home, exposure)
             errors.extend(exp_errors)
             warnings.extend(exp_warnings)
+        elif _is_train_command(tok):
+            warnings.append({"id": eid, "check": "exposure_contract",
+                             "detail": "exposure contract not run: no context supplied; "
+                                       "train entry is unchecked for SEQ46-01/02 (pass "
+                                       "exposure={...} or the pf CLI --acquire3/"
+                                       "--run-train-script/--expected-run-train-sha256/"
+                                       "--stage flags to gate it)"})
 
         # Panel cardinality + filename uniqueness (when derivable/resolvable)
         kind = _template(tok)
@@ -445,22 +521,59 @@ def main(argv=None):
     queue_path, home = None, "~"
     exposure = None
     rest = argv[1:]
+    def _ensure_exposure():
+        nonlocal exposure
+        if exposure is None:
+            exposure = {}
+        return exposure
+
     i = 0
     while i < len(rest):
         if rest[i] == "--queue" and i + 1 < len(rest):
             queue_path = rest[i + 1]; i += 2
         elif rest[i] == "--home" and i + 1 < len(rest):
             home = rest[i + 1]; i += 2
-        elif rest[i] in ("--acquire3", "--run-train-script", "--expected-run-train-sha256") \
-                and i + 1 < len(rest):
-            if exposure is None:
-                exposure = {}
+        elif rest[i] == "--allow-zero-replay":
+            _ensure_exposure()["allow_zero_replay"] = True; i += 1
+        elif rest[i] == "--allow-unpinned-run-train":
+            _ensure_exposure()["allow_unpinned_run_train"] = True; i += 1
+        elif rest[i] in ("--acquire3", "--run-train-script", "--expected-run-train-sha256",
+                         "--stage", "--replay-default", "--allow-excluded",
+                         "--run-train-sha256-map") and i + 1 < len(rest):
+            exp = _ensure_exposure()
             if rest[i] == "--acquire3":
-                exposure["acquire3"] = rest[i + 1]
+                exp["acquire3"] = rest[i + 1]
             elif rest[i] == "--run-train-script":
-                exposure["run_train_script"] = rest[i + 1]
+                # Repeatable (review: previously only the last was kept).
+                exp.setdefault("run_train_scripts", []).append(rest[i + 1])
+            elif rest[i] == "--stage":
+                exp["stage_dir"] = rest[i + 1]
+            elif rest[i] == "--replay-default":
+                exp["replay_default"] = rest[i + 1]
+            elif rest[i] == "--allow-excluded":
+                exp.setdefault("allow_excluded", []).append(rest[i + 1])
+            elif rest[i] == "--run-train-sha256-map":
+                try:
+                    _map = json.loads(Path(rest[i + 1]).read_text(encoding="utf-8"))
+                except Exception as _ex:
+                    print(f"entry_preflight: unreadable --run-train-sha256-map "
+                          f"{rest[i + 1]!r}: {_ex}", file=sys.stderr)
+                    return 2
+                if not isinstance(_map, dict):
+                    print("entry_preflight: --run-train-sha256-map must be a JSON "
+                          "object {path: sha256}", file=sys.stderr)
+                    return 2
+                exp_map = exp.setdefault("expected_run_train_sha256", {})
+                if isinstance(exp_map, str):
+                    exp_map = {"*": exp_map}
+                    exp["expected_run_train_sha256"] = exp_map
+                for _k, _v in _map.items():
+                    exp_map[str(_k)] = str(_v).lower()
             else:
-                exp_map = exposure.setdefault("expected_run_train_sha256", {})
+                exp_map = exp.setdefault("expected_run_train_sha256", {})
+                if isinstance(exp_map, str):
+                    exp_map = {"*": exp_map}
+                    exp["expected_run_train_sha256"] = exp_map
                 val = rest[i + 1]
                 if "=" in val:
                     k, v = val.split("=", 1)
@@ -472,9 +585,14 @@ def main(argv=None):
             print(f"entry_preflight: bad argument {rest[i]!r}", file=sys.stderr)
             return 2
     if entries_path is None:
-        print("usage: entry_preflight.py ENTRIES.json [--queue QUEUE.json] [--home DIR] "
-              "[--acquire3 ACQUIRE3.py] [--run-train-script run_train.sh] "
-              "[--expected-run-train-sha256 HEX|PATH=HEX]", file=sys.stderr)
+        print("usage: entry_preflight.py ENTRIES.json [--queue QUEUE.json] [--home DIR]\n"
+              "  exposure gate (any of these supplies the context): "
+              "[--acquire3 ACQUIRE3.py] [--stage UPB_STAGE] [--replay-default PATH]\n"
+              "  [--run-train-script run_train.sh ...] "
+              "[--expected-run-train-sha256 HEX|PATH=HEX ...] "
+              "[--run-train-sha256-map MAP.json]\n"
+              "  [--allow-excluded LANG ...] [--allow-zero-replay] "
+              "[--allow-unpinned-run-train]", file=sys.stderr)
         return 2
     entries = json.load(open(entries_path, encoding="utf-8"))
     queue = json.load(open(queue_path, encoding="utf-8")) if queue_path else []

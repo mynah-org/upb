@@ -68,9 +68,14 @@ def train_entry(replay, donor, *, donor_lang="es", args="", fields=None, env_ext
 
 
 def pre(tmp_path, entry, *, default="en,it,hi,xh,yo,sw,cs", script=None, **kw):
+    s = script or launcher(tmp_path)
+    # Gate mode (post-fix contract): a correct entry must pin the launcher
+    # hash unless a test explicitly passes expected/allow_unpinned kwargs.
+    if "expected_run_train_sha256" not in kw and "allow_unpinned_run_train" not in kw:
+        kw["expected_run_train_sha256"] = hashlib.sha256(Path(s).read_bytes()).hexdigest()
     return ec.check_pre_train(
         entry, home=str(tmp_path), acquire3_path=str(fake_acquire3(tmp_path, default)),
-        run_train_scripts=(str(script or launcher(tmp_path)),), **kw)
+        run_train_scripts=(str(s),), **kw)
 
 
 def chk(rep, name):
@@ -108,10 +113,12 @@ def test_seq46_01_real_trainer_default(tmp_path):
     if "de" in default:
         pytest.skip("trainer default now includes de; synthetic SEQ46-01 tests still cover the shape")
     replay, donor = std_fixtures(tmp_path)
+    script = launcher(tmp_path)
     rep = ec.check_pre_train(
         train_entry(replay, donor), home=str(tmp_path),
         acquire3_path=str(REPO / "upbn" / "acquire3.py"),
-        run_train_scripts=(str(launcher(tmp_path)),))
+        run_train_scripts=(str(script)),
+        expected_run_train_sha256=hashlib.sha256(script.read_bytes()).hexdigest())
     assert rep["verdict"] == "FAIL"
     assert chk(rep, "replay_languages_covers_manifest")["data"]["undeclared_missing_languages"] == ["de"]
     assert chk(rep, "trainer_default_resolved")["data"]["default"] == "en,it,hi,xh,yo,sw,cs"
@@ -253,8 +260,10 @@ def test_pre_train_cli_exit_codes(tmp_path, capsys):
     bad.write_text(json.dumps([train_entry(replay, donor)]))
     good = tmp_path / "entries_good.json"
     good.write_text(json.dumps([train_entry(replay, donor, args="--replay-languages en,cs,de")]))
+    script = launcher(tmp_path)
     base = ["--acquire3", str(fake_acquire3(tmp_path)),
-            "--run-train-script", str(launcher(tmp_path))]
+            "--run-train-script", str(script),
+            "--expected-run-train-sha256", hashlib.sha256(script.read_bytes()).hexdigest()]
     assert ec.main(["--entry", str(bad), *base]) == 1
     out = json.loads(capsys.readouterr().out)
     assert out["verdict"] == "FAIL"
@@ -480,3 +489,289 @@ def test_scanner_cli_writes_csv_and_exits_zero(tmp_path):
     assert rows[0]["status"] == "SEQ46_01_SIGNATURE"
     # Missing scan root is a usage error (exit 2).
     assert ec.main(["--scan-root", str(tmp_path / "nope")]) == 2
+
+
+# ------------------------------------------- 2026-12-18 review fixes (blocking)
+
+def test_abbreviated_replay_languages_resolves_like_argparse(tmp_path):
+    # Review probe P1/P2: --replay-lang en restricts sampling to en (argparse
+    # unambiguous abbreviation); cs silently unsampled must FAIL coverage.
+    replay = manifest(tmp_path, "r.jsonl", ["en", "cs"], per_lang=2)
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    for args in ("--replay-lang en", "--replay-languag cs", "--replay-lang=en"):
+        rep = pre(tmp_path, train_entry(replay, donor, args=args))
+        assert rep["verdict"] == "FAIL", (args, rep["checks"])
+        c = chk(rep, "replay_languages_covers_manifest")
+        assert c["status"] == "FAIL"
+        assert c["data"]["undeclared_missing_languages"], (args, c["data"])
+    # An abbreviation that covers every manifest language resolves and PASSes
+    # (resolution, not blanket rejection of abbreviations).
+    rep = pre(tmp_path, train_entry(replay, donor, args="--replay-lang en,cs"))
+    assert rep["verdict"] == "PASS", rep["checks"]
+    assert rep["context"]["replay_languages_resolved"] == ["en", "cs"]
+
+
+def test_ambiguous_abbreviation_fails(tmp_path):
+    replay, donor = std_fixtures(tmp_path)
+    rep = pre(tmp_path, train_entry(replay, donor, args="--replay en,cs,de"))
+    assert rep["verdict"] == "FAIL"
+    c = chk(rep, "flag_abbreviation_ambiguous")
+    assert c["status"] == "FAIL"
+    assert "--replay-languages" in c["data"]["ambiguous"][0]["candidates"]
+    assert "--replay-manifest" in c["data"]["ambiguous"][0]["candidates"]
+
+
+def _direct_entry(replay, donor, args, env_extra=""):
+    return {"id": "SA-DIRECT", "status": "PENDING",
+            "command": (f"{env_extra}python3 $HOME/upb/upbn/acquire3.py "
+                        f"--replay-manifest {replay} --donor-manifest {donor} {args}")}
+
+
+def test_abbreviated_donor_language_resolves_for_direct_entry(tmp_path):
+    replay = manifest(tmp_path, "r.jsonl", ["en"], per_lang=1)
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    e = _direct_entry(replay, donor, "--donor-lang es --replay-languages en")
+    rep = pre(tmp_path, e)
+    assert rep["verdict"] == "PASS", rep["checks"]
+    assert rep["context"]["donor_language"] == "es"
+
+
+def test_abbreviated_launcher_set_flag_fails(tmp_path):
+    # --donor-lang on a launcher entry is a launcher-set override (review P20).
+    replay = manifest(tmp_path, "r.jsonl", ["en"], per_lang=1)
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    e = train_entry(replay, donor, args="--replay-languages en --donor-lang fr")
+    rep = pre(tmp_path, e)
+    assert rep["verdict"] == "FAIL"
+    assert chk(rep, "launcher_arg_override")["status"] == "FAIL"
+
+
+def test_direct_entry_donor_language_env_only_fails(tmp_path):
+    # Direct acquire3 takes donor language only from the flag; env is ignored
+    # by the trainer, so an env-only direct entry must not PASS (review P19).
+    replay = manifest(tmp_path, "r.jsonl", ["en"], per_lang=1)
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    e = _direct_entry(replay, donor, "--replay-languages en",
+                      env_extra="UPB_DONOR_LANGUAGE=es ")
+    rep = pre(tmp_path, e)
+    assert rep["verdict"] == "FAIL"
+    assert chk(rep, "donor_language_match")["status"] == "UNKNOWN"
+
+
+def test_empty_replay_manifest_fails_effective_zero(tmp_path):
+    empty = tmp_path / "empty.jsonl"
+    empty.write_text("")
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    rep = pre(tmp_path, train_entry(empty, donor, args="--replay-languages en"))
+    assert rep["verdict"] == "FAIL"
+    c = chk(rep, "replay_effective_rows_positive")
+    assert c["status"] == "FAIL" and c["data"]["covered_replay_rows"] == 0
+    rep2 = pre(tmp_path, train_entry(empty, donor, args="--replay-languages en"),
+               allow_zero_replay=True)
+    assert chk(rep2, "replay_effective_rows_positive")["status"] == "WARN"
+    assert rep2["verdict"] == "PASS", rep2["checks"]
+
+
+def test_all_declared_excluded_replay_fails_effective_zero(tmp_path):
+    replay = manifest(tmp_path, "r.jsonl", ["de"], per_lang=2)
+    donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
+    e = train_entry(replay, donor, fields={"exposure_allow_excluded_languages": ["de"]})
+    rep = pre(tmp_path, e)
+    assert rep["verdict"] == "FAIL"
+    assert chk(rep, "replay_effective_rows_positive")["status"] == "FAIL"
+    rep2 = pre(tmp_path, e, allow_zero_replay=True)
+    assert rep2["verdict"] == "PASS_WITH_EXCLUSIONS", rep2["checks"]
+
+
+def test_run_train_hash_required_and_key_miss_fails(tmp_path):
+    replay, donor = std_fixtures(tmp_path)
+    e = train_entry(replay, donor, args="--replay-languages en,cs,de")
+    script = launcher(tmp_path)
+    sha = hashlib.sha256(script.read_bytes()).hexdigest()
+    # No expected hash at all: FAIL in gate mode (review probe P8).
+    rep = pre(tmp_path, e, script=script, expected_run_train_sha256=None)
+    assert rep["verdict"] == "FAIL"
+    c = chk(rep, "run_train_hash")
+    assert c["status"] == "FAIL" and "no expected" in c["detail"]
+    # Explicit recorded opt-out downgrades to WARN.
+    rep2 = pre(tmp_path, e, script=script, expected_run_train_sha256=None,
+               allow_unpinned_run_train=True)
+    assert chk(rep2, "run_train_hash")["status"] == "WARN"
+    assert rep2["verdict"] == "PASS", rep2["checks"]
+    # Supplied map whose key spelling misses: FAIL listing received keys.
+    rep3 = pre(tmp_path, e, script=script,
+               expected_run_train_sha256={"some/other/run_train.sh": sha})
+    assert rep3["verdict"] == "FAIL"
+    c3 = chk(rep3, "run_train_hash")
+    assert c3["status"] == "FAIL"
+    assert "some/other/run_train.sh" in c3["detail"]
+    assert c3["data"]["received_expected_keys"] == ["some/other/run_train.sh"]
+
+
+def test_run_train_env_honouring_uses_effective_assignment(tmp_path):
+    replay, donor = std_fixtures(tmp_path)
+    e = train_entry(replay, donor, args="--replay-languages en,cs,de")
+    hard = "REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl\n"
+    honour = "REPLAY=${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}\n"
+    cases = [
+        ("honour-then-override", honour + hard, "FAIL"),
+        ("comment-only-honour", "# " + honour + hard, "FAIL"),
+        ("echo-only-honour", 'echo "REPLAY=${UPB_REPLAY_MANIFEST}"\n' + hard, "FAIL"),
+        ("hard-then-honour-effective", hard + honour, "PASS"),
+        ("comment-after-hard-assignment",
+         "REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl # ${UPB_REPLAY_MANIFEST:-x}\n", "FAIL"),
+    ]
+    for label, body, want in cases:
+        script = launcher(tmp_path, "#!/usr/bin/env bash\n" + body, name=f"{label}.sh")
+        rep = pre(tmp_path, e, script=script)
+        got = chk(rep, "run_train_env_honouring")["status"]
+        assert got == want, (label, rep["checks"])
+        if want == "FAIL":
+            assert rep["verdict"] == "FAIL", label
+
+
+def test_replay_cap_effective_coverage(tmp_path):
+    replay, donor = std_fixtures(tmp_path)  # en,cs,de x2 rows
+    # Stratified quota 2//3 == 0 -> trainer pool is empty (review P14).
+    rep = pre(tmp_path, train_entry(
+        replay, donor, args="--replay-languages en,cs,de --max-replay-rows 2 --replay-stratified"))
+    assert rep["verdict"] == "FAIL"
+    c = chk(rep, "replay_cap_preserves_coverage")
+    assert c["status"] == "FAIL" and c["data"]["stratified_quota"] == 0
+    # Stratified quota 1 keeps one row per language -> coverage preserved.
+    rep2 = pre(tmp_path, train_entry(
+        replay, donor, args="--replay-languages en,cs,de --max-replay-rows 3 --replay-stratified"))
+    assert chk(rep2, "replay_cap_preserves_coverage")["status"] == "PASS"
+    assert rep2["verdict"] == "PASS", rep2["checks"]
+    # Non-stratified cap of 2 over 3 languages must drop at least one (P13);
+    # trainer order is sha256(filename) so the exact sim decides which.
+    rep3 = pre(tmp_path, train_entry(
+        replay, donor, args="--replay-languages en,cs,de --max-replay-rows 2"))
+    assert rep3["verdict"] == "FAIL"
+    c3 = chk(rep3, "replay_cap_preserves_coverage")
+    assert c3["status"] == "FAIL" and c3["data"]["dropped_languages"]
+    # Abbreviated cap flag resolves like argparse (--max-replay-r).
+    rep5 = pre(tmp_path, train_entry(
+        replay, donor,
+        args="--replay-languages en,cs,de --max-replay-r 2 --replay-stratified"))
+    assert rep5["verdict"] == "FAIL"
+    assert chk(rep5, "replay_cap_preserves_coverage")["data"]["stratified_quota"] == 0
+    # Cap at/above the covered pool does not change coverage.
+    rep4 = pre(tmp_path, train_entry(
+        replay, donor, args="--replay-languages en,cs,de --max-replay-rows 100"))
+    assert chk(rep4, "replay_cap_preserves_coverage")["status"] == "PASS"
+    assert rep4["verdict"] == "PASS", rep4["checks"]
+
+
+def test_trainer_default_comment_does_not_poison_parse(tmp_path):
+    p = tmp_path / "acquire3.py"
+    p.write_text('# p.add_argument("--replay-languages", default="aa,bb")\n'
+                 'p.add_argument("--replay-languages", default="en,cs")\n')
+    info = ec.parse_trainer_replay_default(p)
+    assert info["languages"] == ["en", "cs"]
+
+
+def test_post_train_mixed_donor_manifest_fails(tmp_path):
+    arm, _, donor = post_fixture(
+        tmp_path, config_replay_languages="en,it,hi,xh,yo,sw,cs,de")
+    donor.write_text("\n".join(
+        json.dumps({"language": lg, "duration": 1.0, "filename": f"{lg}0"})
+        for lg in ("es", "pt")) + "\n")
+    cfg_path = arm / "train" / "config.json"
+    cfg = json.loads(cfg_path.read_text())
+    cfg["manifests_sha256"][str(donor)] = ec.sha256_file(donor)
+    cfg_path.write_text(json.dumps(cfg))
+    rep = ec.check_post_train(str(arm), home=str(tmp_path))
+    assert rep["verdict"] == "FAIL"
+    assert chk(rep, "donor_language_match")["status"] == "FAIL"
+
+
+def test_post_train_missing_lang_rows_and_zero_keys_fail(tmp_path):
+    # Garbage (<missing> language) rows in the recorded manifest.
+    arm, replay, donor = post_fixture(
+        tmp_path, config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="GARBAGE")
+    with open(replay, "a") as f:
+        f.write(json.dumps({"duration": 1.0, "filename": "nolang.wav"}) + "\n")
+    cfg_path = arm / "train" / "config.json"
+    cfg = json.loads(cfg_path.read_text())
+    cfg["manifests_sha256"][str(replay)] = ec.sha256_file(replay)
+    cfg_path.write_text(json.dumps(cfg))
+    rep = ec.check_post_train(str(arm), home=str(tmp_path))
+    assert rep["verdict"] == "FAIL"
+    assert chk(rep, "replay_manifest_rows_wellformed")["status"] == "FAIL"
+    # Zero-count key in replay_rows_by_language.
+    arm2, _, _ = post_fixture(
+        tmp_path, by_lang={"en": 2, "cs": 0, "de": 2}, replay_rows=4,
+        config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="ZEROKEY")
+    rep2 = ec.check_post_train(str(arm2), home=str(tmp_path))
+    assert rep2["verdict"] == "FAIL"
+    assert chk(rep2, "replay_rows_by_language_positive")["status"] == "FAIL"
+
+
+def test_scanner_sha_mismatch_and_garbage_statuses(tmp_path):
+    root = tmp_path / "nc1"
+    root.mkdir()
+    arm_a, replay_a, _ = post_fixture(
+        root, config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="SEQSHABAD")
+    cfg_path = arm_a / "train" / "config.json"
+    cfg = json.loads(cfg_path.read_text())
+    cfg["manifests_sha256"][str(replay_a)] = "b" * 64
+    cfg_path.write_text(json.dumps(cfg))
+    post_fixture(root, by_lang={"en": 2, "cs": 0, "de": 2}, replay_rows=4,
+                 config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="SEQZEROKEY")
+    rows = ec.scan_root(str(root), home=str(tmp_path), arm_glob="SEQ*")
+    by_arm = {r["arm"]: r for r in rows}
+    assert by_arm["SEQSHABAD"]["status"] == "SHA_MISMATCH"
+    assert by_arm["SEQZEROKEY"]["status"] == "GARBAGE_ROWS"
+
+
+def test_scanner_per_arm_error_isolation(tmp_path, monkeypatch):
+    root = tmp_path / "nc1"
+    root.mkdir()
+    sub_a, sub_b = root / "a", root / "b"
+    sub_a.mkdir(); sub_b.mkdir()
+    _, replay_a, _ = post_fixture(
+        sub_a, config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="SEQAAAA")
+    post_fixture(sub_b, config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="SEQZZZZ")
+    orig = ec.manifest_language_counts
+
+    def flaky(path):
+        if str(path) == str(replay_a):
+            raise OSError("simulated unreadable manifest")
+        return orig(path)
+
+    monkeypatch.setattr(ec, "manifest_language_counts", flaky)
+    rows = ec.scan_root(str(root), home=str(tmp_path), arm_glob="SEQ*")
+    by_arm = {r["arm"]: r for r in rows}
+    assert by_arm["SEQAAAA"]["status"] == "UNREADABLE_MANIFEST"
+    assert by_arm["SEQZZZZ"]["status"] == "OK"
+
+
+def test_scanner_fail_on_signature_cli(tmp_path, capsys):
+    root = tmp_path / "nc1"
+    root.mkdir()
+    post_fixture(root, by_lang={"en": 2}, replay_rows=2, arm="SEQBAD-S11")
+    assert ec.main(["--scan-root", str(root), "--home", str(tmp_path)]) == 0
+    capsys.readouterr()
+    assert ec.main(["--scan-root", str(root), "--home", str(tmp_path),
+                    "--fail-on-signature"]) == 1
+    # Clean sweep with the flag still exits 0.
+    root2 = tmp_path / "nc2"
+    root2.mkdir()
+    post_fixture(root2, config_replay_languages="en,it,hi,xh,yo,sw,cs,de", arm="SEQOK-S11")
+    assert ec.main(["--scan-root", str(root2), "--home", str(tmp_path),
+                    "--fail-on-signature"]) == 0
+
+
+def test_pre_train_cli_requires_pinned_hash_unless_allowed(tmp_path, capsys):
+    replay, donor = std_fixtures(tmp_path)
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps([
+        train_entry(replay, donor, args="--replay-languages en,cs,de")]))
+    script = launcher(tmp_path)
+    base = ["--entry", str(good), "--acquire3", str(fake_acquire3(tmp_path)),
+            "--run-train-script", str(script)]
+    assert ec.main(base) == 1  # unpinned FAILs in gate mode
+    capsys.readouterr()
+    assert ec.main([*base, "--allow-unpinned-run-train"]) == 0
+    capsys.readouterr()

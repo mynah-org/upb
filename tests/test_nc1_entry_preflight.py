@@ -9,6 +9,7 @@ Incidents covered (all observed on workers 2026-12-15):
 - panel filenames duplicated across prompt conditions (wav collisions);
 - SCORE entries whose GENPATH does not match their generation entry.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -209,9 +210,14 @@ def test_exposure_wiring_blocks_seq46_01_shape(tmp_path):
     assert not errs(rep2, "exposure_contract"), rep2
 
 
+def _exposure_ctx(acq, launcher):
+    return {"acquire3": str(acq), "run_train_script": str(launcher),
+            "expected_run_train_sha256": hashlib.sha256(Path(launcher).read_bytes()).hexdigest()}
+
+
 def test_exposure_wiring_passes_corrected_and_declared(tmp_path):
     replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
-    ctx = {"acquire3": str(acq), "run_train_script": str(launcher)}
+    ctx = _exposure_ctx(acq, launcher)
     ok = _train_entry(tmp_path, replay, donor, "--replay-languages en,it,hi,xh,yo,sw,cs,de")
     rep = pf.preflight([ok], home=str(tmp_path), exposure=ctx)
     assert rep["ok"], rep["errors"]
@@ -220,3 +226,81 @@ def test_exposure_wiring_passes_corrected_and_declared(tmp_path):
     rep2 = pf.preflight([declared], home=str(tmp_path), exposure=ctx)
     assert rep2["ok"], rep2["errors"]
     assert any(w["check"] == "exposure_contract" for w in rep2["warnings"]), rep2["warnings"]
+
+
+def test_exposure_wiring_unresolved_entry_fails_closed(tmp_path):
+    # Review probe W-UNKNOWN: standalone FAILs (UNKNOWNs), preflight must too.
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
+         "command": (f"UPB_DONOR_MANIFEST={donor} UPB_DONOR_LANGUAGE=es "
+                     "bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json "
+                     "ARM1 $HOME/parent.pt --steps 500 --replay-languages en,de")}
+    rep = pf.preflight([e], home=str(tmp_path), exposure=_exposure_ctx(acq, launcher))
+    assert not rep["ok"], rep
+    dets = [x["detail"] for x in errs(rep, "exposure_contract")]
+    assert any("replay_manifest_exists" in d and "UNKNOWN" in d for d in dets), dets
+
+
+def test_exposure_wiring_warn_surfaces_as_error(tmp_path):
+    # trainer_default_resolved=WARN (entry flag present, default unparseable)
+    # must surface as an error when a context was supplied, not vanish.
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    acq.write_text("# no replay-languages default here\n")
+    e = _train_entry(tmp_path, replay, donor, "--replay-languages en,de")
+    rep = pf.preflight([e], home=str(tmp_path), exposure=_exposure_ctx(acq, launcher))
+    assert not rep["ok"], rep
+    dets = [x["detail"] for x in errs(rep, "exposure_contract")]
+    assert any("trainer_default_resolved" in d and "WARN" in d for d in dets), dets
+
+
+def test_exposure_wiring_empty_context_fails(tmp_path):
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    e = _train_entry(tmp_path, replay, donor, "--replay-languages en,de")
+    rep = pf.preflight([e], home=str(tmp_path), exposure={})
+    assert not rep["ok"], rep
+    assert any("empty" in x["detail"] for x in errs(rep, "exposure_contract")), rep["errors"]
+
+
+def test_no_context_train_entry_warns_exposure_not_run(tmp_path):
+    replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
+    e = _train_entry(tmp_path, replay, donor, "--replay-languages en,de")
+    rep = pf.preflight([e], home=str(tmp_path))
+    assert rep["ok"], rep["errors"]  # additive: no-context behaviour unchanged
+    assert any(w["check"] == "exposure_contract" and "not run" in w["detail"]
+               for w in rep["warnings"]), rep["warnings"]
+
+
+def test_exposure_cli_stage_repeatable_scripts_and_hash(tmp_path):
+    # pf CLI can now supply --stage (launcher defaults) and repeat
+    # --run-train-script / --expected-run-train-sha256.
+    stage = tmp_path / "stage"
+    replay = stage / "data" / "r9pool7s" / "train.jsonl"
+    replay.parent.mkdir(parents=True)
+    replay.write_text("\n".join(
+        json.dumps({"language": lg, "duration": 1.0, "filename": f"{lg}{i}"})
+        for lg in ("en", "de") for i in range(2)) + "\n")
+    donor = stage / "run" / "kab1b" / "kab_train.jsonl"
+    donor.parent.mkdir(parents=True)
+    donor.write_text(json.dumps({"language": "kab", "duration": 1.0, "filename": "k0"}) + "\n")
+    _, _, acq, launcher = _exposure_fixtures(tmp_path)
+    launcher2 = tmp_path / "run_train2.sh"
+    launcher2.write_text(launcher.read_text() + "# second deployed copy\n")
+    e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
+         "command": ("bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json "
+                     "ARM1 $HOME/parent.pt --steps 500 --replay-languages en,de")}
+    entries = tmp_path / "entries.json"
+    entries.write_text(json.dumps([e]))
+    sha1 = hashlib.sha256(launcher.read_bytes()).hexdigest()
+    sha2 = hashlib.sha256(launcher2.read_bytes()).hexdigest()
+    rc = pf.main([str(entries), "--home", str(tmp_path), "--acquire3", str(acq),
+                  "--stage", str(stage),
+                  "--run-train-script", str(launcher),
+                  "--run-train-script", str(launcher2),
+                  "--expected-run-train-sha256", sha1,
+                  "--expected-run-train-sha256", f"{launcher2}={sha2}"])
+    assert rc == 0
+    # Without --stage the same entry is unresolvable and must fail closed.
+    rc2 = pf.main([str(entries), "--home", str(tmp_path), "--acquire3", str(acq),
+                   "--run-train-script", str(launcher),
+                   "--expected-run-train-sha256", sha1])
+    assert rc2 == 1

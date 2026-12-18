@@ -1,0 +1,205 @@
+{
+ "schema": "upb-paired-recognition/2",
+ "statistic": "stit.paired.compare (numeric: percentile bootstrap over sentences with at least 30 of them, else the t interval; binary: sign test over sentences)",
+ "bootstrap": 10000,
+ "condition": null,
+ "note": "per-item error = edits / reference length, averaged per sentence over its seeds; the corpus-level rate of the readout tables weights by length and can differ",
+ "pairs": {
+  "s3tPT_vs_s3l1": {
+   "pt": {
+    "items_paired": 100,
+    "items_with_error_on_both": 100,
+    "interval": "boot",
+    "per_candidate": 0.226652,
+    "per_baseline": 0.240461,
+    "per": {
+     "kind": "numeric",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 38,
+     "units_better": 52,
+     "mean_change": -0.013809,
+     "p_sign": 0.17,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.027195,
+      -0.001491
+     ],
+     "attempted_population_upper": null,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "numeric change without a margin: no verdict on the mean (a sign test tests the median)"
+    },
+    "at_cap_candidate": 4,
+    "at_cap_baseline": 3,
+    "at_cap": {
+     "kind": "binary",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 2,
+     "units_better": 1,
+     "mean_change": 0.01,
+     "p_sign": 1.0,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.024483,
+      0.044483
+     ],
+     "attempted_population_upper": 0.044483,
+     "attempted_units": 100,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "no margin declared: only a significant worsening can be shown"
+    },
+    "only_candidate": 0,
+    "only_baseline": 0,
+    "recogniser_calibrated": true
+   }
+  },
+  "s3tPT_vs_ptacq": {
+   "pt": {
+    "items_paired": 100,
+    "items_with_error_on_both": 100,
+    "interval": "boot",
+    "per_candidate": 0.226652,
+    "per_baseline": 0.226839,
+    "per": {
+     "kind": "numeric",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 51,
+     "units_better": 44,
+     "mean_change": -0.000187,
+     "p_sign": 0.538,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.013152,
+      0.012032
+     ],
+     "attempted_population_upper": null,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "numeric change without a margin: no verdict on the mean (a sign test tests the median)"
+    },
+    "at_cap_candidate": 4,
+    "at_cap_baseline": 1,
+    "at_cap": {
+     "kind": "binary",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 4,
+     "units_better": 1,
+     "mean_change": 0.03,
+     "p_sign": 0.375,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.014189,
+      0.074189
+     ],
+     "attempted_population_upper": 0.074189,
+     "attempted_units": 100,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "no margin declared: only a significant worsening can be shown"
+    },
+    "only_candidate": 0,
+    "only_baseline": 0,
+    "recogniser_calibrated": true
+   }
+  },
+  "s3tPT_vs_ptfs0": {
+   "pt": {
+    "items_paired": 100,
+    "items_with_error_on_both": 100,
+    "interval": "boot",
+    "per_candidate": 0.226652,
+    "per_baseline": 0.364009,
+    "per": {
+     "kind": "numeric",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 8,
+     "units_better": 92,
+     "mean_change": -0.137357,
+     "p_sign": 3.21e-19,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.155947,
+      -0.118713
+     ],
+     "attempted_population_upper": null,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "numeric change without a margin: no verdict on the mean (a sign test tests the median)"
+    },
+    "at_cap_candidate": 4,
+    "at_cap_baseline": 3,
+    "at_cap": {
+     "kind": "binary",
+     "units": 100,
+     "items": 100,
+     "items_unknown": 0,
+     "units_worse": 3,
+     "units_better": 2,
+     "mean_change": 0.01,
+     "p_sign": 1.0,
+     "margin": null,
+     "alpha": 0.05,
+     "min_units": 10,
+     "min_items": 20,
+     "items_unknown_candidate": 0,
+     "items_unknown_baseline": 0,
+     "unknown_excess": 0.0,
+     "interval95": [
+      -0.034547,
+      0.054547
+     ],
+     "attempted_population_upper": 0.054547,
+     "attempted_units": 100,
+     "paired_version": 3,
+     "verdict": "INCONCLUSIVE",
+     "reason": "no margin declared: only a significant worsening can be shown"
+    },
+    "only_candidate": 0,
+    "only_baseline": 0,
+    "recogniser_calibrated": true
+   }
+  }
+ },
+ "unusable_pairs": []
+}

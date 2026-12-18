@@ -1,0 +1,49 @@
+{
+  "name": "step3trim_dgx",
+  "arms": {
+    "S3TRIM": {
+      "DE": "SEQSTEP3TRIM-S11DE-EMA/SEQSTEP3TRIM-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM-S11ES-EMA/SEQSTEP3TRIM-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM-S11PT-EMA/SEQSTEP3TRIM-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM-S11PV500-EMA/SEQSTEP3TRIM-S11PV500-EMA_preserve/recognition.json"
+    },
+    "TRIM": {
+      "DE": "SEQTRIM-S11DE-EMA/SEQTRIM-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQTRIM-S11ES-EMA/SEQTRIM-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQTRIM-S11PV500-EMA/SEQTRIM-S11PV500-EMA_preserve/recognition.json"
+    },
+    "L1": {
+      "DE": "SEQDEREPLAY-S11DE-EMA/SEQDEREPLAY-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQDEREPLAY-S11ES-EMA/SEQDEREPLAY-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQDEREPLAY-S11PV500-EMA/SEQDEREPLAY-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    },
+    "S3L1": {
+      "PT": "SEQSTEP3-S11PT-EMA/SEQSTEP3-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3-S11PV500-EMA/SEQSTEP3-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PTACQ": {
+      "PT": "PTACQ-S11E500-EMA/PTACQ-S11E500-EMA_preserve/recognition.json"
+    },
+    "PTFS0": {
+      "PT": "PTFS0-S11E500-EMA/PTFS0-S11E500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "S3TRIM", "TRIM"], ["DE", "S3TRIM", "PARENT"], ["DE", "S3TRIM", "L1"],
+            ["ES", "S3TRIM", "TRIM"], ["ES", "S3TRIM", "L1"],
+            ["PT", "S3TRIM", "S3L1"], ["PT", "S3TRIM", "PTACQ"], ["PT", "S3TRIM", "PTFS0"]],
+  "pv_pairs": [["S3TRIM", "TRIM"], ["S3TRIM", "S3L1"], ["S3TRIM", "L1"]],
+  "telemetry": {
+    "S3TRIM": "SEQSTEP3TRIM-S11/train/train_telemetry.jsonl",
+    "TRIM": "SEQTRIM-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "S3TRIM": "SEQSTEP3TRIM-S11/train/config.json",
+    "TRIM": "SEQTRIM-S11/train/config.json",
+    "L1": "SEQDEREPLAY-S11/train/config.json",
+    "S3L1": "SEQSTEP3-S11/train/config.json"
+  }
+}

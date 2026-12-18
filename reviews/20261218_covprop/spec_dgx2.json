@@ -1,0 +1,38 @@
+{
+  "name": "covprop_dgx2",
+  "arms": {
+    "COV25": {
+      "DE": "SEQCOV25-S11DE-EMA/SEQCOV25-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQCOV25-S11ES-EMA/SEQCOV25-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQCOV25-S11PV500-EMA/SEQCOV25-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PROP10": {
+      "DE": "SEQPROP10-S11DE-EMA/SEQPROP10-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQPROP10-S11ES-EMA/SEQPROP10-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQPROP10-S11PV500-EMA/SEQPROP10-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PROP25R": {
+      "DE": "SEQPROP25R-S11DE-EMA/SEQPROP25R-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQPROP25R-S11ES-EMA/SEQPROP25R-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQPROP25R-S11PV500-EMA/SEQPROP25R-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "COV25", "PARENT"], ["DE", "COV25", "PROP25R"], ["ES", "COV25", "PROP25R"],
+            ["DE", "PROP10", "PARENT"], ["DE", "PROP10", "PROP25R"], ["ES", "PROP10", "PROP25R"]],
+  "pv_pairs": [["COV25", "PROP25R"], ["COV25", "PARENT"], ["PROP10", "PROP25R"], ["PROP10", "PARENT"]],
+  "telemetry": {
+    "COV25": "SEQCOV25-S11/train/train_telemetry.jsonl",
+    "PROP10": "SEQPROP10-S11/train/train_telemetry.jsonl",
+    "PROP25R": "SEQPROP25R-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "COV25": "SEQCOV25-S11/train/config.json",
+    "PROP10": "SEQPROP10-S11/train/config.json",
+    "PROP25R": "SEQPROP25R-S11/train/config.json",
+    "PARENT": "DEACQ-S11/train/config.json"
+  }
+}
