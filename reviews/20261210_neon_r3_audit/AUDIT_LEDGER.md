@@ -2,7 +2,7 @@
 
 Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`. Do not edit by hand.
 
-Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `4a64d647`.
+Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `6b89c748`.
 
 Status counts: OPEN 2, CONFIRMED 72, PATCHED 172, VERIFIED 130, REJECTED 20, DEFERRED 31 (total 427).
 
