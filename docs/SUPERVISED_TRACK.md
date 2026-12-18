@@ -2281,3 +2281,15 @@ manifest sha b415a6e4…), and **SEQREPLAYC-S11 (dgx2)**: plain corrected
 replay attribution control (DE-inclusive replay, velocity+eos anchors
 off, otherwise exact SEQQDEREPLAY recipe) — separates flow-replay from
 distillation contributions to the step-2 gain. Gates as §37/§39 analogs.
+
+**Step3-S11 + attribution READ OUT (`reviews/20261218_step3s11/REPORT.md`):**
+DE (+0.0005) and PT (0.2405) replicate s23; ES marginal (+0.0079, CI-upper
+0.0025 under bound); **PV does not seed-replicate** (macro CI-upper
++0.0237 FAIL-analog; caps valid 12 vs parent 5). Plain corrected replay
+(SEQREPLAYC) carries ~71% of the step-2 DE gain point-wise; anchor
+residual −0.0043 inconclusive. §51 addendum: **SEQSTEP3L2-S11 (dgx)**:
+exact SEQSTEP3-S11 recipe with `--anchor-vel-weight 2.0` (λ=2 cured PV
+caps 5→0 at step 2 s11) — tests caps cure at step 3 on the failing s11
+lineage. Gates: PV caps valid-only ≤3 and macro CI-upper ≤+0.020, DE/ES
+retention analogs, PT §39-form. Aç cell on EXP panel for any λ2 candidate
+before promotion use (n=70 FA resolution insufficient, cxreview).
