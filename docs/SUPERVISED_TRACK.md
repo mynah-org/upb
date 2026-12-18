@@ -2339,3 +2339,19 @@ monotonic erosion), manifest trails >0.25s in 69–97% of rows.
 parent, trimmed dees replay (PT donor untrimmed, scoped); **SEQTRIM-S23
 (dgx)** seed confirmation; **SEQPROP10 (dgx2)** — 10% proportional pool
 minimum-replay probe. COV25 queued dgx2 (§53 screen 2).
+
+**COV25/PROP10/STEP3TRIM READ OUT (`reviews/20261218_covprop/REPORT.md`):**
+coverage selection does NOT beat proportional at equal rows (DE
+COV−PROP −0.0004 ∋0; PV caps 8 vs 0 against coverage despite +20.8%
+duration favouring it). PROP10 FAILS (effective de dose 5.4% after
+prompt-drops; DE CI-upper +0.0206, PV macro fail) — frontier for
+as-built proportional ∈ (10%,25%]. STEP3TRIM: PER carries (DE/ES
+retention PASS, PT 0.2253 §39-form PASS), caps valid-only 6 — halved
+vs untrimmed step3 (12) but cure does not hold at step 3 (PT donor was
+untrimmed). §55 addendum (queued): **SEQPROP25L0 (dgx2)** — PROP25
+pool with anchors OFF (distillation marginal value under compression);
+**SEQSTEP3TRIM2 (dgx, after trim4prep)** — step-3 TRIM with PT donor
+also trimmed; **SEQPROP10P (dgx2, after prop10p prep)** — prompt-aware
+10% pool (effective counts targeted, simulation-validated builder).
+Exposure contract APPROVED on re-review (deploy conditions §5;
+authoritative gates must not use --allow-unpinned-run-train).
