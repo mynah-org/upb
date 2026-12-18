@@ -1,0 +1,4 @@
+pool_rows 284 new_vs_prop10 26 {'de': 18, 'it': 8}
+actual_audio_duration_over_20s (trainer cache cap, acquire3 --max-seconds default 20.0): []
+max_actual_duration_new_rows_s 18.99
+max_actual_duration_all_rows_s 19.95

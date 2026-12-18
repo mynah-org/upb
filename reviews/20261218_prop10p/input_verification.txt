@@ -1,0 +1,30 @@
+INPUT EXISTENCE + HASHES (dgx2, read-only except staging-prop10p writes)
+Fri Dec 18 08:04:25 PM UTC 2026
+-rw-r--r-- 1 gabriele gabriele       5910 Dec 18 21:03 audit_prop10p.py
+-rw-r--r-- 1 gabriele gabriele      16748 Dec 18 21:03 build_prop10p.py
+-rwxrwxr-x 1 gabriele gabriele      10821 Dec 15 13:28 /home/gabriele/upb/experiments/nc1/preserve_score.sh
+-rw-rw-r-- 1 gabriele gabriele      10420 Dec 13 07:53 /home/gabriele/upb/experiments/nc1/run.sh
+-rw-rw-r-- 1 gabriele gabriele 5021308145 Dec 18 02:30 /home/gabriele/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt
+-rw-rw-r-- 1 gabriele gabriele      57188 Dec 16 21:28 /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl
+-rw-rw-r-- 1 gabriele gabriele       7117 Dec 16 21:07 /home/gabriele/upb-runtime/exp/s1/es_dose/dev.jsonl
+-rw-rw-r-- 1 gabriele gabriele      54414 Dec 16 21:28 /home/gabriele/upb-runtime/exp/s1/es_dose/eval_manifest.jsonl
+-rw-rw-r-- 1 gabriele gabriele     112569 Dec 16 21:07 /home/gabriele/upb-runtime/exp/s1/es_dose/R1.jsonl
+-rw-rw-r-- 1 gabriele gabriele        689 Dec 16 21:28 /home/gabriele/upb-runtime/exp/s1/es_dose/R1.receipt.json
+-rw-rw-r-- 1 gabriele gabriele    1689143 Dec 18 21:04 queue_snapshot.json
+-rw-rw-r-- 1 gabriele gabriele       7384 Dec 18 21:03 receipt.json
+-rw-rw-r-- 1 gabriele gabriele     234092 Dec 18 21:03 replay_prop10p.jsonl
+-rw-r--r-- 1 gabriele gabriele       8652 Dec 18 21:04 SEQPROP10P_ENTRIES_DRAFT_20261218.json
+---SHA256---
+540bfcdbe9cbcad7e87508c15d3b1fe73e4ac8ac68abe55a8b4f23dabff50fb6  /home/gabriele/upb-runtime/exp/nc1/DEACQ-S11/train/checkpoint_000500.pt
+81a971ca62b632b791c325dc7c5f3be29a105095e016a140e4a60f7aeaa99850  replay_prop10p.jsonl
+7d36d513b055e23be69df2332c1ab186598d58f57a9f662ccd2f7fd19bf9042f  receipt.json
+e4afb34dc8c98d9405f20b5adefb88b5f0a66660a94de1e6e2f8655e86900be1  build_prop10p.py
+9e2ae2f3291ec112367bf0097cb89a1d19b4f33754aa5314e6f5acb6bc0a74f9  audit_prop10p.py
+7a79a4644f56fbe7a8f48616436f091c0e2ca0522b7c402c31e29ee5a9ba0c2a  SEQPROP10P_ENTRIES_DRAFT_20261218.json
+c69486cf736af95b6402edaf903102f4f236e792d169389c8cd3a665b346edae  /home/gabriele/upb/experiments/nc1/entry_preflight.py
+a30a5962afc56f0a31dd3476c067d341a9a8f0f72becfbe4e3369f1d15d4f772  /home/gabriele/upb/experiments/r9/exposure_contract.py
+9dc709db3732d4798f70115b9b0d30b01ff0b71cec63c8a6d87133a721f76fa9  /home/gabriele/upb/upbn/acquire3.py
+0766ec88ba9b4714326cc44ce2d1b3799f9579ed26ac951152a51170b7dd3def  /home/gabriele/upb/runtime/cpe/bin/train_cpe_distill.py
+84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6  /home/gabriele/upb/standalone/run_train.sh
+---DISK---
+/dev/nvme0n1p2  3.7T  2.9T  752G  80% /

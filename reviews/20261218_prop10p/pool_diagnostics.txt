@@ -1,0 +1,18 @@
+PROP10 pool 258 pool_seconds 2149.594 eff 227 eff_seconds 1738.444
+  cs pool 34 eff 34 eff_speakers 34 pool_seconds 148.9 eff_seconds 148.9
+  de pool 48 eff 26 eff_speakers 12 pool_seconds 681.4 eff_seconds 368.7
+  en pool 33 eff 33 eff_speakers 33 pool_seconds 195.1 eff_seconds 195.1
+  hi pool 28 eff 28 eff_speakers 28 pool_seconds 212.4 eff_seconds 212.4
+  it pool 37 eff 28 eff_speakers 24 pool_seconds 345.5 eff_seconds 247.1
+  sw pool 36 eff 36 eff_speakers 36 pool_seconds 140.4 eff_seconds 140.4
+  xh pool 7 eff 7 eff_speakers 7 pool_seconds 42.6 eff_seconds 42.6
+  yo pool 35 eff 35 eff_speakers 35 pool_seconds 383.4 eff_seconds 383.4
+PROP10P pool 284 pool_seconds 2488.877 eff 258 eff_seconds 2145.927
+  cs pool 34 eff 34 eff_speakers 34 pool_seconds 148.9 eff_seconds 148.9
+  de pool 66 eff 48 eff_speakers 20 pool_seconds 938.5 eff_seconds 683.2
+  en pool 33 eff 33 eff_speakers 33 pool_seconds 195.1 eff_seconds 195.1
+  hi pool 28 eff 28 eff_speakers 28 pool_seconds 212.4 eff_seconds 212.4
+  it pool 45 eff 37 eff_speakers 29 pool_seconds 427.7 eff_seconds 340.1
+  sw pool 36 eff 36 eff_speakers 36 pool_seconds 140.4 eff_seconds 140.4
+  xh pool 7 eff 7 eff_speakers 7 pool_seconds 42.6 eff_seconds 42.6
+  yo pool 35 eff 35 eff_speakers 35 pool_seconds 383.4 eff_seconds 383.4

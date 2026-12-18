@@ -1,0 +1,139 @@
+{
+ "all_in_deduped_source": true,
+ "all_rows_have_required_fields": true,
+ "audio_paths_missing": [],
+ "audio_paths_present": 284,
+ "dropped_by_language": {
+  "de": 18,
+  "it": 8
+ },
+ "dropped_classification": {
+  "in_pool_singleton": 25,
+  "source_singleton_never_rescuable": 1
+ },
+ "dropped_in_pool": 26,
+ "effective_by_language": {
+  "cs": 34,
+  "de": 48,
+  "en": 33,
+  "hi": 28,
+  "it": 37,
+  "sw": 36,
+  "xh": 7,
+  "yo": 35
+ },
+ "effective_matches_targets": true,
+ "filenames_unique": true,
+ "max_manifest_duration_s": 19.95,
+ "overlap_with_prop10": 258,
+ "pool_by_language": {
+  "cs": 34,
+  "de": 66,
+  "en": 33,
+  "hi": 28,
+  "it": 45,
+  "sw": 36,
+  "xh": 7,
+  "yo": 35
+ },
+ "prompt_audio_paths_missing": [],
+ "prompt_audio_present_rows": 204,
+ "rows": 284,
+ "rows_duration_over_20s_field": 0,
+ "sorted_by_sha256_filename": true,
+ "superset_of_prop10": true,
+ "targets_effective": {
+  "cs": 34,
+  "de": 48,
+  "en": 33,
+  "hi": 28,
+  "it": 37,
+  "sw": 36,
+  "xh": 7,
+  "yo": 35
+ },
+ "validation_reference_pools": [
+  {
+   "dropped": 18,
+   "effective_by_language": {
+    "cs": 85,
+    "de": 111,
+    "en": 82,
+    "hi": 71,
+    "it": 86,
+    "sw": 90,
+    "xh": 18,
+    "yo": 86
+   },
+   "effective_total": 629,
+   "matches_trainer_config": true,
+   "pool": "prop25",
+   "pool_by_language": {
+    "cs": 85,
+    "de": 121,
+    "en": 82,
+    "hi": 71,
+    "it": 94,
+    "sw": 90,
+    "xh": 18,
+    "yo": 86
+   },
+   "pool_rows": 647
+  },
+  {
+   "dropped": 31,
+   "effective_by_language": {
+    "cs": 34,
+    "de": 26,
+    "en": 33,
+    "hi": 28,
+    "it": 28,
+    "sw": 36,
+    "xh": 7,
+    "yo": 35
+   },
+   "effective_total": 227,
+   "matches_trainer_config": true,
+   "pool": "prop10",
+   "pool_by_language": {
+    "cs": 34,
+    "de": 48,
+    "en": 33,
+    "hi": 28,
+    "it": 37,
+    "sw": 36,
+    "xh": 7,
+    "yo": 35
+   },
+   "pool_rows": 258
+  },
+  {
+   "dropped": 20,
+   "effective_by_language": {
+    "cs": 85,
+    "de": 107,
+    "en": 82,
+    "hi": 71,
+    "it": 88,
+    "sw": 90,
+    "xh": 18,
+    "yo": 86
+   },
+   "effective_total": 627,
+   "matches_trainer_config": true,
+   "pool": "cov25",
+   "pool_by_language": {
+    "cs": 85,
+    "de": 121,
+    "en": 82,
+    "hi": 71,
+    "it": 94,
+    "sw": 90,
+    "xh": 18,
+    "yo": 86
+   },
+   "pool_rows": 647
+  }
+ ]
+}
+AUDIT_PASS
