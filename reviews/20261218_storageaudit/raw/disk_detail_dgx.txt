@@ -1,0 +1,182 @@
+### mix depth2
+127G	/home/gabriele/disk/mix
+43G	/home/gabriele/disk/mix/pl-yg/yg
+43G	/home/gabriele/disk/mix/pl-yg
+29G	/home/gabriele/disk/mix/nl_yg/yg
+29G	/home/gabriele/disk/mix/nl_yg
+28G	/home/gabriele/disk/mix/es_d2
+11G	/home/gabriele/disk/mix/es_d2/mlsroot
+9,5G	/home/gabriele/disk/mix/es
+8,8G	/home/gabriele/disk/mix/es_d2/cv
+8,7G	/home/gabriele/disk/mix/es_d2/vp
+5,3G	/home/gabriele/disk/mix/pl_cvpool/cv
+5,3G	/home/gabriele/disk/mix/pl_cvpool
+5,2G	/home/gabriele/disk/mix/pl
+4,8G	/home/gabriele/disk/mix/nl_cvpool/cv
+4,8G	/home/gabriele/disk/mix/nl_cvpool
+4,4G	/home/gabriele/disk/mix/pl/vp
+4,4G	/home/gabriele/disk/mix/es/vp
+4,4G	/home/gabriele/disk/mix/es/cv
+3,2G	/home/gabriele/disk/mix/nl
+2,4G	/home/gabriele/disk/mix/nl/vp
+777M	/home/gabriele/disk/mix/pl/fleurs
+732M	/home/gabriele/disk/mix/es/fleurs
+640M	/home/gabriele/disk/mix/nl/fleurs
+344M	/home/gabriele/disk/mix/pl_cva1/cv
+344M	/home/gabriele/disk/mix/pl_cva1
+145M	/home/gabriele/disk/mix/nl/cv
+86M	/home/gabriele/disk/mix/pl/dev
+76M	/home/gabriele/disk/mix/nl/dev
+50M	/home/gabriele/disk/mix/es_d2/vpfroot
+4,0K	/home/gabriele/disk/mix/pl-yg/tmp
+4,0K	/home/gabriele/disk/mix/pl/tmp
+4,0K	/home/gabriele/disk/mix/pl_cvpool/tmp
+4,0K	/home/gabriele/disk/mix/pl_cva1/tmp
+4,0K	/home/gabriele/disk/mix/nl_yg/tmp
+4,0K	/home/gabriele/disk/mix/nl/tmp
+4,0K	/home/gabriele/disk/mix/nl_cvpool/tmp
+4,0K	/home/gabriele/disk/mix/es/tmp
+4,0K	/home/gabriele/disk/mix/es_d2/tmp
+### mix ext-bytes
+134460162830   708129 wav
+    84553911        2 jsonl
+    57646333       12 json
+    45054278        1 txt
+    23413677        2 teacher.json
+     2391431        2 tsv
+        5224        2 log
+          60        3 [none]
+### mix mtime+count
+2026-10 count=438100 bytes=78335720590
+2026-11 count=270053 bytes=56337507154
+### mix symlinks
+### mix sample-files
+/home/gabriele/disk/mix/nl/vp/20171214-0900-PLENARY-4-nl_20171214-09_27_51_14.wav
+/home/gabriele/disk/mix/nl/vp/20090401-0900-PLENARY-13-nl_20090401-18_04_01_7.wav
+/home/gabriele/disk/mix/nl/vp/20090204-0900-PLENARY-12-nl_20090204-17_10_48_6.wav
+/home/gabriele/disk/mix/nl/vp/20190313-0900-PLENARY-nl_20190313-21_56_52_0.wav
+/home/gabriele/disk/mix/nl/vp/20110707-0900-PLENARY-3-nl_20110707-09_14_23_2.wav
+/home/gabriele/disk/mix/nl/vp/20200917-0900-PLENARY-nl_20200917-08_55_43_16.wav
+/home/gabriele/disk/mix/nl/vp/20150430-0900-PLENARY-5-nl_20150430-11_12_55_2.wav
+/home/gabriele/disk/mix/nl/vp/20180912-0900-PLENARY-nl_20180912-20_51_50_10.wav
+/home/gabriele/disk/mix/nl/vp/20181115-0900-PLENARY-nl_20181115-10_52_05_7.wav
+/home/gabriele/disk/mix/nl/vp/20140715-0900-PLENARY-7-nl_20140715-16_20_03_7.wav
+/home/gabriele/disk/mix/nl/vp/20120118-0900-PLENARY-18-nl_20120118-16_47_07_2.wav
+/home/gabriele/disk/mix/nl/vp/20151006-0900-PLENARY-13-nl_20151006-18_21_55_11.wav
+/home/gabriele/disk/mix/nl/vp/20110119-0900-PLENARY-11-nl_20110119-17_40_10_0.wav
+/home/gabriele/disk/mix/nl/vp/20120524-0900-PLENARY-3-nl_20120524-09_56_14_3.wav
+/home/gabriele/disk/mix/nl/vp/20150707-0900-PLENARY-16-nl_20150707-20_21_42_6.wav
+/home/gabriele/disk/mix/nl/vp/20110407-0900-PLENARY-3-nl_20110407-09_23_56_3.wav
+/home/gabriele/disk/mix/nl/vp/20140226-0900-PLENARY-5-nl_20140226-11_34_45_2.wav
+/home/gabriele/disk/mix/nl/vp/20170406-0900-PLENARY-6-nl_20170406-11_25_37_9.wav
+/home/gabriele/disk/mix/nl/vp/20091125-0900-PLENARY-14-nl_20091125-18_41_37_3.wav
+/home/gabriele/disk/mix/nl/vp/20110120-0900-PLENARY-12-nl_20110120-16_22_32_1.wav
+/home/gabriele/disk/mix/nl/vp/20140415-0900-PLENARY-5-nl_20140415-09_21_52_4.wav
+/home/gabriele/disk/mix/nl/vp/20100617-0900-PLENARY-5-nl_20100617-10_23_20_5.wav
+/home/gabriele/disk/mix/nl/vp/20110608-0900-PLENARY-10-nl_20110608-16_30_44_5.wav
+/home/gabriele/disk/mix/nl/vp/20131212-0900-PLENARY-3-nl_20131212-09_57_48_11.wav
+/home/gabriele/disk/mix/nl/vp/20170213-0900-PLENARY-16-nl_20170213-21_41_44_12.wav
+### mix docs-scripts-manifests
+224116 2026-10-26 /home/gabriele/disk/mix/es_d2/vpfroot/audit-es/check_vp.teacher.json
+153008 2026-10-26 /home/gabriele/disk/mix/es_d2/vpfroot/audit-es/teacher_train_vp.json
+8507608 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/plan_es.json
+1222879 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/eval_mls_es.json
+9695515 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/train_80h_es.json
+2413810 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/train_20h_es.json
+417677 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/eval_fleurs_es.json
+1640556 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/eval_es_all.json
+599086 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/train_5h_es.json
+4839603 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/manifests/train_40h_es.json
+83654955 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/meta/mls_es_train.jsonl
+898956 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/meta/mls_es_test.jsonl
+1791549 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/meta/fleurs_es_419_train.tsv
+599882 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/meta/fleurs_es_419_test.tsv
+45054278 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/text/es_pool.txt
+1391 2026-10-26 /home/gabriele/disk/mix/es_d2/mlsroot/hours_es.json
+### ft-audio depth2
+31G	/home/gabriele/disk/ft-audio
+15G	/home/gabriele/disk/ft-audio/ar_donor_20261204
+14G	/home/gabriele/disk/ft-audio/ar_donor_20261204/wav
+5,7G	/home/gabriele/disk/ft-audio/mls_nl
+5,4G	/home/gabriele/disk/ft-audio/mls_es
+4,2G	/home/gabriele/disk/ft-audio/ar_a1
+3,6G	/home/gabriele/disk/ft-audio/ar_a1/cv
+660M	/home/gabriele/disk/ft-audio/ar_donor_20261204/raw
+589M	/home/gabriele/disk/ft-audio/ar_a1/fleurs
+342M	/home/gabriele/disk/ft-audio/fleurs_es
+230M	/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1
+230M	/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2
+173M	/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests
+108M	/home/gabriele/disk/ft-audio/fleurs_nl
+4,7M	/home/gabriele/disk/ft-audio/ar_a0
+### ft-audio ext-bytes
+ 30765018232   105824 wav
+   761881052       24 jsonl
+   548055468       15 parquet
+   143156571        3 csv
+       67206        2 md
+       22046        4 json
+### ft-audio mtime+count
+2026-10 count=56527 bytes=16695309452
+2026-12 count=49345 bytes=15522891123
+### ft-audio symlinks
+### ft-audio sample-files
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/README.md
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/dev.csv
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/train.csv
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/test.csv
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00007-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00007-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00002-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00003-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00002-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00004-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00001-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00005-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00001-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00004-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00000-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/README_fixie.md
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/test-00006-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00006-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00005-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/validation-00003-of-00008.parquet
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_heldout_all.jsonl
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_train_k1match.jsonl
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/RELABEL_V2_REPORT.json
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/excluded.jsonl
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/after_train_full_plus_heldout.jsonl
+### ft-audio docs-scripts-manifests
+5524 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/README.md
+3091793 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/dev.csv
+137182699 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/train.csv
+2882079 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/raw/masc_meta/test.csv
+61682 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/raw/cv17_ar/README_fixie.md
+4608169 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_heldout_all.jsonl
+13548834 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_train_k1match.jsonl
+9040 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/RELABEL_V2_REPORT.json
+40302 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/excluded.jsonl
+80556992 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/after_train_full_plus_heldout.jsonl
+1938727 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_eval.jsonl
+75948823 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_train_full.jsonl
+63908460 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/pool_cv_before.jsonl
+3524486 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_heldout_all.jsonl
+10359511 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_k1match.jsonl
+40302 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/excluded.jsonl
+1148 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/split_stats.json
+61896890 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/after_train_full_plus_heldout.jsonl
+1480076 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_eval.jsonl
+58372404 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_full.jsonl
+44994129 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/pool_cv_before.jsonl
+45509438 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/pool_all.jsonl
+2806 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/build_stats.json
+4606001 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/ar_heldout_all.jsonl
+13543187 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/ar_train_k1match.jsonl
+9052 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/RELABEL_V2_REPORT.json
+40302 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/excluded.jsonl
+80528669 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/after_train_full_plus_heldout.jsonl
+1937517 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/ar_eval.jsonl
+75922668 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/ar_train_full.jsonl
+63879499 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2_superseded_r1/pool_cv_before.jsonl
+50102552 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/pool_scan.jsonl
+4593114 2026-12-04 /home/gabriele/disk/ft-audio/ar_donor_20261204/pool_extra.jsonl

@@ -1,0 +1,54 @@
+HOST edgexpert-944a
+Fri Dec 18 05:08:38 PM UTC 2026
+==DISK==
+total 24
+drwxrwxr-x   4 gabriele gabriele  4096 Oct 28 09:54 .
+drwxr-x--- 109 gabriele gabriele 12288 Dec 16 11:24 ..
+drwxrwxr-x  10 gabriele gabriele  4096 Dec  4 12:53 ft-audio
+drwxrwxr-x   9 gabriele gabriele  4096 Oct 29 21:06 mix
+==MIX==
+total 36
+drwxrwxr-x 9 gabriele gabriele 4096 Oct 29 21:06 .
+drwxrwxr-x 4 gabriele gabriele 4096 Oct 28 09:54 ..
+drwxrwxr-x 5 gabriele gabriele 4096 Oct 23 09:37 es
+drwxrwxr-x 7 gabriele gabriele 4096 Oct 26 11:18 es_d2
+drwxrwxr-x 5 gabriele gabriele 4096 Oct 28 09:54 nl
+drwxrwxr-x 3 gabriele gabriele 4096 Oct 28 09:54 nl_cvpool
+drwxrwxr-x 4 gabriele gabriele 4096 Oct 29 21:07 nl_oodyg
+drwxrwxr-x 3 gabriele gabriele 4096 Oct 28 09:54 nl_yg
+drwxrwxr-x 4 gabriele gabriele 4096 Oct 29 10:50 nl_yg2
+==FT==
+total 1004
+drwxrwxr-x 10 gabriele gabriele   4096 Dec  4 12:53 .
+drwxrwxr-x  4 gabriele gabriele   4096 Oct 28 09:54 ..
+drwxrwxr-x  2 gabriele gabriele   4096 Oct 24 12:46 ar_a0
+drwxrwxr-x  4 gabriele gabriele   4096 Oct 24 13:19 ar_a1
+drwxrwxr-x  4 gabriele gabriele   4096 Oct 24 15:38 ar_a2
+drwxrwxr-x  4 gabriele gabriele   4096 Dec  4 12:53 ar_donor_20261204
+drwxrwxr-x  2 gabriele gabriele  45056 Oct 23 09:56 fleurs_es
+drwxrwxr-x  2 gabriele gabriele  12288 Oct 28 09:15 fleurs_nl
+drwxrwxr-x  2 gabriele gabriele 520192 Oct 23 09:56 mls_es
+drwxrwxr-x  2 gabriele gabriele 413696 Oct 28 09:54 mls_nl
+==DU-DISK1==
+188G	/home/gabriele/disk
+98G	/home/gabriele/disk/mix
+90G	/home/gabriele/disk/ft-audio
+==DU-MIX1==
+98G	/home/gabriele/disk/mix
+49G	/home/gabriele/disk/mix/nl_yg2
+28G	/home/gabriele/disk/mix/es_d2
+9.5G	/home/gabriele/disk/mix/es
+4.4G	/home/gabriele/disk/mix/nl_yg
+3.2G	/home/gabriele/disk/mix/nl_oodyg
+2.8G	/home/gabriele/disk/mix/nl
+1.8G	/home/gabriele/disk/mix/nl_cvpool
+==DU-FT1==
+90G	/home/gabriele/disk/ft-audio
+75G	/home/gabriele/disk/ft-audio/ar_a2
+5.4G	/home/gabriele/disk/ft-audio/mls_es
+4.5G	/home/gabriele/disk/ft-audio/mls_nl
+4.2G	/home/gabriele/disk/ft-audio/ar_a1
+718M	/home/gabriele/disk/ft-audio/ar_donor_20261204
+342M	/home/gabriele/disk/ft-audio/fleurs_es
+59M	/home/gabriele/disk/ft-audio/fleurs_nl
+4.7M	/home/gabriele/disk/ft-audio/ar_a0

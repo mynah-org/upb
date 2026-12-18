@@ -1,0 +1,497 @@
+
+== dgx LIVE ==
+PENDING SA-E1-DGX-EXPDACQ23-EXP274-GEN | UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json EXPDACQ-S23-EMA $HOME/upb-runtime/exp/nc1/DEACQ-S23/train/checkpoint_000500.pt expde274 /home/gabriele/upb-runtime/staging-exp/exp_de274.jsonl e58f996
+PENDING SA-E1-DGX-EXPDACQ23-EXP274-SCORE | bash $HOME/upb/experiments/nc1/preserve_score.sh EXPDACQ-S23-EMA@$HOME/upb-runtime/exp/nc1/EXPDACQ-S23-EMA/gen_expde274 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{"status":"COMPLETE" if r==0 else "FAILED","rc":r,"log":sys.argv[1]}},open(sys.argv[3],"w"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc
+PENDING SA-E1-DGX-EXPSEQDEREPLAY23-EXP274-GEN | UPB_STAGE_ESTIMATE_H=0.3 UPB_EVAL_UPBN_REV=e58f996 UPB_GENERATE_LANGUAGES=de UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json EXPSEQDEREPLAY-S23-EMA $HOME/upb-runtime/exp/nc1/SEQDEREPLAY-S23/train/checkpoint_000500.pt expde274 /home/gabriele/upb-runtime/staging-exp/exp_de274.jsonl e58f996
+PENDING SA-E1-DGX-EXPSEQDEREPLAY23-EXP274-SCORE | bash $HOME/upb/experiments/nc1/preserve_score.sh EXPSEQDEREPLAY-S23-EMA@$HOME/upb-runtime/exp/nc1/EXPSEQDEREPLAY-S23-EMA/gen_expde274 > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{"status":"COMPLETE" if r==0 else "FAILED","rc":r,"log":sys.argv[1]}},open(sys.argv[3],"w"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc
+== dgx broader path hits in any field ==
+
+== dgx2 LIVE ==
+HELD SA-R0R5-SCORE-SMOKE-FX3B | bash $HOME/upb/experiments/nc1/preserve_score.sh R0R4-FX3B-SMOKE-EMA@$HOME/upb-runtime/exp/nc1/R0R4-FX3B-SMOKE-EMA/gen_fr_fx3b > {run_dir}/preserve.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({"status":"COMPLETE" if r==0 else "FAILED","rc":r,"log":sys.argv[1]},open(sys.argv[3],"w"),indent=1)' {run_dir}/preserve.log $rc {run_dir}/results.json; exit $rc
+== dgx2 broader path hits in any field ==
+drwxrwxr-x 21 gabriele gabriele 4096 dic 17 21:22 /home/gabriele/upb
+#!/usr/bin/env bash
+# One queue step of the cycle of 2026-12-12 (docs/NEXT_CYCLE.md, "Cycle NC1"), through the standalone launchers only.
+# usage: run.sh STEP RESULT.json ARGS...
+#   smoke   ARM PARENT [acquire3 options]        6-step bounded smoke of a recipe (no gate), then its weights are removed
+#   train   ARM PARENT [acquire3 options]        gated training: a fresh gate of stage $UPB_GATE_STAGE (default NC1) from the installed ledger
+#   read    ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation + probe scoring (REV: upbn revision of the evaluator
+#                                                bundle; default = this commit, for arms trained from this checkout)
+#   gen     ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation only (machine 2: scoring is done on machine 1)
+#   score   ARM PANEL_NAME                       probe scoring of a generation directory already under ARM
+#   retain  ARM                                  snapshot + removal of the full checkpoint, generated audio to FLAC
+#   chimera ARM BACKBONE_CKPT ENCODER_CKPT       diagnostic file ARM/chimera.pt (experiments/r9/next/derive_chimera.py)
+#   modscale ARM CKPT ROW SCALE                  diagnostic file ARM/chimera.pt with one modifier vector scaled
+#   merge   ARM PARENT A_CKPT B_CKPT LAMBDA    diagnostic file ARM/chimera.pt = P + LAMBDA*((A-P)+(B-P)) (derive_merge.py)
+#   preserve ARM CHECKPOINT [REV]                generation of the parent-language preservation panel (campaign's
+#                                                panel_test8, 12 rows per language, seeds 11 and 29) into ARM/gen_pv
+#   infer-parity ARM RELEASE_DIR EVAL_GEN_DIR    standalone loader (inference/upb_tts.py, PyPI pocket-tts under
+#                                                $UPB_RUNTIME/infer-deps) against an evaluator generation; timing, memory, bfloat16
+#   matched ARM ITEMS_GEN_DIR MIXED23_DIR G0_RELEASE_DIR RELEASE_DIR   the release candidate (standalone loader), Mixed23
+#                                                and generation 0 on the same items, prompts and seeds (tools/release/matched_panel.py)
+#   gen-lang ARM CHECKPOINT PANEL_NAME PANEL.jsonl LANGS [REV]   generation of a panel of the named languages (seeds 11 and 29) into ARM/gen_PANEL_NAME
+#   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
+# Weights: the generation steps (read, gen, preserve, gen-lang) evaluate the RAW weights unless UPB_GEN_WEIGHTS=ema is
+# set; an EMA generation goes into an arm directory of its own, named *-EMA (ARM names the output directory, the
+# checkpoint is given by path), so raw and EMA files of one checkpoint never share a directory. Each side refuses
+# the other: UPB_GEN_WEIGHTS=ema with another arm name, an arm named *-EMA without it, any other step with it.
+# Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
+set -uo pipefail
+STEP=${1:?}; RES=${2:?}; shift 2
+S=$(cd "$(dirname "$0")/../../standalone" && pwd)
+. "$S/env.sh" || exit 2
+X="$UPB_RUNTIME/exp/nc1"; mkdir -p "$X" "$(dirname "$RES")"; LOG="${RES%.json}.log"; CFG=2
+R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")")
+step() {
+  set -e
+  [[ "${1:-}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "ARM must be a plain name (letters, digits, . _ -), got '${1:-}'" >&2; return 2; }
+  W=(); WEXP=raw
+  case "$STEP" in read|gen|preserve|gen-lang)
+      if [[ "${UPB_GEN_WEIGHTS:-}" == ema && "$1" == *-EMA ]]; then W=(--weights ema); WEXP=ema
+      elif [[ -n "${UPB_GEN_WEIGHTS:-}" || "$1" == *-[Ee][Mm][Aa] ]]; then echo "weights: UPB_GEN_WEIGHTS=ema and an arm named *-EMA go together (got '${UPB_GEN_WEIGHTS:-}', arm '$1')" >&2; return 2; fi ;;
+    *) if [[ -n "${UPB_GEN_WEIGHTS:-}" ]]; then echo "UPB_GEN_WEIGHTS applies to the generation steps only, not to $STEP" >&2; return 2; fi ;;
+  esac
+  # the evaluator records the weights it used: a generation directory is accepted only with the expected record
+  # (also one found already complete, which the read / gen steps do not generate again)
+  recorded() { "$UPB_PY" -c "import json,sys; w=json.load(open(sys.argv[1]))['contract']['checkpoint'].get('weights'); sys.exit(0 if w==sys.argv[2] else 'weights: %s records %r, this step expects %r' % (sys.argv[1], w, sys.argv[2]))" "$1/results.json" "$WEXP"; }
+  case "$STEP" in
+    smoke)  ARM=$1; PARENT=$2; shift 2; D="$X/_smoke/$ARM.$(date -u +%Y%m%dT%H%M%SZ)"
+            UPB_STAGE_ESTIMATE_H=0.05 bash "$S/run_train.sh" "$D" "$PARENT" "$@" --steps 6 --eval-every 3 --warmup 2 --max-donor-rows 200 --max-replay-rows 70
+            test -s "$D/train/checkpoint_000006.pt"; "$UPB_PY" "$S/validation/cleanup.py" "$D" "$D/cleanup.json" ;;
+    train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; STAGE=${UPB_GATE_STAGE:-NC1}; G="$D/gate_$STAGE.$(date -u +%Y%m%dT%H%M%SZ).json"
+            "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" "$STAGE" "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" UPB_GATE_STAGE="$STAGE" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
+            "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
+    read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"
+            if [[ ! -s "$D/results.json" ]]; then [[ -e "$D" ]] && mv "$D" "$D.failed_$(date -u +%Y%m%dT%H%M%SZ)"
+              UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.2} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" ${W[@]+"${W[@]}"}; fi
+            recorded "$D"
+            [[ "$STEP" == gen ]] || bash "$S/run_score.sh" "$D" "$ARM" "$CFG" ;;
+    score)  ARM=$1; PN=$2; bash "$S/run_score.sh" "$X/$ARM/gen_$PN" "$ARM" "$CFG" ;;
+    retain) ARM=$1; D="$X/$ARM"
+            CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$D/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
+            for g in "$D"/gen_*; do      # finished generations only (a directory set aside as .failed_* keeps its files); an `if`, so the loop's status is not a skipped directory's
+              if [[ -d "$g" && "$g" != *.failed_* && "$g" != *.partial_* && -s "$g/results.json" && ! -e "$g/flac_manifest.json" ]]; then "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; fi
+            done ;;
+    chimera) ARM=$1; BB=$2; ENC=$3; mkdir -p "$X/$ARM"    # diagnostic: backbone of one arm, encoder of another (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
+    modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_modscale.py" "$CK" "$X/$ARM/chimera.pt" "$ROW" "$SC" ;;
+    merge)  ARM=$1; P=$2; A=$3; B=$4; LAM=$5; mkdir -p "$X/$ARM"    # diagnostic weight merge of two arms of one parent (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_merge.py" "$P" "$A" "$B" "$X/$ARM/chimera.pt" "$LAM" ;;
+    preserve) ARM=$1; CK=$2; REV=${3:-$(upb_commit)}; D="$X/$ARM/gen_pv"; PAN="$UPB_STAGE/regression/upb_native_r9/panels/panel_test8.jsonl"
+            echo "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711  $PAN" | sha256sum -c --quiet
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ${W[@]+"${W[@]}"}; recorded "$D" ;;
+    infer-parity) ARM=$1; REL=$2; GEN=$3; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
+            UPB_STAGE_ESTIMATE_H=0.1 upb_guard_budget "$D/guards" || exit 4
+            test -d "$UPB_RUNTIME/infer-deps/pocket_tts"; test ! -e "$D/parity.json"
+            PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/inference/parity_check.py" "$REL" "$UPB_FOUNDATION" "$GEN" "$D/parity.json" ;;
+    matched) ARM=$1; ITEMS=$2; M23=$3; G0=$4; REL=$5; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.4} upb_guard_budget "$D/guards" || exit 4
+            PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/tools/release/matched_panel.py" "$ITEMS" "$M23" "$G0" "$REL" "$UPB_FOUNDATION" "$D/gen" \
+              --phoneme-root "$UPB_PHONEME_ROOT" --pocket-deps "$UPB_RUNTIME/infer-deps" ;;
+--preserve--
+#!/usr/bin/env bash
+# Machine 1, CPU: parent-language preservation of cycle arms. For each ARM: fetch ARM/gen_pv from the peer if it was
+# generated there, then the campaign's recognition stage unchanged (prepare_recognition_input.py + score_recognition.py,
+# read from the campaign tree, hashes recorded; device cpu), then one table: phone error rate per language beside the
+# real-speech floor and the generations at the frame cap. References: any "NAME=DIR" argument (a directory holding
+# recognition.json and recognition_input.json, e.g. the parent's campaign readout).
+# usage: preserve_score.sh ARM|NAME=DIR|NAME@GEN_DIR ...        (run inside tmux)
+set -euo pipefail
+S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
+X="$UPB_RUNTIME/exp/nc1"; . "$(dirname "$0")/fetch.sh"; COND=${UPB_PRESERVE_CONDITION:-upb_true_cfg2}; MAX_REAL_PER=0.40; PREP="$UPB_STAGE/regression/upb_native/prepare_recognition_input.py"; SCORE="$UPB_STAGE/fable-experiments/bin/score_recognition.py"
+CTC_ROOT="$HOME/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots"
+CTC_CANDIDATES=()
+for d in "$CTC_ROOT"/*; do
+  if [[ -d "$d" && -s "$d/preprocessor_config.json" && -s "$d/config.json" && -s "$d/vocab.json" ]]; then CTC_CANDIDATES+=("$d"); fi
+done
+[[ ${#CTC_CANDIDATES[@]} -eq 1 ]] || { echo "expected exactly one complete CTC snapshot, found ${#CTC_CANDIDATES[@]}" >&2; exit 2; }
+CTC=${CTC_CANDIDATES[0]}
+[[ -s "$PREP" && -s "$SCORE" && -x "$UPB_STAGE/cpu.sh" ]] || { echo "scoring tools or cpu wrapper missing" >&2; exit 2; }
+DIRS=(); FAILED=0; pyrc=0; declare -A SEEN_NAMES=(); TMP_FILES=()
+cleanup_tmp() { local f; for f in ${TMP_FILES[@]+"${TMP_FILES[@]}"}; do if [[ -d "$f" ]]; then rm -rf -- "$f" || true; elif [[ -e "$f" || -L "$f" ]]; then rm -f -- "$f" || true; fi; done; }
+trap cleanup_tmp EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+fail() { FAILED=1; echo "$*" >&2; }
+valid_score_json() {
+  "$UPB_PY" - "$1" "$COND" "$2" <<'PY'
+import json, math, sys
+p, cond, input_path = sys.argv[1:]
+try:
+    d = json.load(open(p, encoding="utf-8"))
+except Exception as exc:
+    raise SystemExit(f"invalid scorer JSON: {p}: {exc}")
+try:
+    inp = json.load(open(input_path, encoding="utf-8"))
+except Exception as exc:
+    raise SystemExit(f"invalid recognition input: {input_path}: {exc}")
+if not isinstance(d, dict) or not isinstance(d.get("by_condition_language"), dict) or not isinstance(d.get("real_speech_floor"), dict):
+    raise SystemExit(f"scorer JSON missing required tables: {p}")
+expected = {r.get("language") for r in inp.get("records", []) if r.get("condition", cond) == cond and r.get("language")}
+selected = {}
+for key, value in d["by_condition_language"].items():
+    key = str(key)
+    if "|" in key:
+        prefix, language = key.rsplit("|", 1)
+        if prefix != cond:
+            continue
+    else:
+        language = key
+    if not language or not isinstance(value, dict):
+        continue
+    per = value.get("per")
+    if isinstance(per, (int, float)) and not isinstance(per, bool) and math.isfinite(per):
+        selected[language] = per
+if not selected:
+    raise SystemExit(f"scorer JSON has no valid row for requested condition {cond}: {p}")
+if not expected:
+    raise SystemExit(f"recognition input has no records for requested condition {cond}: {input_path}")
+missing = sorted(expected - set(selected))
+if missing:
+    raise SystemExit(f"scorer JSON is missing languages for {cond}: {missing}")
+PY
+}
+valid_input_json() {
+  "$UPB_PY" - "$1" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+if not isinstance(d, dict) or not isinstance(d.get("records"), list) or not d["records"]:
+    raise SystemExit(f"recognition input has no records: {sys.argv[1]}")
+PY
+}
+for ARG in "$@"; do
+  if [[ "$ARG" == *=* ]]; then
+    NAME=${ARG%%=*}; D=${ARG#*=}
+    [[ "$NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -n "$D" ]] || { fail "invalid reference argument: $ARG"; continue; }
+    [[ -z "${SEEN_NAMES[$NAME]+x}" ]] || { fail "duplicate result name: $NAME"; continue; }
+    SEEN_NAMES[$NAME]=1
+    [[ -s "$D/recognition.json" && -s "$D/recognition_input.json" ]] || { fail "reference missing scorer artifacts: $NAME=$D"; continue; }
+    if ! valid_input_json "$D/recognition_input.json" || ! valid_score_json "$D/recognition.json" "$D/recognition_input.json"; then fail "invalid reference scorer artifacts: $NAME=$D"; continue; fi
+    DIRS+=("$NAME=$D")
+    continue
+--grep-nc1--
+--grep-staging-r9--
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_train_repa.sh
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_secondary.sh
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_eval.sh
+drwxrwxr-x 22 gabriele gabriele 4096 Dec 16 13:37 /home/gabriele/upb
+#!/usr/bin/env bash
+# One queue step of the cycle of 2026-12-12 (docs/NEXT_CYCLE.md, "Cycle NC1"), through the standalone launchers only.
+# usage: run.sh STEP RESULT.json ARGS...
+#   smoke   ARM PARENT [acquire3 options]        6-step bounded smoke of a recipe (no gate), then its weights are removed
+#   train   ARM PARENT [acquire3 options]        gated training: a fresh gate of stage $UPB_GATE_STAGE (default NC1) from the installed ledger
+#   read    ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation + probe scoring (REV: upbn revision of the evaluator
+#                                                bundle; default = this commit, for arms trained from this checkout)
+#   gen     ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation only (machine 2: scoring is done on machine 1)
+#   score   ARM PANEL_NAME                       probe scoring of a generation directory already under ARM
+#   retain  ARM                                  snapshot + removal of the full checkpoint, generated audio to FLAC
+#   chimera ARM BACKBONE_CKPT ENCODER_CKPT       diagnostic file ARM/chimera.pt (experiments/r9/next/derive_chimera.py)
+#   modscale ARM CKPT ROW SCALE                  diagnostic file ARM/chimera.pt with one modifier vector scaled
+#   merge   ARM PARENT A_CKPT B_CKPT LAMBDA    diagnostic file ARM/chimera.pt = P + LAMBDA*((A-P)+(B-P)) (derive_merge.py)
+#   preserve ARM CHECKPOINT [REV]                generation of the parent-language preservation panel (campaign's
+#                                                panel_test8, 12 rows per language, seeds 11 and 29) into ARM/gen_pv
+#   infer-parity ARM RELEASE_DIR EVAL_GEN_DIR    standalone loader (inference/upb_tts.py, PyPI pocket-tts under
+#                                                $UPB_RUNTIME/infer-deps) against an evaluator generation; timing, memory, bfloat16
+#   matched ARM ITEMS_GEN_DIR MIXED23_DIR G0_RELEASE_DIR RELEASE_DIR   the release candidate (standalone loader), Mixed23
+#                                                and generation 0 on the same items, prompts and seeds (tools/release/matched_panel.py)
+#   gen-lang ARM CHECKPOINT PANEL_NAME PANEL.jsonl LANGS [REV]   generation of a panel of the named languages (seeds 11 and 29) into ARM/gen_PANEL_NAME
+#   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
+# Weights: the generation steps (read, gen, preserve, gen-lang) evaluate the RAW weights unless UPB_GEN_WEIGHTS=ema is
+# set; an EMA generation goes into an arm directory of its own, named *-EMA (ARM names the output directory, the
+# checkpoint is given by path), so raw and EMA files of one checkpoint never share a directory. Each side refuses
+# the other: UPB_GEN_WEIGHTS=ema with another arm name, an arm named *-EMA without it, any other step with it.
+# Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
+set -uo pipefail
+STEP=${1:?}; RES=${2:?}; shift 2
+S=$(cd "$(dirname "$0")/../../standalone" && pwd)
+. "$S/env.sh" || exit 2
+X="$UPB_RUNTIME/exp/nc1"; mkdir -p "$X" "$(dirname "$RES")"; LOG="${RES%.json}.log"; CFG=2
+R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")")
+step() {
+  set -e
+  [[ "${1:-}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "ARM must be a plain name (letters, digits, . _ -), got '${1:-}'" >&2; return 2; }
+  W=(); WEXP=raw
+  case "$STEP" in read|gen|preserve|gen-lang)
+      if [[ "${UPB_GEN_WEIGHTS:-}" == ema && "$1" == *-EMA ]]; then W=(--weights ema); WEXP=ema
+      elif [[ -n "${UPB_GEN_WEIGHTS:-}" || "$1" == *-[Ee][Mm][Aa] ]]; then echo "weights: UPB_GEN_WEIGHTS=ema and an arm named *-EMA go together (got '${UPB_GEN_WEIGHTS:-}', arm '$1')" >&2; return 2; fi ;;
+    *) if [[ -n "${UPB_GEN_WEIGHTS:-}" ]]; then echo "UPB_GEN_WEIGHTS applies to the generation steps only, not to $STEP" >&2; return 2; fi ;;
+  esac
+  # the evaluator records the weights it used: a generation directory is accepted only with the expected record
+  # (also one found already complete, which the read / gen steps do not generate again)
+  recorded() { "$UPB_PY" -c "import json,sys; w=json.load(open(sys.argv[1]))['contract']['checkpoint'].get('weights'); sys.exit(0 if w==sys.argv[2] else 'weights: %s records %r, this step expects %r' % (sys.argv[1], w, sys.argv[2]))" "$1/results.json" "$WEXP"; }
+  case "$STEP" in
+    smoke)  ARM=$1; PARENT=$2; shift 2; D="$X/_smoke/$ARM.$(date -u +%Y%m%dT%H%M%SZ)"
+            UPB_STAGE_ESTIMATE_H=0.05 bash "$S/run_train.sh" "$D" "$PARENT" "$@" --steps 6 --eval-every 3 --warmup 2 --max-donor-rows 200 --max-replay-rows 70
+            test -s "$D/train/checkpoint_000006.pt"; "$UPB_PY" "$S/validation/cleanup.py" "$D" "$D/cleanup.json" ;;
+    train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; STAGE=${UPB_GATE_STAGE:-NC1}; G="$D/gate_$STAGE.$(date -u +%Y%m%dT%H%M%SZ).json"
+            "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" "$STAGE" "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" UPB_GATE_STAGE="$STAGE" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
+            "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
+    read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"
+            if [[ ! -s "$D/results.json" ]]; then [[ -e "$D" ]] && mv "$D" "$D.failed_$(date -u +%Y%m%dT%H%M%SZ)"
+              UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.2} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" ${W[@]+"${W[@]}"}; fi
+            recorded "$D"
+            [[ "$STEP" == gen ]] || bash "$S/run_score.sh" "$D" "$ARM" "$CFG" ;;
+    score)  ARM=$1; PN=$2; bash "$S/run_score.sh" "$X/$ARM/gen_$PN" "$ARM" "$CFG" ;;
+    retain) ARM=$1; D="$X/$ARM"
+            CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$D/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
+            for g in "$D"/gen_*; do      # finished generations only (a directory set aside as .failed_* keeps its files); an `if`, so the loop's status is not a skipped directory's
+              if [[ -d "$g" && "$g" != *.failed_* && "$g" != *.partial_* && -s "$g/results.json" && ! -e "$g/flac_manifest.json" ]]; then "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; fi
+            done ;;
+    chimera) ARM=$1; BB=$2; ENC=$3; mkdir -p "$X/$ARM"    # diagnostic: backbone of one arm, encoder of another (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
+    modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_modscale.py" "$CK" "$X/$ARM/chimera.pt" "$ROW" "$SC" ;;
+    merge)  ARM=$1; P=$2; A=$3; B=$4; LAM=$5; mkdir -p "$X/$ARM"    # diagnostic weight merge of two arms of one parent (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_merge.py" "$P" "$A" "$B" "$X/$ARM/chimera.pt" "$LAM" ;;
+    preserve) ARM=$1; CK=$2; REV=${3:-$(upb_commit)}; D="$X/$ARM/gen_pv"; PAN="$UPB_STAGE/regression/upb_native_r9/panels/panel_test8.jsonl"
+            echo "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711  $PAN" | sha256sum -c --quiet
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ${W[@]+"${W[@]}"}; recorded "$D" ;;
+    infer-parity) ARM=$1; REL=$2; GEN=$3; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
+            UPB_STAGE_ESTIMATE_H=0.1 upb_guard_budget "$D/guards" || exit 4
+            test -d "$UPB_RUNTIME/infer-deps/pocket_tts"; test ! -e "$D/parity.json"
+            PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/inference/parity_check.py" "$REL" "$UPB_FOUNDATION" "$GEN" "$D/parity.json" ;;
+    matched) ARM=$1; ITEMS=$2; M23=$3; G0=$4; REL=$5; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.4} upb_guard_budget "$D/guards" || exit 4
+            PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/tools/release/matched_panel.py" "$ITEMS" "$M23" "$G0" "$REL" "$UPB_FOUNDATION" "$D/gen" \
+              --phoneme-root "$UPB_PHONEME_ROOT" --pocket-deps "$UPB_RUNTIME/infer-deps" ;;
+--preserve--
+#!/usr/bin/env bash
+# Machine 1, CPU: parent-language preservation of cycle arms. For each ARM: fetch ARM/gen_pv from the peer if it was
+# generated there, then the campaign's recognition stage unchanged (prepare_recognition_input.py + score_recognition.py,
+# read from the campaign tree, hashes recorded; device cpu), then one table: phone error rate per language beside the
+# real-speech floor and the generations at the frame cap. References: any "NAME=DIR" argument (a directory holding
+# recognition.json and recognition_input.json, e.g. the parent's campaign readout).
+# usage: preserve_score.sh ARM|NAME=DIR|NAME@GEN_DIR ...        (run inside tmux)
+set -euo pipefail
+S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
+X="$UPB_RUNTIME/exp/nc1"; . "$(dirname "$0")/fetch.sh"; COND=${UPB_PRESERVE_CONDITION:-upb_true_cfg2}; MAX_REAL_PER=0.40; PREP="$UPB_STAGE/regression/upb_native/prepare_recognition_input.py"; SCORE="$UPB_STAGE/fable-experiments/bin/score_recognition.py"
+CTC_ROOT="$HOME/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots"
+CTC_CANDIDATES=()
+for d in "$CTC_ROOT"/*; do
+  if [[ -d "$d" && -s "$d/preprocessor_config.json" && -s "$d/config.json" && -s "$d/vocab.json" ]]; then CTC_CANDIDATES+=("$d"); fi
+done
+[[ ${#CTC_CANDIDATES[@]} -eq 1 ]] || { echo "expected exactly one complete CTC snapshot, found ${#CTC_CANDIDATES[@]}" >&2; exit 2; }
+CTC=${CTC_CANDIDATES[0]}
+[[ -s "$PREP" && -s "$SCORE" && -x "$UPB_STAGE/cpu.sh" ]] || { echo "scoring tools or cpu wrapper missing" >&2; exit 2; }
+DIRS=(); FAILED=0; pyrc=0; declare -A SEEN_NAMES=(); TMP_FILES=()
+cleanup_tmp() { local f; for f in ${TMP_FILES[@]+"${TMP_FILES[@]}"}; do if [[ -d "$f" ]]; then rm -rf -- "$f" || true; elif [[ -e "$f" || -L "$f" ]]; then rm -f -- "$f" || true; fi; done; }
+trap cleanup_tmp EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+fail() { FAILED=1; echo "$*" >&2; }
+valid_score_json() {
+  "$UPB_PY" - "$1" "$COND" "$2" <<'PY'
+import json, math, sys
+p, cond, input_path = sys.argv[1:]
+try:
+    d = json.load(open(p, encoding="utf-8"))
+except Exception as exc:
+    raise SystemExit(f"invalid scorer JSON: {p}: {exc}")
+try:
+    inp = json.load(open(input_path, encoding="utf-8"))
+except Exception as exc:
+    raise SystemExit(f"invalid recognition input: {input_path}: {exc}")
+if not isinstance(d, dict) or not isinstance(d.get("by_condition_language"), dict) or not isinstance(d.get("real_speech_floor"), dict):
+    raise SystemExit(f"scorer JSON missing required tables: {p}")
+expected = {r.get("language") for r in inp.get("records", []) if r.get("condition", cond) == cond and r.get("language")}
+selected = {}
+for key, value in d["by_condition_language"].items():
+    key = str(key)
+    if "|" in key:
+        prefix, language = key.rsplit("|", 1)
+        if prefix != cond:
+            continue
+    else:
+        language = key
+    if not language or not isinstance(value, dict):
+        continue
+    per = value.get("per")
+    if isinstance(per, (int, float)) and not isinstance(per, bool) and math.isfinite(per):
+        selected[language] = per
+if not selected:
+    raise SystemExit(f"scorer JSON has no valid row for requested condition {cond}: {p}")
+if not expected:
+    raise SystemExit(f"recognition input has no records for requested condition {cond}: {input_path}")
+missing = sorted(expected - set(selected))
+if missing:
+    raise SystemExit(f"scorer JSON is missing languages for {cond}: {missing}")
+PY
+}
+valid_input_json() {
+  "$UPB_PY" - "$1" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+if not isinstance(d, dict) or not isinstance(d.get("records"), list) or not d["records"]:
+    raise SystemExit(f"recognition input has no records: {sys.argv[1]}")
+PY
+}
+for ARG in "$@"; do
+  if [[ "$ARG" == *=* ]]; then
+    NAME=${ARG%%=*}; D=${ARG#*=}
+    [[ "$NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -n "$D" ]] || { fail "invalid reference argument: $ARG"; continue; }
+    [[ -z "${SEEN_NAMES[$NAME]+x}" ]] || { fail "duplicate result name: $NAME"; continue; }
+    SEEN_NAMES[$NAME]=1
+    [[ -s "$D/recognition.json" && -s "$D/recognition_input.json" ]] || { fail "reference missing scorer artifacts: $NAME=$D"; continue; }
+    if ! valid_input_json "$D/recognition_input.json" || ! valid_score_json "$D/recognition.json" "$D/recognition_input.json"; then fail "invalid reference scorer artifacts: $NAME=$D"; continue; fi
+    DIRS+=("$NAME=$D")
+    continue
+--grep-nc1--
+--grep-staging-r9--
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_secondary.sh
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_eval.sh
+/home/gabriele/fable-upb-staging/regression/upb_native_r9/v2/run_train_repa.sh
+# Source this file: it loads config/local.env and exports what the standalone launchers need. No default points
+# into another project's workspace; a missing variable is an error, not a fallback.
+UPB_REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+if [[ ! -f "$UPB_REPO/config/local.env" ]]; then echo "config/local.env is missing: copy config/standalone.env.example and edit it" >&2; return 2 2>/dev/null || exit 2; fi
+set -a; . "$UPB_REPO/config/local.env"; set +a
+for v in UPB_PY UPB_RUNTIME UPB_FOUNDATION UPB_HF_HOME UPB_POCKET_ROOT UPB_PHONEME_ROOT UPB_STAGE UPB_STIT_HISTORICAL UPB_MIN_FREE_GB; do
+  if [[ -z "${!v:-}" ]]; then echo "config/local.env does not set $v" >&2; return 2 2>/dev/null || exit 2; fi
+done
+export UPB_REPO UPB_CPE_ROOT="$UPB_REPO/runtime/cpe" HF_HOME="$UPB_HF_HOME" PYTHONDONTWRITEBYTECODE=1
+upb_need_free() { local free; free=$(df --output=avail -BG "$UPB_RUNTIME" | tail -1 | tr -dc 0-9)
+  if (( free < UPB_MIN_FREE_GB + ${1:-0} )); then echo "free space ${free} GB is under the ${UPB_MIN_FREE_GB} GB line plus ${1:-0} GB needed" >&2; return 5; fi; }
+upb_commit() { git -C "$UPB_REPO" rev-parse HEAD; }
+upb_clean() { [[ -z "$(git -C "$UPB_REPO" status --porcelain --untracked-files=no)" ]]; }
+--standalone-grep--
+# Source this file: it loads config/local.env and exports what the standalone launchers need. No default points
+# into another project's workspace; a missing variable is an error, not a fallback.
+UPB_REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+if [[ ! -f "$UPB_REPO/config/local.env" ]]; then echo "config/local.env is missing: copy config/standalone.env.example and edit it" >&2; return 2 2>/dev/null || exit 2; fi
+set -a; . "$UPB_REPO/config/local.env"; set +a
+for v in UPB_PY UPB_RUNTIME UPB_FOUNDATION UPB_HF_HOME UPB_POCKET_ROOT UPB_PHONEME_ROOT UPB_STAGE UPB_STIT_HISTORICAL UPB_MIN_FREE_GB; do
+  if [[ -z "${!v:-}" ]]; then echo "config/local.env does not set $v" >&2; return 2 2>/dev/null || exit 2; fi
+done
+export UPB_REPO UPB_CPE_ROOT="$UPB_REPO/runtime/cpe" HF_HOME="$UPB_HF_HOME" PYTHONDONTWRITEBYTECODE=1
+upb_need_free() { local free; free=$(df --output=avail -BG "$UPB_RUNTIME" | tail -1 | tr -dc 0-9)
+  if (( free < UPB_MIN_FREE_GB + ${1:-0} )); then echo "free space ${free} GB is under the ${UPB_MIN_FREE_GB} GB line plus ${1:-0} GB needed" >&2; return 5; fi; }
+upb_commit() { git -C "$UPB_REPO" rev-parse HEAD; }
+upb_clean() { [[ -z "$(git -C "$UPB_REPO" status --porcelain --untracked-files=no)" ]]; }
+--standalone-grep--
+UPB_PY=$HOME/upb-env/bin/python                      # UPB's own Python environment (standalone/make_env.sh)
+UPB_RUNTIME=$HOME/upb-runtime                        # queues, worker runtime, run directories of standalone entries
+UPB_FOUNDATION=$HOME/upb-runtime/foundation/english24l   # model.safetensors + tokenizer.json + model.yaml (standalone/link_foundation.sh)
+UPB_HF_HOME=$HOME/upb-runtime/hf                     # hub cache used by UPB jobs (starts empty; nothing is copied)
+UPB_POCKET_ROOT=$HOME/upb-remote-evacuation-20261129/upb-pocket-tts    # pinned Pocket TTS training tree (kept in place)
+UPB_PHONEME_ROOT=$HOME/upb-remote-evacuation-20261129/upb-remote       # pinned phoneme serving tree (kept in place)
+UPB_STAGE=$HOME/fable-upb-staging                    # datasets, manifests, probes (kept in place)
+UPB_STIT_HISTORICAL=$HOME/stit-integration/src       # STIT as used by every R9 / R10 readout (commit ff68d3d)
+UPB_MIN_FREE_GB=350                                  # a standalone GPU entry refuses to start below this
+--cpu.sh--
+#!/bin/bash
+# CPU-only, low-priority, memory-capped runner for preflight. Usage: ../cpu.sh script.py args...
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 TOKENIZERS_PARALLELISM=false
+ulimit -v $((48*1024*1024))
+exec nice -n 15 /home/gabriele/mynah-s2s/.venv-v2/bin/python "$@"
+--eos_dump-entry--
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:10:# usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=60]
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:23:sha256sum "$EVAL" "$N/eos_dump.py" "$N/run_eos_dump.sh" "$CKPT" "$R9/panels/acq/kab_eval.jsonl" "$R9/panels/panel_test8.jsonl" > "$OUT/source_hashes.sha256"
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:25:  "$PY" "$N/eos_dump.py" "$EVAL" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" --cpe-root "$CPE" --pocket-root "$REMOTE/upb-pocket-tts" \
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:34:parts = {n: (json.load(open(f"{out}/{n}/eos_dump.json")) if os.path.exists(f"{out}/{n}/eos_dump.json") else {"status": "MISSING"}) for n in ("kab", "preserve")}
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:38:with open(f"{out}/eos_dump.json.tmp", "w") as f:
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:40:os.replace(f"{out}/eos_dump.json.tmp", f"{out}/eos_dump.json")
+#!/usr/bin/env bash
+# Head-silenced trajectory dumps of ONE checkpoint for the EOS head refit (GPU, inference only): the Kabyle evaluation
+# rows and the preservation panel of the parents' languages, raw weights, the selected guidance value, seed 11, true
+# language id. The head is silenced (threshold 1e9), so every item runs to the frame cap and the states after the
+# true end exist. Not a readout: each directory holds EOS_DUMP.json and no standard result. Written 2026-12-11 off
+# the worker; NOT YET RUN. The items are the standard panels: fit, offline replay and free-running confirmation are
+# separated afterwards BY SPEAKER (eos_fit_adapter.split_of), so the confirmation reads speakers the fit never saw.
+# PER_LANGUAGE defaults to 60 (the evaluator takes what the panel holds): a per-language early-stop limit needs
+# about 20 replay items per language, with fewer the language is INCONCLUSIVE, not passed.
+# usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=60]
+set -euo pipefail
+OUT=${1:?}; CKPT=${2:?}; NKAB=${3:-200}; NPER=${4:-60}
+STAGE=/home/gabriele/fable-upb-staging
+G=$STAGE/gap_cycle_20261211; R9=$STAGE/regression/upb_native_r9; N=$G/experiments/r9/next
+REMOTE=/home/gabriele/upb-remote-evacuation-20261129
+PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
+export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
+EVAL=$R9/v2/eval_upb_native.py
+CPE=/home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder
+CFG=$(python3 -c "import json,sys; print(float(json.load(open(sys.argv[1]))['cfg']))" "$R9/runs/W1_SELECTION.json")
+test -s "$CKPT"; test ! -e "$OUT"; mkdir -p "$OUT"
+BEFORE=$(sha256sum "$CKPT" | cut -d' ' -f1)
+sha256sum "$EVAL" "$N/eos_dump.py" "$N/run_eos_dump.sh" "$CKPT" "$R9/panels/acq/kab_eval.jsonl" "$R9/panels/panel_test8.jsonl" > "$OUT/source_hashes.sha256"
+dump() { local name=$1 man=$2; shift 2
+  "$PY" "$N/eos_dump.py" "$EVAL" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" --cpe-root "$CPE" --pocket-root "$REMOTE/upb-pocket-tts" \
+    --phoneme-root "$REMOTE/upb-remote" --manifest "$man" --out "$OUT/$name" --seed 11 --cfg "$CFG" --lang-mode true --unknown-language null \
+    --min-seconds 0 --max-seconds 30 --eos-threshold 1000000000 "$@" > "$OUT/$name.log" 2>&1; }
+rc1=0; rc2=0
+dump kab "$R9/panels/acq/kab_eval.jsonl" --languages kab --per-language "$NKAB" || rc1=$?
+dump preserve "$R9/panels/panel_test8.jsonl" --per-language "$NPER" || rc2=$?
+python3 - "$OUT" "$rc1" "$rc2" "$BEFORE" "$(sha256sum "$CKPT" | cut -d' ' -f1)" <<'PY'
+import json, os, sys
+out, rc1, rc2, before, after = sys.argv[1:6]
+parts = {n: (json.load(open(f"{out}/{n}/eos_dump.json")) if os.path.exists(f"{out}/{n}/eos_dump.json") else {"status": "MISSING"}) for n in ("kab", "preserve")}
+ok = rc1 == "0" and rc2 == "0" and all(p.get("status") == "COMPLETE" and (p.get("trajectories") or 0) > 0 for p in parts.values()) and before == after
+res = {"schema": "upb-eos-dumps/1", "status": "COMPLETE" if ok else "FAILED", "rc": [rc1, rc2], "checkpoint_unchanged": before == after,
+       "parts": {n: {"status": p.get("status"), "trajectories": p.get("trajectories")} for n, p in parts.items()}}
+with open(f"{out}/eos_dump.json.tmp", "w") as f:
+    json.dump(res, f, indent=1); f.flush(); os.fsync(f.fileno())
+os.replace(f"{out}/eos_dump.json.tmp", f"{out}/eos_dump.json")
+UPB_PY=$HOME/upb-env/bin/python                      # UPB's own Python environment (standalone/make_env.sh)
+UPB_RUNTIME=$HOME/upb-runtime                        # queues, worker runtime, run directories of standalone entries
+UPB_FOUNDATION=$HOME/upb-runtime/foundation/english24l   # model.safetensors + tokenizer.json + model.yaml (standalone/link_foundation.sh)
+UPB_HF_HOME=$HOME/upb-runtime/hf                     # hub cache used by UPB jobs (starts empty; nothing is copied)
+UPB_POCKET_ROOT=$HOME/upb-remote-evacuation-20261129/upb-pocket-tts    # pinned Pocket TTS training tree (kept in place)
+UPB_PHONEME_ROOT=$HOME/upb-remote-evacuation-20261129/upb-remote       # pinned phoneme serving tree (kept in place)
+UPB_STAGE=$HOME/fable-upb-staging                    # datasets, manifests, probes (kept in place)
+UPB_STIT_HISTORICAL=$HOME/stit-integration/src       # STIT as used by every R9 / R10 readout (commit ff68d3d)
+UPB_MIN_FREE_GB=350                                  # a standalone GPU entry refuses to start below this
+--cpu.sh--
+#!/bin/bash
+# CPU-only, low-priority, memory-capped runner for preflight. Usage: ../cpu.sh script.py args...
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 TOKENIZERS_PARALLELISM=false
+ulimit -v $((48*1024*1024))
+exec nice -n 15 /home/gabriele/mynah-s2s/.venv-v2/bin/python "$@"
+--eos_dump-entry--
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:10:# usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=60]
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:23:sha256sum "$EVAL" "$N/eos_dump.py" "$N/run_eos_dump.sh" "$CKPT" "$R9/panels/acq/kab_eval.jsonl" "$R9/panels/panel_test8.jsonl" > "$OUT/source_hashes.sha256"
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:25:  "$PY" "$N/eos_dump.py" "$EVAL" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" --cpe-root "$CPE" --pocket-root "$REMOTE/upb-pocket-tts" \
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:34:parts = {n: (json.load(open(f"{out}/{n}/eos_dump.json")) if os.path.exists(f"{out}/{n}/eos_dump.json") else {"status": "MISSING"}) for n in ("kab", "preserve")}
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:38:with open(f"{out}/eos_dump.json.tmp", "w") as f:
+/home/gabriele/upb/experiments/r9/next/run_eos_dump.sh:40:os.replace(f"{out}/eos_dump.json.tmp", f"{out}/eos_dump.json")
+#!/usr/bin/env bash
+# Head-silenced trajectory dumps of ONE checkpoint for the EOS head refit (GPU, inference only): the Kabyle evaluation
+# rows and the preservation panel of the parents' languages, raw weights, the selected guidance value, seed 11, true
+# language id. The head is silenced (threshold 1e9), so every item runs to the frame cap and the states after the
+# true end exist. Not a readout: each directory holds EOS_DUMP.json and no standard result. Written 2026-12-11 off
+# the worker; NOT YET RUN. The items are the standard panels: fit, offline replay and free-running confirmation are
+# separated afterwards BY SPEAKER (eos_fit_adapter.split_of), so the confirmation reads speakers the fit never saw.
+# PER_LANGUAGE defaults to 60 (the evaluator takes what the panel holds): a per-language early-stop limit needs
+# about 20 replay items per language, with fewer the language is INCONCLUSIVE, not passed.
+# usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=60]
+set -euo pipefail
+OUT=${1:?}; CKPT=${2:?}; NKAB=${3:-200}; NPER=${4:-60}
+STAGE=/home/gabriele/fable-upb-staging
+G=$STAGE/gap_cycle_20261211; R9=$STAGE/regression/upb_native_r9; N=$G/experiments/r9/next
+REMOTE=/home/gabriele/upb-remote-evacuation-20261129
+PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
+export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
+EVAL=$R9/v2/eval_upb_native.py
+CPE=/home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder
+CFG=$(python3 -c "import json,sys; print(float(json.load(open(sys.argv[1]))['cfg']))" "$R9/runs/W1_SELECTION.json")
+test -s "$CKPT"; test ! -e "$OUT"; mkdir -p "$OUT"
+BEFORE=$(sha256sum "$CKPT" | cut -d' ' -f1)
+sha256sum "$EVAL" "$N/eos_dump.py" "$N/run_eos_dump.sh" "$CKPT" "$R9/panels/acq/kab_eval.jsonl" "$R9/panels/panel_test8.jsonl" > "$OUT/source_hashes.sha256"
+dump() { local name=$1 man=$2; shift 2
+  "$PY" "$N/eos_dump.py" "$EVAL" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" --cpe-root "$CPE" --pocket-root "$REMOTE/upb-pocket-tts" \
+    --phoneme-root "$REMOTE/upb-remote" --manifest "$man" --out "$OUT/$name" --seed 11 --cfg "$CFG" --lang-mode true --unknown-language null \
+    --min-seconds 0 --max-seconds 30 --eos-threshold 1000000000 "$@" > "$OUT/$name.log" 2>&1; }
+rc1=0; rc2=0
+dump kab "$R9/panels/acq/kab_eval.jsonl" --languages kab --per-language "$NKAB" || rc1=$?
+dump preserve "$R9/panels/panel_test8.jsonl" --per-language "$NPER" || rc2=$?
+python3 - "$OUT" "$rc1" "$rc2" "$BEFORE" "$(sha256sum "$CKPT" | cut -d' ' -f1)" <<'PY'
+import json, os, sys
+out, rc1, rc2, before, after = sys.argv[1:6]
+parts = {n: (json.load(open(f"{out}/{n}/eos_dump.json")) if os.path.exists(f"{out}/{n}/eos_dump.json") else {"status": "MISSING"}) for n in ("kab", "preserve")}
+ok = rc1 == "0" and rc2 == "0" and all(p.get("status") == "COMPLETE" and (p.get("trajectories") or 0) > 0 for p in parts.values()) and before == after
+res = {"schema": "upb-eos-dumps/1", "status": "COMPLETE" if ok else "FAILED", "rc": [rc1, rc2], "checkpoint_unchanged": before == after,
+       "parts": {n: {"status": p.get("status"), "trajectories": p.get("trajectories")} for n, p in parts.items()}}
+with open(f"{out}/eos_dump.json.tmp", "w") as f:
+    json.dump(res, f, indent=1); f.flush(); os.fsync(f.fileno())
+os.replace(f"{out}/eos_dump.json.tmp", f"{out}/eos_dump.json")

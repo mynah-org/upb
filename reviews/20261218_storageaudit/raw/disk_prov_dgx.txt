@@ -1,0 +1,260 @@
+--ft--
+drwxrwxr-x 6 gabriele gabriele 4096 dic  9 22:10 /home/gabriele/ft
+1,3G	/home/gabriele/ft
+430M	/home/gabriele/ft/final_es/audio
+430M	/home/gabriele/ft/final_es
+417M	/home/gabriele/ft/final_pl
+415M	/home/gabriele/ft/final_pl/audio
+395M	/home/gabriele/ft/final_it_v2/bank
+395M	/home/gabriele/ft/final_it_v2
+52M	/home/gabriele/ft/sejm26_pl/wav
+52M	/home/gabriele/ft/sejm26_pl
+20K	/home/gabriele/ft/final_pl/ref
+--disk-pool-ls--
+## /home/gabriele/disk/mix/es/
+cv
+fleurs
+tmp
+vp
+## /home/gabriele/disk/mix/es_d2/
+cv
+mlsroot
+tmp
+vp
+vpfroot
+## /home/gabriele/disk/mix/nl/
+cv
+dev
+fleurs
+tmp
+vp
+## /home/gabriele/disk/mix/nl_cvpool/
+cv
+tmp
+## /home/gabriele/disk/mix/nl_yg/
+tmp
+yg
+## /home/gabriele/disk/mix/pl/
+dev
+fleurs
+tmp
+vp
+## /home/gabriele/disk/mix/pl_cva1/
+cv
+tmp
+## /home/gabriele/disk/mix/pl_cvpool/
+cv
+tmp
+## /home/gabriele/disk/mix/pl-yg/
+tmp
+yg
+## /home/gabriele/disk/ft-audio/ar_a0/
+common_voice_ar_24023688.wav
+common_voice_ar_24025480.wav
+common_voice_ar_24026308.wav
+common_voice_ar_24026734.wav
+common_voice_ar_24029385.wav
+common_voice_ar_24035356.wav
+common_voice_ar_24038742.wav
+common_voice_ar_24039670.wav
+common_voice_ar_24040096.wav
+common_voice_ar_24048324.wav
+common_voice_ar_24049842.wav
+common_voice_ar_24053493.wav
+common_voice_ar_24056684.wav
+common_voice_ar_24057394.wav
+common_voice_ar_24059486.wav
+## /home/gabriele/disk/ft-audio/ar_a1/
+cv
+fleurs
+## /home/gabriele/disk/ft-audio/ar_donor_20261204/
+build_stats.json
+manifests
+manifests_g2p_v2
+manifests_g2p_v2_superseded_r1
+pool_all.jsonl
+pool_extra.jsonl
+pool_scan.jsonl
+raw
+wav
+## /home/gabriele/disk/ft-audio/fleurs_es/
+1001146817223348054.wav
+10050510856477907332.wav
+1008205615316519958.wav
+10084850086754329587.wav
+10107325335956726764.wav
+1013662909103347734.wav
+10149016836336603986.wav
+10150624747569080019.wav
+10155332265364188477.wav
+10192388533260519980.wav
+10206659851013694932.wav
+10234623649795772963.wav
+10236991702517253859.wav
+10259154172012782402.wav
+10286137499198568147.wav
+## /home/gabriele/disk/ft-audio/fleurs_nl/
+10042455874761876908.wav
+1004717084892689357.wav
+10152288169439514825.wav
+1026022596464059538.wav
+10260784725589620600.wav
+10361960096461262383.wav
+10434531962106328123.wav
+1045860544116468662.wav
+10496387467912730230.wav
+10542528491918739981.wav
+10583244184799490474.wav
+10609614574341295486.wav
+10704092226988509877.wav
+10714560278124907390.wav
+10766895672322781807.wav
+## /home/gabriele/disk/ft-audio/mls_es/
+10013_9951_000000.wav
+10013_9951_000001.wav
+10013_9951_000002.wav
+10013_9951_000003.wav
+10013_9951_000004.wav
+10013_9951_000005.wav
+10013_9951_000006.wav
+10013_9951_000007.wav
+10013_9951_000008.wav
+10013_9951_000009.wav
+10013_9951_000010.wav
+10013_9951_000011.wav
+10013_9951_000012.wav
+10013_9951_000013.wav
+10013_9951_000014.wav
+## /home/gabriele/disk/ft-audio/mls_nl/
+10079_9412_000000.wav
+10079_9412_000001.wav
+10079_9412_000002.wav
+10079_9412_000003.wav
+10079_9412_000004.wav
+10079_9412_000005.wav
+10079_9412_000006.wav
+10079_9412_000007.wav
+10079_9412_000008.wav
+10079_9412_000009.wav
+10079_9412_000010.wav
+10079_9412_000011.wav
+10079_9412_000012.wav
+10079_9412_000013.wav
+10079_9412_000014.wav
+--pl-yg-sample--
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000016_dxq4qPeqIdQ_260_08_4_38.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000088_h18uW2p59tg_86_38_1_80.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000032_s6A2M6PwyV4_70_26_7_90.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000000_YSaFWjkqx9g_989_56_8_40.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000000_YHoR6H9eXru_135_92_4_60.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000000_Y5AFshvgUvo_50_32_2_38.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000000_YHoR6H9eXru_493_08_4_06.wav
+/home/gabriele/disk/mix/pl-yg/yg/pl000_00000000_YRgiU0C3qcy_754_00_12_00.wav
+--big-manifest-heads--
+{
+ "note": "seconds summed from the written 16 kHz wav files, not from metadata; peak_dbfs = per-clip sample peak (level-robustness context)",
+ "eval_fleurs_es": {
+  "n_utts": 908,
+  "seconds": 11126.1,
+  "hours": 3.0906,
+  "missing_audio": 0,
+  "peak_dbfs_p10_p50_p90": [
+   -12.69,
+   -5.78,
+   -0.01
+  ]
+ },
+ "eval_mls_es": {
+  "n_utts": 2385,
+  "seconds": 36013.136,
+  "hours": 10.0036,
+  "missing_audio": 0,
+  "peak_dbfs_p10_p50_p90": [
+   -11.15,
+   -7.99,
+   -3.15
+  ]
+ },
+ "train_5h_es": {
+  "n_utts": 1198,
+  "seconds": 17993.208,
+  "hours": 4.9981,
+  "missing_audio": 0,
+  "peak_dbfs_p10_p5
+{
+ "cv_ar_train_0.parquet:train": {
+  "seen": 3547,
+  "flags_mismatch": 0,
+  "kept": 3546,
+  "g2p_rejected": 1
+ },
+ "cv_ar_train_1.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3545,
+  "g2p_rejected": 1
+ },
+ "cv_ar_train_2.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3544,
+  "duration_out": 1,
+  "g2p_rejected": 1
+ },
+ "cv_ar_train_3.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3546
+ },
+ "cv_ar_train_4.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3546
+ },
+ "cv_ar_train_5.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3546
+ },
+ "cv_ar_train_6.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 0,
+  "kept": 3546
+ },
+ "cv_ar_train_7.parquet:train": {
+  "seen": 3546,
+  "flags_mismatch": 
+{
+ "filters": {
+  "cv_rows": 49297,
+  "dup_speaker_text": 24,
+  "scan_defect": 203,
+  "text_in_heldout": 289,
+  "dropped_single_row_speaker": 186
+ },
+ "kabyle_k1_hours": 10.0,
+ "cap_rows_per_speaker_k1match": 80,
+ "sets": {
+  "train_full": {
+   "rows": 45695,
+   "hours": 53.5,
+   "speakers": 657,
+   "max_speaker_share": 0.0592,
+   "vowels_written_rows": 10356,
+   "by_source": {
+    "cv17-validation": 10354,
+    "cv17-test": 7266,
+    "cv17-train": 28075
+   }
+  },
+  "train_k1match": {
+   "rows": 8421,
+   "hours": 10.0,
+   "speakers": 657,
+   "max_speaker_share": 0.0037,
+   "vowels_written_rows"
+--staging-data-disk-grep--
+--home-scripts-disk-grep--
+/home/gabriele/xm_rebuild.sh
+/home/gabriele/fable-upb-staging/regression/ar_donor/ar_build_extra.py
+/home/gabriele/fable-upb-staging/regression/ar_donor/ar_build.py

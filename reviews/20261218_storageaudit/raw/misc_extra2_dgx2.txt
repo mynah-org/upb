@@ -1,0 +1,15 @@
+--inode-locate--
+43023020 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora7_ins/model.safetensors
+56623927 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora8_ins/model.safetensors
+40894469 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora4/model.safetensors
+60304989 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora10_ins/model.safetensors
+43019286 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora6_ins/model.safetensors
+56624720 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora8b_ins/model.safetensors
+41814831 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora5_ins/model.safetensors
+59393941 8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora9_ins/model.safetensors
+--phon-hf--
+blobs
+CACHEDIR.TAG
+datasets--google--fleurs
+models--facebook--wav2vec2-lv-60-espeak-cv-ft
+models--microsoft--wavlm-base-plus-sv

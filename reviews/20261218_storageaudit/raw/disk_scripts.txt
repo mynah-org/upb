@@ -1,0 +1,107 @@
+19:  --eval-n 0 --workers 8 --audio ~/disk/mix/nl_yg --out $B/nl_yg > $L/xm_yg_rebuild.log 2>&1 || { tail -5 $L/xm_yg_rebuild.log; stop "YG rebuild"; }
+22:  --vp-hours 0 --no-fleurs --eval-n 0 --workers 8 --audio ~/disk/mix/nl_cvpool --out $B/nl_cvpool > $L/xm_cv_rebuild.log 2>&1 || { tail -5 $L/xm_cv_rebuild.log; stop "CV rebuild"; }
+--
+#!/bin/bash
+# dgx1: rebuild the ACC1 physical audio (CV cap-500 pool + the YG shards used by train_yg_acc1.json) from the public
+# mirrors with the archived rules, then prove the manifests are identical to the archived ones. CPU / network only.
+set -u
+export HOME=/home/gabriele PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1
+F=~/ft; A=$F/nlx/mix; B=$F/nlx_build; W=~/xm-wt; PY=~/nemo-venv/bin/python; L=$F/logs; mkdir -p $B $L
+stop() { echo "== STOP $(date +%T): $*"; exit 9; }
+cd $W || stop "no xm-wt"
+# YG shard list = exactly the shards the archived ACC1 manifest uses
+$PY - > $B/yg_shards.txt <<'PY' || stop "shard list"
+import json, os, sys
+sys.path.insert(0, os.path.expanduser("~/xm-wt/finetune/eou")); import prepare_mix as P
+rows = [json.loads(l) for l in open(os.path.expanduser("~/ft/nlx/mix/nl/train_yg_acc1.json"))]
+need = sorted({r["shard"] for r in rows}); fs = P.list_files(P.YG_REPO, "data/nl100/ast")
+print(",".join(f"nl100:{fs.index(s)}" for s in need))
+PY
+echo "== YG shards needed: $(tr , '\n' < $B/yg_shards.txt | wc -l)"
+timeout 14400 nice $PY finetune/eou/prepare_mix.py --lang nl --yg-dirs nl100 --yg-shards "$(cat $B/yg_shards.txt)" --cv-hours 0 --vp-hours 0 --no-fleurs \
+  --eval-n 0 --workers 8 --audio ~/disk/mix/nl_yg --out $B/nl_yg > $L/xm_yg_rebuild.log 2>&1 || { tail -5 $L/xm_yg_rebuild.log; stop "YG rebuild"; }
+grep "^== yg" $L/xm_yg_rebuild.log | tail -2
+timeout 14400 nice $PY finetune/eou/prepare_mix.py --lang nl --cv-hours 100000 --cv-spk 1000000000 --cv-split validated --exclude-json $A/nl/cv_exclude.json \
+  --vp-hours 0 --no-fleurs --eval-n 0 --workers 8 --audio ~/disk/mix/nl_cvpool --out $B/nl_cvpool > $L/xm_cv_rebuild.log 2>&1 || { tail -5 $L/xm_cv_rebuild.log; stop "CV rebuild"; }
+grep "^== cv" $L/xm_cv_rebuild.log | tail -1
+$PY - <<'PY' || stop "rebuilt manifests differ from the archive"
+import hashlib, json, os, soundfile as sf
+H = os.path.expanduser("~/ft"); A = f"{H}/nlx/mix"; B = f"{H}/nlx_build"
+sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+ok = sha(f"{B}/nl_cvpool/train_cv.json") == sha(f"{A}/nl_cvpool/train_cv.json"); print("== CV pool manifest byte-identical:", ok)
+yg = {json.loads(l)["audio_filepath"]: json.loads(l) for l in open(f"{B}/nl_yg/train_yg.json")}
+acc = [json.loads(l) for l in open(f"{A}/nl/train_yg_acc1.json")]
+miss = [r for r in acc if r["audio_filepath"] not in yg]
+diff = [r for r in acc if r["audio_filepath"] in yg and any(yg[r["audio_filepath"]].get(k) != r.get(k) for k in ("duration", "text", "speaker", "shard", "row"))]
+print(f"== YG ACC1 rows {len(acc)}: missing in rebuild {len(miss)}, field mismatch {len(diff)}")
+cv = [json.loads(l) for l in open(f"{A}/nl/train_cv.json")]
+bad = 0
+for m in (cv, acc):
+    for r in m:
+        if abs(sf.info(r["audio_filepath"]).duration - r["duration"]) > 0.002: bad += 1
+print("== audio files vs manifest duration mismatches", bad)
+raise SystemExit(0 if ok and not miss and not diff and not bad else 1)
+/home/gabriele/data2_build.sh:24:  --eval-n 0 --workers 8 --audio $HOME/disk/mix/nl_yg2 --out $D/yg_new > $L/data2_pool.log 2>&1 || { tail -5 $L/data2_pool.log; stop "pool build"; }
+/home/gabriele/oodyg_build.sh:12:  --eval-n 0 --workers 8 --audio $HOME/disk/mix/nl_oodyg --out $B/pool > $L/oodyg_pool.log 2>&1 || { tail -5 $L/oodyg_pool.log; stop "pool build"; }
+--data2--
+#!/bin/bash
+# NL-DATA2 stage 1 on dgx2 (plans/NL-DATA2-VP20-prereg.md): build the YG addition with the frozen ACC1 YODAS pipeline, then
+# record the data block and run every pre-launch control. It ENDS at DATA2_READY: the manual inspection and the launch of
+# stage 2 (data2_train.sh) are separate steps. CPU / network, plus the GPU only for the teacher.
+set -u
+export HOME=/home/gabriele FT_ROOT=/home/gabriele/ft VENV=/home/gabriele/nemo-venv GPU_LOCK=/home/gabriele/gpu.lock
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+F=$FT_ROOT; MF=$F/manifests; MX=$F/mix/nl; D=$F/data2; W=$HOME/xm-wt; E=$HOME/mynah-asr-ft; PY=$VENV/bin/python; L=$F/logs; mkdir -p $L
+stop() { echo "== STOP $(date +%T): $*"; echo "$*" > $F/DATA2_STOP; exit 9; }
+st() { echo "== [$(date +%T)] $*"; }
+cd $W && [ -z "$(git status --porcelain)" ] && [ "$(git rev-parse --short=7 HEAD)" = b54bd37 ] || stop "xm-wt not b54bd37 clean"
+(cd / && sha256sum -c --quiet $MX/MIX_ACC1.SHA256SUMS) || stop "MIX_ACC1 manifests differ"
+[ "$(sha256sum < $MX/MIX_ACC1.SHA256SUMS | cut -c1-16)" = 573a87c9fe9fdf84 ] || stop "MIX_ACC1 hash"
+
+# ---- 1. raw pool: the 165 nl100/ast shards outside the ACC1 pool, same prepare_mix YODAS path and revision
+st "YG addition pool build (165 shards)"
+SH=$($PY -c "
+import json, os, sys
+sys.path.insert(0, os.path.expanduser('~/xm-wt/finetune/eou')); import prepare_mix as P
+fs = P.list_files(P.YG_REPO, 'data/nl100/ast'); new = json.load(open(os.path.expanduser('~/ft/data2/census.json')))['new_shards']
+print(','.join(f'nl100:{fs.index(s)}' for s in new))")
+[ "$(echo $SH | tr , '\n' | wc -l)" = 165 ] || stop "shard list is not 165"
+timeout 14400 nice $PY finetune/eou/prepare_mix.py --lang nl --yg-dirs nl100 --yg-shards "$SH" --cv-hours 0 --vp-hours 0 --no-fleurs \
+  --eval-n 0 --workers 8 --audio $HOME/disk/mix/nl_yg2 --out $D/yg_new > $L/data2_pool.log 2>&1 || { tail -5 $L/data2_pool.log; stop "pool build"; }
+grep "^== yg" $L/data2_pool.log | tail -2
+grep -q "revision 969944574ea3f37890beaf67ea651e160cfaf043" $L/data2_pool.log || stop "YODAS revision differs from ACC1"
+# ---- 2. fresh videos only + DEV / FINAL exclusion + cap 10 / video
+st "fresh videos + exclusion + cap 10 / video"
+$PY - <<'PY' || stop "exclusion / cap failed"
+import json, os, random, collections, sys
+--oodyg--
+#!/bin/bash
+# NL-OODYG bank build + seal on dgx2 (plans/NL-OODYG-bank-prereg.md ef8c71b). No model decode except the teacher filter.
+set -u
+export HOME=/home/gabriele FT_ROOT=/home/gabriele/ft VENV=/home/gabriele/nemo-venv GPU_LOCK=/home/gabriele/gpu.lock
+export PYTHONUNBUFFERED=1 OMP_NUM_THREADS=4
+F=$FT_ROOT; MF=$F/manifests; MX=$F/mix/nl; D=$F/data2; B=$F/oodyg; W=$HOME/xm-wt; E=$HOME/mynah-asr-ft; PY=$VENV/bin/python; L=$F/logs; mkdir -p $B
+stop() { echo "== STOP $(date +%T): $*"; echo "$*" > $F/OODYG_STOP; exit 9; }
+st() { echo "== [$(date +%T)] $*"; }
+cd $W && [ -z "$(git status --porcelain)" ] || stop "dirty xm-wt"
+st "1. nl000 pool (spread 10)"
+timeout 7200 nice $PY finetune/eou/prepare_mix.py --lang nl --yg-dirs nl000 --yg-spread 10 --cv-hours 0 --vp-hours 0 --no-fleurs \
+  --eval-n 0 --workers 8 --audio $HOME/disk/mix/nl_oodyg --out $B/pool > $L/oodyg_pool.log 2>&1 || { tail -5 $L/oodyg_pool.log; stop "pool build"; }
+grep "^== yg" $L/oodyg_pool.log | tail -2
+grep -q "revision 969944574ea3f37890beaf67ea651e160cfaf043" $L/oodyg_pool.log || stop "revision differs"
+st "2-4. nl100 video exclusion + text exclusion + cap 2"
+$PY - <<'PY' || stop "exclusion / cap"
+import json, os, random, collections, sys
+from concurrent.futures import ThreadPoolExecutor
+H = os.path.expanduser("~/ft"); B = f"{H}/oodyg"; sys.path.insert(0, os.path.expanduser("~/xm-wt/finetune/eou"))
+import prepare_mix as P
+from huggingface_hub import HfFileSystem
+import pyarrow.parquet as pq
+tok = open(os.path.expanduser("~/.hf_token.rw")).read().strip(); fs = HfFileSystem(token=tok); REV = "969944574ea3f37890beaf67ea651e160cfaf043"
+def vids(rel):
+    with fs.open(f"datasets/{P.YG_REPO}@{REV}/{rel}", "rb", block_size=1 << 20) as fh:
+        return set(pq.ParquetFile(fh).read(columns=["original_audio_id"]).column(0).to_pylist())
+nl100 = set()
+with ThreadPoolExecutor(16) as tp:
+    for s in tp.map(vids, P.list_files(P.YG_REPO, "data/nl100/ast")): nl100 |= s
+print(f"== nl100 raw videos {len(nl100)}")

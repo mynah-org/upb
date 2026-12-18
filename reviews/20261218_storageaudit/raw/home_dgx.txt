@@ -1,0 +1,131 @@
+spark-950f
+ven 18 dic 2026, 17:08:34, UTC
+File system     Dim. Usati Dispon. Uso% Montato su
+/dev/nvme0n1p2  3,7T  3,0T    712G  81% /
+/dev/nvme0n1p2      3755G 3005G      712G  81% /
+a3_branch.sh
+acc3_chain.sh
+a_dens.sh
+agent-cli
+apply_split_patch.py
+ara1-wt
+ara2s1-wt
+ara-wt
+asr_compare
+backup
+backup_factory_v2.log
+bcensus.sh
+bench_new
+bench_old
+cfs-wt
+check_gpu.sh
+cleanup_20261209.log
+cleanup_20261209.sh
+cleanup_ft_20261209.log
+cleanup_ft_20261209.sh
+clip-safety
+curve_probe.sh
+data_autopsy.py
+Desktop
+dgx_ft_setup.sh
+dgx-heartbeat.log
+dgx_heartbeat.sh
+dgx_postmortem.sh
+dgx_setup_ft.sh
+dgx-spark
+dgx_train_lora.sh
+diag-wt
+discover-sparks.sh
+disk
+Documenti
+Documents
+E10-eou-l11-causal-prereg.md
+E11-overnight-sample-efficiency-prereg.md
+e11s_fr_chain.sh
+e11-wt
+e13
+e13_chain.sh
+e14_bench.sh
+e15
+e15a_chain.sh
+e15b_chain.sh
+e15b-wt
+e16
+e16_decode.sh
+e18a_chain.sh
+e18_chain.sh
+e5_chain.sh
+E5-w4-attribution-prereg.md
+e6_chain.sh
+e6_dose.py
+E6-iso-dose-prereg.md
+e7_chain.sh
+E7-exposure-vs-updates-prereg.md
+e8_chain.sh
+e8d-wt
+E8-laneA-prereg.md
+e8-wt
+E9-prereg.md
+emo3.sh
+emo6.sh
+emovo_struttura.pdf
+enc_displacement.py
+eou_l11_head.py
+eou_l11_seq_causal.py
+ep1.bundle
+ep1-wt
+es21_branches.sh
+expo.py
+exposure
+extfr
+fable-upb-staging
+fairseq2-src
+final-fr-dl
+final-it-v2-wt
+fit2_build.sh
+fit2_prep.sh
+fit2_seal.sh
+frankenstein-lab
+frms1.bundle
+ft
+gpu.lock
+grid.log
+grid.sh
+h2w_chain.sh
+h3cfg.sh
+h3ck.sh
+h3gen.sh
+h3long.sh
+h3p.sh
+h3q.sh
+h3-ref
+h3run.sh
+h4_chain.sh
+h8_chain.sh
+--help.json
+#!/bin/bash
+# CPU-only, low-priority, memory-capped runner for preflight. Usage: ../cpu.sh script.py args...
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 TOKENIZERS_PARALLELISM=false
+ulimit -v $((48*1024*1024))
+exec nice -n 15 /home/gabriele/mynah-s2s/.venv-v2/bin/python "$@"
+-rw------- 1 gabriele gabriele 1,5M dic 18 18:08 /home/gabriele/upb-runtime/queues/standalone.json
+ls: impossibile accedere a '/home/gabriele/transplant-lab': File o directory non esistente
+ls: impossibile accedere a '/home/gabriele/acestep-oracle': File o directory non esistente
+ls: impossibile accedere a '/home/gabriele/acestepcpp-oracle': File o directory non esistente
+ls: impossibile accedere a '/home/gabriele/keyra-rsync-backup': File o directory non esistente
+drwxrwxr-x   3 gabriele gabriele  4096 nov  7 12:55 /home/gabriele/backup
+drwxrwxr-x 131 gabriele gabriele 12288 nov 28 18:52 /home/gabriele/frankenstein-lab
+drwxrwxr-x   4 gabriele gabriele  4096 ott 30 08:06 /home/gabriele/itsnap
+drwxr-xr-x  16 gabriele gabriele  4096 ago  7 11:28 /home/gabriele/keyra
+drwxrwxr-x  10 gabriele gabriele  4096 lug 24 09:40 /home/gabriele/keyra-bisect
+-rw-r--r--   1 gabriele gabriele  2374 ago  3 11:02 /home/gabriele/keyra-dgx-validate.sh
+drwxr-xr-x  11 gabriele gabriele  4096 lug 23 14:04 /home/gabriele/keyra-head
+drwxrwxr-x   5 gabriele gabriele  4096 ago  3 11:02 /home/gabriele/keyra-rsync-backup-2026-08-03
+drwxrwxr-x   2 gabriele gabriele  4096 lug 21 13:12 /home/gabriele/keyra-tmp-src
+-rw-rw-r--   1 gabriele gabriele 84523 ago  3 11:04 /home/gabriele/keyra-validation-2026-08-03.log
+drwxrwxr-x  24 gabriele gabriele  4096 nov 19 13:16 /home/gabriele/mynah-s2s
+drwxrwxr-x   5 gabriele gabriele  4096 dic  9 22:02 /home/gabriele/mynah-s2s-ml-m4
+drwxrwxr-x   5 gabriele gabriele  4096 nov 11 15:13 /home/gabriele/omni-cache
+drwxrwxr-x   9 gabriele gabriele  4096 nov  3 19:39 /home/gabriele/omni-src
+drwxrwxr-x   6 gabriele gabriele  4096 nov  3 19:37 /home/gabriele/omni-venv
+drwxrwxr-x  28 gabriele gabriele 12288 ott 30 11:34 /home/gabriele/qwen-ft

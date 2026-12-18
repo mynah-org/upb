@@ -1,0 +1,191 @@
+==LS-MATCH==
+drwxrwxr-x   4 gabriele gabriele  4096 Nov  5 09:21 /home/gabriele/acestepcpp-oracle
+drwxrwxr-x   8 gabriele gabriele  4096 Nov  5 09:17 /home/gabriele/acestep-oracle
+drwxrwxr-x   4 gabriele gabriele  4096 Nov 13 21:13 /home/gabriele/backup
+drwxrwxr-x   4 gabriele gabriele  4096 Oct 28 09:54 /home/gabriele/disk
+drwxrwxr-x 181 gabriele gabriele 12288 Dec  9 11:36 /home/gabriele/frankenstein-lab
+drwxrwxr-x   4 gabriele gabriele  4096 Oct 30 08:06 /home/gabriele/itsnap
+drwxrwxr-x  25 gabriele gabriele  4096 Oct 23 09:55 /home/gabriele/mynah-asr-ft
+drwxrwxr-x  21 gabriele gabriele  4096 Dec  9 22:02 /home/gabriele/mynah-s2s
+drwxrwxr-x   3 gabriele gabriele  4096 Nov 13 20:42 /home/gabriele/mynah-s2s-ml-archive
+drwxrwxr-x  31 gabriele gabriele  4096 Dec  9 22:02 /home/gabriele/mynah-s2s-ml-m4
+drwxr-xr-x  10 gabriele gabriele  4096 Jul 25 19:58 /home/gabriele/mynah-tts
+drwxrwxr-x  15 gabriele gabriele  4096 Nov  8 11:25 /home/gabriele/omni
+drwxrwxr-x   4 gabriele gabriele  4096 Nov 17 10:40 /home/gabriele/omni-cache
+drwxrwxr-x   3 gabriele gabriele  4096 Dec  9 22:08 /home/gabriele/omni-pub
+drwxrwxr-x   9 gabriele gabriele  4096 Nov  3 19:39 /home/gabriele/omni-src
+drwxrwxr-x   6 gabriele gabriele  4096 Nov  3 19:37 /home/gabriele/omni-venv
+drwxrwxr-x  10 gabriele gabriele  4096 Nov 17 10:52 /home/gabriele/transplant-lab
+==DU-SB==
+768919100968	/home/gabriele/frankenstein-lab
+181516057081	/home/gabriele/mynah-s2s
+21193495761	/home/gabriele/mynah-s2s-ml-m4
+26311413467	/home/gabriele/mynah-s2s-ml-archive
+3326304869	/home/gabriele/mynah-asr-ft
+12506865994	/home/gabriele/omni
+12326012105	/home/gabriele/omni-cache
+205	/home/gabriele/omni-pub
+2868225	/home/gabriele/omni-src
+6019433526	/home/gabriele/omni-venv
+11447331773	/home/gabriele/transplant-lab
+5399608840	/home/gabriele/acestep-oracle
+208512685	/home/gabriele/acestepcpp-oracle
+35527543621	/home/gabriele/itsnap
+8768770475	/home/gabriele/backup
+==DEPTH1-FRANK==
+719G	/home/gabriele/frankenstein-lab
+453G	/home/gabriele/frankenstein-lab/phon
+36G	/home/gabriele/frankenstein-lab/moved_aside
+27G	/home/gabriele/frankenstein-lab/omni_v2
+23G	/home/gabriele/frankenstein-lab/hf-upload
+22G	/home/gabriele/frankenstein-lab/cache
+22G	/home/gabriele/frankenstein-lab/asr-bench-cache
+16G	/home/gabriele/frankenstein-lab/pocket-tts-deltas
+12G	/home/gabriele/frankenstein-lab/f3-setup-test5
+11G	/home/gabriele/frankenstein-lab/runs-v2
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora9_ins
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora8_ins
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora8b_ins
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora7_ins
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora6_ins
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora4
+7.9G	/home/gabriele/frankenstein-lab/afrique_tools_lora10_ins
+7.5G	/home/gabriele/frankenstein-lab/runs
+7.5G	/home/gabriele/frankenstein-lab/envs
+7.3G	/home/gabriele/frankenstein-lab/pocket-voices
+6.7G	/home/gabriele/frankenstein-lab/pocket-pkgs
+6.0G	/home/gabriele/frankenstein-lab/data
+5.6G	/home/gabriele/frankenstein-lab/omni_torch
+2.5G	/home/gabriele/frankenstein-lab/runs-v3
+889M	/home/gabriele/frankenstein-lab/student100m
+708M	/home/gabriele/frankenstein-lab/listen
+354M	/home/gabriele/frankenstein-lab/f3-setup-test3
+329M	/home/gabriele/frankenstein-lab/f3-setup-test2
+212M	/home/gabriele/frankenstein-lab/pubcheck_20261128
+120M	/home/gabriele/frankenstein-lab/voices-refs
+96M	/home/gabriele/frankenstein-lab/fresh_w001
+93M	/home/gabriele/frankenstein-lab/logs
+85M	/home/gabriele/frankenstein-lab/src
+26M	/home/gabriele/frankenstein-lab/triton-cache
+21M	/home/gabriele/frankenstein-lab/code-v3e-017
+20M	/home/gabriele/frankenstein-lab/africa-pylibs
+18M	/home/gabriele/frankenstein-lab/africa_tts
+17M	/home/gabriele/frankenstein-lab/code-hyb-a17
+16M	/home/gabriele/frankenstein-lab/code-phon-060
+16M	/home/gabriele/frankenstein-lab/check
+15M	/home/gabriele/frankenstein-lab/code-px-langemb
+15M	/home/gabriele/frankenstein-lab/code-px-bcd65b5
+15M	/home/gabriele/frankenstein-lab/code-px-8d189bc
+15M	/home/gabriele/frankenstein-lab/code-px-28a5f93
+15M	/home/gabriele/frankenstein-lab/code-ba732ac
+15M	/home/gabriele/frankenstein-lab/code-b7d883d
+15M	/home/gabriele/frankenstein-lab/code-84ea639
+15M	/home/gabriele/frankenstein-lab/code-81a2b04
+15M	/home/gabriele/frankenstein-lab/code-66c83c1
+15M	/home/gabriele/frankenstein-lab/code-1756a42
+15M	/home/gabriele/frankenstein-lab/code-0a9a252
+14M	/home/gabriele/frankenstein-lab/code-v3i-079
+14M	/home/gabriele/frankenstein-lab/code-v3i-075
+14M	/home/gabriele/frankenstein-lab/code-v2-072
+14M	/home/gabriele/frankenstein-lab/code-v2-067
+14M	/home/gabriele/frankenstein-lab/code-v2-063
+14M	/home/gabriele/frankenstein-lab/code-phon-p4
+14M	/home/gabriele/frankenstein-lab/code-phon-059
+14M	/home/gabriele/frankenstein-lab/code-hyb-webui-001
+14M	/home/gabriele/frankenstein-lab/code-hyb-a16
+14M	/home/gabriele/frankenstein-lab/code-hyb-a15
+14M	/home/gabriele/frankenstein-lab/code-hyb-a14
+14M	/home/gabriele/frankenstein-lab/code-hyb-a10
+14M	/home/gabriele/frankenstein-lab/code-d259652
+14M	/home/gabriele/frankenstein-lab/code-asrfix
+14M	/home/gabriele/frankenstein-lab/code-ac7175d
+14M	/home/gabriele/frankenstein-lab/code-95a3a9d
+13M	/home/gabriele/frankenstein-lab/f2-setup-test3
+13M	/home/gabriele/frankenstein-lab/code-v3i-078
+13M	/home/gabriele/frankenstein-lab/code-v3i-077
+13M	/home/gabriele/frankenstein-lab/code-v3i-076
+13M	/home/gabriele/frankenstein-lab/code-hyb-g10
+13M	/home/gabriele/frankenstein-lab/code-hyb-a13
+13M	/home/gabriele/frankenstein-lab/code-hyb-a12
+13M	/home/gabriele/frankenstein-lab/code
+13M	/home/gabriele/frankenstein-lab/afr-pylibs
+12M	/home/gabriele/frankenstein-lab/ops_tests
+12M	/home/gabriele/frankenstein-lab/code-v2-062
+12M	/home/gabriele/frankenstein-lab/code-v2-061
+12M	/home/gabriele/frankenstein-lab/code-v2-060
+==DEPTH1-MYNAH==
+170G	/home/gabriele/mynah-s2s
+56G	/home/gabriele/mynah-s2s/hf-cache
+54G	/home/gabriele/mynah-s2s/hf-v3
+22G	/home/gabriele/mynah-s2s/models
+7.0G	/home/gabriele/mynah-s2s/caramel
+6.3G	/home/gabriele/mynah-s2s/data
+5.6G	/home/gabriele/mynah-s2s/.venv-v2
+5.5G	/home/gabriele/mynah-s2s/.venv-minicpm
+4.9G	/home/gabriele/mynah-s2s/results
+4.6G	/home/gabriele/mynah-s2s/.venv-nvc
+2.3G	/home/gabriele/mynah-s2s/third_party
+1.6G	/home/gabriele/mynah-s2s/.venv-nsc-convert
+1.2G	/home/gabriele/mynah-s2s/cache
+329M	/home/gabriele/mynah-s2s/f3-venv
+172M	/home/gabriele/mynah-s2s/repo-snap
+83M	/home/gabriele/mynah-s2s/logs
+26M	/home/gabriele/mynah-s2s/inspect-tool
+8.1M	/home/gabriele/mynah-s2s/queue
+5.2M	/home/gabriele/mynah-s2s/repo
+3.3M	/home/gabriele/mynah-s2s/experiments
+==DEPTH1-MYNAH-MLM4==
+20G	/home/gabriele/mynah-s2s-ml-m4
+9.4G	/home/gabriele/mynah-s2s-ml-m4/csn
+5.1G	/home/gabriele/mynah-s2s-ml-m4/qwen-20261116
+1.9G	/home/gabriele/mynah-s2s-ml-m4/lexdiag
+1.8G	/home/gabriele/mynah-s2s-ml-m4/pocket-20261116
+916M	/home/gabriele/mynah-s2s-ml-m4/promo
+202M	/home/gabriele/mynah-s2s-ml-m4/livelora
+195M	/home/gabriele/mynah-s2s-ml-m4/home
+187M	/home/gabriele/mynah-s2s-ml-m4/out2
+144M	/home/gabriele/mynah-s2s-ml-m4/code
+107M	/home/gabriele/mynah-s2s-ml-m4/fc
+90M	/home/gabriele/mynah-s2s-ml-m4/night-20261115
+34M	/home/gabriele/mynah-s2s-ml-m4/cfg
+31M	/home/gabriele/mynah-s2s-ml-m4/r1
+13M	/home/gabriele/mynah-s2s-ml-m4/c3
+11M	/home/gabriele/mynah-s2s-ml-m4/c3m
+2.6M	/home/gabriele/mynah-s2s-ml-m4/c3e
+936K	/home/gabriele/mynah-s2s-ml-m4/out
+588K	/home/gabriele/mynah-s2s-ml-m4/eartts-microft-20261116
+460K	/home/gabriele/mynah-s2s-ml-m4/data
+116K	/home/gabriele/mynah-s2s-ml-m4/scratch
+108K	/home/gabriele/mynah-s2s-ml-m4/fairseq2-cache
+104K	/home/gabriele/mynah-s2s-ml-m4/livelora-jobs
+84K	/home/gabriele/mynah-s2s-ml-m4/basis_meta
+68K	/home/gabriele/mynah-s2s-ml-m4/jobtmp
+44K	/home/gabriele/mynah-s2s-ml-m4/p14
+32K	/home/gabriele/mynah-s2s-ml-m4/p13
+32K	/home/gabriele/mynah-s2s-ml-m4/c3-run1-wrong-engine
+4.0K	/home/gabriele/mynah-s2s-ml-m4/ml
+4.0K	/home/gabriele/mynah-s2s-ml-m4/held
+==DEPTH1-MYNAH-ARCH==
+25G	/home/gabriele/mynah-s2s-ml-archive/dgx1
+25G	/home/gabriele/mynah-s2s-ml-archive
+==DEPTH1-OMNI==
+12G	/home/gabriele/omni/models
+12G	/home/gabriele/omni
+34M	/home/gabriele/omni/lab-C-pyinc
+22M	/home/gabriele/omni/lab-C
+22M	/home/gabriele/omni/lab-B
+21M	/home/gabriele/omni/lab-SHAPE
+21M	/home/gabriele/omni/lab-OPT2
+21M	/home/gabriele/omni/lab-OPT
+21M	/home/gabriele/omni/lab-INT
+20M	/home/gabriele/omni/logs
+3.8M	/home/gabriele/omni/lab-C-ltbuild
+2.4M	/home/gabriele/omni/v2-lab
+1.7M	/home/gabriele/omni/lab-A
+1.3M	/home/gabriele/omni/lab-FFN
+12K	/home/gabriele/omni-pub
+8.0K	/home/gabriele/omni-pub/uvpython
+==DEPTH1-ITSNAP==
+34G	/home/gabriele/itsnap
+28G	/home/gabriele/itsnap/dev
+5.8G	/home/gabriele/itsnap/root

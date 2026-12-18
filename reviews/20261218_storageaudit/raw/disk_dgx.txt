@@ -1,0 +1,60 @@
+HOST spark-950f
+ven 18 dic 2026, 17:08:38, UTC
+==DISK==
+totale 32
+drwxrwxr-x   6 gabriele gabriele  4096 ott 28 09:54 .
+drwxr-x--- 121 gabriele gabriele 12288 dic 17 18:54 ..
+drwxrwxr-x  10 gabriele gabriele  4096 ott 23 09:44 final-fr-v2
+drwxrwxr-x   9 gabriele gabriele  4096 dic  4 11:42 ft-audio
+drwxrwxr-x  11 gabriele gabriele  4096 nov  4 11:14 mix
+drwxrwxr-x   3 gabriele gabriele  4096 ott 30 08:06 snaptmp
+==MIX==
+totale 44
+drwxrwxr-x 11 gabriele gabriele 4096 nov  4 11:14 .
+drwxrwxr-x  6 gabriele gabriele 4096 ott 28 09:54 ..
+drwxrwxr-x  6 gabriele gabriele 4096 ott 23 09:37 es
+drwxrwxr-x  7 gabriele gabriele 4096 ott 26 11:18 es_d2
+drwxrwxr-x  7 gabriele gabriele 4096 ott 27 05:03 nl
+drwxrwxr-x  4 gabriele gabriele 4096 ott 28 09:21 nl_cvpool
+drwxrwxr-x  4 gabriele gabriele 4096 ott 28 09:14 nl_yg
+drwxrwxr-x  6 gabriele gabriele 4096 nov  3 11:49 pl
+drwxrwxr-x  4 gabriele gabriele 4096 nov  3 11:41 pl_cva1
+drwxrwxr-x  4 gabriele gabriele 4096 nov  3 11:37 pl_cvpool
+drwxrwxr-x  4 gabriele gabriele 4096 nov  4 11:16 pl-yg
+==FT==
+totale 1112
+drwxrwxr-x 9 gabriele gabriele   4096 dic  4 11:42 .
+drwxrwxr-x 6 gabriele gabriele   4096 ott 28 09:54 ..
+drwxrwxr-x 2 gabriele gabriele   4096 ott 24 12:46 ar_a0
+drwxrwxr-x 4 gabriele gabriele   4096 ott 24 13:19 ar_a1
+drwxrwxr-x 7 gabriele gabriele   4096 dic  4 19:11 ar_donor_20261204
+drwxrwxr-x 2 gabriele gabriele  45056 ott 23 09:56 fleurs_es
+drwxrwxr-x 2 gabriele gabriele  20480 ott 27 04:44 fleurs_nl
+drwxrwxr-x 2 gabriele gabriele 516096 ott 23 09:56 mls_es
+drwxrwxr-x 2 gabriele gabriele 528384 ott 27 04:44 mls_nl
+==DU-DISK1==
+153G	/home/gabriele/disk
+122G	/home/gabriele/disk/mix
+31G	/home/gabriele/disk/ft-audio
+695M	/home/gabriele/disk/final-fr-v2
+103M	/home/gabriele/disk/snaptmp
+==DU-MIX1==
+127G	/home/gabriele/disk/mix
+43G	/home/gabriele/disk/mix/pl-yg
+29G	/home/gabriele/disk/mix/nl_yg
+28G	/home/gabriele/disk/mix/es_d2
+9,5G	/home/gabriele/disk/mix/es
+5,3G	/home/gabriele/disk/mix/pl_cvpool
+5,2G	/home/gabriele/disk/mix/pl
+4,8G	/home/gabriele/disk/mix/nl_cvpool
+3,2G	/home/gabriele/disk/mix/nl
+344M	/home/gabriele/disk/mix/pl_cva1
+==DU-FT1==
+31G	/home/gabriele/disk/ft-audio
+15G	/home/gabriele/disk/ft-audio/ar_donor_20261204
+5,7G	/home/gabriele/disk/ft-audio/mls_nl
+5,4G	/home/gabriele/disk/ft-audio/mls_es
+4,2G	/home/gabriele/disk/ft-audio/ar_a1
+342M	/home/gabriele/disk/ft-audio/fleurs_es
+108M	/home/gabriele/disk/ft-audio/fleurs_nl
+4,7M	/home/gabriele/disk/ft-audio/ar_a0

@@ -1,0 +1,339 @@
+==PHON1==
+394G	/home/gabriele/frankenstein-lab/phon
+164G	/home/gabriele/frankenstein-lab/phon/v3_060
+60G	/home/gabriele/frankenstein-lab/phon/recipe_eu
+39G	/home/gabriele/frankenstein-lab/phon/hf
+23G	/home/gabriele/frankenstein-lab/phon/recipe_africa
+21G	/home/gabriele/frankenstein-lab/phon/fleurs_cache
+20G	/home/gabriele/frankenstein-lab/phon/frozen
+16G	/home/gabriele/frankenstein-lab/phon/langemb_exp
+7,1G	/home/gabriele/frankenstein-lab/phon/hf_enc
+5,5G	/home/gabriele/frankenstein-lab/phon/ext_models_w
+3,2G	/home/gabriele/frankenstein-lab/phon/wikt_all
+3,1G	/home/gabriele/frankenstein-lab/phon/pilot_4l_008
+2,8G	/home/gabriele/frankenstein-lab/phon/pilot_ites_007
+2,7G	/home/gabriele/frankenstein-lab/phon/pilot_itv_006
+2,6G	/home/gabriele/frankenstein-lab/phon/smoke_it_003
+2,6G	/home/gabriele/frankenstein-lab/phon/pilot_it_004
+1,8G	/home/gabriele/frankenstein-lab/phon/release_v2
+1,5G	/home/gabriele/frankenstein-lab/phon/mls_it25
+1,5G	/home/gabriele/frankenstein-lab/phon/mls_es25
+1,4G	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_056
+1,3G	/home/gabriele/frankenstein-lab/phon/hf_pocket_phonemes_multilang
+1,2G	/home/gabriele/frankenstein-lab/phon/v3_prep_059
+1,2G	/home/gabriele/frankenstein-lab/phon/mls_frv
+1,2G	/home/gabriele/frankenstein-lab/phon/mls_dev
+1,1G	/home/gabriele/frankenstein-lab/phon/mls_esv
+1,1G	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_017
+1,1G	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_016
+859M	/home/gabriele/frankenstein-lab/phon/mls_itv
+784M	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_s10_phx001
+761M	/home/gabriele/frankenstein-lab/phon/fleurs_eu8_014
+750M	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_s8_025
+693M	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_long_019
+682M	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_long2_021
+638M	/home/gabriele/frankenstein-lab/phon/fleurs_eu14_s9_027
+582M	/home/gabriele/frankenstein-lab/phon/fleurs_eu8_013
+565M	/home/gabriele/frankenstein-lab/phon/wikt_native
+528M	/home/gabriele/frankenstein-lab/phon/pilot_xhsn
+311M	/home/gabriele/frankenstein-lab/phon/pilot_ites_005
+305M	/home/gabriele/frankenstein-lab/phon/fleurs_af7_010
+287M	/home/gabriele/frankenstein-lab/phon/mls_it
+273M	/home/gabriele/frankenstein-lab/phon/v3_prep_058
+253M	/home/gabriele/frankenstein-lab/phon/fleurs_010
+202M	/home/gabriele/frankenstein-lab/phon/h4_g0
+191M	/home/gabriele/frankenstein-lab/phon/fleurs_text
+144M	/home/gabriele/frankenstein-lab/phon/crossed_eu14_057
+142M	/home/gabriele/frankenstein-lab/phon/v2cand_050
+134M	/home/gabriele/frankenstein-lab/phon/listen
+103M	/home/gabriele/frankenstein-lab/phon/kaikki
+96M	/home/gabriele/frankenstein-lab/phon/gold_056
+93M	/home/gabriele/frankenstein-lab/phon/gold_034
+84M	/home/gabriele/frankenstein-lab/phon/contrast_056
+72M	/home/gabriele/frankenstein-lab/phon/x1_L
+66M	/home/gabriele/frankenstein-lab/phon/contrast_032
+60M	/home/gabriele/frankenstein-lab/phon/wikipron
+57M	/home/gabriele/frankenstein-lab/phon/stress_043
+56M	/home/gabriele/frankenstein-lab/phon/wordcheck_v3
+51M	/home/gabriele/frankenstein-lab/phon/x1_g0r1
+48M	/home/gabriele/frankenstein-lab/phon/gold_035
+47M	/home/gabriele/frankenstein-lab/phon/contrast_af7_053
+31M	/home/gabriele/frankenstein-lab/phon/accent_page_037
+30M	/home/gabriele/frankenstein-lab/phon/x1_it
+26M	/home/gabriele/frankenstein-lab/phon/phoible
+24M	/home/gabriele/frankenstein-lab/phon/x2_041
+24M	/home/gabriele/frankenstein-lab/phon/profile_056
+24M	/home/gabriele/frankenstein-lab/phon/profile_033
+21M	/home/gabriele/frankenstein-lab/phon/talker_check_020
+21M	/home/gabriele/frankenstein-lab/phon/atts_cmp4
+20M	/home/gabriele/frankenstein-lab/phon/talker_check_022
+20M	/home/gabriele/frankenstein-lab/phon/stress_025
+19M	/home/gabriele/frankenstein-lab/phon/homograph_036
+15M	/home/gabriele/frankenstein-lab/phon/talker_check_eu_030
+15M	/home/gabriele/frankenstein-lab/phon/talker_check_023
+15M	/home/gabriele/frankenstein-lab/phon/phon_regression_set
+15M	/home/gabriele/frankenstein-lab/phon/f1_trill
+14M	/home/gabriele/frankenstein-lab/phon/native_012
+12M	/home/gabriele/frankenstein-lab/phon/listen_ab_035
+11M	/home/gabriele/frankenstein-lab/phon/stress_027
+11M	/home/gabriele/frankenstein-lab/phon/native_008
+11M	/home/gabriele/frankenstein-lab/phon/fix_suite_056
+8,7M	/home/gabriele/frankenstein-lab/phon/fix_suite_phx001
+## asr-bench-cache ls
+totale 36
+drwxrwxr-x   6 gabriele gabriele  4096 nov 20 03:26 .
+drwxrwxr-x 131 gabriele gabriele 12288 nov 28 18:52 ..
+drwxrwxr-x  26 gabriele gabriele  4096 nov 20 03:29 blobs
+-rw-rw-r--   1 gabriele gabriele   191 nov 20 03:26 CACHEDIR.TAG
+drwxrwxr-x   5 gabriele gabriele  4096 nov 20 03:26 datasets--google--fleurs
+drwxrwxr-x  26 gabriele gabriele  4096 nov 20 03:29 fleurs
+drwxrwxr-x   3 gabriele gabriele  4096 nov 20 03:26 .locks
+## asr-bench-cache depth1
+15G	/home/gabriele/frankenstein-lab/asr-bench-cache
+11G	/home/gabriele/frankenstein-lab/asr-bench-cache/blobs
+4,1G	/home/gabriele/frankenstein-lab/asr-bench-cache/fleurs
+12M	/home/gabriele/frankenstein-lab/asr-bench-cache/datasets--google--fleurs
+8,0K	/home/gabriele/frankenstein-lab/asr-bench-cache/.locks
+## asr-bench-cache ext-sample
+793270844 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/62/62eba9d9fa5be47865d9554a1de99b2c876425fed58ae045ca2be4509f4b5a17
+692401948 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/bd/bde1bfe221c0975d079a2a179dbc5dd042a82d08b5505ece4b4ef7fd081f8a61
+675647553 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/ce/ce5cbded2a7f193bceebf301a0e1092e241bb4615d29e5a4b100c8554c21c998
+657731057 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/98/98ebe198181ff6423983c1bd879848b29f8d719d477319bae49d54404bd65d9b
+621291324 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/1f/1f2fa596372212a7e8e66587212a39289e11a6ce5f74e06f499fe67a4913c5c7
+609718779 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/91/91298bec49d5ccaef9568a0047637192b39e8963d1dc68af097f0ba2106098b2
+602186873 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/ca/cab555f32a64bab413cfc7964007dbbc6a8f54e24ae66e0819e756ebeee1d7a2
+596197840 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/7b/7b440fdab3e3c486b61ab9c2d29df9d160d68a3a36a41b3cc36e38c7c2237447
+582112372 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/10/101f479ce7e6276a6acbee9edbd16eab1c3c6c342ddf8f94b310228cbf7f43ad
+568734559 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/34/3407cde521fea150a03a7005ac0dadf957668530a4cdf428960924449ec78c63
+557441878 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/80/808f7b9d70adf9dac230bf5b42ffc122a855c0f685ddce372b9affa72c2d5818
+506753754 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/da/da4dc13b35d29c7a0c2cd507ae03ae2bcd8e49aeb96e8894f7c995185e5ba8f4
+464259241 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/0e/0efd637002cdf0ba67173fe29d1a50d2b43a868dadbb61976dea5f3ad3a6dffc
+451208368 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/22/22b39d2e33b7f1aa89a67a49e8a9f3ef7747a5f8dc4fcf6659dab65717e614d9
+448762391 /home/gabriele/frankenstein-lab/asr-bench-cache/blobs/47/47cb08d1f5b9bc9f87245e6ecd4c3e07ec397683fca3a4518a0c294b5ccf24da
+## envs ls
+totale 36
+drwxrwxr-x   7 gabriele gabriele  4096 nov 24 01:50 .
+drwxrwxr-x 131 gabriele gabriele 12288 nov 28 18:52 ..
+drwxrwxr-x   6 gabriele gabriele  4096 nov 18 18:21 f2
+drwxrwxr-x   5 gabriele gabriele  4096 nov 23 14:26 g2pcheck
+drwxrwxr-x   5 gabriele gabriele  4096 nov 21 19:49 lexbuild
+drwxrwxr-x   6 gabriele gabriele  4096 nov 22 04:03 omnivoice
+drwxrwxr-x   6 gabriele gabriele  4096 nov 24 01:50 phonrec
+## envs depth1
+18G	/home/gabriele/frankenstein-lab/envs
+5,8G	/home/gabriele/frankenstein-lab/envs/omnivoice
+5,6G	/home/gabriele/frankenstein-lab/envs/phonrec
+5,0G	/home/gabriele/frankenstein-lab/envs/f2
+1,3G	/home/gabriele/frankenstein-lab/envs/g2pcheck
+87M	/home/gabriele/frankenstein-lab/envs/lexbuild
+## envs ext-sample
+9033 /home/gabriele/frankenstein-lab/envs/phonrec/bin/Activate.ps1
+9033 /home/gabriele/frankenstein-lab/envs/omnivoice/bin/Activate.ps1
+9033 /home/gabriele/frankenstein-lab/envs/lexbuild/bin/Activate.ps1
+9033 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/Activate.ps1
+9033 /home/gabriele/frankenstein-lab/envs/f2/bin/Activate.ps1
+6523 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/generate_ipa_all.py
+6161 /home/gabriele/frankenstein-lab/envs/phonrec/bin/pygrun
+3390 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/connl2ipaspace.py
+3019 /home/gabriele/frankenstein-lab/envs/omnivoice/bin/num2words
+2496 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/align_wordlists.py
+2358 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/connl2engipaspace.py
+2227 /home/gabriele/frankenstein-lab/envs/omnivoice/bin/activate.fish
+2224 /home/gabriele/frankenstein-lab/envs/lexbuild/bin/activate.fish
+2224 /home/gabriele/frankenstein-lab/envs/g2pcheck/bin/activate.fish
+2221 /home/gabriele/frankenstein-lab/envs/phonrec/bin/activate.fish
+## omni_v2 ls
+totale 7924352
+drwxrwxr-x   2 gabriele gabriele       4096 nov 21 05:13 .
+drwxrwxr-x 131 gabriele gabriele      12288 nov 28 18:52 ..
+-rw-------   1 gabriele gabriele 1951426808 nov 21 05:13 omni1b_v2.safetensors
+-rw-------   1 gabriele gabriele 6162893728 nov 19 21:24 omni3b_v2.safetensors
+-rw-rw-r--   1 gabriele gabriele      91481 nov 21 05:13 omniASR_tokenizer_written_v2.model
+-rw-rw-r--   1 gabriele gabriele      90630 nov 19 21:24 omni_v2_tokens.txt
+## omni_v2 depth1
+7,6G	/home/gabriele/frankenstein-lab/omni_v2
+## omni_v2 ext-sample
+6162893728 /home/gabriele/frankenstein-lab/omni_v2/omni3b_v2.safetensors
+1951426808 /home/gabriele/frankenstein-lab/omni_v2/omni1b_v2.safetensors
+91481 /home/gabriele/frankenstein-lab/omni_v2/omniASR_tokenizer_written_v2.model
+90630 /home/gabriele/frankenstein-lab/omni_v2/omni_v2_tokens.txt
+## omni3b ls
+totale 20
+drwxrwxr-x   3 gabriele gabriele  4096 nov 19 20:23 .
+drwxrwxr-x 131 gabriele gabriele 12288 nov 28 18:52 ..
+drwxrwxr-x   2 gabriele gabriele  4096 nov 19 20:23 fp16
+## omni3b depth1
+5,9G	/home/gabriele/frankenstein-lab/omni3b/fp16
+5,9G	/home/gabriele/frankenstein-lab/omni3b
+## omni3b ext-sample
+6241560768 /home/gabriele/frankenstein-lab/omni3b/fp16/model.onnx.data
+1651271 /home/gabriele/frankenstein-lab/omni3b/fp16/model.onnx
+## afrique_tools_lora ls
+totale 8233980
+drwxrwxr-x   2 gabriele gabriele       4096 nov 19 17:45 .
+drwxrwxr-x 131 gabriele gabriele      12288 nov 28 18:52 ..
+-rw-rw-r--   1 gabriele gabriele       7756 nov 19 17:45 chat_template.jinja
+-rw-rw-r--   1 gabriele gabriele       1980 nov 19 17:44 config.json
+-rw-rw-r--   1 gabriele gabriele        164 nov 19 17:44 generation_config.json
+-rw-------   1 gabriele gabriele 8411558400 nov 19 17:45 model.safetensors
+-rw-rw-r--   1 gabriele gabriele       1179 nov 19 17:45 tokenizer_config.json
+-rw-rw-r--   1 gabriele gabriele   19989438 nov 19 17:45 tokenizer.json
+## afrique_tools_lora depth1
+7,9G	/home/gabriele/frankenstein-lab/afrique_tools_lora
+## afrique_tools_lora ext-sample
+8411558400 /home/gabriele/frankenstein-lab/afrique_tools_lora/model.safetensors
+19989438 /home/gabriele/frankenstein-lab/afrique_tools_lora/tokenizer.json
+7756 /home/gabriele/frankenstein-lab/afrique_tools_lora/chat_template.jinja
+1980 /home/gabriele/frankenstein-lab/afrique_tools_lora/config.json
+1179 /home/gabriele/frankenstein-lab/afrique_tools_lora/tokenizer_config.json
+164 /home/gabriele/frankenstein-lab/afrique_tools_lora/generation_config.json
+## tyger_audit ls
+totale 83948
+drwxrwxr-x  22 gabriele gabriele    4096 nov 19 12:32 .
+drwxrwxr-x 131 gabriele gabriele   12288 nov 28 18:52 ..
+-rw-rw-r--   1 gabriele gabriele   90222 nov 19 10:18 auto_pause_proxy.json
+-rw-rw-r--   1 gabriele gabriele  141313 nov 18 12:49 blog.html
+-rw-rw-r--   1 gabriele gabriele   13289 nov 19 08:26 compare_tyger_student_vad.json
+drwxrwxr-x   7 gabriele gabriele    4096 nov 19 12:20 crane_worker
+-rw-rw-r--   1 gabriele gabriele    2435 nov 19 12:21 cross_asr_adapter.json
+-rw-rw-r--   1 gabriele gabriele    1143 nov 19 11:38 cross_asr_audit.json
+drwxrwxr-x   3 gabriele gabriele    4096 nov 18 14:45 dataset_audit
+-rw-rw-r--   1 gabriele gabriele    3031 nov 18 22:53 distill80m_conv_from_l15_1234.json
+-rw-rw-r--   1 gabriele gabriele 5232275 nov 18 22:53 distill80m_conv_from_l15_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2631 nov 18 22:53 distill80m_conv_from_l15_vs_tyger.json
+-rw-rw-r--   1 gabriele gabriele    3041 nov 18 21:22 distill80m_conv_ss_1234.json
+-rw-rw-r--   1 gabriele gabriele 5232023 nov 18 21:22 distill80m_conv_ss_1234.pt
+-rw-rw-r--   1 gabriele gabriele    3015 nov 18 22:18 distill80m_conv_ss_1235.json
+-rw-rw-r--   1 gabriele gabriele 5232023 nov 18 22:18 distill80m_conv_ss_1235.pt
+-rw-rw-r--   1 gabriele gabriele    3035 nov 18 21:18 distill80m_gpu_ss_1234.json
+-rw-rw-r--   1 gabriele gabriele 4112909 nov 18 21:18 distill80m_gpu_ss_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2735 nov 18 22:14 distill80m_l15_1234.json
+-rw-rw-r--   1 gabriele gabriele 6077543 nov 18 22:14 distill80m_l15_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2772 nov 18 22:21 distill80m_l15_1235.json
+-rw-rw-r--   1 gabriele gabriele 6077543 nov 18 22:21 distill80m_l15_1235.pt
+-rw-rw-r--   1 gabriele gabriele     893 nov 18 20:11 distill_80m.log
+-rw-rw-r--   1 gabriele gabriele    2721 nov 18 23:03 distill80m_priv_1234.json
+-rw-rw-r--   1 gabriele gabriele 7338433 nov 18 23:03 distill80m_priv_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2956 nov 18 21:12 distill80m_ss_1234.json
+-rw-rw-r--   1 gabriele gabriele 4113597 nov 18 21:12 distill80m_ss_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2878 nov 18 18:01 distill8_metrics.json
+-rw-rw-r--   1 gabriele gabriele 4113451 nov 18 18:01 distill8_metrics.pt
+-rw-rw-r--   1 gabriele gabriele    2858 nov 18 18:10 distill8_metrics_s1235.json
+-rw-rw-r--   1 gabriele gabriele 4113761 nov 18 18:10 distill8_metrics_s1235.pt
+-rw-rw-r--   1 gabriele gabriele    2901 nov 18 18:29 distill8_ss_1234.json
+-rw-rw-r--   1 gabriele gabriele 4113515 nov 18 18:29 distill8_ss_1234.pt
+-rw-rw-r--   1 gabriele gabriele    2892 nov 18 18:40 distill8_ss_1235.json
+-rw-rw-r--   1 gabriele gabriele 4113515 nov 18 18:40 distill8_ss_1235.pt
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 17:16 distill_data
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 17:50 distill_data8
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 20:11 distill_data_80m
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 21:37 distill_l15_80m
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 22:05 distill_l15_hf_80m
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 22:50 distill_l15soft_80m
+-rw-rw-r--   1 gabriele gabriele    2688 nov 18 17:53 distill_metrics_closed.json
+-rw-rw-r--   1 gabriele gabriele 4113761 nov 18 17:53 distill_metrics_closed.pt
+-rw-rw-r--   1 gabriele gabriele    1610 nov 18 17:19 distill_metrics.json
+-rw-rw-r--   1 gabriele gabriele 4113410 nov 18 17:19 distill_metrics.pt
+drwxrwxr-x   2 gabriele gabriele    4096 nov 18 22:56 distill_priv_80m
+drwxrwxr-x   4 gabriele gabriele    4096 nov 18 13:14 hf
+-rw-rw-r--   1 gabriele gabriele    2684 nov 18 12:49 hf_model.json
+-rw-rw-r--   1 gabriele gabriele    6815 nov 18 12:51 hf_openyap.json
+## tyger_audit depth1
+7,8G	/home/gabriele/frankenstein-lab/tyger_audit
+2,5G	/home/gabriele/frankenstein-lab/tyger_audit/hf
+2,4G	/home/gabriele/frankenstein-lab/tyger_audit/crane_worker
+1,3G	/home/gabriele/frankenstein-lab/tyger_audit/dataset_audit
+464M	/home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m
+445M	/home/gabriele/frankenstein-lab/tyger_audit/omni_duplex
+441M	/home/gabriele/frankenstein-lab/tyger_audit/distill_l15_hf_80m
+179M	/home/gabriele/frankenstein-lab/tyger_audit/hf_transformers
+54M	/home/gabriele/frankenstein-lab/tyger_audit/tyger_gru_standalone
+27M	/home/gabriele/frankenstein-lab/tyger_audit/distill_l15soft_80m
+26M	/home/gabriele/frankenstein-lab/tyger_audit/distill_data_80m
+14M	/home/gabriele/frankenstein-lab/tyger_audit/venv-hf
+5,4M	/home/gabriele/frankenstein-lab/tyger_audit/distill_data8
+4,6M	/home/gabriele/frankenstein-lab/tyger_audit/repo
+2,0M	/home/gabriele/frankenstein-lab/tyger_audit/hold_yield_clips
+1,3M	/home/gabriele/frankenstein-lab/tyger_audit/distill_data
+468K	/home/gabriele/frankenstein-lab/tyger_audit/temporal_audit
+36K	/home/gabriele/frankenstein-lab/tyger_audit/smartturn
+28K	/home/gabriele/frankenstein-lab/tyger_audit/p0_runs
+20K	/home/gabriele/frankenstein-lab/tyger_audit/upstream_meta
+4,0K	/home/gabriele/frankenstein-lab/tyger_audit/distill_l15_80m
+## tyger_audit ext-sample
+2608038632 /home/gabriele/frankenstein-lab/tyger_audit/hf/model.safetensors
+2553098240 /home/gabriele/frankenstein-lab/tyger_audit/crane_worker/models/crane-nemo-asr-1.2.nemo
+967020032 /home/gabriele/frankenstein-lab/tyger_audit/dataset_audit/openyap_shard0.tar
+328094283 /home/gabriele/frankenstein-lab/tyger_audit/omni_duplex/onnx/model.int8.onnx
+241989739 /home/gabriele/frankenstein-lab/tyger_audit/dataset_audit/ami_test_00000.parquet
+61065623 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_756ee444d825.npz
+61057906 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_bcff0c2a0be7.npz
+61014187 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_e11edcca8521.npz
+60992789 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_cb37687ec915.npz
+60867311 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_d4005da6db98.npz
+60432023 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_0c917fc63b3b.npz
+60405804 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_31bedfc99b53.npz
+60143297 /home/gabriele/frankenstein-lab/tyger_audit/distill_priv_80m/conv_10cf7f6ff081.npz
+58510280 /home/gabriele/frankenstein-lab/tyger_audit/dataset_audit/openyap_one/conv_bcff0c2a0be7.a.flac
+57759353 /home/gabriele/frankenstein-lab/tyger_audit/distill_l15_hf_80m/conv_e11edcca8521.npz
+==ENV-PYVENV==
+-- /home/gabriele/frankenstein-lab/envs/f2/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3.12 -m venv /home/gabriele/frankenstein-lab/envs/f2
+-- /home/gabriele/frankenstein-lab/envs/g2pcheck/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/gabriele/frankenstein-lab/envs/g2pcheck
+-- /home/gabriele/frankenstein-lab/envs/lexbuild/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/gabriele/frankenstein-lab/envs/lexbuild
+-- /home/gabriele/frankenstein-lab/envs/omnivoice/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = true
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /home/gabriele/frankenstein-lab/envs/f2/bin/python -m venv --system-site-packages /home/gabriele/frankenstein-lab/envs/omnivoice
+-- /home/gabriele/frankenstein-lab/envs/phonrec/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/gabriele/frankenstein-lab/envs/phonrec
+-- /home/gabriele/mynah-s2s/.venv-v2/pyvenv.cfg
+home = /usr/bin
+implementation = CPython
+uv = 0.11.14
+version_info = 3.12.3
+include-system-site-packages = false
+prompt = mynah-v2
+-- /home/gabriele/omni-venv/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/gabriele/omni-venv
+==MYNAH-VENVV2-LS==
+lrwxrwxrwx 1 gabriele gabriele   16 nov 10 22:43 /home/gabriele/mynah-s2s/.venv-v2/bin/python -> /usr/bin/python3
+lrwxrwxrwx 1 gabriele gabriele    6 nov 10 22:43 /home/gabriele/mynah-s2s/.venv-v2/bin/python3 -> python
+lrwxrwxrwx 1 gabriele gabriele    6 nov 10 22:43 /home/gabriele/mynah-s2s/.venv-v2/bin/python3.12 -> python
+
+/home/gabriele/mynah-s2s/.venv-v2/lib/:
+totale 12
+drwxrwxr-x 3 gabriele gabriele 4096 nov 10 22:43 .
+drwxrwxr-x 5 gabriele gabriele 4096 nov 10 22:45 ..
+drwxrwxr-x 3 gabriele gabriele 4096 nov 10 22:43 python3.12
+/usr/bin/python3.12
+6,0G	/home/gabriele/mynah-s2s/.venv-v2
+==OMNI-PUB==
+lrwxrwxrwx 1 gabriele gabriele  7 nov  3 19:34 /home/gabriele/omni-venv/bin/python -> python3
+lrwxrwxrwx 1 gabriele gabriele 16 nov  3 19:34 /home/gabriele/omni-venv/bin/python3 -> /usr/bin/python3
+lrwxrwxrwx 1 gabriele gabriele  7 nov  3 19:34 /home/gabriele/omni-venv/bin/python3.12 -> python3
+/usr/bin/python3.12

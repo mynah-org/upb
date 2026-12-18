@@ -1,0 +1,17 @@
+AG11-ta3-lora4000-fullgate-20261204T042849Z/gate.txt
+B11-ta3-eval-20261204T034926Z/gen/wav/base__eval_twin__taf_07064_01870411174__s12.wav
+B11-ta3-eval-20261204T034926Z/gen/wav/lora1500__eval_twin__tag_05632_01249921077__s11.wav
+B11-ta3-eval-20261204T034926Z/gen/wav/lora4000__eval_seen_word__taf_07894_01747959468__s12.wav
+B3-ta2-eval-1-20261203T145922Z/gen/wav/lora1500__eval_twin__taf_06796_01054612481__s11.wav
+B3-ta2-eval-all-r1-20261203T165140Z/gen/wav/base__eval_twin__tag_09162_01759425783__s11.wav
+C3-cpe23-retention-proc-full-20261201T183847Z/retention/per.json
+F1-cpe23-featv2-eval-retention-20261202T042851Z/cpe/per.json
+FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/control/wav/student_compact__10199_6390_000015__s11.wav
+N3-cpe23-strict3-eval-zh-20261202T084716Z/cpe/wav/strict3shuf__seen__ru__common_voice_ru_18875210__s11.wav
+R3-beja-cpe-zero-shot-quantity-20261130T223805Z/beja/wav/shuffled__a_short__beja1238-4089__s12.wav
+TAE-dump-20261204T082424Z/eos/dump/cfg2_adapted/am/mls_am__18158321406155328779.v.npz
+TAE-dump-20261204T082424Z/eos/dump/cfg2_adapted/am/mls_am__1967533734509410822.v.npz
+UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z/train/checkpoint_000250.pt
+UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z/train/checkpoint_000500.pt
+UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z/train/inference_000000.safetensors
+UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z/train/inference_000250.safetensors

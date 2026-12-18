@@ -1,0 +1,5 @@
+pool,manifest,manifest_rows_raw,manifest_rows_deduped,pool_seconds_deduped,effective_rows_simulated,effective_seconds_simulated,dropped_prompt_simulated,config_replay_rows,config_dropped_prompt_total,config_dropped_prompt,steps,replay_rows_per_step,draws,mean_repetitions_per_row,mean_duration_s,expected_presented_seconds,effective_match_config
+PROP10P,staging-prop10p/replay_prop10p.jsonl,284,284,2488.877,258,2145.927,26,258,26,"[0, 0, 26, 0]",500,6,3000,11.627906976744185,8.317546511627908,24952.639534883725,True
+PROP25R,staging-prop25/replay_prop25.jsonl,647,647,5377.6,629,5146.52,18,629,18,"[0, 0, 18, 0]",500,6,3000,4.769475357710652,8.18206677265501,24546.200317965027,True
+PROP10,staging-prop10/replay_prop10.jsonl,258,258,2149.594,227,1738.444,31,227,31,"[0, 0, 31, 0]",500,6,3000,13.215859030837004,7.658343612334802,22975.030837004404,True
+FULL,exp/s1/seqrep_replay/replay_mixed.jsonl,2824,2584,21842.709,2583,21832.659,1,2583,1,"[0, 0, 1, 0]",500,6,3000,1.1614401858304297,8.452442508710801,25357.3275261324,True
