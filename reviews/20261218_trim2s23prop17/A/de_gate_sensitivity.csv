@@ -1,0 +1,17 @@
+contrast,form,point,ci_lo,ci_hi,analog_pass,gating
+vs_SEQTRIM-S23_step2parent,mean_utt_PREREGISTERED,0.0007,-0.0084,0.0097,True,True
+vs_SEQTRIM-S23_step2parent,pooled,0.0007,-0.008,0.0095,True,False
+vs_SEQTRIM-S23_step2parent,trimmed5pct_symmetric,0.0006,-0.006,0.0073,True,False
+vs_SEQTRIM-S23_step2parent,trimmed1pct_symmetric,0.0008,-0.0079,0.0094,True,False
+vs_SEQTRIM-S23_step2parent,winsorized5pct,0.0003,-0.0068,0.0086,True,False
+vs_SEQTRIM-S23_step2parent,per_clipped_at_1.0,0.0007,-0.0084,0.0097,True,False
+vs_SEQTRIM-S23_step2parent,mean_utt_excl_target_LOO,0.0028,-0.0052,0.0112,,
+vs_SEQTRIM-S23_step2parent,pooled_excl_target_LOO,0.0009,-0.0078,0.0098,,
+vs_DEACQ-S23_step0anchor,mean_utt_PREREGISTERED,-0.0021,-0.0106,0.0063,True,True
+vs_DEACQ-S23_step0anchor,pooled,-0.0005,-0.0078,0.0074,True,False
+vs_DEACQ-S23_step0anchor,trimmed5pct_symmetric,-0.002,-0.0081,0.0041,True,False
+vs_DEACQ-S23_step0anchor,trimmed1pct_symmetric,-0.0016,-0.0101,0.0061,True,False
+vs_DEACQ-S23_step0anchor,winsorized5pct,-0.0017,-0.0093,0.0057,True,False
+vs_DEACQ-S23_step0anchor,per_clipped_at_1.0,-0.0021,-0.0106,0.0063,True,False
+vs_DEACQ-S23_step0anchor,mean_utt_excl_target_LOO,0.0001,-0.0071,0.0078,,
+vs_DEACQ-S23_step0anchor,pooled_excl_target_LOO,-0.0003,-0.0075,0.0077,,
