@@ -2325,3 +2325,17 @@ target-end trimming. Gates §37 incl caps ≤3. Retrospective audit
   paired eos_margin trajectories step1→2→3, manifest trailing-silence
   audit, ç RECALL on existing SEQREPLAYC/SEQSTEP3 DE500 wavs,
   eos_repair pooling audit (Neon Q3/Q5 items).
+
+**SEQTRIM/PROP25/EXP23 READ OUT (`reviews/20261218_trimprop/REPORT.md`):**
+SEQTRIM §37 PASS (soft ES leg: pooled-form pass, mean-utt would fail) —
+PV caps valid-only **0** vs λ1's 5, DE retention intact (+0.0022, CI∋0 vs
+λ1), ç recall 226/226. PROP25 (647-row pool, trainer-effective 629)
+§53-branch PASS — DE CI-upper +0.0081, PV caps 0, ES both forms pass.
+EXP23 replicates s11 under locked codec rule (arm FA 9/210, parent
+7/210; real-rule sensitivity inconclusive-form). Triage: caps are
+Type-A silent-tail (53/53 valid), margins flat across steps (no
+monotonic erosion), manifest trails >0.25s in 69–97% of rows.
+§54 addendum (queued): **SEQSTEP3TRIM-S11 (dgx)** — step-3 from SEQTRIM
+parent, trimmed dees replay (PT donor untrimmed, scoped); **SEQTRIM-S23
+(dgx)** seed confirmation; **SEQPROP10 (dgx2)** — 10% proportional pool
+minimum-replay probe. COV25 queued dgx2 (§53 screen 2).

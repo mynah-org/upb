@@ -1,0 +1,198 @@
+{
+ "label": "replay_dees_trim",
+ "src_rows": 3065,
+ "out_rows": 3065,
+ "languages": {
+  "cs": 340,
+  "de": 724,
+  "en": 327,
+  "es": 241,
+  "hi": 284,
+  "it": 374,
+  "sw": 360,
+  "xh": 70,
+  "yo": 345
+ },
+ "builder_sha256": "6d9e459d6bbe8e2e9a2c10e199d29f6550fcb4503935f3431d71c64bc739bf7a",
+ "audio_files_in_dir": 1780,
+ "trimmed_rows": 1908,
+ "trimmed_unique_files": 1780,
+ "verbatim_rows": 1157,
+ "no_speech_rows": 0,
+ "duration_before_s": 28870.433728,
+ "duration_after_s": 27749.766426,
+ "trail_stats": {
+  "trail_s_exact": {
+   "max_s": 7.270875,
+   "median_s": 0.38,
+   "min_s": 0.0,
+   "n": 3065,
+   "p90_s": 0.9842
+  },
+  "trail_s_exact_trimmed_rows": {
+   "max_s": 7.270875,
+   "median_s": 0.550016,
+   "min_s": 0.2525,
+   "n": 1908,
+   "p90_s": 1.22405
+  },
+  "trail_s_exact_verbatim_rows": {
+   "max_s": 0.25,
+   "median_s": 0.010063,
+   "min_s": 0.0,
+   "n": 1157,
+   "p90_s": 0.1908
+  }
+ },
+ "output_residual_trail_stit_audio": {
+  "n": 1908,
+  "min": 0.15,
+  "median": 0.15,
+  "p90": 0.15,
+  "max": 0.15,
+  "counter_top": [
+   [
+    0.15,
+    1908
+   ]
+  ]
+ },
+ "spot_checks": [
+  {
+   "row": 1,
+   "language": "it",
+   "filename": "it__r9__8828_7877_000025",
+   "receipt": {
+    "trail_s_exact": 0.335,
+    "speech_end_est_s": 13.38,
+    "cut_s": 13.53,
+    "action": "trim"
+   },
+   "src_audio": "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__8828_7877_000025.wav",
+   "src_dur_manifest": 13.715,
+   "src_seconds_exact": 13.715,
+   "out_audio": "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__8828_7877_000025.flac",
+   "out_dur_manifest": 13.53,
+   "out_seconds_exact": 13.53,
+   "residual_trail_stit_audio_s": 0.15,
+   "residual_trail_speech_bounds_s": 0.15,
+   "recheck_stit_audio_out": {
+    "analysed_sec": 13.53,
+    "peak_dbfs": -7.44,
+    "rms_dbfs": -26.08,
+    "clip_rate": 0.0,
+    "speech_start_est": 0.06,
+    "speech_end_est": 13.38,
+    "lead_sil_est": 0.06,
+    "trail_sil_est": 0.14,
+    "internal_pauses_est": 2,
+    "max_internal_pause_est": 0.84,
+    "internal_pause_sec_est": 1.34,
+    "speech_share_est": 0.805
+   },
+   "recheck_speech_bounds_out": {
+    "total_s": 13.53,
+    "speech_start_s_est": 0.06,
+    "speech_end_s_est": 13.38,
+    "effective_speech_s_est": 13.32,
+    "lead_s_est": 0.06,
+    "trail_s_est": 0.15,
+    "speech_found": true,
+    "peak_dbfs_p99": -17.87,
+    "noise_floor_dbfs_p10": -61.01
+   }
+  },
+  {
+   "row": 2,
+   "language": "de",
+   "filename": "de__11546_11151_000019",
+   "receipt": {
+    "trail_s_exact": 0.81,
+    "speech_end_est_s": 16.82,
+    "cut_s": 16.97,
+    "action": "trim"
+   },
+   "src_audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/11546_11151_000019.flac",
+   "src_dur_manifest": 17.63,
+   "src_seconds_exact": 17.63,
+   "out_audio": "/home/gabriele/upb-runtime/staging-trim3/audio/de__11546_11151_000019.flac",
+   "out_dur_manifest": 16.97,
+   "out_seconds_exact": 16.97,
+   "residual_trail_stit_audio_s": 0.15,
+   "residual_trail_speech_bounds_s": 0.13,
+   "recheck_stit_audio_out": {
+    "analysed_sec": 16.97,
+    "peak_dbfs": -4.77,
+    "rms_dbfs": -24.66,
+    "clip_rate": 0.0,
+    "speech_start_est": 0.48,
+    "speech_end_est": 16.82,
+    "lead_sil_est": 0.48,
+    "trail_sil_est": 0.14,
+    "internal_pauses_est": 4,
+    "max_internal_pause_est": 0.54,
+    "internal_pause_sec_est": 2.0,
+    "speech_share_est": 0.794
+   },
+   "recheck_speech_bounds_out": {
+    "total_s": 16.97,
+    "speech_start_s_est": 0.32,
+    "speech_end_s_est": 16.84,
+    "effective_speech_s_est": 16.52,
+    "lead_s_est": 0.32,
+    "trail_s_est": 0.13,
+    "speech_found": true,
+    "peak_dbfs_p99": -17.26,
+    "noise_floor_dbfs_p10": -88.46
+   }
+  },
+  {
+   "row": 2828,
+   "language": "es",
+   "filename": "es__10827_11991_000126",
+   "receipt": {
+    "trail_s_exact": 0.29,
+    "speech_end_est_s": 19.28,
+    "cut_s": 19.43,
+    "action": "trim"
+   },
+   "src_audio": "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/10827_11991_000126.flac",
+   "src_dur_manifest": 19.57,
+   "src_seconds_exact": 19.57,
+   "out_audio": "/home/gabriele/upb-runtime/staging-trim3/audio/es__10827_11991_000126.flac",
+   "out_dur_manifest": 19.43,
+   "out_seconds_exact": 19.43,
+   "residual_trail_stit_audio_s": 0.15,
+   "residual_trail_speech_bounds_s": 0.15,
+   "recheck_stit_audio_out": {
+    "analysed_sec": 19.43,
+    "peak_dbfs": -7.5,
+    "rms_dbfs": -26.11,
+    "clip_rate": 0.0,
+    "speech_start_est": 0.44,
+    "speech_end_est": 19.28,
+    "lead_sil_est": 0.44,
+    "trail_sil_est": 0.14,
+    "internal_pauses_est": 3,
+    "max_internal_pause_est": 0.68,
+    "internal_pause_sec_est": 1.54,
+    "speech_share_est": 0.844
+   },
+   "recheck_speech_bounds_out": {
+    "total_s": 19.43,
+    "speech_start_s_est": 0.44,
+    "speech_end_s_est": 19.28,
+    "effective_speech_s_est": 18.84,
+    "lead_s_est": 0.44,
+    "trail_s_est": 0.15,
+    "speech_found": true,
+    "peak_dbfs_p99": -17.66,
+    "noise_floor_dbfs_p10": -58.57
+   }
+  }
+ ],
+ "spot_rule": "first trimmed row, first trimmed de row, first trimmed es row",
+ "src_manifest_sha256": "b415a6e4ab47ed6c08ea15a6d2be11f79ff4054cdf183c602fe48fd47df52049",
+ "out_manifest_sha256": "b745ae4ed6b7ebb653f7a4ac83975e8993350db413d28fe553b46f7e160cbd2a",
+ "receipt_sha256": "4068d2f0fed89301f9b5c37c2f924b9be7fc2919d7f26877bb6b67e197877a80"
+}

@@ -1,0 +1,30 @@
+{
+  "name": "trim_dgx",
+  "arms": {
+    "TRIM": {
+      "DE": "SEQTRIM-S11DE-EMA/SEQTRIM-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQTRIM-S11ES-EMA/SEQTRIM-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQTRIM-S11PV500-EMA/SEQTRIM-S11PV500-EMA_preserve/recognition.json"
+    },
+    "L1": {
+      "DE": "SEQDEREPLAY-S11DE-EMA/SEQDEREPLAY-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQDEREPLAY-S11ES-EMA/SEQDEREPLAY-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQDEREPLAY-S11PV500-EMA/SEQDEREPLAY-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "TRIM", "PARENT"], ["DE", "TRIM", "L1"], ["ES", "TRIM", "L1"]],
+  "pv_pairs": [["TRIM", "PARENT"], ["TRIM", "L1"]],
+  "telemetry": {
+    "TRIM": "SEQTRIM-S11/train/train_telemetry.jsonl",
+    "L1": "SEQDEREPLAY-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "TRIM": "SEQTRIM-S11/train/config.json",
+    "L1": "SEQDEREPLAY-S11/train/config.json",
+    "PARENT": "DEACQ-S11/train/config.json"
+  }
+}
