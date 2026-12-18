@@ -1,0 +1,28 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "de_cx",
+ "calibration_status": "validated",
+ "systems": {
+  "dereplay2_s11": {
+   "ç": {
+    "tokens": 226,
+    "read": 226,
+    "judged_positive": 225,
+    "share": 0.9956,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   },
+   "x": {
+    "tokens": 70,
+    "read": 70,
+    "judged_positive": 5,
+    "share": 0.0714,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

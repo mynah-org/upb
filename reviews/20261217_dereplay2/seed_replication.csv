@@ -1,0 +1,4 @@
+seed,lambda_vel,contrast,delta_mean,ci95_lo,ci95_hi,units_worse,units_tied,units_better,pv_caps_valid_only,pv_caps_all_lang,pv_caps_by_lang_valid
+11,1.0,DE-inclusive vs DEACQ parent (mean-utt paired),-0.0005418212915233912,-0.004623567595135596,0.0035959998647075208,46,9,45,5,16,"{'cs': 0, 'en': 4, 'it': 1, 'sw': 0, 'xh': 0}"
+23,1.0,DE-inclusive vs DEACQ parent (mean-utt paired),-0.0011814232020620793,-0.00751976383705505,0.004992650018143191,39,18,43,3,12,"{'cs': 0, 'en': 1, 'it': 1, 'sw': 0, 'xh': 1}"
+11,2.0,DE-inclusive vs DEACQ parent (mean-utt paired),0.0042918484530714545,-0.0013361578921913778,0.01037585728208004,45,11,44,0,12,{}

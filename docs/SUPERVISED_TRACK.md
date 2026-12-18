@@ -2237,3 +2237,34 @@ SUPPORTED for the tested combined form (s11). §48 addendum:
 4→2 on the broken replay) aimed at the caps clause. Gates as §37
 including caps ≤3. SEQQDEREPLAY s23 confirmation queued on dgx2 (§47
 chain tail).
+
+## 49. Step-3 cumulative (DE→ES→PT) + EXP contrast panel (PREREGISTERED 2026-12-18 night; stage VELDIST8)
+
+**SEQQDEREPLAY2/s23 READ OUT (`reviews/20261217_dereplay2/REPORT.md`):**
+λ=1 DE-inclusive replay replicates ZERO DE retention loss across seeds
+(s11 −0.0005 [−0.0047,+0.0036]; s23 −0.0012 [−0.0074,+0.0049]); caps
+valid-only s11 5 FAIL / s23 3 PASS-at-bound; λ=2 s11 caps 0 PASS but ç FA
+fails both rules. No arm passes all §37 clauses as written.
+**Contrast chain independently reviewed (`reviews/20261218_cxreview/REPORT.md`):**
+recall QUOTABLE; absolute FA at n=70 NOT quotable as a promotion gate
+(4/5 arms flip within ±0.3 threshold; both parents fail the real rule);
+paired FA (McNemar + cluster CIs) quotable and shows no arm measurably
+worse than its matched parent. §37 verdicts unchanged retroactively.
+
+- **SEQSTEP3 (dgx2)**: third cumulative step. Parent SEQQDEREPLAY-S23
+  EMA (caps-3 arm; sha 3f60f352…), PT donor share 0.25 (PTACQ config),
+  500 steps seed 23, λ_vel=1.0 + eos anchor 0.01, replay = deterministic
+  DE+ES+PV manifest (`reviews/20261218_step3prep/`, 3065 rows, zero
+  eval overlap measured), `--replay-languages en,it,hi,xh,yo,sw,cs,de,es`.
+  Evals DE500/ES500/PT500/PV500. Readout: retention Δ per language vs
+  step-2 parent (paired), PT acquisition vs floor/FS0, caps. Diagnostic
+  cumulative evidence; promotion still requires the §37-family gates on
+  the step-3 checkpoint itself.
+- **EXP panel (dgx, gen-only)**: 274 duration-matched eval-reader files
+  disjoint from eval100 (210 x tokens; `reviews/20261218_cxreview/` §5).
+  Generations for DEACQ-S11 (parent) + SEQQDEREPLAY-λ1 s11 (arm) with
+  matched texts; locked primary rule = codec threshold −3.7168
+  (codec-domain generations; both parents pass it), real rule −3.8497 as
+  sensitivity. Gate form per cxreview §6 dual reporting (absolute on EXP
+  ≤10/210 FA + paired ΔFA/recall with McNemar + file/speaker cluster CIs);
+  locked before EXP scoring.
