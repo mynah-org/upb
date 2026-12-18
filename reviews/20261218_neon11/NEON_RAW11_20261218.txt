@@ -1,0 +1,146 @@
+Confirmed `===== END OF INPUT =====` marker present; **5 files** received and read (`reviews/20261218_trim2s23prop17/REPORT.md`, `reviews/20261218_deanomaly/REPORT.md`, `reviews/20261218_fourthprep/REPORT.md`, `reviews/20261218_trim23l0/REPORT.md`, `docs/SUPERVISED_TRACK.md` §§52–55). Read-only scientific review: no edits, no commands, no GO.
+
+---
+
+## Epistemic Baseline (Measured Facts vs Hypotheses / Gaps)
+
+- **MEASURED (from bundled readouts):**
+  - Step-2 `SEQTRIM` passes §37 in both seeds on pooled ES (s11 0.0940, s23 0.0948 — 0.0002 margin; both fail mean-utt ES: 0.0974 / 0.0966), DE retention clean, PV valid caps 0 (s11) / 2 (s23), ç recall 226/226 (s11) / 225/226 (s23).
+  - Step-3 `SEQSTEP3TRIM2` does **not** seed-replicate as a clean package: s11 fails gated DE mean-utt (+0.0328, CI-up +0.1020) via one 14-phone self-terminated loop (`de__5283_4428_000564`, PER 3.143) and hits the caps bound (3 valid); s23 clears DE cleanly (+0.0007, CI-up +0.0098; target item PER 0.000, 0 panel loops) and ç recall (224/226) and PT §39-form (0.2488, 0 caps; though +0.0220 CI>0 vs direct PTACQ), **but fails PV valid caps (4 > ≤3; 3 HIGH + 1 MEDIUM xh, all Type-A `A_silent`) and ES absolute PER (0.0981 pooled / 0.1019 mean-utt > 0.095, while paired ES retention vs TRIM23 passes at +0.0053)**.
+  - Valid PV caps climb across steps in both trimmed chains: s11 `1 (step-0) → 0 (step-2) → 3 (step-3)`; s23 `0 → 2 → 4`. DE caps also rise (`3 → 4 → 5` in s23; `7` in s11 step-3).
+  - Replay compression (single-seed s11, step-2 only, untrimmed, 3000 draws): `PROP25R` (629 eff.) passes all legs (PV caps 0); `PROP17P` (440 eff., 6.82× reps/row, `xh`=12 rows) passes all legs with thin PV margins (macro CI-up +0.0175 vs ≤+0.020; valid caps 2 vs ≤3); `PROP10P` (258 eff., 11.63×) passes DE/ES but fails PV (macro CI-up +0.0258, caps 5); `PROP25L0` (629 eff., vel+eos anchors off) fails PV macro (+0.0312 vs parent, +0.0243 CI>0 vs PROP25R; `xh` +0.0642) and incurs a measured DE cost (+0.0090 CI>0 vs PROP25R, sign test ns).
+  - Arabic on dgx: `ar_donor_20261204` exists (49,297 wavs; dgx2 has 2,035 ≈ 4% and no `manifests_g2p_v2/`), mirror-only provenance (`fixie-ai` `34f78a4`, no licence field), `ar_eval` has 62/1,227 (5.1%) vowels-written rows, recogniser lacks `ˤ`/`sˤ`/`tˤ`/`ðˤ`/`ʼ`, U6 Kabyle probes transferred for place (`q|k`, `ħ|h` [FA 0.121], `ħ|χ`, `ʕ|ħ`, `ʕ|ʁ`) under a non-STIT rule while `sˤ|s` is INCONCLUSIVE.
+- **HYPOTHESIS / INCONCLUSIVE / NOT VERIFIED:**
+  - Donor-trim effect on loop *rate* is **INCONCLUSIVE** (non-replication of the s11 loop event at s23 is MEASURED).
+  - Step-2 trimming-only effect at s23 is **NOT ESTIMATED** (`TRIM23 − S23C` bundles trimming + DE replay inclusion).
+  - Prompt-side vs residual-target vs EOS-calibration causation of the remaining 3/4 step-3 Type-A caps is **HYPOTHESIS** (post-trim target and prompt trail audits are not in this bundle).
+  - Whether `ar` floor ≤ 0.30, whether `ar_g2p_v2` passes independent MIT-frontend audit, and whether compressed pools survive step-3/4 cumulative dilution are **NOT VERIFIED**.
+
+---
+
+## Q1. Fourth Acquisition Decision (Arabic vs Holding for Caps)
+
+**Verdict: HOLD all step-4 Arabic GPU runs (even diagnostic); run the 0-GPU-h Arabic CPU precondition track in parallel with step-3 caps work.**
+
+### Reasoning
+1. **Compounding an unstable parent violates clean attribution and `fourthprep`'s own P0.** Neither step-3 seed is clean: s11 sits on the caps knife-edge (3/3) and failed DE mean-utt; s23 fails PV caps (4 > 3) and ES absolute PER (0.0981 > 0.095). Furthermore, valid PV caps rose monotonically from step 2 to step 3 in *both* seeds (0→3, 2→4). Launching step-4 Arabic from a caps-failing/drifting step-3 parent means any step-4 caps failure (likely 5–8) or ES drift (>0.10) will be unattributable between Arabic interference and inherited step-3 EOS instability.
+2. **Arabic's own 0-GPU-h preconditions (P1–P4) are not closed yet.** You have no measured Arabic floor (F4 could invalidate PER gating outright), unpinned mirror provenance, an unverified `ar_g2p_v2` review claim, unresolved 5.1% vowel-written eval skew, and un-STIT-validated probes. Running GPU before closing 0-GPU-h blockers risks wasted budget on an uncalibrated or non-authoritative build.
+3. **Why Arabic remains Rank #1 for CPU prep (ahead of Georgian):** `fourthprep` cleanly establishes that Georgian lacks audio, speaker IDs (FLEURS `ka_ge` cannot support `build_dose` same-speaker prompts), a cleanroom MIT table, a floor, and any ejective probe. Keep Georgian as a parallel 0-GPU-h background track only.
+
+### Exact Preconditions Before Any Step-4 Arabic GPU Entry
+1. **Parent stability (P0):** Step-3 parent passes valid PV caps ≤ 3 on **both** seeds (or has a verified inference/training fix from Q2) and ES absolute ≤ 0.095 is understood/resolved.
+2. **Floor & vowel-subset bias handling (P2):**
+   - First audit speaker concentration and text/register skew of the 62 written `ar_eval` rows (and the 10,356 written `ar_train_full` rows, already flagged as skewed to 23 speakers). If the 62 rows are speaker-concentrated (e.g. <25 speakers or max share >5%), construct a speaker-balanced written eval panel (target ≥100 rows from `ar_heldout_all`'s 200 held-out speakers, capping rows/speaker).
+   - Measure **both** (a) full-IPA PER on the written-only held-out panel (primary floor gate: point ≤ 0.30, and report 95% CI; fail closed if point > 0.30 or CI-upper > 0.35), and (b) **consonant-skeleton PER** on *both* the written-only subset and all 1,227 `ar_eval` rows. A large consonant-skeleton gap between written-only and guessed-vowel subsets is a direct diagnostic of subset selection bias (do *not* reuse the 0.30 threshold on consonant-skeleton PER).
+   - **Train/eval vowel alignment:** Decide vowel policy before building the donor — either speaker-capped written-only training rows (only if speaker count/hours suffice without extreme speaker imbalance) or a licence-clean diacritiser audited first. Do *not* silently train on guessed vowels (~77–95% wrong short-vowel labels) and expect clean full-IPA PER or harmless transfer to base-language vowels.
+3. **Provenance & G2P pinning (P1):** Pin CV17-ar to Mozilla's original CC0-1.0 release terms (verifying correspondence with `fixie-ai` `34f78a4`, or re-sourcing from Mozilla) and verify the actual independent review artifact + MIT-cleanroom lineage of `ar_g2p_v2.py` (currently header-only). If CV17-ar cannot be pinned, any run must be labelled `DIAGNOSTIC_NON_AUTHORITATIVE` and excluded from the promotable lineage.
+4. **dgx2 symmetry (P3):** Sync full `ar_donor_20261204/` (~15 GB, all 49,297 wavs + `manifests_g2p_v2/`) to dgx2 with SHA-256 verification and receipt two-build equality before assigning any Arabic task to dgx2.
+5. **STIT probe re-validation (P4):** Re-validate the U6 place pairs (`q|k`, `ħ|h`, `ħ|χ`, `ʕ|ħ`, `ʕ|ʁ`) under STIT AUC ≥ 0.90 / BA ≥ 0.85 with speaker-disjoint halves + codec round-trip tier on `ar_heldout_all` (explicitly flag `ħ|h` whose U6 FA was 0.121 and note CV-recogniser optimism). Build and validate an Arabic-fitted `sˤ|s` probe; until it passes, any pharyngealisation (`ˤ`) claim stays `INCONCLUSIVE`.
+
+### Step-4 Gate Form (Cumulative Anti-Ratchet + Step-0/Acquisition Anchors)
+Require **both** immediate-parent and frozen-anchor legs (fail closed on any breach):
+- **Immediate retention (vs step-3 parent):** DE, ES, PT, PV paired Δ within preregistered retention bounds (pooled + 5%-winsorized companion, CI-up ≤ +0.020).
+- **Cumulative anti-ratchet (vs frozen origin anchors):**
+  - PV & DE vs **step-0 (`DEACQ`) anchor** (CI-up ≤ +0.020; prevents +0.005/step ratcheting).
+  - ES vs **step-2 (`SEQTRIM`) anchor** AND absolute ceiling ≤ 0.095 (directly addresses the s23 lesson where ES passed paired retention vs step-2 while breaching absolute 0.095!).
+  - PT vs **step-3 anchor** AND within §39 floor+0.05.
+- **Caps & loops:** PV valid caps ≤ 3 absolute (plus logged cumulative Δ vs step-0); DE/ES/PT caps and non-capped catastrophic loop count gated per Q3.
+- **Contrast preservation:** DE `ç` recall ≥ 0.95 still required at step 4; Arabic acquisition requires floor+0.05 + vs-ZS CI<0 + vs-FS0 CI<0 + STIT place cells (`q/ħ/ʕ`).
+
+---
+
+## Q2. Caps at Bound (3 at s11 / 4 at s23, All Type-A)
+
+**Verdict: Do NOT accept-with-monitoring before step 4; diagnose prompt-side vs residual-target vs EOS-drift first (0 GPU-h CPU audit), then apply targeted prevention (NOT per-item adaptive replay).**
+
+### Reasoning
+1. **Why acceptance-with-monitoring fails scientifically and procedurally:**
+   - Valid PV caps = 4 at s23 is a **FAIL** on the preregistered `≤ 3` gate; waiving it violates `AGENTS.md` Rule 5 (gates fail closed).
+   - Target-end trimming demonstrably cut caps dramatically (step-2 s11: 5→0; step-3 s11: 12→6→3), proving trailing-silence teaching is a real lever — yet caps *still* crept up by +2 to +3 per step in both seeds (0→3, 2→4), and 100% of remaining caps remain Type-A `A_silent`. Moving to step 4 without understanding why step 3 still adds +2–3 silent-tail caps invites a 5–7 cap failure at step 4.
+2. **Why NOT per-item adaptive replay:**
+   - Targeting eval-panel cap items risks Goodharting a 60-item valid PV panel, and adding a custom training-side adaptive reweighting heuristic violates Track S's discipline (*no new loss/heuristic without a matched baseline showing simpler data/recipe fixes fail*) before we have even checked whether prompts are untrimmed!
+3. **Three hypotheses remain live for the residual 3/4 Type-A caps (currently unseparated):**
+   - **H2a (Inference-time eval-prompt tail conditioning):** Eval prompts carry long trailing silence, and a slightly drifted step-3 EOS head imitates the prompt's silent tail.
+   - **H2b (Training-time prompt-side trailing-silence teaching):** `build_trim_manifests.py` (§52: *"Single variable = target-end trimming"*) trimmed target audio only; training prompts still expose the model to >0.25s silent tails in 69–97% of rows.
+   - **H2c (Incomplete target trimming or weak EOS anchor drift):** `energy-end + 0.15s` in `stit.audio.analyze` may leave residual silent tails on noisy/low-SNR rows (or conversely, over-trim weak final phones — **note the suspicious 0.006–0.007 ES PER worsening in both seeds when ES donor was trimmed at step 2!**), OR `anchor_eos_weight = 0.01` is too weak to prevent cumulative EOS-logit drift (supported by `PROP25L0` showing `eos=0.0` did not worsen caps: 1 vs 0 valid PV, 6 vs 10 all-lang).
+
+### Discriminating Measurements (Ordered Cheapest-First)
+1. **CPU Audit 1 (0 GPU-h — manifest post-trim vs prompt trails):** Measure `stit.speech_bounds` trailing silence on **both** (i) post-trim target files and (ii) resolved training-prompt files in `staging-trim3/replay_dees_trim.jsonl` and `staging-trim4/pt_dose/R1.jsonl` (median, P90, P95, %>0.25s, %>0.5s, %>1.0s), AND check whether `build_trim_manifests.py` over-trimmed final phones on `staging-trim2/es_dose/R1.jsonl` (comparing trimmed ES wavs vs untrimmed on high-error ES items).
+   - *Discrimination:* If post-trim targets still have >0.5s trails in >5–10% of rows → target trimming is leaky (H2c). If targets are clean (<0.25s) while training prompts retain >0.25s trails in 69–97% of rows → H2b is open.
+2. **CPU Audit 2 (0 GPU-h — eval-prompt trail correlation & trimmed-lineage margin trajectory):** On existing `DEACQ → SEQTRIM → STEP3TRIM2` (both seeds) PV500 + DE500 artifacts, measure each **eval prompt's** trailing silence and compute paired step-0→2→3 `eos_margin` shifts on the *trimmed* lineage (not the earlier untrimmed triage). Test whether capped items and negative margin shifts correlate with eval-prompt trail length.
+3. **Inference-only falsifier (0 train GPU-h, ~0.3–0.6 charged GPU-h):** Run `PV500-GEN + SCORE` on existing `STEP3TRIM2-S23` (and `S11`) with **eval prompts trimmed** (≤0.15s trail), same seed 11.
+   - *Discrimination:* Caps drop sharply (4→≤1, 3→≤1) ⇒ **H2a (inference-time eval-prompt conditioning)** confirmed; no retraining needed for caps. Caps unchanged (~3–4) ⇒ H2a falsified; run a single matched step-3 arm trimming **both targets and training prompts** (if Audit 1 confirms untrimmed training prompts) to test **H2b** cleanly against `STEP3TRIM2-S23` on identical eval prompts.
+
+---
+
+## Q3. DE Single-Unit Loop Anomaly & Future Gate-Form Policy
+
+**Verdict: Keep STEP3TRIM2-S11's FAIL intact (no retroactive re-gating); for future screens, adopt a preregistered 3-component retention gate separating bulk fidelity from catastrophic generation loops.**
+
+### Reasoning
+- **What is MEASURED:** `de__5283_4428_000564` (14 phones, 0.12% of panel phones, 1% of mean-utt weight = 8.5× leverage) looped once in `STEP3TRIM2-S11` (PER 3.143, 124 frames, self-terminated with `hit_max_frames=False`), is unique across 29 DE arms, and is **PER 0.000** (25 frames, 0 panel loops) in `STEP3TRIM2-S23`.
+- **Two exposed measurement flaws in the current gate design:**
+  1. Pure unweighted `mean-utterance ΔPER` has unbounded upside ($+\infty$) amplified by $1/\text{ref\_len}$, so one unrepeated 14-phone loop accounts for 93.7% of the panel Δ and explodes the bootstrap CI (+0.1026). Meanwhile, pure `pooled ΔPER` underweights systematic short-utterance degradation (which is real: ES shows a consistent +0.002–0.003 mean-utt vs pooled gap in both seeds).
+  2. `hit_max_frames` caps **completely miss self-terminated repetition loops** (`hit_max_frames=False` at 9.92s / 124 frames).
+  3. `deanomaly` §3 proved empirically that naive 1%-trimming (inside bootstrap, CI-up +0.0751) and PER clip@1.0 (CI-up +0.0367) do **not** stabilize bootstrap CIs against a single extreme outlier.
+
+### Recommended Preregistered Gate Form for Future Screens (Zero Retroactive Changes)
+Replace single-metric mean-utt gating on future retention screens with a **preregistered dual-bulk + pathology gate** (while continuing to log unweighted `mean-utt` for longitudinal continuity):
+1. **Bulk fidelity — Primary Dual Form (both must pass):**
+   - **Pooled ΔPER** ($\sum e_i / \sum L_i$, paired unit-level bootstrap B=20,000, seed locked): point ≤ +0.015, CI-up ≤ +0.020.
+   - **5%-Winsorized paired mean-utt ΔPER** (winsorize paired item diffs $d_i$ at the 5th/95th percentiles *inside* each bootstrap resample, B=20,000): point ≤ +0.015, CI-up ≤ +0.020. *(Guards against systematic short-utterance regressions that pooled can mask, while bounding 1-item leverage; already verified stable in `deanomaly` §3: −0.0003 [−0.0091, +0.0151].)*
+   - *(Also harmonize ES absolute evaluation so pooled vs mean-utt is declared unambiguously per panel, not mixed implicitly.)*
+2. **Catastrophic-Failure Companion Gate (mandatory, not merely diagnostic):**
+   - Define `non_capped_loop` explicitly on existing fields: `not hit_max_frames AND (PER > 1.0 OR hyp_len > 2.0 * ref_len)`.
+   - Gate on `catastrophic_loop_count`: **0 = PASS**; **1 on a single seed = PROVISIONAL / requires 2nd-seed replication with 0 loops** (and acoustic inspection); **≥ 2 on any single 100-item panel (or ≥ 1 in both seeds) = FAIL**.
+   - Keep `valid_caps` (`hit_max_frames`) gated separately (`≤ 3` on PV valid; tracked on DE/ES/PT) AND report `total_pathologies = valid_caps + non_capped_loops`.
+
+---
+
+## Q4. Replay Compression Frontier (440 vs 629 Rows)
+
+**Verdict: Stop downward search below 440, but DO NOT lock a 440-row cumulative policy yet. Use ~629 rows (~25% prompt-aware, with a per-language floor) as the working compressed candidate, and validate it at step 3 (trimmed, 9 languages) before locking policy for step 4+.**
+
+### Reasoning
+1. **Downward search is done:** The PV bracket `(258, 440]` is already narrower than the n=60 valid-PV noise floor (±0.003 macro, ±1 cap). Probing ~340 rows buys no decision power.
+2. **Crucial operational fact from `exposure_accounting` (§B6): pool compression saves ZERO GPU-hours at fixed 3000 draws.** FULL (2583), PROP25R (629), and PROP17P (440) all execute 500 steps × 6 replay rows/step = 3000 draws (~24.5–25.4k presented seconds). Shrinking from 629 rows (~1.43 unique hours across 8 languages) to 440 rows (~1.01 unique hours) saves only ~25 minutes of stored audio while sacrificing your entire PV caps safety margin (`0 → 2` valid caps on s11, macro margin 0.0025).
+3. **Why 440 is NOT ready to lock:**
+   - **Single-seed s11, thin margins:** Given the ±1–2 item seed variance seen on `SEQTRIM` (0→2) and `STEP3TRIM2` (3→4), a 2/3 cap count on s11 easily crosses >3 on s23. *(Since `PROP17P-S23` is already queued, read it out when complete — it will directly test whether 440 holds caps on s23 — but do not treat a step-2 s23 pass as sufficient for step 3/4+.)*
+   - **Step-2 untrimmed ≠ Step-3/4 cumulative trimmed:** Every compressed arm so far is step-2 (8 languages, untrimmed). None tests step-3 (9 languages: +ES) or trimmed-manifest interaction.
+4. **What the 6.8× repetition vs diversity trade implies for step 4+ (critical scaling warning):**
+   - `PROP25L0` (`trim23l0` §B) delivered a pivotal mechanistic finding: **velocity+eos distillation is what absorbs the diversity loss of compression** (inconclusive at 2583 rows; +0.0243 CI>0 PV cost and +0.0090 CI>0 DE cost at 629 rows).
+   - Notice **where** diversity broke first in `PROP25L0`: **`xh` (+0.0642 vs parent, +0.0623 vs PROP25R)** — the smallest language in the pool (only 18 rows at 629; only **12 rows / 76.5 unique s** at 440!).
+   - Under a **fixed-size 440-row proportional pool** across steps 2→3→4→5 (8→9→10→11 languages):
+     1. Each added language dilutes both unique rows and draw share of earlier languages, pushing the original 7 PV languages from 440 down toward ~340–370 rows — right into the `(258, 440]` cliff where `PROP10P` failed!
+     2. Repeating the *same* 440 rows 6.8× per step across 4 cumulative steps (~27× cumulative exposure to the same ~10–12 `xh` utterances) while distilling from the *immediate* parent creates a **compounding teacher-narrowing / subset-memorization risk** invisible in a single step-2 test.
+   - **Design implication for step 4+:** Do **not** scale via a shrinking proportional share inside a tiny fixed 440 cap. Either (a) keep a **per-language floor** (e.g., ≥ 40–60 effective rows / ~5–8 min per language, with small languages like `xh` protected at ≥ 25–30 rows — i.e., ~600–750 rows at 9–10 languages, which is still <2 hours total storage), and/or (b) refresh/resample disjoint replay subsets across steps if larger archives exist, and **validate the compressed pool at step 3 (trimmed, 9 languages)** before relying on it for step 4+.
+
+---
+
+## Q5. Evidence-Chain Flaws Changing Q1–Q4
+
+1. **Unverified triage extrapolation onto the trimmed step-3 lineage (changes Q2 & Q1):** The "margins flat across steps / pre-separated at step 1" triage summary (`SUPERVISED_TRACK.md` §53) predates `SEQSTEP3TRIM`/`TRIM2` and the triage report itself is unbundled. Meanwhile, on the *trimmed* lineage, PV valid caps climbed across steps in both seeds (0→3, 2→4) and DE caps rose (3→4→5 in s23; 7 in s11). Relying on pre-trim triage to assume caps won't worsen at step 4 is unwarranted.
+2. **Unresolved `DEACQ-S23` queue-label provenance anomaly (changes Q1 & Q2):** Both `trim23l0` §0/§C and `trim2s23prop17` §0/§C flag that `DEACQ-S23` DE E500 queue labels read `INCONCLUSIVE / BLOCKED` despite the hash-matching `recognition.complete` file. Because `DEACQ-S23` is the frozen step-0 anchor for the entire s23 lineage, this provenance discrepancy must be audited and documented before s23 cumulative results become authoritative.
+3. **Unisolated s23 trimming effect + unexplained 2-seed ES worsening at step 2 (changes Q1 & Q2):** `TRIM23 − S23C` bundles DE-replay inclusion with trimming, so the trimming-only PV caps gain (5→0 in s11) is unreplicated as an isolated contrast at s23. Simultaneously, trimmed step-2 ES degraded from ~0.087–0.088 to 0.0940 (s11) / 0.0948 (s23) — leaving a 0.0002 margin in s23 that directly caused step-3 s23 ES to fail absolute ≤ 0.095 (0.0981) even while paired retention passed (+0.0053). Check `build_trim_manifests.py` for ES target over-trimming!
+4. **Metric inconsistency & pathology blind spots (changes Q3 & Q1):** ES absolute uses pooled PER (passing by 0.0002 while failing mean-utt in both step-2 seeds), DE retention uses unweighted mean-utt (8.5× leverage on a 14-phone unit), and `hit_max_frames` misses self-terminated loops. All evals also share a single generation seed (11), leaving generation-seed variance unmeasured.
+5. **Arabic readiness gaps (changes Q1):** Mirror-only CV17-ar licence, unverified `ar_g2p_v2` review artifact, 5.1% written eval / 23-speaker train skew, non-STIT U6 probes (plus CV recogniser optimism and `ħ|h` FA 0.121), INCONCLUSIVE `sˤ|s`, and 96% missing wavs on dgx2.
+6. **Compressed-pool generalization gaps (changes Q4):** Step-2 only, single-seed s11, untrimmed manifests; `PROP25L0` bundles vel+eos (cannot separate them formally, and DE sign tests are ns p=0.391/0.207 despite mean-CI exclusion); per-row draw counts are modeled expectations rather than trainer logs.
+7. **Unverified secondary receipts:** PT real-speech floor `0.223–0.229` quoted from §39 prose without locating the underlying receipt (`trim2s23prop17` §C); no listening and no EXP-scale `ç` FA on TRIM23/STEP3TRIM2/PROP17P/L0; unresolved 3.5 vs 1.9 charged GPU-h screen discrepancy in `fourthprep` §5.3.
+
+---
+
+## ONE Recommended Next Screen
+
+**Run the 0-GPU-h Prompt-vs-Target Caps Audit (plus parallel 0-GPU-h Arabic CPU preconditions), followed by ONE decisive GPU screen: the `STEP3TRIM2` Prompt-Tail Caps Falsifier on the failing seed (s23, plus s11).**
+
+- **Mandatory 0-GPU-h CPU gate before queueing:**
+  1. Measure `stit.speech_bounds` trails on **post-trim targets**, **training prompts**, and **eval prompts** for `staging-trim2/3/4` and PV500/DE500; re-check step-0→2→3 `eos_margin` trajectories on the *trimmed* lineage; spot-check trimmed ES targets for final-phone clipping.
+  2. *(Parallel CPU, 0 GPU-h):* Close Arabic P1–P4 (CV17-ar CC0 pin, `ar_g2p_v2` review verification, speaker-balanced written + consonant-skeleton floor, STIT probe re-validation + `sˤ|s` probe, dgx2 sync) and resolve the `DEACQ-S23` E500 queue-label anomaly.
+- **THE ONE GPU SCREEN (staged, fail-closed, anchored on failing seed s23):**
+  - **Stage 1 — Inference-only Eval-Prompt Trim Falsifier (0 train GPU-h, ~0.6 charged GPU-h):** Run `PV500-GEN + SCORE` on existing `STEP3TRIM2-S23` and `STEP3TRIM2-S11` with **eval prompts trimmed to ≤ 0.15s trail** (all else identical, gen seed 11).
+    - *If valid PV caps drop to ≤ 1 in both seeds:* inference-time prompt-tail conditioning is proven; adopt preregistered eval-prompt trimming and unblock step-4 Arabic once CPU P1–P4 pass.
+  - **Stage 2 — Only if Stage 1 does NOT clear caps:** Queue ONE single-variable matched step-3 training arm from `SEQTRIM-S23` (`seed 23`, standard PV500/DE500/ES500/PT500 evals, using the Q3 preregistered dual-bulk + loop gate):
+    - If CPU Audit 1 found **untrimmed training prompts**: **`SEQSTEP3TRIM-BOTH-S23`** (target + training-prompt trimmed replay & PT donor, identical recipe).
+    - If CPU Audit 1 found **training prompts already clean** (exhausting audio-tail trimming): **`SEQSTEP3TRIM2-EOS-S23`** (increased `anchor_eos_weight`, e.g., 0.05–0.1 vs 0.01, testing cumulative EOS-calibration drift directly).
+
+**Overall Verdict:** **HOLD step-4 Arabic GPU training and HOLD locking a 440-row replay policy.** Resolve the residual Type-A caps drift on `STEP3TRIM2-S23` via the single prompt-tail falsifier screen above while closing Arabic's 0-GPU-h CPU gates and `DEACQ-S23` provenance audit in parallel.

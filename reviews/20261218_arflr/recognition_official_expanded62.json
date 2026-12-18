@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE",
+  "recogniser": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/2c733782da5604684829819a5eb744c193fe9398",
+  "real_speech_floor": {
+    "ar": {
+      "per": 0.2648701938876109,
+      "mean_utterance_per": 0.27163066242568334,
+      "ci95_utterance_per": [
+        0.24867539264921135,
+        0.297389108207476
+      ],
+      "utterances": 62
+    }
+  },
+  "real_speech_contrast": {},
+  "max_real_per": 0.4,
+  "valid_languages": {
+    "ar": true
+  },
+  "by_condition_language": {},
+  "paired_per_delta": {},
+  "effective_config": {
+    "floor_only": true,
+    "note": "ar recogniser floor screen 2026-12-18; no generations; references are real ar_eval audio"
+  },
+  "source": "/tmp/arflr_screen/floor_in/recognition_input.json",
+  "items": [],
+  "interpretation": "Phone error rate from free recognition. It measures whether the requested phone sequence is recoverable, not naturalness, timing or voice similarity."
+}

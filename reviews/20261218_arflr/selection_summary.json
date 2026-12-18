@@ -1,0 +1,105 @@
+{
+  "manifest_v2": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_eval.jsonl",
+  "manifest_v2_sha256": "c3d61a501809b416469928a7aefeae10ccf120d4a3d4171216070f3faa32a4c0",
+  "manifest_v1_sha256": "8d88ae91debc32dea68b999625fe71109dde2731b2b966371e9845d810486698",
+  "train_full_speakers": 657,
+  "k1match_speakers": 657,
+  "eval_speakers": 200,
+  "counts": {
+    "ar_eval_v2_total": 1227,
+    "ar_eval_v1_total": 1227,
+    "v1_written": 62,
+    "definition_mismatch_vowels_field": 0,
+    "definition_mismatch_nvg_field": 0,
+    "primary_written60": {
+      "n": 60,
+      "coverage_of_eval": 0.0488997555012225,
+      "speakers": 30,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.4719999999999995,
+      "duration_s_max": 10.44,
+      "duration_in_1.5_14": 60,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 60,
+      "article_unresolved_gt0": 9
+    },
+    "strict_no_any_guess": {
+      "n": 51,
+      "coverage_of_eval": 0.04156479217603912,
+      "speakers": 29,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.328,
+      "duration_s_max": 9.9,
+      "duration_in_1.5_14": 51,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 51,
+      "article_unresolved_gt0": 0
+    },
+    "expanded_no_vowel_guess": {
+      "n": 62,
+      "coverage_of_eval": 0.05052974735126324,
+      "speakers": 31,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.4719999999999995,
+      "duration_s_max": 10.44,
+      "duration_in_1.5_14": 62,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 62,
+      "article_unresolved_gt0": 9
+    }
+  },
+  "tiers": {
+    "primary_written60": {
+      "n": 60,
+      "coverage_of_eval": 0.0488997555012225,
+      "speakers": 30,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.4719999999999995,
+      "duration_s_max": 10.44,
+      "duration_in_1.5_14": 60,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 60,
+      "article_unresolved_gt0": 9
+    },
+    "strict_no_any_guess": {
+      "n": 51,
+      "coverage_of_eval": 0.04156479217603912,
+      "speakers": 29,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.328,
+      "duration_s_max": 9.9,
+      "duration_in_1.5_14": 51,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 51,
+      "article_unresolved_gt0": 0
+    },
+    "expanded_no_vowel_guess": {
+      "n": 62,
+      "coverage_of_eval": 0.05052974735126324,
+      "speakers": 31,
+      "duration_s_min": 2.628,
+      "duration_s_median": 5.4719999999999995,
+      "duration_s_max": 10.44,
+      "duration_in_1.5_14": 62,
+      "spk_overlap_train_full": 0,
+      "spk_overlap_k1match": 0,
+      "audio_exists": 62,
+      "article_unresolved_gt0": 9
+    }
+  },
+  "scored_union_n": 62,
+  "scored_union_speakers": 31,
+  "tier_assignment": {
+    "primary_article_guess": 9,
+    "strict": 51,
+    "expanded_mater_only": 2
+  },
+  "dropped_by_hard_filters": {},
+  "cap": 100,
+  "order": "manifest order"
+}
