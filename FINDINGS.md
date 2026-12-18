@@ -470,6 +470,30 @@ measurer exists.
   FR Δ +0.018 paired FAIL; no share point passes both clauses (FR cost
   monotone in fragment share, caps non-monotone). Fragment line closed
   at the tradeoff curve unless a new lever appears.
+- **TRIM on corrected recipe (MEASURED, 2026-12-18):** SEQTRIM §37 PASS —
+  PV caps valid-only **0** (vs 5 untrimmed), DE retention intact, ç
+  recall 226/226. Caps are Type-A silent-tail (53/53 valid-language,
+  triage bundle); margins flat across steps (no monotonic erosion —
+  cap items pre-separated at step 1); manifest trails >0.25s in
+  69–97% of rows. Prevention-side trimming cures caps at step 2
+  without PER cost. (TRIM-S23 historical reading confounded donor-only,
+  ledger SEQ46-03; §44 two-seed verdict INCONCLUSIVE.)
+- **Scalable replay (MEASURED, Neon #10 design):** 25% proportional
+  pool (647 rows, trainer-effective 629) retains DE (CI-upper +0.0081),
+  ES/PV pass, PV caps 0 — 4× pool reduction costs nothing measurable
+  at step 2. Coverage-selected 25% pool built (100% segments / 91.7%
+  bigrams vs 93.6/71.1 proportional; +20.8% duration confound noted).
+  Minimum-replay frontier probing underway (10% screen queued).
+- **PT nasal probes (MEASURED + independently reviewed):** hidden-state
+  LDA marking legs QUOTABLE on fresh eval speakers incl codec tier
+  (AUC CI-lowers ≥0.968); representation ≠ causal control (untested —
+  activation-patching design specified); ɐ̃ joint quotable only with
+  eval-population lock (posterior transport unstable); ũ identity
+  blocked. SEQSTEP3 retains ɐ̃ marking at PTACQ level (0.772).
+- **EOS repair tool (MEASURED):** fix pass #2 + independent confirm
+  review → APPROVE-FOR-EXPERIMENTAL-USE (all 4 blocking silent-PASS
+  constructions fixed with discriminating tests; pooled-union honesty
+  restored). D1-on-SEQDIST validate FAIL stands (regime proven harm).
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
