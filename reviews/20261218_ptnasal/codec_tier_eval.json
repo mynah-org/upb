@@ -1,0 +1,359 @@
+{
+ "schema": "ptnasal-codec-tier/1",
+ "cells": {
+  "atilde": {
+   "posterior_frozen": {
+    "point": {
+     "recall": 0.8630705394190872,
+     "twin_false_alarm": 0.02877697841726619,
+     "ba": 0.9171467805009105,
+     "auc": 0.924133929371026
+    },
+    "ci95": {
+     "recall": [
+      0.8055555555555556,
+      0.9069767441860465
+     ],
+     "false_alarm": [
+      0.016022620169651274,
+      0.04303599374021909
+     ],
+     "ba": [
+      0.890054528212423,
+      0.9404778793344547
+     ],
+     "auc": [
+      0.900577674341285,
+      0.9473901260751738
+     ]
+    },
+    "n_pos": 241,
+    "n_neg": 1112,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "feature": "f5_diph_pair_twin",
+    "threshold_fit_on_R1_real": -2.0931717344917384,
+    "coverage": {
+     "pos_selected": 241,
+     "neg_selected": 1112,
+     "pos_read": 241,
+     "neg_read": 1112
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.9428695632705454,
+     "codec_auc": 0.924133929371026,
+     "auc_drop": 0.018735633899519377,
+     "auc_tolerance": 0.05,
+     "codec_pass": true
+    }
+   },
+   "posterior_f0_baseline": {
+    "point": {
+     "recall": 0.8796680497925311,
+     "twin_false_alarm": 0.051258992805755396,
+     "ba": 0.9142045284933878,
+     "auc": 0.9231320337920534
+    },
+    "ci95": {
+     "recall": [
+      0.8446215139442231,
+      0.9100719424460432
+     ],
+     "false_alarm": [
+      0.03765323992994746,
+      0.06672678088367899
+     ],
+     "ba": [
+      0.8956350608063783,
+      0.9317371673003803
+     ],
+     "auc": [
+      0.9007382926146392,
+      0.9454938783024948
+     ]
+    },
+    "n_pos": 241,
+    "n_neg": 1112,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "feature": "f0_ovr",
+    "threshold_fit_on_R1_real": -4.56687272556648,
+    "coverage": {
+     "pos_selected": 241,
+     "neg_selected": 1112,
+     "pos_read": 241,
+     "neg_read": 1112
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": null,
+     "codec_auc": 0.9231320337920534,
+     "auc_drop": null,
+     "auc_tolerance": 0.05,
+     "codec_pass": false
+    }
+   },
+   "probe_frozen": {
+    "point": {
+     "recall": 0.941908713692946,
+     "twin_false_alarm": 0.03507194244604316,
+     "ba": 0.9534183856234515,
+     "auc": 0.9856115107913669
+    },
+    "ci95": {
+     "recall": [
+      0.8996138996138996,
+      0.9735849056603774
+     ],
+     "false_alarm": [
+      0.027874564459930314,
+      0.042495479204339964
+     ],
+     "ba": [
+      0.9303591954022988,
+      0.9700252976317656
+     ],
+     "auc": [
+      0.971903689006961,
+      0.9959601101937423
+     ]
+    },
+    "n_pos": 241,
+    "n_neg": 1112,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "pooling": "win",
+    "layer": 10,
+    "rel": 1.0,
+    "threshold_fit_on_R1_real": -4.8571627961617985,
+    "n_codec_tokens_pooled": {
+     "pos": 241,
+     "neg": 1112
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.9844435654795666,
+     "codec_auc": 0.9856115107913669,
+     "auc_drop": -0.0011679453118003114,
+     "auc_tolerance": 0.05,
+     "codec_pass": true
+    }
+   },
+   "probe_primary_span_L12_rel0.1": {
+    "point": {
+     "recall": 0.941908713692946,
+     "twin_false_alarm": 0.024280575539568347,
+     "ba": 0.9588140690766889,
+     "auc": 0.9868428908325622
+    },
+    "ci95": {
+     "recall": [
+      0.908,
+      0.9728682170542635
+     ],
+     "false_alarm": [
+      0.015682656826568265,
+      0.03225806451612903
+     ],
+     "ba": [
+      0.9428674982416352,
+      0.9734656531531531
+     ],
+     "auc": [
+      0.9758786647560659,
+      0.9952343159486017
+     ]
+    },
+    "n_pos": 241,
+    "n_neg": 1112,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "pooling": "span",
+    "layer": 12,
+    "rel": 0.1,
+    "threshold_fit_on_R1_real": -6.958065029262022,
+    "n_codec_tokens_pooled": {
+     "pos": 241,
+     "neg": 1112
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.9839136989163856,
+     "codec_auc": 0.9868428908325622,
+     "auc_drop": -0.0029291919161765767,
+     "auc_tolerance": 0.05,
+     "codec_pass": true
+    }
+   }
+  },
+  "utilde": {
+   "posterior_frozen": {
+    "point": {
+     "recall": 0.9074074074074074,
+     "twin_false_alarm": 0.29280397022332505,
+     "ba": 0.8073017185920413,
+     "auc": 0.885258707839353
+    },
+    "ci95": {
+     "recall": [
+      0.8484848484848485,
+      0.9767441860465116
+     ],
+     "false_alarm": [
+      0.24929971988795518,
+      0.33066666666666666
+     ],
+     "ba": [
+      0.7748843262001156,
+      0.8512292358803987
+     ],
+     "auc": [
+      0.8412725130449419,
+      0.9345064556434819
+     ]
+    },
+    "n_pos": 54,
+    "n_neg": 403,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "feature": "f2_nascons_ovr",
+    "threshold_fit_on_R1_real": -5.108746456074958,
+    "coverage": {
+     "pos_selected": 54,
+     "neg_selected": 403,
+     "pos_read": 54,
+     "neg_read": 403
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.9248690377722636,
+     "codec_auc": 0.885258707839353,
+     "auc_drop": 0.03961032993291058,
+     "auc_tolerance": 0.05,
+     "codec_pass": false
+    }
+   },
+   "probe_frozen": {
+    "point": {
+     "recall": 0.8888888888888888,
+     "twin_false_alarm": 0.02977667493796526,
+     "ba": 0.9295561069754618,
+     "auc": 0.9837790644242257
+    },
+    "ci95": {
+     "recall": [
+      0.8095238095238095,
+      0.9767441860465116
+     ],
+     "false_alarm": [
+      0.015873015873015872,
+      0.04326923076923077
+     ],
+     "ba": [
+      0.8907906600752418,
+      0.9750062328596361
+     ],
+     "auc": [
+      0.9691358024691358,
+      0.9969107932132503
+     ]
+    },
+    "n_pos": 54,
+    "n_neg": 403,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "pooling": "span",
+    "layer": 18,
+    "rel": 1.0,
+    "threshold_fit_on_R1_real": -1.8347952287379297,
+    "n_codec_tokens_pooled": {
+     "pos": 54,
+     "neg": 403
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.985249517507582,
+     "codec_auc": 0.9837790644242257,
+     "auc_drop": 0.00147045308335636,
+     "auc_tolerance": 0.05,
+     "codec_pass": true
+    }
+   },
+   "probe_primary_span_L12_rel0.1": {
+    "point": {
+     "recall": 0.5740740740740741,
+     "twin_false_alarm": 0.0024813895781637717,
+     "ba": 0.7857963422479551,
+     "auc": 0.9474772539288668
+    },
+    "ci95": {
+     "recall": [
+      0.4642857142857143,
+      0.6888888888888889
+     ],
+     "false_alarm": [
+      0.0,
+      0.007594936708860759
+     ],
+     "ba": [
+      0.729090354090354,
+      0.84375
+     ],
+     "auc": [
+      0.891875,
+      0.9918445670424563
+     ]
+    },
+    "n_pos": 54,
+    "n_neg": 403,
+    "n_speakers": 14,
+    "n_valid_replicates": {
+     "recall": 2000,
+     "false_alarm": 2000,
+     "ba": 2000,
+     "auc": 2000
+    },
+    "pooling": "span",
+    "layer": 12,
+    "rel": 0.1,
+    "threshold_fit_on_R1_real": 23.799161474513028,
+    "n_codec_tokens_pooled": {
+     "pos": 54,
+     "neg": 403
+    },
+    "verdict_vs_real": {
+     "real_eval_auc": 0.9618601231504458,
+     "codec_auc": 0.9474772539288668,
+     "auc_drop": 0.014382869221578942,
+     "auc_tolerance": 0.05,
+     "codec_pass": false
+    }
+   }
+  }
+ }
+}

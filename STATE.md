@@ -320,6 +320,25 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   **Next:** λ2/s23 readouts → branch per DESIGN §1 (λ4 / null-branch /
   stop); EOSPIPE fit+export after dumps; third cumulative PT only if a
   λ point passes §37 DE/ES gates. M1 owner labelling pending (morning).
+- **NIGHT-6 CLOSE (2026-12-18 ~02:30 UTC; receipt
+  `reviews/20261218_night6/RECEIPT.md`):** two load-bearing defects found
+  (SEQ46-01 DE replay slice never trained in §37 arms — falsification
+  INVALID; SEQ46-02 dgx2 run_train.sh hard-coded replay — deployed
+  symmetric). Corrected DE-inclusive replay + λ1 velocity distillation
+  eliminates DE retention loss on both seeds (Δ≈0); plain corrected
+  replay (no anchors) carries ~71% of the gain point-wise. Three-step
+  cumulative DE→ES→PT verified PER-level on both lineages (PT 0.240–0.242);
+  PV caps do NOT seed-replicate (step3 valid-only 5 s23 / 12 s11) — no
+  promotable parent under §37 as written. λ2/null/z variants stall clean.
+  EXP ç panel (n=210): arm passes absolute both rules, paired no
+  worsening; ç chain independently reviewed (recall quotable, FA n=70 not).
+  EOSPIPE on SEQDIST: validate FAIL (premature harm), no export.
+  T3 share-0.5 FAIL (FR clause). Storage tranche B executed with hash
+  receipts (dgx 374→416G, dgx2 382→443G; E1-DERIVED held for owner).
+  **Running at close:** SEQSTEP3L2-S11 on dgx (λ2 caps screen, §51);
+  PT-nasal instrument subagent CPU. dgx2 idle — blocker: next chain
+  awaits step3L2 readout + PT nasal calibration (CPU). Budget ≈161/380.
+  M1 owner labelling pending (morning; fixture verified complete).
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

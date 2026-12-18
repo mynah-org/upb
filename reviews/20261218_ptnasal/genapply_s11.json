@@ -1,0 +1,82 @@
+{
+ "schema": "ptnasal-gen-apply/1",
+ "arm": "s11",
+ "cells": {
+  "atilde": {
+   "posterior_feature": "f5_diph_pair_twin",
+   "posterior_threshold_fit_on_R1": -2.0931717344917384,
+   "probe_frozen": {
+    "pooling": "win",
+    "layer": 10,
+    "rel": 1.0,
+    "threshold": -4.8571627961617985
+   },
+   "probe_primary": {
+    "pooling": "span",
+    "layer": 12,
+    "rel": 0.1,
+    "threshold": -6.958065029262022
+   },
+   "pos_expected_nasal_tokens": {
+    "n_pooled": 241,
+    "probe_frozen_positive_rate": 0.983402489626556,
+    "probe_frozen_n_scored": 241,
+    "probe_primary_positive_rate": 0.975103734439834,
+    "probe_primary_n_scored": 241,
+    "posterior_positive_rate": 0.7759336099585062,
+    "posterior_n_read": 241,
+    "joint_positive_rate": 0.7717842323651453,
+    "joint_n": 241
+   },
+   "neg_expected_oral_tokens": {
+    "n_pooled": 1112,
+    "probe_frozen_positive_rate": 0.02877697841726619,
+    "probe_frozen_n_scored": 1112,
+    "probe_primary_positive_rate": 0.018884892086330936,
+    "probe_primary_n_scored": 1112,
+    "posterior_positive_rate": 0.015287769784172662,
+    "posterior_n_read": 1112,
+    "joint_positive_rate": 0.008992805755395683,
+    "joint_n": 1112
+   }
+  },
+  "utilde": {
+   "posterior_feature": "f2_nascons_ovr",
+   "posterior_threshold_fit_on_R1": -5.108746456074958,
+   "probe_frozen": {
+    "pooling": "span",
+    "layer": 18,
+    "rel": 1.0,
+    "threshold": -1.8347952287379297
+   },
+   "probe_primary": {
+    "pooling": "span",
+    "layer": 12,
+    "rel": 0.1,
+    "threshold": 23.799161474513028
+   },
+   "pos_expected_nasal_tokens": {
+    "n_pooled": 54,
+    "probe_frozen_positive_rate": 0.9259259259259259,
+    "probe_frozen_n_scored": 54,
+    "probe_primary_positive_rate": 0.6666666666666666,
+    "probe_primary_n_scored": 54,
+    "posterior_positive_rate": 0.9444444444444444,
+    "posterior_n_read": 54,
+    "joint_positive_rate": 0.9074074074074074,
+    "joint_n": 54
+   },
+   "neg_expected_oral_tokens": {
+    "n_pooled": 403,
+    "probe_frozen_positive_rate": 0.02977667493796526,
+    "probe_frozen_n_scored": 403,
+    "probe_primary_positive_rate": 0.0024813895781637717,
+    "probe_primary_n_scored": 403,
+    "posterior_positive_rate": 0.21836228287841192,
+    "posterior_n_read": 403,
+    "joint_positive_rate": 0.02729528535980149,
+    "joint_n": 403
+   }
+  }
+ }
+}

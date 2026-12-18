@@ -429,6 +429,48 @@ measurer exists.
   prompt); the principle is open.
 - Weight interpolation parent → acquired: one path, one seed, one coefficient for encoder and backbone.
 
+## Night-6 session (2026-12-17→18; receipts reviews/20261217_seqdist*/standing dirs)
+
+- **Replay-language exclusion defect (MEASURED, ledger SEQ46-01):** all
+  §37-family arms silently excluded the DE slice of the capability replay
+  manifest (trainer default `--replay-languages` never overridden;
+  replay_rows=2099, zero de rows). The §37 "capability replay falsified"
+  verdict is INVALID/superseded — never tested. Matched comparisons among
+  those arms remain valid on the effective PV-only replay.
+- **Asymmetric launcher (MEASURED, SEQ46-02):** dgx2's deployed
+  `standalone/run_train.sh` hard-coded the r9pool7s replay manifest,
+  ignoring `UPB_REPLAY_MANIFEST`; SEQDIST-S23 and SEQZ1 therefore ran a
+  different replay than entered. Fixed by symmetric deployment (84dcd9bf).
+- **Velocity distillation (r8, MEASURED):** λ=1 cuts DE retention loss
+  −0.0226 [CI<0] vs matched SEQREP (s11) and −0.0184 (s23 clean control) —
+  a real partial effect at ~0.9% loss share. λ=2 STALLS (paired +0.0007
+  ns, partial feedback 1.43×); unconditional-branch (null 0.5) STALLS
+  (+0.0054 wrong direction); clean anchor_z add-on STALLS (−0.0035 ns).
+  ARCH-03 preconditioning Rule-2 conditions audited 0/4 — stays held.
+- **Corrected DE-inclusive replay (MEASURED, two seeds):** with DE rows
+  actually in replay, λ=1 distillation gives DE retention Δ≈0 vs parent
+  (s11 −0.0005 [−0.0047,+0.0036]; s23 −0.0012 [−0.0074,+0.0049]); plain
+  corrected replay without anchors gives +0.0038 (point attribution ~71%
+  flow-replay, anchor residual −0.0043 inconclusive). ES/PV-macro pass.
+- **Three-step cumulative DE→ES→PT (MEASURED):** step-3 retains DE/ES
+  (s23: −0.0023/+0.0015; s11: +0.0005/+0.0079 marginal) and acquires PT
+  (0.240–0.242, §39-form PASS) on both seed lineages. PV safety does NOT
+  seed-replicate: caps valid-only step3 s23 5, s11 12 (step2: 5/3; λ=2
+  step2 s11 0). No promotable parent under §37 as written (caps ≤3).
+- **ç|x contrast (MEASURED, independent review):** recall quotable
+  (0.99+); absolute FA at n=70 NOT quotable (both parents fail the real
+  rule; 4/5 arms flip within ±0.3 threshold). EXP panel (n=210 x): arm
+  passes absolute under both rules (codec FA 4/210 primary), paired ΔFA
+  −0.0048 no measurable worsening. Promotion form = EXP + paired (cxreview §6).
+- **EOSPIPE on SEQDIST-S11 (MEASURED):** diagnose EOS_PATHOLOGY, fit
+  COMPLETE, validate FAIL (proven premature harm pv11/de11) — no export.
+  D1 multi-regime refit as configured is rejected for this checkpoint by
+  the tool's own gates; tool remains Experimental.
+- **T3 share 0.5 (MEASURED):** §46 FAIL — PV caps valid-only 2 PASS but
+  FR Δ +0.018 paired FAIL; no share point passes both clauses (FR cost
+  monotone in fragment share, caps non-monotone). Fragment line closed
+  at the tradeoff curve unless a new lever appears.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.

@@ -1,0 +1,5 @@
+{
+  "selection_rule": "R1 dev screen (screen_r1.json, both speaker directions): per cell, posterior feature with the best worst-direction BA (atilde f5 also near-best AUC); written before any eval-reader score was computed.",
+  "atilde": "f5_diph_pair_twin",
+  "utilde": "f2_nascons_ovr"
+}

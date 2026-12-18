@@ -1,0 +1,36 @@
+{
+ "schema": "upb-pt-hidden-export/1",
+ "panel": "/home/gabriele/upb-runtime/readout-input-r0r5/night2/ptnasal/genpanel_pt_fs0_500.jsonl",
+ "pairs": [
+  "ɐ̃|ɐ",
+  "ũ|u"
+ ],
+ "layers": [
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24
+ ],
+ "pooling": "span=mean over neutral-Viterbi frames assigned to the phone; win=mean over identity.py inter-spike window (centre +-6, midpoint-clamped)",
+ "recogniser_snapshot": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/2c733782da5604684829819a5eb744c193fe9398",
+ "vocab_sha256": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0",
+ "stit_module": "/home/gabriele/upb-runtime/stit/8b9631f/src/stit/__init__.py",
+ "stats": {
+  "files_ok": 100,
+  "items": 100,
+  "tokens_read": 1810,
+  "tokens_selected": 1810
+ },
+ "n_pooled_tokens": 1810,
+ "pools_shape": [
+  1810,
+  10,
+  1024
+ ]
+}

@@ -1,0 +1,918 @@
+{
+  "schema": "upb-codec-ceiling-roundtrip/1",
+  "manifest": "/tmp/ptnasal18/panel_pt_eval.jsonl",
+  "manifest_sha256": "ee3cd22d5b5b3125fdea017807ed60da43b82a9377ec52e73605df6de5ffb1b1",
+  "out_dir": "/tmp/ptnasal18/codec_eval",
+  "roundtripped_manifest": "/tmp/ptnasal18/codec_eval/roundtripped.jsonl",
+  "limit": 0,
+  "device": "cpu",
+  "model_dir": "/home/gabriele/upb-runtime/foundation/english24l",
+  "pocket_root": "/home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts",
+  "phoneme_root": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote",
+  "rows_in": 100,
+  "rows_kept": 100,
+  "rows_skipped": [],
+  "sample_rate": 24000,
+  "jobs": [
+    {
+      "index": 0,
+      "filename": "pt__9485_6390_000018",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000018.flac",
+      "source_sha256": "d7c88f49356e357d227778fd382c86cb633ac19bf64d1aec0f239a56eb7b2897",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000018.wav",
+      "dest_sha256": "44aacf94819b75b7de45f1516c23fe7f38e62cfefaaccddd747ea31b943c8929",
+      "sample_rate": 24000
+    },
+    {
+      "index": 1,
+      "filename": "pt__10107_11436_000816",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000816.flac",
+      "source_sha256": "cc5ee916ff252fa162b10a5a8a1a22cae36bdba8216513d4a86d604c584ac2d1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000816.wav",
+      "dest_sha256": "3f57bce29d0c8df91de6a0ee387885db93bc470f464de53e3d92a1037ad500e4",
+      "sample_rate": 24000
+    },
+    {
+      "index": 2,
+      "filename": "pt__12865_13396_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000005.flac",
+      "source_sha256": "fa048adb0f2911f9f943bcd2a7c01e89aa3e0513a2b92b5f86d7d8e0858f2f8b",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000005.wav",
+      "dest_sha256": "68233718b845f36309121c4ba71066f400b53d09f325f38c735da75cc5860499",
+      "sample_rate": 24000
+    },
+    {
+      "index": 3,
+      "filename": "pt__2961_10229_000080",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000080.flac",
+      "source_sha256": "37078a336cae0acd52fd3b0e9e91fe4ebb8773602afccd6ed37f619d06380c52",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000080.wav",
+      "dest_sha256": "b7b17e039f8d1a4119a763bd1b5ec866b18b5ac678ab2a44424dc39e42de4032",
+      "sample_rate": 24000
+    },
+    {
+      "index": 4,
+      "filename": "pt__4367_3648_000047",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3648_000047.flac",
+      "source_sha256": "c04886e966bdfacec283e17b31335038eb55bd5f8d37ddaf1eb8a567974f5eb1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3648_000047.wav",
+      "dest_sha256": "175a1d35c72a81e020756d9587083e934e44ac8c952075c906c1e93097662800",
+      "sample_rate": 24000
+    },
+    {
+      "index": 5,
+      "filename": "pt__10107_11436_000205",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000205.flac",
+      "source_sha256": "d203010bc62fab5a85b4bc23bf35650029d4c94fe2a5c1aa0d881ef9368d4918",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000205.wav",
+      "dest_sha256": "0f2c638d5183647bbc6e7c4ca053a4420070ca2d73c461e1a7de06362afe74ea",
+      "sample_rate": 24000
+    },
+    {
+      "index": 6,
+      "filename": "pt__10107_11436_000845",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000845.flac",
+      "source_sha256": "73f1de6ab8ba7a4f9b59fcb1083dc7b2e92d9b5bdc59912c9150ae4b79b812a1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000845.wav",
+      "dest_sha256": "6d4efea4b222538e323d64a02a8d4eaf2d7c50d3207ee7b61af4259e7deb22b4",
+      "sample_rate": 24000
+    },
+    {
+      "index": 7,
+      "filename": "pt__9217_6390_000036",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000036.flac",
+      "source_sha256": "d7e3d6f068466dbbaaadebf15c8c59b8e5d727d9b61c67b2633a241811f15a1a",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000036.wav",
+      "dest_sha256": "63f7517d326aae5b29a3f2adbebff66160b9d712b61db31d282a0a127a5a3f5d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 8,
+      "filename": "pt__10250_6390_000016",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10250_6390_000016.flac",
+      "source_sha256": "0aad3a5d5c279e15054e75919e8339162b2a433b17d15ae9993253fa0dfc0de0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10250_6390_000016.wav",
+      "dest_sha256": "862dc4a8a45519ba8344207e771815307ab0fde550dcd9343958b640751a934c",
+      "sample_rate": 24000
+    },
+    {
+      "index": 9,
+      "filename": "pt__2959_2564_000002",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000002.flac",
+      "source_sha256": "39950d129eeafa4138e9b3540152e839b93637875d08ce8ff2c7d37612c282ca",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000002.wav",
+      "dest_sha256": "6623d0bedf23bcef0260f88b83ca5645676cce5a1a4dac653ddd15b16db0a8d9",
+      "sample_rate": 24000
+    },
+    {
+      "index": 10,
+      "filename": "pt__2961_10229_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000005.flac",
+      "source_sha256": "d9bf6c20342680546122e2faae2142c814f999a418cbb58bf39390b5893fce27",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000005.wav",
+      "dest_sha256": "7a40a6c112801eb4195d590d16baa5561c9faecb23760bb786f2179b8dcc5a2d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 11,
+      "filename": "pt__10296_6390_000020",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000020.flac",
+      "source_sha256": "1bd5d5cd5b5fbeb3c34969ed49ba8233ec043a701f3f3351a5cd564034173ec8",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000020.wav",
+      "dest_sha256": "5fdf4d2e8939e552a415c49e75a7c2a5584ccfdfdb08514af4126a3b9df44f1b",
+      "sample_rate": 24000
+    },
+    {
+      "index": 12,
+      "filename": "pt__2961_10229_000033",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000033.flac",
+      "source_sha256": "4b71fd0f135c348d9a1ec003acb05f35cd164819828fa97cd59a08da99af9a37",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000033.wav",
+      "dest_sha256": "75b265061b5eb17dfceacdc3df682f1ccdf972b93826f86cd9b3f2b5191d2d5b",
+      "sample_rate": 24000
+    },
+    {
+      "index": 13,
+      "filename": "pt__10296_6390_000001",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000001.flac",
+      "source_sha256": "4a227c608fae5645f4b2e98a8dffda514c956e94c47f876595166ce6649df13d",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000001.wav",
+      "dest_sha256": "8a77d17dfc35a8c36512a1cccb34d7266d77815f77a26236e5050090e2209db3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 14,
+      "filename": "pt__2961_10229_000035",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000035.flac",
+      "source_sha256": "e1c60630f5d5be5947bdd3b4101e32169124fdc7f202282d842379537b74dd89",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000035.wav",
+      "dest_sha256": "8e8b7a732fa63efa415054107e15fb9a97fe0ac2a68db6a9aef1ffe3051d0336",
+      "sample_rate": 24000
+    },
+    {
+      "index": 15,
+      "filename": "pt__5677_4272_000039",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000039.flac",
+      "source_sha256": "ff1189785427f1cc79620fd27a1aaa6801d0fd6545793e18bcad17398e551821",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000039.wav",
+      "dest_sha256": "abfcf47f0b5b41fe02affc9f592b3dc353a6a73d8b73130832ca9b8e4566530c",
+      "sample_rate": 24000
+    },
+    {
+      "index": 16,
+      "filename": "pt__9485_6390_000019",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000019.flac",
+      "source_sha256": "cf3a92e5afab6319f6af28f64544b53bbedcae414e8c266d9e2b32a5ec75dec3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000019.wav",
+      "dest_sha256": "07af361129b2dc731b94f1c4931b4cc01982502e3f32fa8921d33dc26f7bb591",
+      "sample_rate": 24000
+    },
+    {
+      "index": 17,
+      "filename": "pt__9217_6390_000021",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000021.flac",
+      "source_sha256": "411abe7d716d4a9c50babab15acab851e8dd2c3c18b121aa0349d62268c45ed1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000021.wav",
+      "dest_sha256": "03c8b41bd5ea92a1cad1015aa763a7c31722b6a99165bc227b15520f2d98f0b7",
+      "sample_rate": 24000
+    },
+    {
+      "index": 18,
+      "filename": "pt__5888_5270_000012",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000012.flac",
+      "source_sha256": "54adf66665f063f278385193c630fec1e5bce8f3a47e216b2cbd40de80111997",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000012.wav",
+      "dest_sha256": "a52063025b520114fb14be24249814a0175bc96bac7e6a560e52730786444e3d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 19,
+      "filename": "pt__4367_3648_000162",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3648_000162.flac",
+      "source_sha256": "fc6d031ac47d4e824b5d3f194b5e82aa12c7fc5c9979b62aab0737cc41472ee6",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3648_000162.wav",
+      "dest_sha256": "70d668e8b1dfe8b4916e60716539831d8f7b9e60c551d0bacaa06155591d845f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 20,
+      "filename": "pt__5888_5270_000009",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000009.flac",
+      "source_sha256": "11b5063198fb178d4cbba2d8b46743ad6fec7601a13c4979855221887535d356",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000009.wav",
+      "dest_sha256": "8f646d60965e467ca0392d63cc44b9d3ad1f5c5eec17375e58fc8db47359ee05",
+      "sample_rate": 24000
+    },
+    {
+      "index": 21,
+      "filename": "pt__9217_6390_000045",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000045.flac",
+      "source_sha256": "8771c8d81e0b9db41d63e37d590044142c80122b50d63e93ecd2dee9b9f809c0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000045.wav",
+      "dest_sha256": "a8cd70c592128e2b04ae4c94b4611dfe42f9f5d59c35ea0b75df9c0ffeff01d3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 22,
+      "filename": "pt__10250_6390_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10250_6390_000005.flac",
+      "source_sha256": "a921d471f73c164d0c5573093850897f1b6c7fd5b5e6d31156837a1c447bc09a",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10250_6390_000005.wav",
+      "dest_sha256": "ec44c8a12e9258e16356931de50cbd32d156906ef44b3e45d8d2d949041ee68b",
+      "sample_rate": 24000
+    },
+    {
+      "index": 23,
+      "filename": "pt__10296_6390_000019",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000019.flac",
+      "source_sha256": "a95a0840541f7120f96a54678da1242a6656cc78d8641157348ce683be7f4aa7",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000019.wav",
+      "dest_sha256": "22d44dac1948c8319370af723662e15421210eee1fc23bda59f9e0cbefa8b915",
+      "sample_rate": 24000
+    },
+    {
+      "index": 24,
+      "filename": "pt__10296_6390_000000",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000000.flac",
+      "source_sha256": "b1e929fc83c86ed915b54f28759a6f98e0604945c438c175b2e4f90d69ffd3ee",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000000.wav",
+      "dest_sha256": "440b6ea07a59fc17f8ec587be3cce78be9e74222a563cba11a68344e2d155cc0",
+      "sample_rate": 24000
+    },
+    {
+      "index": 25,
+      "filename": "pt__10107_11436_000159",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000159.flac",
+      "source_sha256": "d9f2c1638ff832c54e0c3147ac798670b32870819649aaae50482d0759e52029",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000159.wav",
+      "dest_sha256": "37a03576c39f0ac32d73838b9b3fd9c1d7ba4926259ed33139f1fe5dc7935b0c",
+      "sample_rate": 24000
+    },
+    {
+      "index": 26,
+      "filename": "pt__10296_6390_000022",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000022.flac",
+      "source_sha256": "a53b3b3a58d57184211a3a2854db08a252cb9e35f26975781a96ba31e2b88de2",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000022.wav",
+      "dest_sha256": "b0ca8a10306ee8c1dad0b71b44775eedb3eb4826eb6a9eafbe5378469f4b17a6",
+      "sample_rate": 24000
+    },
+    {
+      "index": 27,
+      "filename": "pt__10296_6390_000018",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000018.flac",
+      "source_sha256": "bbc8acccce876c9e0304dedee6a82b87a68ac8ea69c578afeec7d091859f936c",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000018.wav",
+      "dest_sha256": "0a6a606cead826e47ff01763eeb18b97e871097dab00a2483abac82ff0e383e5",
+      "sample_rate": 24000
+    },
+    {
+      "index": 28,
+      "filename": "pt__7028_6390_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_6390_000010.flac",
+      "source_sha256": "df9681b41ff532c4e73166cce874122508465dcaff26c4843f24a8736b8600f0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_6390_000010.wav",
+      "dest_sha256": "bee93ff8d6ee36d3f4f1370a1de4593f023934d1f802fa483c2e863c36949258",
+      "sample_rate": 24000
+    },
+    {
+      "index": 29,
+      "filename": "pt__10296_6390_000017",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10296_6390_000017.flac",
+      "source_sha256": "39f05b44df6855f59f115a26d1babafeee7ef2f6db81c2e146206c57318b9ccb",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10296_6390_000017.wav",
+      "dest_sha256": "f67d55699d90174d5af0c39c9c0f1780e2b6e3872fb5e0b574466cdf0df92a9a",
+      "sample_rate": 24000
+    },
+    {
+      "index": 30,
+      "filename": "pt__12865_13396_000020",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000020.flac",
+      "source_sha256": "67db1e8c449b0729db07a868045e749da1a757dffcba070587dc5ee9e649f248",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000020.wav",
+      "dest_sha256": "96de935f8534a0bc0edada183e0ef308789dac7fea7c28455adbe4baa804a46f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 31,
+      "filename": "pt__12865_13396_000012",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000012.flac",
+      "source_sha256": "330739ae9b9923e3d7910ee34b8173ec9ae566df7e454bf3aed4303ebbf1b1dc",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000012.wav",
+      "dest_sha256": "5827b75348db9a9cc22e5b23b8cb227e5cc9ca57770dedfc15a48bfbfc049c63",
+      "sample_rate": 24000
+    },
+    {
+      "index": 32,
+      "filename": "pt__5888_5270_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000010.flac",
+      "source_sha256": "b9fa8ee3ef735192aade1e24d6aeb43e1dc9cab94345c5e3e4ce6423ce0727d5",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000010.wav",
+      "dest_sha256": "79bafa53069d81d1742846885a700f15aa01b0eda56c59077b079c41afcbdc6b",
+      "sample_rate": 24000
+    },
+    {
+      "index": 33,
+      "filename": "pt__5677_4272_000163",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000163.flac",
+      "source_sha256": "c244d806dbb9716efd039301c927d9c7732bd30887bee2559abf2644239491b3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000163.wav",
+      "dest_sha256": "90c39b52f8e7c956969776bac9f3426f6474362866a6f48e90f49de242ea1fdd",
+      "sample_rate": 24000
+    },
+    {
+      "index": 34,
+      "filename": "pt__10107_11436_000580",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000580.flac",
+      "source_sha256": "37990802335bc4011629ad1a5c1b0ef3ab3dbb3393a2edbfb1a83c09249e8993",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000580.wav",
+      "dest_sha256": "c8959227a705dbc16acc70f20bc7e09f23520ad5faa9edcb5c60eda9f1a2520f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 35,
+      "filename": "pt__12865_13396_000009",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000009.flac",
+      "source_sha256": "d036f4ee9b4ac4682eccc88c6feaad1d4a510738e9f276f74396da545fad8c38",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000009.wav",
+      "dest_sha256": "f96290bcdac9c811962d6be83537e2bc139f561e7e3f286b17e00b3bd121a48f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 36,
+      "filename": "pt__9351_10229_000121",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000121.flac",
+      "source_sha256": "fb8fd8d4a849e67b8d3cfbd510ae6269bcba1397fc99914457b8616fffc408f0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000121.wav",
+      "dest_sha256": "feb04bdf49550d3ecc3e1a87d027042662ceda112c250cbf7b3e9a717dead23b",
+      "sample_rate": 24000
+    },
+    {
+      "index": 37,
+      "filename": "pt__10250_6390_000007",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10250_6390_000007.flac",
+      "source_sha256": "60814963df219998097d33111e01eeed0b67bc2fbac750e652d973440fd3a7a1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10250_6390_000007.wav",
+      "dest_sha256": "dd20a4ed06200239ae20f5587ef8e58d6eb2e06e176783dc997aa67294d957fc",
+      "sample_rate": 24000
+    },
+    {
+      "index": 38,
+      "filename": "pt__4367_3604_000016",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3604_000016.flac",
+      "source_sha256": "15a6931888dde828adacaf21309b81d70f83d0d69d038aff0c0887f0d513c666",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3604_000016.wav",
+      "dest_sha256": "a23621c1934d77b367d41479b98c1c8a2baf4b9ff9f2981b1ed9562cb65e87c7",
+      "sample_rate": 24000
+    },
+    {
+      "index": 39,
+      "filename": "pt__2961_10229_000120",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000120.flac",
+      "source_sha256": "e402036f3e9672089a9a7a6aee948965f9c1b933166149e7390a64cea8cdaedd",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000120.wav",
+      "dest_sha256": "a643640cae31444368bfbc83148015875931654de0c15a51598a084215012ba3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 40,
+      "filename": "pt__5677_4272_000034",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000034.flac",
+      "source_sha256": "0d1257b07383fa44d89192b8b39c6ad8e81ae3b8f549024e0365bc1813a1392d",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000034.wav",
+      "dest_sha256": "fbf25fc842a7cc5fdb9cdc8795de0bce18e58c618ae1f4d3b7f431d5155df266",
+      "sample_rate": 24000
+    },
+    {
+      "index": 41,
+      "filename": "pt__7028_5323_000018",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_5323_000018.flac",
+      "source_sha256": "522610e28776267927cdbba760c302141524d768c7272d5c6d9d37d351f732ca",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_5323_000018.wav",
+      "dest_sha256": "a59b9e1ab4d6575cd9544db6a0e17c49510e2702f70ee072157bf8c0b16a52e1",
+      "sample_rate": 24000
+    },
+    {
+      "index": 42,
+      "filename": "pt__9485_6390_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000005.flac",
+      "source_sha256": "7145f2a93f7e2a42a6096e063c40068ad4b1db9b9aded44bc6c2c5e0bd1c0072",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000005.wav",
+      "dest_sha256": "7101909c010d0ffb2d44e99f601a0990671f0bdda672de5369e4237066a8e47c",
+      "sample_rate": 24000
+    },
+    {
+      "index": 43,
+      "filename": "pt__7028_5323_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_5323_000010.flac",
+      "source_sha256": "a1cd64c6ad24033ce58078f9a04e481df0b21b15134b8fa7d374e1f4864de5d5",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_5323_000010.wav",
+      "dest_sha256": "9c7adc347cda91771028496c65b48808ece437e5a1884ef543cab1d463c6d53a",
+      "sample_rate": 24000
+    },
+    {
+      "index": 44,
+      "filename": "pt__2961_10229_000034",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000034.flac",
+      "source_sha256": "ccc433728ed0adfbc2498be7c474212519ba67d19de14520693ef16f6dd47cb9",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000034.wav",
+      "dest_sha256": "77e58fc8663a16474308a676365a85f20869c2e4db57c48253fe127fc38923bf",
+      "sample_rate": 24000
+    },
+    {
+      "index": 45,
+      "filename": "pt__9351_10229_000054",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000054.flac",
+      "source_sha256": "d71dc9610fceac87b8e8cf478fe5a1831d1fad28d8c9f345a349366f108ec17a",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000054.wav",
+      "dest_sha256": "7e5f166826aeab4594da5aadcd64ac7448ccaa17e226bdc76822b7a3646f04c5",
+      "sample_rate": 24000
+    },
+    {
+      "index": 46,
+      "filename": "pt__7028_6390_000009",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_6390_000009.flac",
+      "source_sha256": "28faff69d8dbc96efc2300305c0c010133b9d7f5acd964cdb387f4566aad6e88",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_6390_000009.wav",
+      "dest_sha256": "592b576b1a533f3535926f88987ad58fe0bef45b2642355e25780182e36cebf3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 47,
+      "filename": "pt__10107_11436_000390",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000390.flac",
+      "source_sha256": "50998fa5222e9a6fd74271f48f28d69bd2ffab043b02205f9cbaf83bf04a9d57",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000390.wav",
+      "dest_sha256": "c3887194383eb4cb58357cd788ab8e6a1dca5e6acfea8f067e5f04ffb3f27337",
+      "sample_rate": 24000
+    },
+    {
+      "index": 48,
+      "filename": "pt__4367_3648_000121",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3648_000121.flac",
+      "source_sha256": "f52f98e5d09e8dd83e531b47f795307bcb7f837408cf1460a77764affdef978c",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3648_000121.wav",
+      "dest_sha256": "15385ed354d2bcd68227d8f79ca8bf76750c21c5fcfb3f241a57680863dd7286",
+      "sample_rate": 24000
+    },
+    {
+      "index": 49,
+      "filename": "pt__10250_6390_000006",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10250_6390_000006.flac",
+      "source_sha256": "4ecdd53502342c7f0ff7f9b2237ed802711fef0887a9aa16d087880293acfd59",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10250_6390_000006.wav",
+      "dest_sha256": "532dc95f540ea2be0e6d9f6456f4967793447389888f9e9e05c6282b46c38286",
+      "sample_rate": 24000
+    },
+    {
+      "index": 50,
+      "filename": "pt__5888_5270_000003",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000003.flac",
+      "source_sha256": "abfea5e63a069391342e71851c798e8a5a65696c75e9b0cde870dca11528c555",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000003.wav",
+      "dest_sha256": "d7a4a47f9dbc6e8cab853f23c6158f112d28da66de06e2614d307b0ce6dead70",
+      "sample_rate": 24000
+    },
+    {
+      "index": 51,
+      "filename": "pt__9217_6390_000033",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000033.flac",
+      "source_sha256": "4ae8b249266e7251a9c6086595e9a33eb8c7dc0b4067b51e3a23a02838ac5e8b",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000033.wav",
+      "dest_sha256": "82a28d457ad1a8091d546e89b3268b77ede196585957eb7e8d828ccb3cadefd3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 52,
+      "filename": "pt__9217_6390_000016",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000016.flac",
+      "source_sha256": "bb559ea3020b9489f4c276616f4e07a7538fa0ee43a783991449a1aa7c4bf19e",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000016.wav",
+      "dest_sha256": "f363befbee3d9d7688d89477a820f447d95ba58d90e76adf0a3708a9d0d8c918",
+      "sample_rate": 24000
+    },
+    {
+      "index": 53,
+      "filename": "pt__9351_10229_000074",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000074.flac",
+      "source_sha256": "94897e01b7da2e027368baa281fd9883e98e1a9f0cdb63cf3bd591979d1ca24f",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000074.wav",
+      "dest_sha256": "516d23a2beeeca8c2fa3175ee20c74d29f768729e9cb8f8f311dca51c3dcfc2e",
+      "sample_rate": 24000
+    },
+    {
+      "index": 54,
+      "filename": "pt__10107_11436_000510",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000510.flac",
+      "source_sha256": "cb73b3c818eddb92a36f1cb98817012306f73dfd639ef1a8e5d0a551f1606562",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000510.wav",
+      "dest_sha256": "43a7aa307aa620c60f80a3c215a46a88140f5043dbdd1a3b3edfcc2288690a82",
+      "sample_rate": 24000
+    },
+    {
+      "index": 55,
+      "filename": "pt__4367_3648_000230",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3648_000230.flac",
+      "source_sha256": "0880172a0795407dba53bc1ada751fb617e124960ee48fe21d3065bbc9814b1c",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3648_000230.wav",
+      "dest_sha256": "6218a5ceeb9fa18af6dc303ad576b792cba2f3597fafe68649f9172704769587",
+      "sample_rate": 24000
+    },
+    {
+      "index": 56,
+      "filename": "pt__12865_13396_000021",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000021.flac",
+      "source_sha256": "632db67d20ab1ce3eba76b9076a1b8e94d19f60b6048e851320a962bf0a83e8a",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000021.wav",
+      "dest_sha256": "75a13bcdd8c126b8a590db71c4ed6e747fc9c6b017b5ceea93e43d35756fe0e2",
+      "sample_rate": 24000
+    },
+    {
+      "index": 57,
+      "filename": "pt__9351_10229_000210",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000210.flac",
+      "source_sha256": "daa71d6d4baafaabc4ebf8a74d05f2fe59187a0e216d357ab5d950daf2cb78c0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000210.wav",
+      "dest_sha256": "327949c522c058d331c7f0d3958c8d60f17585a6b41e039dac8bbfa527074341",
+      "sample_rate": 24000
+    },
+    {
+      "index": 58,
+      "filename": "pt__2959_2564_000027",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000027.flac",
+      "source_sha256": "9dc791156a0b852624b874191814fc45e3c02d17723330f496421627b9fd4cc3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000027.wav",
+      "dest_sha256": "78bb3e294791c21d4a6e9e768e2fec51e1cf95d836151876cf9c4e40a444e738",
+      "sample_rate": 24000
+    },
+    {
+      "index": 59,
+      "filename": "pt__12865_13396_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000010.flac",
+      "source_sha256": "3155506341d3bf07ebe6a00814c95395b7d9a445d6f9e0e342c89120acdb80ba",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000010.wav",
+      "dest_sha256": "234c9ae2ddda7c55cbf91d6281d3c6378c1b4a2d5c6f6c42a044a87bdcbfe634",
+      "sample_rate": 24000
+    },
+    {
+      "index": 60,
+      "filename": "pt__5677_4272_000136",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000136.flac",
+      "source_sha256": "718b6ca77ac3fc01705f924d91171ce5303dfa83f6c5b4f7c48b8b4116a61047",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000136.wav",
+      "dest_sha256": "aad2b19830f6c116f0f649ae67819b4e112f7c8fccc208535e0be7965bda3998",
+      "sample_rate": 24000
+    },
+    {
+      "index": 61,
+      "filename": "pt__5888_5270_000000",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000000.flac",
+      "source_sha256": "926c0306c52cfb443311ad3bd641ccfb6bb0bd14f161f801e69c13fbc4fa9aab",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000000.wav",
+      "dest_sha256": "ae9b32f33c4dc0209d7f99c5f2fd207211352bfbb480df93b8f78e4b4f13f690",
+      "sample_rate": 24000
+    },
+    {
+      "index": 62,
+      "filename": "pt__2961_10229_000056",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000056.flac",
+      "source_sha256": "87d3b8a6c82a5386951fb37a0aafc838aee8a56c520638888935e888c4730e27",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000056.wav",
+      "dest_sha256": "a6a5a437336a69d18c73146a263d2cc61d06e104730b25a47fa85293397403a0",
+      "sample_rate": 24000
+    },
+    {
+      "index": 63,
+      "filename": "pt__9351_10229_000039",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000039.flac",
+      "source_sha256": "8e8326aa7a2eb8ca32dd927f751916ec550282e4e450d76ffeb6d67f6df84104",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000039.wav",
+      "dest_sha256": "ce31a00c1f4bb79324d922f636b60d3d94fff72546670996fac5332022e54d1d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 64,
+      "filename": "pt__2959_2564_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000010.flac",
+      "source_sha256": "db6e82eb251a8d2581f2f5c5d3d93137acfaf24fcca0ea67f679f5fe0f403050",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000010.wav",
+      "dest_sha256": "c41eedfaf6cb79ac081c40b6558c712ec321244d560efd9f98e6db85f7e99a52",
+      "sample_rate": 24000
+    },
+    {
+      "index": 65,
+      "filename": "pt__4367_3604_000024",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3604_000024.flac",
+      "source_sha256": "cf1c640ef40862e93aa333dc08c74959fb0333e3d3d169a8d33518acb1120589",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3604_000024.wav",
+      "dest_sha256": "a7985d8fec8ce94a9d60cac0d4ca6d9614180fda5d107cbc3880e905c5c1e036",
+      "sample_rate": 24000
+    },
+    {
+      "index": 66,
+      "filename": "pt__7028_5323_000017",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_5323_000017.flac",
+      "source_sha256": "a7ad56e89875fc18bc8ad329e153b4e82091d6c451abc078e44e5a7fdc8ab4e1",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_5323_000017.wav",
+      "dest_sha256": "123d77a74c6734e2298db2f49fcbbf771b00b9a00f2b0a08279ca65b79cf8523",
+      "sample_rate": 24000
+    },
+    {
+      "index": 67,
+      "filename": "pt__10107_11436_000539",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10107_11436_000539.flac",
+      "source_sha256": "40268b2904b8edcbc44e4fc6a3745305f7e9378ae81e41c3e57aa5fbe3624882",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10107_11436_000539.wav",
+      "dest_sha256": "26565217b2db78d22c7b469226c6a6627271cec29defda19e2cde42153011632",
+      "sample_rate": 24000
+    },
+    {
+      "index": 68,
+      "filename": "pt__12249_10229_000259",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000259.flac",
+      "source_sha256": "9f2a86aebc3e94b434379dbda94ef5ddf4f48ac4bac874ea348f3293831ec77c",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12249_10229_000259.wav",
+      "dest_sha256": "3e076b2eb8cf6431679fdb3bc091766d6c07906051346076278d6bc861334d02",
+      "sample_rate": 24000
+    },
+    {
+      "index": 69,
+      "filename": "pt__2959_2564_000024",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000024.flac",
+      "source_sha256": "58ef4785184f1fecc873d7ebe03ed18e7d2ae13ac3cd13b7138f7828475d3e44",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000024.wav",
+      "dest_sha256": "5e7b2cadaceb52b0cd287471428345645b7a25fc56014385ca3b6ecac8419ea2",
+      "sample_rate": 24000
+    },
+    {
+      "index": 70,
+      "filename": "pt__12249_10229_000282",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000282.flac",
+      "source_sha256": "5260824650d4ea0b0d9b07d5db6e634d9079147cc77c57fe26c610c5497fbf98",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12249_10229_000282.wav",
+      "dest_sha256": "24854ea10b50b514ec40d8c7bd377981b9288a81186937b7931038cf288fb988",
+      "sample_rate": 24000
+    },
+    {
+      "index": 71,
+      "filename": "pt__2959_2564_000026",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000026.flac",
+      "source_sha256": "d9a65ae2169daa4a89d4989bed989fb09e6ac88c2fd7ade71d6a0418c073686b",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000026.wav",
+      "dest_sha256": "a7cde0e2a0ed428d060587a36931f5f34506cdbc3b12abfe7e5f90100dd04a2a",
+      "sample_rate": 24000
+    },
+    {
+      "index": 72,
+      "filename": "pt__2961_10229_000006",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2961_10229_000006.flac",
+      "source_sha256": "fca7c40d9a8f9d0f682f79cdd386e0f61a8a35a493445bdafdb444f60d7eb543",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2961_10229_000006.wav",
+      "dest_sha256": "45ed24ca090d5af9805439a4c49f7fad2c72e69416dc7b620bf5d7bf2a1c63fa",
+      "sample_rate": 24000
+    },
+    {
+      "index": 73,
+      "filename": "pt__5677_4272_000173",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000173.flac",
+      "source_sha256": "5009d6914d5714adcca8cf33cd08aa0fe5f312c7992f45a620aef32ba7fdd285",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000173.wav",
+      "dest_sha256": "c6264976c9404b24465b0f1e23ef3544bf816251a685e4fefffbae596ecb75e3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 74,
+      "filename": "pt__12249_10229_000455",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000455.flac",
+      "source_sha256": "4b3c52c5a0884005b9e967baaeae7bb9e50d16bc4e0333d63c4d077eddcc387b",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12249_10229_000455.wav",
+      "dest_sha256": "8e536c8f070b8ced1ce083af79617a95e551fde3424e6d14decb084a8badc885",
+      "sample_rate": 24000
+    },
+    {
+      "index": 75,
+      "filename": "pt__2959_2564_000020",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000020.flac",
+      "source_sha256": "1f6aa65b0f72b270e46ac45eba0ad26ccfbc1c039c6b3b4ecbe5db9a9ec08bb3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000020.wav",
+      "dest_sha256": "9e7f6f4712f4d05b5bd245b5d678e2ab092834bfe66c3a43d556eca4fac16fa8",
+      "sample_rate": 24000
+    },
+    {
+      "index": 76,
+      "filename": "pt__5888_5270_000002",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_5270_000002.flac",
+      "source_sha256": "a9f7a67005151fc9adfd63baba3a79a021d29417ae3436fef01533519fe8a429",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_5270_000002.wav",
+      "dest_sha256": "73b96a12677d6042604c39f1084f9f5ae89a58a6a95885241beb792fdb091e15",
+      "sample_rate": 24000
+    },
+    {
+      "index": 77,
+      "filename": "pt__9485_6390_000003",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000003.flac",
+      "source_sha256": "fff2f76ac357c345c4cc0a705c38e6fa823eb7364d8d83f0d467c23b272374d3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000003.wav",
+      "dest_sha256": "cb3781e876221a4fad2645fb7a18035b4dc0f20f551f16bc0e77a5ddd692b5b6",
+      "sample_rate": 24000
+    },
+    {
+      "index": 78,
+      "filename": "pt__12249_10229_000278",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000278.flac",
+      "source_sha256": "1afe9c6f2dea594dbb614817337e21c0622d02497920afb80165b69319926354",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12249_10229_000278.wav",
+      "dest_sha256": "ef16cef90d5e95976939ac0eea358b0e6a0ccb72669881ab9ed55a89264bd1a5",
+      "sample_rate": 24000
+    },
+    {
+      "index": 79,
+      "filename": "pt__9217_6390_000031",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000031.flac",
+      "source_sha256": "194f2b83f8d72bd1cc5c23f63db7e01b84150103a74b208dd5997753134cfd56",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000031.wav",
+      "dest_sha256": "e72fecaefa82c5b00e3e2a2528aad3efd7a640071ae44a90e9f3c2af5f614d37",
+      "sample_rate": 24000
+    },
+    {
+      "index": 80,
+      "filename": "pt__10250_6390_000014",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/10250_6390_000014.flac",
+      "source_sha256": "399a394715a1c7a4d534d13524a5066201019cb236cb0f47f1842eaf5d97ce0a",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__10250_6390_000014.wav",
+      "dest_sha256": "6e3f9a45921d0e808a5656ea0884c72aef6ed378cffe4d032ce14d4b1339c21d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 81,
+      "filename": "pt__9217_6390_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000005.flac",
+      "source_sha256": "cc90a334d6f7b0a6afe540587548b4317ff954d4d8a0995de83c6b0889a60f93",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000005.wav",
+      "dest_sha256": "c6c148339b5c2de217aa57fb841940631256c3446e6f90d01601381182a7e9e7",
+      "sample_rate": 24000
+    },
+    {
+      "index": 82,
+      "filename": "pt__9485_6390_000010",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000010.flac",
+      "source_sha256": "59f53b9f42945314b0c930689dbb31af65790250a348b8cb77303a35c2997ec3",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000010.wav",
+      "dest_sha256": "485fd55bc0211c4530af2caf73831de254681f2e4aa42a8964f5ee9897453aa3",
+      "sample_rate": 24000
+    },
+    {
+      "index": 83,
+      "filename": "pt__5888_4811_000001",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5888_4811_000001.flac",
+      "source_sha256": "fac040d0c5895104692848aed15d4fb5f7f3dc22044ac9ad2545d65d6f4a9630",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5888_4811_000001.wav",
+      "dest_sha256": "059bb0df2ae18f990daf62684ea527fecac8ecb063ef0a0b88ab5e6c3a93f4f7",
+      "sample_rate": 24000
+    },
+    {
+      "index": 84,
+      "filename": "pt__2959_2564_000005",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000005.flac",
+      "source_sha256": "c5e22c116fd55eef7668e15f26beb6fc542c39034c77eda4c21ab96baa884d4d",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000005.wav",
+      "dest_sha256": "c5bf0792f3098d36edc39575d0234685f64ee47f70fb82a35ac778615e8a0f50",
+      "sample_rate": 24000
+    },
+    {
+      "index": 85,
+      "filename": "pt__9351_10229_000117",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000117.flac",
+      "source_sha256": "fb4fa4316057c9ac404d24e946194c070db1e0dced86466cce214301dfefdfcc",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000117.wav",
+      "dest_sha256": "df87c0a20d054bf29f05686dad030f6bad811bd7d318f9290d712538dd7bb857",
+      "sample_rate": 24000
+    },
+    {
+      "index": 86,
+      "filename": "pt__9351_10229_000077",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9351_10229_000077.flac",
+      "source_sha256": "186df4cd3e6cb15c48f9af8fdd5c07eba27cffcf6c063e0c4d37886470c70f60",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9351_10229_000077.wav",
+      "dest_sha256": "ea1c5fe00d74b7b0d3f9d0aec9936ea91bb8c721f1894a4884b4148de7e66c0f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 87,
+      "filename": "pt__9217_6390_000043",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9217_6390_000043.flac",
+      "source_sha256": "4529a7fbbb4e4b3dbc1fb64f6f8063555c86fc63e1f232c3766aee9776e1702b",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9217_6390_000043.wav",
+      "dest_sha256": "45cb9e7cf999e722cbb2bb9d00ec82b273eef16e572196079e40a727869ed79d",
+      "sample_rate": 24000
+    },
+    {
+      "index": 88,
+      "filename": "pt__9485_6390_000004",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/9485_6390_000004.flac",
+      "source_sha256": "bb63d089bee9c06769605cef476e159d3299c71dbbf42d57d4ca0a64389956bb",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__9485_6390_000004.wav",
+      "dest_sha256": "22e7d51e87e7e0baae4e94ab45aa0415db49df1a715db786fd6ba4b71587ce0c",
+      "sample_rate": 24000
+    },
+    {
+      "index": 89,
+      "filename": "pt__4367_3648_000117",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3648_000117.flac",
+      "source_sha256": "b6c4b8ce43255365b7e700f81183fa679d41ab97160cb2269b36db17323b06dd",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3648_000117.wav",
+      "dest_sha256": "144c2131311e2b484ff7f0b2654e3a51f60cd162f88ecbf19cc49c0d4e19f524",
+      "sample_rate": 24000
+    },
+    {
+      "index": 90,
+      "filename": "pt__5677_4272_000121",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000121.flac",
+      "source_sha256": "0714088f5c9c4147892762e70e439da354df889d5bc25f8b127cc6cde6ac57b9",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000121.wav",
+      "dest_sha256": "ba9e59f116f67479b131a93783e62eec72356d98d14d0972fcacb4fb89ce96e4",
+      "sample_rate": 24000
+    },
+    {
+      "index": 91,
+      "filename": "pt__12865_13396_000031",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000031.flac",
+      "source_sha256": "3042fd47fa5dce789b05848e4a2fe90bc19bc4146c6f9cadca18e9b6b97c16f5",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000031.wav",
+      "dest_sha256": "828b754c5e621cf1735c917aa38ccb371f3918ff51b3bd6c2706f12b5bdd5884",
+      "sample_rate": 24000
+    },
+    {
+      "index": 92,
+      "filename": "pt__5677_4272_000158",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000158.flac",
+      "source_sha256": "2e02384cfa1418b94d5e4a6fa946c91e61854c87059aadf230e0ed9a150cdeeb",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000158.wav",
+      "dest_sha256": "b131d523ab0f2d977ced3e6bf02a26a220af2403f450954f0fd855005503894e",
+      "sample_rate": 24000
+    },
+    {
+      "index": 93,
+      "filename": "pt__12865_13396_000016",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12865_13396_000016.flac",
+      "source_sha256": "cc0dc062cb3c6a45dd9808f43200195c3b4701212e7c4a6dca6102e1a86bdebd",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12865_13396_000016.wav",
+      "dest_sha256": "ce3035f783a3ba28c6bac439270ce2498a41a490be2416ebc7c7fd6c1f014f4f",
+      "sample_rate": 24000
+    },
+    {
+      "index": 94,
+      "filename": "pt__5677_4272_000190",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5677_4272_000190.flac",
+      "source_sha256": "77737c76d1d4628849e9f24a52421461b98b2386c9ce02bb573d28ddf7ac7074",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__5677_4272_000190.wav",
+      "dest_sha256": "71c11f5fdee0dcb5e1cea3763c2bbd515928e807ec80f2a597a2badfbbdd3746",
+      "sample_rate": 24000
+    },
+    {
+      "index": 95,
+      "filename": "pt__12249_10229_000212",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000212.flac",
+      "source_sha256": "a8cfaaaa73290f6c7d25b00be1de0d3cafde988fdc696e2680cc7ab6211388a0",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__12249_10229_000212.wav",
+      "dest_sha256": "2c438783b83fe28760c60bab932d73137eed3cee802734a736792e1f3c8b7bb4",
+      "sample_rate": 24000
+    },
+    {
+      "index": 96,
+      "filename": "pt__7028_6390_000006",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_6390_000006.flac",
+      "source_sha256": "b23a59b7a91476659cb6242982bfdc01276f4c3eb209a9af42351339d2506a54",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_6390_000006.wav",
+      "dest_sha256": "f42f8c74b5321b9df1fa2aaa7387885c7119b743f1f41f5b4f38486780fd5660",
+      "sample_rate": 24000
+    },
+    {
+      "index": 97,
+      "filename": "pt__7028_6390_000014",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/7028_6390_000014.flac",
+      "source_sha256": "eebc932de71dcb52429230f14df964bd93ee98c706dfc29985458a3de15a9d5d",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__7028_6390_000014.wav",
+      "dest_sha256": "552acc5e59d9348753f94a9c7219454ee53d30955a8e81d57404747438a5e330",
+      "sample_rate": 24000
+    },
+    {
+      "index": 98,
+      "filename": "pt__2959_2564_000016",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/2959_2564_000016.flac",
+      "source_sha256": "4a95239c2d6713af75b504c4e426f3eac9b9440b44803f75fa2a127b3579a3ae",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__2959_2564_000016.wav",
+      "dest_sha256": "6519b4b762eba81b44a5658c0cbcb212cc44975bbf13a4d781dfb4e7ad8426c1",
+      "sample_rate": 24000
+    },
+    {
+      "index": 99,
+      "filename": "pt__4367_3604_000022",
+      "source": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4367_3604_000022.flac",
+      "source_sha256": "50f072a776880502139951876f3c10d9c9951aae8a5dfd39c4a8c257a1cfc5d6",
+      "dest": "/tmp/ptnasal18/codec_eval/wav/pt__4367_3604_000022.wav",
+      "dest_sha256": "d601de88ae17b41a49725e9a79afacb1e22fe71bffe497aa95b99f9812bc86f7",
+      "sample_rate": 24000
+    }
+  ]
+}
