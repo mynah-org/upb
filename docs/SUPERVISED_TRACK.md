@@ -2291,5 +2291,5 @@ residual −0.0043 inconclusive. §51 addendum: **SEQSTEP3L2-S11 (dgx)**:
 exact SEQSTEP3-S11 recipe with `--anchor-vel-weight 2.0` (λ=2 cured PV
 caps 5→0 at step 2 s11) — tests caps cure at step 3 on the failing s11
 lineage. Gates: PV caps valid-only ≤3 and macro CI-upper ≤+0.020, DE/ES
-retention analogs, PT §39-form. Aç cell on EXP panel for any λ2 candidate
+retention analogs, PT §39-form. ç cell on EXP panel for any λ2 candidate
 before promotion use (n=70 FA resolution insufficient, cxreview).
