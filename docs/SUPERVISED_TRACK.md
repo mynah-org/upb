@@ -2418,3 +2418,36 @@ read (instrument.json/failures) before any patching entry; patching
 smoke (1 pair/layer/α) read before the sweep. A null at all sites does
 not prove the site carries nothing (single donor trajectory, tool
 reading rule 4). No promotion/serving consequence either way.
+
+## 58. Step-5 factored diagnostic + Track C alignment v2 (PREREGISTERED 2026-12-19; Neon #13)
+
+Serial order, DIAGNOSTIC_ONLY throughout (no promotion path in this
+section; promotion needs a separate owner-GO entry).
+**Stage 0 (caps mechanism, CPU+EOS dumps, RUNNING):** eos_repair
+diagnose on SEQSTEP4AR-S23 dumps PV{11,29,47}/PT{11,29}/AR11 vs parent
+continuous eos_margin; trimming-parity audit DONE (donor trails SHORTER
+than replay — donor-untrimmed hypothesis falsified,
+reviews/20261219_neon13). Hard gate: no step-5 training until Stage 0
+classifies caps (Type-A head drift vs regime split vs variance).
+**Stage 1 (conditional):** head-only fit+validate per regime incl.
+healthy control, ONLY if Stage 0 = PATHOLOGY; derived checkpoint is a
+diagnostic artifact, never silently promoted.
+**Stage 2 (factored arms from TRIM25P-S23, matched replay/seed/panel):**
+A1 pure dose — 1000 steps share 0.25 standard CV17-ar donor;
+A2 q-enriched — 500 steps share 0.25 curated q+k+ʕ-balanced AR slice
+(donor purity verified: real [q] recall 1.0; generated AUC 0.525 =
+genuine gap). Gates (unchanged thresholds): retention dual-bulk
+DE/ES/PT/PV vs parent+anchors; joint PV caps pooled ≤5/180 AND each
+≤3/60; Δcaps ≤+2; loops 0; AR PER ≤floor+0.05 + paired < parent
+zero-shot; ʕ|ħ recall ≥0.90 FA ≤0.05 retained; q|k pass = recall ≥0.40
+or Δrecall ≥+0.30 (CI-lo ≥+0.20) AND twin k FA ≤0.15 AND AUC ≥0.75
+(all PROVISIONAL-form until codec tier upgrades). Stopping: caps fail
+in both arms after Stage 0/1, or any ancestor dual-bulk fail, or
+diagnostic cap 8 GPU-h reached → halt cumulative AR line, document,
+fall to mechanism work. **Track C v2 (independent serial track):**
+clean-separation funnel over all 88 ɐ̃ pool pairs (capture-all on
+TRIM25P-S11, classify clean host/mod separation at frozen legs), then
+target-span patching (existing frame_range + fail-closed onset/span
+checks from capture alignment) with mismatched-donor and off-window
+falsifiers; encoder_output site only after n≥10 clean-separated pairs
+(Neon #13 Q4). §57 claims stay at continuous-modulation provisional.
