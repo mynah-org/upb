@@ -1,0 +1,54 @@
+{
+  "name": "step3prop25_s11_dgx",
+  "arms": {
+    "S3PROP25": {
+      "DE": "SEQSTEP3PROP25-S11DE-EMA/SEQSTEP3PROP25-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3PROP25-S11ES-EMA/SEQSTEP3PROP25-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3PROP25-S11PT-EMA/SEQSTEP3PROP25-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3PROP25-S11PV500-EMA/SEQSTEP3PROP25-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "SEQDEREPLAY-S11DE-EMA/SEQDEREPLAY-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQDEREPLAY-S11ES-EMA/SEQDEREPLAY-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQDEREPLAY-S11PV500-EMA/SEQDEREPLAY-S11PV500-EMA_preserve/recognition.json"
+    },
+    "DEACQ": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    },
+    "S3FULL": {
+      "DE": "SEQSTEP3-S11DE-EMA/SEQSTEP3-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3-S11ES-EMA/SEQSTEP3-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3-S11PT-EMA/SEQSTEP3-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3-S11PV500-EMA/SEQSTEP3-S11PV500-EMA_preserve/recognition.json"
+    },
+    "S3TRIM25P": {
+      "DE": "SEQSTEP3TRIM25P-S11DE-EMA/SEQSTEP3TRIM25P-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM25P-S11ES-EMA/SEQSTEP3TRIM25P-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM25P-S11PT-EMA/SEQSTEP3TRIM25P-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM25P-S11PV500-EMA/SEQSTEP3TRIM25P-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PTACQ": {
+      "PT": "PTACQ-S11E500-EMA/PTACQ-S11E500-EMA_preserve/recognition.json"
+    },
+    "PTFS0": {
+      "PT": "PTFS0-S11E500-EMA/PTFS0-S11E500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "S3PROP25", "PARENT"], ["DE", "S3PROP25", "DEACQ"], ["DE", "S3PROP25", "S3FULL"], ["DE", "S3PROP25", "S3TRIM25P"],
+            ["ES", "S3PROP25", "PARENT"], ["ES", "S3PROP25", "S3FULL"], ["ES", "S3PROP25", "S3TRIM25P"],
+            ["PT", "S3PROP25", "S3FULL"], ["PT", "S3PROP25", "PTACQ"], ["PT", "S3PROP25", "PTFS0"], ["PT", "S3PROP25", "S3TRIM25P"]],
+  "pv_pairs": [["S3PROP25", "PARENT"], ["S3PROP25", "S3FULL"], ["S3PROP25", "DEACQ"], ["S3PROP25", "S3TRIM25P"]],
+  "telemetry": {
+    "S3PROP25": "SEQSTEP3PROP25-S11/train/train_telemetry.jsonl",
+    "PARENT": "SEQDEREPLAY-S11/train/train_telemetry.jsonl",
+    "S3FULL": "SEQSTEP3-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "S3PROP25": "SEQSTEP3PROP25-S11/train/config.json",
+    "PARENT": "SEQDEREPLAY-S11/train/config.json",
+    "DEACQ": "DEACQ-S11/train/config.json",
+    "S3FULL": "SEQSTEP3-S11/train/config.json",
+    "S3TRIM25P": "SEQSTEP3TRIM25P-S11/train/config.json"
+  }
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "de_cx",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "ç"
+ ],
+ "negative_symbols": [
+  "x"
+ ],
+ "positive_tokens": [
+  "ç"
+ ],
+ "negative_tokens": [
+  "x"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 751,
+   "neg": 261
+  },
+  "report": {
+   "pos": 639,
+   "neg": 240
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -3.849728683351119,
+ "auc": 0.9562,
+ "positive_judged_positive": 0.9421,
+ "negative_judged_negative": 0.9625,
+ "balanced_accuracy": 0.9523,
+ "per_token_report_half": {
+  "x": {
+   "n": 240,
+   "judged_positive": 0.0375
+  },
+  "ç": {
+   "n": 639,
+   "judged_positive": 0.9421
+  }
+ },
+ "pairs": {
+  "ç|x": {
+   "auc": 0.9562,
+   "balanced_accuracy": 0.9523,
+   "n": [
+    639,
+    240
+   ]
+  }
+ },
+ "status": "validated",
+ "reasons": []
+}
