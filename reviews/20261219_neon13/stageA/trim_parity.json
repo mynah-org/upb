@@ -1,0 +1,24 @@
+{
+ "stit_schema": "stit.speech_bounds/0",
+ "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+ "donor": {
+  "n": 300,
+  "missing": 0,
+  "trail_median_s": 0.13,
+  "trail_p90_s": 0.19,
+  "trail_p99_s": 0.916,
+  "trail_max_s": 1.972,
+  "frac_trail_gt_0p5s": 0.02666666666666667,
+  "frac_trail_gt_1s": 0.006666666666666667
+ },
+ "replay_trim": {
+  "n": 299,
+  "missing": 0,
+  "trail_median_s": 0.18,
+  "trail_p90_s": 1.029,
+  "trail_p99_s": 3.14,
+  "trail_max_s": 6.1,
+  "frac_trail_gt_0p5s": 0.24749163879598662,
+  "frac_trail_gt_1s": 0.10033444816053512
+ }
+}
