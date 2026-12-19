@@ -1,0 +1,1006 @@
+{
+ "schema": "arprobe-recompute/1",
+ "method": {
+  "population": "CV17 held-out items only (item startswith common_voice_ar_); FLEURS rows excluded from all cluster claims",
+  "primary_threshold": "0.0 (Kabyle LDA decision boundary, fitted on Kabyle train speakers only; pre-registered U6 operating point)",
+  "registry_threshold": "STIT validate pooled Youden on Kabyle held-out tokens (validate/registry_*.json cells[0]); frozen, Kabyle-side only",
+  "bootstrap": "speaker-cluster, B=2000, seed 12345 per pair, percentile 2.5/97.5 (bootstrap_ci.pct_ci port)",
+  "permutation_null": "within-position label permutation, B=500, seed 2, STIT shuffled index convention",
+  "halves": "sha256('identity-calib:'+speaker)%2 (identity_calib.half); Arabic Youden transfer is diagnostic only"
+ },
+ "inventory": {
+  "tokens_path": "/home/gabriele/fable-upb-staging/regression/ar_donor/u6/prereg/tokens.jsonl",
+  "tokens_sha256": "efed54de0cd44e713ea202a64f802c7c869c8e82993f83e53752c28fbd36946c",
+  "tokens_rows": 17265,
+  "summary_sha256": "14f58c34d6e75779bf43b4ce58aa816dd49c42459ec78b8aec43b1dc1ecccce6",
+  "prereg_cells_sha256": "095cf8a88754abe9d6a7144d78d3bcb20061c4f29953d8560b37e41ce42aef9a",
+  "prereg_set_sha256": "f0888ec4b748b5cd5f017eee0d3e57902ba49d8b75229b240ad566f9ada6a614",
+  "manifest_sha256_in_summary": "f0888ec4b748b5cd5f017eee0d3e57902ba49d8b75229b240ad566f9ada6a614",
+  "manifest_sha_matches_prereg_set": true,
+  "summary_stats": {
+   "items": 1750,
+   "tokens": 13329
+  },
+  "judged_vs_score_gt0_mismatches": 0,
+  "exact_duplicate_rows": 0,
+  "distinct_speakers_all": 196,
+  "pair_row_counts": {
+   "q|k": 2791,
+   "sˤ|s": 1740,
+   "tˤ|t": 2870,
+   "zˤ|z": 282,
+   "ðˤ|ð": 644,
+   "ħ|h": 2480,
+   "ħ|χ": 1448,
+   "ʕ|ħ": 2891,
+   "ʕ|ʁ": 2119
+  },
+  "source_vs_item_prefix_disagreements": 0,
+  "probe_sha_check": {
+   "q|k": {
+    "file_sha256": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+    "summary_sha256": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+    "match": true,
+    "usable_on_kabyle": true
+   },
+   "ħ|h": {
+    "file_sha256": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522",
+    "summary_sha256": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522",
+    "match": true,
+    "usable_on_kabyle": true
+   },
+   "ʕ|ħ": {
+    "file_sha256": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8",
+    "summary_sha256": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8",
+    "match": true,
+    "usable_on_kabyle": true
+   },
+   "sˤ|s": {
+    "file_sha256": "5b2a3cbe96d200be71ebcaf6ba649b3721e99efc5a7a7990974efc978a007f7f",
+    "summary_sha256": "5b2a3cbe96d200be71ebcaf6ba649b3721e99efc5a7a7990974efc978a007f7f",
+    "match": true,
+    "usable_on_kabyle": true
+   }
+  },
+  "prereg_set": {
+   "rows": 1750,
+   "cv17-test": {
+    "rows": 1500,
+    "speakers": 195,
+    "missing_audio": 0
+   },
+   "fleurs-ar_eg-dev": {
+    "rows": 250,
+    "speakers": 1,
+    "missing_audio": 250
+   }
+  },
+  "max_abs_repro_diff_vs_u6_rates": 0.00040428380187416957
+ },
+ "results": {
+  "q|k": {
+   "pair": "q|k",
+   "n_marked": 872,
+   "n_plain": 996,
+   "speakers_marked": 162,
+   "speakers_plain": 160,
+   "items_marked": 691,
+   "items_plain": 693,
+   "valid_positions": [
+    "*"
+   ],
+   "frozen_thr0": {
+    "auc": 0.9910087598098817,
+    "recall": 0.9128440366972477,
+    "twin_fa": 0.010040160642570281,
+    "ba": 0.9514019380273386,
+    "auc_ci95": [
+     0.9817449181507465,
+     0.9973895202020202
+    ],
+    "recall_ci95": [
+     0.8594527363184079,
+     0.9555555555555556
+    ],
+    "fa_ci95": [
+     0.004409171075837742,
+     0.016981132075471698
+    ],
+    "ba_ci95": [
+     0.924810576094791,
+     0.9730547137102306
+    ]
+   },
+   "registry_thr": {
+    "threshold": -4.37375,
+    "recall": 0.9438073394495413,
+    "twin_fa": 0.024096385542168676,
+    "ba": 0.9598554769536863,
+    "recall_ci95": [
+     0.9008341056533827,
+     0.9761646803900325
+    ],
+    "fa_ci95": [
+     0.01440329218106996,
+     0.035830618892508145
+    ],
+    "ba_ci95": [
+     0.9379134733005466,
+     0.9774082556119796
+    ],
+    "meta": {
+     "registry_file": "registry_q_k.json",
+     "registry_sha256": "e6cefe3835a87b2005a063056c3efd586068a7ffcf52c8e7338d4d31bc3f1a7f",
+     "kabyle_heldout_n_marked_plain": [
+      433,
+      228
+     ],
+     "kabyle_heldout_auc": 1.0,
+     "status": "validated"
+    }
+   },
+   "halves": {
+    "0": {
+     "n_pos": 414,
+     "n_neg": 423,
+     "speakers_pos": 81,
+     "speakers_neg": 79,
+     "auc": 0.9951062687726271,
+     "recall_at0": 0.927536231884058,
+     "fa_at0": 0.009456264775413711,
+     "ba_at0": 0.9590399835543222
+    },
+    "1": {
+     "n_pos": 458,
+     "n_neg": 573,
+     "speakers_pos": 81,
+     "speakers_neg": 81,
+     "auc": 0.9866937972976062,
+     "recall_at0": 0.8995633187772926,
+     "fa_at0": 0.010471204188481676,
+     "ba_at0": 0.9445460572944055
+    }
+   },
+   "youden_transfer_diagnostic_only": [
+    {
+     "fit_half": 0,
+     "read_half": 1,
+     "threshold_fit": -6.5691,
+     "recall": 0.9279475982532751,
+     "fa": 0.04363001745200698,
+     "ba": 0.942158790400634,
+     "auc": 0.9866937972976062
+    },
+    {
+     "fit_half": 1,
+     "read_half": 0,
+     "threshold_fit": -2.9995,
+     "recall": 0.961352657004831,
+     "fa": 0.018912529550827423,
+     "ba": 0.9712200637270018,
+     "auc": 0.9951062687726271
+    }
+   ],
+   "arabic_pooled_youden_diagnostic_only": -2.9995,
+   "permutation_null_within_position": {
+    "n": 500,
+    "mean": 0.5208,
+    "p95": 0.542,
+    "p99": 0.5556,
+    "observed_auc": 0.9910087598098817,
+    "seed": 2,
+    "strata": "position"
+   },
+   "positions_at0": {
+    "initial": {
+     "n_marked": 230,
+     "n_plain": 229,
+     "recall_at0": 0.9130434782608695,
+     "fa_at0": 0.008733624454148471,
+     "auc": 0.9893867476741979
+    },
+    "medial": {
+     "n_marked": 530,
+     "n_plain": 474,
+     "recall_at0": 0.9207547169811321,
+     "fa_at0": 0.012658227848101266,
+     "auc": 0.9936629249263593
+    },
+    "final": {
+     "n_marked": 112,
+     "n_plain": 293,
+     "recall_at0": 0.875,
+     "fa_at0": 0.006825938566552901,
+     "auc": 0.9822342759629449
+    }
+   },
+   "geminate_at0": {
+    "geminate": {
+     "n_marked": 8,
+     "n_plain": 6,
+     "recall_at0": 1.0,
+     "fa_at0": 0.0
+    },
+    "non_geminate": {
+     "n_marked": 864,
+     "n_plain": 990,
+     "recall_at0": 0.9120370370370371,
+     "fa_at0": 0.010101010101010102
+    }
+   },
+   "recognised_on_marked_misses_top6": [
+    [
+     "k",
+     60
+    ],
+    [
+     "t",
+     7
+    ],
+    [
+     "q",
+     4
+    ],
+    [
+     "j",
+     1
+    ],
+    [
+     "w",
+     1
+    ],
+    [
+     "v",
+     1
+    ]
+   ],
+   "recognised_on_plain_fa_top6": [
+    [
+     "k",
+     5
+    ],
+    [
+     "q",
+     3
+    ],
+    [
+     "h",
+     1
+    ],
+    [
+     "t",
+     1
+    ]
+   ],
+   "score_quartiles_marked": {
+    "q25": 17.7593,
+    "median": 23.7666,
+    "q75": 27.451
+   },
+   "score_quartiles_plain": {
+    "q25": -24.7686,
+    "median": -20.7629,
+    "q75": -16.3978
+   },
+   "bootstrap": {
+    "nboot": 2000,
+    "seed_per_pair": 12345,
+    "speakers_pool": 184,
+    "n_valid": {
+     "auc": 2000,
+     "recall0": 2000,
+     "fa0": 2000,
+     "ba0": 2000,
+     "recallr": 2000,
+     "far": 2000,
+     "bar": 2000
+    }
+   },
+   "gates": {
+    "auc_ge_0.90": true,
+    "ba_at0_ge_0.85": true,
+    "recall_ge_0.80": true,
+    "fa_le_0.15": true,
+    "auc_ci_lo_ge_0.90": true,
+    "ba_ci_lo_ge_0.85": true,
+    "recall_ci_lo_ge_0.80": true,
+    "fa_ci_hi_le_0.15": true,
+    "halves_ba_at0_ge_0.85_both": true,
+    "n_ge_20_each_class": true,
+    "speakers_ge_5_each_class": true
+   },
+   "suggested_verdict": "QUOTABLE (Real->Real only)"
+  },
+  "ħ|h": {
+   "pair": "ħ|h",
+   "n_marked": 682,
+   "n_plain": 1071,
+   "speakers_marked": 157,
+   "speakers_plain": 157,
+   "items_marked": 571,
+   "items_plain": 723,
+   "valid_positions": [
+    "*"
+   ],
+   "frozen_thr0": {
+    "auc": 0.9904301896711764,
+    "recall": 0.9853372434017595,
+    "twin_fa": 0.12138188608776844,
+    "ba": 0.9319776786569955,
+    "auc_ci95": [
+     0.9861367837338263,
+     0.9937840599455041
+    ],
+    "recall_ci95": [
+     0.9746268656716418,
+     0.994131455399061
+    ],
+    "fa_ci95": [
+     0.09617486338797815,
+     0.14833501513622604
+    ],
+    "ba_ci95": [
+     0.9169012548082626,
+     0.9454665533518323
+    ]
+   },
+   "registry_thr": {
+    "threshold": -0.40829,
+    "recall": 0.9868035190615836,
+    "twin_fa": 0.13632119514472454,
+    "ba": 0.9252411619584295,
+    "recall_ci95": [
+     0.9765494137353434,
+     0.9951923076923077
+    ],
+    "fa_ci95": [
+     0.1094488188976378,
+     0.1652892561983471
+    ],
+    "ba_ci95": [
+     0.9091770290145742,
+     0.9396499245101221
+    ],
+    "meta": {
+     "registry_file": "registry_ħ_h.json",
+     "registry_sha256": "104dfaf01860dc683d8c800747bf84bd29f7a5e0c51ea37858980d9910e42e4a",
+     "kabyle_heldout_n_marked_plain": [
+      411,
+      83
+     ],
+     "kabyle_heldout_auc": 0.974,
+     "status": "validated"
+    }
+   },
+   "halves": {
+    "0": {
+     "n_pos": 321,
+     "n_neg": 462,
+     "speakers_pos": 72,
+     "speakers_neg": 79,
+     "auc": 0.9922185810036277,
+     "recall_at0": 0.9906542056074766,
+     "fa_at0": 0.11688311688311688,
+     "ba_at0": 0.9368855443621799
+    },
+    "1": {
+     "n_pos": 361,
+     "n_neg": 609,
+     "speakers_pos": 85,
+     "speakers_neg": 78,
+     "auc": 0.9888696332482749,
+     "recall_at0": 0.9806094182825484,
+     "fa_at0": 0.12479474548440066,
+     "ba_at0": 0.9279073363990739
+    }
+   },
+   "youden_transfer_diagnostic_only": [
+    {
+     "fit_half": 0,
+     "read_half": 1,
+     "threshold_fit": 2.8558,
+     "recall": 0.9667590027700831,
+     "fa": 0.06403940886699508,
+     "ba": 0.9513597969515439,
+     "auc": 0.9888696332482749
+    },
+    {
+     "fit_half": 1,
+     "read_half": 0,
+     "threshold_fit": 4.3227,
+     "recall": 0.9439252336448598,
+     "fa": 0.03463203463203463,
+     "ba": 0.9546465995064126,
+     "auc": 0.9922185810036277
+    }
+   ],
+   "arabic_pooled_youden_diagnostic_only": 4.0441,
+   "permutation_null_within_position": {
+    "n": 500,
+    "mean": 0.5237,
+    "p95": 0.547,
+    "p99": 0.5607,
+    "observed_auc": 0.9904301896711764,
+    "seed": 2,
+    "strata": "position"
+   },
+   "positions_at0": {
+    "initial": {
+     "n_marked": 157,
+     "n_plain": 235,
+     "recall_at0": 0.9808917197452229,
+     "fa_at0": 0.2425531914893617,
+     "auc": 0.9789131318606857
+    },
+    "medial": {
+     "n_marked": 462,
+     "n_plain": 559,
+     "recall_at0": 0.9891774891774892,
+     "fa_at0": 0.06082289803220036,
+     "auc": 0.9961666240736008
+    },
+    "final": {
+     "n_marked": 63,
+     "n_plain": 277,
+     "recall_at0": 0.9682539682539683,
+     "fa_at0": 0.1407942238267148,
+     "auc": 0.9835539510629764
+    }
+   },
+   "geminate_at0": {
+    "geminate": {
+     "n_marked": 0,
+     "n_plain": 0,
+     "recall_at0": null,
+     "fa_at0": null
+    },
+    "non_geminate": {
+     "n_marked": 682,
+     "n_plain": 1071,
+     "recall_at0": 0.9853372434017595,
+     "fa_at0": 0.12138188608776844
+    }
+   },
+   "recognised_on_marked_misses_top6": [
+    [
+     "h",
+     7
+    ],
+    [
+     "r",
+     2
+    ],
+    [
+     "uː",
+     1
+    ]
+   ],
+   "recognised_on_plain_fa_top6": [
+    [
+     "h",
+     105
+    ],
+    [
+     "ʔ",
+     5
+    ],
+    [
+     "ħ",
+     4
+    ],
+    [
+     "a",
+     4
+    ],
+    [
+     "n",
+     3
+    ],
+    [
+     "t",
+     2
+    ]
+   ],
+   "score_quartiles_marked": {
+    "q25": 10.2237,
+    "median": 13.2255,
+    "q75": 16.0483
+   },
+   "score_quartiles_plain": {
+    "q25": -14.8597,
+    "median": -10.4399,
+    "q75": -4.6216
+   },
+   "bootstrap": {
+    "nboot": 2000,
+    "seed_per_pair": 12345,
+    "speakers_pool": 179,
+    "n_valid": {
+     "auc": 2000,
+     "recall0": 2000,
+     "fa0": 2000,
+     "ba0": 2000,
+     "recallr": 2000,
+     "far": 2000,
+     "bar": 2000
+    }
+   },
+   "gates": {
+    "auc_ge_0.90": true,
+    "ba_at0_ge_0.85": true,
+    "recall_ge_0.80": true,
+    "fa_le_0.15": true,
+    "auc_ci_lo_ge_0.90": true,
+    "ba_ci_lo_ge_0.85": true,
+    "recall_ci_lo_ge_0.80": true,
+    "fa_ci_hi_le_0.15": true,
+    "halves_ba_at0_ge_0.85_both": true,
+    "n_ge_20_each_class": true,
+    "speakers_ge_5_each_class": true
+   },
+   "suggested_verdict": "QUOTABLE (Real->Real only)"
+  },
+  "ʕ|ħ": {
+   "pair": "ʕ|ħ",
+   "n_marked": 1162,
+   "n_plain": 682,
+   "speakers_marked": 175,
+   "speakers_plain": 157,
+   "items_marked": 846,
+   "items_plain": 571,
+   "valid_positions": [
+    "*"
+   ],
+   "frozen_thr0": {
+    "auc": 0.9983267800990304,
+    "recall": 0.9767641996557659,
+    "twin_fa": 0.011730205278592375,
+    "ba": 0.9825169971885868,
+    "auc_ci95": [
+     0.9970249658786375,
+     0.9993491944948255
+    ],
+    "recall_ci95": [
+     0.9672818791946308,
+     0.9854576561163387
+    ],
+    "fa_ci95": [
+     0.004297994269340974,
+     0.020766773162939296
+    ],
+    "ba_ci95": [
+     0.97639179144498,
+     0.9881930661259691
+    ]
+   },
+   "registry_thr": {
+    "threshold": -4.4054,
+    "recall": 0.9888123924268503,
+    "twin_fa": 0.016129032258064516,
+    "ba": 0.9863416800843929,
+    "recall_ci95": [
+     0.9818016378525932,
+     0.9949899799599199
+    ],
+    "fa_ci95": [
+     0.007518796992481203,
+     0.02586206896551724
+    ],
+    "ba_ci95": [
+     0.9807590723253374,
+     0.9912317028599675
+    ],
+    "meta": {
+     "registry_file": "registry_ʕ_ħ.json",
+     "registry_sha256": "a6d69f323f17c4f2c419468fe6cd70e0117fc57fe26a2fc14e8a89ff179d7ee5",
+     "kabyle_heldout_n_marked_plain": [
+      356,
+      411
+     ],
+     "kabyle_heldout_auc": 0.998,
+     "status": "validated"
+    }
+   },
+   "halves": {
+    "0": {
+     "n_pos": 517,
+     "n_neg": 321,
+     "speakers_pos": 85,
+     "speakers_neg": 72,
+     "auc": 0.9977644811607826,
+     "recall_at0": 0.9709864603481625,
+     "fa_at0": 0.01557632398753894,
+     "ba_at0": 0.9777050681803119
+    },
+    "1": {
+     "n_pos": 645,
+     "n_neg": 361,
+     "speakers_pos": 90,
+     "speakers_neg": 85,
+     "auc": 0.9987760097919217,
+     "recall_at0": 0.9813953488372092,
+     "fa_at0": 0.008310249307479225,
+     "ba_at0": 0.9865425497648651
+    }
+   },
+   "youden_transfer_diagnostic_only": [
+    {
+     "fit_half": 0,
+     "read_half": 1,
+     "threshold_fit": -4.0855,
+     "recall": 0.9891472868217054,
+     "fa": 0.013850415512465374,
+     "ba": 0.98764843565462,
+     "auc": 0.9987760097919217
+    },
+    {
+     "fit_half": 1,
+     "read_half": 0,
+     "threshold_fit": -1.9457,
+     "recall": 0.9845261121856866,
+     "fa": 0.018691588785046728,
+     "ba": 0.98291726170032,
+     "auc": 0.9977644811607826
+    }
+   ],
+   "arabic_pooled_youden_diagnostic_only": -4.7527,
+   "permutation_null_within_position": {
+    "n": 500,
+    "mean": 0.5034,
+    "p95": 0.5257,
+    "p99": 0.5342,
+    "observed_auc": 0.9983267800990304,
+    "seed": 2,
+    "strata": "position"
+   },
+   "positions_at0": {
+    "initial": {
+     "n_marked": 360,
+     "n_plain": 157,
+     "recall_at0": 0.9944444444444445,
+     "fa_at0": 0.01910828025477707,
+     "auc": 0.9976291578202406
+    },
+    "medial": {
+     "n_marked": 667,
+     "n_plain": 462,
+     "recall_at0": 0.9715142428785607,
+     "fa_at0": 0.0021645021645021645,
+     "auc": 0.9993347482103104
+    },
+    "final": {
+     "n_marked": 135,
+     "n_plain": 63,
+     "recall_at0": 0.9555555555555556,
+     "fa_at0": 0.06349206349206349,
+     "auc": 0.9897707231040564
+    }
+   },
+   "geminate_at0": {
+    "geminate": {
+     "n_marked": 0,
+     "n_plain": 0,
+     "recall_at0": null,
+     "fa_at0": null
+    },
+    "non_geminate": {
+     "n_marked": 1162,
+     "n_plain": 682,
+     "recall_at0": 0.9767641996557659,
+     "fa_at0": 0.011730205278592375
+    }
+   },
+   "recognised_on_marked_misses_top6": [
+    [
+     "h",
+     19
+    ],
+    [
+     "ħ",
+     3
+    ],
+    [
+     "ʔ",
+     2
+    ],
+    [
+     "ʕ",
+     2
+    ],
+    [
+     "r",
+     1
+    ]
+   ],
+   "recognised_on_plain_fa_top6": [
+    [
+     "r",
+     3
+    ],
+    [
+     "h",
+     2
+    ],
+    [
+     "uː",
+     1
+    ],
+    [
+     "ɔ",
+     1
+    ],
+    [
+     "q",
+     1
+    ]
+   ],
+   "score_quartiles_marked": {
+    "q25": 17.3645,
+    "median": 21.7031,
+    "q75": 25.0791
+   },
+   "score_quartiles_plain": {
+    "q25": -25.8064,
+    "median": -22.2696,
+    "q75": -18.6021
+   },
+   "bootstrap": {
+    "nboot": 2000,
+    "seed_per_pair": 12345,
+    "speakers_pool": 188,
+    "n_valid": {
+     "auc": 2000,
+     "recall0": 2000,
+     "fa0": 2000,
+     "ba0": 2000,
+     "recallr": 2000,
+     "far": 2000,
+     "bar": 2000
+    }
+   },
+   "gates": {
+    "auc_ge_0.90": true,
+    "ba_at0_ge_0.85": true,
+    "recall_ge_0.80": true,
+    "fa_le_0.15": true,
+    "auc_ci_lo_ge_0.90": true,
+    "ba_ci_lo_ge_0.85": true,
+    "recall_ci_lo_ge_0.80": true,
+    "fa_ci_hi_le_0.15": true,
+    "halves_ba_at0_ge_0.85_both": true,
+    "n_ge_20_each_class": true,
+    "speakers_ge_5_each_class": true
+   },
+   "suggested_verdict": "QUOTABLE (Real->Real only)"
+  },
+  "sˤ|s": {
+   "pair": "sˤ|s",
+   "n_marked": 327,
+   "n_plain": 747,
+   "speakers_marked": 117,
+   "speakers_plain": 163,
+   "items_marked": 289,
+   "items_plain": 595,
+   "valid_positions": [
+    "*"
+   ],
+   "frozen_thr0": {
+    "auc": 0.9118021525449402,
+    "recall": 0.7370030581039755,
+    "twin_fa": 0.06559571619812583,
+    "ba": 0.8357036709529249,
+    "auc_ci95": [
+     0.8869485474990062,
+     0.9336429872495446
+    ],
+    "recall_ci95": [
+     0.6755852842809364,
+     0.7913043478260869
+    ],
+    "fa_ci95": [
+     0.04878048780487805,
+     0.08463541666666667
+    ],
+    "ba_ci95": [
+     0.8026276276276277,
+     0.8665770504005798
+    ]
+   },
+   "registry_thr": {
+    "threshold": -0.72838,
+    "recall": 0.7859327217125383,
+    "twin_fa": 0.08969210174029452,
+    "ba": 0.8481203099861219,
+    "recall_ci95": [
+     0.7289719626168224,
+     0.8367952522255193
+    ],
+    "fa_ci95": [
+     0.06896551724137931,
+     0.11292962356792144
+    ],
+    "ba_ci95": [
+     0.8143547047768891,
+     0.879340041867127
+    ],
+    "meta": {
+     "registry_file": "registry_sˤ_s.json",
+     "registry_sha256": "e40b72c8b80e83fbd332b4eac0a494e7ac2b42acfd7adb362cc4d27f302eb70f",
+     "kabyle_heldout_n_marked_plain": [
+      57,
+      1140
+     ],
+     "kabyle_heldout_auc": 0.928,
+     "status": "validated"
+    }
+   },
+   "halves": {
+    "0": {
+     "n_pos": 152,
+     "n_neg": 314,
+     "speakers_pos": 56,
+     "speakers_neg": 80,
+     "auc": 0.9311515253100905,
+     "recall_at0": 0.7894736842105263,
+     "fa_at0": 0.0732484076433121,
+     "ba_at0": 0.8581126382836071
+    },
+    "1": {
+     "n_pos": 175,
+     "n_neg": 433,
+     "speakers_pos": 61,
+     "speakers_neg": 83,
+     "auc": 0.8962058726492906,
+     "recall_at0": 0.6914285714285714,
+     "fa_at0": 0.06004618937644342,
+     "ba_at0": 0.8156911910260639
+    }
+   },
+   "youden_transfer_diagnostic_only": [
+    {
+     "fit_half": 0,
+     "read_half": 1,
+     "threshold_fit": -0.4575,
+     "recall": 0.7257142857142858,
+     "fa": 0.07159353348729793,
+     "ba": 0.8270603761134939,
+     "auc": 0.8962058726492906
+    },
+    {
+     "fit_half": 1,
+     "read_half": 0,
+     "threshold_fit": -2.1451,
+     "recall": 0.8881578947368421,
+     "fa": 0.18789808917197454,
+     "ba": 0.8501299027824337,
+     "auc": 0.9311515253100905
+    }
+   ],
+   "arabic_pooled_youden_diagnostic_only": -1.1174,
+   "permutation_null_within_position": {
+    "n": 500,
+    "mean": 0.5068,
+    "p95": 0.5373,
+    "p99": 0.5531,
+    "observed_auc": 0.9118021525449402,
+    "seed": 2,
+    "strata": "position"
+   },
+   "positions_at0": {
+    "initial": {
+     "n_marked": 87,
+     "n_plain": 172,
+     "recall_at0": 0.7471264367816092,
+     "fa_at0": 0.03488372093023256,
+     "auc": 0.9311013098102112
+    },
+    "medial": {
+     "n_marked": 216,
+     "n_plain": 469,
+     "recall_at0": 0.7685185185185185,
+     "fa_at0": 0.08102345415778252,
+     "auc": 0.912116007265261
+    },
+    "final": {
+     "n_marked": 24,
+     "n_plain": 106,
+     "recall_at0": 0.4166666666666667,
+     "fa_at0": 0.04716981132075472,
+     "auc": 0.8376572327044025
+    }
+   },
+   "geminate_at0": {
+    "geminate": {
+     "n_marked": 35,
+     "n_plain": 86,
+     "recall_at0": 0.7714285714285715,
+     "fa_at0": 0.10465116279069768
+    },
+    "non_geminate": {
+     "n_marked": 292,
+     "n_plain": 661,
+     "recall_at0": 0.7328767123287672,
+     "fa_at0": 0.060514372163388806
+    }
+   },
+   "recognised_on_marked_misses_top6": [
+    [
+     "s",
+     80
+    ],
+    [
+     "z",
+     3
+    ],
+    [
+     "ts",
+     1
+    ],
+    [
+     "f",
+     1
+    ],
+    [
+     "θ",
+     1
+    ]
+   ],
+   "recognised_on_plain_fa_top6": [
+    [
+     "s",
+     44
+    ],
+    [
+     "z",
+     3
+    ],
+    [
+     "θ",
+     1
+    ],
+    [
+     "ts",
+     1
+    ]
+   ],
+   "score_quartiles_marked": {
+    "q25": -0.1805,
+    "median": 2.3899,
+    "q75": 5.2288
+   },
+   "score_quartiles_plain": {
+    "q25": -6.5798,
+    "median": -4.8178,
+    "q75": -3.0639
+   },
+   "bootstrap": {
+    "nboot": 2000,
+    "seed_per_pair": 12345,
+    "speakers_pool": 174,
+    "n_valid": {
+     "auc": 2000,
+     "recall0": 2000,
+     "fa0": 2000,
+     "ba0": 2000,
+     "recallr": 2000,
+     "far": 2000,
+     "bar": 2000
+    }
+   },
+   "gates": {
+    "auc_ge_0.90": true,
+    "ba_at0_ge_0.85": false,
+    "recall_ge_0.80": false,
+    "fa_le_0.15": true,
+    "auc_ci_lo_ge_0.90": false,
+    "ba_ci_lo_ge_0.85": false,
+    "recall_ci_lo_ge_0.80": false,
+    "fa_ci_hi_le_0.15": true,
+    "halves_ba_at0_ge_0.85_both": false,
+    "n_ge_20_each_class": true,
+    "speakers_ge_5_each_class": true
+   },
+   "suggested_verdict": "REJECTED (at frozen thr=0)"
+  }
+ }
+}

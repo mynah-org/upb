@@ -1,0 +1,360 @@
+{
+ "schema": "upb-cedilla-xling/1",
+ "stit_module": "/home/gabriele/upb-runtime/stit/8b9631f/src/stit/__init__.py",
+ "calib": {
+  "name": "de_cx",
+  "threshold": -3.849728683351119,
+  "positive_symbols": [
+   "ç"
+  ]
+ },
+ "systems": {
+  "fr_b3": {
+   "manifest": "/home/gabriele/upb-runtime/readout-input-r0r5/night5/gens_fr/b3_500/eval_manifest.jsonl",
+   "rows": 100,
+   "planned_tokens_by_seg": {
+    "ʁ": 785,
+    "ʃ": 52
+   },
+   "export_rows": 785,
+   "by_seg": {
+    "ʁ": {
+     "n_selected": 785,
+     "n_read": 785,
+     "n_unread": 0,
+     "n_judged_positive": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.0049
+     ],
+     "insufficient_data": false
+    },
+    "ʃ": {
+     "n_selected": 52,
+     "n_read": 0,
+     "n_unread": 52,
+     "n_judged_positive": 0,
+     "rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "insufficient_data": true
+    }
+   },
+   "by_seg_x_prev_word_class": {
+    "ʁ": {
+     "other_cons": {
+      "n_selected": 236,
+      "n_read": 236,
+      "n_unread": 0,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.016
+      ],
+      "insufficient_data": false
+     },
+     "vowel_back": {
+      "n_selected": 220,
+      "n_read": 220,
+      "n_unread": 0,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.0172
+      ],
+      "insufficient_data": false
+     },
+     "vowel_front": {
+      "n_selected": 232,
+      "n_read": 232,
+      "n_unread": 0,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.0163
+      ],
+      "insufficient_data": false
+     },
+     "vowel_other": {
+      "n_selected": 6,
+      "n_read": 6,
+      "n_unread": 0,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.3903
+      ],
+      "insufficient_data": true
+     },
+     "word_start": {
+      "n_selected": 91,
+      "n_read": 91,
+      "n_unread": 0,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.0405
+      ],
+      "insufficient_data": false
+     }
+    },
+    "ʃ": {
+     "other_cons": {
+      "n_selected": 10,
+      "n_read": 0,
+      "n_unread": 10,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_back": {
+      "n_selected": 12,
+      "n_read": 0,
+      "n_unread": 12,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_front": {
+      "n_selected": 5,
+      "n_read": 0,
+      "n_unread": 5,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_other": {
+      "n_selected": 1,
+      "n_read": 0,
+      "n_unread": 1,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "word_start": {
+      "n_selected": 24,
+      "n_read": 0,
+      "n_unread": 24,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     }
+    }
+   }
+  },
+  "ptacq": {
+   "manifest": "/home/gabriele/upb-runtime/readout-input-r0r5/night5/gens_pt/ptacq_s11_500/eval_manifest.jsonl",
+   "rows": 100,
+   "planned_tokens_by_seg": {
+    "ʁ": 91,
+    "ʃ": 612
+   },
+   "export_rows": 612,
+   "by_seg": {
+    "ʁ": {
+     "n_selected": 91,
+     "n_read": 0,
+     "n_unread": 91,
+     "n_judged_positive": 0,
+     "rate": null,
+     "wilson95": [
+      null,
+      null
+     ],
+     "insufficient_data": true
+    },
+    "ʃ": {
+     "n_selected": 612,
+     "n_read": 174,
+     "n_unread": 438,
+     "n_judged_positive": 1,
+     "rate": 0.0057,
+     "wilson95": [
+      0.001,
+      0.0318
+     ],
+     "insufficient_data": false
+    }
+   },
+   "by_seg_x_prev_word_class": {
+    "ʁ": {
+     "nasal": {
+      "n_selected": 1,
+      "n_read": 0,
+      "n_unread": 1,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "other_cons": {
+      "n_selected": 1,
+      "n_read": 0,
+      "n_unread": 1,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_back": {
+      "n_selected": 9,
+      "n_read": 0,
+      "n_unread": 9,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_front": {
+      "n_selected": 11,
+      "n_read": 0,
+      "n_unread": 11,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "vowel_other": {
+      "n_selected": 6,
+      "n_read": 0,
+      "n_unread": 6,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     },
+     "word_start": {
+      "n_selected": 63,
+      "n_read": 0,
+      "n_unread": 63,
+      "n_judged_positive": 0,
+      "rate": null,
+      "wilson95": [
+       null,
+       null
+      ],
+      "insufficient_data": true
+     }
+    },
+    "ʃ": {
+     "nasal": {
+      "n_selected": 13,
+      "n_read": 3,
+      "n_unread": 10,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.5615
+      ],
+      "insufficient_data": true
+     },
+     "other_cons": {
+      "n_selected": 9,
+      "n_read": 2,
+      "n_unread": 7,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.6576
+      ],
+      "insufficient_data": true
+     },
+     "vowel_back": {
+      "n_selected": 196,
+      "n_read": 65,
+      "n_unread": 131,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.0558
+      ],
+      "insufficient_data": false
+     },
+     "vowel_front": {
+      "n_selected": 121,
+      "n_read": 35,
+      "n_unread": 86,
+      "n_judged_positive": 1,
+      "rate": 0.0286,
+      "wilson95": [
+       0.0051,
+       0.1453
+      ],
+      "insufficient_data": false
+     },
+     "vowel_other": {
+      "n_selected": 227,
+      "n_read": 52,
+      "n_unread": 175,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.0688
+      ],
+      "insufficient_data": false
+     },
+     "word_start": {
+      "n_selected": 46,
+      "n_read": 17,
+      "n_unread": 29,
+      "n_judged_positive": 0,
+      "rate": 0.0,
+      "wilson95": [
+       0.0,
+       0.1843
+      ],
+      "insufficient_data": true
+     }
+    }
+   }
+  }
+ },
+ "note": "judged-positive = DE c|x one-vs-rest rule fired on the token window; for seg!=c the share is a false-friend/false-alarm analogue, not a recall"
+}

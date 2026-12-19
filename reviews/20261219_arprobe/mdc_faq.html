@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preload" as="style" href="https://community.mozilladatacollective.com/assets/built/screen.css?v=TVtc8VdJPv5ZrllG">
+    <link rel="preload" as="script" href="https://community.mozilladatacollective.com/assets/built/source.js?v=33sa4-qy5thAFPQH">
+    
+    <link rel="preload" as="font" type="font/woff2" href="https://community.mozilladatacollective.com/assets/fonts/inter-roman.woff2?v=yUB2RZPQ_l1Za-Mn" crossorigin="anonymous">
+<style>
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-cyrillic-ext.woff2?v=_MypGP6kAInaytxw) format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-cyrillic.woff2?v=rr8qtKTOaBDXPBrH) format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-greek-ext.woff2?v=ouLHg8pvnCBIboHn) format("woff2");
+        unicode-range: U+1F00-1FFF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-greek.woff2?v=Rt1M3KWMJq6HzGkn) format("woff2");
+        unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-vietnamese.woff2?v=jbAP9Gxnsizai-2G) format("woff2");
+        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman-latin-ext.woff2?v=oo6208y1NK4MlMqZ) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-roman.woff2?v=yUB2RZPQ_l1Za-Mn) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-cyrillic-ext.woff2?v=D5IgOjWLRmJpIiXf) format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-cyrillic.woff2?v=1ZfaGXn6ARdpNAHf) format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-greek-ext.woff2?v=JiW-NaIRnSZh5fhU) format("woff2");
+        unicode-range: U+1F00-1FFF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-greek.woff2?v=nx7U-5wjzi7dQU5X) format("woff2");
+        unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-vietnamese.woff2?v=Q8jOtMvDhTB3Zz2Q) format("woff2");
+        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic-latin-ext.woff2?v=4_lKbEshd2Q1E79e) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    @font-face {
+        font-family: "Inter";
+        font-style: italic;
+        font-weight: 100 900;
+        font-display: optional;
+        src: url(https://community.mozilladatacollective.com/assets/fonts/inter-italic.woff2?v=fd2WWKV9fFgRtPaq) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+</style>
+
+    <link rel="stylesheet" type="text/css" href="https://community.mozilladatacollective.com/assets/built/screen.css?v=TVtc8VdJPv5ZrllG">
+
+    <style>
+        :root {
+            --background-color: #ffffff
+        }
+
+        @media (scripting: none) {
+            :root {
+                --background-color: #fff;
+            }
+        }
+    </style>
+
+    <script>
+        /* The script for calculating the color contrast has been taken from
+        https://gomakethings.com/dynamically-changing-the-text-color-based-on-background-color-contrast-with-vanilla-js/ */
+        var accentColor = getComputedStyle(document.documentElement).getPropertyValue('--background-color');
+        accentColor = accentColor.trim().slice(1);
+
+        if (accentColor.length === 3) {
+            accentColor = accentColor[0] + accentColor[0] + accentColor[1] + accentColor[1] + accentColor[2] + accentColor[2];
+        }
+
+        var r = parseInt(accentColor.substr(0, 2), 16);
+        var g = parseInt(accentColor.substr(2, 2), 16);
+        var b = parseInt(accentColor.substr(4, 2), 16);
+        var yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        var textColor = (yiq >= 128) ? 'dark' : 'light';
+
+        document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    <meta name="description" content="Common Voice datasets are exclusively available through Mozilla Data Collective.">
+    <link rel="canonical" href="https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/">
+    <link rel="alternate" type="text/markdown" href="https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face.md">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Mozilla Data Collective">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?">
+    <meta property="og:description" content="Common Voice datasets are exclusively available through Mozilla Data Collective.">
+    <meta property="og:url" content="https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/">
+    <meta property="og:image" content="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/2025/09/Ghost-Cover-2-.png">
+    <meta property="article:published_time" content="2025-08-19T13:34:49.000Z">
+    <meta property="article:modified_time" content="2026-05-13T19:25:30.000Z">
+    <meta property="article:tag" content="FAQ">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?">
+    <meta name="twitter:description" content="Common Voice datasets are exclusively available through Mozilla Data Collective.">
+    <meta name="twitter:url" content="https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/">
+    <meta name="twitter:image" content="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/2025/09/Ghost-Cover-2-.png">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Mozilla Data Collective">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="FAQ">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Mozilla Data Collective",
+        "url": "https://community.mozilladatacollective.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/2025/10/MDC-Logo-Black-Alpha.png"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Mozilla Data Collective",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/2026/02/Screenshot-2026-02-09-at-8.18.58---AM.png",
+            "width": 616,
+            "height": 585
+        },
+        "url": "https://community.mozilladatacollective.com/author/mdc-team/",
+        "sameAs": []
+    },
+    "headline": "FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?",
+    "url": "https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/",
+    "datePublished": "2025-08-19T13:34:49.000Z",
+    "dateModified": "2026-05-13T19:25:30.000Z",
+    "keywords": "FAQ",
+    "description": "Common Voice datasets are exclusively available through Mozilla Data Collective.",
+    "mainEntityOfPage": "https://community.mozilladatacollective.com/faq-can-i-get-the-common-voice-or-other-mdc-datasets-from-other-platforms-like-github-or-hugging-face/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.84">
+    <link rel="alternate" type="application/rss+xml" title="Mozilla Data Collective" href="https://community.mozilladatacollective.com/rss/">
+    
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="053b17bb396e94ca77428df4f1" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://mozilla-data-collective.ghost.io/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://community.mozilladatacollective.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=cxfuODurji2bBYMs">
+    <script defer src="/public/ghost-stats.min.js?v=GjA0fyDfVPF71jEZ" data-stringify-payload="false" data-datasource="analytics_events" data-storage="localStorage" data-host="https://community.mozilladatacollective.com/.ghost/analytics/api/v1/page_hit"  tb_site_uuid="ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd" tb_post_uuid="5b8e9f99-1b0b-47c3-9c17-76f0ed9e3761" tb_post_type="post" tb_member_uuid="undefined" tb_member_status="undefined" tb_gift_link=""></script><style>:root {--ghost-accent-color:#f5ab41;}</style>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W982TNS207"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W982TNS207 ');
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const title = document.querySelector("h1");
+  if (!title) return;
+
+  if (title.textContent.trim() === "Guides") {
+    document.querySelectorAll("figure.gh-card-image, figure.gh-card-img").forEach(function (el) {
+      el.style.display = "none";
+    });
+  }
+
+  // FAQ index page schema
+  if (title.textContent.trim() === "FAQ") {
+    const faqItems = [];
+
+    document.querySelectorAll(".gh-card").forEach(function (card) {
+      const questionEl = card.querySelector("h3.gh-card-title, .gh-card-title");
+      const answerEl = card.querySelector("p.gh-card-excerpt, .gh-card-excerpt");
+
+      if (!questionEl || !answerEl) return;
+
+      const question = questionEl.textContent.trim();
+      const answer = answerEl.textContent.trim();
+
+      if (!question || !answer) return;
+
+      faqItems.push({
+        "@type": "Question",
+        "name": question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": answer
+        }
+      });
+    });
+
+    if (faqItems.length) {
+      const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": faqItems
+      };
+
+      const schemaScript = document.createElement("script");
+      schemaScript.type = "application/ld+json";
+      schemaScript.textContent = JSON.stringify(faqSchema);
+      document.head.appendChild(schemaScript);
+    }
+  }
+
+  // Individual FAQ post schema
+  const isFaqPost =
+    document.body.classList.contains("post-template") &&
+    document.body.classList.contains("tag-faq");
+
+  if (isFaqPost) {
+    const titleEl = document.querySelector("h1");
+    const contentEl =
+      document.querySelector(".gh-content") ||
+      document.querySelector(".post-content") ||
+      document.querySelector("article");
+
+    if (!titleEl || !contentEl) return;
+
+    const question = titleEl.textContent.trim();
+
+    const answer = Array.from(contentEl.querySelectorAll("p"))
+      .map(function (p) {
+        return p.textContent.trim();
+      })
+      .filter(Boolean)
+      .slice(0, 3)
+      .join(" ");
+
+    if (!question || !answer) return;
+
+    const questionSchema = {
+      "@context": "https://schema.org",
+      "@type": "Question",
+      "name": question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": answer
+      }
+    };
+
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.textContent = JSON.stringify(questionSchema);
+    document.head.appendChild(schemaScript);
+  }
+});
+</script>
+<meta name="fediverse:creator" content="@mozilladatacollective@fosstodon.org">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&family=Mozilla+Text:wght@200..700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gh-font-body: Mozilla Text;
+    --gh-font-heading: Mozilla Headline;
+    --ghost-accent-color: #006128;
+    
+    @body {
+      font-family: var(--gh-font-body);
+    }
+
+    .gh-card-image img {
+      object-fit: contain;
+    }
+
+    .gh-navigation {
+      font-size: 16px;
+    }
+
+    .gh-header.is-classic.has-image::before {
+        opacity: 0
+    }
+    
+    .gh-header.is-classic.has-image .gh-header-image {
+      object-fit: contain;
+    }
+
+    .gh-header-inner {
+      visibility: hidden;
+    }
+    .gh-navigation-logo img {
+      max-height: 100px;
+    }
+    .gh-card-excerpt {
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+    
+body.home-template article.gh-card.post.no-image:not(:has(.gh-card-image)) {
+  display: none;
+}
+  }
+
+</style>
+
+</head>
+<body class="post-template tag-faq has-sans-title has-sans-body">
+
+<div class="gh-viewport">
+    
+    <header id="gh-navigation" class="gh-navigation is-left-logo gh-outer">
+    <div class="gh-navigation-inner gh-inner">
+
+        <div class="gh-navigation-brand">
+            <a class="gh-navigation-logo is-title" href="https://community.mozilladatacollective.com">
+                    <img src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/2025/10/MDC-Logo-Black-Alpha.png" alt="Mozilla Data Collective">
+            </a>
+            <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>            <button class="gh-burger gh-icon-button" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path></svg>                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>            </button>
+        </div>
+
+        <nav class="gh-navigation-menu">
+            <ul class="nav">
+    <li class="nav-all"><a href="https://community.mozilladatacollective.com/">All</a></li>
+    <li class="nav-faq"><a href="https://community.mozilladatacollective.com/tag/faq/">FAQ</a></li>
+    <li class="nav-guides"><a href="https://community.mozilladatacollective.com/tag/guides/">Guides</a></li>
+    <li class="nav-newsroom"><a href="https://community.mozilladatacollective.com/tag/news/">Newsroom</a></li>
+    <li class="nav-talks"><a href="https://community.mozilladatacollective.com/dev-talks/">Talks</a></li>
+    <li class="nav-about"><a href="https://community.mozilladatacollective.com/about/">About</a></li>
+    <li class="nav-stories"><a href="https://community.mozilladatacollective.com/tag/Community%20Authors/">Stories</a></li>
+    <li class="nav-careers"><a href="https://community.mozilladatacollective.com/careers-at-mozilla-data-collective/">Careers</a></li>
+</ul>
+
+        </nav>
+
+        <div class="gh-navigation-actions">
+                    <button class="gh-search gh-icon-button" aria-label="Search this site" data-ghost-search>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>        </div>
+
+    </div>
+</header>
+
+    
+
+<main class="gh-main">
+
+    <article class="gh-article post tag-faq no-image">
+
+        <header class="gh-article-header gh-canvas">
+
+                <a class="gh-article-tag" href="https://community.mozilladatacollective.com/tag/faq/">FAQ</a>
+            <h1 class="gh-article-title is-title">FAQ: Can I get the Common Voice or other MDC datasets from other platforms like GitHub or Hugging Face?</h1>
+                <p class="gh-article-excerpt is-body">Common Voice datasets are exclusively available through Mozilla Data Collective.</p>
+
+                <div class="gh-meta-share">
+                    <div class="gh-article-meta">
+                        <div class="gh-article-author-image instapaper_ignore">
+                                    <a href="/author/mdc-team/">
+                                        <img class="author-profile-image" src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w160/format/webp/2026/02/Screenshot-2026-02-09-at-8.18.58---AM.png" alt="Mozilla Data Collective">
+                                    </a>
+                        </div>
+                        <div class="gh-article-meta-wrapper">
+                            <h4 class="gh-article-author-name"><a href="/author/mdc-team/">Mozilla Data Collective</a></h4>
+                            <div class="gh-article-meta-content">
+                                <time class="gh-article-meta-date" datetime="2025-08-19">19 Aug 2025</time>
+                                    <span class="gh-article-meta-length"><span class="bull">—</span> 1 min read</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#/share" class="gh-button gh-button-share">
+                        Share
+                    </a>
+                </div>
+
+            
+        </header>
+
+        <section class="gh-content gh-canvas is-body">
+            <p>We have no plans to host Mozilla community datasets through third parties at this time, as it makes governance and stewardship extremely challenging. For example, when someone chooses to revoke their consent to be included in a dataset, we need a way to remove them from the dataset and update the data listings. When a given dataset is mirrored and hosted in multiple places, it becomes difficult to respect these requests and ensure that available versions of the dataset exclude those individuals. Mozilla community datasets, including Mozilla Common Voice datasets are exclusively available through MDC for this reason. Our new terms reflect this. Some of our contributors’ open datasets are available in other places. </p><p>We want to make sure that those of you who enjoy Hugging Face’s great model and training features can still use them easily, so we’ve published an <a href="https://datacollective.mozillafoundation.org/api-reference?ref=community.mozilladatacollective.com" rel="noreferrer">API reference page</a> with instructions on how to create access credentials and download datasets programmatically. </p>
+        </section>
+
+    </article>
+
+
+</main>
+
+
+            <section class="gh-container is-grid gh-outer" data-nosnippet>
+                <div class="gh-container-inner gh-inner">
+                    <h2 class="gh-container-title">Read more</h2>
+                    <div class="gh-feed">
+                            <article class="gh-card post featured no-image">
+    <div class="gh-card-link">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w160/format/webp/2026/12/Common-Voice-v28.png 160w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w320/format/webp/2026/12/Common-Voice-v28.png 320w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/format/webp/2026/12/Common-Voice-v28.png 600w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w960/format/webp/2026/12/Common-Voice-v28.png 960w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/format/webp/2026/12/Common-Voice-v28.png 1200w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w2000/format/webp/2026/12/Common-Voice-v28.png 2000w"
+                    sizes="auto, (max-width: 1199px) 100vw, 980px"
+                    src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/2026/12/Common-Voice-v28.png"
+                    alt="Common Voice Scripted Speech v28 and Spontaneous Speech v6 are here"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title"><a class="gh-card-title-link" href="/common-voice-v28/">Common Voice Scripted Speech v28 and Spontaneous Speech v6 are here</a></h3>
+                <p class="gh-card-excerpt is-body">Common Voice v28 and Spontaneous Speech v6 are now available, representing 296 languages, 32 million voice clips and over 42,000 hours of read speech. </p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-12-15">15 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </div>
+</article>
+                            <article class="gh-card post featured no-image">
+    <div class="gh-card-link">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w160/format/webp/2026/12/Curate-Control-1-1.png 160w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w320/format/webp/2026/12/Curate-Control-1-1.png 320w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/format/webp/2026/12/Curate-Control-1-1.png 600w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w960/format/webp/2026/12/Curate-Control-1-1.png 960w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/format/webp/2026/12/Curate-Control-1-1.png 1200w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w2000/format/webp/2026/12/Curate-Control-1-1.png 2000w"
+                    sizes="auto, (max-width: 1199px) 100vw, 980px"
+                    src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/2026/12/Curate-Control-1-1.png"
+                    alt="Mozilla Data Collective Pro is here!"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title"><a class="gh-card-title-link" href="/mozilla-data-collective-pro-is-here/">Mozilla Data Collective Pro is here!</a></h3>
+                <p class="gh-card-excerpt is-body">Get 20 AI dataset downloads a day with Mozilla Data Collective Pro, for US$70/month. Pro funds the platform, so there&#x27;s always a free tier.
+
+Whether you&#x27;re training a model, testing an idea or building a product, we want MDC to keep up with you. </p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-12-07">07 Dec 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </div>
+</article>
+                            <article class="gh-card post no-image">
+    <div class="gh-card-link">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w160/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 160w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w320/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 320w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 600w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w960/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 960w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 1200w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w2000/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg 2000w"
+                    sizes="auto, (max-width: 1199px) 100vw, 980px"
+                    src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/2026/11/mdc-social-linkedin-dataset-release-template-v01--1-.jpg"
+                    alt="From Scam Detection to Language Learning: How Builders Are Using Mozilla Data Collective Datasets"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title"><a class="gh-card-title-link" href="/from-scam-detection-to-language-learning-how-builders-are-using-mozilla-data-collective-datasets/">From Scam Detection to Language Learning: How Builders Are Using Mozilla Data Collective Datasets</a></h3>
+                    <p class="gh-card-excerpt is-body">What happens after someone downloads a dataset from Mozilla Data Collective?
+
+For some AI builders, that data becomes part of a product already reaching users. For others, it plays an equally important role much earlier in development, helping them test an idea, improve a model or identify problems before a</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-11-11">11 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </div>
+</article>
+                            <article class="gh-card post no-image">
+    <div class="gh-card-link">
+            <figure class="gh-card-image">
+                <img
+                    srcset="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w160/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 160w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w320/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 320w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 600w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w960/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 960w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w1200/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 1200w,
+                            https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w2000/format/webp/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg 2000w"
+                    sizes="auto, (max-width: 1199px) 100vw, 980px"
+                    src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/size/w600/2026/11/mdc-social-linkedin-dataset-release-template-v01.jpg"
+                    alt="What Does a More Representative AI Dataset Actually Look Like?  Inside Sony’s FHIBE"
+                    loading="lazy"
+                >
+            </figure>
+        <div class="gh-card-wrapper">
+            <h3 class="gh-card-title is-title"><a class="gh-card-title-link" href="/what-does-a-more-representative-ai-dataset-actually-look-like-inside-sonys-fhibe/">What Does a More Representative AI Dataset Actually Look Like?  Inside Sony’s FHIBE</a></h3>
+                    <p class="gh-card-excerpt is-body">Building AI that works for more people starts with the datasets behind it. But representation isn’t simply a matter of collecting more. It means thinking intentionally about who is represented, how those contributions are collected and whether builders have what they need to understand how their technology performs across</p>
+            <footer class="gh-card-meta">
+<!--
+             -->                    <time class="gh-card-date" datetime="2026-11-05">05 Nov 2026</time>
+                <!--
+         --></footer>
+        </div>
+    </div>
+</article>
+                    </div>
+                </div>
+            </section>
+
+    
+    <footer class="gh-footer gh-outer">
+    <div class="gh-footer-inner gh-inner">
+
+
+        <div class="gh-social-links">
+        </div>
+
+        <div class="gh-footer-bar">
+            <span class="gh-footer-logo is-title">
+                    <img src="https://storage.ghost.io/c/ff/ca/ffcaf12e-8ea8-4d92-a7c4-6446e2c332cd/content/images/2025/10/MDC-Logo-Black-Alpha.png" alt="Mozilla Data Collective">
+            </span>
+            <nav class="gh-footer-menu">
+                
+            </nav>
+            <div class="gh-footer-copyright">
+                Powered by <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+    
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://community.mozilladatacollective.com/assets/built/source.js?v=33sa4-qy5thAFPQH"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // First do this weird workaround for image loading so the home page images look clean
+  document.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src');
+    
+    // Match only images in Ghost's /content/images path
+    if (src && src.includes('/content/images/size/')) {
+      // Extract the base image path from Ghost's resized image
+      const originalUrl = src.replace(/\/size\/[^/]+\/(\d{4}\/\d{2}\/[^/]+\.(png|jpg|jpeg|webp))/, '/$1');
+
+      // Apply the original URL
+      img.src = originalUrl;
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.type = 'image/png';
+    }
+  });
+
+  // Replace the header link with one that goes to the main website, not the home page of the blog site
+  const logo = document.getElementsByClassName('is-title')[0]; 
+  if (logo) {
+      logo.href = 'https://mozilladatacollective.com';
+      logo.target = '_blank';
+      logo.firstElementChild.width = 100;
+      logo.firstElementChild.height = 100;      
+  }
+
+  // Replace the 'Powered by Ghost' footer with a link to Mozilla Foundation 
+ const footer = document.querySelector('.gh-footer-copyright');
+
+if (footer) {
+  footer.style.textWrap = 'wrap';
+  footer.innerHTML = `
+    Mozilla Data Collective is a mission-locked British company, incubated by
+    <a href="https://mozillafoundation.org/" target="_blank" rel="noopener">
+      Mozilla Foundation
+    </a>,
+    and backed by the not-for-profit
+    <a href="https://mozilla.org/" target="_blank" rel="noopener">
+      Mozilla.org
+    </a>
+    <br>
+    <a
+      href="https://www.mozilla.org/about/governance/policies/participation/"
+      target="_blank"
+      rel="noopener"
+    >
+      Participation Guidelines
+    </a>
+  `;
+}
+  // Inject the panel explaining MDC into the site below the header image on the home page
+  if (document.querySelector('.home-template')) {
+        document.getElementsByClassName('gh-header gh-outer')[0].insertAdjacentHTML('afterend', `
+            <section class="gh-header gh-outer" id="custom-description-panel">
+            <div class="gh-inner" style="width:62%">
+                <h2 class="gh-container-title">Welcome to Mozilla Data Collective</h2>
+                <p>Mozilla Data Collective wants to rebuild the AI data ecosystem - with communities at the centre. <br><br>
+
+          We look at the status quo, and we think we can do better than that. Communities are being given a false choice between exposing their content to a web being scraped without consent or constraint, losing any say in what makes sense for their own cultural context - or being pressured into signing exclusive licensing deals with a single megacorp, deals that stifle equity of innovation. Or, they can pull out of the open web, and risk being left out of technology altogether. <br><br>
+
+We see another way. <br><br> 
+
+Mozilla Data Collective is a platform in the truest sense. It’s yours to stand on, and make of it what you will. We have dual roots in two Mozilla projects - Common Voice, a CC0 public dataset to help tech speak your language - and the Data Futures Lab - an experimental space for instigating new approaches to data stewardship challenges. Mozilla Data Collective works by allowing you to share your data, retain ownership of it, and control who uses it. 
+</p>
+<br><br>
+<p> <i> Pictured above: Contributors from the Wixárika community, an Indigenous nation in Mexico </i></p> <br>
+<a 
+  href="https://mozilladatacollective.com/auth/signup"
+  target="_blank"
+  style="
+    background-color: #4BD37B;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  "
+>
+  Join Mozilla Data Collective →
+</a> <br><br>
+            </div>
+            
+        `);
+    }
+   });
+
+
+  
+  
+</script>
+
+</body>
+</html>

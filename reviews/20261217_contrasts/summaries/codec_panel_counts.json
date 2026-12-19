@@ -1,0 +1,59 @@
+{
+ "schema": "upb-contrast-counts/1",
+ "stit_module": "/home/gabriele/upb-runtime/stit/8b9631f/src/stit/__init__.py",
+ "pools": [
+  "/home/gabriele/upb-runtime/exp/nc1/CODEC-D1-DE/codec_roundtrip/roundtripped.jsonl"
+ ],
+ "stats": {
+  "rows": 210,
+  "rows_de": 210,
+  "tokens_target": 894
+ },
+ "segment_check_expected_vs_phonetics": {
+  "checked": 2000,
+  "mismatch_words": 0
+ },
+ "tokens_by_pair_seg": {
+  "ç|x :: x": 213,
+  "ç|x :: ç": 681
+ },
+ "tokens_by_pair_seg_half": {
+  "ç|x :: x :: half0": 123,
+  "ç|x :: x :: half1": 90,
+  "ç|x :: ç :: half0": 420,
+  "ç|x :: ç :: half1": 261
+ },
+ "speakers_by_pair_seg_half": {
+  "ç|x :: x :: half0": 15,
+  "ç|x :: x :: half1": 9,
+  "ç|x :: ç :: half0": 15,
+  "ç|x :: ç :: half1": 9
+ },
+ "strata_counts": {
+  "ç|x :: x :: intervocalic_within_word": 26,
+  "ç|x :: x :: postvocalic_utt": 213,
+  "ç|x :: x :: postvocalic_within_word": 213,
+  "ç|x :: x :: word_final": 122,
+  "ç|x :: ç :: intervocalic_within_word": 76,
+  "ç|x :: ç :: postnasal_utt": 7,
+  "ç|x :: ç :: postvocalic_utt": 610,
+  "ç|x :: ç :: postvocalic_within_word": 610,
+  "ç|x :: ç :: word_final": 308,
+  "ç|x :: ç :: word_initial": 1
+ },
+ "prev_word_class_counts": {
+  "ç|x :: x :: vowel_back": 213,
+  "ç|x :: ç :: nasal": 6,
+  "ç|x :: ç :: other_cons": 64,
+  "ç|x :: ç :: start": 1,
+  "ç|x :: ç :: vowel_front": 609,
+  "ç|x :: ç :: vowel_other": 1
+ },
+ "prev_utt_class_counts": {
+  "ç|x :: x :: vowel_back": 213,
+  "ç|x :: ç :: nasal": 7,
+  "ç|x :: ç :: other_cons": 64,
+  "ç|x :: ç :: vowel_front": 609,
+  "ç|x :: ç :: vowel_other": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "upb-cedilla-count/1",
+ "manifest": "/home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl",
+ "rows": 100,
+ "stit_module": "/home/gabriele/upb-runtime/stit/8b9631f/src/stit/__init__.py",
+ "counts_by_seg": {
+  "x": 70,
+  "ç": 226
+ },
+ "by_seg_prev_class": {
+  "x": {
+   "vowel_back": 70
+  },
+  "ç": {
+   "nasal": 2,
+   "other_cons": 23,
+   "vowel_front": 200,
+   "vowel_other": 1
+  }
+ }
+}

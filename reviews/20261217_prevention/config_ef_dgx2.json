@@ -1,0 +1,8 @@
+[
+  {"label": "PTACQ_S11_PV500", "root": "~/upb-runtime/exp/nc1/PTACQ-S11PV500-EMA/gen_pv",
+   "recognition": "~/upb-runtime/exp/nc1/PTACQ-S11PV500-EMA/PTACQ-S11PV500-EMA_preserve/recognition.json",
+   "traces": "~/upb-runtime/exp/nc1/PTACQ-S11PV500-EMA/gen_pv/eos_traces.jsonl"},
+  {"label": "PTACQ_S11_PT500", "root": "~/upb-runtime/exp/nc1/PTACQ-S11E500-EMA/gen_pt500",
+   "recognition": "~/upb-runtime/exp/nc1/PTACQ-S11E500-EMA/PTACQ-S11E500-EMA_preserve/recognition.json",
+   "traces": "~/upb-runtime/exp/nc1/PTACQ-S11E500-EMA/gen_pt500/eos_traces.jsonl"}
+]

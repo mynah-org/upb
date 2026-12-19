@@ -1,0 +1,126 @@
+{
+ "schema": "upb-pt-nasal-diag/1",
+ "cell": "utilde",
+ "threshold": -5.861451547836027,
+ "calibration": "/home/gabriele/upb-runtime/readout-input-r0r5/night2/ptnasal/calib_pt_utilde.json",
+ "groups": {
+  "all": {
+   "report_half1": {
+    "n_pos": 56,
+    "n_neg": 462,
+    "recall": 0.8214285714285714,
+    "twin_fa": 0.27705627705627706,
+    "auc": 0.8379329004329005
+   },
+   "fit_half0": {
+    "n_pos": 60,
+    "n_neg": 434,
+    "recall": 0.8833333333333333,
+    "twin_fa": 0.21658986175115208,
+    "auc": 0.8975806451612903
+   }
+  },
+  "nasal_adjacent_word": {
+   "report_half1": {
+    "n_pos": 56,
+    "n_neg": 142,
+    "recall": 0.8214285714285714,
+    "twin_fa": 0.4154929577464789,
+    "auc": 0.7752766599597586
+   },
+   "fit_half0": {
+    "n_pos": 60,
+    "n_neg": 130,
+    "recall": 0.8833333333333333,
+    "twin_fa": 0.3923076923076923,
+    "auc": 0.8202564102564103
+   }
+  },
+  "not_nasal_adjacent_word": {
+   "report_half1": {
+    "n_pos": 0,
+    "n_neg": 320,
+    "recall": null,
+    "twin_fa": 0.215625,
+    "auc": null
+   },
+   "fit_half0": {
+    "n_pos": 0,
+    "n_neg": 304,
+    "recall": null,
+    "twin_fa": 0.14144736842105263,
+    "auc": null
+   }
+  },
+  "next_is_nasal_cons": {
+   "report_half1": {
+    "n_pos": 56,
+    "n_neg": 100,
+    "recall": 0.8214285714285714,
+    "twin_fa": 0.49,
+    "auc": 0.7510714285714286
+   },
+   "fit_half0": {
+    "n_pos": 60,
+    "n_neg": 83,
+    "recall": 0.8833333333333333,
+    "twin_fa": 0.4457831325301205,
+    "auc": 0.7902610441767068
+   }
+  },
+  "next_is_nasal_vowel": {
+   "report_half1": {
+    "n_pos": 0,
+    "n_neg": 0,
+    "recall": null,
+    "twin_fa": null,
+    "auc": null
+   },
+   "fit_half0": {
+    "n_pos": 0,
+    "n_neg": 2,
+    "recall": null,
+    "twin_fa": 0.0,
+    "auc": null
+   }
+  },
+  "word_final": {
+   "report_half1": {
+    "n_pos": 0,
+    "n_neg": 5,
+    "recall": null,
+    "twin_fa": 0.0,
+    "auc": null
+   },
+   "fit_half0": {
+    "n_pos": 0,
+    "n_neg": 4,
+    "recall": null,
+    "twin_fa": 0.0,
+    "auc": null
+   }
+  },
+  "not_word_final": {
+   "report_half1": {
+    "n_pos": 56,
+    "n_neg": 457,
+    "recall": 0.8214285714285714,
+    "twin_fa": 0.2800875273522976,
+    "auc": 0.8370975304782745
+   },
+   "fit_half0": {
+    "n_pos": 60,
+    "n_neg": 430,
+    "recall": 0.8833333333333333,
+    "twin_fa": 0.2186046511627907,
+    "auc": 0.897015503875969
+   }
+  }
+ },
+ "unread_tokens": 0,
+ "utilde_vocab_forms_on_pos_report_half1": {
+  "n_pos": 56,
+  "nfc_form_wins": 0,
+  "nfd_form_wins": 48
+ }
+}

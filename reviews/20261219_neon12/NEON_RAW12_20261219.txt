@@ -1,0 +1,135 @@
+`END OF INPUT` marker confirmed (present at end of bundle); **5 inline files** verified:
+1. `reviews/20261218_trim25pread/REPORT.md`
+2. `reviews/20261219_trim25ps47/REPORT.md`
+3. `reviews/20261219_trim47read/REPORT.md`
+4. `reviews/20261218_multiseedread/REPORT.md`
+5. `docs/SUPERVISED_TRACK.md` (sections 52–55)
+
+*Read-only independent scientific review (Neon High). No edits, no commands, no GO granted.*
+
+---
+
+## Epistemic Classification (Bundle Audit)
+
+- **MEASURED (verified in the 5 inline files):**
+  - Step-2 `SEQTRIM` across 3 seeds (`s11/s23/s47`): PV valid caps `0/2/0` (all ≤3), DE retention PASS all 3, `ç` recall PASS all 3 (`226/225/225` of 226); **no seed passes full §37 cleanly on both ES forms + PV macro** (`s11` ES `0.0940/0.0974`, `s23` ES `0.0948/0.0966` fail mean-utt; `s47` passes both ES forms `0.0901/0.0928` but **FAILS PV macro** CI-up `+0.0215`, driven by `sw +0.0531` on 12 units).
+  - Step-3 `TRIM25P` (706 eff. rows, 728 pool, `dropped_prompt=22`, trimmed PT donor 194 eff. rows): **2/3 seeds full-package PASS (`s23`, `s47`)**; `s11` fails **only** ES absolute (`0.0955` pooled / `0.0982` mean-utt vs `≤0.095`) while paired ES vs parent is `+0.0007 [-0.0086, +0.0094]`. All 3 seeds pass DE gated vs parent & step-0 (`Q3 loops = 0`), PT §39 (`0.2239/0.2331/0.2236`, caps 0), PV macro vs parent, PV caps pooled (`3/2/2`) and per-seed (`2+1`, `1+1`, `0+2`), and `ç` recall (`225/226/224`).
+  - Step-3 `TRIM25P-S47` fragility: DE cumulative vs `DEACQ-S47` has **0.0003 margin** (`+0.0074`, CI-up `+0.0197` own / `+0.0194` STIT) and its **pooled analog FAILS** (`+0.0095`, CI-up `+0.0226`); PV passes vs a step-2 **FAIL** parent (absolute pooled PV `0.2477` vs `0.2341` s11, paired s47−s11 `+0.0129` excl. 0). No `STEP3TRIM2-S47` full-pool comparator exists.
+  - Step-3 `STEP3TRIM2` full pool (2824 eff.): **0/2 full-package PASS** (`s11` DE FAIL via 1 Q3 loop `de__5283_4428_000564`, caps `0@11+3@29=3`; `s23` PV caps `0@11+4@29=4` FAIL + ES abs FAIL `0.0981/0.1019`, though DE `+0.0007` and PV macro `-0.0013` are clean).
+  - Step-3 `TRIM17P` (481 eff.): **0/2 full-package PASS** (`s11` PV macro FAIL `+0.0239`; `s23` DE FAIL `+0.0302` + ES abs FAIL `0.1009/0.1056`).
+  - Multi-seed PV caps (`STEP3TRIM2` S11/S23, gen seeds `{11, 29, 47}`): S11 `0/3/3` (6/180 = 3.33%), S23 `0/4/4` (8/180 = 4.44%); exact item-level determinism on seed 11 across routes (376/376 identical); plug-in `P(caps>3 | n=60)` = `0.140–0.277` (beta-binomial `0.218–0.346`).
+  - Compression drift signals at `TRIM25P`: positive DE drift vs parent in **3/3 seeds** (`+0.0037, +0.0069, +0.0065`; vs step-0 `+0.0059, +0.0042, +0.0074`), positive `xh` drift in **3/3 seeds** (`+0.0133`, `+0.0443 [CI excl. 0]`, `+0.0188`) with only **18 effective `xh` replay rows**, and higher late `anchor_vel_weighted_ratio` as pool shrinks (`s11: 0.0078→0.0095→0.0116`; `s23: 0.0090→0.0126`).
+- **UNVERIFIED (CONTEXT-only — NOT in the 5 inline files):**
+  - All Arabic claims (expanded floor `n=193` CI-up `≤0.295` on 6.7% vowel-written subset, CV17-ar mirror provenance, dgx2 4% sync estimate, recogniser blindness to ejectives/`ˤ`, Kabyle probe pre-validation, `--unknown-language null` requirement).
+  - Step-2 `440 eff. rows` passing both seeds; `SEQPROP25L0` anchors-off readout (`PV macro FAIL +0.0465`, only listed as queued in §55); `promptaudit` falsification details; EOS-repair independent approval; exact draw-repetition ratios (`1.16× / 4.2× / 6.8×`).
+- **HYPOTHESES / INCONCLUSIVE:**
+  - Whether `TRIM25P` vs full-pool cap differences (`3/2` vs `3/4`) reflect a real pool-size effect or 1–2 item binomial/seed noise (`INCONCLUSIVE` at `n=2` matched seeds).
+  - Mechanistic attribution of rising `anchor_vel_weighted_ratio` + positive DE/`xh` drift to replay memorization / teacher narrowing (`HYPOTHESIS`, consistent with measured ratios and per-language drift, requires separate replay-flow vs donor-flow telemetry to verify).
+  - "Seed 11 is safer" (`HYPOTHESIS` in `multiseedread`; **falsified** as a general "always 0" claim by `TRIM25P-S11` having `2@11` and `TRIM25P-S23` having `1@11`).
+
+---
+
+## Per-Question Verdicts
+
+### Q1 — Step-4 Decision (Diagnostic Arabic vs Harden Step 3 First)
+
+**Verdict: HOLD GPU training ONLY until CPU/provenance preconditions clear; THEN PROCEED to a single-seed DIAGNOSTIC Step-4 Arabic screen (do NOT detour to harden step-3 ES/caps margins first).**
+
+- **Why not harden step-3 ES/caps first:**
+  1. ES is **not** degrading at step 3 (`TRIM25P` paired Δ vs step-2 parent: `+0.0007`, `-0.0044`, `-0.0011`, mean `-0.0016`). The sole `TRIM25P-S11` failure (`0.0955` vs `0.095`) is an entry-level + gate-asymmetry artifact (parent `SEQTRIM-S11` entered at `0.0940` pooled / `0.0974` mean-utt).
+  2. PV caps on `TRIM25P` already pass all 3 seeds (`3/2/2` pooled; `2+1`, `1+1`, `0+2` per-seed), and without a new mechanistic intervention for Type-A silent tails, "hardening caps" is open-ended R&D rather than a targeted fix.
+  3. The highest-value scientific question for UPB (`PLAN.md` §0) is whether cumulative acquisition + replay survives a **typologically distant 4th language** (Arabic: pharyngeals, uvulars, emphatics) without collapsing earlier languages.
+- **Hard CPU/provenance preconditions BEFORE any step-4 GPU training (all cheap/CPU):**
+  1. Capture CV17-ar CC0 text + full `docs/reproducibility.md` dataset & IPA-frontend provenance receipt — **explicitly verifying whether the 6.7% vowel-written (harakat) subset is used identically for BOTH donor and eval** (and speaker count/disjointness), avoiding a diacritized-eval vs undiacritized-donor G2P mismatch.
+  2. Sync CV17-ar to `dgx2` (symmetric deployment, Rule 11) and verify SHA-256 parity.
+  3. **STIT-revalidate the Arabic/Kabyle contrastive identity probes (recall + twin FA)** for Arabic's distinguishing phonetic contrasts (e.g., emphatic/`ˤ` vs plain, pharyngeal `ħ/ʕ`, uvular `q`). Because the PER recogniser is blind to `ˤ`/ejectives, running Arabic without validated contrastive probes would test only non-emphatic PER and repeat the unresolved §39 PT nasal-cell gap.
+  4. Trim BOTH the Arabic donor AND the newly added PT replay rows with the exact deterministic `build_trim_manifests.py` pipeline (two-build byte-identical hashes).
+  5. **CRITICAL MANIFEST FIX:** The prompt wrote `"dees+ar vs 25% prompt-aware incl ar slice"`. At step 4 (`DE→ES→PT→AR`), **AR is the donor** and **PT is the new replay language** — the replay pool MUST be **`PV + DE + ES + PT` (`dees+pt`)**, NEVER `dees+ar` (putting `ar` into replay would distill the parent's untrained zero-shot Arabic errors into the student!).
+  6. Keep the run explicitly labelled **DIAGNOSTIC** (step 3 itself remains diagnostic under the open §39 PT nasal-cell block, and Arabic eval rests on a 6.7% diacritized subset).
+- **Parent choice: `TRIM25P-S23` (NOT `TRIM25P-S47`).**
+  - `TRIM25P-S23` has a clean step-2 parent (`SEQTRIM-S23` PV macro PASS `+0.0083`), solid cumulative headroom on both DE (`+0.0042`, CI-up `+0.0139`, pooled `+0.0087`) and PV vs step-0 (`+0.0018`, CI-up `+0.0157`), both ES forms passing (`0.0889/0.0922`), PV caps `2` (`1@11+1@29`), `ç` `226/226`, and full-pool/17% comparators on the same seed.
+  - `TRIM25P-S47` is unsuitable as primary parent: it inherits a **step-2 PV-macro FAIL parent** (absolute pooled PV already elevated at `0.2477` vs `0.2341` s11), sits at **0.0003 DE cumulative margin** (`+0.0197`, with pooled analog already FAILING at `+0.0226`), and has no full-pool comparator. (Both `DEACQ-S23` and `DEACQ-S47` share the same E500 queue-label provenance caveat; record it, do not ignore it.)
+- **Pool policy for step 4:** **Full trimmed `PV + DE + ES + PT` (~3,018 effective rows)** — see Q2.
+- **Gate form for step 4:** First entry = `ARFS0` zero-shot baseline (`--unknown-language null`) on `TRIM25P-S23`; then step-4 gates using the Q3/Q4 forms: **both** immediate-parent AND frozen-anchor cumulative anti-ratchet legs (`DEACQ-S23` for DE/PV, `SEQTRIM-S23` for ES, `TRIM25P-S23` for PT), AR acquisition (`≤ floor + 0.05` on locked estimator + paired `< ARFS0` + STIT-revalidated contrastive probes), dual-bulk + Q3 loop companion, and joint 3-seed PV caps + per-panel caps logging/guardrails.
+
+---
+
+### Q2 — Pool Policy Lock & Step-5+ Scaling (Teacher Narrowing)
+
+**Verdict: Do NOT lock 25% as a permanent policy for step 4+. Keep full trimmed up to the §53 ceiling `M ≤ 3,000` effective rows (so step 4 runs full trimmed `PV+DE+ES+PT` ≈ 3,018 eff. rows at ~1.0× repetition), and when `k ≥ 5` exceeds `M`, compress proportionally ONLY above a hard per-language floor (≥60–80 effective rows/language).**
+
+- **Why 25% is NOT proven superior to full:**
+  - At step 3, single-variable compression contrasts (`TRIM25P − STEP3TRIM2`) straddle 0 on DE pooled, PT, and PV macro. On bulk retention at `s23`, full pool actually beat 25% in point terms (`DE +0.0007` vs `+0.0069`; `PV -0.0013` vs `+0.0061`). Full pool's two step-3 failures were a single Q3 loop utterance on `s11` (not a bulk failure) and 4 vs 2 PV caps + ES abs on `s23` — within single-seed/binomial noise at `n=2`.
+  - Meanwhile, `TRIM25P` already shows early **teacher-narrowing / support-thinning** signatures: positive DE drift in 3/3 seeds (`+0.0037/+0.0069/+0.0065`), positive `xh` drift in 3/3 seeds (`+0.0133/+0.0443/+0.0188`) at only **18 eff. rows**, and monotonically rising `anchor_vel_weighted_ratio` as pool shrinks (`0.0078→0.0095→0.0116` on s11; `0.0090→0.0126` on s23). Dropping further to 17% (481 eff. rows) broke both seeds (`s11` PV macro, `s23` DE + ES).
+  - At step 4, full trimmed `PV+DE+ES+PT` is only **~3,018 eff. rows** (same GPU-h for fixed 3,000 draws; ~1.0× repetition). Compressing to 25% at step 4 would crush `pt` to ~48 rows and leave `xh` at 18 rows — **confounding any step-4 Arabic failure with replay-support starvation**.
+- **What representation-vs-repetition implies at step 5+:**
+  - Because velocity distillation is load-bearing (per CONTEXT, anchors-off fails PV macro by `+0.0465`), the replay pool defines the **support on which the parent teacher is queried**.
+  - Repeating a small pool 4–7× lets the student fit those fixed speaker/phonetic trajectories while held-out generalization drifts (teacher narrowing). Worse, as step count `k` grows at fixed `donor_share=0.25` and fixed 3,000 replay draws, **draw-share dilution** (`0.75 / L` per language) compounds with support narrowing: even `+0.005/step` drift breaches the `+0.020` cumulative anti-ratchet bound in 3–4 steps.
+  - Therefore, at step 5+, scaling cannot rely on shrinking per-language rows below ~60–80; once total trimmed rows exceed `M ≈ 3,000`, enforce a **per-language floor** (`xh` kept full at 70, acquired languages ≥60–80) and monitor replay-vs-donor flow separately alongside cumulative drift.
+
+---
+
+### Q3 — Gate Forms Going Forward & Generation-Seed Protocol
+
+**Verdict: ADOPT Neon #11 Q3 dual-bulk + catastrophic-loop companion for future preregistrations, BUT DO NOT adopt `each-seed ≤3/60` alone — it silently weakens the historical PV cap rate by 2×. Use a JOINT two-clause 3-seed caps gate (`pooled ≤5/180` AND `each-seed ≤3/60`).**
+
+1. **Dual-bulk + catastrophic-loop companion (ADOPT for all retention panels DE/ES/PT/PV):**
+   - `STEP3TRIM2-S11` proved raw mean-utterance alone is hijacked by a single short-utterance loop (`PER 3.143`), while `TRIM25P-S47` proved raw mean-utterance alone can pass (`+0.0197`) while **pooled** cumulative PER fails (`+0.0226`).
+   - Require BOTH **pooled PER Δ** AND **robust utterance-level Δ** (5%-winsorized or PER-clipped-at-1.0 mean-utt, keeping raw mean-utt logged for continuity) to satisfy `point ≤ +0.015, 95% CI-up ≤ +0.020`, against BOTH immediate parent and frozen acquisition anchor.
+   - Pair with the **Q3 catastrophic-loop companion** (`not hit_max_frames AND (PER > 1.0 OR hyp_len > 2.0 * ref_len)`): `0 = PASS`, `1` on one seed = `PROVISIONAL` (audit/2nd-seed), `≥2` on any 100-item panel = `FAIL`. Log `capped_with_loop_shape` separately so capped loops are never silently absorbed into Type-A tails.
+2. **PV Caps Gate — critical correction to `multiseedread` Form A:**
+   - Historical §37 PV caps was **`≤3 / 120` pooled (2.50%)** over preserve seeds `{11, 29}`.
+   - `multiseedread` Form A (`each-seed ≤3 / 60` over `{11, 29, 47}`) allows up to **`9 / 180` (5.00%)** — **double the historical cap rate** (e.g., `{3, 3, 3}` would pass Form A despite failing historical `{11, 29}` at 6 vs 3!). Form A only appeared strict on `STEP3TRIM2` because seed 11 happened to be `0/60`, which does **not** hold on `TRIM25P` (`2@11`, `1@11`).
+   - **Preregistered future caps gate (3 canonical seeds `{11, 29, 47}`, `n=180` valid items):**
+     - **Clause 1 (rate control, non-weakening):** `pooled valid caps ≤ 5 / 180` (`2.78%`, closest integer to historical `2.50%`), **AND**
+     - **Clause 2 (worst-seed guard):** `each-seed valid caps ≤ 3 / 60` (blocks `0+0+4` hiding behind zeros).
+     - *(On 2-seed `{11, 29}` diagnostic screens, `pooled ≤ 3/120` automatically implies `each-seed ≤ 3/60`.)*
+3. **Generation-seed protocol & per-regime caps:**
+   - **Seeds entering the gate:** Lock 3 fixed seeds `{11, 29, 47}` for all step-4+ retention/promotion screens (never 1 seed, never seed 11 alone); for any future **promotion** gate, add one **fresh untouched preregistered seed** (e.g., `73`) outside the `{11, 29, 47}` audit set.
+   - **Per-regime caps:** Currently DE caps sit at `3–6/100` (`TRIM25P`: 3/6/5) with **no gate**, while PV is gated at 2.5%. Add a preregistered diagnostic guardrail on acquired-language panels (`DE/ES/PT/AR`: `caps ≤ 5/100` AND `Δcaps ≤ +2` vs parent) so EOS-margin failures cannot migrate from PV into acquired languages unflagged.
+
+---
+
+### Q4 — ES Absolute Fragility (`≤0.095` vs Paired-vs-Step-2-Anchor)
+
+**Verdict: YES — for FUTURE preregistrations (step 3+/4+) ONLY, replace `ES absolute ≤ 0.095` as a retention promotion leg with paired dual-bulk retention against BOTH immediate parent AND the frozen step-2 ES acquisition anchor (`SEQTRIM`), plus a looser absolute sanity guardrail (e.g., `pooled ≤ 0.105`) and logged absolute pooled/mean-utt PER. Do NOT alter past verdicts retroactively.**
+
+- **Why:** `ES ≤ 0.095` was the **step-2 acquisition gate** (necessary because `DEACQ` had no ES baseline). Carrying it unchanged into step 3 creates a broken gate: `SEQTRIM-S11/S23` entered step 3 at pooled `0.0940/0.0948` (0.0002–0.0010 margin) and mean-utt `0.0974/0.0966` (already failing!), whereas `n=100` panel noise is `±0.008`. Thus `TRIM25P-S11` failed on `0.0955` despite **zero retention loss** (`paired Δ = +0.0007`). Meanwhile DE and PV are gated by paired Δ, not razor-edge absolute cutoffs.
+- **Unified language-lifecycle rule (future preregistrations):**
+  - **Acquisition step `k` (language `L` is donor):** absolute acquisition floor (`≤ floor_L + margin`, estimator explicitly locked) + paired improvement vs `L-FS0` (CI `< 0`) + STIT-revalidated contrastive identity probe(s).
+  - **Retention steps `> k`:** paired dual-bulk Δ (`point ≤ +0.015`, `CI-up ≤ +0.020`) vs **immediate parent** AND vs **frozen step-`k` acquisition anchor** + Q3 loop companion + caps bound, with absolute PER logged against a non-fragile floor sanity ceiling.
+- **Non-retroactivity:** `TRIM25P-S11` remains **FAIL** under its preregistered §37/§49-analog form.
+
+---
+
+### Q5 — Evidence-Chain Flaws Changing Q1–Q4
+
+1. **CONTEXT factual overstatement (`"seed11 always 0"`):** Contradicted directly by `trim25pread` (`TRIM25P-S11` has `2/60` at seed 11; `TRIM25P-S23`, `TRIM17P-S11/S23`, `SEQTRIM-S23`, `DEACQ-S11` all have `1/60` at seed 11). **Changes Q3:** precludes treating seed 11 as structurally safe or equating `seed29 ≤ 3` with historical `pooled ≤ 3`.
+2. **2× rate weakening hidden in `multiseedread` Form A (`≤3/60` per seed = up to `9/180 = 5.0%` vs historical `≤3/120 = 2.5%`):** **Changes Q3:** requires the joint `pooled ≤ 5/180 AND each-seed ≤ 3/60` rule.
+3. **Step-4 replay manifest typo in Q1 (`"dees+ar"` instead of `"dees+pt"`):** **Changes Q1:** putting donor `ar` into replay would distill untrained zero-shot Arabic errors; replay must be `PV+DE+ES+PT`.
+4. **Zero Arabic receipts in bundle + unaddressed Arabic validity gaps:** Arabic floor (`n=193`, CI-up `≤0.295` vs `0.30` — only `0.005` margin!), 6.7% diacritized subset donor-vs-eval G2P/speaker symmetry, recogniser blindness to `ˤ`/ejectives, and `ARFS0` baseline status are all **unverified** here. **Changes Q1:** enforces hard CPU preconditions (especially donor/eval diacritization provenance and STIT-revalidated contrastive probes) before queueing GPU.
+5. **Inherited provenance & evaluation gaps:**
+   - `DEACQ-S23` and `DEACQ-S47` carry unresolved E500 queue-label anomalies (`INCONCLUSIVE/BLOCKED` despite complete recognition files on disk), inherited by every cumulative DE/PV anchor leg on `s23/s47`.
+   - `TRIM25P-S47` inherits a step-2 PV-macro FAIL parent (`SEQTRIM-S47`) and has no full-pool comparator (`STEP3TRIM2-S47` does not exist).
+   - Step 3 remains **DIAGNOSTIC** due to the unresolved §39 PT nasal-cell block; PT real-speech floor (`0.223–0.229`) receipt was not re-verified; no EXP-scale `x` FA cell was run on step-3 `TRIM25P` DE500 wavs; no listening was performed; all four new readout scripts/reports are `PROVISIONAL` (no second-model code review).
+   - Ungated DE caps (`3–6/100`) and consistent 3/3-seed `xh` (`18` rows) + DE positive drift on `TRIM25P` argue against locking 25% globally (**changes Q2**).
+
+---
+
+## ONE Recommended Next Screen
+
+**No GPU training screen until CPU preconditions 1–5 below are completed and hash-recorded:**
+1. Capture CV17-ar CC0 text + `docs/reproducibility.md` dataset & IPA-frontend provenance receipt (verifying donor/eval diacritization symmetry, MIT/route hashes, speaker disjointness).
+2. Sync CV17-ar to `dgx2` (Rule 11 symmetric deployment, SHA-256 verified).
+3. STIT-revalidate the Arabic/Kabyle contrastive identity probes (recall + twin FA for emphatic/pharyngeal/uvular contrasts) so Arabic's phonetic capacity is actually measured.
+4. Build and two-build-verify **trimmed** manifests for the Arabic donor and the step-4 replay pool **`PV + DE + ES + PT` (full trimmed, ~3,018 eff. rows)**.
+5. Commit the step-4 preregistration in `docs/SUPERVISED_TRACK.md` locking the Q3/Q4 gate forms (dual-bulk + Q3 loops + `pooled ≤5/180 & each-seed ≤3/60` on PV `{11,29,47}` + paired-vs-step2-anchor ES + cumulative anchors + diagnostic acquired-panel caps).
+
+**Once preconditions 1–5 clear — the ONE recommended GPU screen:**
+- **Single-seed DIAGNOSTIC Step-4 Arabic screen from `TRIM25P-S23` (`DE→ES→PT→AR`, seed 23, λ_vel=1.0, share=0.25, 500 steps, full trimmed `PV+DE+ES+PT` replay ≈ 3,018 eff. rows, trimmed AR donor)**, preceded in the same chain by **`ARFS0` zero-shot inference (`--unknown-language null`) on `TRIM25P-S23`**, evaluated on DE500 (incl. `ç` recall), ES500, PT500, AR-eval (PER + STIT-revalidated contrastive probes), and PV500 across seeds `{11, 29, 47}`.
+
+---
+
+## Overall Verdict
+
+**CONDITIONAL PROCEED TO DIAGNOSTIC STEP 4 (HOLD GPU UNTIL CPU PRECONDITIONS CLEAR).** Do not spend GPU-hours trying to polish a 0.0005 ES-absolute artifact at step 3, and do not lock 25% compression globally; run one clean, unconfounded, full-trimmed (`~3,018` rows) diagnostic step-4 Arabic screen from `TRIM25P-S23` under the hardened Q3/Q4 preregistration once Arabic provenance, `dgx2` sync, trimmed `dees+pt` replay, and STIT-revalidated contrastive probes are in place. *(Independent scientific input only — not an implementation check, release gate, or GO.)*

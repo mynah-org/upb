@@ -1,0 +1,60 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "pt_utilde",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "ũ",
+  "ũ"
+ ],
+ "negative_symbols": [
+  "u"
+ ],
+ "positive_tokens": [
+  "ũ"
+ ],
+ "negative_tokens": [
+  "u"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 60,
+   "neg": 434
+  },
+  "report": {
+   "pos": 56,
+   "neg": 462
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -5.861451547836027,
+ "auc": 0.8379,
+ "positive_judged_positive": 0.8214,
+ "negative_judged_negative": 0.7229,
+ "balanced_accuracy": 0.7722,
+ "per_token_report_half": {
+  "u": {
+   "n": 462,
+   "judged_positive": 0.2771
+  },
+  "ũ": {
+   "n": 56,
+   "judged_positive": 0.8214
+  }
+ },
+ "pairs": {
+  "ũ|u": {
+   "auc": 0.8379,
+   "balanced_accuracy": 0.7722,
+   "n": [
+    56,
+    462
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.838, balanced accuracy 0.772",
+  "ũ|u: AUC 0.838, balanced accuracy 0.772"
+ ]
+}

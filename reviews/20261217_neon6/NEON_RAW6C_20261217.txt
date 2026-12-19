@@ -1,0 +1,90 @@
+END OF INPUT confirmed; file count: 2 inlined (`reviews/20261217_eosrepair_tool/REPORT.md` §8, `docs/RESEARCH_TOOLS.md` §30). Per `AGENTS.md` rule 7 (read-only source verification), I also inspected the actual code and tests: [eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py), [eos_replay.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/r9/next/eos_replay.py), and [test_eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/tests/test_eos_repair.py).
+
+## Per-Item Verdicts (B1–B7)
+
+* **B1 (`n==0` / uncovered regime precedence): PARTIAL**
+  * **Verified fixed:** Coverage floors run before hard gates in `evaluate_validate` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1131-L1138)); `n=0` and `n=3` regimes read `INCONCLUSIVE`/`SKIPPED_ALLOW_UNJUDGED` instead of `FAIL`.
+  * **Verified defects remaining:**
+    1. **Unsafe candidate export via `--allow-inconclusive-candidate`:** Moving hard failures on uncovered (`n < 30`) regimes out of `hard_fail_reasons` into `recorded_hard_reasons_uncovered` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1167-L1168)) breaks `run_export` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2482-L2488)), which checks **only** `hard_fail_reasons`. A head with proven catastrophic harm at `n=28` (e.g., 14/28 premature, `CP-lower=0.33`, `McNemar harm p=6e-5`, `never=50%`, or `screen_denominator_parity` failure) gets `status="INCONCLUSIVE"`, `hard_fail_reasons=[]`, and is **eligible for `--allow-inconclusive-candidate`** export as `CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`.
+    2. **`any_path_improvement` leak under `--allow-unjudged-regime`:** `any_path_improvement = True` and `any_pathological = True` are set at [eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1047) and [L1121-L1122](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1121-L1122) *before* checking `coverage_ok`. With `--allow-unjudged-regime`, a skipped uncovered pathological regime (`n=10`) can satisfy `any_path_improvement`, letting a run with only healthy covered regimes (`n>=60`) return **`PASS`**.
+
+* **B2 (dedup keys `(language, filename)` + cluster aggregation): PARTIAL**
+  * **Verified fixed:** `(language, filename)` keying, `filename=None` singleton preservation, and order-independent `aggregate_clusters` (worst-seed safety, mean good) are wired into gates and coverage.
+  * **Verified defects remaining:**
+    1. **`filename=None` key misalignment in bias-only join:** `aggregate_clusters` keys `filename=None` by list position `f"__none_{idx}"` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L833)), and `evaluate_validate` joins `pooled_clusters` with `b_clusters` by `c["key"]` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1214-L1216)). Whenever any regime is `FAIL` or `SKIPPED_ALLOW_UNJUDGED` (`pooled_raw` is a subset of `pooled_bias_items`), `idx` shifts and pairs **unrelated items** across refit and bias. (Key `filename=None` by `it["id"]`.)
+    2. **Order-dependent pooled bias selection:** `run_validate` uses first-wins `dedupe_by_filename` before `choose_shift` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2154-L2158)), so CLI regime order can change the chosen bias shift when repeat seeds differ.
+
+* **B3 (coverage false scope + held-out guardrail): PARTIAL**
+  * **Verified fixed:** `guard_ok` is now AND (`CP-lower<=0.02 AND (point<=0.05 OR count<=1)`), `delta_ok` added, `fit_labelled_by_language` wired, `HELD_OUT_GUARDRAIL_FAILED` and `judged>=30` for `held_out_languages_checked` implemented, plus in/out-of-checkpoint subtypes.
+  * **Verified defects remaining:**
+    1. **`--closed-language-scope` unvalidated:** `run_export` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2538-L2542)) never checks that declared languages are in `covered_languages` or disjoint from `held_out_guardrail_failed_languages`; passing `--closed-language-scope <failed_lang>` succeeds.
+    2. **Standalone `validate` vs `pipeline` split-brain:** Omitting optional `--fit-labelled-language` in standalone `validate` silently disables `held_out_failures` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2339)), returning `PASS` on a held-out regression that `pipeline` hard-FAILs.
+    3. **Stale §30 documentation:** FILE 2 Limits still documents `judged >= 20`, fixed `Δgood >= -0.02`, and omits the `>= 15` fail-closed guardrail.
+
+* **B4 (export bindings): PARTIAL**
+  * **Verified fixed:** Non-null checks on fit/validate checkpoint sha, weights, cfg, threshold, countdown, `fit.status == COMPLETE`, head shas, and diagnose checkpoint/weights.
+  * **Verified defects remaining:**
+    1. `--allow-inconclusive-candidate` ignores `recorded_hard_reasons_uncovered` (see B1).
+    2. If `fit_receipt.valid_for.cfg` is `None`, passing `--cfg` bypasses the fit-cfg match ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2508-L2513)).
+    3. `diagnose_receipt` binding checks `checkpoint_sha256` and `weights`, not `cfg`/`threshold`/`countdown` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2527-L2532)); `lang_mode`/`unknown_language` agreement between fit and validate is unchecked.
+
+* **B5 (typo'd regime names + pipeline pathology kinds): PARTIAL**
+  * **Verified fixed:** Unknown regime names exit 2 on CLI and raise `ValueError` in API; pipeline derives caps vs premature maps from diagnose.
+  * **Verified defects remaining:**
+    1. **Weak `premature`-pathological pass rule:** `premature_reduced_vs_served` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1101-L1105)) checks only `refit_prem < served_prem and net_new_prem < 0` with **no McNemar significance test and no minimum reduction**, so a 1-item noisy improvement (`3 -> 2`, `p = 0.50`) satisfies `any_path_improvement = True` and yields `PASS` (unlike `caps`, which requires `Δgood >= +0.10` and `p < 0.05`).
+    2. **`healthy=True` / `pathology_kind="caps"` contradiction:** In `evaluate_diagnose` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L927-L947)), `caps_eq > 0.10` sets `pathology_kind = "caps"` even when `never_rate <= 0.01` (`healthy = True`), which `pipeline` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2814-L2817)) then forwards to `validate` as caps-pathological.
+
+* **B6 (bias-only safety + deduped pooled fit + precedence): PARTIAL**
+  * **Verified fixed:** Per-regime + pooled safety filtering, extended shift grid to `+4.0` (sign verified in [eos_replay.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/r9/next/eos_replay.py#L44)), deduped pooled fit with `min_judged=60`, and code precedence `FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1268-L1276)).
+  * **Verified defects remaining:**
+    1. **Silent bias-only bypass when raw `labelled_share` is in `[0.35, 0.50)`:** Q2.3 quarantines low-share languages (`hi/xh/yo`) and lowers the raw floor to `0.35` so `validate` can `PASS`, **but** `run_validate` calls `eos_replay.screen(..., min_judged=60)` ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L2156-L2158)) without overriding `choose_shift`'s default `max_unjudged_share=0.50` ([eos_replay.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/r9/next/eos_replay.py#L158-L186)) on unquarantined raw fit items. Any run with raw fit `labelled_share` in `[0.35, 0.50)` (even at `n_fit_judged >= 60`) silently gets `pooled_shift = None`, skipping the bias-only comparison and allowing `PASS`.
+    2. **Direct API guard gap:** `by_regime` skips `reg is None` silently ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1233)); fine via `run_validate` (which attaches `_regime`), silent skip on bare `evaluate_validate` calls.
+    3. **Self-contradicting §30 docs:** FILE 2 writes `FAIL > USE_BIAS_ONLY > INCONCLUSIVE > PASS` right above the Gates table and `FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS` inside it.
+
+* **B7 (diagnose floor + pathology kinds): PARTIAL**
+  * **Verified fixed:** `judged >= 20` and `labelled_share >= 0.35` prevent thin evidence from reading `EOS_HEALTHY` (`EOS_INCONCLUSIVE` exit 4); `caps` vs `premature` kinds split.
+  * **Verified defect remaining:** Same `caps_eq > 0.10` mismatch noted in B5 (`pathology_kind="caps"` stamped on a regime with `healthy=True`, while an all-late regime alone reads `EOS_HEALTHY` despite `gates.caps_pathology_definition` saying `never_rate > 0.01 OR caps_equivalent > 0.10`).
+
+---
+
+## Answers to Q1–Q3
+
+### Q1: Can any B1–B7 item still silently produce a wrong `PASS` (or unsafe candidate export)?
+**Yes — four concrete paths verified in source:**
+1. **B1/B4 (`--allow-inconclusive-candidate`):** Proven catastrophic premature/never harm or `screen_denominator_parity` failure on an uncovered (`n < 30`) regime is hidden in `recorded_hard_reasons_uncovered`, leaving `hard_fail_reasons == []` and allowing candidate export (`CANDIDATE_FROM_INCONCLUSIVE_PENDING_CONFIRM`).
+2. **B1 (`--allow-unjudged-regime`):** An uncovered `SKIPPED_ALLOW_UNJUDGED` pathological regime still sets `any_path_improvement = True`, allowing `PASS` with zero covered pathological gain.
+3. **B6 (`choose_shift` `max_unjudged_share=0.50` vs Q2.3 `raw >= 0.35`):** Raw fit `labelled_share` in `[0.35, 0.50)` silently forces `pooled_shift = None` even at `n_fit_judged >= 60`, bypassing `USE_BIAS_ONLY` and allowing `PASS`.
+4. **B5 (`premature`-pathological):** A 1-item non-significant reduction (`3 -> 2`, `p = 0.50`) satisfies `any_path_improvement = True` and allows `PASS`.
+*(Plus B3: standalone `validate` without `--fit-labelled-language` returns `PASS` despite a held-out regression, and `export --closed-language-scope` does not block naming a failed/unvalidated language.)*
+
+### Q2: Are the gate thresholds now principled? Any remaining cliffs / statistical holes at `n = 20..120` clustered?
+Mostly principled after the Q2 recalibration (`paired limit = max(1, ceil(0.03n))`, `-max(0.02, 1/n)`, covered/raw share split, cluster aggregation), **with three remaining mathematical holes/cliffs**:
+1. **Non-monotone pooled CP-upper cliff at `n = 79 -> 80` (verified fact):**
+   * At `n = 60..76`, `cp_upper(2, n) > 0.08`, so `k <= 1` is required.
+   * At `n = 77..79`, `cp_upper(2, 77..79) = 0.0793..0.0773 <= 0.08` and `2/79 = 0.0253 <= 0.03` -> **`k = 2` PASSES**.
+   * At `n = 80`, the ceiling abruptly drops to `0.06`: `cp_upper(2, 80) = 0.0764 > 0.06` -> **`k = 2` FAILS**, and continues failing all the way to **`n = 102`** (`k = 2` only passes again at `n >= 103`). Adding one *good* item (`2/79 -> 2/80`) flips `PASS -> FAIL`. Use a single monotone ceiling (or a single `n` floor for the `0.06` bound) instead of a step drop at `n = 80`.
+2. **4-decimal double-rounding cliff in `healthy_delta_floor` (verified fact):**
+   * `good_rate` is rounded to 4 decimals ([eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L872)) *before* subtracting ([L1056](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1056)), then compared against unrounded `-max(0.02, 1/n)` ([L1067](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L1067)).
+   * Concrete failure at `n = 30`: `served = 29/30` (`0.9667`), `refit = 28/30` (`0.9333`) -> `delta_good = -0.0334 < -0.033333...` -> **FAILS** even though the exact delta is `-1/30`. Compute `delta_good` from unrounded means (or compare with `1e-9` tolerance).
+3. **Statistical limits to keep documented (hypotheses/assumptions):**
+   * **Speaker clustering:** `(language, filename)` removes repeat-seed pseudo-replication, but multiple utterances per speaker in replay are still treated as independent Bernoulli trials in Clopper-Pearson and McNemar.
+   * **Held-out `Δpremature <= +0.02` at `n = 15..49`:** Unlike `Δgood` (`-max(0.02, 1/n)`), `Δpremature` has no `1/n` floor, so it enforces `0` net new premature items for all `n < 50` (conservative/acceptable as a safety guardrail, just note it explicitly).
+   * **`never_rate <= 0.01` for `n < 100`:** Effectively `never == 0` for `n in [30, 99]` (conservative/appropriate).
+
+### Q3: May this ship as Experimental with the §30 docs as-is?
+**No — §30 cannot ship as-is.** FILE 2 (`docs/RESEARCH_TOOLS.md` §30) currently has four verified factual contradictions against the code (and itself):
+1. **Verdict precedence contradicts itself:** `FAIL > USE_BIAS_ONLY > INCONCLUSIVE > PASS` above the Gates table vs `FAIL > INCONCLUSIVE > USE_BIAS_ONLY > PASS` inside it (code matches the latter).
+2. **`held_out_languages_checked` wrong in Limits:** says `judged >= 20`, `Δgood >= -0.02`, omits `>= 15` fail-closed guardrail (code: `judged >= 30`, `Δgood >= -max(0.02, 1/n)`, fail-closed at `>= 15`).
+3. **`export_stage` contradicts itself:** Limits says `export_stage=CANDIDATE_PENDING_FREE_RUNNING_CONFIRM always`, contradicting the 3 stages in the Gates table and code.
+4. **Stale `fit2` count & module docstring:** Limits says `fit2 pooled replay unique = 55` while Example/smoke says `58`; [eos_repair.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/prosody/eos_repair.py#L75-L154) docstring still says `pooled unique >= 80`, `first occurrence wins`, `--override-validate-fail is the only escape`, and un-deduped pooled fit bias selection.
+
+---
+
+## Overall Verdict: **BLOCKED** (narrow surgical fix pass required before `SHIP-EXPERIMENTAL-OK`)
+
+No redesign is needed. Clearing the block requires only a tight patch + regression tests + doc sync:
+1. **Block `--allow-inconclusive-candidate` on uncovered hard failures** (or keep proven harm `cp_lower > 0.02` / `mcnemar_p_harm <= 0.05` / `screen_denominator_parity` as `FAIL` even below `n=30`, and check `recorded_hard_reasons_uncovered` in `run_export`).
+2. **Gate `any_path_improvement` on `coverage_ok`** so `SKIPPED_ALLOW_UNJUDGED` cannot grant `PASS`.
+3. **Align `choose_shift` with Q2.3** (pass `max_unjudged_share=0.65` or quarantine low-share languages consistently before `choose_shift`, and make pooled fit dedup deterministic across regime order); **require McNemar `p < 0.05`** (or explicit minimum reduction) for `premature`-pathological gain.
+4. **Fix `aggregate_clusters` `filename=None` key** (use `it["id"]`, not list `idx`), **fix unrounded `delta_good`** vs `-max(0.02, 1/n)`, **remove the `n=79 -> 80` CP-upper non-monotonicity**, and **validate `--closed-language-scope` ⊆ `covered_languages`** (plus require non-null `vf_fit["cfg"]`, bind diagnose `cfg`/`threshold`/`countdown`, and align `evaluate_diagnose` `healthy` vs `pathology_kind`).
+5. **Sync `docs/RESEARCH_TOOLS.md` §30 and `eos_repair.py` module docstring** to eliminate all four contradictions above, then re-verify pure tests and staged SHA parity across `dgx` and `dgx2`.
