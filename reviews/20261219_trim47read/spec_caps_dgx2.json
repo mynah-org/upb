@@ -1,0 +1,6 @@
+{
+  "arms": [
+    ["DEACQ-S47-parent-ref", "DE", "DEACQ-S47E500-EMA/gen_de500", "DEACQ-S47E500-EMA/DEACQ-S47E500-EMA_preserve", 0],
+    ["DEACQ-S47-parent-ref", "PV", "DEACQ-S47PV500-EMA/gen_pv", "DEACQ-S47PV500-EMA/DEACQ-S47PV500-EMA_preserve", 0]
+  ]
+}

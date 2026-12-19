@@ -1,0 +1,328 @@
+{
+ "anomaly": {
+  "TRIM47/DE": [
+   {
+    "filename": "de__5283_4428_000564",
+    "seed": 11,
+    "language": "de",
+    "PER": 0.21428571428571427,
+    "edits": 3,
+    "ref_len": 14,
+    "hyp_len": 15,
+    "hit_max_frames": false,
+    "q3_non_capped_loop": false,
+    "per_gt_1": false,
+    "hyp_gt_2x": false
+   }
+  ],
+  "TRIM47/DE_full": {
+   "ref": [
+    "a",
+    "ʊ",
+    "f",
+    "d",
+    "ɛ",
+    "ɾ",
+    "ʃ",
+    "ɪ",
+    "l",
+    "d",
+    "v",
+    "a",
+    "x",
+    "ə"
+   ],
+   "hyp": [
+    "a",
+    "ʊ",
+    "f",
+    "d",
+    "ɛ",
+    "ɾ",
+    "ʃ",
+    "i",
+    "ː",
+    "l",
+    "t",
+    "v",
+    "a",
+    "x",
+    "ə"
+   ],
+   "frames": 24,
+   "hit_max_frames": false,
+   "seed": 11
+  },
+  "PARENT47/DE": [
+   {
+    "filename": "de__5283_4428_000564",
+    "seed": 11,
+    "language": "de",
+    "PER": 0.2857142857142857,
+    "edits": 4,
+    "ref_len": 14,
+    "hyp_len": 14,
+    "hit_max_frames": false,
+    "q3_non_capped_loop": false,
+    "per_gt_1": false,
+    "hyp_gt_2x": false
+   }
+  ],
+  "PARENT47/DE_full": {
+   "ref": [
+    "a",
+    "ʊ",
+    "f",
+    "d",
+    "ɛ",
+    "ɾ",
+    "ʃ",
+    "ɪ",
+    "l",
+    "d",
+    "v",
+    "a",
+    "x",
+    "ə"
+   ],
+   "hyp": [
+    "a",
+    "ʊ",
+    "f",
+    "d",
+    "ɛ",
+    "ɾ",
+    "ʃ",
+    "i",
+    "ː",
+    "l",
+    "t",
+    "v",
+    "a",
+    "x"
+   ],
+   "frames": 25,
+   "hit_max_frames": false,
+   "seed": 11
+  }
+ },
+ "q3": {
+  "TRIM47": {
+   "DE": {
+    "n_items": 100,
+    "n_q3_non_capped_loops": 0,
+    "q3_loop_units": [],
+    "n_per_gt_1": 0,
+    "n_hyp_gt_2x": 0,
+    "n_capped": 4,
+    "n_capped_and_q3shape": 0
+   },
+   "ES": {
+    "n_items": 100,
+    "n_q3_non_capped_loops": 0,
+    "q3_loop_units": [],
+    "n_per_gt_1": 0,
+    "n_hyp_gt_2x": 0,
+    "n_capped": 0,
+    "n_capped_and_q3shape": 0
+   },
+   "PV": {
+    "n_items": 188,
+    "n_q3_non_capped_loops": 0,
+    "q3_loop_units": [],
+    "n_per_gt_1": 0,
+    "n_hyp_gt_2x": 0,
+    "n_capped": 8,
+    "n_capped_and_q3shape": 0
+   }
+  },
+  "PARENT47": {
+   "DE": {
+    "n_items": 100,
+    "n_q3_non_capped_loops": 0,
+    "q3_loop_units": [],
+    "n_per_gt_1": 0,
+    "n_hyp_gt_2x": 0,
+    "n_capped": 3,
+    "n_capped_and_q3shape": 0
+   },
+   "PV": {
+    "n_items": 188,
+    "n_q3_non_capped_loops": 0,
+    "q3_loop_units": [],
+    "n_per_gt_1": 0,
+    "n_hyp_gt_2x": 0,
+    "n_capped": 2,
+    "n_capped_and_q3shape": 0
+   }
+  }
+ },
+ "pv_per_seed": {
+  "TRIM47": {
+   "per_seed": {
+    "11": {
+     "n_items": 94,
+     "caps_valid_only": 0,
+     "caps_all_lang": 1,
+     "caps_valid_by_lang": {
+      "cs": 0,
+      "en": 0,
+      "it": 0,
+      "sw": 0,
+      "xh": 0
+     },
+     "capped_valid_items": []
+    },
+    "29": {
+     "n_items": 94,
+     "caps_valid_only": 0,
+     "caps_all_lang": 7,
+     "caps_valid_by_lang": {
+      "cs": 0,
+      "en": 0,
+      "it": 0,
+      "sw": 0,
+      "xh": 0
+     },
+     "capped_valid_items": []
+    }
+   },
+   "pooled_caps_valid_only": 0,
+   "validation": {
+    "cs": {
+     "doc_per": 0.23176661264181522,
+     "recomputed_pooled_per": 0.23176661264181522,
+     "match": true
+    },
+    "en": {
+     "doc_per": 0.1970172684458399,
+     "recomputed_pooled_per": 0.1970172684458399,
+     "match": true
+    },
+    "hi": {
+     "doc_per": 0.5122950819672131,
+     "recomputed_pooled_per": 0.5122950819672131,
+     "match": true
+    },
+    "it": {
+     "doc_per": 0.18204941860465115,
+     "recomputed_pooled_per": 0.18204941860465115,
+     "match": true
+    },
+    "rw": {
+     "doc_per": 0.32792207792207795,
+     "recomputed_pooled_per": 0.32792207792207795,
+     "match": true
+    },
+    "sw": {
+     "doc_per": 0.29388297872340424,
+     "recomputed_pooled_per": 0.29388297872340424,
+     "match": true
+    },
+    "xh": {
+     "doc_per": 0.324945295404814,
+     "recomputed_pooled_per": 0.324945295404814,
+     "match": true
+    },
+    "yo": {
+     "doc_per": 0.46729957805907174,
+     "recomputed_pooled_per": 0.46729957805907174,
+     "match": true
+    }
+   },
+   "valid_languages": {
+    "cs": true,
+    "en": true,
+    "hi": false,
+    "it": true,
+    "rw": false,
+    "sw": true,
+    "xh": true,
+    "yo": false
+   }
+  },
+  "PARENT47": {
+   "per_seed": {
+    "11": {
+     "n_items": 94,
+     "caps_valid_only": 0,
+     "caps_all_lang": 0,
+     "caps_valid_by_lang": {
+      "cs": 0,
+      "en": 0,
+      "it": 0,
+      "sw": 0,
+      "xh": 0
+     },
+     "capped_valid_items": []
+    },
+    "29": {
+     "n_items": 94,
+     "caps_valid_only": 0,
+     "caps_all_lang": 2,
+     "caps_valid_by_lang": {
+      "cs": 0,
+      "en": 0,
+      "it": 0,
+      "sw": 0,
+      "xh": 0
+     },
+     "capped_valid_items": []
+    }
+   },
+   "pooled_caps_valid_only": 0,
+   "validation": {
+    "cs": {
+     "doc_per": 0.233387358184765,
+     "recomputed_pooled_per": 0.233387358184765,
+     "match": true
+    },
+    "en": {
+     "doc_per": 0.19073783359497645,
+     "recomputed_pooled_per": 0.19073783359497645,
+     "match": true
+    },
+    "hi": {
+     "doc_per": 0.5088797814207651,
+     "recomputed_pooled_per": 0.5088797814207651,
+     "match": true
+    },
+    "it": {
+     "doc_per": 0.18132267441860464,
+     "recomputed_pooled_per": 0.18132267441860464,
+     "match": true
+    },
+    "rw": {
+     "doc_per": 0.33116883116883117,
+     "recomputed_pooled_per": 0.33116883116883117,
+     "match": true
+    },
+    "sw": {
+     "doc_per": 0.24468085106382978,
+     "recomputed_pooled_per": 0.24468085106382978,
+     "match": true
+    },
+    "xh": {
+     "doc_per": 0.35120350109409193,
+     "recomputed_pooled_per": 0.35120350109409193,
+     "match": true
+    },
+    "yo": {
+     "doc_per": 0.4810126582278481,
+     "recomputed_pooled_per": 0.4810126582278481,
+     "match": true
+    }
+   },
+   "valid_languages": {
+    "cs": true,
+    "en": true,
+    "hi": false,
+    "it": true,
+    "rw": false,
+    "sw": true,
+    "xh": true,
+    "yo": false
+   }
+  }
+ }
+}

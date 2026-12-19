@@ -1,0 +1,3 @@
+arm,panel,filename,seed,language,PER,edits,ref_len,hyp_len,hit_max_frames,q3_non_capped_loop,per_gt_1,hyp_gt_2x
+TRIM47,DE,de__5283_4428_000564,11,de,0.21428571428571427,3,14,15,False,False,False,False
+PARENT47,DE,de__5283_4428_000564,11,de,0.2857142857142857,4,14,14,False,False,False,False

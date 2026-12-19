@@ -1,0 +1,13 @@
+worker,arm,panel,primary,filename,seed,language,valid_language,per,edits,ref_len,hyp_len,align_dist,n_match,n_sub,n_del,n_ins,tail_complete,tail_del_last25pct,last_ref_op,tail_ins_after_last_ref,loop_repeat_len,trailing_del_run,coverage,tail_complete2,type_v2,subtype_v2,wav_found,total_s,speech_end_s,trail_s,lead_s,speech_found,eos_len,eos_max,eos_argmax_frame,type,subtype,evidence_quality
+dgx,SEQTRIM-S47,DE,1,de__5424_10388_000117,11,de,True,0.1013,16,158,156,16,143,12,3,1,True,1,sub,0,0,0,0.981,True,A,A_silent,True,19.2,12.04,7.16,0.54,True,240,-2.234,176,A,A_silent,HIGH
+dgx,SEQTRIM-S47,DE,1,de__5324_3957_000547,11,de,True,0.0738,11,149,144,11,138,6,5,0,True,0,match,0,0,0,0.9664,True,A,A_silent,True,19.2,9.86,9.34,0.56,True,240,-2.342,175,A,A_silent,HIGH
+dgx,SEQTRIM-S47,DE,1,de__5424_10388_000134,11,de,True,0.1496,19,127,121,19,109,11,7,1,True,1,match,0,0,0,0.9449,True,A,A_silent,True,19.2,9.58,9.62,0.54,True,240,-1.304,124,A,A_silent,HIGH
+dgx,SEQTRIM-S47,DE,1,de__5424_10388_000070,11,de,True,0.0884,13,147,144,13,135,8,4,1,True,1,match,0,0,0,0.9728,True,A,A_silent,True,19.2,12.24,6.96,0.52,True,240,-3.376,185,A,A_silent,HIGH
+dgx,SEQTRIM-S47,PV,1,yo__8980899381074501722,29,yo,False,0.4595,17,37,33,17,21,11,5,1,True,1,match,0,0,0,0.8649,True,A,A_silent,True,19.2,2.8,16.4,0.08,True,240,-2.167,67,A,A_silent,LOW
+dgx,SEQTRIM-S47,PV,1,yo__2275489952229408605,29,yo,False,0.34,17,50,54,17,38,11,1,5,True,1,sub,0,0,0,0.98,True,A,A_silent,True,19.2,4.28,14.92,0.0,True,240,-3.39,102,A,A_silent,LOW
+dgx,SEQTRIM-S47,PV,1,yo__2150408803603130300,11,yo,False,0.64,16,25,15,16,9,6,10,0,False,2,match,0,0,0,0.6,False,B,incomplete_scattered,True,19.2,2.12,17.08,0.1,True,240,-3.412,132,B,text_never_complete,LOW
+dgx,SEQTRIM-S47,PV,1,yo__2150408803603130300,29,yo,False,0.68,17,25,17,17,8,9,8,0,False,2,match,0,0,0,0.68,False,B,incomplete_scattered,True,19.2,2.26,16.94,0.1,True,240,-3.922,60,B,text_never_complete,LOW
+dgx,SEQTRIM-S47,PV,1,yo__6899910777735889499,29,yo,False,0.4468,21,47,46,21,29,14,4,3,False,1,sub,0,0,0,0.9149,True,A,A_silent,True,19.2,3.64,15.56,0.1,True,240,-3.309,150,B,text_never_complete,LOW
+dgx,SEQTRIM-S47,PV,1,yo__14277085242229018677,29,yo,False,0.5143,18,35,34,18,19,13,3,2,False,2,match,1,0,0,0.9143,True,A,A_silent,True,19.2,2.92,16.28,0.08,True,240,-1.834,67,B,text_never_complete,LOW
+dgx,SEQTRIM-S47,PV,1,yo__4875550219833413819,29,yo,False,0.5455,18,33,25,18,16,8,9,1,False,3,sub,0,0,0,0.7273,False,B,incomplete_scattered,True,19.2,4.8,14.4,0.0,True,240,-3.163,148,B,text_never_complete,LOW
+dgx,SEQTRIM-S47,PV,1,yo__6252776663411204497,29,yo,False,0.5333,16,30,32,16,16,14,0,2,True,0,match,0,0,0,1.0,True,A,A_silent,True,19.2,2.58,16.62,0.08,True,240,-2.986,67,A,A_silent,LOW
