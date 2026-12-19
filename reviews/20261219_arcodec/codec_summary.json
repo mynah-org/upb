@@ -1,0 +1,1008 @@
+{
+ "schema": "ar-probe-score/1",
+ "manifest": "/tmp/arcodec/full_rt/roundtripped.jsonl",
+ "manifest_sha256": "71e9a438ff77058b16b1072c880d24204425f663975bb4e31361b5ebfe17710a",
+ "probe_dir": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral",
+ "probes": {
+  "ħ|h": {
+   "sha256": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522",
+   "usable_on_kabyle": true
+  },
+  "ħ|χ": {
+   "sha256": "b6913b470a58bf73d1818fc4388a1afdc92562304ced18af3dea6122e7846d72",
+   "usable_on_kabyle": true
+  },
+  "ʕ|ħ": {
+   "sha256": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8",
+   "usable_on_kabyle": true
+  },
+  "ʕ|ʁ": {
+   "sha256": "f1d724e74a67f3efad87978fea8add3612281355cf07fb07bc46b44c2c72d796",
+   "usable_on_kabyle": true
+  },
+  "tˤ|t": {
+   "sha256": "696901690ce99156c869c726e22fc6d703459c7d55dadd619d136cf992ec45e3",
+   "usable_on_kabyle": false
+  },
+  "ðˤ|ð": {
+   "sha256": "ebbfa80c91b6258557e253f532fa532224c173bce6b6e9220c5adee90d366810",
+   "usable_on_kabyle": true
+  },
+  "sˤ|s": {
+   "sha256": "5b2a3cbe96d200be71ebcaf6ba649b3721e99efc5a7a7990974efc978a007f7f",
+   "usable_on_kabyle": true
+  },
+  "zˤ|z": {
+   "sha256": "69c97dbe2ebe790af8381c3583f7a63d584f9b0227a93feadba4b1f6cce412a4",
+   "usable_on_kabyle": true
+  },
+  "q|k": {
+   "sha256": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+   "usable_on_kabyle": true
+  }
+ },
+ "stats": {
+  "items": 1478,
+  "tokens": 8519
+ },
+ "cells": {
+  "cv17|q|k|marked": {
+   "source": "cv17",
+   "pair": "q|k",
+   "member": "marked",
+   "n_tokens_all_positions": 872,
+   "rate_all_positions_not_for_conclusions": 0.819,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 872,
+   "n_items": 691,
+   "n_speakers": 162,
+   "recognised_top": [
+    [
+     "q",
+     339
+    ],
+    [
+     "k",
+     203
+    ],
+    [
+     "p",
+     129
+    ],
+    [
+     "t",
+     47
+    ],
+    [
+     "f",
+     29
+    ],
+    [
+     "b",
+     26
+    ]
+   ],
+   "rate_judged_marked": 0.819,
+   "ci95_item": [
+    0.792,
+    0.844
+   ],
+   "ci95_speaker": [
+    0.771,
+    0.866
+   ],
+   "by_position": {
+    "initial": [
+     230,
+     0.861
+    ],
+    "medial": [
+     530,
+     0.832
+    ],
+    "final": [
+     112,
+     0.67
+    ]
+   }
+  },
+  "cv17|q|k|plain": {
+   "source": "cv17",
+   "pair": "q|k",
+   "member": "plain",
+   "n_tokens_all_positions": 996,
+   "rate_all_positions_not_for_conclusions": 0.035,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 996,
+   "n_items": 693,
+   "n_speakers": 160,
+   "recognised_top": [
+    [
+     "k",
+     870
+    ],
+    [
+     "t",
+     34
+    ],
+    [
+     "ɡ",
+     29
+    ],
+    [
+     "p",
+     17
+    ],
+    [
+     "f",
+     10
+    ],
+    [
+     "x",
+     6
+    ]
+   ],
+   "rate_judged_marked": 0.035,
+   "ci95_item": [
+    0.024,
+    0.047
+   ],
+   "ci95_speaker": [
+    0.023,
+    0.046
+   ],
+   "by_position": {
+    "initial": [
+     229,
+     0.048
+    ],
+    "medial": [
+     474,
+     0.034
+    ],
+    "final": [
+     293,
+     0.027
+    ]
+   }
+  },
+  "cv17|sˤ|s|marked": {
+   "source": "cv17",
+   "pair": "sˤ|s",
+   "member": "marked",
+   "n_tokens_all_positions": 327,
+   "rate_all_positions_not_for_conclusions": 0.575,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 327,
+   "n_items": 289,
+   "n_speakers": 117,
+   "recognised_top": [
+    [
+     "s",
+     301
+    ],
+    [
+     "z",
+     14
+    ],
+    [
+     "t",
+     5
+    ],
+    [
+     "ts",
+     4
+    ],
+    [
+     "f",
+     2
+    ],
+    [
+     "a",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.575,
+   "ci95_item": [
+    0.521,
+    0.63
+   ],
+   "ci95_speaker": [
+    0.507,
+    0.645
+   ],
+   "by_position": {
+    "initial": [
+     87,
+     0.621
+    ],
+    "medial": [
+     216,
+     0.588
+    ],
+    "final": [
+     24,
+     0.292
+    ]
+   }
+  },
+  "cv17|sˤ|s|plain": {
+   "source": "cv17",
+   "pair": "sˤ|s",
+   "member": "plain",
+   "n_tokens_all_positions": 747,
+   "rate_all_positions_not_for_conclusions": 0.058,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 747,
+   "n_items": 595,
+   "n_speakers": 163,
+   "recognised_top": [
+    [
+     "s",
+     694
+    ],
+    [
+     "z",
+     30
+    ],
+    [
+     "ts",
+     10
+    ],
+    [
+     "t",
+     5
+    ],
+    [
+     "θ",
+     3
+    ],
+    [
+     "ʃ",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.058,
+   "ci95_item": [
+    0.042,
+    0.074
+   ],
+   "ci95_speaker": [
+    0.042,
+    0.074
+   ],
+   "by_position": {
+    "initial": [
+     172,
+     0.041
+    ],
+    "medial": [
+     469,
+     0.072
+    ],
+    "final": [
+     106,
+     0.019
+    ]
+   }
+  },
+  "cv17|tˤ|t|marked": {
+   "source": "cv17",
+   "pair": "tˤ|t",
+   "member": "marked",
+   "n_tokens_all_positions": 286,
+   "rate_all_positions_not_for_conclusions": 0.899,
+   "validated_positions": [],
+   "n_tokens": 0,
+   "n_items": 0,
+   "n_speakers": 0,
+   "recognised_top": []
+  },
+  "cv17|tˤ|t|plain": {
+   "source": "cv17",
+   "pair": "tˤ|t",
+   "member": "plain",
+   "n_tokens_all_positions": 1320,
+   "rate_all_positions_not_for_conclusions": 0.407,
+   "validated_positions": [],
+   "n_tokens": 0,
+   "n_items": 0,
+   "n_speakers": 0,
+   "recognised_top": []
+  },
+  "cv17|zˤ|z|plain": {
+   "source": "cv17",
+   "pair": "zˤ|z",
+   "member": "plain",
+   "n_tokens_all_positions": 160,
+   "rate_all_positions_not_for_conclusions": 0.069,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 160,
+   "n_items": 149,
+   "n_speakers": 79,
+   "recognised_top": [
+    [
+     "z",
+     145
+    ],
+    [
+     "s",
+     8
+    ],
+    [
+     "ð",
+     3
+    ],
+    [
+     "ʃ",
+     1
+    ],
+    [
+     "m",
+     1
+    ],
+    [
+     "d",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.069,
+   "ci95_item": [
+    0.031,
+    0.108
+   ],
+   "ci95_speaker": [
+    0.026,
+    0.119
+   ],
+   "by_position": {
+    "initial": [
+     28,
+     0.071
+    ],
+    "medial": [
+     113,
+     0.071
+    ],
+    "final": [
+     19,
+     0.053
+    ]
+   }
+  },
+  "cv17|ðˤ|ð|marked": {
+   "source": "cv17",
+   "pair": "ðˤ|ð",
+   "member": "marked",
+   "n_tokens_all_positions": 95,
+   "rate_all_positions_not_for_conclusions": 0.716,
+   "validated_positions": [
+    "medial",
+    "final"
+   ],
+   "n_tokens": 83,
+   "n_items": 79,
+   "n_speakers": 50,
+   "recognised_top": [
+    [
+     "ð",
+     21
+    ],
+    [
+     "v",
+     14
+    ],
+    [
+     "d",
+     10
+    ],
+    [
+     "b",
+     8
+    ],
+    [
+     "z",
+     8
+    ],
+    [
+     "l",
+     7
+    ]
+   ],
+   "rate_judged_marked": 0.723,
+   "ci95_item": [
+    0.614,
+    0.814
+   ],
+   "ci95_speaker": [
+    0.615,
+    0.831
+   ],
+   "by_position": {
+    "initial": [
+     12,
+     0.667
+    ],
+    "medial": [
+     69,
+     0.739
+    ],
+    "final": [
+     14,
+     0.643
+    ]
+   }
+  },
+  "cv17|ðˤ|ð|plain": {
+   "source": "cv17",
+   "pair": "ðˤ|ð",
+   "member": "plain",
+   "n_tokens_all_positions": 379,
+   "rate_all_positions_not_for_conclusions": 0.042,
+   "validated_positions": [
+    "medial",
+    "final"
+   ],
+   "n_tokens": 320,
+   "n_items": 283,
+   "n_speakers": 114,
+   "recognised_top": [
+    [
+     "ð",
+     142
+    ],
+    [
+     "d",
+     87
+    ],
+    [
+     "v",
+     35
+    ],
+    [
+     "z",
+     19
+    ],
+    [
+     "t",
+     15
+    ],
+    [
+     "l",
+     6
+    ]
+   ],
+   "rate_judged_marked": 0.041,
+   "ci95_item": [
+    0.022,
+    0.063
+   ],
+   "ci95_speaker": [
+    0.02,
+    0.066
+   ],
+   "by_position": {
+    "initial": [
+     59,
+     0.051
+    ],
+    "medial": [
+     301,
+     0.03
+    ],
+    "final": [
+     19,
+     0.211
+    ]
+   }
+  },
+  "cv17|ħ|h|marked": {
+   "source": "cv17",
+   "pair": "ħ|h",
+   "member": "marked",
+   "n_tokens_all_positions": 682,
+   "rate_all_positions_not_for_conclusions": 0.972,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 682,
+   "n_items": 571,
+   "n_speakers": 157,
+   "recognised_top": [
+    [
+     "h",
+     481
+    ],
+    [
+     "ħ",
+     90
+    ],
+    [
+     "x",
+     62
+    ],
+    [
+     "f",
+     22
+    ],
+    [
+     "ʃ",
+     9
+    ],
+    [
+     "r",
+     5
+    ]
+   ],
+   "rate_judged_marked": 0.972,
+   "ci95_item": [
+    0.957,
+    0.985
+   ],
+   "ci95_speaker": [
+    0.958,
+    0.985
+   ],
+   "by_position": {
+    "initial": [
+     157,
+     0.981
+    ],
+    "medial": [
+     462,
+     0.976
+    ],
+    "final": [
+     63,
+     0.921
+    ]
+   }
+  },
+  "cv17|ħ|h|plain": {
+   "source": "cv17",
+   "pair": "ħ|h",
+   "member": "plain",
+   "n_tokens_all_positions": 1071,
+   "rate_all_positions_not_for_conclusions": 0.176,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 1071,
+   "n_items": 723,
+   "n_speakers": 157,
+   "recognised_top": [
+    [
+     "h",
+     876
+    ],
+    [
+     "r",
+     32
+    ],
+    [
+     "v",
+     20
+    ],
+    [
+     "j",
+     15
+    ],
+    [
+     "t",
+     13
+    ],
+    [
+     "l",
+     13
+    ]
+   ],
+   "rate_judged_marked": 0.176,
+   "ci95_item": [
+    0.152,
+    0.2
+   ],
+   "ci95_speaker": [
+    0.147,
+    0.209
+   ],
+   "by_position": {
+    "initial": [
+     235,
+     0.311
+    ],
+    "medial": [
+     559,
+     0.122
+    ],
+    "final": [
+     277,
+     0.173
+    ]
+   }
+  },
+  "cv17|ħ|χ|marked": {
+   "source": "cv17",
+   "pair": "ħ|χ",
+   "member": "marked",
+   "n_tokens_all_positions": 682,
+   "rate_all_positions_not_for_conclusions": 0.966,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 682,
+   "n_items": 571,
+   "n_speakers": 157,
+   "recognised_top": [
+    [
+     "h",
+     481
+    ],
+    [
+     "ħ",
+     90
+    ],
+    [
+     "x",
+     62
+    ],
+    [
+     "f",
+     22
+    ],
+    [
+     "ʃ",
+     9
+    ],
+    [
+     "r",
+     5
+    ]
+   ],
+   "rate_judged_marked": 0.966,
+   "ci95_item": [
+    0.952,
+    0.979
+   ],
+   "ci95_speaker": [
+    0.951,
+    0.98
+   ],
+   "by_position": {
+    "initial": [
+     157,
+     0.994
+    ],
+    "medial": [
+     462,
+     0.957
+    ],
+    "final": [
+     63,
+     0.968
+    ]
+   }
+  },
+  "cv17|ħ|χ|plain": {
+   "source": "cv17",
+   "pair": "ħ|χ",
+   "member": "plain",
+   "n_tokens_all_positions": 264,
+   "rate_all_positions_not_for_conclusions": 0.125,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 264,
+   "n_items": 238,
+   "n_speakers": 110,
+   "recognised_top": [
+    [
+     "x",
+     182
+    ],
+    [
+     "h",
+     22
+    ],
+    [
+     "f",
+     21
+    ],
+    [
+     "q",
+     10
+    ],
+    [
+     "r",
+     9
+    ],
+    [
+     "ħ",
+     4
+    ]
+   ],
+   "rate_judged_marked": 0.125,
+   "ci95_item": [
+    0.085,
+    0.167
+   ],
+   "ci95_speaker": [
+    0.089,
+    0.163
+   ],
+   "by_position": {
+    "initial": [
+     69,
+     0.101
+    ],
+    "medial": [
+     187,
+     0.128
+    ],
+    "final": [
+     8,
+     0.25
+    ]
+   }
+  },
+  "cv17|ʕ|ħ|marked": {
+   "source": "cv17",
+   "pair": "ʕ|ħ",
+   "member": "marked",
+   "n_tokens_all_positions": 1162,
+   "rate_all_positions_not_for_conclusions": 0.964,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 1162,
+   "n_items": 846,
+   "n_speakers": 175,
+   "recognised_top": [
+    [
+     "h",
+     273
+    ],
+    [
+     "ʕ",
+     138
+    ],
+    [
+     "ʔ",
+     110
+    ],
+    [
+     "r",
+     73
+    ],
+    [
+     "a",
+     69
+    ],
+    [
+     "l",
+     67
+    ]
+   ],
+   "rate_judged_marked": 0.964,
+   "ci95_item": [
+    0.952,
+    0.975
+   ],
+   "ci95_speaker": [
+    0.952,
+    0.974
+   ],
+   "by_position": {
+    "initial": [
+     360,
+     0.983
+    ],
+    "medial": [
+     667,
+     0.961
+    ],
+    "final": [
+     135,
+     0.926
+    ]
+   }
+  },
+  "cv17|ʕ|ħ|plain": {
+   "source": "cv17",
+   "pair": "ʕ|ħ",
+   "member": "plain",
+   "n_tokens_all_positions": 682,
+   "rate_all_positions_not_for_conclusions": 0.028,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 682,
+   "n_items": 571,
+   "n_speakers": 157,
+   "recognised_top": [
+    [
+     "h",
+     481
+    ],
+    [
+     "ħ",
+     90
+    ],
+    [
+     "x",
+     62
+    ],
+    [
+     "f",
+     22
+    ],
+    [
+     "ʃ",
+     9
+    ],
+    [
+     "r",
+     5
+    ]
+   ],
+   "rate_judged_marked": 0.028,
+   "ci95_item": [
+    0.016,
+    0.04
+   ],
+   "ci95_speaker": [
+    0.015,
+    0.042
+   ],
+   "by_position": {
+    "initial": [
+     157,
+     0.013
+    ],
+    "medial": [
+     462,
+     0.022
+    ],
+    "final": [
+     63,
+     0.111
+    ]
+   }
+  },
+  "cv17|ʕ|ʁ|marked": {
+   "source": "cv17",
+   "pair": "ʕ|ʁ",
+   "member": "marked",
+   "n_tokens_all_positions": 1162,
+   "rate_all_positions_not_for_conclusions": 0.737,
+   "validated_positions": [
+    "initial",
+    "medial"
+   ],
+   "n_tokens": 1027,
+   "n_items": 771,
+   "n_speakers": 172,
+   "recognised_top": [
+    [
+     "h",
+     247
+    ],
+    [
+     "ʕ",
+     127
+    ],
+    [
+     "ʔ",
+     99
+    ],
+    [
+     "r",
+     65
+    ],
+    [
+     "a",
+     63
+    ],
+    [
+     "aː",
+     56
+    ]
+   ],
+   "rate_judged_marked": 0.754,
+   "ci95_item": [
+    0.726,
+    0.782
+   ],
+   "ci95_speaker": [
+    0.723,
+    0.786
+   ],
+   "by_position": {
+    "initial": [
+     360,
+     0.706
+    ],
+    "medial": [
+     667,
+     0.78
+    ],
+    "final": [
+     135,
+     0.607
+    ]
+   }
+  },
+  "cv17|ʕ|ʁ|plain": {
+   "source": "cv17",
+   "pair": "ʕ|ʁ",
+   "member": "plain",
+   "n_tokens_all_positions": 158,
+   "rate_all_positions_not_for_conclusions": 0.006,
+   "validated_positions": [
+    "initial",
+    "medial"
+   ],
+   "n_tokens": 153,
+   "n_items": 143,
+   "n_speakers": 75,
+   "recognised_top": [
+    [
+     "r",
+     49
+    ],
+    [
+     "ʁ",
+     21
+    ],
+    [
+     "q",
+     16
+    ],
+    [
+     "h",
+     15
+    ],
+    [
+     "v",
+     14
+    ],
+    [
+     "l",
+     11
+    ]
+   ],
+   "rate_judged_marked": 0.007,
+   "ci95_item": [
+    0.0,
+    0.02
+   ],
+   "ci95_speaker": [
+    0.0,
+    0.021
+   ],
+   "by_position": {
+    "initial": [
+     48,
+     0.0
+    ],
+    "medial": [
+     105,
+     0.01
+    ],
+    "final": [
+     5,
+     0.0
+    ]
+   }
+  }
+ }
+}

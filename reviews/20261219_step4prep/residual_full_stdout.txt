@@ -1,0 +1,2 @@
+trimmed_rows_by_flac 9110 rows_duration_gt20 0 max_duration_field 10.44
+residual_all_09110_checked 9110 bad 0 []

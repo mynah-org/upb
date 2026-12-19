@@ -1,0 +1,3 @@
+train_full written 10074 heldout written 193
+outputs {'train_written': {'basename': 'ar_train_full_written.jsonl', 'sha256': '7fcb2c26badb46fe96161fe0b96e82f7781d393b4619cbeff7e426107c4d2bf3', 'rows': 10074, 'distinct_filenames': 10074, 'duplicate_filename_rows': 0}, 'heldout_written': {'basename': 'ar_heldout_written.jsonl', 'sha256': '63b5bba223449c13a45cce2da453c9912ff0572dc5d4e3e38f0ded89b6536384', 'rows': 193, 'distinct_filenames': 193, 'duplicate_filename_rows': 0}}
+receipt /home/gabriele/upb-runtime/staging-step4/ar_donor/filter_build2/filter_receipt.json

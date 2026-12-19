@@ -1,0 +1,4 @@
+donor receipt refused: ['licence_status (VERIFIED or RECORDED)']
+GUARD_EXIT=4
+refused: the donor manifest has no valid receipt (UPB_DONOR_RECEIPT: manifest_sha256, source, licence)
+/tmp/step4donorguard:

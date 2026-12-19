@@ -1,0 +1,31 @@
+CMD: cp ~/upb-runtime/queues/standalone.json ~/upb-runtime/staging-step4/queue_snapshot.json
+Sat Dec 19 05:04:47 AM UTC 2026
+e78b18d7df9d5c1414d879f3781e69abed6149a77f24eaa4bd6bf9a3e4fd32f3  queue_snapshot.json
+{
+  "queue_entries": 1004,
+  "status_counts": {
+    "PASS": 722,
+    "FAILED": 102,
+    "BLOCKED": 135,
+    "SKIPPED": 2,
+    "INCONCLUSIVE": 42,
+    "HELD": 1
+  },
+  "draft_ids": [
+    "SA-E1-DGX2-SEQSTEP4AR-23-AR500-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-AR500-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-ARFS0-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-ARFS0-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-DE500-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-DE500-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-ES500-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-ES500-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-PT500-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-PT500-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-PV500-GEN",
+    "SA-E1-DGX2-SEQSTEP4AR-23-PV500-SCORE",
+    "SA-E1-DGX2-SEQSTEP4AR-23-TRAIN"
+  ],
+  "id_collisions_with_snapshot": [],
+  "pending_or_running_in_snapshot": 0
+}

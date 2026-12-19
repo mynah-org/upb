@@ -1,0 +1,42 @@
+{
+ "schema": "arcodec-subset/1",
+ "tokens_path": "/home/gabriele/fable-upb-staging/regression/ar_donor/u6/prereg/tokens.jsonl",
+ "tokens_sha256": "efed54de0cd44e713ea202a64f802c7c869c8e82993f83e53752c28fbd36946c",
+ "prereg_set_path": "/home/gabriele/fable-upb-staging/regression/ar_donor/u6/prereg_set.jsonl",
+ "prereg_set_sha256": "f0888ec4b748b5cd5f017eee0d3e57902ba49d8b75229b240ad566f9ada6a614",
+ "pairs": [
+  "q|k",
+  "ħ|h",
+  "ʕ|ħ",
+  "sˤ|s"
+ ],
+ "cv_prereg_rows": 1500,
+ "cv_prereg_speakers": 195,
+ "per_pair_cv_tokens": {
+  "ħ|h": 1753,
+  "ʕ|ħ": 1844,
+  "sˤ|s": 1074,
+  "q|k": 1868
+ },
+ "per_pair_cv_items": {
+  "q|k": 1083,
+  "ħ|h": 1034,
+  "ʕ|ħ": 1157,
+  "sˤ|s": 775
+ },
+ "per_pair_cv_speakers": {
+  "q|k": 184,
+  "ħ|h": 179,
+  "ʕ|ħ": 188,
+  "sˤ|s": 174
+ },
+ "subset_items": 1478,
+ "subset_speakers": 195,
+ "subset_tokens_total_4pairs": 6539,
+ "excluded_cv_items_no_4pair_token": 22,
+ "missing_audio_in_subset": [],
+ "codec_row_skip_reasons_in_subset": [],
+ "subset_manifest": "/tmp/arcodec/subset.jsonl",
+ "subset_manifest_sha256": "28ed36cb680c3388647b689de628fc43253c6c4bd80038b652fab0a50fcb256a",
+ "subset_manifest_rows": 1478
+}

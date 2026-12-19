@@ -1,0 +1,12 @@
+{
+ "output_manifest": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+ "manifest_sha256": "f06103f3616748f1312e67444b9d1e372ff11769f0cfa26d640a3067972fac45",
+ "rows": 10074,
+ "trimmed_rows": 9110,
+ "verbatim_rows": 964,
+ "verbatim_no_speech_rows": 0,
+ "duration_seconds_exact_before_sum_per_row": 46287.78,
+ "duration_seconds_exact_after_sum_per_row": 41895.108,
+ "receipt": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.receipt.json",
+ "receipt_sha256": "49aaf0a55b10c838f29598b507e790a074a8acd932c855904b3d0d9ad34028d1"
+}

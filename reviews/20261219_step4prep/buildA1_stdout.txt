@@ -1,0 +1,7 @@
+validation STEP3TRIM2 reproduced: effective 2824 dropped_prompt[2] 1 {'cs': 340, 'de': 484, 'en': 327, 'es': 241, 'hi': 284, 'it': 373, 'sw': 360, 'xh': 70, 'yo': 345}
+audio existence ok: 3021 audio; prompt_audio missing: 0
+counts pool {'cs': 340, 'de': 484, 'en': 327, 'es': 241, 'hi': 284, 'it': 374, 'pt': 196, 'sw': 360, 'xh': 70, 'yo': 345} total 3021
+uncapped effective 3018 dropped 3 {'cs': 340, 'de': 484, 'en': 327, 'es': 241, 'hi': 284, 'it': 373, 'pt': 194, 'sw': 360, 'xh': 70, 'yo': 345}
+cap3000 effective 2997 dropped 3 stages {'deduped_rows': 3021, 'filtered_rows': 3021, 'filtered_out_rows': 0, 'after_cap_rows': 3000, 'cap_applied': True, 'cap_truncated_rows': 21}
+sha256 1b4218632021abc3c2e45e8cd6fdde747567b70ca48ef582021b1f1254b247fa
+receipt /home/gabriele/upb-runtime/staging-step4/replay_pvdeespt_trim.receipt.json

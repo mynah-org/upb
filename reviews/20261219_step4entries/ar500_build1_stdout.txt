@@ -1,0 +1,86 @@
+{
+  "panel": "/home/gabriele/upb-runtime/staging-step4/ar500_eval_manifest.jsonl",
+  "panel_sha256": "aa618dc7a98600dbd65aff59dde4790cda0e6e36ad9c028a820811da87c6fac7",
+  "panel_rows": 60,
+  "panel_speakers": 30,
+  "duration_s": {
+    "min": 2.628,
+    "median": 5.4719999999999995,
+    "max": 10.44,
+    "sum": 347.952
+  },
+  "schema_keys": [
+    "filename",
+    "audio",
+    "ipa",
+    "language",
+    "duration",
+    "speaker",
+    "split",
+    "prompt_audio",
+    "prompt_policy"
+  ],
+  "schema_reference": "/home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl",
+  "schema_reference_sha256": "6b670a80613abef2a6c7cd08651e12eb82177193096e2a105dbed84c91a54023",
+  "schema_reference_rows": 100,
+  "schema_reference_distinct_key_orders": 1,
+  "selection_rule": "primary written tier of manifests_g2p_v2/ar_eval.jsonl (vowels==written and n_vowel_guess==0 and no vowel_guess/mater_guess flag; select_subset.py semantics), then hard filters split==eval, language==ar, 1.5<=duration<=14, audio exists, speaker disjoint from train_full/k1match/donor-R1; manifest order; no cap (tier size 60)",
+  "counts": {
+    "ar_eval_v2_total": 1227,
+    "primary_written": 60,
+    "strict_no_any_guess": 51,
+    "expanded_no_vowel_guess": 62,
+    "definition_mismatch_vowels_field": 0,
+    "definition_mismatch_nvg_field": 0
+  },
+  "dropped_by_hard_filters": {},
+  "speaker_overlap_panel_vs": {
+    "donor_R1_written": 0,
+    "train_full_all": 0,
+    "k1match_all": 0,
+    "train_full_written": 0
+  },
+  "speaker_counts": {
+    "panel": 30,
+    "donor_R1": 159,
+    "train_full_all": 657,
+    "train_full_written": 159,
+    "k1match_all": 657
+  },
+  "donor_rows": 10074,
+  "train_full_written_rows": 10074,
+  "audio_exists": 60,
+  "prompt_exists_and_checks": {
+    "explicit_independent_ok": 60
+  },
+  "prompt_policy_counts": {
+    "explicit_independent": 60
+  },
+  "sources": {
+    "ar_eval_v2": {
+      "path": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_eval.jsonl",
+      "sha256": "c3d61a501809b416469928a7aefeae10ccf120d4a3d4171216070f3faa32a4c0",
+      "rows": 1227
+    },
+    "ar_train_full_v2": {
+      "path": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_train_full.jsonl",
+      "sha256": "8cabebb0ce956d066f024f757ee7c8fad1a9d53b1839bbd50f805a3b6e862964",
+      "rows": 45693
+    },
+    "ar_k1match_v2": {
+      "path": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests_g2p_v2/ar_train_k1match.jsonl",
+      "sha256": "2d9993120e0c922ab10320c8d885ca64793c44c8c3258fa02bd9e594c1c22da1",
+      "rows": 8421
+    },
+    "donor_R1": {
+      "path": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+      "sha256": "f06103f3616748f1312e67444b9d1e372ff11769f0cfa26d640a3067972fac45",
+      "rows": 10074
+    }
+  },
+  "builder": "/home/gabriele/upb-runtime/staging-step4/build_ar500_panel.py",
+  "builder_sha256": "0316819ea9f20dc57cc5f62fcc86aee2db41536570444cbe4c57b99c8275bb2f",
+  "status": "BUILT_FAIL_CLOSED_CHECKS_PASS",
+  "receipt": "/home/gabriele/upb-runtime/staging-step4/ar500_eval_manifest.receipt.json",
+  "receipt_sha256": "b9b6a3e909570c5598a617613a7055b403c876118b7966a6c237502784089478"
+}
