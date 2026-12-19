@@ -1391,3 +1391,30 @@ the experiments live in `SUPERVISED_TRACK.md` §26/§27. Summary for planning:
 Priority after the current builder queue: Lead A decidable within §26 Stage A
 (≤1.5 GPU-h); Lead B's patching stage follows the measured captures. Neither
 lead promotes a checkpoint or a serving change by itself.
+
+### 13.18 Cumulative chain state, replay policy, step-4 gate (2026-12-19; handoff addendum)
+
+Established (FINDINGS.md night-6 + day-2 blocks; SUPERVISED_TRACK §§37–56):
+corrected DE-inclusive replay eliminates DE retention loss at step 2
+(both seeds; plain replay ≈88% of the joint gain, velocity
+distillation the remainder, resolving under compression);
+target-end TRIM cures PV caps at step 2 across three seeds (0/2/0)
+and mostly holds at step 3 (full pool 3/4, 25% pool 3/2/2 pooled,
+joint 3-seed gate PASS on TRIM25P); three-step DE→ES→PT chain is
+PER-clean on all lineages with per-seed gate flips at margins
+(ES absolute, PV-macro CI-up, caps ±1 item). Caps are Type-A
+silent-tail, generation-seed sensitive, margins flat. Replay:
+25% prompt-aware pool (629–706 eff. rows) is the working compressed
+candidate; 17% fails at step 3; coverage selection does not beat
+proportional at equal rows. No checkpoint is promotable under §37
+as written; TRIM25P-S23 is the designated step-4 parent (diagnostic).
+
+Next, in order: (1) owner captures CV17-ar CC0 licence text
+(commands in reviews/20261219_arprobe §4.2) — the donor guard then
+admits the queued-ready diagnostic SEQSTEP4AR-S23 (§56: full trimmed
+PV+DE+ES+PT pool, dual-bulk + loop gates, joint caps, ARFS0 first);
+(2) M1 owner labelling (pack in ~/Downloads) → boundary thresholds;
+(3) PT ũ identity measurement (CPU, spec'd) + causal patching test
+for nasal probes (design ready, 0.5–2 GPU-h); (4) step-5 pool
+policy only after step-4 readout (per-language floor ≥60–80 rows).
+Budget 175.3/380 GPU-h used at handoff. Live state: STATE.md.
