@@ -70,10 +70,13 @@ scratch.mkdir(exist_ok=True)
 panel_p = scratch / "sweep_panel.jsonl"
 panel_p.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
 prefix = str(scratch / "sweep_hidden")
-cmd = [sys.executable, str(exporter_dir / "pt_hidden_export.py"), str(panel_p), prefix,
-       "--exporter-dir", str(exporter_dir), "--stit-src", stit_src]
-print("export:", " ".join(cmd), flush=True)
-subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+if not Path(prefix + "_meta.jsonl").exists():
+    cmd = [sys.executable, str(exporter_dir / "pt_hidden_export.py"), str(panel_p), prefix,
+           "--exporter-dir", str(exporter_dir), "--stit-src", stit_src]
+    print("export:", " ".join(cmd), flush=True)
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+else:
+    print("export reused:", prefix, flush=True)
 
 g_meta, g_span, g_win, g_layers = PF.load(prefix)
 r1_meta, r1_span, r1_win, r1_layers = PF.load(r1_prefix)
@@ -125,12 +128,12 @@ for line in open(r1_extract, encoding="utf-8"):
         (fp if sym == POS else fn_).append(v)
 post_t = F.best_threshold(fp, fn_)
 
-# target j per pair from clean mod marked token
+# target js per pair from clean mod marked tokens (1-2 per pair observed)
 target_j = {}
 for base in bases:
-    js = [m["j"] for m in g_meta if m["filename"] == base + "__replace_nasal" and m.get("kind") == "marked"]
-    assert len(js) == 1, (base, js)
-    target_j[base] = js[0]
+    js = sorted(set(m["j"] for m in g_meta if m["filename"] == base + "__replace_nasal" and m.get("kind") == "marked"))
+    assert js, (base, js)
+    target_j[base] = js
 
 score_by_key = {tag: {(str(m["filename"]), int(m["j"])): float(legs[tag]["scores"][i])
                       for i, m in enumerate(g_meta)} for tag in legs}
@@ -154,15 +157,20 @@ results = {"thresholds": {"probe_frozen": legs["frozen"]["threshold"],
                           "posterior_f5": float(post_t)},
            "pairs": {}}
 for base in bases:
-    j = target_j[base]
-    entry = {"target_j": j,
-             "clean_host": token_call(base + "__base", j),
-             "clean_mod": token_call(base + "__replace_nasal", j),
+    js = target_j[base]
+    entry = {"target_js": js,
+             "clean_host": [token_call(base + "__base", j) for j in js],
+             "clean_mod": [token_call(base + "__replace_nasal", j) for j in js],
              "cells": {}}
     for tag, info in sorted(cell_info.items()):
         if not tag.startswith(base):
             continue
-        c = token_call(tag, j)
+        calls = [token_call(tag, j) for j in js]
+        summ = {}
+        for leg in ("probe_frozen_nasal", "probe_primary_nasal", "posterior_nasal"):
+            vals = [c.get(leg) for c in calls]
+            summ[leg] = {"n_nasal": sum(1 for v in vals if v), "n": sum(1 for v in vals if v is not None)}
+        c = {"tokens": calls, "summary": summ}
         c.update(info)
         entry["cells"][tag] = c
     results["pairs"][base] = entry

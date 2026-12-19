@@ -389,8 +389,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (3) EXP-S11 pair EXECUTED+READ (dgx): absolute EXP cell PASS both arms
   both locked rules; paired ΔFA ~0, Δrecall −8 tokens (speaker CI ∋ 0).
   Day-2 NOT-verified item closed with that qualification.
-  (4) PT nasal patching §57 preregistered; capture entry RUNNING on dgx
-  (15 pairs verified by select_pairs); patching smoke next after read.
+  (4) PT nasal patching §57 EXECUTED: capture aligns 3/15 (dgx) + 2/15
+  (dgx2 PTACQ) pairs; α=0 null bit-exact; sweeps 36+24 cells read —
+  TRIM25P-S11 shows bidirectional dose-responsive continuous causal
+  effects at L6/L12/L18 (no sharp localisation), binary flips undefined
+  (clean-host nasal calls); PTACQ read instrumentally inconclusive.
+  EOS diagnose-first dumps queued on SEQSTEP4AR-S23 (night session).
   Budget guard (merged inputs, fresh peers) 176.6/380 used, 203.4 rem
   (22:29Z dgx-side; merged-file rebuild moved the 190.2 midday read —
   standalone sums 61.6+46.4h). Disk 647G/703G. Queues: dgx capture

@@ -514,6 +514,15 @@ measurer exists.
   608/615 ç, x 4 codec/8 real; arm 600/615, x 5/8). Paired ΔFA ≈ 0
   (ns); Δrecall −8 tokens (speaker-cluster CI includes 0). Replication
   of the s23 retention result with a small paired recall dip.
+- **PT nasal causal patching §57 (MEASURED continuous, PROVISIONAL):**
+  TRIM25P-S11: transplanting nasal activations moves frozen probe +
+  posterior scores bidirectionally/dose-responsively at L6/L12/L18
+  (creation saturates α0.5; abolition α1.0 strongest, L18 largest on
+  the cleanest pair); no sharp site. Binary flips undefined — clean
+  oral-twin tokens already call nasal (decodability ≠ realised
+  contrast). PTACQ replication instrumentally inconclusive
+  (posterior sentinel, capped pair). Only 5/30 pairs align under
+  free-running length equality (selection bias stated).
 - **CV17-ar licence (DOCUMENTED):** CC0-1.0 RECORDED from Mozilla legal
   terms in force at CV17.0 release (captured, hashed;
   reviews/20261219_licence). Donor authoritative for internal diagnostic

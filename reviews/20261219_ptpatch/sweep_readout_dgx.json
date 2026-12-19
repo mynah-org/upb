@@ -1,0 +1,1487 @@
+{
+ "thresholds": {
+  "probe_frozen": -4.8571627961617985,
+  "probe_primary": -6.958065029262022,
+  "posterior_f5": -2.0931717344917384
+ },
+ "pairs": {
+  "pt__2959_2564_000020": {
+   "target_js": [
+    39
+   ],
+   "clean_host": [
+    {
+     "filename": "pt__2959_2564_000020__base",
+     "j": 39,
+     "status": "ok",
+     "probe_frozen_score": 22.461316615563106,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 32.66049771111658,
+     "probe_primary_nasal": true,
+     "posterior_f5": 0.3317235786066042,
+     "posterior_nasal": true
+    }
+   ],
+   "clean_mod": [
+    {
+     "filename": "pt__2959_2564_000020__replace_nasal",
+     "j": 39,
+     "status": "ok",
+     "probe_frozen_score": 24.80355140013416,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 33.519141335781924,
+     "probe_primary_nasal": true,
+     "posterior_f5": 2.4812389398264827,
+     "posterior_nasal": true
+    }
+   ],
+   "cells": {
+    "pt__2959_2564_000020__L12_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L12_abolition_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 22.85973537963223,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.47336051436602,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.7223749706235436,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L12_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L12_abolition_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 20.13535868642601,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 29.049414370847302,
+       "probe_primary_nasal": true,
+       "posterior_f5": -0.2070092922990674,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L12_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L12_creation_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 26.956813259043507,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 38.747693525828936,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.1099639332239541,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L12_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L12_creation_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 26.717064153750414,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 43.35560186681671,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.4542331617494284,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L18_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L18_abolition_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 22.026137688235565,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 33.526029837830265,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.5520276350911684,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L18_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L18_abolition_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 20.048043160551735,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 28.982918613167016,
+       "probe_primary_nasal": true,
+       "posterior_f5": 0.41963549863824867,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L18_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L18_creation_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 24.9558736168402,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 36.44921883105967,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.5042982692233342,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L18_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L18_creation_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 24.89002978058204,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 37.13918472032098,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.960861158099398,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L6_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L6_abolition_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 22.663769259236616,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.32235560312917,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.7601007844316694,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L6_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L6_abolition_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 19.75379884542974,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 29.743769754784736,
+       "probe_primary_nasal": true,
+       "posterior_f5": -0.06869988993498355,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L6_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L6_creation_a0p5",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 25.27140386374259,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 42.986095374172066,
+       "probe_primary_nasal": true,
+       "posterior_f5": 0.02785644056536407,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000020__L6_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000020__L6_creation_a1p0",
+       "j": 39,
+       "status": "ok",
+       "probe_frozen_score": 28.729439559460673,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 41.38092192188891,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.213278885048676,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000020__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    }
+   }
+  },
+  "pt__2959_2564_000005": {
+   "target_js": [
+    95
+   ],
+   "clean_host": [
+    {
+     "filename": "pt__2959_2564_000005__base",
+     "j": 95,
+     "status": "ok",
+     "probe_frozen_score": 14.118859220362495,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 16.904067631514437,
+     "probe_primary_nasal": true,
+     "posterior_f5": 4.48670963003,
+     "posterior_nasal": true
+    }
+   ],
+   "clean_mod": [
+    {
+     "filename": "pt__2959_2564_000005__replace_nasal",
+     "j": 95,
+     "status": "ok",
+     "probe_frozen_score": 24.134241465114833,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 34.30995272378587,
+     "probe_primary_nasal": true,
+     "posterior_f5": 4.487638287018549,
+     "posterior_nasal": true
+    }
+   ],
+   "cells": {
+    "pt__2959_2564_000005__L12_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L12_abolition_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 21.94170603937738,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 34.26090585995599,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.638762045043913,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L12_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L12_abolition_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 23.51093015076716,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 34.585234161655,
+       "probe_primary_nasal": true,
+       "posterior_f5": 3.831004331458324,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L12_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L12_creation_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 23.982328124445246,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.17068511631402,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.737152451874006,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L12_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L12_creation_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 24.21732848452295,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 31.47035868401551,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.506355898253818,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L18_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L18_abolition_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 21.746977502254374,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.3322592275393,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.718687817918235,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L18_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L18_abolition_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 5.3306092547631465,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": -3.3650828734895892,
+       "probe_primary_nasal": true,
+       "posterior_f5": -0.574224743404248,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L18_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L18_creation_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 23.828381318318705,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 31.401800150705498,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.694086963044368,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L18_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L18_creation_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 21.850377059549196,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 35.210248050758594,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.362204270340823,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L6_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L6_abolition_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 22.108356956511557,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 33.97635824983165,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.62023033978083,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L6_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L6_abolition_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 28.493827180406257,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 42.81940416589579,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.291027901926988,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L6_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L6_creation_a0p5",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 24.03049915029665,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.087961181398825,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.737697188371202,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__2959_2564_000005__L6_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__2959_2564_000005__L6_creation_a1p0",
+       "j": 95,
+       "status": "ok",
+       "probe_frozen_score": 23.38689850653555,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 30.253466873765802,
+       "probe_primary_nasal": true,
+       "posterior_f5": 4.417896087070613,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      },
+      "posterior_nasal": {
+       "n_nasal": 1,
+       "n": 1
+      }
+     },
+     "target_filename": "pt__2959_2564_000005__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    }
+   }
+  },
+  "pt__9217_6390_000031": {
+   "target_js": [
+    29,
+    45
+   ],
+   "clean_host": [
+    {
+     "filename": "pt__9217_6390_000031__base",
+     "j": 29,
+     "status": "ok",
+     "probe_frozen_score": 11.188293147117754,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 18.21517974605952,
+     "probe_primary_nasal": true,
+     "posterior_f5": 0.18100793361485312,
+     "posterior_nasal": true
+    },
+    {
+     "filename": "pt__9217_6390_000031__base",
+     "j": 45,
+     "status": "ok",
+     "probe_frozen_score": -3.749428324954528,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 15.165804379969819,
+     "probe_primary_nasal": true,
+     "posterior_f5": 2.769458829230853,
+     "posterior_nasal": true
+    }
+   ],
+   "clean_mod": [
+    {
+     "filename": "pt__9217_6390_000031__replace_nasal",
+     "j": 29,
+     "status": "ok",
+     "probe_frozen_score": 10.559706987784018,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 27.819968886028903,
+     "probe_primary_nasal": true,
+     "posterior_f5": 2.9389988490957046,
+     "posterior_nasal": true
+    },
+    {
+     "filename": "pt__9217_6390_000031__replace_nasal",
+     "j": 45,
+     "status": "ok",
+     "probe_frozen_score": -3.743663521370146,
+     "probe_frozen_nasal": true,
+     "probe_primary_score": 14.233921808168398,
+     "probe_primary_nasal": true,
+     "posterior_f5": 2.7732135270086227,
+     "posterior_nasal": true
+    }
+   ],
+   "cells": {
+    "pt__9217_6390_000031__L12_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L12_abolition_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 13.477183615969821,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.58208505555846,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.6151548809536056,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L12_abolition_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.8042905317671654,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 13.260601064081564,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.7905514226139534,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L12_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L12_abolition_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 11.21315102351037,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.56882988989598,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.3713043292350697,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L12_abolition_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -5.129312770629294,
+       "probe_frozen_nasal": false,
+       "probe_primary_score": 15.652180423645168,
+       "probe_primary_nasal": true,
+       "posterior_f5": 3.0301337002713233,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L12_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L12_creation_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 4.932961313017277,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 9.854879531937238,
+       "probe_primary_nasal": true,
+       "posterior_f5": -1.0162494635398582,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L12_creation_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.649309389286902,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 13.864842872376917,
+       "probe_primary_nasal": true,
+       "posterior_f5": 3.1501686268584095,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L12_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L12_creation_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 8.244088440541695,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 36.52982434668457,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.693460471155604,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L12_creation_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.8343213139790144,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 16.62653857449113,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.604909442182697,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L18_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L18_abolition_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 15.526476880126118,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 37.978192798146964,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.328862563054736,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L18_abolition_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.7459721348866424,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 14.588197133038241,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.794227897343262,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L18_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L18_abolition_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 6.091523180839996,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 13.617237583503519,
+       "probe_primary_nasal": true,
+       "posterior_f5": 0.276538795174714,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L18_abolition_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.40017847950116,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 17.646604516468003,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.9459101490553135,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L18_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L18_creation_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 8.975566497103308,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 27.780407090203795,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.352903463333144,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L18_creation_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.662765304608776,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 14.259286993960847,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.9997242948235283,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L18_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L18_creation_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 12.318510861171273,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 29.673600820049067,
+       "probe_primary_nasal": true,
+       "posterior_f5": 3.0358063248830582,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L18_creation_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -5.010613007262281,
+       "probe_frozen_nasal": false,
+       "probe_primary_score": 20.809717039032336,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.2935443483418965,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L6_abolition_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L6_abolition_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 13.720515288115454,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 31.939264685721028,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.427319269412152,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L6_abolition_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.8257850345078888,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 13.171504320292792,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.676903472105373,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L6_abolition_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L6_abolition_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 11.887214875029574,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 32.8235032074943,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.951602632320132,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L6_abolition_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -5.767759462369103,
+       "probe_frozen_nasal": false,
+       "probe_primary_score": 20.001282791971036,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.5855058483441162,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 1,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__replace_nasal",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L6_creation_a0p5": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L6_creation_a0p5",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 5.176978925214968,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 11.792921540635978,
+       "probe_primary_nasal": true,
+       "posterior_f5": -0.87991177862039,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L6_creation_a0p5",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.652778863479936,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 13.98604494920741,
+       "probe_primary_nasal": true,
+       "posterior_f5": 3.128075460541704,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    },
+    "pt__9217_6390_000031__L6_creation_a1p0": {
+     "tokens": [
+      {
+       "filename": "pt__9217_6390_000031__L6_creation_a1p0",
+       "j": 29,
+       "status": "ok",
+       "probe_frozen_score": 7.666098553830498,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 36.79340610805971,
+       "probe_primary_nasal": true,
+       "posterior_f5": 1.6780789809270977,
+       "posterior_nasal": true
+      },
+      {
+       "filename": "pt__9217_6390_000031__L6_creation_a1p0",
+       "j": 45,
+       "status": "ok",
+       "probe_frozen_score": -3.821478089196356,
+       "probe_frozen_nasal": true,
+       "probe_primary_score": 16.532332471280633,
+       "probe_primary_nasal": true,
+       "posterior_f5": 2.6152036507358583,
+       "posterior_nasal": true
+      }
+     ],
+     "summary": {
+      "probe_frozen_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "probe_primary_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      },
+      "posterior_nasal": {
+       "n_nasal": 2,
+       "n": 2
+      }
+     },
+     "target_filename": "pt__9217_6390_000031__base",
+     "patch_status": "applied",
+     "live_steps": 125,
+     "frames": 124,
+     "run_status": "COMPLETE"
+    }
+   }
+  }
+ }
+}

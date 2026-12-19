@@ -54,3 +54,10 @@ Replication capture on PTACQ-S11 queued on dgx2 in parallel.
   patch_run + exporter status until a PER path for quarantined patched
   dirs is confirmed).
 - Generalisation beyond 3 aligned pairs / 1 token each.
+
+## Sweep readout (supersedes "pending" above)
+
+See `SWEEP_READOUT.md`. dgx: bidirectional dose-responsive continuous
+effects at L6/L12/L18, no sharp localisation; binary flips undefined
+(clean-host nasal calls). dgx2 PTACQ: instrumentally inconclusive
+(posterior sentinel, capped pair, reversed creation at L6/L12).
