@@ -12,6 +12,7 @@ from pathlib import Path
 
 cap_dir, ckpt, panel, stage = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
 out_entries = Path(sys.argv[5])
+ID_PREFIX = sys.argv[6] if len(sys.argv) > 6 else "SA-E1-DGX-PTPATCH-"
 pairs_panel = [json.loads(l) for l in open(panel, encoding="utf-8")]
 bases = []
 for r in pairs_panel:
@@ -50,7 +51,7 @@ for base in bases:
                 out_dir = f"/home/gabriele/upb-runtime/exp/nc1/PTPATCH-SWEEP/{tag}"
                 atag = f"{tag}".replace(".", "p").upper()
                 entries.append({
-                    "id": f"SA-E1-DGX-PTPATCH-{atag}",
+                    "id": f"{ID_PREFIX}{atag}",
                     "command": (
                         "UPB_STAGE_ESTIMATE_H=0.15 /home/gabriele/mynah-s2s/.venv-v2/bin/python "
                         "$HOME/upb/experiments/prosody/activation_patching.py "
