@@ -395,6 +395,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   effects at L6/L12/L18 (no sharp localisation), binary flips undefined
   (clean-host nasal calls); PTACQ read instrumentally inconclusive.
   EOS diagnose-first dumps queued on SEQSTEP4AR-S23 (night session).
+  Track C funnel falsifies binary patching: 0/88 clean-separated pairs
+  (oral-context tokens 2/3 separate; nasal-context 6/285) — continuous
+  patching remains the instrument. Neon #13 Stage-A: generated q|k AUC
+  0.525, donor [q] pure (recall 1.0); trimming audit reversed (donor
+  trails shorter than replay). §58 preregistered: Stage0 EOS diagnose
+  gates any step-5 GPU; factored q-dose arms A1/A2 after.
   Budget guard (merged inputs, fresh peers) 176.6/380 used, 203.4 rem
   (22:29Z dgx-side; merged-file rebuild moved the 190.2 midday read —
   standalone sums 61.6+46.4h). Disk 647G/703G. Queues: dgx capture

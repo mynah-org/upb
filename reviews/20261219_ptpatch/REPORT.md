@@ -61,3 +61,20 @@ See `SWEEP_READOUT.md`. dgx: bidirectional dose-responsive continuous
 effects at L6/L12/L18, no sharp localisation; binary flips undefined
 (clean-host nasal calls). dgx2 PTACQ: instrumentally inconclusive
 (posterior sentinel, capped pair, reversed creation at L6/L12).
+
+## Funnel (all88 capture, 2026-12-19 night): clean separation absent in nasal contexts
+
+Capture-all88 PASS (176 gens). Funnel (`funnel.json`, `funnel_classify.py`):
+aligned 13/88; clean-separated (frozen probe, every marked token
+mod≥thr & host<thr) **0/88 pairs, 8/292 tokens**; posterior-separated 3/88.
+Stratification by exporter context: oral-context tokens (n=3) separate
+(host median −15.2 vs mod +12.6); nasal-context tokens (n=285) do not
+(host median +12.1 vs mod +17.2). PT ɐ̃ lives almost always in nasal
+context, where the generator nasalises the oral twin as well — the
+frozen probe reads contextual nasalisation, the generator realises it
+phonetically either way. Consequence: Neon Rank-1 target-span patching
+prerequisite (n≥10 clean-separated pairs) **fails on this pool/
+checkpoint**; binary-flip programme falsified by corpus phonetics.
+Continuous-score patching (§57 sweep) remains the valid instrument.
+Posterior-separated bases (descriptive only): pt__2961_10229_000120,
+pt__5677_4272_000136, pt__4367_3648_000162.

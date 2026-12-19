@@ -523,6 +523,15 @@ measurer exists.
   contrast). PTACQ replication instrumentally inconclusive
   (posterior sentinel, capped pair). Only 5/30 pairs align under
   free-running length equality (selection bias stated).
+- **PT nasal twin separation (MEASURED, funnel n=88 pairs):** frozen-probe
+  clean separation 0/88 pairs; oral-context tokens separate (2/3),
+  nasal-context tokens do not (6/285) — twin ɐ in nasal context is
+  realised nasal-like. Binary patching endpoints unavailable on this
+  pool; continuous-score causality (§57) is the bounded claim type.
+- **Arabic q|k Stage-A (MEASURED):** generated AUC 0.525 (chance),
+  donor real [q] recall 1.000 — genuine generation gap, not threshold
+  or donor dilution. Trimming parity reversed: donor trails shorter
+  than replay trim pool (median 0.13s vs 0.18s).
 - **CV17-ar licence (DOCUMENTED):** CC0-1.0 RECORDED from Mozilla legal
   terms in force at CV17.0 release (captured, hashed;
   reviews/20261219_licence). Donor authoritative for internal diagnostic
