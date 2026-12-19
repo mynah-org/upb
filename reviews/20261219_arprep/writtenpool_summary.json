@@ -1,0 +1,35 @@
+{
+ "W_rows": 10074,
+ "W_speakers": 159,
+ "W_hours": 12.858,
+ "W_files": {
+  "distinct": 16462,
+  "bytes": 4642494056,
+  "mb": 4642.5,
+  "missing_on_dgx": 0
+ },
+ "K_files": {
+  "distinct": 10814,
+  "bytes": 3411605416,
+  "mb": 3411.6,
+  "missing_on_dgx": 0
+ },
+ "W_overlap_K": {
+  "distinct": 2174,
+  "bytes": 670942120,
+  "mb": 670.9,
+  "missing_on_dgx": 0
+ },
+ "W_only": {
+  "distinct": 14288,
+  "bytes": 3971551936,
+  "mb": 3971.6,
+  "missing_on_dgx": 0
+ },
+ "union_WK": {
+  "distinct": 25102,
+  "bytes": 7383157352,
+  "mb": 7383.2,
+  "missing_on_dgx": 0
+ }
+}
