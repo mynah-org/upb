@@ -1,0 +1,20 @@
+CMD: ~/fable-upb-staging/cpu.sh ~/upb/experiments/nc1/entry_preflight.py /home/gabriele/upb-runtime/staging-step4prep2/SEQSTEP4AR_ENTRIES_V2_20261219.json --queue /home/gabriele/upb-runtime/staging-step4prep2/queue_snapshot.json --home /home/gabriele
+Sat Dec 19 09:29:20 PM UTC 2026
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  {
+   "id": "SA-E1-DGX2-SEQSTEP4AR-23-TRAIN",
+   "check": "exposure_contract",
+   "detail": "exposure contract not run: no context supplied; train entry is unchecked for SEQ46-01/02 (pass exposure={...} or the pf CLI --acquire3/--run-train-script/--expected-run-train-sha256/--stage flags to gate it)"
+  },
+  {
+   "id": "SA-E1-DGX2-SEQSTEP4AR-23-PV47-GEN",
+   "check": "seed_unique",
+   "detail": "multiple distinct seeds ['11', '47']: records multiply accordingly"
+  }
+ ],
+ "checked": 15
+}
+EXIT=0

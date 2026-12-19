@@ -1,0 +1,483 @@
+CMD: ~/fable-upb-staging/cpu.sh ~/upb/experiments/r9/exposure_contract.py --entry /home/gabriele/upb-runtime/staging-step4prep2/SEQSTEP4AR_ENTRIES_V2_20261219.json --acquire3 ~/upb/upbn/acquire3.py --run-train-script ~/upb/standalone/run_train.sh --expected-run-train-sha256 84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6 --stage /home/gabriele/fable-upb-staging --home /home/gabriele
+Sat Dec 19 09:29:20 PM UTC 2026
+{
+ "mode": "pre-train",
+ "verdict": "PASS",
+ "ok": true,
+ "schema": "upb-exposure-contract/1",
+ "entries": [
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-ARFS0-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-ARFS0-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "PASS",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-TRAIN",
+    "launcher": "launcher-run_sh",
+    "replay_languages_resolved": [
+     "en",
+     "it",
+     "hi",
+     "xh",
+     "yo",
+     "sw",
+     "cs",
+     "de",
+     "es",
+     "pt"
+    ],
+    "replay_languages_source": "entry --replay-languages",
+    "trainer_default": "en,it,hi,xh,yo,sw,cs",
+    "flag_abbreviations_resolved": [],
+    "declared_excluded": {},
+    "replay_manifest_source": "env UPB_REPLAY_MANIFEST",
+    "replay_manifest": "/home/gabriele/upb-runtime/staging-step4/replay_pvdeespt_trim.jsonl",
+    "replay_manifest_as_written": "/home/gabriele/upb-runtime/staging-step4/replay_pvdeespt_trim.jsonl",
+    "replay_manifest_sha256": "1b4218632021abc3c2e45e8cd6fdde747567b70ca48ef582021b1f1254b247fa",
+    "replay_manifest_counts": {
+     "path": "/home/gabriele/upb-runtime/staging-step4/replay_pvdeespt_trim.jsonl",
+     "sha256": "1b4218632021abc3c2e45e8cd6fdde747567b70ca48ef582021b1f1254b247fa",
+     "n_rows": 3021,
+     "rows_by_language": {
+      "cs": 340,
+      "de": 484,
+      "en": 327,
+      "es": 241,
+      "hi": 284,
+      "it": 374,
+      "pt": 196,
+      "sw": 360,
+      "xh": 70,
+      "yo": 345
+     },
+     "seconds_by_language": {
+      "cs": 1475.064,
+      "de": 6868.46,
+      "en": 1905.352,
+      "es": 3428.86,
+      "hi": 2074.51,
+      "it": 3456.699,
+      "pt": 2853.454,
+      "sw": 1404.42,
+      "xh": 407.86,
+      "yo": 3268.55
+     },
+     "n_rows_with_seconds": 3021,
+     "n_missing_language": 0
+    },
+    "max_replay_rows": "4000",
+    "replay_stratified": false,
+    "allow_zero_replay": false,
+    "donor_manifest_as_written": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+    "donor_manifest_source": "env UPB_DONOR_MANIFEST",
+    "donor_language": "ar",
+    "donor_language_source": "env UPB_DONOR_LANGUAGE",
+    "donor_manifest": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+    "donor_manifest_sha256": "f06103f3616748f1312e67444b9d1e372ff11769f0cfa26d640a3067972fac45",
+    "run_train_scripts": [
+     "/home/gabriele/upb/standalone/run_train.sh"
+    ]
+   },
+   "checks": [
+    {
+     "check": "trainer_default_resolved",
+     "status": "PASS",
+     "detail": "entry overrides --replay-languages; trainer default parsed for the record",
+     "data": {
+      "default": "en,it,hi,xh,yo,sw,cs",
+      "acquire3": "/home/gabriele/upb/upbn/acquire3.py"
+     }
+    },
+    {
+     "check": "replay_manifest_exists",
+     "status": "PASS",
+     "detail": "replay manifest 3021 rows, sha256 1b4218632021...",
+     "data": {
+      "path": "/home/gabriele/upb-runtime/staging-step4/replay_pvdeespt_trim.jsonl",
+      "sha256": "1b4218632021abc3c2e45e8cd6fdde747567b70ca48ef582021b1f1254b247fa",
+      "n_rows": 3021,
+      "rows_by_language": {
+       "cs": 340,
+       "de": 484,
+       "en": 327,
+       "es": 241,
+       "hi": 284,
+       "it": 374,
+       "pt": 196,
+       "sw": 360,
+       "xh": 70,
+       "yo": 345
+      },
+      "seconds_by_language": {
+       "cs": 1475.064,
+       "de": 6868.46,
+       "en": 1905.352,
+       "es": 3428.86,
+       "hi": 2074.51,
+       "it": 3456.699,
+       "pt": 2853.454,
+       "sw": 1404.42,
+       "xh": 407.86,
+       "yo": 3268.55
+      },
+      "n_rows_with_seconds": 3021,
+      "n_missing_language": 0
+     }
+    },
+    {
+     "check": "replay_languages_covers_manifest",
+     "status": "PASS",
+     "detail": "resolved replay_languages cover every manifest language",
+     "data": {
+      "manifest_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "resolved_replay_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "missing_languages": [],
+      "undeclared_missing_languages": [],
+      "excluded_languages": []
+     }
+    },
+    {
+     "check": "replay_effective_rows_positive",
+     "status": "PASS",
+     "detail": "effective (covered) replay rows = 3021 > 0",
+     "data": {
+      "covered_replay_rows": 3021,
+      "covered_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "manifest_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "resolved_replay_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "excluded_languages": [],
+      "allow_zero_replay": false
+     }
+    },
+    {
+     "check": "replay_cap_preserves_coverage",
+     "status": "PASS",
+     "detail": "--max-replay-rows 4000 cap preserves every covered language",
+     "data": {
+      "max_replay_rows": 4000,
+      "replay_stratified": false,
+      "stratified_quota": null,
+      "covered_pool_rows": 3021,
+      "capped_rows": 3021,
+      "capped_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ],
+      "dropped_languages": [],
+      "covered_languages": [
+       "cs",
+       "de",
+       "en",
+       "es",
+       "hi",
+       "it",
+       "pt",
+       "sw",
+       "xh",
+       "yo"
+      ]
+     }
+    },
+    {
+     "check": "donor_manifest_exists",
+     "status": "PASS",
+     "detail": "donor manifest 10074 rows, sha256 f06103f36167...",
+     "data": {
+      "path": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+      "sha256": "f06103f3616748f1312e67444b9d1e372ff11769f0cfa26d640a3067972fac45",
+      "n_rows": 10074,
+      "rows_by_language": {
+       "ar": 10074
+      },
+      "seconds_by_language": {
+       "ar": 41895.108
+      },
+      "n_rows_with_seconds": 10074,
+      "n_missing_language": 0
+     }
+    },
+    {
+     "check": "donor_language_match",
+     "status": "PASS",
+     "detail": "every donor row is language 'ar' (env UPB_DONOR_LANGUAGE)",
+     "data": {
+      "donor_language": "ar",
+      "rows_by_language": {
+       "ar": 10074
+      }
+     }
+    },
+    {
+     "check": "run_train_env_honouring",
+     "status": "PASS",
+     "detail": "effective (last) REPLAY assignment honours UPB_REPLAY_MANIFEST",
+     "data": {
+      "script": "/home/gabriele/upb/standalone/run_train.sh",
+      "assignments": [
+       {
+        "line": 42,
+        "rhs": "${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}",
+        "honours_env": true
+       }
+      ],
+      "effective_assignment": {
+       "line": 42,
+       "rhs": "${UPB_REPLAY_MANIFEST:-$UPB_STAGE/data/r9pool7s/train.jsonl}",
+       "honours_env": true
+      }
+     }
+    },
+    {
+     "check": "run_train_hash",
+     "status": "PASS",
+     "detail": "launcher sha256 matches expected",
+     "data": {
+      "script": "/home/gabriele/upb/standalone/run_train.sh",
+      "sha256": "84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6",
+      "received_expected_keys": [
+       "*"
+      ],
+      "matched_expected_key": "*",
+      "expected": "84dcd9bf841ba23797406e0086bbbc7be0627101a4ef4793b5d3b1146abab5b6"
+     }
+    }
+   ],
+   "excluded_languages": [],
+   "excluded_sources": {}
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-DE500-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-DE500-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-ES500-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-ES500-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PT500-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PT500-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-AR500-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-AR500-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PV500-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PV500-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PV47-GEN",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  },
+  {
+   "mode": "pre-train",
+   "verdict": "SKIP",
+   "ok": true,
+   "schema": "upb-exposure-contract/1",
+   "context": {
+    "entry_id": "SA-E1-DGX2-SEQSTEP4AR-23-PV47-SCORE",
+    "launcher": "other"
+   },
+   "checks": [],
+   "excluded_languages": []
+  }
+ ],
+ "n_entries": 15,
+ "detail": null
+}
+EXIT=0

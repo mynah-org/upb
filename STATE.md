@@ -375,6 +375,30 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   tranche A executed 2026-12-18 (717/766G*; *pre-ar-sync);
   residual audit read-only complete. Budget ≈174/380. M1 pack in
   ~/Downloads + procedure sent. EXP-TRIM25P/PV47 readout running.
+- **DAY-3 SESSION 2026-12-19 (agent migration to Muse Code native;
+  receipts in reviews/20261219_licence|step4prep2|step4read|exps11|ptpatch):**
+  (1) Licence blocker CLOSED as RECORDED: Mozilla Common Voice Legal Terms
+  in force at CV17.0 release (2018-11-30 ed. @1976adb, captured+hashed;
+  edition timeline proves scope) upgraded donor receipt on both workers
+  (backups kept); `upb_guard_donor` re-probed EXIT=0, guard code unchanged.
+  (2) Step-4 diagnostic EXECUTED (15/15 PASS, dgx2): retention dual-bulk
+  PASS vs parent AND anchors DE/ES/PT/PV; AR acquisition PER PASS
+  (0.2919 ≤ floor+0.05; paired vs ARFS0 −0.0277 CI<0); probe legs SPLIT
+  (ʕ|ħ recall 0.969 FA 0; q|k generated recall 0.074 — no q marking);
+  caps FAIL joint PV (7/180, s29=5) + PT Δcaps +3; loops 0. No promotion.
+  (3) EXP-S11 pair EXECUTED+READ (dgx): absolute EXP cell PASS both arms
+  both locked rules; paired ΔFA ~0, Δrecall −8 tokens (speaker CI ∋ 0).
+  Day-2 NOT-verified item closed with that qualification.
+  (4) PT nasal patching §57 preregistered; capture entry RUNNING on dgx
+  (15 pairs verified by select_pairs); patching smoke next after read.
+  Budget guard (merged inputs, fresh peers) 176.6/380 used, 203.4 rem
+  (22:29Z dgx-side; merged-file rebuild moved the 190.2 midday read —
+  standalone sums 61.6+46.4h). Disk 647G/703G. Queues: dgx capture
+  RUNNING, dgx2 drained. **Next:** read capture smoke → patching spec+
+  smoke entry → §57 sweep (cap 2.0 GPU-h); step-5 pool policy needs a
+  caps design (s29 mechanism) before any promotion run. M1 owner
+  labelling still pending. Native subagents cannot SSH (sandbox) —
+  worker work runs in the coordinator session via escalated SSH.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 

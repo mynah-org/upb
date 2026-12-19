@@ -1,0 +1,45 @@
+{
+ "schema": "upb-cv17ar-licence-receipt/2",
+ "status": "RECORDED - official Mozilla legal terms captured with hashes; edition timeline pins the terms in force at CV17.0 collection close and release",
+ "supersedes": "reviews/20261219_arprobe/LICENCE_RECEIPT.json (OPEN; retained unchanged as history)",
+ "dataset": {
+  "name": "Common Voice 17.0, Arabic (ar)",
+  "mirror": {
+   "repo": "fixie-ai/common_voice_17_0",
+   "revision_sha": "34f78a43893414e7b6e271ba94c1d5e05f18b239",
+   "revision_equals_build_revision": true,
+   "gated": false,
+   "ar_examples": {"train": 28369, "validation": 10470, "test": 10480},
+   "pin_source": "reviews/20261219_arprobe/LICENCE_RECEIPT.json (captures byte-identical to arprep)"
+  }
+ },
+ "licence": {
+  "name": "CC0-1.0 (Creative Commons CC0 public domain dedication)",
+  "licence_status": "RECORDED",
+  "governing_text": "Mozilla Common Voice Legal Terms, edition effective 2018-11-30, as link-updated 2022-04-14 (mozilla/legal-docs @1976adb1c55f4bc761eb80df8e67ff078d75d449), section 2: 'We make Mozilla's Common Voice database available under the Creative Commons CC0 public domain dedication... we've waived all copyrights to the extent we can under the law... Mozilla may offer all of your Contributions (including text, recordings, validations, and feedback) to the public under the CC0 public domain dedication.'",
+  "licence_text_sha256": "060049bd9170c5da2cadf8619deeee22a9223a0e97a4d0d7393e6b73937acbbf",
+  "licence_text_file": "captures/terms_2022_1976adb.md"
+ },
+ "version_scope_argument": [
+  "CV17.0 data collection closed 2024-03-14 and the 17.0 dataset was released by the Mozilla Common Voice team on 2024-03-19 (discourse.mozilla.org/t/dataset-17-release/128837, captured).",
+  "GitHub commits API for mozilla/legal-docs en/common_voice_terms.md (captured) lists every revision: 2021-02-03 restructure (2018 edition), 2022-04-14 link update, then nothing until 2024-06-28. The captured 2022 file differs from the captured 2018 file by exactly one URL line; the CC0 text is identical. The terms in force at CV17 collection close and release are therefore the captured 2022 file.",
+  "Current terms (effective 2025-10-31, captured) reaffirm CC0 for Common Voice datasets (distribution via Mozilla Data Collective); the licence dedication is unchanged across editions. MDC distribution conditions (exclusive channel, no speaker-identity determination) postdate the CV17.0 mirror distribution this donor derives from and do not alter the CC0 dedication."
+ ],
+ "captures": [
+  {"file": "captures/terms_2022_1976adb.md", "source_url": "https://raw.githubusercontent.com/mozilla/legal-docs/1976adb1c55f4bc761eb80df8e67ff078d75d449/en/common_voice_terms.md", "sha256": "060049bd9170c5da2cadf8619deeee22a9223a0e97a4d0d7393e6b73937acbbf", "note": "Terms in force at CV17 release (2018-11-30 edition, 2022 link update). Section 2 CC0 dedication."},
+  {"file": "captures/terms_2018_9769a9f.md", "source_url": "https://raw.githubusercontent.com/mozilla/legal-docs/9769a9f31cd5c32945b37509fb94c01b63e5f5d2/en/common_voice_terms.md", "sha256": "267cdde44fda0e25986b8bf1bb15c9cfdeeb467d43dfd4668575a961b208f0e4", "note": "Pre-link-update text; diff vs 2022 file = one URL line (measured)."},
+  {"file": "captures/legal_docs_commits.json", "source_url": "https://api.github.com/repos/mozilla/legal-docs/commits?path=en/common_voice_terms.md&per_page=100", "sha256": "5441e6b5d8cc06a009d05bfa4d5966a080addc3863dec978e49a74686f2e858e", "note": "11 commits; proves no terms edition between 2022-04-14 and 2024-06-28."},
+  {"file": "captures/terms_main.md", "source_url": "https://raw.githubusercontent.com/mozilla/legal-docs/main/en/common_voice_terms.md", "sha256": "2a4151f532a0b7d9bdbf4a8ce4ab686bc7f82e561e3f3a8f33a598211951ad35", "note": "Current terms (effective 2025-10-31): CC0 dedication reaffirmed, MDC distribution."},
+  {"file": "captures/discourse17.json", "source_url": "https://discourse.mozilla.org/t/128837.json", "sha256": "1193947aad19b7ff3c9d0e81a797fa14d72a4a165c5dbb7cb7d8eb15e45d78ac", "note": "Official Mozilla announcement 'Dataset 17 Release', 2024-03-19T14:09:39Z: releasing the 17.0 Common Voice dataset, data through 2024-03-14."},
+  {"file": "captures/playbook_cc0.html", "source_url": "https://common-voice.github.io/community-playbook/sub_pages/cc0waiver_process.html", "sha256": "1c62123214ba8e22c8b027c49ee6a4e0fe6cceb4c7dc5a7ab6c2bc12a61798cf", "note": "Corroborating official playbook: 'Mozilla Common Voice datasets are released under a CC0 No Rights Reserved License'."}
+ ],
+ "capture_date_utc": "2026-12-19 (captured from dgx via curl, size-capped; base64-free text/JSON only; no audio downloaded)",
+ "capture_method": "curl -sL -m 30 --max-filesize caps from dgx; scp to repository; sha256 verified identical worker-side and repository-side for every file",
+ "limits": [
+  "No CV17-ar-specific licence document exists; RECORDED (not VERIFIED) records the licence from the governing Mozilla legal terms for the Common Voice database/releases, scoped to 17.0 by the edition timeline + release announcement above.",
+  "Licence attaches to Mozilla's database/release; fixie-ai is the pinned third-party mirror of that release (revision + split counts pinned in the v1 receipt).",
+  "TSV clip-level cross-check of the donor pool against CV17-ar validated clips (arprobe section 4.2 step 3) was not performed; it bears on pool-completeness claims, not on licence status.",
+  "CC0 covers use; UPB does not redistribute corpus audio. MDC-era distribution conditions (2025-10-31 terms) are recorded for completeness and postdate this donor's source distribution."
+ ],
+ "donor_receipt_update": "R1.receipt.json licence -> CC0-1.0 with this evidence pointer; licence_status CLAIMED_TEXT_OPEN -> RECORDED. manifest_sha256, dev_manifest_sha256 and language unchanged. Worker originals backed up beside the receipt before the edit; guard re-probe recorded in REPORT.md."
+}

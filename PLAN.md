@@ -1418,3 +1418,17 @@ PV+DE+ES+PT pool, dual-bulk + loop gates, joint caps, ARFS0 first);
 for nasal probes (design ready, 0.5–2 GPU-h); (4) step-5 pool
 policy only after step-4 readout (per-language floor ≥60–80 rows).
 Budget 175.3/380 GPU-h used at handoff. Live state: STATE.md.
+
+### 13.19 Day-3 addendum (2026-12-19, migration session; FINDINGS day-3 block)
+Licence closed RECORDED; step-4 diagnostic executed: retention dual-bulk
+PASS everywhere, AR PER acquisition PASS, ʕ|ħ probe leg strong, **q|k
+generated recall 0.074 (not acquired at 500 steps)**; caps still fail
+jointly (seed-29 sensitive). EXP-S11 replication passes absolute cell
+with a −8-token paired recall dip. Next, in order: (1) PT nasal causal
+patching (§57: capture running, then smoke → sweep, cap 2 GPU-h);
+(2) caps mechanism design for seed-29-class draws before any step-5
+promotion attempt (eos_repair diagnose-first candidate, unverified);
+(3) AR q dose question only inside a designed block (donor-share/steps
+for uvular place, cf. Kabyle q history) — not by extending this run;
+(4) M1 owner labelling still pending. Budget ≈176.6/380 (guard read
+22:29Z). Live state: STATE.md.

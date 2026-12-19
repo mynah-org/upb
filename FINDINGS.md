@@ -495,6 +495,30 @@ measurer exists.
   constructions fixed with discriminating tests; pooled-union honesty
   restored). D1-on-SEQDIST validate FAIL stands (regime proven harm).
 
+## Day-3 session (2026-12-19; receipts reviews/20261219_step4read, reviews/20261219_exps11)
+
+- **Step-4 Arabic diagnostic (MEASURED, PROVISIONAL readout):** from
+  TRIM25P-S23, 500 steps CV17-ar donor (licence RECORDED, guard PASS).
+  Retention dual-bulk PASS vs parent AND frozen anchors on DE/ES/PT/PV
+  (tightest PT pooled CI-up +0.0195 vs +0.020 bound). AR acquisition PER
+  PASS (0.2919 ≤ floor 0.265+0.05; paired vs zero-shot ARFS0 −0.0277
+  CI<0). Probe legs split: ʕ|ħ generated recall 0.969 FA 0.000;
+  **q|k generated recall 0.074 (≈ zero-shot 0.056)** — 500 steps at
+  donor-share 0.25 does not acquire q marking on generated audio
+  (codec-tier real recall was 0.819: generation gap, not codec).
+  ħ|h descriptive only (codec REJECTED). Caps FAIL: joint PV 7/180
+  (s11 0, s29 5, s47 2 valid-only), PT Δcaps +3 > +2 guardrail; loops 0.
+  DIAGNOSTIC only, no promotion. §56 gates as written.
+- **EXP ç|x on TRIM25P-S11 lineage (MEASURED, PROVISIONAL readout):**
+  absolute EXP cell PASS both arms under both locked rules (parent
+  608/615 ç, x 4 codec/8 real; arm 600/615, x 5/8). Paired ΔFA ≈ 0
+  (ns); Δrecall −8 tokens (speaker-cluster CI includes 0). Replication
+  of the s23 retention result with a small paired recall dip.
+- **CV17-ar licence (DOCUMENTED):** CC0-1.0 RECORDED from Mozilla legal
+  terms in force at CV17.0 release (captured, hashed;
+  reviews/20261219_licence). Donor authoritative for internal diagnostic
+  training; no redistribution claim.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.

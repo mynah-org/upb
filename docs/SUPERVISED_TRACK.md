@@ -2377,3 +2377,44 @@ primary tier + paired < ARFS0 + q|k/ʕ|ħ probe legs). DIAGNOSTIC label;
 no promotion. Queue fires only after CC0 licence-text capture
 (owner commands in reviews/20261219_arprobe) — entries drafted in
 reviews/20261219_step4entries.
+
+**§56.1 addendum (2026-12-19, coordinator pass; licence closed + entries v2):**
+licence precondition CLOSED as RECORDED — Mozilla Common Voice Legal Terms
+in force at CV17.0 release (2018-11-30 ed., link-updated 2022-04-14,
+mozilla/legal-docs @1976adb) captured with hashes; edition timeline proves
+no intervening edition; donor receipt `licence_status` upgraded on both
+workers (backups kept), `upb_guard_donor` re-probed EXIT=0 on the exact
+TRAIN inputs, guard code unchanged (`reviews/20261219_licence/`).
+Entries v2 (`reviews/20261219_step4prep2/`, 15 entries, sha `6c5b07ac…`):
+v1 13 byte-cloned + PV47 GEN/SCORE pair cloned from the PASS T25PV47
+precedent (`depends=[TRAIN]`) so the joint caps gate is measurable;
+preflight plain+exposure PASS / negative-control FAIL as required;
+charge 2.40 gpu_h (stage-estimates ~3.10). Probe legs (`q|k` provisional
+form, `ʕ|ħ` quotable form; `ħ|h`/`sˤ` diagnostic-only per codec tier) run
+as post-hoc CPU scoring on dgx over the generated AR500/ARFS0 wavs
+(design in the prep2 report §3). Queue order: ARFS0 pair first, outputs
+read (fallback rows = 60 expected), then TRAIN + DE/ES/PT/AR500/PV500/
+PV47 pairs. Budget at queue: 190.2/380 used (fresh guard 2026-12-19).
+
+## 57. PT nasal causal patching (PREREGISTERED 2026-12-19 from reviews/20261218_ptreview section 4; inference-only, derived generations)
+
+Question: does the nasalisation representation act causally in the
+generator, or is it probe-visible only (ptreview claim 2, untested)?
+Design (ptreview §4 verbatim scope): same-checkpoint activation patching
+on nasal/oral minimal pairs from the PT eval panel (rows containing ɐ̃;
+host twin ɐ, single-segment difference, `__base`/`__replace*` suffix
+convention for `activation_capture.select_pairs`), ~15 pairs.
+Checkpoint: SEQSTEP3TRIM25P-S11 on dgx (PT retained 0.240; nasal marking
+retained at this lineage per step-3 readout). Sites:
+transformer.layers.6/12/18; α ∈ {0, 0.5, 1}; directions mod→host
+(creation) and host→mod (abolition); α=0 null must reproduce unpatched
+bit-for-bit per the tool's reading rules. Readout: frozen PT nasal legs
+(`pt_hidden_export` + probe/posterior at R1 thresholds, unchanged);
+primary endpoint paired per-token flip count (McNemar vs α=0);
+integrity guard ΔPER ≤ +0.02 vs unpatched (breaching items reported as
+patch artefacts, not nulls). Cross-checkpoint patching excluded (§26.1
+seam discipline). Cost cap 2.0 GPU-h; one-entry-first: capture smoke
+read (instrument.json/failures) before any patching entry; patching
+smoke (1 pair/layer/α) read before the sweep. A null at all sites does
+not prove the site carries nothing (single donor trajectory, tool
+reading rule 4). No promotion/serving consequence either way.
