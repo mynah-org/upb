@@ -1,0 +1,98 @@
+{
+ "bootstrap_n": 20000,
+ "bootstrap_seed": 20261217,
+ "arms": {
+  "EXPTRIM_parent": {
+   "arm": "EXPTRIM_parent",
+   "status_doc": "COMPLETE",
+   "n_items": 274,
+   "seeds": {
+    "11": 274
+   },
+   "languages": {
+    "de": 274
+   },
+   "valid_languages": {
+    "de": true
+   },
+   "by_condition_language": {
+    "upb_true_cfg2|de": {
+     "per": 0.08639046406665896,
+     "mean_utterance_per": 0.08998472567943644,
+     "ci95_utterance_per": [
+      0.08414118202743172,
+      0.0967468870862318
+     ],
+     "utterances": 274,
+     "hit_max_frames_rate": 0.021897810218978103,
+     "valid": true
+    }
+   },
+   "caps_all": 6,
+   "caps_by_lang": {
+    "de": 6
+   },
+   "mean_utt_per_items": 0.08998472567943644,
+   "n_items_ref_len_missing": 0
+  },
+  "EXPTRIM25P_arm": {
+   "arm": "EXPTRIM25P_arm",
+   "status_doc": "COMPLETE",
+   "n_items": 274,
+   "seeds": {
+    "11": 274
+   },
+   "languages": {
+    "de": 274
+   },
+   "valid_languages": {
+    "de": true
+   },
+   "by_condition_language": {
+    "upb_true_cfg2|de": {
+     "per": 0.08659298692280985,
+     "mean_utterance_per": 0.0915841775563845,
+     "ci95_utterance_per": [
+      0.0852178016877006,
+      0.09804097620371487
+     ],
+     "utterances": 274,
+     "hit_max_frames_rate": 0.04744525547445255,
+     "valid": true
+    }
+   },
+   "caps_all": 13,
+   "caps_by_lang": {
+    "de": 13
+   },
+   "mean_utt_per_items": 0.0915841775563845,
+   "n_items_ref_len_missing": 0
+  }
+ },
+ "paired_PER": {
+  "n_paired_items": 274,
+  "n_units": 274,
+  "n_candidate_items": 274,
+  "n_baseline_items": 274,
+  "coverage_vs_candidate": 1.0,
+  "coverage_vs_baseline": 1.0,
+  "only_candidate_items": 0,
+  "only_baseline_items": 0,
+  "mean_candidate": 0.0915841775563845,
+  "mean_baseline": 0.08998472567943644,
+  "delta_mean": 0.0015994518769480587,
+  "ci95": [
+   -0.0032577383578875304,
+   0.006333384466767122
+  ],
+  "units_better": 106,
+  "units_worse": 135,
+  "units_tied": 33,
+  "caps_candidate_items": 13,
+  "caps_baseline_items": 6,
+  "caps_both": 3,
+  "caps_cand_only": 10,
+  "caps_base_only": 3
+ },
+ "missing": []
+}

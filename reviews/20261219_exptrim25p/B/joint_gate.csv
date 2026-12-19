@@ -1,0 +1,3 @@
+arm,label,caps11,caps29,caps47,n_per_seed,pooled_k,pooled_n,pooled_rate,wilson_lo,wilson_hi,clause1_pooled_le5_of_180,clause1_margin_tokens,clause2_each_le3_of_60,worst_seed_caps,clause2_margin_worst_seed,joint_gate_pooled_le5_and_each_le3,historical_11_29_subtotal,historical_le3_of_120,per_macro_11,per_macro_29,per_macro_47
+S11,SEQSTEP3TRIM25P-S11,2,1,2,60;60;60,5,180,0.027777777777777776,0.011922122033089549,0.06336807044843389,True,0,True,2,1,True,3,True,0.22685394887078628,0.2414304602401746,0.23956882466677953
+S23,SEQSTEP3TRIM25P-S23,1,1,1,60;60;60,3,180,0.016666666666666666,0.005684086620487437,0.04784822803707184,True,2,True,1,2,True,2,True,0.2408083587860652,0.2495623447547517,0.24290265122344415
