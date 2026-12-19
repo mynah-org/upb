@@ -2355,3 +2355,25 @@ also trimmed; **SEQPROP10P (dgx2, after prop10p prep)** — prompt-aware
 10% pool (effective counts targeted, simulation-validated builder).
 Exposure contract APPROVED on re-review (deploy conditions §5;
 authoritative gates must not use --allow-unpinned-run-train).
+
+## 56. Step-4 diagnostic Arabic (PREREGISTERED 2026-12-19 per Neon #12; stage VELDIST8; GPU QUEUE HELD pending licence capture)
+
+**STEP3TRIM25P pair READ OUT (`reviews/20261218_trim25pread/`):** s23
+passes every gated leg; s11 fails only ES absolute (+0.0005 pooled).
+**STEP3TRIM25P-S47:** all legs PASS (DE cumulative margin 0.0003).
+**SEQTRIM-S47:** caps cure replicates third seed (0); PV-macro FAIL-form
+by 0.0015 (sw-driven). **Prompt audit:** H2a unsupported, H2b falsified,
+caps are generation-seed sensitive (seed47 replicates seed29 counts).
+Screen: ARFS0 zero-shot (`--unknown-language null`) then
+**SEQSTEP4AR-S23 (dgx2)**: parent TRIM25P-S23, donor = trimmed
+vowel-written CV17-ar subset (10,074 rows), replay = full trimmed
+PV+DE+ES+PT union (3,021 pool / ~3,018 eff., cap 4000), λ_vel=1.0,
+anchor_eos 0.01, 500 steps seed 23. Gates (Neon #12 forms): dual-bulk
+retention vs parent AND frozen anchors (DEACQ-S23 DE/PV, SEQTRIM-S23
+ES, TRIM25P-S23 PT), catastrophic-loop companion, joint PV caps
+(pooled ≤5/180 AND each-seed ≤3/60 over gen seeds {11,29,47}),
+per-panel caps guardrails, AR acquisition (≤floor+0.05 on expanded
+primary tier + paired < ARFS0 + q|k/ʕ|ħ probe legs). DIAGNOSTIC label;
+no promotion. Queue fires only after CC0 licence-text capture
+(owner commands in reviews/20261219_arprobe) — entries drafted in
+reviews/20261219_step4entries.
