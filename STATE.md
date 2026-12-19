@@ -347,6 +347,34 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Budget 163.42/380 used (216.58 remaining). Disk dgx 416G / dgx2 443G
   free (E1-DERIVED owner-tier decision pending). M1 owner labelling
   pending (morning; fixture verified complete).
+- **DAY-2 SESSION 2026-12-18→19 (owner steer; reports in
+  reviews/20261218_*/ + 20261219_*/):** (1) Exposure contract
+  fail-closed built + SEQ46 regressions, FIX-FIRST → fix → APPROVE
+  (deployed symmetric a30a5962; pinned-hash gate mode only).
+  Retro sweep 122 arms: SEQ46-01 confined to §37 family (+by-design
+  arms unaffected); SEQ46-02 window = dgx2 2026-12-17 (TRIM-S23
+  donor-only → §44 INCONCLUSIVE, SEQ46-03). (2) TRIM builder done;
+  SEQTRIM cures PV caps step2 on 3 seeds (0/2/0), DE intact; prompt
+  hypotheses falsified (prompts clean; caps gen-seed sensitive
+  11→0, 29/47 replicate). (3) Scalable replay: 25% pool PASS step2;
+  prompt-aware 17% (440 eff.) PASS step2 both seeds; at step3 17%
+  fails (legs rotate/seed), 25% trimmed passes s23+s47 fully, s11
+  ES-absolute only (+0.0005). Coverage ≠ better than proportional.
+  Distillation marginal resolved under compression (anchors-off
+  25% PV macro FAIL). (4) eos_repair fix pass#2 + confirm review
+  APPROVE-FOR-EXPERIMENTAL (759e3e8c deployed); D1 SEQDIST FAIL
+  stands. (5) Arabic step-4: Neon #12 CONDITIONAL PROCEED
+  diagnostic from TRIM25P-S23, full trimmed pool; floor PASS
+  expanded (193, clustered CI≤0.30, subset bias stated); probes
+  ʕ|ħ quotable incl codec, q|k provisional-codec, ħ|h codec
+  REJECTED, sˤ rejected; dgx2 sync DONE (W∪F198, hashes verified);
+  entries drafted exposure-PASS — **GPU held ONLY on CC0 licence
+  text capture (owner commands arprobe §4.2; donor guard enforces)**.
+  (6) PT nasal probes independently reviewed (representation
+  quotable, causal untested, patching design ready). Storage
+  tranche A executed 2026-12-18 (717/766G*; *pre-ar-sync);
+  residual audit read-only complete. Budget ≈174/380. M1 pack in
+  ~/Downloads + procedure sent. EXP-TRIM25P/PV47 readout running.
 
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
