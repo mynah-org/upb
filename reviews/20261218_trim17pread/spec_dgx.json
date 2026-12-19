@@ -1,0 +1,46 @@
+{
+  "name": "step3trim17p_dgx",
+  "arms": {
+    "S3TRIM17P": {
+      "DE": "SEQSTEP3TRIM17P-S11DE-EMA/SEQSTEP3TRIM17P-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM17P-S11ES-EMA/SEQSTEP3TRIM17P-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM17P-S11PT-EMA/SEQSTEP3TRIM17P-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM17P-S11PV500-EMA/SEQSTEP3TRIM17P-S11PV500-EMA_preserve/recognition.json"
+    },
+    "TRIM": {
+      "DE": "SEQTRIM-S11DE-EMA/SEQTRIM-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQTRIM-S11ES-EMA/SEQTRIM-S11ES-EMA_preserve/recognition.json",
+      "PV": "SEQTRIM-S11PV500-EMA/SEQTRIM-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S11E500-EMA/DEACQ-S11E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S11PV500-EMA/DEACQ-S11PV500-EMA_preserve/recognition.json"
+    },
+    "S3TRIM2": {
+      "DE": "SEQSTEP3TRIM2-S11DE-EMA/SEQSTEP3TRIM2-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM2-S11ES-EMA/SEQSTEP3TRIM2-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM2-S11PT-EMA/SEQSTEP3TRIM2-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM2-S11PV500-EMA/SEQSTEP3TRIM2-S11PV500-EMA_preserve/recognition.json"
+    },
+    "PTACQ": {
+      "PT": "PTACQ-S11E500-EMA/PTACQ-S11E500-EMA_preserve/recognition.json"
+    },
+    "PTFS0": {
+      "PT": "PTFS0-S11E500-EMA/PTFS0-S11E500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "S3TRIM17P", "TRIM"], ["DE", "S3TRIM17P", "PARENT"], ["DE", "S3TRIM17P", "S3TRIM2"],
+            ["ES", "S3TRIM17P", "TRIM"], ["ES", "S3TRIM17P", "S3TRIM2"],
+            ["PT", "S3TRIM17P", "S3TRIM2"], ["PT", "S3TRIM17P", "PTACQ"], ["PT", "S3TRIM17P", "PTFS0"]],
+  "pv_pairs": [["S3TRIM17P", "TRIM"], ["S3TRIM17P", "S3TRIM2"], ["S3TRIM17P", "PARENT"]],
+  "telemetry": {
+    "S3TRIM17P": "SEQSTEP3TRIM17P-S11/train/train_telemetry.jsonl",
+    "TRIM": "SEQTRIM-S11/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "S3TRIM17P": "SEQSTEP3TRIM17P-S11/train/config.json",
+    "TRIM": "SEQTRIM-S11/train/config.json",
+    "PARENT": "DEACQ-S11/train/config.json",
+    "S3TRIM2": "SEQSTEP3TRIM2-S11/train/config.json"
+  }
+}
