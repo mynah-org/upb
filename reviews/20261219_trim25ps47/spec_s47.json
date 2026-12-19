@@ -1,0 +1,50 @@
+{
+  "name": "step3trim25p_s47_dgx",
+  "arms": {
+    "S3TRIM25P": {
+      "DE": "SEQSTEP3TRIM25P-S47DE-EMA/SEQSTEP3TRIM25P-S47DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM25P-S47ES-EMA/SEQSTEP3TRIM25P-S47ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM25P-S47PT-EMA/SEQSTEP3TRIM25P-S47PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM25P-S47PV500-EMA/SEQSTEP3TRIM25P-S47PV500-EMA_preserve/recognition.json"
+    },
+    "TRIM": {
+      "DE": "SEQTRIM-S47DE-EMA/SEQTRIM-S47DE-EMA_preserve/recognition.json",
+      "ES": "SEQTRIM-S47ES-EMA/SEQTRIM-S47ES-EMA_preserve/recognition.json",
+      "PV": "SEQTRIM-S47PV500-EMA/SEQTRIM-S47PV500-EMA_preserve/recognition.json"
+    },
+    "PARENT": {
+      "DE": "DEACQ-S47E500-EMA/DEACQ-S47E500-EMA_preserve/recognition.json",
+      "PV": "DEACQ-S47PV500-EMA/DEACQ-S47PV500-EMA_preserve/recognition.json"
+    },
+    "S3TRIM25PS11": {
+      "DE": "SEQSTEP3TRIM25P-S11DE-EMA/SEQSTEP3TRIM25P-S11DE-EMA_preserve/recognition.json",
+      "ES": "SEQSTEP3TRIM25P-S11ES-EMA/SEQSTEP3TRIM25P-S11ES-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM25P-S11PT-EMA/SEQSTEP3TRIM25P-S11PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM25P-S11PV500-EMA/SEQSTEP3TRIM25P-S11PV500-EMA_preserve/recognition.json"
+    },
+    "S3TRIM25PS23": {
+      "DE": "SEQSTEP3TRIM25P-S23DE-EMA/SEQSTEP3TRIM25P-S23DE-EMA_preserve/recognition.json",
+      "PT": "SEQSTEP3TRIM25P-S23PT-EMA/SEQSTEP3TRIM25P-S23PT-EMA_preserve/recognition.json",
+      "PV": "SEQSTEP3TRIM25P-S23PV500-EMA/SEQSTEP3TRIM25P-S23PV500-EMA_preserve/recognition.json"
+    },
+    "PTACQ": {
+      "PT": "PTACQ-S11E500-EMA/PTACQ-S11E500-EMA_preserve/recognition.json"
+    },
+    "PTFS0": {
+      "PT": "PTFS0-S11E500-EMA/PTFS0-S11E500-EMA_preserve/recognition.json"
+    }
+  },
+  "pairs": [["DE", "S3TRIM25P", "TRIM"], ["DE", "S3TRIM25P", "PARENT"], ["DE", "S3TRIM25P", "S3TRIM25PS11"], ["DE", "S3TRIM25P", "S3TRIM25PS23"],
+            ["ES", "S3TRIM25P", "TRIM"],
+            ["PT", "S3TRIM25P", "PTACQ"], ["PT", "S3TRIM25P", "PTFS0"], ["PT", "S3TRIM25P", "S3TRIM25PS11"], ["PT", "S3TRIM25P", "S3TRIM25PS23"]],
+  "pv_pairs": [["S3TRIM25P", "TRIM"], ["S3TRIM25P", "PARENT"], ["S3TRIM25P", "S3TRIM25PS11"], ["S3TRIM25P", "S3TRIM25PS23"]],
+  "telemetry": {
+    "S3TRIM25P": "SEQSTEP3TRIM25P-S47/train/train_telemetry.jsonl",
+    "TRIM": "SEQTRIM-S47/train/train_telemetry.jsonl"
+  },
+  "configs": {
+    "S3TRIM25P": "SEQSTEP3TRIM25P-S47/train/config.json",
+    "TRIM": "SEQTRIM-S47/train/config.json",
+    "PARENT": "DEACQ-S47/train/config.json"
+  }
+}
