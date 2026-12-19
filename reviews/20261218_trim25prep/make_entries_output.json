@@ -1,0 +1,171 @@
+{
+ "source_entries": "/home/gabriele/upb-runtime/staging-trim25p/SEQSTEP3TRIM17P_ENTRIES_20261218.json",
+ "source_entries_sha256": "b3a1d9c0f470377af83cd58f643f7ffc0bfcd76d6f512b596a99c20a91aa6e2c",
+ "output_entries": "/home/gabriele/upb-runtime/staging-trim25p/SEQSTEP3TRIM25P_ENTRIES_DRAFT_20261218.json",
+ "output_entries_sha256": "b3c8e9f17cb2e48edcf0b697b2c7a300194b6fa696016f9abfc3e3aec4170e6f",
+ "entries_count": 9,
+ "declared_gpu_h_total": 1.65,
+ "entries": [
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-TRAIN",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-TRAIN",
+   "renamed": true,
+   "command_tokens_removed": [
+    "UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/staging-trim17p/replay_dees_trim17p.jsonl",
+    "SEQSTEP3TRIM17P-S11"
+   ],
+   "command_tokens_added": [
+    "UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/staging-trim25p/replay_dees_trim25p.jsonl",
+    "SEQSTEP3TRIM25P-S11"
+   ],
+   "depends": null,
+   "gpu_h": 0.6
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-DE500-GEN",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-DE500-GEN",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11DE-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11/train/checkpoint_000500.pt"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11DE-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11/train/checkpoint_000500.pt"
+   ],
+   "depends": null,
+   "gpu_h": 0.3
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-DE500-SCORE",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-DE500-SCORE",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11DE-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11DE-EMA/gen_de500"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11DE-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11DE-EMA/gen_de500"
+   ],
+   "depends": [
+    "SA-E1-DGX-SEQSTEP3TRIM25P-11-DE500-GEN"
+   ],
+   "gpu_h": 0.0
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-ES500-GEN",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-ES500-GEN",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11ES-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11/train/checkpoint_000500.pt"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11ES-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11/train/checkpoint_000500.pt"
+   ],
+   "depends": null,
+   "gpu_h": 0.3
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-ES500-SCORE",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-ES500-SCORE",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11ES-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11ES-EMA/gen_es500"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11ES-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11ES-EMA/gen_es500"
+   ],
+   "depends": [
+    "SA-E1-DGX-SEQSTEP3TRIM25P-11-ES500-GEN"
+   ],
+   "gpu_h": 0.0
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-PT500-GEN",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-PT500-GEN",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11PT-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11/train/checkpoint_000500.pt"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11PT-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11/train/checkpoint_000500.pt"
+   ],
+   "depends": null,
+   "gpu_h": 0.3
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-PT500-SCORE",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-PT500-SCORE",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11PT-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11PT-EMA/gen_pt500"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11PT-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11PT-EMA/gen_pt500"
+   ],
+   "depends": [
+    "SA-E1-DGX-SEQSTEP3TRIM25P-11-PT500-GEN"
+   ],
+   "gpu_h": 0.0
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-PV500-GEN",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-PV500-GEN",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11PV500-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11/train/checkpoint_000500.pt"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11PV500-EMA",
+    "$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11/train/checkpoint_000500.pt"
+   ],
+   "depends": null,
+   "gpu_h": 0.15
+  },
+  {
+   "old_id": "SA-E1-DGX-SEQSTEP3TRIM17P-11-PV500-SCORE",
+   "new_id": "SA-E1-DGX-SEQSTEP3TRIM25P-11-PV500-SCORE",
+   "renamed": true,
+   "command_tokens_removed": [
+    "SEQSTEP3TRIM17P-S11PV500-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM17P-S11PV500-EMA/gen_pv"
+   ],
+   "command_tokens_added": [
+    "SEQSTEP3TRIM25P-S11PV500-EMA@$HOME/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11PV500-EMA/gen_pv"
+   ],
+   "depends": [
+    "SA-E1-DGX-SEQSTEP3TRIM25P-11-PV500-GEN"
+   ],
+   "gpu_h": 0.0
+  }
+ ],
+ "parent": {
+  "glob_pattern": "/home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11/train/checkpoint_*.pt",
+  "glob_matches": [
+   "/home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11/train/checkpoint_000500.pt"
+  ],
+  "constructed_path": "/home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11/train/checkpoint_000500.pt",
+  "canonical_path": "/home/gabriele/upb-runtime/exp/nc1/SEQTRIM-S11/train/checkpoint_000500.pt",
+  "expected_sha256": "42ca04f8e6aea07a8e75fc183bce15c98302068409185001d6d0cdc9557b732f",
+  "sha256": "42ca04f8e6aea07a8e75fc183bce15c98302068409185001d6d0cdc9557b732f",
+  "size_bytes": 5021307697
+ },
+ "replay_env_swap": {
+  "UPB_REPLAY_MANIFEST": {
+   "old": "/home/gabriele/upb-runtime/staging-trim17p/replay_dees_trim17p.jsonl",
+   "new": "/home/gabriele/upb-runtime/staging-trim25p/replay_dees_trim25p.jsonl",
+   "new_sha256": "e7d8108674886dbb22687e11297fae1bfcf8ad428cf2d4e4de6a24f05e2901da"
+  }
+ },
+ "unchanged_envs": {
+  "UPB_GATE_STAGE": "VELDIST8",
+  "UPB_DONOR_MANIFEST": "/home/gabriele/upb-runtime/staging-trim4/pt_dose/R1.jsonl",
+  "UPB_DONOR_DEV_MANIFEST": "/home/gabriele/upb-runtime/exp/s1/pt_dose/dev.jsonl",
+  "UPB_DONOR_LANGUAGE": "pt",
+  "UPB_DONOR_RECEIPT": "/home/gabriele/upb-runtime/staging-trim4/pt_dose/R1.receipt.json"
+ },
+ "scope_note": "SEQSTEP3TRIM25P-S11 = exact SEQSTEP3TRIM17P recipe (parent SEQTRIM-S11 ckpt, trimmed PT donor staging-trim4) with ONLY the replay manifest swapped to the prompt-aware ~25% compressed trimmed pool (staging-trim25p, 728 pool / 706 simulated effective). Discriminator for the step-3 s11 PV-macro failure of the 17% pool (CI-up +0.0239, xh-led; caps passed)."
+}

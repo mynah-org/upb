@@ -1,0 +1,34 @@
+deduped_by_language {'cs': 340, 'de': 484, 'en': 327, 'es': 241, 'hi': 284, 'it': 374, 'sw': 360, 'xh': 70, 'yo': 345} total 2825
+it_rows 374
+k=90 eff=81 jump=1 last=it__4971_4125_000055 speaker=it-4971 self_prompt=False prompt_audio=False
+k=91 eff=83 jump=2 last=it__2858_2532_000043 speaker=it-2858 self_prompt=False prompt_audio=False
+k=92 eff=84 jump=1 last=it__1595_1245_000428 speaker=it-1595 self_prompt=False prompt_audio=False
+k=93 eff=85 jump=1 last=it__r9__9914492564468389195 speaker=it-utt-9914492564468389195 self_prompt=True prompt_audio=True
+k=94 eff=86 jump=1 last=it__r9__4998_10011_000322 speaker=it-4998 self_prompt=True prompt_audio=True
+k=95 eff=87 jump=1 last=it__r9__2033_10011_000120 speaker=it-2033 self_prompt=True prompt_audio=True
+k=96 eff=88 jump=1 last=it__r9__8231172601810939603 speaker=it-utt-8231172601810939603 self_prompt=True prompt_audio=True
+k=97 eff=89 jump=1 last=it__r9__541088808648590872 speaker=it-utt-541088808648590872 self_prompt=True prompt_audio=True
+k=98 eff=90 jump=1 last=it__r9__4998_10011_000002 speaker=it-4998 self_prompt=True prompt_audio=True
+k=99 eff=91 jump=1 last=it__4971_4125_000198 speaker=it-4971 self_prompt=False prompt_audio=False
+k=100 eff=92 jump=1 last=it__r9__8402482049028987209 speaker=it-utt-8402482049028987209 self_prompt=True prompt_audio=True
+k=101 eff=93 jump=1 last=it__r9__4971_4125_000222 speaker=it-4971 self_prompt=True prompt_audio=True
+k=102 eff=95 jump=2 last=it__644_2532_000144 speaker=it-644 self_prompt=False prompt_audio=False
+k=103 eff=96 jump=1 last=it__r9__17383979152745542039 speaker=it-utt-17383979152745542039 self_prompt=True prompt_audio=True
+k=104 eff=97 jump=1 last=it__r9__5010_4125_000112 speaker=it-5010 self_prompt=True prompt_audio=True
+k=105 eff=98 jump=1 last=it__r9__5010_4125_000186 speaker=it-5010 self_prompt=True prompt_audio=True
+k=106 eff=99 jump=1 last=it__r9__7444_6589_000118 speaker=it-7444 self_prompt=True prompt_audio=True
+k=107 eff=100 jump=1 last=it__r9__12799870848462481097 speaker=it-utt-12799870848462481097 self_prompt=True prompt_audio=True
+k=108 eff=101 jump=1 last=it__r9__9857907838165260951 speaker=it-utt-9857907838165260951 self_prompt=True prompt_audio=True
+k=109 eff=102 jump=1 last=it__r9__1595_1245_000042 speaker=it-1595 self_prompt=True prompt_audio=True
+k=110 eff=103 jump=1 last=it__r9__6782865091699153341 speaker=it-utt-6782865091699153341 self_prompt=True prompt_audio=True
+k=111 eff=104 jump=1 last=it__r9__9657_8906_000020 speaker=it-9657 self_prompt=True prompt_audio=True
+k=112 eff=106 jump=2 last=it__10842_10011_000089 speaker=it-10842 self_prompt=False prompt_audio=False
+k=113 eff=107 jump=1 last=it__4705_4125_000138 speaker=it-4705 self_prompt=False prompt_audio=False
+k=114 eff=108 jump=1 last=it__9657_8906_000077 speaker=it-9657 self_prompt=False prompt_audio=False
+k=115 eff=109 jump=1 last=it__r9__6744_5862_000028 speaker=it-6744 self_prompt=True prompt_audio=True
+eff94_attained False
+first_k_eff93 101
+first_k_eff95 102
+monotonic_nondecreasing True
+deduped_based_it_target 94
+effective_based_it_target_full373 93
