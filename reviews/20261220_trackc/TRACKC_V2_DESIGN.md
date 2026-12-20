@@ -102,3 +102,37 @@ steps). Neon #17 verdict ADOPT-WITH-CHANGES:
   substitution, not learned mediation); sham collapse
   (entanglement → subspace methods needed); large tokenization
   non-alignment fraction.
+
+## Addendum 2 (2026-12-21, Neon #18 + prefill/precheck receipts)
+
+Prefill verified (`ARCHITECTURE_PREFILL_VERIFICATION.md`): one
+prefill into KV cache, AR steps attend to cache. Token precheck
+(`PRECHECK_ROUTE_A.md`): 28/35 pairs are pure 2-token insertions
+(combining-diacritic byte pieces after the base segment; polarity
+H1 verified), 7/35 COMPLEX_DIFF, 0/35 equal-length substitutions.
+Strict route A therefore does not exist on current panels; the
+Stage-1 protocol is Neon #18's anchored-span design:
+
+- **Stratum:** PRIMARY_PURE_INS2 (28 pairs) primary; COMPLEX_DIFF
+  (7) excluded with missing-sample bounds on the full panel.
+  Per-pair assert: insertion follows base segment token.
+- **A1 primary (sufficiency/mediation, NOT necessity):** donor
+  suffix-anchored transplant, k=1 primary / k=2 secondary,
+  mid-to-late prefill layers, residual-stream patching.
+  Reverse direction is a diagnostic readout only ([d1,d2] KV
+  bypass is structural).
+- **A2 secondary:** segment-final transplant, mid/late layers,
+  hard base-segment-identity gate.
+- **A3 deferred** until A1/A2 passes; then strict leave-one-pair-out
+  with Δ_wrong and zero-shift contrasts.
+- **Adapted falsifiers:** self-patch plumbing identity; distant-
+  suffix +2-shift off-target (prefix controls forbidden);
+  synthetic same-host mod_wrong donor; Layer-0 A1 as negative
+  zero-signal falsifier; local integrity gates (base segment +
+  suffix intelligibility) on top of STIT audio gates.
+- **Branch rule (locked):** A1 passes → A3. A1+A2 fail → pivot to
+  equal-length mod_A<->mod_B patching + AR KV masking of [d1,d2].
+  No new corpus and no A3 before that branch decision.
+
+Implementation surface: `activation_patching.py` prefill-hook mode.
+Independent review + worker smoke gate any GPU entry (as §61.1).
