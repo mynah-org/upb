@@ -7,7 +7,7 @@ from pathlib import Path
 snippet = (
     "python3 -c 'import json,sys; r=int(sys.argv[2]); "
     "json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},"
-    "open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/result.json"
+    "open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json"
 )
 cmd = (
     "UPB_STAGE_ESTIMATE_H=0.2 /home/gabriele/mynah-s2s/.venv-v2/bin/python "
@@ -26,6 +26,7 @@ entry = {
     "command": cmd,
     "status": "PENDING",
     "depends": [],
+    "pass_statuses": ["COMPLETE"],
     "expect": {"version": 1, "stages": [
         {"name": "results", "nonempty": [
             "/home/gabriele/upb-runtime/exp/nc1/GRADPROBE3-TRIM25P/results.json"]}]},
