@@ -2616,6 +2616,13 @@ falsifier to the TRIM25P captured pool on dgx after symmetric
 deploy (dgx2 deployed sha `7b04fc19…`; dgx pending idle worker).
 Shared-prefix + span-only Track C v2 design follows the falsifier
 outcome (Neon #15 rank-1), with its own falsifiers from the start.
+**Falsifier-1 read 2026-12-20: INCONCLUSIVE (instrument)** on the
+PTACQ pool — no pair has both valid matched and mismatched cells
+(240-frame cap breaches mirror-image), and applied mismatched cells
+collapse probe scores off-manifold in both directions instead of
+null or matched-like effects (`reviews/20261220_trackc/FALSIFY1_RECEIPT.md`).
+Scaled TRIM25P-pool falsifier still owed (dgx deploy when idle);
+shared-prefix/span-only v2 remains the principled successor.
 
 **61.2 Q5 gradient-cosine probe (Neon #15 Q5 step 2).**
 `upbn/grad_probe3.py` (reviewed, 14 tests;
