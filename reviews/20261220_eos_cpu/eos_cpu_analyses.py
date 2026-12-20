@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "experiments" / "r9
 from eos_replay import classify, replay  # noqa: E402
 
 DATA = Path(__file__).parent / "data"
-ARMS = ["PAR", "A1", "A2"]
+ARMS = sys.argv[1].split(",") if len(sys.argv) > 1 else ["PAR", "A1", "A2"]
 THRESHOLD, COUNTDOWN = -1.0, 1
 
 
@@ -70,7 +70,7 @@ def main():
     print("\n== transition matrices (item class PAR -> child, valid in both) ==")
     by_id = {a: {r["id"]: r for r in rows} for a, rows in arms.items()}
     out["transitions"] = {}
-    for child in ("A1", "A2"):
+    for child in [a for a in ARMS if a != "PAR"]:
         common = [i for i in by_id["PAR"] if i in by_id[child]]
         for grp, sel in (("PV", lambda r: r["language"] != "pt"),
                          ("PT", lambda r: r["language"] == "pt")):

@@ -1,161 +1,55 @@
 {
- "PAR/PV": {
+ "B3/PV": {
   "late": {
-   "n": 42,
-   "median_rate_ph_s": 15.484,
-   "median_fpp": 0.807,
-   "median_tail_s": 0.09,
-   "nonspeech_tail_share": 0.286
-  },
-  "good": {
-   "n": 32,
-   "median_rate_ph_s": 13.336,
-   "median_fpp": 0.937,
-   "median_tail_s": 4.63,
-   "nonspeech_tail_share": 0.656
-  },
-  "early": {
-   "n": 6,
-   "median_rate_ph_s": 3.959,
-   "median_fpp": 3.172,
-   "median_tail_s": 3.71,
-   "nonspeech_tail_share": 1.0
-  },
-  "never": {
-   "n": 3,
-   "median_rate_ph_s": 13.889,
-   "median_fpp": 0.9,
-   "median_tail_s": 0.12,
-   "nonspeech_tail_share": 0.333
-  }
- },
- "PAR/PT": {
-  "late": {
-   "n": 5,
-   "median_rate_ph_s": 11.972,
-   "median_fpp": 1.044,
-   "median_tail_s": 0.08,
-   "nonspeech_tail_share": 0.0
-  },
-  "good": {
-   "n": 22,
-   "median_rate_ph_s": 11.857,
-   "median_fpp": 1.054,
-   "median_tail_s": 5.52,
-   "nonspeech_tail_share": 0.636
-  },
-  "early": {
-   "n": 5,
-   "median_rate_ph_s": 8.599,
-   "median_fpp": 1.454,
-   "median_tail_s": 7.04,
-   "nonspeech_tail_share": 1.0
-  }
- },
- "A1/PV": {
-  "late": {
-   "n": 37,
-   "median_rate_ph_s": 15.877,
+   "n": 31,
+   "median_rate_ph_s": 15.873,
    "median_fpp": 0.787,
-   "median_tail_s": 0.1,
-   "nonspeech_tail_share": 0.324
-  },
-  "good": {
-   "n": 37,
-   "median_rate_ph_s": 13.366,
-   "median_fpp": 0.935,
-   "median_tail_s": 7.22,
-   "nonspeech_tail_share": 0.676
-  },
-  "early": {
-   "n": 7,
-   "median_rate_ph_s": 3.596,
-   "median_fpp": 3.476,
-   "median_tail_s": 4.78,
-   "nonspeech_tail_share": 0.857
-  },
-  "never": {
-   "n": 4,
-   "median_rate_ph_s": 13.867,
-   "median_fpp": 0.901,
-   "median_tail_s": 0.1,
-   "nonspeech_tail_share": 0.25
-  }
- },
- "A1/PT": {
-  "late": {
-   "n": 3,
-   "median_rate_ph_s": 12.577,
-   "median_fpp": 0.994,
    "median_tail_s": 0.08,
-   "nonspeech_tail_share": 0.333
+   "nonspeech_tail_share": 0.258
   },
   "good": {
-   "n": 23,
-   "median_rate_ph_s": 11.915,
-   "median_fpp": 1.049,
-   "median_tail_s": 7.82,
-   "nonspeech_tail_share": 0.696
+   "n": 38,
+   "median_rate_ph_s": 14.193,
+   "median_fpp": 0.881,
+   "median_tail_s": 7.29,
+   "nonspeech_tail_share": 0.684
   },
   "early": {
-   "n": 8,
-   "median_rate_ph_s": 8.745,
-   "median_fpp": 1.43,
-   "median_tail_s": 3.43,
-   "nonspeech_tail_share": 0.75
-  }
- },
- "A2/PV": {
-  "late": {
-   "n": 37,
-   "median_rate_ph_s": 15.833,
-   "median_fpp": 0.789,
-   "median_tail_s": 0.08,
-   "nonspeech_tail_share": 0.27
-  },
-  "good": {
-   "n": 35,
-   "median_rate_ph_s": 13.902,
-   "median_fpp": 0.899,
-   "median_tail_s": 3.26,
-   "nonspeech_tail_share": 0.629
-  },
-  "early": {
-   "n": 4,
-   "median_rate_ph_s": 3.873,
-   "median_fpp": 3.327,
-   "median_tail_s": 0.86,
-   "nonspeech_tail_share": 0.75
-  }
- },
- "A2/PT": {
-  "late": {
-   "n": 3,
-   "median_rate_ph_s": 11.705,
-   "median_fpp": 1.068,
-   "median_tail_s": 0.12,
-   "nonspeech_tail_share": 0.333
-  },
-  "good": {
-   "n": 22,
-   "median_rate_ph_s": 11.881,
-   "median_fpp": 1.052,
-   "median_tail_s": 0.13,
-   "nonspeech_tail_share": 0.455
-  },
-  "early": {
-   "n": 3,
-   "median_rate_ph_s": 8.95,
-   "median_fpp": 1.397,
-   "median_tail_s": 1.6,
-   "nonspeech_tail_share": 1.0
+   "n": 5,
+   "median_rate_ph_s": 8.011,
+   "median_fpp": 1.56,
+   "median_tail_s": 4.98,
+   "nonspeech_tail_share": 0.8
   },
   "never": {
    "n": 1,
-   "median_rate_ph_s": 11.268,
-   "median_fpp": 1.109,
-   "median_tail_s": 0.1,
+   "median_rate_ph_s": 12.445,
+   "median_fpp": 1.004,
+   "median_tail_s": -0.04,
    "nonspeech_tail_share": 0.0
+  }
+ },
+ "B3/PT": {
+  "late": {
+   "n": 3,
+   "median_rate_ph_s": 11.381,
+   "median_fpp": 1.098,
+   "median_tail_s": 0.08,
+   "nonspeech_tail_share": 0.0
+  },
+  "good": {
+   "n": 22,
+   "median_rate_ph_s": 11.788,
+   "median_fpp": 1.06,
+   "median_tail_s": 7.84,
+   "nonspeech_tail_share": 0.955
+  },
+  "early": {
+   "n": 7,
+   "median_rate_ph_s": 7.075,
+   "median_fpp": 1.767,
+   "median_tail_s": 5.04,
+   "nonspeech_tail_share": 1.0
   }
  }
 }

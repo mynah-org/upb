@@ -2643,6 +2643,11 @@ driver at this dose. Trimming builder + receipt + independent
 review precede queueing. CPU evidence already fixed
 (`reviews/20261220_eos_cpu/`): bias cure falsified, PV late
 item-persistent inherited, late=fast/early=slow speech.
+**Condition evaluated 2026-12-20:** B3b PV late = 36.0% (official
+diagnose; parent .500 / A1 .441 / A2 .460) — below the ≥40%
+condition; **§61.3 does not fire.** B3b's dominant EOS defect is PT
+premature-stop 30.4% (worst arm), which trimming does not address
+mechanistically (`reviews/20261220_eos_cpu/B3B_EOS.md`).
 
 **61.4 Dose extension (CONDITIONAL on §60 tree).** 3000-step
 natural-dose arm (proper LR schedule, not dead-LR continuation)

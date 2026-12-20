@@ -63,7 +63,7 @@ def med(rows, key):
 
 def main():
     res = {}
-    for arm in ("PAR", "A1", "A2"):
+    for arm in (sys.argv[1].split(",") if len(sys.argv) > 1 else ("PAR", "A1", "A2")):
         rows = load(arm)
         for grp, sel in (("PV", lambda r: r["language"] != "pt"), ("PT", lambda r: r["language"] == "pt")):
             sub = [r for r in rows if sel(r)]
