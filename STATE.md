@@ -39,6 +39,33 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   R1/R1B EOS dumps on dgx after FT batch (PT-premature dose-vs-seed question). §61 preregistered
   in SUPERVISED_TRACK §61. Ledger owed: save-every-list builder defect + result.json naming defect.
 
+## §61 EXECUTION + §62 PREREG — 2026-12-20T23:55Z (overnight window, Muse Code native)
+
+- **Budget rimisurato: 188.5/380** (guard end-to-end da dgx 23:41Z, incl. 0.5 peer margin;
+  entry-wall 187.98). Nessun reset, nessun guard toccato.
+- **D3a/D3b RUNNING in parallelo:** D3a (3000-step natural, seed23, LR costante misurata)
+  su dgx da ~23:34Z; D3b (stesso + PT replay context-expanded: 196 righe, 52 speaker
+  two-token, secondi ×1.024, eval-disjoint) su dgx2 da 23:39Z. Watcher attivi su entrambi.
+  Coppia matched per Neon #16; promotion resta HALTED.
+- **Incidenti D3B-01..03** (receipt `reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md`):
+  append al file queue sbagliato su dgx2; `mkdir -p` che fa rifiutare eos_dump (rc6,
+  fail-closed — retry R1B accodati su dgx, dump D3A-C1000/2000/3000 da ritentare
+  all'harvest); `grad_probe3.py` in `upbn/` fa rifiutare il ledger gate r8 — modulo
+  preservato byte-identical fuori dal checkout (`staging-step4/held-from-checkout/`),
+  nessun gate modificato. Costo GPU degli incidenti ≈ 0.
+- **Track C v2 alignment: NON disponibile nelle capture esistenti** (verificato:
+  `segments` è un conteggio, nessuna mappa token→step; receipt
+  `reviews/20261220_trackc/ALIGNMENT_VERIFICATION.md`). Route A (span su posizioni
+  token nel prefix, esatta) vs route B (alignment derivato da audio) → consulto Neon
+  prima di qualsiasi implementazione.
+- **§62 preregistrato** (SUPERVISED_TRACK §62): enlarged q panel n≥150 (oggi 54 item /
+  24 speaker), soglie §59 invariate, confronti primari D3a-vs-B3b (dose) e
+  D3b-vs-D3a (contesto); manifest hash-frozen prima di ogni generazione §62.
+- **Next:** harvest D3a/D3b (panels, curve probe C500–3000, EOS diagnose
+  1000/2000/3000 + retry dump, giudizio dose falsifier: plateau ≤+.02 recall e
+  AUC ≤.87 chiude la linea dose); consulto Neon su Track C route A/B e §62 panel;
+  findings ledger S62-01..03 owed.
+
 ## COORDINATOR TAKEOVER — 2026-12-15 (owner GO; P0–P3 in `reviews/20261215_research/` receipts)
 
 - **Roles/process:** coordinator now executes directly; Neon High only for major scientific decisions; Luna is a

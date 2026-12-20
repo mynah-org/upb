@@ -2679,3 +2679,64 @@ fluctuation branches close the dose line per §60. Promotion
 remains halted until all five Neon #15 gates hold on a candidate
 (2-seed q+PT, clean EOS/8-seed caps, capability matrix,
 receipts/IPA provenance, specification review).
+
+**§61 execution addendum (2026-12-20 night).** §61.4 fired (§60 R1
+replicate MET the tree criterion; R1B curve still rising at 2000).
+Matched D3a/D3b pair (Neon #16): D3a = 3000-step natural dose,
+exact B3b recipe (constant LR, `lr_min_ratio=1.0` measured — not
+cosine), seed 23, on dgx; D3b = same with speaker-maximized PT
+replay slice (196 rows, 52 two-token speakers, seconds ratio 1.024,
+eval-disjoint; receipt in `reviews/20261220_s61prep/`), on dgx2.
+Enqueue incidents D3B-01..03 (wrong queue file, eos_dump mkdir
+refusal, grad_probe3 ledger-gate refusal) recorded in
+`reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md`; all failed
+closed, no gate edited. Both trains RUNNING from 23:39Z.
+
+## 62. Enlarged q panel evaluation (PREREGISTERED 2026-12-20; Neon #16)
+
+DIAGNOSTIC_ONLY. Promotion remains HALTED; this section licenses at
+most a §60-style promotion-candidate DESIGN if every §59 branching
+condition holds on the enlarged panel. No §62 generation entry may
+queue before the panel manifest is built, hash-frozen, and recorded
+here (Neon #16: enlarged panel must be preregistered before §62
+evaluation; thresholds unchanged).
+
+**Panel.** Plain-k/q Arabic evaluation items, n ≥ 150 target items
+(current §59/§60 panel: 54 common items, 24 speakers,
+`r1_probe_delta.json`; recall SE ≈ 0.065 — the CI-lo leg
+is under-powered at that size). Construction reuses the existing
+ar-probe panel builder and item filters verbatim; only the item
+count grows (next eligible items from the same eval pool, same
+selection rules). Frozen manifest sha256 recorded in this section
+before first generation. Speakers eval-disjoint from the AR donor
+train pool (asserted by builder, receipted). GT-side twins (plain k)
+included per existing panel form; FA estimand unchanged.
+
+**Gate form (unchanged from §59, verbatim legs):** q pass = recall
+≥0.40 OR Δrecall ≥+0.30 (speaker-cluster CI-lo ≥+0.20), AND FA point
+≤0.15 AND cluster CI-up ≤0.25, AND AUC ≥0.75; computed by the frozen
+readout (`corrected_readout.py` v2 hashes). ʕ retained form and PT
+dual-bulk Q3 form also unchanged and reported alongside.
+
+**Primary comparisons (predeclared, no seed shopping):**
+1. Dose: D3a@3000 (seed 23) vs B3b@2000 (seed 23), enlarged panel.
+2. Context: D3b@3000 (seed 23) vs D3a@3000 (seed 23), enlarged panel.
+Secondary (reported, not decisive alone): R1 (seed 11) endpoints on
+the enlarged panel; D3a/D3b intermediate checkpoints if the dose
+curve legs warrant. Both train seeds reported for every checkpoint
+that has them.
+
+**Power note.** At n=150, recall SE ≈ 0.04 near 0.35; the Δrecall
+CI-lo ≥+0.20 leg remains the binding constraint and is the point:
+a pass must be a measurement, not a lucky draw.
+
+**EOS legs.** PV47S multi-seed gens + caps-8 required before any
+promotion-candidate design (Neon #15 gate 2); §62 diagnostic
+readouts report PV47 single-seed as-is and label caps8 NOT MEASURED
+where absent. EOS diagnose dumps at D3a@1000/2000/3000 and
+D3b@3000 (fixed retry entries; mkdir defect per D3B-02) precede any
+§62 claim about EOS state.
+
+**Budget.** Generation + scoring only; cap 3.0 GPU-h for this
+section (expected ~1.5–2.5). Budget at preregistration:
+188.5/380 (guard read 2026-12-20T23:41Z, incl. 0.5 peer margin).
