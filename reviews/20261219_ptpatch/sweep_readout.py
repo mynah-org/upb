@@ -57,18 +57,25 @@ for pr in sorted(sweep_root.glob("*/patch_run.json")):
     it = patched[0] if patched else {}
     target_fn = it.get("filename")
     src = by_fn.get(target_fn, {})
-    rows.append({"filename": tag,
-                 "audio": one_wav(pr.parent / "evaluator/wav", "*.wav"),
-                 "ipa": src.get("ipa", ""), "language": "pt",
-                 "speaker": src.get("speaker", "pt")})
     cell_info[tag] = {"target_filename": target_fn, "patch_status": it.get("patch_status"),
                       "live_steps": it.get("live_steps"), "frames": it.get("frames"),
                       "run_status": run.get("status")}
+    try:
+        wav = one_wav(pr.parent / "evaluator/wav", "*.wav")
+    except AssertionError as ex:
+        print("SKIP cell without single wav:", tag, ex)
+        cell_info[tag]["skipped_no_wav"] = True
+        continue
+    rows.append({"filename": tag, "audio": wav,
+                 "ipa": src.get("ipa", ""), "language": "pt",
+                 "speaker": src.get("speaker", "pt")})
 
-scratch = Path("/tmp/ptpatch_readout")
+import hashlib
+panel_text = "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n"
+scratch = Path("/tmp/ptpatch_readout_" + hashlib.sha256(panel_text.encode()).hexdigest()[:12])
 scratch.mkdir(exist_ok=True)
 panel_p = scratch / "sweep_panel.jsonl"
-panel_p.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n")
+panel_p.write_text(panel_text)
 prefix = str(scratch / "sweep_hidden")
 if not Path(prefix + "_meta.jsonl").exists():
     cmd = [sys.executable, str(exporter_dir / "pt_hidden_export.py"), str(panel_p), prefix,

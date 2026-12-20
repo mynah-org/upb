@@ -78,3 +78,22 @@ checkpoint**; binary-flip programme falsified by corpus phonetics.
 Continuous-score patching (§57 sweep) remains the valid instrument.
 Posterior-separated bases (descriptive only): pt__2961_10229_000120,
 pt__5677_4272_000136, pt__4367_3648_000162.
+
+## Extension sweep (13 aligned pairs, 2026-12-20 night)
+
+120 matched cells (10 new pairs x 12) + 6 mismatched-donor falsifiers
+on dgx. Matched: 109 PASS / 11 donor-exhaustion FAILED (creation α1.0
+on pairs …12865…, …9485_000019 — fail-closed, recorded). Readout
+(`sweep_readout_all13.json`, sentinel-excluded posterior):
+abolition Δprobe −2.2…−2.4 (α0.5) → −7.4…−7.7 (α1.0), flat across
+L6/L12/L18; posterior abolition −0.9…−1.1 → −1.5…−2.1. Creation
+Δprobe +1.3…+2.5 (α0.5), α1.0 ≈ 0 but censored by the 11 failures
+(n 36→29 tokens). Dose-responsive abolition replicates at n=13 pairs;
+creation weak; still no localisation.
+
+Mismatched-donor falsifiers: BLOCKED by tool contract —
+`activation_patching` preflight refuses specs whose donor_captures do
+not cover exactly the selected pairs ("missing=['<target>'],
+extra=['<donor>']"). All 6 cells FAILED at preflight (no generation).
+The specificity falsifier needs a tool mode change (donor override),
+new instrument surface → deferred with design note, not hacked around.
