@@ -87,11 +87,18 @@ the §58 2/180 PASS was sampling variance on a shared unresolved
 pathology; no recipe-level caps claim is licensed (any such claim
 would need ≥2 train seeds, §60 precondition).
 
-**EOS diagnose (continuous, parent): EOS_PATHOLOGY** — PV11 good 39.3%,
-late 50.0%, never 3.6% (judged 56); PT11 good 65.2%, early 17.4%,
-late 17.4% (judged 23, labelled share 0.333). The parent itself carries
-the pathology; A1/A2 receipts pending at this writing (label step in
-progress on both workers).
+**EOS diagnose (continuous, per checkpoint; receipts archived):**
+parent EOS_PATHOLOGY — PV11 good 39.3%, **late 50.0%**, never 3.6%
+(judged 56); PT11 good 65.2%, early 17.4%, late 17.4% (judged 23).
+A2 EOS_PATHOLOGY — PV11 good 48.0%, **late 46.0%** (judged 50);
+PT11 good 70.0%, early 10.0%, late 15.0% (judged 20, labelled 0.29).
+A2 does not reduce PV late-stop vs parent (−4pp, inside judged-n noise)
+and stays ≥35% → **Neon Q3 decision rule fires on both legs** (caps
+rate ≥2.0% AND late-stop ≥35%): A2's §58 caps PASS was sampling
+variance on a shared, parent-carried EOS pathology. Caps route to the
+dedicated EOS mechanism track; no recipe-level caps claim licensed.
+A1 diagnose receipt pending (label step in progress at this writing;
+its caps leg already rules independently of the EOS leg).
 
 ## NOT verified
 
