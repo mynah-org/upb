@@ -1042,11 +1042,15 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
   panel but **8-seed caps A1 26/480 / A2 18/480** — §58 A2 PASS was
   variance (Neon Q3 rule fired). EOS diagnose PATHOLOGY parent/A1/A2
   (PV late 50.0/44.1/46.0%) → caps to EOS mechanism track.
-- **Running:** B3b 2000-step natural TRAIN on dgx2 (started 03:18:56Z),
-  gens/scores queued behind it. dgx queue empty (Stage-1 A2 scores +
-  diagnose done manually after the expect-glob INCONCLUSIVE defect;
-  queue files untouched, defect in REPORT §Stage-1).
-- **Next:** B3b readout+probe on terminal → Neon Q5 fork (close AR
-  Track-S line vs §60 design conditions); EOS mechanism track owns
-  caps; M1 owner labelling still pending. Budget guard re-read at
-  close-out (was 112.0/380 at §58 readout).
+- **B3b complete (04:33Z, 13/13 PASS):** PT dual PASS improved
+  (pooled −0.0094), AR PER 0.2588 best, caps 4/180 standard PASS,
+  q 0.370/AUC 0.873/FA 0.000 near-miss (form fails recall + CI-lo
+  legs), ʕ retained-form PASS 0.938. §60 NOT licensed; promotion
+  halted. Factorial: natural dose .074→.241→.370; enrichment harmful.
+- **Queues EMPTY both workers** (verified 04:35Z). Budget **116.3/380**
+  (dgx 65.130 + dgx2 51.138 guard local sums; §59 spend +4.3 h vs 5.0
+  cap). Disk free dgx 625 G, dgx2 684 G.
+- **Next (next window):** B3-recipe second-train-seed replication +
+  3000-step dose decision; B3b EOS diagnose + 8-seed caps before any
+  recipe claim; EOS mechanism track owns caps (parent-carried
+  pathology 44–50% PV late-stop). M1 owner labelling still pending.

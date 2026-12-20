@@ -574,7 +574,13 @@ measurer exists.
   §58 A2 caps PASS was sampling variance. EOS diagnose PATHOLOGY in
   parent/A1/A2 (PV late-stop 50.0/44.1/46.0%) — inherited, not
   recipe-induced; caps belong to the EOS mechanism track.
-  B3b 2000-natural readout pending. reviews/20261220_neon14.
+  B3b 2000-natural (MEASURED): PT dual PASS improved (pooled −0.0094),
+  AR PER 0.2588 best, caps 4/180 standard PASS, q 0.370/AUC 0.873/FA
+  0.000 (Δ +0.315, CI-lo +0.154 — §59 form fails recall-point and CI-lo
+  legs only), ʕ retained-form PASS 0.938. Natural dose monotone-ish
+  .074→.241→.370 across 500/1000/2000 steps; enrichment never
+  beneficial. §60 not licensed (q form incomplete, B3b EOS/8-seed caps
+  unmeasured, one seed). reviews/20261220_neon14.
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas

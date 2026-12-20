@@ -2549,5 +2549,12 @@ marginally both legs + caps 6/180. Stage-1 caps at 8 gen-seeds: A1
 §58 A2 caps PASS was sampling variance (fresh-seed spikes 59/61 in
 both arms). EOS diagnose: parent/A1/A2 all EOS_PATHOLOGY (PV late-stop
 50.0%/44.1%/46.0%) — inherited pathology, caps routed to the dedicated
-EOS mechanism track. B3b (2000-step natural, the q-stall branch) in
-training at this writing; its readout completes the §59 fork.
+EOS mechanism track. B3b (2000-step natural) completes the fork:
+PT dual PASS with improvement (pooled −0.0094), AR PER best (0.2588),
+caps PASS 4/180 standard panel, q near-miss (recall 0.370, Δ +0.315
+CI-lo +0.154, AUC 0.873, FA 0.000 — form fails recall-point and CI-lo
+legs only), ʕ retained-form PASS (0.938). §60 design NOT licensed
+(q form incomplete, B3b caps/EOS unmeasured at 8 seeds, one train
+seed); promotion remains halted. Factorial reading: natural dose
+monotone-ish .074→.241→.370; enrichment never beneficial, PT-damaging
+at 500 steps, unrescued by ×3 replay boost.
