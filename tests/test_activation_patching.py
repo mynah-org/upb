@@ -52,6 +52,14 @@ def _pair():
     return pairs[0]
 
 
+def _pair_b():
+    host = _row("pairB__base", "e z e")
+    mod = _row("pairB__replace_z_with_zmod", "e zˤ e")
+    pairs, unpaired = ac.select_pairs([host, mod])
+    assert unpaired == [] and len(pairs) == 1
+    return pairs[0]
+
+
 def _donor_capture(pair, layer="transformer.layers.12", shape=(3, 2), value=1.0):
     return {
         ac.capture_key(layer, 0.0, "host"): np.full(shape, value, dtype=np.float32),
@@ -122,6 +130,8 @@ def test_null_spec_is_all_alpha_zero():
     {"extra_key": 1}, {"note": 3},
     {"donor_captures": {}}, {"donor_captures": []}, {"donor_captures": {"pairA": ""}},
     {"donor_captures": {"pairA": "x.json"}}, {"donor_captures": {"": "x.npz"}},
+    {"donor_pairing": []}, {"donor_pairing": "pairA"}, {"donor_pairing": {"pairA": ""}},
+    {"donor_pairing": {"": "pairA"}}, {"donor_pairing": {"pairA": 3}},
     {"direction": None}, {"direction": {"target": "mod", "donor": "mod"}},
     {"direction": {"target": "base", "donor": "host"}},
     {"direction": {"target": "mod"}}, {"direction": {"target": "mod", "donor": "host", "x": 1}},
@@ -570,3 +580,157 @@ def test_cli_missing_spec_file_writes_nothing(tmp_path):
     with pytest.raises(SystemExit):
         ap.main(argv)
     assert not out.exists()
+
+
+# --- mismatched-donor pairing (opt-in donor_pairing) ----------------------------------
+
+def _two_pair_panel(tmp_path):
+    pair_a, pair_b = _pair(), _pair_b()
+    rows = [pair_a["host"], pair_a["mod"], pair_b["host"], pair_b["mod"]]
+    panel = _write_panel(tmp_path, rows)
+    all_pairs, unpaired = ac.select_pairs(rows)
+    assert unpaired == [] and {p["base"] for p in all_pairs} == {"pairA", "pairB"}
+    return pair_a, pair_b, panel, all_pairs
+
+
+def _pairing_spec(**over):
+    spec = valid_spec(
+        donor_captures={"pairA": "donors/pairA__capture.npz"},
+        donor_pairing={"pairB": "pairA"},          # pairB's donor is pairA's capture
+        sites=[{"layer": "transformer.layers.12", "alpha": 1.0}],
+    )
+    spec.update(over)
+    return spec
+
+
+def test_donor_pairing_mismatched_resolves_donor_from_mapped_base(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    assert ap.expected_tokens_hash(pair_a) != ap.expected_tokens_hash(pair_b)  # precondition
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_a)   # donor pairA's capture
+    spec = _pairing_spec()
+    assert ap.validate_spec(spec)["donor_pairing"] == {"pairB": "pairA"}
+    assert ap.validate_donor_pairing(["pairA", "pairB"], {"pairB": "pairA"},
+                                     all_bases=["pairA", "pairB"]) == \
+        {"pairA": "pairA", "pairB": "pairA"}
+    ctx = ap.preflight_panel(panel, spec)   # both pairs selected; only pairA's donor required
+    assert ctx["donor_pairing"] == {"pairA": "pairA", "pairB": "pairA"}
+    assert ctx["expected_donor_tokens_hash"] == {"pairA": ap.expected_tokens_hash(pair_a)}
+    donors = ap.preflight_donors(spec, ctx["selected_pairs"], base_dir=tmp_path,
+                                 all_pairs=ctx["pairs"])
+    assert list(donors) == ["pairA"]                       # pairB's own capture not required
+    assert donors["pairA"]["tokens_hash"] == ap.expected_tokens_hash(pair_a)  # DONOR pair's hash
+    assert set(donors["pairA"]["used_for_selected"]) == {"pairA", "pairB"}
+    assert donors["pairA"]["mismatched"] is True
+    gen = ap.make_generate_patched(tmp_path / "o", ctx["selected_pairs"], spec,
+                                   {"pairA": _donor_capture(pair_a)},
+                                   all_pairs=ctx["pairs"])
+    assert callable(gen)
+    with pytest.raises(ap.SpecError):      # mismatched donor unverifiable without the panel
+        ap.make_generate_patched(tmp_path / "o2", ctx["selected_pairs"], spec,
+                                 {"pairA": _donor_capture(pair_a)})
+
+
+def test_without_donor_pairing_mismatched_donor_captures_still_refused(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_a)
+    spec = valid_spec(donor_captures={"pairA": "donors/pairA__capture.npz"},
+                      sites=[{"layer": "transformer.layers.12", "alpha": 1.0}])
+    assert "donor_pairing" not in ap.validate_spec(spec)     # default shape unchanged
+    with pytest.raises(ap.SpecError, match="missing"):
+        ap.preflight_panel(panel, spec)
+    with pytest.raises(ap.SpecError, match="missing"):
+        ap.make_generate_patched(tmp_path / "o", all_pairs, spec,
+                                 {"pairA": _donor_capture(pair_a)}, all_pairs=all_pairs)
+
+
+def test_donor_pairing_stale_key_refused(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    spec = _pairing_spec(donor_pairing={"pairZZ": "pairA"})
+    with pytest.raises(ap.SpecError, match="stale"):
+        ap.preflight_panel(panel, spec)
+    with pytest.raises(ap.SpecError, match="stale"):
+        ap.validate_donor_pairing(["pairA", "pairB"], {"pairZZ": "pairA"},
+                                  all_bases=["pairA", "pairB"])
+
+
+def test_donor_pairing_donor_base_not_in_panel_refused(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    spec = _pairing_spec(donor_pairing={"pairB": "pairZZ"})
+    with pytest.raises(ap.SpecError, match="not pair bases in the panel"):
+        ap.preflight_panel(panel, spec)
+    with pytest.raises(ap.SpecError, match="not pair bases in the panel"):
+        ap.validate_donor_pairing(["pairA", "pairB"], {"pairB": "pairZZ"},
+                                  all_bases=["pairA", "pairB"])
+    with pytest.raises(ap.SpecError, match="not pair bases in the panel"):
+        ap.make_generate_patched(tmp_path / "o", all_pairs, spec,
+                                 {"pairA": _donor_capture(pair_a), "pairZZ": {}},
+                                 all_pairs=all_pairs)
+
+
+def test_donor_pairing_donor_tokens_hash_mismatch_refused(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    # donor file for the mapped donor base pairA carries pairB's hash: wrong for the DONOR pair
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_b)
+    spec = _pairing_spec()
+    ctx = ap.preflight_panel(panel, spec)    # panel preflight passes (no donor load yet)
+    with pytest.raises(ap.SpecError, match="mismatch"):
+        ap.preflight_donors(spec, ctx["selected_pairs"], base_dir=tmp_path,
+                            all_pairs=ctx["pairs"])
+
+
+def test_donor_pairing_donor_not_selected_isolated(tmp_path):
+    # Review-required isolation: donor base pairA is NOT among the selected
+    # pairs, so no identity use can mask a missing/wrong hash check.
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    spec = _pairing_spec()
+    selected = [p for p in all_pairs if p["base"] == "pairB"]
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_a)
+    donors = ap.preflight_donors(spec, selected, base_dir=tmp_path, all_pairs=all_pairs)
+    assert list(donors) == ["pairA"]
+    assert donors["pairA"]["tokens_hash"] == ap.expected_tokens_hash(pair_a)
+    assert donors["pairA"]["used_for_selected"] == ["pairB"]
+    assert donors["pairA"]["mismatched"] is True
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_b)  # host hash in donor file
+    with pytest.raises(ap.SpecError, match="mismatch"):
+        ap.preflight_donors(spec, selected, base_dir=tmp_path, all_pairs=all_pairs)
+    with pytest.raises(ap.SpecError):      # mismatched donor unverifiable without the panel
+        ap.preflight_donors(spec, selected, base_dir=tmp_path)
+
+
+def test_donor_pairing_extra_donor_capture_key_refused(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    spec = _pairing_spec(donor_captures={"pairA": "donors/pairA__capture.npz",
+                                         "pairB": "donors/pairB__capture.npz"})
+    with pytest.raises(ap.SpecError, match="extra"):
+        ap.preflight_panel(panel, spec)
+    with pytest.raises(ap.SpecError, match="extra"):
+        ap.validate_donor_coverage(["pairA", "pairB"],
+                                   {"pairA": "x.npz", "pairB": "y.npz"},
+                                   donor_pairing={"pairB": "pairA"},
+                                   all_bases=["pairA", "pairB"])
+
+
+def test_donor_pairing_identity_mapping_recorded(tmp_path):
+    pair_a, pair_b, panel, all_pairs = _two_pair_panel(tmp_path)
+    _write_donor_npz(tmp_path / "donors/pairA__capture.npz", pair_a)
+    _write_donor_npz(tmp_path / "donors/pairB__capture.npz", pair_b)
+    spec = _pairing_spec(
+        donor_captures={"pairA": "donors/pairA__capture.npz",
+                        "pairB": "donors/pairB__capture.npz"},
+        donor_pairing={"pairA": "pairA"})    # explicit identity: allowed, recorded as identity
+    norm = ap.validate_spec(spec)
+    assert norm["donor_pairing"] == {"pairA": "pairA"}
+    unmapped = valid_spec(donor_captures=spec["donor_captures"], sites=spec["sites"])
+    assert ap.spec_sha(spec) != ap.spec_sha(unmapped)   # the declared identity is in the hash
+    ctx = ap.preflight_panel(panel, spec)
+    assert ctx["donor_pairing"] == {"pairA": "pairA", "pairB": "pairB"}
+    donors = ap.preflight_donors(spec, ctx["selected_pairs"], base_dir=tmp_path,
+                                 all_pairs=ctx["pairs"])
+    assert donors["pairA"]["used_for_selected"] == ["pairA"]
+    assert donors["pairA"]["mismatched"] is False
+    out = ap.build_patched_result({"schema": "upb-native-eval/2", "status": "COMPLETE"},
+                                  spec, {"status": "COMPLETE"})
+    assert out["patch"]["specification"]["donor_pairing"] == {"pairA": "pairA"}
+    marker = ap.write_marker(tmp_path / "run", spec)
+    body = json.loads(marker.read_text(encoding="utf-8"))
+    assert body["specification"]["donor_pairing"] == {"pairA": "pairA"}

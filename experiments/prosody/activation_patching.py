@@ -109,10 +109,26 @@ Specification (JSON, schema ``upb-activation-patch/1``)
                     against the spec file's directory; absolute paths are recommended
   donor_checkpoint  checkpoint the donor captures were made with (optional; defaults to
                     ``checkpoint`` -- the same-checkpoint case). Recorded, never silently assumed.
-  donor_captures    {pair_base: path-to-existing-pair-capture-.npz} -- exactly the selected pairs
-                    (coverage is validated fail-closed). Paths are resolved relative to the spec
-                    file's directory when relative. Pair captures only: single-row ``__single``
-                    captures have no host/mod donor condition and are refused by the key check.
+  donor_captures    {pair_base: path-to-existing-pair-capture-.npz} -- exactly the required donor
+                    bases (the selected pairs, or the ``donor_pairing``-resolved donor bases when
+                    ``donor_pairing`` is declared; coverage is validated fail-closed). Paths are
+                    resolved relative to the spec file's directory when relative. Pair captures
+                    only: single-row ``__single`` captures have no host/mod donor condition and
+                    are refused by the key check.
+  donor_pairing     optional {selected_pair_base: donor_pair_base} -- explicit opt-in
+                    mismatched-donor pairing (the Track C specificity falsifier). Absent
+                    (default): behaviour is unchanged -- ``donor_captures`` must cover exactly
+                    the selected pairs and each pair's donor is its own capture. Present: a
+                    selected pair B mapped to D != B loads its donor capture from
+                    ``donor_captures[D]`` (B's own capture is then not required); the required
+                    donor keys are ``{donor_pairing.get(b, b) for b in selected}`` and
+                    ``donor_captures`` must cover exactly those (any extra key refuses). Mapping
+                    keys must be selected pairs (a stale key refuses); mapping values must be
+                    pair bases in the full panel (a donor outside the panel refuses); mapping to
+                    self (D == B) is allowed and recorded as identity. The donor ``tokens_hash``
+                    must match the DONOR pair, not the host pair. The resolved pairing and the
+                    donor base actually used per item are recorded in the marker, instrument and
+                    run record -- mismatched items are marked, never silent.
   direction         {"target": "host"|"mod", "donor": "host"|"mod"} with target != donor, or the
                     shorthand string "<donor>-><target>" (e.g. "host->mod" patches host into mod)
   sites             non-empty list of {"layer": <fnmatch pattern over discovered
@@ -123,9 +139,10 @@ Specification (JSON, schema ``upb-activation-patch/1``)
 
 Donor npz schema consumed (``activation_capture.py`` output): ``{<layer>@t0.00__host |
 <layer>@t0.00__mod: float32 (frames, dim), tokens_hash}``. For each selected pair the donor
-``tokens_hash`` must equal ``pair_tokens_hash(host_row, mod_row)`` over the panel pair (fail
-closed), and for each site (after runtime resolution of the pattern to block modules) the exact
-key ``<resolved.layer>@t0.00__<donor>`` must exist with a finite 2-D matrix.
+``tokens_hash`` must equal ``pair_tokens_hash(host_row, mod_row)`` over the DONOR panel pair
+-- the pair itself, or its ``donor_pairing`` donor pair when the donor is mismatched (fail
+closed) -- and for each site (after runtime resolution of the pattern to block modules) the
+exact key ``<resolved.layer>@t0.00__<donor>`` must exist with a finite 2-D matrix.
 
 Limits / unverified until the worker smoke
 ------------------------------------------
@@ -239,7 +256,7 @@ QUARANTINE = "evaluator_output.unlabelled.json"
 PATCHED_GUARD_NAMES = (MARKER, RESULT_NAME, QUARANTINE, "INTERVENED.json",
                        "results.intervened.json", "EOS_DUMP.json", "eos_dump.json")
 SPEC_KEYS = {"schema", "name", "checkpoint", "donor_checkpoint", "donor_captures",
-             "sites", "direction", "note"}
+             "donor_pairing", "sites", "direction", "note"}
 SITE_KEYS = {"layer", "frame_range", "alpha"}
 TOKENS_HASH_KEYS = ("tokens_hash", "tokens_sha256", "tokens_digest")
 
@@ -249,6 +266,7 @@ FIELD_DESCRIPTIONS = {
     "direction": "{target, donor} conditions: donor activations patched into the target run",
     "sites": "declared sites: layer pattern, frame_range [start, end|null]|null, alpha in [0,1]",
     "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
+    "donor_pairing": "opt-in {selected base: donor base} mismatched-donor map; the resolved map and the per-item donor base actually used are recorded in the marker/run record (mismatched items marked, never silent)",
     "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
     "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
     "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
@@ -417,6 +435,20 @@ def validate_spec(spec: dict) -> dict:
     out = {"schema": SCHEMA, "name": name, "checkpoint": checkpoint,
            "donor_checkpoint": donor_checkpoint, "donor_captures": norm_donors,
            "direction": direction, "sites": norm_sites}
+    if "donor_pairing" in spec:
+        # Opt-in mismatched-donor pairing: syntax only here (panel membership is checked
+        # against the selected/full pair lists in restrict_pairs/preflight). Absent keeps the
+        # normalised spec byte-identical to the pre-pairing shape (no key is added).
+        pairing_raw = spec["donor_pairing"]
+        if not isinstance(pairing_raw, dict):
+            raise SpecError("donor_pairing must be a mapping "
+                            "{selected_pair_base: donor_pair_base}")
+        norm_pairing = {}
+        for base in sorted(pairing_raw, key=lambda k: str(k)):
+            _nonempty_str(base, "donor_pairing key (selected pair base)")
+            norm_pairing[base] = _nonempty_str(pairing_raw[base],
+                                               f"donor_pairing[{base!r}] (donor pair base)")
+        out["donor_pairing"] = norm_pairing
     if "note" in spec:
         if not isinstance(spec["note"], str):
             raise SpecError("note must be a string")
@@ -726,14 +758,68 @@ def validate_donor_capture(capture, spec, pair_base, expected_hash) -> dict:
     return {"tokens_hash": tokens, "donor_keys": keys_by_pattern, "shapes": shapes}
 
 
-def validate_donor_coverage(selected_bases, donor_captures) -> None:
-    """Fail closed unless declared donor captures cover exactly the selected pair bases (pure)."""
-    selected = {str(b) for b in selected_bases}
+def validate_donor_pairing(selected_bases, donor_pairing, all_bases=None) -> dict:
+    """Resolve + validate the opt-in mismatched-donor pairing -> ``{selected_base: donor_base}`` (pure).
+
+    ``donor_pairing=None`` (absent) is the identity map and the pre-pairing behaviour. When a
+    pairing map is present: keys must be selected pair bases (a stale key refuses), values must
+    be pair bases in the full panel ``all_bases`` (a donor outside the panel refuses), and
+    mapping to self is allowed (recorded as identity). A mismatched mapping without the full
+    panel list cannot be verified and refuses -- fail closed."""
+    selected = [str(b) for b in selected_bases]
+    if donor_pairing is None:
+        return {b: b for b in selected}
+    if not isinstance(donor_pairing, dict):
+        raise SpecError("donor_pairing must be a mapping {selected_pair_base: donor_pair_base}")
+    for key, value in donor_pairing.items():
+        _nonempty_str(key, "donor_pairing key (selected pair base)")
+        _nonempty_str(value, f"donor_pairing[{key!r}] (donor pair base)")
+    stale = sorted(set(donor_pairing) - set(selected))
+    if stale:
+        raise SpecError(f"donor_pairing key(s) {stale} are not selected pairs (stale mapping); "
+                        "mapping keys must be a subset of the selected pair bases "
+                        "-- select with --items or fix the spec")
+    resolved = {b: str(donor_pairing.get(b, b)) for b in selected}
+    mismatched = {b: d for b, d in resolved.items() if d != b}
+    if all_bases is None:
+        if mismatched:
+            raise SpecError(f"donor_pairing maps selected pair(s) {sorted(mismatched)} to a donor "
+                            "base outside the selected pairs, but the full panel pair list was not "
+                            "supplied; refusing an unverifiable mismatched donor -- supply the "
+                            "panel pairs (all_pairs)")
+    else:
+        panel_bases = {str(b) for b in all_bases}
+        outside = sorted(set(resolved.values()) - panel_bases)
+        if outside:
+            raise SpecError(f"donor_pairing donor base(s) {outside} are not pair bases in the "
+                            "panel (donor_pairing values must be present in the full panel "
+                            "pair list); refusing a donor outside the panel")
+    return resolved
+
+
+def validate_donor_coverage(selected_bases, donor_captures, donor_pairing=None,
+                            all_bases=None) -> None:
+    """Fail closed unless declared donor captures cover exactly the required donor bases (pure).
+
+    Without ``donor_pairing`` the required bases are exactly the selected pairs (the original
+    refusal, unchanged). With a pairing map the required bases are
+    ``{donor_pairing.get(b, b) for b in selected}``; any missing or extra key refuses."""
+    if donor_pairing is None:
+        selected = {str(b) for b in selected_bases}
+        declared = {str(b) for b in donor_captures}
+        missing, extra = sorted(selected - declared), sorted(declared - selected)
+        if missing or extra:
+            raise SpecError(f"donor_captures must cover exactly the selected pairs "
+                            f"(missing={missing}, extra={extra}); select with --items or fix the spec")
+        return
+    resolved = validate_donor_pairing(selected_bases, donor_pairing, all_bases=all_bases)
+    required = set(resolved.values())
     declared = {str(b) for b in donor_captures}
-    missing, extra = sorted(selected - declared), sorted(declared - selected)
+    missing, extra = sorted(required - declared), sorted(declared - required)
     if missing or extra:
-        raise SpecError(f"donor_captures must cover exactly the selected pairs "
-                        f"(missing={missing}, extra={extra}); select with --items or fix the spec")
+        raise SpecError(f"donor_captures must cover exactly the donor bases required by "
+                        f"donor_pairing {sorted(required)} (missing={missing}, extra={extra}); "
+                        "select with --items or fix the spec")
 
 
 # ----------------------------------------------------------------------------- panel/donor preflight (no writes)
@@ -751,8 +837,11 @@ def load_items(value) -> list:
     return list(data)
 
 
-def restrict_pairs(pairs, items, donor_captures) -> list:
-    """Select pairs by --items (or all panel pairs), then exact donor-coverage check (pure)."""
+def restrict_pairs(pairs, items, donor_captures, donor_pairing=None) -> list:
+    """Select pairs by --items (or all panel pairs), then exact donor-coverage check (pure).
+
+    ``pairs`` is the full panel pair list: with ``donor_pairing`` present its bases are the
+    panel-membership universe for donor values (a donor outside the panel refuses there)."""
     pairs = list(pairs)
     if items is not None:
         if _ac is None or not hasattr(_ac, "select_pairs_for_items"):
@@ -760,7 +849,9 @@ def restrict_pairs(pairs, items, donor_captures) -> list:
         selected = _ac.select_pairs_for_items(pairs, items)
     else:
         selected = pairs
-    validate_donor_coverage([p["base"] for p in selected], donor_captures)
+    validate_donor_coverage([p["base"] for p in selected], donor_captures,
+                            donor_pairing=donor_pairing,
+                            all_bases=[p["base"] for p in pairs])
     return selected
 
 
@@ -778,12 +869,19 @@ def preflight_panel(panel_path, spec, items=None) -> dict:
     panel_text = Path(panel_path).read_text(encoding="utf-8")
     panel_rows = [json.loads(x) for x in panel_text.splitlines() if x.strip()]
     all_pairs, unpaired = _ac.select_pairs(panel_rows)
-    selected = restrict_pairs(all_pairs, items, spec["donor_captures"])
+    selected = restrict_pairs(all_pairs, items, spec["donor_captures"],
+                              donor_pairing=spec.get("donor_pairing"))
     if not selected:
         raise SpecError("no pairs selected for patching; refusing an empty patched run")
+    resolved = validate_donor_pairing([p["base"] for p in selected], spec.get("donor_pairing"),
+                                      all_bases=[p["base"] for p in all_pairs])
+    pair_by_base = {str(p["base"]): p for p in all_pairs}
     return {"panel_rows": panel_rows, "pairs": all_pairs, "unpaired": unpaired,
             "selected_pairs": selected, "target_rows": build_target_rows(selected, spec),
-            "expected_tokens_hash": {p["base"]: expected_tokens_hash(p) for p in selected}}
+            "expected_tokens_hash": {p["base"]: expected_tokens_hash(p) for p in selected},
+            "donor_pairing": resolved,
+            "expected_donor_tokens_hash": {
+                d: expected_tokens_hash(pair_by_base[d]) for d in sorted(set(resolved.values()))}}
 
 
 def resolve_spec_path(raw_path, base_dir=None) -> Path:
@@ -821,32 +919,53 @@ def load_capture_file(path) -> dict:
     return _load_capture_npz(path)
 
 
-def preflight_donors(spec, selected_pairs, base_dir=None) -> dict:
-    """Load + validate every declared donor capture. Reads only; writes nothing.
+def preflight_donors(spec, selected_pairs, base_dir=None, all_pairs=None) -> dict:
+    """Load + validate every required donor capture. Reads only; writes nothing.
 
-    Returns ``{base: {path, declared_path, path_sha256, capture, tokens_hash, donor_keys, shapes}}``.
-    Any missing file, unreadable npz, tokens mismatch, missing site key or bad matrix raises
-    SpecError -- the caller validates BEFORE creating the output directory."""
+    Returns ``{donor_base: {path, declared_path, path_sha256, capture, tokens_hash, donor_keys,
+    shapes, donor_base, used_for_selected, mismatched}}`` keyed by DONOR base (with no
+    ``donor_pairing`` the donor base is the selected pair itself, as before). With a pairing
+    map, a selected pair B mapped to D loads ``donor_captures[D]`` and its ``tokens_hash`` is
+    checked against the DONOR pair D from ``all_pairs`` (the full panel list, required to
+    verify a mismatched donor). Any missing file, unreadable npz, tokens mismatch, missing
+    site key or bad matrix raises SpecError -- the caller validates BEFORE creating the
+    output directory."""
     spec = validate_spec(spec)
+    selected_pairs = list(selected_pairs)
+    selected_bases = [str(p["base"]) for p in selected_pairs]
+    all_bases = [str(p["base"]) for p in all_pairs] if all_pairs is not None else None
+    validate_donor_coverage(selected_bases, spec["donor_captures"],
+                            donor_pairing=spec.get("donor_pairing"), all_bases=all_bases)
+    resolved = validate_donor_pairing(selected_bases, spec.get("donor_pairing"),
+                                      all_bases=all_bases)
+    pair_by_base = {str(p["base"]): p for p in (all_pairs or [])}
+    pair_by_base.update({str(p["base"]): p for p in selected_pairs})
     out = {}
-    for pair in selected_pairs:
-        base = str(pair["base"])
-        raw = spec["donor_captures"][base]
+    for donor_base in sorted(set(resolved.values())):
+        used_for = [b for b in selected_bases if resolved[b] == donor_base]
+        donor_pair = pair_by_base.get(donor_base)
+        if donor_pair is None:
+            raise SpecError(f"donor base {donor_base!r} (used for selected pair(s) {used_for}) "
+                            "is not a pair base in the panel; refusing a donor outside the panel")
+        raw = spec["donor_captures"][donor_base]
         path = resolve_donor_path(raw, base_dir=base_dir)
         if not path.is_file():
-            raise SpecError(f"pair {base!r}: donor capture not found: {path} (declared {raw!r})")
+            raise SpecError(f"pair {donor_base!r}: donor capture not found: {path} (declared {raw!r})")
         try:
             capture = load_capture_file(path)
         except Exception as exc:
-            raise SpecError(f"pair {base!r}: cannot load donor capture {path}: {exc}") from exc
+            raise SpecError(f"pair {donor_base!r}: cannot load donor capture {path}: {exc}") from exc
         try:
-            record = validate_donor_capture(capture, spec, base, expected_tokens_hash(pair))
+            record = validate_donor_capture(capture, spec, donor_base,
+                                            expected_tokens_hash(donor_pair))
         except SpecError:
             raise
         except Exception as exc:
-            raise SpecError(f"pair {base!r}: donor capture {path} failed validation: {exc}") from exc
-        out[base] = {"path": str(path), "declared_path": raw, "path_sha256": _sha256_file(path),
-                     "capture": capture, **record}
+            raise SpecError(f"pair {donor_base!r}: donor capture {path} failed validation: {exc}") from exc
+        out[donor_base] = {"path": str(path), "declared_path": raw,
+                           "path_sha256": _sha256_file(path), "capture": capture,
+                           "donor_base": donor_base, "used_for_selected": used_for,
+                           "mismatched": any(b != donor_base for b in used_for), **record}
     return out
 
 
@@ -967,7 +1086,7 @@ def finalize_patched_result(eval_out_dir, spec, run_record=None, *, ok=True) -> 
 # ----------------------------------------------------------------------------- generation loop (lazy torch)
 
 def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, cfg_real=2.0,
-                          resolution_sink=None, run_sink=None):
+                          resolution_sink=None, run_sink=None, all_pairs=None):
     """Factory with the pinned evaluator's generate signature (plus boundary kwargs).
 
     Modelled on ``cfg_tomography.make_generate_diag`` / ``activation_capture.make_generate_capture``:
@@ -975,8 +1094,12 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
     nothing recorded; real rows arrive with ``cfg=PATCH_CFG_SENTINEL`` (passed through the
     evaluator's own ``--cfg`` list by ``main``) and are generated with ``cfg_real``. Only the
     ``direction.target`` condition of each pair is generated; donor matrices come from
-    ``donor_captures_loaded`` (``{base: capture mapping}`` from ``preflight_donors``) or, when None,
-    are loaded per item from the spec's declared paths (relative to the cwd).
+    ``donor_captures_loaded`` (``{donor_base: capture mapping}`` from ``preflight_donors``) or,
+    when None, are loaded per item from the spec's declared paths (relative to the cwd). With
+    ``donor_pairing`` present, a selected pair B mapped to D uses donor base D (its capture is
+    loaded from ``donor_captures[D]`` and its ``tokens_hash`` is checked against the DONOR pair
+    D, resolved from ``all_pairs`` -- the full panel pair list, required for any mismatched
+    mapping); the per-item record then carries ``donor_base``/``donor_mismatched``.
 
     Per-item refusals (unidentifiable row, wrong condition, tokens mismatch, missing/shape-bad
     donor site, donor exhausted mid-generation) are appended to ``<out_dir>/patch_failures.jsonl``
@@ -995,12 +1118,20 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
         if not isinstance(p, dict) or not p.get("base") or not isinstance(p.get("host"), dict) \
                 or not isinstance(p.get("mod"), dict):
             raise ValueError(f"each pair must be a dict with base/host/mod rows, got {p!r}")
-    validate_donor_coverage([p["base"] for p in pairs], spec["donor_captures"])
+    pairing = spec.get("donor_pairing")
+    selected_bases = [str(p["base"]) for p in pairs]
+    all_bases = [str(p["base"]) for p in all_pairs] if all_pairs is not None else None
+    resolved_pairing = validate_donor_pairing(selected_bases, pairing, all_bases=all_bases)
+    validate_donor_coverage(selected_bases, spec["donor_captures"],
+                            donor_pairing=pairing, all_bases=all_bases)
+    donor_pair_by_base = {str(p["base"]): p for p in (all_pairs or [])}
+    donor_pair_by_base.update({str(p["base"]): p for p in pairs})
     loaded = None
     if donor_captures_loaded is not None:
         if not hasattr(donor_captures_loaded, "keys"):
-            raise TypeError("donor_captures_loaded must be a mapping {pair_base: capture}")
-        validate_donor_coverage([p["base"] for p in pairs], dict(donor_captures_loaded))
+            raise TypeError("donor_captures_loaded must be a mapping {donor_pair_base: capture}")
+        validate_donor_coverage(selected_bases, dict(donor_captures_loaded),
+                                donor_pairing=pairing, all_bases=all_bases)
         loaded = {str(k): v for k, v in dict(donor_captures_loaded).items()}
     out_dir = Path(out_dir)
     sink = resolution_sink if resolution_sink is not None else {}
@@ -1179,6 +1310,10 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                 rec = {"base": (pair or {}).get("base"), "filename": name,
                        "target_condition": target_cond, "donor_condition": donor_cond,
                        "reason": str(reason), **extra}
+                if pairing is not None and pair is not None:
+                    _db = resolved_pairing.get(str(pair["base"]))
+                    rec["donor_base"] = _db
+                    rec["donor_mismatched"] = bool(_db is not None and _db != str(pair["base"]))
                 _record_failure(rec)
                 raise RuntimeError(f"activation_patching: recorded refusal for item "
                                    f"{name or ipa!r}: {reason}")
@@ -1192,12 +1327,19 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                 _refuse_item(f"this run patches direction donor={donor_cond!r} -> target={target_cond!r} "
                              f"but the live row is the {condition!r} condition; refusing to generate "
                              "the wrong side live (filter the panel to target rows)")
+            donor_base = resolved_pairing[str(pair["base"])]
             try:
+                donor_pair = donor_pair_by_base.get(donor_base)
+                if donor_pair is None:
+                    raise SpecError(f"donor base {donor_base!r} for selected pair "
+                                    f"{pair['base']!r} is not a pair base in the panel; "
+                                    "refusing a donor outside the panel")
                 if loaded is not None:
-                    capture = loaded[pair["base"]]
+                    capture = loaded[donor_base]
                 else:
-                    capture = load_capture_file(resolve_donor_path(spec["donor_captures"][pair["base"]]))
-                assert_donor_aligned(capture, expected_tokens_hash(pair), label=str(pair["base"]))
+                    capture = load_capture_file(resolve_donor_path(spec["donor_captures"][donor_base]))
+                assert_donor_aligned(capture, expected_tokens_hash(donor_pair),
+                                     label=str(donor_base))
             except Exception as exc:
                 _refuse_item(str(exc))
             entries_by_layer = {}
@@ -1225,6 +1367,8 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                              "applied_steps": []}
                     entries_by_layer.setdefault(layer, []).append(entry)
             ctx = {"pair_base": pair["base"], "filename": name, "step": 0,
+                   "donor_base": donor_base,
+                   "donor_mismatched": donor_base != str(pair["base"]),
                    "entries_by_layer": entries_by_layer}
             state["active"] = ctx
 
@@ -1300,10 +1444,15 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                 else:
                     wav = np.zeros(0, dtype=np.float32)
         except PatchRefusalError as exc:
-            _record_failure({"base": (pair or {}).get("base"), "filename": name,
-                             "layer": exc.layer, "pattern": exc.pattern, "step": exc.step,
-                             "target_condition": target_cond, "donor_condition": donor_cond,
-                             "reason": str(exc)})
+            _failure = {"base": (pair or {}).get("base"), "filename": name,
+                        "layer": exc.layer, "pattern": exc.pattern, "step": exc.step,
+                        "target_condition": target_cond, "donor_condition": donor_cond,
+                        "reason": str(exc)}
+            if pairing is not None and pair is not None:
+                _db = (ctx or {}).get("donor_base", resolved_pairing.get(str(pair["base"])))
+                _failure["donor_base"] = _db
+                _failure["donor_mismatched"] = bool(_db is not None and _db != str(pair["base"]))
+            _record_failure(_failure)
             raise RuntimeError(f"activation_patching: recorded refusal for item {name!r}: {exc}") from exc
         finally:
             state["active"] = None
@@ -1322,16 +1471,29 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
         item_record = {"base": (pair or {}).get("base"), "filename": name, "mode": "parity" if is_parity else "patched",
                        "patch_status": patch_status, "live_steps": len(trace),
                        "frames": int(lat_raw.shape[0]), "sites": site_records}
+        result_record = {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]),
+                         "hit_max_frames": not ended, "segment_length": n_seg,
+                         "eos_trace": trace,
+                         "mode": "parity" if is_parity else "patched",
+                         "patch_status": patch_status, "filename": name,
+                         "pair_base": (pair or {}).get("base"),
+                         "target_condition": target_cond, "donor_condition": donor_cond,
+                         "patch_sites": site_records}
+        if pairing is not None:
+            # Mismatched-donor provenance: which donor base was actually used for this item,
+            # visibly marked. Absent pairing keeps both records in their original shape.
+            _used_donor = (ctx or {}).get(
+                "donor_base",
+                resolved_pairing.get(str(pair["base"])) if pair is not None else None)
+            _mismatched = bool(_used_donor is not None and pair is not None
+                               and _used_donor != str(pair["base"]))
+            item_record["donor_base"] = _used_donor
+            item_record["donor_mismatched"] = _mismatched
+            result_record["donor_base"] = _used_donor
+            result_record["donor_mismatched"] = _mismatched
         if run_sink is not None:
             run_sink.setdefault("items", []).append(item_record)
-        return {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]),
-                "hit_max_frames": not ended, "segment_length": n_seg,
-                "eos_trace": trace,
-                "mode": "parity" if is_parity else "patched",
-                "patch_status": patch_status, "filename": name,
-                "pair_base": (pair or {}).get("base"),
-                "target_condition": target_cond, "donor_condition": donor_cond,
-                "patch_sites": site_records}
+        return result_record
 
     return generate
 
@@ -1368,7 +1530,8 @@ def main(argv=None) -> int:
                     help="manifest .jsonl with filename/ipa/language/audio rows (host/mod pairs inside)")
     ap.add_argument("--items", default=None,
                     help="JSON file (or inline JSON list) of pair bases or host/mod filenames; "
-                         "default: every panel pair (donor_captures must then cover all of them)")
+                         "default: every panel pair (donor_captures must then cover the required "
+                         "donor bases; see donor_pairing in the spec)")
     ap.add_argument("--out-dir", type=Path, required=True,
                     help="fresh output directory (must not exist); marker PATCHED.json + "
                          "patch_run.json go here, evaluator outputs to <out-dir>/evaluator")
@@ -1430,9 +1593,14 @@ def main(argv=None) -> int:
     except (OSError, ValueError, TypeError, KeyError, ImportError) as exc:
         ap.error(f"panel preflight failed: {exc}")
     try:
-        donors = preflight_donors(spec, panel_ctx["selected_pairs"], base_dir=spec_path.resolve().parent)
+        donors = preflight_donors(spec, panel_ctx["selected_pairs"],
+                                  base_dir=spec_path.resolve().parent,
+                                  all_pairs=panel_ctx["pairs"])
     except (OSError, ValueError, TypeError, KeyError, ImportError) as exc:
         ap.error(f"donor preflight failed: {exc}")
+    pairing_present = "donor_pairing" in spec
+    resolved_pairing = {b: panel_ctx["donor_pairing"][b] for b in sorted(panel_ctx["donor_pairing"])}
+    mismatched_selected = [b for b in sorted(resolved_pairing) if resolved_pairing[b] != b]
     out_dir = Path(args.out_dir)
     if out_dir.exists():
         ap.error(f"{out_dir} exists: a patched run never reuses a directory")
@@ -1449,6 +1617,9 @@ def main(argv=None) -> int:
         "spec_file": str(spec_path.resolve()),
         "note": "activation PATCHING run: not a standard readout; see patch_run.json verdict",
     }
+    if pairing_present:
+        marker_extra["donor_pairing"] = resolved_pairing
+        marker_extra["donor_pairing_mismatched"] = mismatched_selected
     write_marker(out_dir, spec, extra=marker_extra)
     filtered = out_dir / "panel_items.jsonl"
     filtered.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n"
@@ -1466,13 +1637,17 @@ def main(argv=None) -> int:
         "checkpoint": spec["checkpoint"], "donor_checkpoint": spec["donor_checkpoint"],
         "panel": str(Path(args.panel).resolve()), "panel_sha256": _sha256_file(Path(args.panel)),
         "selected_pairs": [p["base"] for p in panel_ctx["selected_pairs"]],
+        **({"donor_pairing": resolved_pairing,
+            "donor_pairing_mismatched": mismatched_selected} if pairing_present else {}),
         "target_rows": [r["filename"] for r in panel_ctx["target_rows"]],
         "donor_captures": {b: {"path": d["path"], "sha256": d["path_sha256"],
                                "tokens_hash": d["tokens_hash"], "donor_keys": d["donor_keys"],
                                "shapes": d["shapes"]}
                            for b, d in sorted(donors.items())},
         "cfg_real": float(args.cfg), "cfg_sentinel": PATCH_CFG_SENTINEL, "seed": int(args.seed),
-        "fields": FIELD_DESCRIPTIONS, "evaluator_outputs": str(eval_out),
+        "fields": (FIELD_DESCRIPTIONS if pairing_present else
+                   {k: v for k, v in FIELD_DESCRIPTIONS.items() if k != "donor_pairing"}),
+        "evaluator_outputs": str(eval_out),
         "note_parity": "evaluator parity probe (cfg=2.0, max_frames<=60) runs coupled with hooks "
                        "inert; real rows arrive via the PATCH_CFG_SENTINEL intercepted by the "
                        "monkeypatched generate; the null (alpha=0) run vs a clean run is the "
@@ -1497,7 +1672,8 @@ def main(argv=None) -> int:
         sys.path.insert(0, str(args.pocket_root))
         ev.generate = make_generate_patched(out_dir, panel_ctx["selected_pairs"], spec,
                                             loaded_captures, cfg_real=float(args.cfg),
-                                            resolution_sink=resolution_sink, run_sink=run_sink)
+                                            resolution_sink=resolution_sink, run_sink=run_sink,
+                                            all_pairs=panel_ctx["pairs"])
         ev_argv = [str(evaluator), "--checkpoint", str(checkpoint_path),
                    "--model-dir", str(args.model_dir), "--pocket-root", str(args.pocket_root),
                    "--phoneme-root", str(args.phoneme_root), "--manifest", str(filtered),
@@ -1538,6 +1714,9 @@ def main(argv=None) -> int:
                   "resolved_sites": resolution_sink.get("resolved_sites"),
                   "transformer_blocks": resolution_sink.get("transformer_blocks"),
                   "items": run_sink.get("items", [])}
+    if pairing_present:
+        run_record["donor_pairing"] = resolved_pairing
+        run_record["donor_pairing_mismatched"] = mismatched_selected
     finalize_info = finalize_patched_result(eval_out, spec, run_record, ok=ok)
     run_record.update(finalize_info)
     run_record["status"] = "COMPLETE" if (ok and finalize_info["patched_written"]) else "FAILED"
