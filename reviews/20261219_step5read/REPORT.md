@@ -154,9 +154,13 @@ n=54 tokens bound every probe number), still far below donor-real q recall
   `a{1,2}_readout.json:arms_sha256`; A1 DE `871cb5f3…`, ES `960e1cba…`,
   PT `5f4c11a7…`, AR `c5183dea…`, PV500 `624605f7…`, PV47 `b3f43165…`).
   Frozen readouts `a1_readout.json` sha `7a5cb343…`, `a2_readout.json`
-  sha `c786ead3…`; corrected `corrected_readout.py` sha `7ba5ba76…`
-  (identical bytes on dgx), outputs `a1_corrected.json` `2d46cf47…`,
-  `a2_corrected.json`, `step4_corrected.json`.
+  sha `c786ead3…`; corrected `corrected_readout.py` v1 sha `7ba5ba76…`
+  outputs `a{1,2}_corrected.json`, `step4_corrected.json`. Neon #14
+  review pinned the percentile convention (Type-7 symmetric) and the PV
+  seed-matched contract; v2 `corrected_readout.py` sha `c4cb7d42…`
+  (identical bytes on dgx) recomputes all gates UNCHANGED
+  (`a{1,2}_corrected2.json`, `step4_corrected2.json` — these are the
+  cited corrected forms; v1 kept for provenance).
 - Parent/anchor/ARFS0 files: same hash-verified copies as step-4
   (`/tmp/step4read/files`, anchors native dgx).
 - Probe: manifests `manifest_a1ar500.jsonl` sha `8b3c5e26…`,
@@ -200,8 +204,9 @@ n=54 tokens bound every probe number), still far below donor-real q recall
   is diagnostic, not an equivalence claim.
 - Probe generated-tier readings carry the unmeasured TTS domain gap
   (codec tier was roundtripped real speech); threshold-0 frozen form only.
-- `corrected_readout.py` / `probe_delta_cluster.py` are coordinator-new —
-  PROVISIONAL pending their own independent review. Percentile convention
-  (nearest-rank) is declared in the script; the Q3 text does not pin it.
+- `corrected_readout.py` v2 / `probe_delta_cluster.py` (fail-closed
+  asserts patched per Neon #14) are coordinator-new — PROVISIONAL pending
+  their own independent review. Percentile convention pinned Type-7
+  linear (Neon #14 Q4(iii)); gates identical under v1 nearest-rank.
 - AR floor (arflr) subset identity with the 60-row panel (F5).
 - No listening; PER/probe numbers only.

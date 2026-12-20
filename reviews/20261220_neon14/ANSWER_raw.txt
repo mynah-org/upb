@@ -1,0 +1,154 @@
+I reached the `END OF INPUT` marker; **4** inlined files follow the **3** summary input sections (`step5_REPORT`, `step5_REVIEW`, `corrected_readout_py`, `probe_delta_cluster_py`).
+
+---
+
+### Preliminary Note — Code Audit of Inlined Provisional Scripts (`corrected_readout_py`, `probe_delta_cluster_py`)
+
+Before answering Q1–Q5, direct reading of the two inlined scripts reveals concrete defects that bear directly on Q4 and on whether `*_corrected.json` can leave `PROVISIONAL` status:
+
+1. **Asymmetric winsor percentiles (`corrected_readout_py:67–71`) [MEASURED in code]:** `pct(vals, p)` uses `math.ceil(p * n) - 1` for both `p = 0.05` and `p = 0.95`. Whenever `0.05 * n` is an integer (`n = 100` for DE/ES/PT, `n = 60` for AR), `lo = s[4]` clamps **4** lower-tail items (`s[0..3]`) while `hi = s[94]` clamps **5** upper-tail items (`s[95..99]`). That biases winsorized ΔPER slightly downward (favorable to passing the upper gate). Thin winsor margins (step-4 PT CI-up `+0.0165`, A1 PT CI-up `+0.0179`) require re-check under a symmetric convention.
+2. **Unpaired PV seed aggregation (`corrected_readout_py:114–129, 156–172`) [MEASURED in code]:** `contrast_pv` pools all valid-language rows per `(lang, filename)` in `doc_a` and `doc_b` without intersecting `(lang, filename, seed)` or checking seed-set equality, and reads `valid_languages` only from `doc_b`. Mismatched seed replicates silently break pairing and give multi-seed units uneven `ref_len` weights.
+3. **Residual F4/F5/fail-open edges (`corrected_readout_py:194–215`) [MEASURED in code]:** `AR_vs_ARFS0` still emits the retention `dual_gate_Q3` (`+0.015/+0.020`) instead of computing the §58 AR floor criterion (`<= floor+0.05`), empty `common` still raises `ZeroDivisionError`, and caps (F4) are not covered in the script.
+4. **Docstring vs implementation mismatch (`probe_delta_cluster_py:4–6, 51–58`) [MEASURED in code]:** The docstring claims it asserts speaker parity, but the code only counts `speaker_mismatch_paired` and logs `file_order_parity_marked` without failing closed (no impact on A1/A2 since reported mismatches = 0, but still fails open on reuse).
+
+---
+
+### Q1 — `q` Dose-Response
+
+**Evidence synthesis:**
+- **[MEASURED]** Zero-shot parent (`ARFS0`) sits at chance (`recall 0.056`, `FA 0.036`, `AUC 0.485`); step-4 (500 steps natural) barely moves (`recall 0.074`, `FA 0.073`, `Δ +0.019` ns); both §58 arms jump to identical recall `0.241` (`13/54`) with speaker-cluster Δrecall CIs excluding 0 (A1 `[+0.080, +0.286]`, `AUC 0.663`, `FA 0.091`; A2 `[+0.063, +0.318]`, `AUC 0.696`, `FA 0.164`).
+- **[DOCUMENTED]** Donor-real `[q]` recall is `1.000` (Stage-A) and codec-tier real-audio recall is `0.819` (`arcodec`), ruling out donor acoustic absence and simple vocoder destruction as the full explanation (though generated-tier TTS domain gap remains unmeasured [MEASURED in REPORT §7]).
+- **[HYPOTHESIS]** Convergence to `13/54` at `n = 54` (cluster CI width `±0.11–0.12`) is **not** evidence of an exposure plateau: we currently have only one non-trivial exposure tier above onset (`step-4` below onset → `A1`/`A2` past onset). Furthermore, A2's higher FA (`0.164` vs A1 `0.091`) alongside higher AUC (`0.696` vs `0.663`) suggests enrichment simultaneously raises `q` separation *and* introduces some velar-to-uvular (`k→q`) threshold drift.
+
+**Zero-GPU-hour prerequisite (run before any new arm) [HYPOTHESIS]:**
+Inspect existing `a1_tokens.jsonl`, `a2_tokens.jsonl`, `arfs0_tokens.jsonl` for (1) token-level overlap of the `13/54` hits (same easy tokens/speakers vs disjoint?), (2) continuous probe-score distributions for `q` vs `k` (is the `q` distribution shifting right but still straddling thr=0?), and (3) exact cumulative `[q]` token exposures actually seen during training in step-4 vs A1 vs A2.
+
+**Candidate block comparison** (costed at `~0.5 h` per 500 steps train+gen+score; fixed eval overhead makes longer runs slightly sub-linear):
+
+| Candidate | Est. GPU-h | What it discriminates | Weakness |
+|---|---|---|---|
+| **1. Factorial completion (`1000-step q-enriched`, A1×A2)** | **~0.9–1.0 h** (add ~0.1 h if saving/scoring AR-only at ckpt-750) | Highest discrimination per GPU-h between **(a) plateau** and **exposure-limited slope**; completes the 2×2 `{500, 1000} × {natural, enriched}` | If it stalls, does not by itself separate **(b) enrichment-slice diversity ceiling** from **(c) place-only conditioning barrier**; will likely degrade PT further (acceptable only as diagnostic) |
+| **2. Dose extension (`2000-step natural`)** | **~1.7–2.0 h** (with AR-only check at 1500) | Tests pure exposure scaling *without* enrichment distortion/FA drift; cleanly separates **(b)** from **(c)** if #1 stalls | 2× cost of #1; higher caps/PT risk; if it stalls at ~0.25–0.30, leaves open whether per-batch `q` gradient concentration matters |
+| **3. Intensified enrichment at 500 steps** | **~0.5 h** | Tests **(b)** at fixed step count | Worst risk profile: A2 already caused bulk PT failure (`+0.0226`) and FA `0.164` at current enrichment; raw oversampling risks `k→q` bias (recall up, FA up, AUC flat) unless explicitly `q/k` minimal-pair balanced |
+| **4. Stop `q` line now** | **0 h** | Nothing | Premature: stopping on the first positive slope point violates Rule 1 (`INCONCLUSIVE ≠ NEGATIVE`) |
+
+**Smallest discriminating block & outcome licensing [HYPOTHESIS]:**
+Run **Candidate 1 (`1000-step q-enriched`, ~1.0 GPU-h)** first (after the 0 h CPU token audit), holding **Candidate 2 (`2000-step natural`, ~1.8–2.0 GPU-h)** as an explicit conditional follow-up **only if Candidate 1 stalls**:
+- **If `1000-step enriched` reaches `recall >= 0.40` AND `AUC >= 0.75` (with `FA <= 0.20` or clean score separation):** Falsifies (a) plateau and (c) place-feature barrier → proves `q` is **exposure-limited** and licenses moving directly to Q2 (PT protection + FA/caps control at this exposure level).
+- **If `1000-step enriched` increases recall mainly via `FA > 0.20` with flat `AUC <= 0.72`:** Identifies **non-selective bias drift** rather than contrast learning → requires contrastive `q|k` balancing or conditioning change (c), not more enrichment.
+- **If `1000-step enriched` stalls (`recall < 0.33` AND `AUC <= 0.72`):** Run conditional **`2000-step natural` (~1.8–2.0 h)**.
+  - If `2000-step natural` breaks through (`recall >= 0.40, AUC >= 0.75`): proves **(b) enrichment-slice narrow-diversity ceiling**.
+  - If `2000-step natural` ALSO stalls (`AUC <= 0.72`): confirms **(a)/(c) plain flow-matching exposure plateau / place-only conditioning barrier** → closes plain-recipe `q` scaling and routes to **Track C** mechanism work.
+
+**Verdict (Q1): RUN `1000-step q-enriched` (~1.0 GPU-h) after a 0 GPU-h token/exposure audit, with `2000-step natural` (~1.8–2.0 GPU-h) conditionally gated on a stall; do NOT stop the `q` line yet and do NOT intensify raw enrichment at 500 steps.**
+
+---
+
+### Q2 — PT Protection
+
+**Evidence synthesis:**
+- **[MEASURED]** DE, ES, and PV valid-only pass retention in both arms (DE and PV slightly improve: DE `-0.0003`/`-0.0056`, PV `-0.0104`/`-0.0113`). Only PT fails: step-4 barely passed (`+0.0055`, CI-up `+0.0196`, margin `0.0004`); A1 fails **pooled CI-up only** (`+0.0096`, CI-up `+0.0234`; winsor-Q3 passes at `+0.0056`, CI-up `+0.0179`); A2 fails **both legs in bulk** (`pooled +0.0226` CI-up `+0.0394`; `winsor-Q3 +0.0158` CI-up `+0.0310`).
+- **[DOCUMENTED]** PT is the most recently acquired language (`W2 -> DE -> ES -> PT -> AR`) and exhibits **38–43% early-stop EOS pathology** on step-4 (Input 3).
+- **[HYPOTHESIS]** The split between A1 (tail-only failure) and A2 (bulk failure) points to two mechanisms: (1) **recency/replay under-allocation** on the newest language (exacerbated when the donor slice is narrowed/enriched), and (2) **early-stop deletions** (especially in A1's tail failure) or **phonetic interference** (e.g., PT uvular/guttural rhotic vs Arabic uvular/pharyngeal targets). A **0 GPU-h CPU diagnostic** decomposing A1/A2 PT ΔPER into **Ins/Del/Sub + duration/early-stop bounds** (existing STIT tools) will immediately separate EOS truncation from substitution drift before training.
+
+**Ranking of PT-protection levers (highest to lowest discriminating power per GPU-hour) [HYPOTHESIS]:**
+
+1. **PT replay-share boost within the 0.75 replay budget (~0.5–1.0 GPU-h)** — Re-allocate replay weight toward PT from DE/PV (which carry negative ΔPER headroom), holding donor-share `0.25` fixed. Highest clarity per GPU-h, zero architectural complexity (respects Track S plain-baseline rule), directly tests recency/allocation hypothesis.
+2. **Enrichment with PT-share compensation (~0.5 GPU-h matched vs A2; ~1.0 h if at 1000 steps)** — Directly attacks the worst failure (`A2` bulk `+0.0226`) in one matched comparison while keeping A2's enrichment lever active. Almost tied with #1; best run as a direct matched control against A2 (same 500-step enriched donor, only PT replay share raised).
+3. **Two-stage enrich-then-rebalance (~0.25–0.35 GPU-h as a short 100–250 step continuation from existing A2 checkpoint `5ba4dce0…`)** — Very cheap reversibility probe (does PT recover without erasing `q` `0.241`?), but lower causal/architectural cleanliness than single-stage replay balancing because it introduces a multi-phase recipe that complicates future steps 6+. Good cheap secondary probe, not primary lever.
+4. **Learning-rate reduction (~1.0 GPU-h)** — Clean single knob, but confounded: lowering LR shrinks effective step size for *both* PT forgetting and AR/`q` learning, risking regressing `q` back toward step-4 (`0.074`) without distinguishing step-size instability from replay imbalance.
+5. **Fewer steps at stronger enrichment (~0.35–0.5 GPU-h)** — Poor lever on current evidence: A2 already showed 2.35× worse PT bulk drift and nearly 2× worse FA (`0.164` vs `0.091`) than A1 at equal `q` recall. Pushing harder into enrichment amplifies the exact failure mode observed.
+6. **Accept-and-bound / renegotiate the PT gate form — REJECT.** Violates fail-closed governance (Rule 5) and hides a genuine bulk regression (`A2` `+0.0226` pooled / `+0.0158` winsor) that will compound across future cumulative steps.
+
+**What §59 MUST preregister so PT cannot silently degrade while `q` improves [HYPOTHESIS]:**
+- Retain the **identical dual-bulk gate** (`point <= +0.015 AND CI-up <= +0.020` on both pooled and symmetric winsor-Q3) against **both** immediate parent and a **permanently frozen `ANCHOR_PT`** (`TRIM25P-S23`), preventing step-by-step creep.
+- Declare **hard conjunctive reporting / zero Pareto waiver**: any arm improving `q` while failing PT is `DIAGNOSTIC_FAIL` for promotion eligibility.
+- Co-monitor **DE/ES/PV margins** under the same dual-bulk gate whenever replay weights shift toward PT (catching displacement of ES/DE).
+- Add **mandatory diagnostic breakdowns** on PT500: Ins/Del/Sub decomposition and STIT early-stop rate, reported alongside `(q recall, q|k AUC, q|k FA)` in a single summary table.
+
+**Verdict (Q2): RANK #1–#2 PT replay-share boost (specifically matched against A2 at 500 steps for ~0.5 GPU-h, after a 0 h PT Ins/Del/Sub + EOS-bounds audit); REJECT weakening the PT gate.**
+
+---
+
+### Q3 — Caps / EOS
+
+**Evidence synthesis:**
+- **[MEASURED]** Caps outcomes (all single train seed `s23`): step-4 FAIL `7/180` (`s29` spike `5/60`); A1 FAIL `6/180` (spread `1/2/3`); A2 PASS `2/180` (`0/0/2`).
+- **[DOCUMENTED]** EOS diagnose on step-4 proves severe underlying pathology (`PV late-stop 44–53%`, `PT early-stop 38–43%`, `AR healthy 82.8%`); head-only pooled refit validate **FAILS** (`Δgood <= 0` every regime); donor-untrimmed hypothesis was falsified; caps are gen-seed-sensitive tails with flat margins.
+
+**Mechanism vs measurement-power diagnosis:**
+- **[HYPOTHESIS, grounded in DOCUMENTED EOS pathology & exact sampling variance]** Caps is **fundamentally an open mechanism problem** (a ~45–53% PV late-stop pathology that survived head-only refit cannot be dismissed as measurement noise), **currently confounded by severe under-powering of the `<= 5/180` binary gate**.
+- Statistically: `6/180` (3.33%), `7/180` (3.89%), and `2/180` (1.11%) are **mutually indistinguishable** (two-sided Fisher exact `p ≈ 0.28` for 6 vs 2 and `p ≈ 0.17` for 7 vs 2, even ignoring positive correlation across 3 seeds on the same 60 items). At a true cap rate of `3.3%` (`6/180`), a single 3-seed check still passes `<= 5/180` roughly **44% of the time**. Therefore A2's `2/180` is **not** evidence that enrichment solved caps.
+
+**Smallest discriminating next measurement & decision rule (~0.4–0.6 GPU-h total, inference-only on existing checkpoints — zero training) [HYPOTHESIS]:**
+1. Run the **existing continuous EOS diagnose** (`PV500` late-stop + `PT500` early-stop) on **`A1`, `A2`, and parent `TRIM25P-S23`**. Continuous EOS-margin/late-stop rates around 40–50% have far higher statistical power than rare binary cap counts.
+2. Run **+5 fresh PV generation seeds** on `A1` and `A2` (bringing each to **8 gen-seeds = 480 valid utterances**).
+- **Decision rule:**
+  - **If A2 retains PV late-stop ≥ 35% on EOS diagnose OR its 8-seed cap rate rises into `≥ 2.0%` (not significantly below A1/step-4):** Confirms `2/180` was sampling variance on a shared unresolved EOS pathology → stop interpreting 1-seed/3-gen-seed cap differences across recipes and route caps to dedicated **EOS mechanism work** (beyond head-only refit).
+  - **If A2 reduces PV late-stop by ≥ 15 pp vs A1/step-4 (CI excluding 0) AND holds 8-seed cap rate ≤ 1.5% (significantly below A1, paired/cluster `p < 0.05`):** Confirms a genuine checkpoint-level effect → only then replicate on a 2nd training seed to verify recipe causality.
+
+**Train-seed replication of `<= 5/180`:**
+- **YES [HYPOTHESIS]:** Any **recipe-level** caps claim ("enrichment fixes caps", "recipe X passes caps") requires replication across **≥ 2–3 training seeds** AND expanded generation seeds (or continuous EOS-margin improvement). For **single-checkpoint promotion gating**, `<= 5/180` on 3 gen-seeds is too noisy on its own and should be upgraded to **≥ 6–8 gen-seeds** (e.g., cap rate upper bound / pooled count scaled to denominator) plus a non-regression check on continuous PV late-stop / PT early-stop rates.
+
+**Verdict (Q3): OPEN MECHANISM PROBLEM masked by low-power 3-seed gating. Run inference-only EOS diagnose + 5 extra PV gen-seeds on existing A1/A2/parent (~0.4–0.6 GPU-h) before any training spend on caps; require ≥ 2 train seeds for any recipe-level caps claim.**
+
+---
+
+### Q4 — Gate-Form Declarations
+
+1. **(i) `q|k` FA leg (`<= 0.15`, point vs CI-upper) — AMEND to dual bound + AUC [HYPOTHESIS]:**
+   - **[MEASURED]** On `n = 55` plain tokens (speaker-clustered), A1's clean `FA = 0.091` (5/55) already has cluster CI-upper `0.167 > 0.15`. Requiring `CI-upper <= 0.15` at `n = 55` forces `FA <= 0.055` (≤ 3/55), silently making the gate ~3× stricter than stated. Conversely, point-only `<= 0.15` admits noisy high-FA shifts.
+   - **Rule for §59:** Require **point `FA <= 0.15` AND speaker-cluster 95% CI-upper `<= 0.25`** (paired with `AUC >= 0.75` and mandatory reporting of speaker-clustered `ΔFA` vs parent). Adopt `CI-upper <= 0.15` only if the `q|k` eval panel is expanded to `n >= 150` plain tokens.
+2. **(ii) `ʕ|ħ` retained form (literal `>= 0.90` vs `Δ-vs-parent`) — AMEND to paired non-inferiority + safety floor [HYPOTHESIS]:**
+   - **[MEASURED]** Parent `ARFS0` sits at `0.892` (`58/65`), so both A1 and A2 (`0.892`, `Δ = 0.000`, `AUC 0.993/0.976`, `FA 0.000/0.036`) fail the literal `>= 0.90` leg by 1 token even though the parent itself fails it.
+   - **Rule for §59:** Keep §58's literal fail on record (do not rewrite history), and replace it prospectively with **paired non-inferiority vs parent**: `Δrecall >= -0.03` AND speaker-cluster 95% CI-lower `>= -0.08`, PLUS absolute floor `recall >= 0.85`, `AUC >= 0.90`, and `FA <= 0.15` (point) / `CI-upper <= 0.25`.
+3. **(iii) Winsor percentile convention — AMEND & PIN to symmetric linear interpolation (Hyndman–Fan Type 7) [MEASURED bug / HYPOTHESIS fix]:**
+   - **[MEASURED in `corrected_readout_py`]** `ceil(p * n) - 1` clips 4 lower-tail vs 5 upper-tail items at `n = 100` (and 2 vs 3 at `n = 60`), biasing winsorized ΔPER downward.
+   - **Rule for §59:** Pin **linear interpolation at `idx = p * (n - 1)`** (NumPy `method="linear"`, strictly symmetric for all `n >= 2` and smooth under bootstrap). Re-verify step-4 and A1/A2 winsor legs once updated.
+4. **(iv) PV pooled form unit definition when seed replicates differ — AMEND to strict seed-matched fail-closed contract [MEASURED bug / HYPOTHESIS fix]:**
+   - **[MEASURED in `corrected_readout_py`]** `contrast_pv` currently aggregates mismatched seed sets without failing closed and reads `valid_languages` only from `doc_b`.
+   - **Rule for §59:**
+     - Assert `doc_a.valid_languages == doc_b.valid_languages` (fail closed on mismatch).
+     - Assert **100% seed-set identity** on `(lang, filename, seed)` across valid languages for any gated contrast (fail closed on any missing/extra replicate; allow common-seed intersection ONLY under an explicit non-gating diagnostic flag that records dropped rows).
+     - Within each unit `u = (lang, filename)` over its matched seed set `S_u`: compute unit-level `E(u) = mean_{s in S_u} edits(u, s)` and `R(u) = mean_{s in S_u} ref_len(u, s)` for the pooled ratio bootstrap (invariant to `|S_u|` if constant, unbiased if `|S_u|` varies by unit), and `d(u) = mean_{s in S_u} [PER_a(u, s) - PER_b(u, s)]` for the winsor-Q3 bootstrap; resample units `u` with replacement (`B = 20000`).
+   - Also fix `corrected_readout_py` (AR floor gate, empty-set fail-closed, caps denominator/replicate asserts) and `probe_delta_cluster_py` (fail-closed parity/speaker assertions) before removing `PROVISIONAL`.
+
+**Verdict (Q4): AMEND all four declarations as specified above; do NOT ratify `corrected_readout_py` or `probe_delta_cluster_py` out of `PROVISIONAL` until the asymmetry and fail-open defects are patched and independently reviewed.**
+
+---
+
+### Q5 — Budget, §59 Envelope, and Stopping Rules
+
+**Evidence synthesis:**
+- **[MEASURED]** Budget is `111.9 / 380 GPU-h` (`268.1 GPU-h` remaining; `> 630 GB` free per worker).
+- **[DOCUMENTED]** §58's stopping rule (`ancestor dual-bulk fail -> halt promotion`) has triggered on PT in both A1 and A2; all §58 arms were already `DIAGNOSTIC_ONLY`.
+
+**Should §59 run, and under what framing? [HYPOTHESIS]**
+- **YES — run §59 strictly as `DIAGNOSTIC_ONLY / MECHANISM_DISCRIMINATION` with promotion HALTED.** Honoring §58's stopping rule means zero promotion candidates are drafted or eligible in §59. Running a tightly capped **≤ 5.0 GPU-h** diagnostic block (< 2% of remaining budget) is high-value because it resolves the three remaining forks (`q` plateau vs slope, PT replay fixability vs interference/EOS, caps variance vs pathology) cleanly before committing tens of GPU-hours to either a multi-seed promotion run or a Track C / EOS pivot.
+
+**Proposed §59 Diagnostic Envelope (Hard cap: `5.0 GPU-h`; expected `3.0–4.5 GPU-h`) [HYPOTHESIS]:**
+- **Stage 0 — CPU audits & code fixes (`0 GPU-h`):**
+  1. Patch & review `corrected_readout.py` + `probe_delta_cluster.py` (Q4 items).
+  2. Run `q|k` hit-overlap / continuous-score / training-exposure audit on A1/A2/step-4/ARFS0, and PT Ins/Del/Sub + duration/bounds audit on A1/A2.
+- **Stage 1 — Caps/EOS discrimination on existing checkpoints (`~0.5 GPU-h`):**
+  - Continuous EOS diagnose on parent, A1, A2 (PV500 + PT500) + 5 extra PV gen-seeds on A1 and A2 (Q3).
+- **Stage 2 — Factored diagnostic training (`~2.5–3.5 GPU-h`, parent `TRIM25P-S23`, seed `s23`):**
+  - **Arm B1 (`1000-step q-enriched`, standard replay, ~1.0 h):** Q1 factorial completion cell.
+  - **Arm B2 (`500-step q-enriched + PT replay-share boost`, ~0.5 h):** Q2 matched control vs A2 (re-allocating replay share from DE/PV to PT inside the 0.75 replay pool).
+  - **Arm B3 (conditional, ~1.0–2.0 h, gated on B1 + B2 outcomes):**
+    - If **B1** clears `q` (`recall >= 0.40, AUC >= 0.75`) AND **B2** rescues PT → run **B3a (`1000-step q-enriched + PT replay-share boost`, ~1.0 h)** to test joint compatibility of `q` + PT.
+    - If **B1** stalls on `q` (`recall < 0.33` or `AUC <= 0.72`) → run **B3b (`2000-step natural`, ~1.8–2.0 h)** to separate enrichment diversity ceiling from place-only conditioning barrier.
+    - If **B2** fails to rescue PT → halt further AR enrichment sweeps; do NOT run B3a.
+
+**Pre-registered §59 Stopping / Branching Rules [HYPOTHESIS]:**
+1. **License §60 Promotion-Candidate Design (Track S continues on AR)** — ONLY if ALL hold:
+   - At least one §59 arm reaches `q|k` `recall >= 0.40`, `AUC >= 0.75`, `Δrecall >= +0.30` (cluster CI-lo `>= +0.20`), and amended FA guard (`point <= 0.15, CI-up <= 0.25`);
+   - PT replay-boost restores **dual-bulk PT PASS** (vs parent and `ANCHOR_PT`) with DE, ES, PV valid-only, AR PER, and amended `ʕ|ħ` all PASSing;
+   - Stage 1 shows caps/EOS is controlled (not degraded vs parent, 8-seed cap rate ≤ 2.0%). *(§60 must still add ≥ 2 training seeds before promotion.)*
+2. **Pause AR Promotion → Dedicated EOS Mechanism Track** — if `q` and PT succeed (or PT fails via early-stop deletions), **but** Stage 1 confirms persistent PV late-stop (≥ 35%) / PT early-stop pathology across expanded gen-seeds. Freeze AR recipe parameters; do not burn Track S budget chasing caps with replay tweaks.
+3. **Close Cumulative Track S AR Line → Track C (Compositionality/Mechanisms) + EOS** — if ANY holds:
+   - Both `1000-step enriched` (B1) and `2000-step natural` (B3b) stall below `q|k` `AUC 0.72` / `recall 0.33`; OR
+   - `q` recall rises only with `FA > 0.20` and flat `AUC < 0.72`; OR
+   - PT replay-share boost (B2) cannot restore PT dual-bulk PASS without breaking DE/ES/PV.
+
+**Verdict (Q5): KEEP promotion HALTED per §58, and RUN §59 as a strictly `DIAGNOSTIC_ONLY` 3-arm + inference block capped at `5.0 GPU-h` (cumulative ≤ `117/380 GPU-h`) with the explicit 3-way branching rule above.**

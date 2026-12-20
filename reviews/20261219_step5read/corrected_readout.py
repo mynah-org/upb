@@ -6,7 +6,8 @@ Registered Q3 forms (Neon #11, adopted SUPERVISED_TRACK §56/§58):
 - 5% winsorized paired mean-utt dPER: paired item (unit) diffs winsorized
   at their own 5th/95th percentiles INSIDE each bootstrap resample.
 Gate per form: point <= +0.015 AND CI-upper <= +0.020 (unchanged).
-Percentile: nearest-rank ceil(p*n)-1 (same convention as step4 pct95).
+Percentile: Type-7 linear interpolation at idx=p*(n-1) (Neon #14 Q4(iii),
+pinned symmetric; supersedes the v1 ceil nearest-rank after review).
 PV scope: VALID languages only (base doc valid_languages), units are
 (lang, filename) with seed replicates averaged for diffs and pooled by
 rows for the pooled form; macro-valid stratified reported secondarily
@@ -64,7 +65,13 @@ def pct(vals, p):
     s = sorted(vals)
     if not s:
         return float("nan")
-    return s[max(0, min(len(s) - 1, math.ceil(p * len(s)) - 1))]
+    if len(s) == 1:
+        return s[0]
+    idx = p * (len(s) - 1)
+    lo = int(math.floor(idx))
+    hi = min(lo + 1, len(s) - 1)
+    frac = idx - lo
+    return s[lo] * (1.0 - frac) + s[hi] * frac
 
 
 def winsor_mean(d):
@@ -110,7 +117,11 @@ def winsor_q3(diffs, rng):
 
 def pooled_form(rows_a, rows_b, rng):
     """rows: lists of (edits, ref_len, unit). Unit-level paired bootstrap."""
+    if not rows_a or not rows_b:
+        raise SystemExit("FAILED: empty row set (fail-closed, no verdict)")
     units = sorted({u for _, _, u in rows_a} & {u for _, _, u in rows_b})
+    if not units:
+        raise SystemExit("FAILED: empty common unit set (fail-closed, no verdict)")
     by_a = collections.defaultdict(list)
     by_b = collections.defaultdict(list)
     for e, r, u in rows_a:
@@ -162,12 +173,29 @@ def unit_diffs(doc_a, doc_b, valid_langs):
 
 
 def contrast_pv(doc_a, doc_b, rng):
-    vl = {l for l, v in (doc_b.get("valid_languages") or {}).items() if v}
+    # Neon #14 Q4(iv): strict fail-closed seed-matched contract.
+    va = doc_a.get("valid_languages") or {}
+    vb = doc_b.get("valid_languages") or {}
+    if va != vb:
+        raise SystemExit("FAILED: valid_languages mismatch between docs (fail-closed)")
+    vl = {l for l, v in vb.items() if v}
     A, B = index_items(doc_a), index_items(doc_b)
-    rows_a = [(i["edits"], i["ref_len"], (k[0], k[1]))
-              for k, i in A.items() if k[0] in vl]
-    rows_b = [(i["edits"], i["ref_len"], (k[0], k[1]))
-              for k, i in B.items() if k[0] in vl]
+    keys_a = {k for k in A if k[0] in vl}
+    keys_b = {k for k in B if k[0] in vl}
+    if keys_a != keys_b:
+        raise SystemExit(
+            f"FAILED: PV seed-set mismatch valid langs (only_a={len(keys_a - keys_b)}, "
+            f"only_b={len(keys_b - keys_a)}; fail-closed per Q4(iv))")
+    def unit_rows(idx):
+        acc = collections.defaultdict(list)
+        for k, i in idx.items():
+            if k[0] in vl:
+                acc[(k[0], k[1])].append(i)
+        return [(statistics.fmean(i["edits"] for i in v),
+                 statistics.fmean(i["ref_len"] for i in v), u)
+                for u, v in sorted(acc.items())]
+    rows_a = unit_rows(A)
+    rows_b = unit_rows(B)
     ppt, pci, pgate, n_units = pooled_form(rows_a, rows_b, rng)
     common, diffs, ua, ub = unit_diffs(doc_a, doc_b, vl)
     wpt, wci, wgate = winsor_q3(diffs, rng)
@@ -219,10 +247,26 @@ def main():
     out["contrasts"]["PV_vs_PARENT"] = contrast_pv(docs["ARM_PV500"], docs["PARENT_PV500"], rng)
     out["contrasts"]["PV_vs_ANCHOR_DEACQ"] = contrast_pv(docs["ARM_PV500"], docs["ANCHOR_PV"], rng)
     ar = contrast_single(docs["ARM_AR"], docs["ARFS0_AR"], rng)
-    ar["paired_lt0"] = bool(ar["pooled_ci95"][1] < 0)
-    out["contrasts"]["AR_vs_ARFS0"] = ar
     out["agg"]["ARM_AR"] = agg_ar(docs["ARM_AR"])
     out["agg"]["ARFS0_AR"] = agg_ar(docs["ARFS0_AR"])
+    # §58 AR criterion computed in code (REVIEW F5 / Neon #14): floor from
+    # step-4 arflr record (pooled 0.265 / mean-utt 0.272 on the same 60-row
+    # panel; subset identity NOT independently verified — see REPORT §7).
+    if out["agg"]["ARM_AR"]["n"] != 60 or out["agg"]["ARFS0_AR"]["n"] != 60:
+        raise SystemExit("FAILED: AR panel n != 60 (fail-closed)")
+    ar.pop("dual_gate_Q3", None)
+    ar["ar_criterion"] = {
+        "floor_pooled": 0.265, "floor_meanutt": 0.272,
+        "bound_pooled": 0.315, "bound_meanutt": 0.322,
+        "pooled_le_bound": bool(out["agg"]["ARM_AR"]["pooled"] <= 0.315),
+        "meanutt_le_bound": bool(out["agg"]["ARM_AR"]["mean_utt"] <= 0.322),
+        "paired_lt0": bool(ar["pooled_ci95"][1] < 0),
+    }
+    ar["ar_criterion"]["pass"] = bool(
+        ar["ar_criterion"]["pooled_le_bound"]
+        and ar["ar_criterion"]["meanutt_le_bound"]
+        and ar["ar_criterion"]["paired_lt0"])
+    out["contrasts"]["AR_vs_ARFS0"] = ar
     out["notes"] = (
         "Corrected re-evaluation (REVIEW F1-F3): winsor leg = Q3 form "
         "(diffs winsorized inside each resample); PV = valid-only, unit-level. "

@@ -2,8 +2,9 @@
 """Corrected probe paired-delta CI (REVIEW F6): speaker-cluster paired
 bootstrap. Pairing mirrors probe_recompute.py: key (item, phone,
 position) + occurrence index in file order, marked members only.
-Asserts speaker parity per paired token and prints file-order parity
-of (item, phone, position, speaker) sequences arm vs ARFS0.
+FAILS CLOSED (SystemExit) unless file-order sequences of (item, phone,
+position, speaker) match ARFS0 exactly and every paired token's speaker
+agrees (Neon #14 preliminary defect 4).
 B=20000, seed 20261219. Pure python; run: probe_delta_cluster.py OUT.json
 (token files resolved next to this script)."""
 import collections
@@ -48,6 +49,8 @@ def main():
         out[arm] = {}
         for pair in PAIRS:
             parity = seq(rows, pair, "marked") == seq(base_rows, pair, "marked")
+            if not parity:
+                raise SystemExit(f"FAILED: {arm} {pair} file-order mismatch vs ARFS0 (fail-closed)")
             ma = [r for r in rows if r["pair"] == pair and r["member"] == "marked"]
             mb = [r for r in base_rows if r["pair"] == pair and r["member"] == "marked"]
             A, Bs = keyed(ma), keyed(mb)
@@ -57,6 +60,7 @@ def main():
             for k in common:
                 if A[k]["speaker"] != Bs[k]["speaker"]:
                     spk_mismatch += 1
+                    raise SystemExit(f"FAILED: {arm} {pair} speaker mismatch at {k} (fail-closed)")
                 diffs_by_spk[A[k]["speaker"]].append(
                     bool(A[k]["judged_marked"]) - bool(Bs[k]["judged_marked"]))
             diffs = [d for v in diffs_by_spk.values() for d in v]
