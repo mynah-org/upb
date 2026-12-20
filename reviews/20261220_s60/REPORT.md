@@ -46,6 +46,23 @@ single-seed fluctuation. Remaining tree input: curve slope
 condition (still rising 1500→2000). Promotion stays halted (§61 five
 gates; q form incomplete on both seeds).
 
+## Dose curve (R1B trajectory, `probe_work/r1b_curve_delta.json`)
+
+| steps | q recall | Δq [95% CI] | AUC | q FA | ʕ recall |
+|---|---|---|---|---|---|
+| 500 | .074 | +.019 [−.074, .130] | .548 | .091 | .938 |
+| 1000 | .241 | +.185 [+.064, .315] | .732 | .073 | .923 |
+| 1500 | .296 | +.241 [+.086, .411] | .788 | .091 | .923 |
+| 2000 | .333 | +.278 [+.132, .440] | .833 | .055 | .969 |
+
+Slope 1500→2000: recall +.037, AUC +.045 — still rising,
+decelerating (1000→1500 was +.056). Δ CI-lo rises monotonically;
+FA flat (no memorization signature); ʕ retained throughout
+(endpoint CI-lo 0.0). §61.4 condition (still rising at 2000) MET;
+dose-extension design fires subject to Neon #16 on LR schedule +
+PT-context package. Same-seed realization variance: endpoint q
+.333 (R1B) vs .352 (run1); C500 identical .074 both trajectories.
+
 ## Defects recorded
 
 1. `--save-every` list semantics (builder) — curve points missing;

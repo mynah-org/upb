@@ -2602,7 +2602,9 @@ q full §59 form still fails recall-point (≥.40) and CI-lo (≥+.20)
 legs on both seeds; promotion remains halted. Dose curve:
 --save-every is a step LIST (builder defect; run1 saved {500,2000},
 curve GENs failed closed) — R1B retrain with the corrected list is
-running; curve slope 1500→2000 is the remaining §61.4 input. B3b EOS
+running; curve (R1B): q .074→.241→.296→.333 at 500/1000/1500/2000, AUC
+.548→.833, ΔCI-lo monotone rising, FA flat, ʕ stable — still
+rising at 2000 (decelerating), §61.4 condition met. B3b EOS
 completion: PV late .360 (lowest arm), PT premature .304 (worst),
 caps8 19/840 (2.26%) — `reviews/20261220_eos_cpu/B3B_EOS.md`.
 
