@@ -66,6 +66,41 @@ preregistration; B2 PT failure → no B3a, enrichment sweeps halted.
 B3b queued on dgx2 behind Stage-1 (see Stage-1 section); its readout
 decides the Neon Q5 close-vs-continue fork for the next window.
 
+## B3 (2000-step natural, complete) — q-stall branch cell
+
+Retention dual vs parent (`b3_corrected2.json`): DE PASS, ES PASS, PV
+valid-only PASS vs parent+anchor, **PT PASS both legs with improvement**
+(pooled −0.0094 [−0.0184,0.0]; winsor-Q3 −0.0103 [−0.0193,+0.0010]).
+PT decomposition Δ vs parent ins −25 / del −22 / sub −71 (all improved;
+0 truncated). AR PER pooled 0.2588 / mean-utt 0.2674 (best of all arms),
+paired Δ −0.0608 CI<0 PASS. Caps standard panel **PASS 4/180** (0/1/3).
+
+Probe: q|k recall **0.370** (20/54), FA **0.000** (0/55), AUC **0.873**,
+Δrecall +0.315 speaker-cluster CI [+0.154,+0.490]. §59 q form: Δ point
+≥+0.30 ✓ and AUC ✓ and FA point ✓, but recall 0.370 <0.40 and CI-lo
+0.154 <+0.20 → **form FAIL on those two legs only** (nearest miss of any
+arm). ʕ|ħ recall **0.938** (61/65), FA 0.000, AUC 0.998, Δ +0.046
+[−0.055,+0.129] → §59 retained form **PASS** (all legs; literal ≥0.90
+also met). Diagnostic pairs: ħ|h 0.964/0.103 AUC 0.979; sˤ|s 0.364/0.000
+AUC 0.846 (n=11, diagnostic tier only).
+
+**B3 verdict: DIAGNOSTIC — retention+caps+AR+ʕ PASS; q near-miss.**
+Factorial completed: q recall {500nat .074, 500enr .241(B2 .296),
+1000nat .241, 1000enr .185, 2000nat .370}. Reading (MEASURED cells,
+HYPOTHESIS mechanism): dose at natural mix is monotone-ish (500→1000→
+2000: .074→.241→.370); enrichment is not beneficial at matched steps
+(500enr .241≈1000nat; 1000enr .185 worst) and damages PT at 500 steps
+without rescue by replay boost. Single train seed throughout — the
+2000-step point is one draw.
+
+**§59 fork outcome:** §60 promotion-candidate DESIGN is **not licensed**
+(Neon Q5 conditions require the full q form + caps/EOS controlled on
+the candidate recipe; B3b q misses two legs, B3b 8-seed caps and EOS
+diagnose unmeasured, one train seed). Cumulative AR promotion remains
+halted. Justified next block (next window): B3-recipe replication on a
+second train seed + dose extension decision (3000-step natural), with
+B3b EOS diagnose + 8-seed caps measured before any recipe claim.
+
 ## Stage-1 caps/EOS (inference-only)
 
 **Entry defect (recorded, artifacts preserved):** PV extra-seed GEN
@@ -106,6 +141,9 @@ mechanism; the pathology is inherited, not recipe-induced.
 
 - Single train seed (s23) throughout; n=54 q-marked tokens.
 - B2 FA cluster CI-up not computed (point 0.109; q form fails on
-  recall/AUC/Δ regardless).
+  recall/AUC/Δ regardless). B3 FA cluster CI-up likewise not computed
+  (point 0.000/55 — bound by inspection ≪0.25; q form fails on the
+  recall/CI-lo legs regardless). B3b EOS diagnose + 8-seed caps not
+  measured (Stage-1 ran on parent/A1/A2).
 - Corrected readout code PROVISIONAL (own review owed).
 - No listening; PER/probe numbers only.
