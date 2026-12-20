@@ -20,20 +20,27 @@ collapse → seed-variance forensic first).
   trade PT PER retention against PT boundary behaviour — EOS
   endpoints mandatory in this arm.
 
-## Arm D3 (single package arm, seed 23 first)
+## Arms D3a/D3b (matched pair, seed 23; Neon #16 Q1/Q5 adopted)
 
-- Recipe: B3 exact, **3000 steps** natural AR donor (share 0.25),
-  proper LR schedule for 3000 (schedule scaled, not dead-LR
-  continuation of the 2000 recipe), save-every 500,1000,1500,2000,3000.
-- Replay: standard pool EXCEPT PT slice expanded: PT rows from the
-  wider PT pool (target ≥56 speakers, ≥2× unique rows) with PT
-  speech-seconds per step matched to B3b (same expected PT seconds
-  per 1000 steps; more unique contexts instead of repeats).
-  Manifest builder + receipt (speaker/row/second accounting,
-  fail-closed asserts) precede queueing; originals untouched.
-- Panels at 2000-equivalent and 3000: DE/ES/PT/AR/PV500/PV47 +
-  AR curve probes at 2000/2500/3000; EOS dumps PV11/PT11 at 3000
-  + caps8. Seed 11 replicate only if seed 23 signals.
+Measured B3b schedule correction (Neon #16): warmup 100 + CONSTANT
+LR (`lr_min_ratio=1.0`; backbone 1e-5, encoder 2e-4, ema 0.999) —
+no cosine decay exists to rescale. Both arms keep the exact recipe
+form; only the step horizon changes (fresh from TRIM25P-S23@500,
+not warm restart), so D3@2000 intermediates stay LR-matched.
+
+- **D3a dose-only**: 3000 steps, standard B3 replay (196 PT rows),
+  save-every 500,1000,1500,2000,2500,3000. QUEUED dgx 2026-12-20.
+- **D3b context-expanded**: identical 3000 recipe/schedule, PT
+  slice expanded to ≤55 speakers / ≥2× unique rows (pool census:
+  1033 files / 55 speaker prefixes — ≥56 impossible, Neon catch),
+  PT speech-seconds per step matched to B3b, ZERO speaker/utterance
+  overlap with PT eval panels asserted in builder receipt,
+  duration/rate distributions matched + IPA provenance receipt
+  (step-3 PT pool lineage) before queueing on dgx2.
+- Both: panels DE/ES/PT/AR/PV500/PV47 at 3000, AR curve probes
+  500/1000/2000/2500/3000, EOS dumps PV11/PT11 at 1000/2000/3000 +
+  caps8 at 3000. Comparisons: D3a@3000−B3b@2000 = dose;
+  D3b@k−D3a@k = context. Seed 11 replicate only on §62 gate pass.
 
 ## Decision inputs (no promotion in D3)
 

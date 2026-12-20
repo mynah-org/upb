@@ -1,0 +1,206 @@
+Confirmed: `END OF INPUT` marker present; **9 `FILE` sections** received and read (`docs/SUPERVISED_TRACK.md (sections 60-61)`, `reviews/20261220_s60/REPORT.md`, `reviews/20261220_eos_cpu/B3B_EOS.md`, `reviews/20261220_eos_cpu/EOS_CPU.md`, `reviews/20261220_s61prep/GRADPROBE_RECEIPT.md`, `reviews/20261220_s61prep/DOSE_EXTENSION_DESIGN.md`, `reviews/20261220_trackc/FALSIFY1_RECEIPT.md`, `reviews/20261220_trackc/TRACKC_V2_DESIGN.md`, `FT3_RECEIPT.md`).
+
+Evidence tags used throughout: **[MEASURED]**, **[NEGATIVE]** (for tested form only), **[INCONCLUSIVE]**, **[HYPOTHESIS]**, **[NOT VERIFIED / NOT IN BUNDLE]**.
+
+---
+
+### Bundle-level integrity & missing-data catches (pre-review)
+1. **Builder-defect recurrence in `DOSE_EXTENSION_DESIGN.md` [MEASURED in text]:** The D3 recipe specifies `save-every 500,1000,1500,2000,3000` (omitting `2500`) while the next bullet requests `AR curve probes at 2000/2500/3000`. That will fail closed at step 2500 in the exact defect class that hit R1 run1.
+2. **Speaker-target impossibility in `DOSE_EXTENSION_DESIGN.md` [MEASURED in text]:** Arm D3 targets `≥56 speakers`, whereas the pool census at the bottom of the same file finds only `55 speaker prefixes` total in `recipe_eu` PT audio (and disjointness from PT eval speakers + IPA provenance are **[NOT VERIFIED]**).
+3. **Missing recipe & readout details [NOT IN BUNDLE]:** Exact B3 LR schedule hyperparameters (peak LR, min LR, warmup steps, decay shape, EMA decay), R1B's PT/AR PER at 2000, and FT3's probe readout (`compare_trim.py`) are absent. `REPORT.md` also retains stale "R1B running" / "NOT verified: curve slope" prose alongside the populated R1B curve table.
+
+---
+
+### Q1 — DOSE EXTENSION (§61.4)
+
+**Facts in hand [MEASURED]:**
+- Two-seed agreement at 2000 natural steps: `q` recall `.370` (B3b s23, 20/54) and `.352` (R1 s11, 19/54); AUC `.873` / `.852`; FA `.000` / `.055`; PT dual PASS and `ʕ` retained PASS on both seeds. Same-seed retrain variance (s11 R1 vs R1B): `.352` vs `.333` (1 item on `n=54`, AUC `.852` vs `.833`).
+- R1B trajectory (s11): `q` recall `.074 → .241 → .296 → .333` (+9, +3, +2 items on `n=54`) and continuous AUC `.548 → .732 → .788 → .833` (+0.184, +0.056, +0.045) at 500/1000/1500/2000; Δ CI-lo rises monotonically; FA stays flat `.055–.091`; `ʕ` stays `.923–.969`. Note that discrete recall jumps (+3 vs +2 items) are within binomial noise, but continuous **AUC** clearly confirms monotone rise with deceleration.
+- Fork gradient probe (`GRADPROBE_RECEIPT.md`): **ALLOCATION** — AR donor mean-gradient energy is ~25× PT replay (`ar_share` 0.92–1.00 across 31/31 groups; 0.96–0.98 in transformer layers), orthogonal to PT (0 interference groups; all `|cos| ≪ noise_ar`).
+
+#### (a) Package vs dose-only vs context-only arms
+- **Context-only at 2000 steps:** Low priority now. PT dual already PASSes at 2000 on both seeds (R1 pooled Δ `+0.0020`, winsor `−0.0033`) **[MEASURED]**, and PT premature `.304` is not yet confirmed beyond single-seed `n=23` noise (see Q2).
+- **Single package arm D3 (3000 steps + scaled LR + expanded PT replay) is scientifically confounded [DIAGNOSIS]:** It changes three things simultaneously—step horizon (2000→3000), LR trajectory at every step `t ≤ 2000`, and PT replay pool (196→~392 rows, 28→~55 speakers).
+  - If D3-pkg passes, you cannot tell whether context expansion was necessary or whether 3000 dose-only already holds PT.
+  - Worse, if D3-pkg *regresses* on PT PER or PT premature, you cannot tell whether dose broke PT despite expansion, or whether newly sourced PT rows introduced an IPA-provenance / audio-QC / speech-rate confounder.
+  - Because `GRADPROBE_RECEIPT.md` found 25:1 orthogonal **ALLOCATION** **[MEASURED]**, matching speech-seconds with more speakers does *not* raise PT's 4% energy share directly; its mechanistic bet is reducing row repetition (~6× → ~3× per row at 3000 steps) and broadening speaker/vowel manifold coverage **[HYPOTHESIS]**. Meanwhile, the decelerating AUC slope (`+.045` over 1500→2000) implies 3000 steps may land right on the knife-edge of `.40` recall **[HYPOTHESIS]**.
+- **Judgment:**
+  - **Best design (matched control, ~4.2–4.4 GPU-h within §61's remaining ~5.3h cap):** Run the **matched 3000-step pair** on seed 23 with the *exact same* 3000-step LR schedule: **D3a (3000 dose-only, existing B3 replay)** and **D3b (3000 + PT context-expanded replay)**. That isolates dose (`D3a@3000` vs `B3b@2000`) and isolates context diversity (`D3b@k` vs `D3a@k` at every matched checkpoint `k`).
+  - **If strictly 1 arm first (~2.2 GPU-h):** Run **D3-dose (3000 steps, unchanged B3 replay)** first, NOT package-first. Reasons: (1) zero manifest/IPA-provenance delay or confounder; (2) cleanly tests whether 3000 steps actually clears the `q` plateau (if `q` plateaus `<.40`, dose escalation closes immediately without building/reviewing a new PT manifest); (3) PT held solidly at 4× repetition (2000 steps), so collapse at 6× repetition is a **[HYPOTHESIS]**, not an established certainty; if PT erodes at 3000, D3-dose becomes the exact matched control for D3-pkg. Only run package-first if you explicitly classify it as an *unattributed engineering screen* and accept that a PT failure requires running D3-dose anyway.
+
+#### (b) LR schedule scaling options from the 2000 recipe
+*(Exact B3 schedule parameters are **[NOT IN BUNDLE]**; reasoning assumes standard warmup + cosine decay.)*
+- **Fresh cosine-to-3000 from `TRIM25P-S23@500` (same warmup steps, same peak LR, same min LR, horizon T=3000) — RECOMMENDED.**
+  - Matches B3's functional form and early adaptation regime while stretching mid/late consolidation by 1.5×.
+  - **Critical interpretation caveat:** At step 2000, a cosine-to-3000 schedule still sits at ~25% of `(peak − min)` LR, whereas B3b@2000 has annealed to `min LR`. Therefore **`D3@2000` is NOT LR-matched to `B3b@2000`**; do not use `D3@2000 − B3b@2000` as an unconfounded readout of context expansion! Compare annealed endpoints (`3000` vs `2000`) or matched-horizon arms (`D3a@k` vs `D3b@k`).
+  - Fix `save-every` to `500,1000,1500,2000,2500,3000` and verify EMA decay behavior over 3000 steps.
+- **Warm restart / continuation from `B3b@2000` (2000→3000) — NOT RECOMMENDED as primary.**
+  - Re-heating LR out of an annealed basin introduces an optimization shock that risks kicking weights out of the PT retention valley (confounding PT PER and PT EOS) and conflates "3000-step dose" with "post-hoc second-cycle fine-tuning". If a two-stage experiment is ever desired, it belongs to a dedicated post-acquisition consolidation design (see Q5), not §61.4.
+
+#### (c) Seed choice (23 first vs 11)
+- **Seed 23 first is justified**, because `B3b` (s23) is currently the only 2000-step arm with full EOS diagnose + caps8 (`B3B_EOS.md`), giving an immediate within-seed endpoint comparison on both phonetics and EOS.
+- **Limitation to record explicitly:** The only existing 500→2000 dose curve (`R1B`) is on **seed 11**, so comparing D3's intermediate steps (500–2000) against R1B mixes seed (23 vs 11) and LR horizon (3000 vs 2000). To close the gap cleanly, run EOS diagnose on existing `R1@2000` (s11) now (~0.2 GPU-h) and require seed 11 as the mandatory second seed before any §62 promotion.
+
+#### (d) What outcome falsifies consolidation vs memorization at 3000
+- **Supports continued consolidation (all must hold at 3000 vs 2000):**
+  1. `q` recall AND continuous `q` AUC both increase (target `recall ≥ .40`, `AUC ≥ .88`, `Δ CI-lo > +.20`), with monotone or non-declining AUC from `2000 → 2500 → 3000`.
+  2. `q` FA stays flat/low (within gate; no upward drift tracking recall).
+  3. Held-out AR PER stays `≤ ~0.260` (does not rise while AR train loss falls) and `ʕ` remains retained PASS.
+  4. PT/DE/ES/PV dual PASS, caps8 stays low (~2–3%), and PT premature does not climb materially beyond the 2000-step 2-seed baseline.
+- **Falsifies consolidation (plateau or memorization/overfitting):**
+  1. **Plateau:** `q` recall gain `2000→3000 ≤ +.02` (≤1 item on `n=54`) AND AUC flat/stagnant (`≤ .87`) while AR train loss continues to drop → dose line closes.
+  2. **Inverted-U memorization:** `q` AUC peaks at 2000 or 2500 and *drops* by 3000, OR held-out AR PER worsens (`> 0.265`) while train loss drops.
+  3. **Threshold/over-triggering artifact (not selective phonetics):** `q` recall rises only with `q` FA rising proportionally while AUC stays flat/drops.
+  4. **Collateral collapse:** PT/DE/ES/PV dual FAIL, `ʕ` retention FAIL, or a clear monotone worsening of PT premature-stop across `1000 → 2000 → 3000`.
+
+---
+
+### Q2 — EOS
+
+**Facts in hand [MEASURED]:**
+- B3b official diagnose: verdict `EOS_PATHOLOGY` (both), `PV11` late `.360` (lowest arm vs PAR `.500`, A1 `.441`, A2 `.460`; 24/36 = 67% late→late persistence, 11 late→good repairs); `PT11` premature `.304` (7/23 judged; worst arm vs PAR `.174`, A1 `.280`, A2 `.100`; 4/5 parent early persist + 2 good→early new); `caps8` pooled 19/840 = `2.26%` (item variance `≈0.0091` > 20× seed variance `≈0.0004`).
+- **Critical statistical limit [MEASURED]:** `PT11` has only `n = 23` judged items and labelled share `.333 < .35` floor (flagged by the diagnose tool itself). Going from PAR `4/23` (`.174`) to B3b `7/23` (`.304`) is a **3-item shift** with ±9.6pp 1σ binomial SE, on a single training seed (s23) and single generation seed (s11).
+- Scalar bias-shift cure is **[NEGATIVE / FALSIFIED]** on PAR/A1/A2/B3b (post-speech logits on late items sit `≪ threshold−4`; no shift in `[−4, +4]` brings PV late near target without massive `never` explosions).
+- Speech-rate split **[MEASURED]**: PV late items are fast (`15.5–15.9 ph/s` vs `13.3–13.9` good, short non-speech tail `0.27–0.32` vs `0.63–0.70`); early items are slow (B3b PT early `7.1 ph/s` vs `11.8` good; PV early `3.6–4.0`).
+
+#### (a) Is closing §61.3 right, or does PT premature .304 motivate a boundary-targeted arm now?
+- **Closing §61.3 is unequivocally RIGHT**, on both procedural and mechanistic grounds:
+  1. Pre-registered firing gate (`PV late ≥ .40`) was not met (`.360 < .40`); running it anyway would violate gate discipline.
+  2. Mechanistically, target-end-truth trimming (`energy-end + 0.15s`) pulls stop supervision *earlier*, which targets late-stop and risks **worsening** PT premature-stop.
+- **PT premature `.304` does NOT motivate a boundary-targeted training arm yet [VERDICT]:**
+  - The signal is currently **underpowered and unreplicated** (`n = 23`, below the `.35` labelled-share floor, 1 train seed, 1 gen seed, 2 new `good→early` transitions). Launching a ~2.5 GPU-h training intervention before confirming whether PT premature replicates on `R1` (s11) and on a statistically adequate PT sample would be premature.
+- **Mechanistic reading given the late=fast / early=slow split [HYPOTHESIS]:**
+  - The data fit a **duration-prior shift hypothesis**: if the EOS logit behaves largely as an elapsed-time prior rather than tracking phonetic content completion, then 2000 steps of AR donor speech—*if* AR donor utterances are shorter or faster (higher ph/s) than PT—would shift the duration prior *earlier*, **simultaneously explaining both** B3b's drop in PV late (`.500 → .360`) and rise in PT premature (`.174 → .304`).
+  - **Immediate 0-GPU-h CPU test:** Compare utterance duration and phones/second distributions of the AR donor pool vs PT/PV replay pools vs PT11/PV11 eval sets.
+  - If a boundary-targeted arm is eventually justified (after 2-seed + adequate-`n` confirmation), the mechanism indicated is **not** silence trimming or bias shift, but either: (i) **duration/rate-balanced replay** (ensuring slow/longer PT utterances are well represented—testable inside PT replay curation) or (ii) **rollout-state / content-progress EOS supervision** so the stop head fires on content completion rather than elapsed frames.
+
+#### (b) Rollout-state head refit diagnostic priority now
+- **Priority: HIGH as a diagnostic gate BEFORE any EOS training arm, sequenced immediately AFTER two cheaper checks:**
+  1. **First (0 GPU-h):** CPU duration/speech-rate audit of AR donor vs PT/PV replay vs eval panels.
+  2. **Second (~0.2 GPU-h):** EOS diagnose on existing `R1@2000` (seed 11) + expanding PT judged denominator above the `.35` floor.
+  3. **Third (rollout-state head refit):** Because scalar bias-shift is already falsified, the central mechanistic fork is: *do the backbone's rollout hidden states carry content-completion information that the teacher-forced EOS head fails to decode (exposure bias / head-only fixable), or do the backbone states themselves lack rate-invariant content progress (requires backbone/conditioning change)?* An offline head refit on dumped rollout hidden states resolves that fork cleanly at minimal cost. *(Note: `EOS_CPU.md` references trace logits; **[NOT VERIFIED]** whether existing dumps save final-layer hidden states or require a tiny re-dump on one checkpoint.)*
+
+#### (c) EOS endpoints needed in the dose arm to separate dose vs seed for PT premature
+`DOSE_EXTENSION_DESIGN.md` currently plans only `PV11/PT11 at 3000 + caps8` on seed 23, which **cannot** separate dose from seed or clear the `n=23` noise floor. Require:
+1. **2-seed 2000-step anchor (now):** Run PV11/PT11 EOS diagnose on existing `R1@2000` (seed 11) so `B3b (s23)` and `R1 (s11)` establish train-seed variance at 2000 steps.
+2. **Within-seed dose trajectory in D3 (seed 23):** Run EOS diagnose at `D3@1000`, `D3@2000`, and `D3@3000` (not only 3000) to observe whether PT premature climbs monotonically with dose inside one run.
+3. **Adequate PT statistical power:** Expand PT EOS evaluation across multiple generation seeds (e.g., 3–4 gen seeds) and/or audit/expand the PT panel so judged `n ≥ 60–80` and labelled share clears the `≥ .35` floor (eliminate the ±10pp `n=23` noise floor).
+4. **Paired item-transition & rate-stratified readout:** Report paired `good→early` / `early→good` / `late→good` transitions relative to parent, stratified by slow vs medium vs fast speech-rate tertiles, alongside pooled `caps8`.
+5. **Full 2×2 separation for promotion:** Only adding seed 11 at 3000 (the §62 replicate) completes the `{s11, s23} × {2000, 3000}` grid separating train-seed effect from dose slope.
+
+---
+
+### Q3 — TRACK C
+
+**Facts in hand [MEASURED]:**
+- Falsifier-1 (`PTACQ`, 2 pairs, 24 cells): **[INCONCLUSIVE (instrument)]** — mirror-image 240-cap breaches leave 0 pairs with both valid matched and mismatched cells; on the one clean mismatched pair (`…000117`, f=132), `Δprobe_frozen` collapses strongly negative in BOTH directions (creation `−31…−39`, abolition `−24…−30` vs matched `−4…+7`), plus 2 cells aborted at f=7.
+- FT3 (`TRIM25P`, 13 aligned pairs, rotation donors, L12 α=1.0, 26 cells): 19/26 applied COMPLETE (8 pairs both directions, 2 abolition-only, 1 creation-only; frames 113–180, **0 cap breaches**), 7/26 refused FAILED (donor exhaustion, recorded). Probe readout `compare_trim.py` is **[PENDING / NOT VERIFIED]**.
+
+#### (a) Is v2 the right successor, or should scaled whole-trajectory falsifier (FT3) decide first?
+- **Read FT3 first (0 extra generation GPU-h), then proceed to v2 — they are sequential, not mutually exclusive:**
+  - FT3's generations are *already complete* and its readout is running. You **must** read FT3 before queueing v2 because FT3 can still deliver a decisive **falsifying** result: if `mismatched ≈ matched directional` on those 8 paired TRIM25P items, §57's whole-trajectory causal claim is immediately downgraded to generic site-sensitivity (which also changes v2's hypothesis/layer-search scope).
+  - However, FT3 **cannot upgrade** §57 to confirmed causal specificity even if it looks clean, because whole-trajectory mismatched patching is structurally confounded by utterance/length mismatch (already visible in FT3's 7/26 = 27% donor-exhaustion refusals and Falsifier-1's bidirectional off-manifold collapse).
+  - Therefore, **v2 (shared-prefix + span-only)** is unequivocally the right principled successor. You can already do the CPU prerequisite now—verifying whether token→AR-step alignment exists in existing captures—while awaiting FT3's readout.
+
+#### (b) Span definition risks (halo, token-to-step mapping)
+1. **Unverified token→AR-step alignment (blocking risk) [NOT VERIFIED]:** `TRACKC_V2_DESIGN.md` assumes a token→step map from "token lengths in the featurized pack". In an AR TTS/flow-matching model, *ground-truth featurized durations* need not match the *actual generated AR frame indices* of the rollout. Patching at featurized indices when rollout timing has drifted will silently miss the nasal segment. Alignment must come from the **clean rollout itself** (cross-attention alignment or forced alignment on the clean host/mod syntheses), verified at preflight.
+2. **Non-identical "shared prefix" under full-IPA conditioning (architectural confounder) [HYPOTHESIS / DESIGN RISK]:** Even with `[0, onset)` unpatched, host and mod run with different full IPA inputs from step 0. A bidirectional text encoder or cross-attention over the full IPA leaks anticipatory context *before* `onset`, so host and mod can diverge acoustically and temporally on `[0, onset)`—causing a phase/timing discontinuity when pasting mod's `[onset−h, end+h]` into host (and severely affecting Stratum 4 unaligned pairs!). **Mitigation:** Measure host-vs-mod activation and frame-timing divergence on `[0, onset)` at preflight; map donor span boundaries in each rollout's own alignment and fail-closed on excessive prefix timing mismatch.
+3. **Halo width (`halo = 1` frame) trade-off:** The physical duration of 1 AR frame is not stated in the design doc. Too small a halo misses anticipatory/carryover nasal coarticulation (especially vowel nasalization preceding a nasal segment); too large a halo on short words encompasses neighboring oral segments and reintroduces lexical confounding. Pre-register a small halo sensitivity check (e.g., `h ∈ {0, 1, 2}` on a subset or explicit justification relative to median nasal segment frame length).
+4. **Cross-attention bypass in unpatched layers:** Patching only L12 inside the span leaves L0–L11 and L13–L23 attending to the unpatched host IPA tokens. That makes a **positive creation effect** strong evidence, but means a weak/null effect could reflect multi-layer redundancy rather than absence of causal representation.
+5. **Abolition asymmetry under off-manifold disruption:** In Falsifier #2 (mismatched-span donor from a different pair/speaker/vowel), pasting an out-of-distribution span can break acoustics and drive the nasal probe negative—**mimicking abolition**! Creation (driving an oral segment strongly positive without destroying intelligibility) is the decisive discriminator against off-manifold disruption; add an intelligibility/acoustic sanity readout (e.g., local ASR/PER or frame-energy check) so garbled audio cannot count as "abolition".
+6. **Post-patch suffix shift on readout:** If the span patch alters segment duration, the probe readout must align to the *patched* audio's actual segment position rather than stale clean frame indices.
+
+#### (c) What result pattern upgrades §57 causal claims from provisional
+All five conditions must hold on v2:
+1. **Integrity & identity:** `α=0` reproduces clean generation bit-exactly (frames + wav hash); bounded refusals with missing-sample bounds that cannot overturn the sign; zero silent 240-cap drops.
+2. **Bidirectional span effect:** Paired creation `Δ > 0` AND abolition `Δ < 0` (both `probe_frozen` and posterior `f5`), with 95% paired CIs excluding zero on the primary aligned stratum AND consistent direction reported separately on the unaligned stratum (ruling out alignment-selection bias).
+3. **Specificity against BOTH falsifiers:**
+   - Off-window oral-span control ≈ null, with paired `(nasal-span − off-window)` CIs excluding zero in **both** creation and abolition directions.
+   - Mismatched-span donor does NOT reproduce creation (`Δ ≤ 0` or decisively below matched creation, paired CI excluding zero) and does not explain abolition solely via off-manifold collapse.
+4. **On-manifold audio integrity:** Patched utterances remain acoustically coherent (no catastrophic EOS abort or intelligibility collapse confounding abolition).
+5. **Honest scope boundary:** Even if 1–4 pass on the current pool (`285/288` tokens nasal-context **[MEASURED]**), that upgrades the claim to **MEASURED local causal specificity on the tested nasal-context Portuguese panel**. Upgrading to *context-independent compositional nasal control* still requires the separate oral-context panel expansion.
+
+---
+
+### Q4 — PROMOTION PATH
+
+**Facts in hand [MEASURED]:**
+- `q` full §59 form fails on BOTH seeds at 2000 steps on two legs: `recall ≥ .40` (measured `.370` s23, `.352` s11, `.333` R1B s11) and `Δ CI-lo > +.20` (measured `+.154` s23, `+.177` s11, `+.132` R1B s11), with `n_marked = 54` (1 item = `1.85pp`), parent recall `.056` (3/54). FA legs PASS both seeds.
+
+#### (a) What evidence legitimately closes the `q` legs (power math + panel enlargement)
+- **Exact statistical power check on `n_marked = 54` [CALCULATED FROM MEASURED COUNTS]:**
+  - Observed lower 95% CI half-widths on `n=54` are `0.119–0.161` (`R1`: `.296 − .177 = .119`; `R1B`: `.278 − .132 = .146`; `B3b`: `.315 − .154 = .161`).
+  - Even with recall `= 22/54 = .407` (`Δ = +.352`) and only 1–2 parent regressions, the paired SE is `≈ 0.068–0.073` (`1.96 × SE ≈ 0.133–0.143`), putting `CI-lo` at `+.209 to +.219`—razor-thin. At recall `.389` (21/54, `Δ = +.333`), `CI-lo ≈ +.19` **fails both legs**.
+  - **Consequence:** A 3000-step extrapolation of `.38–.42` is **NOT sufficient to reliably pass both legs on two seeds simultaneously at `n = 54`** (if true recall is `.40`, two-seed joint pass probability is roughly ≤25%). On `n = 54`, reliable two-seed clearance effectively requires **recall ≥ .43–.44** (23–24/54).
+- **Is a larger probe panel a gate-form change requiring preregistration?**
+  - **YES—unequivocally.** Changing the evaluation panel alters the estimand, item difficulty distribution, and statistical precision. Under UPB's anti-gate-weakening rules:
+    1. You **must NOT** enlarge the panel post-hoc to rescue an already-scored checkpoint.
+    2. You **may** preregister an enlarged, speaker/context-balanced `q` probe panel (`n_marked ≥ 150–200`, reducing 95% CI half-width from ~13pp to ~6–7pp) **before** evaluating any §62 candidate, with full dataset/IPA receipts and matched parent re-evaluation, while keeping the effect-size thresholds **strictly unchanged** (`recall ≥ .40`, `Δ CI-lo > +.20`, FA ceiling unchanged) and continuing to report the legacy 54-item panel alongside it for continuity.
+    3. Crucially, panel enlargement only fixes CI-width noise—it will **not** pass a model whose true recall is `.38`. Genuine capability improvement past `.40` (via 3000 steps or recipe improvement) is still required.
+
+#### (b) Sequencing of dose / context / EOS evidence toward a §62 candidate
+1. **Immediate closes (~0.2–0.5 GPU-h + CPU):**
+   - Read FT3 (Track C, already running).
+   - CPU: AR vs PT/PV duration/speech-rate audit; verify R1B PT/AR PER at 2000; fix D3's `save-every` (add `2500`) and speaker target (`≤55`, eval-disjoint).
+   - GPU: Run PV11/PT11 EOS diagnose on existing `R1@2000` (s11) + expand/audit PT EOS denominator above `.35` floor.
+2. **§61.4 Dose/Replay resolution (~2.2–4.4 GPU-h):**
+   - Run **D3a (3000 dose-only, s23)** + **D3b (3000 + expanded PT, s23)** on identical cosine-to-3000 schedule (or D3a first if capping at 1 arm), with EOS diagnose at `1000/2000/3000` and `caps8` at `3000`.
+   - In parallel on CPU, if an enlarged `q` probe panel (`n ≥ 150`) is desired for §62 precision, build, review, and **preregister it before** running the §62 replicate/evaluation.
+3. **Branching into §62:**
+   - **Pass branch** (`q ≥ .42` & `CI-lo > +.20` on `n=54` [or `≥ .40` on preregistered enlarged panel + continuity check], PT/DE/ES/PV dual PASS, EOS/caps8 non-regressed): Run **seed 11 replicate**, full capability matrix, receipts/IPA provenance audit, independent specification review → §62 promotion decision.
+   - **`q` plateau branch** (`q < .40` at 3000): Close dose escalation; pivot to recipe/representation hypotheses rather than pushing steps further.
+   - **PT/EOS regression branch** (`q` passes at 3000, PT PER or PT premature regresses): If D3a regressed and D3b fixed it, promote D3b's recipe to s11 replicate; if both regressed on PT premature, run rollout-state EOS head-refit diagnostic before designing a post-2000 consolidation or EOS arm.
+
+#### (c) Challenges to the current gate stack (too weak vs too strong)
+- **Too WEAK (gaps that could let a defective candidate slip through):**
+  1. **PT11 EOS power (`n = 23`, labelled share `.333 < .35`):** Unacceptable as a promotion gate; must expand judged PT count (`≥60–80`) across multiple generation seeds and require 2-seed EOS/caps8 verification (not just B3b's seed).
+  2. **Single-probe `q` acoustic/perceptual gap:** Relying solely on a frozen Kabyle L12 linear probe (`n=54`) leaves unverified whether `q` is actually realized contrastively against `k` in the synthesized waveform (AR PER is pooled across all phones). Promotion should include an acoustic/ASR or listening-pack `q`-vs-`k` check alongside L12.
+  3. **Authoritative IPA provenance:** Expanding PT replay from `recipe_eu` for a §62 candidate must pass the binding MIT-frontend / provenance audit (`CANDIDATE_RULE_EXECUTION_CLEAN` vs historical eSpeak) before promotion, not be treated as an informal manifest swap.
+- **Too STRONG / miscalibrated:**
+  1. **`recall ≥ .40` + `CI-lo > +.20` jointly on `n = 54` across 2 seeds:** As shown above, the CI leg on `n = 54` silently shifts the effective required recall to `~ .43–.44`. Fixing panel size (`n ≥ 150`, preregistered) aligns the CI leg with the stated `.40` point bar without weakening the standard.
+  2. **Possible frozen-probe threshold conservatism [HYPOTHESIS]:** Both 2000-step seeds achieve high `q` AUC (`.852 / .873`) with near-zero FA (`.000 / .055`) yet moderate recall (`.352 / .370`). Do **not** move the gate threshold post-hoc, but inspect the score distribution / ROC operating point diagnostically to verify whether the frozen Kabyle threshold is systematically conservative on Arabic `q`.
+
+---
+
+### Q5 — REPLAY QUALITY
+
+**Facts in hand [MEASURED]:**
+- Fork gradient probe: **ALLOCATION** (`ar_share` 0.96–0.98 in layer groups, ~25× donor energy per batch, orthogonal to PT; 0 interference groups; fork-only, eval/dropout-0 estimand).
+- Q5 audit (as summarized): PT erosion is diffuse vowel drift; B2 PT share boost (3× share) failed to rescue PT and doubled `ɐ`-drift; current PT replay = 196 rows / 28 speakers / 2853s (~4 draws/unique row at 2000 steps → ~6 draws/row at 3000 steps); `recipe_eu` PT pool = 1033 files / 55 speaker prefixes.
+
+#### Judging context-expansion sourcing vs alternatives
+1. **Context-expanded PT replay at matched speech-seconds (~392 rows / ≤55 speakers) — BEST NEXT REPLAY INTERVENTION, with strict caveats:**
+   - *Why it fits the evidence:* Tripling PT share on the same 28 speakers (B2) failed and doubled `ɐ`-drift **[MEASURED]**, consistent with **over-repetition of a narrow 28-speaker slice** while PT remains energy-swamped (~4%→~11%) **[HYPOTHESIS]**. Doubling unique rows/speakers at matched speech-seconds cuts per-row repetition in half (~6× → ~3× at 3000 steps) and broadens acoustic/vowel/speaker support against diffuse vowel drift without changing the batch-share balance.
+   - *Key caveats:* (i) It does **not** directly overcome the 25:1 energy swamping (ALLOCATION); (ii) fix the `≥56 speakers` typo to `≤55`, enforce strict zero speaker/utterance overlap with PT eval panels, match utterance duration & speech-rate distributions (so PT EOS is not confounded), and verify STIT audio QC + IPA provenance.
+2. **Consolidation branch from 1000 steps — REJECT at step 1000:**
+   - On R1B's measured curve, at 1000 steps `q` is only `.241` (AUC `.732`) vs `.333–.370` (AUC `.833–.873`) at 2000 **[MEASURED]**. Switching to a low-AR consolidation phase at 1000 steps cuts off `q` acquisition right in the middle of its active climb.
+   - Moreover, fork geometry showed **ALLOCATION, not INTERFERENCE**, so there is no measured destructive gradient conflict at step 0 requiring early phase-splitting. If a consolidation phase is ever warranted (e.g., if 3000 steps clears `q` but degrades PT), the scientifically valid branch point is **post-acquisition (2000–3000 steps)**—ideally informed by running `grad_probe3` at `B3b@2000` (~0.2 GPU-h) to check whether late-training geometry stays orthogonal or shifts into late-layer interference.
+3. **Per-contrast replay targeting — REJECT:**
+   - Misaligned with **diffuse vowel drift** **[MEASURED]**. Upweighting a few selected contrasts shrinks effective replay diversity—reproducing B2's overfitting/skew failure mode—and risks pushing drift onto untargeted vowels.
+
+#### Measurement in D3 to discriminate context-diversity benefit from dose benefit
+- **Hard methodological truth:** A single package arm `D3` (3000 steps + expanded PT + cosine-to-3000) **cannot causally separate** context diversity from dose + LR schedule. Even comparing `D3@2000` vs `B3b@2000` is confounded by LR state (unannealed ~25% peak LR vs annealed min LR).
+- **Clean discriminator (primary):** Run matched **D3a (3000 dose-only, 196-row PT)** vs **D3b (3000 + expanded PT)** on the same seed 23 and identical cosine-to-3000 schedule. Then:
+  - `D3a@3000 − B3b@2000` (plus `D3a` trajectory `1000→2000→3000`) isolates **dose effect**.
+  - `D3b@k − D3a@k` at every matched step `k ∈ {1000, 2000, 3000}` isolates **pure context-diversity effect** on PT PER, diffuse vowel-drift / `ɐ`-drift metrics, and PT premature-stop.
+- **Within-D3 diagnostic proxies (strictly secondary/correlational if only one arm runs):**
+  1. **Speaker-stratified PT drift:** Track PT PER and `ɐ`/vowel drift separately on held-out utterances of the original 28 replay speakers (if available) vs newly added ~27 speakers vs completely unseen PT eval speakers; context-diversity benefit should narrow the unseen-vs-seen speaker gap and curb `ɐ`-drift even as AR dose rises.
+  2. **Conservative `D3@2000` vs `B3b@2000` check:** Because `D3@2000` is unannealed (biased *against* PT retention), if `D3@2000` already beats `B3b@2000` on diffuse PT vowel drift while matching AR, that is directional (though still confounded) support for context diversity.
+  3. **Mid/end-of-run `grad_probe3` at step 2000** (~0.2 GPU-h): Measures whether expanded PT increases effective PT gradient norm / reduces intra-task gradient variance relative to `B3b@2000` and checks whether late-layer cosines remain orthogonal.
+
+---
+
+### Verdicts & Overall Recommendation
+
+| Question | Verdict |
+|---|---|
+| **Q1 (Dose extension)** | **CONDITIONAL GO — DE-CONFOUND & FIX BUGS FIRST.** Cosine-to-3000 from scratch on seed 23 is right, but fix `save-every` (add `2500`) and speaker cap (`≤55`). Prefer the **matched 3000-step pair** (`D3a` dose-only + `D3b` context-expanded) over a single confounded package arm; if strictly 1 arm first, run **D3-dose first**. |
+| **Q2 (EOS)** | **CLOSE §61.3 (CONFIRMED); HOLD NEW EOS TRAINING ARM.** Closing §61.3 is right procedurally and mechanistically. PT premature `.304` (`n=23`, 1 seed, below `.35` floor) is too weak to trigger a training arm. Sequence: (1) CPU AR-vs-PT duration/rate audit, (2) `R1@2000` EOS diagnose + larger PT denominator, (3) rollout-state head refit diagnostic before any boundary-targeted training. |
+| **Q3 (Track C)** | **READ FT3 FIRST; V2 IS THE RIGHT SUCCESSOR (FIX ALIGNMENT/PREFIX RISKS).** Do not queue v2 until FT3's already-running readout lands (it can still falsify §57). In parallel, verify rollout token→AR-step alignment and pre-onset prefix divergence on CPU before coding v2. |
+| **Q4 (Promotion path)** | **PROMOTION REMAINS HALTED.** At `n=54`, `.38–.42` recall will not reliably clear `CI-lo > +.20` on 2 seeds (effective bar is `~.43–.44`). Enlarging the `q` probe panel (`n≥150`) is a gate-form change requiring preregistration *before* §62 evaluation (thresholds unchanged, legacy `n=54` retained). Strengthen PT EOS `n` and add acoustic `q`-vs-`k` verification. |
+| **Q5 (Replay quality)** | **CONTEXT EXPANSION > CONSOLIDATION@1000 & PER-CONTRAST TARGETING.** Matched-seconds speaker/context expansion directly fits the B2 over-repetition + diffuse vowel drift evidence, whereas 1000-step consolidation prematurely truncates `q` acquisition and per-contrast targeting mismatches diffuse erosion. Pair `D3a` vs `D3b` (same seed/LR) to discriminate context from dose cleanly. |
+
+**Overall Recommendation:**
+1. **Immediate (0–0.5 GPU-h):** Read FT3's pending readout; run the CPU AR-vs-PT duration/speech-rate audit and verify R1B's 2000-step PT/AR PER; run PV11/PT11 EOS diagnose on existing `R1@2000` (s11) and fix the PT11 labelled-share/sample-size deficit; verify Track C capture alignment metadata on CPU.
+2. **Next GPU block (§61.4, within remaining §61 cap):** Fix `DOSE_EXTENSION_DESIGN.md` (`save-every` including `2500`, speaker target `≤55` with eval-disjoint + IPA provenance receipt) and run the **matched seed-23 3000-step pair** (`D3a` standard replay + `D3b` PT-context-expanded replay, identical cosine-to-3000 schedule, EOS diagnose at 1000/2000/3000 + caps8 at 3000)—or `D3a` first if holding to a single arm before manifest review.
+3. **Gate into §62:** Only open the §62 candidate (seed-11 replicate, capability matrix, acoustic `q`-vs-`k` check, preregistered larger `q` panel if precision-limited, full receipts/IPA provenance) if 3000 steps clears `q` past `.40` without PT PER or EOS regression; if PT premature is confirmed as a real 2-seed dose regression, run the rollout-state head refit diagnostic before designing any EOS or post-2000 consolidation arm.
