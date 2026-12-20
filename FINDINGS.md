@@ -532,6 +532,11 @@ measurer exists.
   donor real [q] recall 1.000 — genuine generation gap, not threshold
   or donor dilution. Trimming parity reversed: donor trails shorter
   than replay trim pool (median 0.13s vs 0.18s).
+- **Arabic q|k jitter/encoder audits (MEASURED/DOCUMENTED):** frame-shift
+  ±1/±2 rescoring leaves generated AUC 0.48–0.53 (alignment jitter
+  falsified). Schema: q vs k differ only in place feature (uvular vs
+  velar stop) — conditioning subtlety is structural. A2 enriched donor
+  slice built (10,074 rows, q-oversampled; sha 0ed4037e…).
 - **CV17-ar licence (DOCUMENTED):** CC0-1.0 RECORDED from Mozilla legal
   terms in force at CV17.0 release (captured, hashed;
   reviews/20261219_licence). Donor authoritative for internal diagnostic
