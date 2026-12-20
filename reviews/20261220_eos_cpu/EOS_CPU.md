@@ -53,6 +53,31 @@ behavior is training-modulated at item level (consistent with §58:
 A1 PT early-stop 28% vs A2 10% on the diagnose estimand), while PV
 late is parent-carried.
 
+## Addendum Q3-3 — frames-per-phone / speech-rate split (`q33_frames_per_phone.py`)
+
+Ref phones = IPA characters in the eval manifest (digraphs count as
+their characters, consistent across arms); rate = ref phones /
+last_phone_end_s; classes from the same replay join as above.
+
+- **PV late items are fast**: median rate 15.5–15.9 ph/s vs 13.3–13.9
+  for good (frames/phone 0.79 vs 0.94), consistent across PAR/A1/A2,
+  and their audio energy ends ≈0.1 s after the last phone
+  (non-speech-tail share only 0.27–0.32 vs 0.63–0.70 for good — good
+  items are the ones whose head-silenced audio babbles on, while the
+  replay rule still stops in-window).
+- **Early items are slow**: PV early median rate 3.6–4.0 ph/s
+  (frames/phone 3.2–3.5, n=4–7/arm); PT early 8.6–9.0 vs PT good
+  11.9 (frames/phone ≈1.4 vs 1.05, n=3–8/arm — weak cells).
+- Reading (HYPOTHESIS): the EOS logit behaves substantially like a
+  duration prior — fast content ends before the prior fires (late),
+  stretched content outlasts it (early). This predicts target-end-truth
+  trimming helps mainly by sharpening the content-end boundary in
+  training targets, and that rate variation will keep producing
+  early/late tails even after a head refit unless the head conditions
+  on content progress. Q3-4 (boundary jitter normalized by
+  within-parent across-seed jitter) is NOT computed: only seed-11
+  dumps exist per checkpoint; PV47S generation seeds have no dumps.
+
 ## Limits
 
 Trace logits are the dump's rounded values; subsets are the labelled
