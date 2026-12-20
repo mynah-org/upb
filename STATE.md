@@ -1050,6 +1050,11 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
 - **Queues EMPTY both workers** (verified 04:35Z). Budget **116.3/380**
   (dgx 65.130 + dgx2 51.138 guard local sums; §59 spend +4.3 h vs 5.0
   cap). Disk free dgx 625 G, dgx2 684 G.
+  **CORRECTION (2026-12-20 evening, `reviews/20261220_budget/`):** the
+  116.3 figure counted SA standalone only; the authoritative R10+SA
+  perimeter totals **184.43/380** (campaign 68.16 + SA 116.27), guard
+  end-to-end 184.93 incl. 0.5 peer margin. Peer campaign snapshots
+  refreshed (were 16–18 h stale). Remaining ≈195.6 GPU-h.
 - **Next (next window):** B3-recipe second-train-seed replication +
   3000-step dose decision; B3b EOS diagnose + 8-seed caps before any
   recipe claim; EOS mechanism track owns caps (parent-carried
