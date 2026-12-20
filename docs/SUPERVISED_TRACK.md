@@ -2762,3 +2762,17 @@ bootstrap CI-up = 0. MDE predeclared ≈12–14pp: arm-vs-arm CIs
 spanning zero are INCONCLUSIVE, never equivalence. Sizing target
 n_eff ≥110. Fallback if pool expansion slips: heldout-only panel
 (≤95 items, G=28) labelled UNDER-POWERED in advance.
+
+**Panel freeze (2026-12-21, CPU build on dgx).** Builder
+`reviews/20261220_s61prep/build_s62_panel.py` (seeded hash order
+`s62panel-v1`, cap 6/speaker, duration [1,15] s, audio-exists
+assert; fail-closed). Manifest
+`staging-step4/s62panel/s62_q_panel.jsonl` sha256
+`48744a7c6e45e3a436e0aed9be5e4a695d1e2cce40c235df23801db2b7d6635a`:
+**150 items / 81 speakers** (current 34 unique items / 54 marked
+rows locked in; extension 116 items). Tier composition: written
+44 items (34 current + 10 extension), other tiers 106 — the
+written subset is reported as a continuity stratum alongside the
+full panel and the disjoint extension (116 items). No §62
+generation may run on any other manifest; deployment to the second
+worker requires the same sha256 verified.
