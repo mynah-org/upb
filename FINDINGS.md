@@ -546,6 +546,23 @@ measurer exists.
   terms in force at CV17.0 release (captured, hashed;
   reviews/20261219_licence). Donor authoritative for internal diagnostic
   training; no redistribution claim.
+- **§58 factored Arabic arms (MEASURED, PROVISIONAL corrected readout):**
+  from TRIM25P-S23 — A1 1000-step natural mix, A2 500-step q-enriched.
+  Retention dual-bulk FAIL on PT in both arms (A1 pooled Δ +0.0096 CI-up
+  +0.0234, pooled leg only; A2 +0.0226 CI-up +0.0394, both legs);
+  DE/ES/PV(valid-only) PASS vs parent+anchors under corrected Q3 forms.
+  Caps: A2 PASS 2/180, A1 FAIL 6/180 (spread 1/2/3). AR PER PASS both.
+  Probe q|k: **0.241 (13/54) in both arms**, speaker-cluster Δrecall
+  +0.185 CI excludes 0, AUC 0.663/0.696 — partial acquisition; all §58
+  pass forms fail. ʕ|ħ at parent level (0.892 < literal 0.90 form).
+  Loops 0. DIAGNOSTIC only; cumulative AR promotion halted (ancestor PT
+  leg). reviews/20261219_step5read.
+- **Readout-form correction (MEASURED, retrospective):** independent
+  review found the frozen step-4/5 winsor leg was not the registered Q3
+  form and the PV leg pooled invalid languages. Recomputed under Q3 +
+  valid-only unit forms for step-4/A1/A2: every PASS leg still PASSes;
+  every FAIL unchanged. Step-4 gated legs stand as corrected
+  (`step4_corrected.json` supersedes the disclosed form deviation).
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas

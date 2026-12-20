@@ -1008,3 +1008,28 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
    pre-registration (rule above).
 5. The cause of worker 1's reboot is unknown; no UPS is installed: the recovery-checkpoint work (`docs/RECOVERY_CHECKPOINTS.md`
    section 8) is the mitigation chosen.
+
+## Migration session night 2026-12-19/20 — live state at §58 readout (2026-12-20T01:34Z)
+
+- **§58 Stage-2 complete, both arms DIAGNOSTIC** (`reviews/20261219_step5read/`):
+  PT retention dual-bulk FAIL in both arms; caps A2 PASS 2/180, A1 FAIL
+  6/180; AR PER PASS both; q|k 0.241 both arms (partial, all pass forms
+  fail); ʕ|ħ at parent level. Independent review (F1–F11) forced Q3/
+  valid-only recomputation: all PASS legs VALID as corrected.
+- **Queues EMPTY on both workers** (verified 01:34Z read: no PENDING/
+  RUNNING). GPUs idle behind the §59 design gate only (Neon consultation
+  in flight) — not behind an unrecorded blocker.
+- **Budget: 112.0/380 GPU-h used** (guard `SA-` local sums dgx 63.675 +
+  dgx2 48.284, 01:34Z; merged-guard reads historically higher — per-worker
+  queue-time guard authoritative). Disk free: dgx 631 G, dgx2 695 G.
+- **Asymmetries closed/named:** `ar500_eval_manifest.jsonl` now present
+  on both workers (hash `aa618dc7…`); dgx→dgx2 direct scp FAILS
+  (connection closed) — inter-worker file transfer goes via the
+  management Mac with per-hop SHA-256 (recorded in step5 REPORT §4).
+- **Next (owner-autonomous window to ~05:22Z):** Neon §59 design
+  (q exposure-response × PT protection, caps mechanism), preregister,
+  queue diagnostic arms within budget; Track C continuous patching
+  remains the §57 instrument (binary endpoints falsified by funnel).
+  M1 owner labelling still pending (not blocking the above).
+- **NOT verified:** corrected-readout code pending its own independent
+  review; AR floor subset identity; single-seed arm comparisons.

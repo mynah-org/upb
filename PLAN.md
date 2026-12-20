@@ -1432,3 +1432,19 @@ promotion attempt (eos_repair diagnose-first candidate, unverified);
 for uvular place, cf. Kabyle q history) — not by extending this run;
 (4) M1 owner labelling still pending. Budget ≈176.6/380 (guard read
 22:29Z). Live state: STATE.md.
+
+### 13.20 §58 factored outcome (2026-12-20, migration session night)
+Stage-2 readout complete for both arms (`reviews/20261219_step5read/`):
+PT retention FAILs in both (A1 marginal pooled CI-up, A2 both legs),
+caps A2 PASS 2/180 vs A1 FAIL 6/180 spread, AR PER PASS both, q|k
+partial acquisition in both arms (0.241 = 13/54, cluster ΔCI excludes 0,
+AUC 0.66/0.70) with every pass form failing; independent review forced
+Q3/valid-only recomputation — all PASS legs confirmed VALID. Next:
+(1) Neon §59 design (q exposure-response vs PT-protection factored
+again; caps mechanism at s29-class draws still open — EOS repair
+validate-failed, no export); (2) Track C alignment v2 (funnel done:
+binary patching falsified on this pool; continuous patching remains the
+instrument); (3) M1 owner labelling still pending (excluded from the
+night's autonomy). Budget 112.0/380 by local guard sums (merged reads
+historically higher; per-worker queue-time guard authoritative). Both
+queues empty at readout; GPUs idle only behind the §59 design gate.

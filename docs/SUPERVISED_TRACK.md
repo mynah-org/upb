@@ -2451,3 +2451,21 @@ target-span patching (existing frame_range + fail-closed onset/span
 checks from capture alignment) with mismatched-donor and off-window
 falsifiers; encoder_output site only after n≥10 clean-separated pairs
 (Neon #13 Q4). §57 claims stay at continuous-modulation provisional.
+
+**Stage-2 outcome (2026-12-20, `reviews/20261219_step5read/REPORT.md` +
+`REVIEW.md`):** both arms DIAGNOSTIC, no promotion. Retention dual-bulk
+FAIL on PT in both arms (A1 pooled Δ +0.0096 CI-up +0.0234 — pooled leg
+only; A2 +0.0226 CI-up +0.0394 — both legs), DE/ES/PV PASS under the
+corrected registered forms (Q3 winsor inside resamples; PV valid-only
+unit-level — independent review F1–F3, recomputed VALID). Caps: A2 PASS
+2/180; A1 FAIL 6/180 (>5, spread 1/2/3, no s29 spike). AR PER PASS both
+(A1 0.2708, A2 0.2798 vs bound 0.315; paired vs ARFS0 CI<0). Probe q|k:
+both arms recall **0.241 (13/54)**, Δrecall +0.185 with speaker-cluster
+CI excluding 0 (A1 [0.080,0.286], A2 [0.063,0.318]), AUC 0.663/0.696 —
+partial acquisition, every §58 pass form FAILs (recall ≥0.40, Δ ≥+0.30 /
+CI-lo ≥+0.20, FA ≤0.15 point for A2, AUC ≥0.75). ʕ|ħ at parent level
+(0.892) but below the literal ≥0.90 retained form. Loops 0 everywhere.
+Stopping rule check: caps did not fail in both arms; PT dual-bulk fails
+in both arms (ancestor leg) → cumulative AR line halts for promotion
+purposes; next design (§59) must treat PT protection and q exposure
+response jointly. Budget 112.0/380 (guard local sums, 01:34Z).
