@@ -2592,3 +2592,63 @@ consistency and checkpoint-step consistency fail-closed; the §59
 PV47S expect-glob defect (INCONCLUSIVE gens, manual scores) is the
 regression case. Entry-preflight enhancement for seed-glob checks is
 deferred to §61 with its own review (trainer-adjacent surface).
+
+## 61. Mechanism diagnostics: Track C falsifier, Q5 gradient probe, EOS target-end-truth (PREREGISTERED 2026-12-20; conditional arms)
+
+DIAGNOSTIC_ONLY throughout; no promotion decision in this section.
+Budget: reconciled 184.43/380 entry-wall at §60 launch; §61 envelope
+cap 6.0 GPU-h cumulative across arms below (falsifier ~0.5, gradient
+probe ~0.2, target-end-truth arm ~2.5 incl. panels if fired).
+Gate forms unchanged (§59 declarations). Arms fire on their stated
+conditions only; a failed precondition closes the arm, not the gate.
+
+**61.1 Track C mismatched-donor falsifier (Neon #15 Q1 step 0).**
+`donor_pairing` opt-in shipped with independent review
+(`reviews/20261220_trackc/`; B1 fixed, 119 pure tests, live smoke +
+bad-hash refusal on dgx2). Cells: PTACQ 2-pair pool (only captured
+pairs on dgx2), both topologies × creation/abolition × layers
+6/12/18 × alpha 1.0/0.5 = 24 (`FALSIFIER_DESIGN.md` there; matched
+controls in PTPATCH-SWEEP-PTACQ). Decision rule fixed pre-results:
+mismatched ≈ matched directional nasal effect ⇒ specificity
+falsified, §57 causal claims downgraded to site-sensitivity;
+mismatched ≈ null ⇒ specificity holds on this pool, scale the
+falsifier to the TRIM25P captured pool on dgx after symmetric
+deploy (dgx2 deployed sha `7b04fc19…`; dgx pending idle worker).
+Shared-prefix + span-only Track C v2 design follows the falsifier
+outcome (Neon #15 rank-1), with its own falsifiers from the start.
+
+**61.2 Q5 gradient-cosine probe (Neon #15 Q5 step 2).**
+`upbn/grad_probe3.py` (reviewed, 14 tests;
+`reviews/20261220_s61prep/`): deterministic plain-loss gradients at
+the TRIM25P fork, AR donor vs PT/PV replay, decision rule fixed
+pre-data (INTERFERENCE ≥3 layer groups below noise / ALLOCATION
+share-dominance / NO_CONFLICT). Outcome orders the replay arm:
+interference → consolidation/distillation branch design;
+allocation-or-drift → context-diverse PT replay at matched
+speech-seconds (196 rows/28 speakers today) as the next arm.
+Estimand limit recorded: eval/dropout-0 fork geometry, not the
+training-time distribution (recipe dropout 0.2).
+
+**61.3 EOS target-end-truth arm (CONDITIONAL on §60 B3b diagnose).**
+Fires only if B3b PV late-stop (official diagnose estimand) is in
+the parent class (≥40%) — i.e. the pathology is not cured by the
+natural-dose arm either. Design per
+`reviews/20261220_s61prep/EOS_TET_DESIGN.md`: exact B3b recipe with
+AR donor AND all replay targets trimmed at content end
+(speech_bounds energy-end +0.15 s, §44 form, both-side trimming —
+SEQ46-03 lesson), seed 23 matched vs B3b. Endpoints: PV late +
+PT premature (diagnose), caps-8, AR/PT/DE/ES retention guards.
+Falsifier: PV late unchanged ±5pp ⇒ trailing targets are not the
+driver at this dose. Trimming builder + receipt + independent
+review precede queueing. CPU evidence already fixed
+(`reviews/20261220_eos_cpu/`): bias cure falsified, PV late
+item-persistent inherited, late=fast/early=slow speech.
+
+**61.4 Dose extension (CONDITIONAL on §60 tree).** 3000-step
+natural-dose arm (proper LR schedule, not dead-LR continuation)
+only on the §60 replicate branch (PT dual PASS AND q ≥0.33 AND
+AUC ≥0.80 on R1, curve still rising 1500→2000). Plateau or
+fluctuation branches close the dose line per §60. Promotion
+remains halted until all five Neon #15 gates hold on a candidate
+(2-seed q+PT, clean EOS/8-seed caps, capability matrix,
+receipts/IPA provenance, specification review).
