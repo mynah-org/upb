@@ -147,3 +147,11 @@ mechanism; the pathology is inherited, not recipe-induced.
   measured (Stage-1 ran on parent/A1/A2).
 - Corrected readout code PROVISIONAL (own review owed).
 - No listening; PER/probe numbers only.
+- REVIEW_V2 (independent, 2026-12-20): no HIGH residual; F1/F2/F3/F6
+  verified closed synthetically. V2-A (MEDIUM, ANCHOR_PT leg absent from
+  code) closed by evidence: native anchor dgx2
+  `SEQSTEP3TRIM25P-S23PT-EMA/.../recognition.json` sha `ff07aa27…` equals
+  staged `parent_pt.json` sha `ff07aa27…` (source_hashes_dgx2.txt), so the
+  §59 conjunctive anchor leg is the identical contrast; B3 PT PASS stands
+  as conjunctive. Code-level assert owed in v3 before reuse. Caps/EOS
+  numbers remain outside v2 scope (UNVERIFIED by that review).
