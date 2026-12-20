@@ -1743,6 +1743,24 @@ add("S61-02", "Coordinator entry audit 2026-12-20 (reviews/20261220_trackc/REVIE
     "PATCHED", [NC1],
     "Retrospective impact: queue labels only; all harvests read output artifacts directly (section-57 dgx2 precedent). Builders fixed (results.json + pass_statuses COMPLETE); fixed-form entries (ARPROBE scorers) classify PASS. Already-queued entries keep old labels by design (no mid-flight queue edits).",
     "26d9477c", [], [], [])
+add("S62-01", "Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md)",
+    "entry design", "MEDIUM", "entries",
+    "D3b entries first appended to dgx2 worker/standalone/queue.json (non-live); the keeper reads queues/standalone.json and a sync copy overwrote the append within seconds (entries silently absent).",
+    "PATCHED", [NC1],
+    "Retrospective impact: none on artifacts (append never ran); recovery re-appended to the live file with backup recorded. Forward rule: confirm the keeper --queue argument before every enqueue. GPU evidence is the running D3b TRAINR1 chain, hence PATCHED not VERIFIED.",
+    "reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md", [], [], [])
+add("S62-02", "Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md)",
+    "entry design", "MEDIUM", "entries",
+    "EOS dump entry commands ran mkdir -p <outdir> before eos_dump.py --out <outdir>; eos_dump refuses a pre-existing out dir (rc 6, fail-closed), so R1 EOS dumps (dgx) and inherited D3A-C1000/2000 dumps failed in seconds after their trains.",
+    "PATCHED", [NC1],
+    "Retrospective impact: R1 EOS diagnose delayed; fixed retries (fresh out dirs, no mkdir) enqueued as EOSDUMP-S60-R1B on dgx; D3A-C1000/2000/3000 dump retries owed at D3a harvest. No artifacts affected (dirs created by the failed attempts left in place). GPU evidence pending the retries, hence PATCHED not VERIFIED.",
+    "reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md", [], [], [])
+add("S62-03", "Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md)",
+    "evidence validity", "MEDIUM", "environment",
+    "Diagnostic module upbn/grad_probe3.py deployed into the dgx2 worker checkout changed the hashed trainer tree, so the r8/VELDIST8 ledger gate refused the D3b train in 4 s (fail-closed, correct behaviour).",
+    "PATCHED", [NC1],
+    "Retrospective impact: D3b train delayed ~15 min; module preserved byte-identical (sha256 c0be1a52) outside the checkout under staging-step4/held-from-checkout/, both worker trainer trees symmetric again, retry train passed the gate. No gate edited. Forward rule: diagnostics deploy outside upbn/ or via a reviewed gate revision bump. GPU evidence is the running D3b train, hence PATCHED not VERIFIED.",
+    "reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md", [], [], [])
 
 
 def _tool():
