@@ -582,6 +582,20 @@ measurer exists.
   beneficial. §60 not licensed (q form incomplete, B3b EOS/8-seed caps
   unmeasured, one seed). reviews/20261220_neon14.
 
+- **§60 replication (MEASURED, two seeds):** R1 seed-11 B3-recipe replica
+  meets the §60 replicate criterion — PT dual PASS (+0.0020 pooled), AR
+  criterion PASS (0.2594), q recall .352 (Δ +.296 CI-lo +.177, AUC .852,
+  FA .055), ʕ retained PASS (.969). Natural-dose consolidation across
+  seeds is real; q full form still fails recall/CI-lo legs on both
+  seeds. B3b EOS completion: PV late .360 (lowest), PT premature .304
+  (worst), caps8 2.26%. Dose curve pending R1B (save-every list defect,
+  fail-closed). EOS CPU: bias cure falsified; PV late inherited
+  item-persistent; late=fast/early=slow speech. Q5 gradient probe:
+  ALLOCATION (donor energy ~25× PT replay, orthogonal — swamping+drift,
+  not interference). Track C falsifier-1: INCONCLUSIVE (instrument) on
+  PTACQ pool. reviews/20261220_s60, reviews/20261220_eos_cpu,
+  reviews/20261220_s61prep, reviews/20261220_trackc.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.

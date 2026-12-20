@@ -2593,6 +2593,19 @@ PV47S expect-glob defect (INCONCLUSIVE gens, manual scores) is the
 regression case. Entry-preflight enhancement for seed-glob checks is
 deferred to §61 with its own review (trainer-adjacent surface).
 
+**Outcome (2026-12-20, `reviews/20261220_s60/REPORT.md`):** R1 seed-11
+endpoint MET the replicate criterion — PT dual PASS (pooled +0.0020),
+AR criterion PASS (0.2594 ≈ B3b 0.2588), q recall .352 (Δ +.296,
+CI-lo +.177), AUC .852, FA .055; ʕ retained PASS (.969). Two seeds
+agree: natural-dose consolidation is real, not seed fluctuation.
+q full §59 form still fails recall-point (≥.40) and CI-lo (≥+.20)
+legs on both seeds; promotion remains halted. Dose curve:
+--save-every is a step LIST (builder defect; run1 saved {500,2000},
+curve GENs failed closed) — R1B retrain with the corrected list is
+running; curve slope 1500→2000 is the remaining §61.4 input. B3b EOS
+completion: PV late .360 (lowest arm), PT premature .304 (worst),
+caps8 19/840 (2.26%) — `reviews/20261220_eos_cpu/B3B_EOS.md`.
+
 ## 61. Mechanism diagnostics: Track C falsifier, Q5 gradient probe, EOS target-end-truth (PREREGISTERED 2026-12-20; conditional arms)
 
 DIAGNOSTIC_ONLY throughout; no promotion decision in this section.
