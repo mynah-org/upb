@@ -734,3 +734,54 @@ def test_donor_pairing_identity_mapping_recorded(tmp_path):
     marker = ap.write_marker(tmp_path / "run", spec)
     body = json.loads(marker.read_text(encoding="utf-8"))
     assert body["specification"]["donor_pairing"] == {"pairA": "pairA"}
+
+
+# --- anchored-span mode (Track C v2, Neon #18) --------------------------------
+
+def _anchored_spec(**over):
+    spec = valid_spec(
+        anchored={"mode": "A1", "k": 1},
+        sites=[{"layer": "transformer.layers.12", "alpha": 1.0},
+               {"layer": "transformer.layers.20", "alpha": 0.5}])
+    spec.update(over)
+    return spec
+
+
+def test_anchored_spec_accepted_and_hashed():
+    norm = ap.validate_spec(_anchored_spec())
+    assert norm["anchored"] == {"mode": "A1", "k": 1}
+    assert ap.spec_sha(_anchored_spec()) != ap.spec_sha(valid_spec())
+
+
+def test_anchored_absent_keeps_legacy_shape():
+    norm = ap.validate_spec(valid_spec())
+    assert "anchored" not in norm
+
+
+def test_anchored_rejects_bad_mode_k_and_frame_range():
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(anchored={"mode": "A9"}))
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(anchored={"mode": "A1", "k": 3}))
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(anchored={"mode": "A2", "k": 2}))
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(
+            sites=[{"layer": "transformer.layers.12", "frame_range": [0, None], "alpha": 1.0}]))
+
+
+def test_resolve_anchored_span_a1_a2():
+    host = [10, 11, 12, 13, 14, 15]
+    mod = [10, 11, 12, 99, 98, 13, 14, 15]
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1", "k": 1}) == ((3,), (5,))
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1", "k": 2}) == ((3, 4), (5, 6))
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A2"}) == ((2,), (4,))
+
+
+def test_resolve_anchored_span_refuses_complex_and_identical():
+    host = [10, 11, 12, 13]
+    with pytest.raises(ap.SpecError):
+        ap.resolve_anchored_span(host, host, {"mode": "A1", "k": 1})
+    changed = [42, 11, 12, 99, 13]
+    with pytest.raises(ap.SpecError):
+        ap.resolve_anchored_span(host, changed, {"mode": "A1", "k": 1})

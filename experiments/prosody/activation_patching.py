@@ -204,6 +204,7 @@ def _load_sibling_by_path(name: str):
     if spec is None or spec.loader is None:
         return None
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[f"_upb_patching_{name}"] = mod  # dataclasses resolve __module__ via sys.modules
     spec.loader.exec_module(mod)
     return mod
 
@@ -256,7 +257,7 @@ QUARANTINE = "evaluator_output.unlabelled.json"
 PATCHED_GUARD_NAMES = (MARKER, RESULT_NAME, QUARANTINE, "INTERVENED.json",
                        "results.intervened.json", "EOS_DUMP.json", "eos_dump.json")
 SPEC_KEYS = {"schema", "name", "checkpoint", "donor_checkpoint", "donor_captures",
-             "donor_pairing", "sites", "direction", "note"}
+             "donor_pairing", "anchored", "sites", "direction", "note"}
 SITE_KEYS = {"layer", "frame_range", "alpha"}
 TOKENS_HASH_KEYS = ("tokens_hash", "tokens_sha256", "tokens_digest")
 
@@ -267,6 +268,7 @@ FIELD_DESCRIPTIONS = {
     "sites": "declared sites: layer pattern, frame_range [start, end|null]|null, alpha in [0,1]",
     "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
     "donor_pairing": "opt-in {selected base: donor base} mismatched-donor map; the resolved map and the per-item donor base actually used are recorded in the marker/run record (mismatched items marked, never silent)",
+    "anchored": "opt-in {mode: A1|A2, k: 1|2} anchored-span (Track C v2) prefill-position patching for insertion-type pairs; span positions resolved per item from host/mod token lists (fail-closed on COMPLEX_DIFF); sites must declare frame_range null",
     "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
     "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
     "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
@@ -449,11 +451,60 @@ def validate_spec(spec: dict) -> dict:
             norm_pairing[base] = _nonempty_str(pairing_raw[base],
                                                f"donor_pairing[{base!r}] (donor pair base)")
         out["donor_pairing"] = norm_pairing
+    if "anchored" in spec:
+        # Opt-in anchored-span mode (Track C v2, Neon #18): syntax only here;
+        # per-item span resolution is resolve_anchored_span (fail-closed).
+        # Absent keeps the normalised legacy shape byte-identical.
+        anch_raw = spec["anchored"]
+        if not isinstance(anch_raw, dict):
+            raise SpecError("anchored must be a mapping {mode: A1|A2, k?: 1|2}")
+        unknown_a = sorted(set(anch_raw) - {"mode", "k"})
+        if unknown_a:
+            raise SpecError(f"anchored unknown keys {unknown_a}")
+        mode = anch_raw.get("mode")
+        if mode not in ("A1", "A2"):
+            raise SpecError(f"anchored.mode must be A1 or A2, got {mode!r}")
+        k = anch_raw.get("k", 1)
+        if k not in (1, 2) or isinstance(k, bool):
+            raise SpecError(f"anchored.k must be 1 or 2, got {k!r}")
+        if mode == "A2" and k != 1:
+            raise SpecError("anchored A2 has no k parameter (segment-final single position)")
+        if any(s["frame_range"] is not None for s in norm_sites):
+            raise SpecError("anchored mode requires frame_range null on every site "
+                            "(the span is resolved per item from token alignment)")
+        out["anchored"] = {"mode": mode, "k": k}
     if "note" in spec:
         if not isinstance(spec["note"], str):
             raise SpecError("note must be a string")
         out["note"] = spec["note"]
     return out
+
+
+def resolve_anchored_span(host_tokens, mod_tokens, anchored: dict):
+    """-> (target_positions, donor_positions) for one pair under the anchored spec.
+
+    Pure resolution over token-id lists via anchored_span (sibling module).
+    Refuses (SpecError) anything but INSERTION_2TOK pairs: COMPLEX_DIFF and
+    IDENTICAL pairs are excluded strata, never aligned by guesswork.
+    Direction (which side is target) is applied by the caller: A1 creation
+    reads (host_positions <- mod donor positions); abolition reverses.
+    """
+    if not isinstance(anchored, dict) or anchored.get("mode") not in ("A1", "A2"):
+        raise SpecError(f"anchored mode required, got {anchored!r}")
+    mod = _load_sibling_by_path("anchored_span")
+    if mod is None:
+        raise SpecError("anchored_span sibling module unavailable next to this file "
+                        "(deploy experiments/prosody/anchored_span.py alongside)")
+    al = mod.classify_pair(host_tokens, mod_tokens)
+    if al.verdict != "INSERTION_2TOK":
+        raise SpecError(
+            f"anchored spans require INSERTION_2TOK pairs, got {al.verdict}")
+    try:
+        if anchored["mode"] == "A1":
+            return mod.a1_span(al, int(anchored.get("k", 1)))
+        return mod.a2_span(al)
+    except mod.AnchoredSpanError as e:
+        raise SpecError(str(e)) from e
 
 
 def spec_sha(spec: dict) -> str:
