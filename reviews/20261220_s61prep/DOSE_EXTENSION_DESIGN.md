@@ -51,7 +51,12 @@ collapse → seed-variance forensic first).
 ~2.2 GPU-h (train 3000 ~1.5h + panels/dumps ~0.7h) within §61
 envelope (6.0 GPU-h cap; falsifier+probe already spent ~0.7h).
 
-NOT verified: curve slope (R1B); PT pool expansion feasibility
-(speaker counts in wider pool — builder receipt will state);
+Pool census (dgx, 2026-12-20): recipe_eu PT audio holds 1033 files
+across 55 speaker prefixes vs the replay slice's 196 rows / 28
+speakers — ≥2× expansion at matched seconds is feasible; builder
+must still produce IPA rows + hashes from the step-3 PT pool
+provenance (receipt will state exact source manifest).
+
+NOT verified: curve slope (R1B);
 LR schedule scaling choice (to be fixed in preregistration text
 before queueing, with Neon #16 consult).
