@@ -1463,3 +1463,17 @@ track owns caps; M1 owner labelling still pending. (Close-out 04:35Z:
 B3b readout complete — PT PASS improved, q 0.370/AUC 0.873 near-miss,
 ʕ PASS; §60 not licensed. Next: B3-recipe second-seed replication +
 3000-step dose decision, B3b EOS/caps-8seed measurement.)
+
+### 13.22 §60 running + EOS/Q5 CPU diagnostics (2026-12-20, Muse migration window)
+Budget reconciled 184.43/380 entry-wall (116.3 night figure was SA-only;
+`reviews/20261220_budget/`). §60 chains RUNNING since 21:00Z: R1 replicate
+on dgx (B3 recipe seed 11, save-every-500, AR dose curve 500–2000) and B3b
+EOS completion on dgx2 (dumps + PV47S53–71 caps, fixed globs) — harvest
+per `reviews/20261220_s60/HARVEST.md`, tree in SUPERVISED_TRACK §60.
+Neon #15 adopted (mismatched falsifier unblock → shared-prefix/span Track C;
+EOS target-end-truth primary; Q5 probe before replay changes). CPU results:
+no head-bias shift cures PV late (inherited, item-persistent); late=fast,
+early=slow speech (duration prior); PT erosion diffuse vowel drift, doubled
+by boost, narrow replay contexts (196 rows/28 speakers). Track C pairing-map
+implementation done locally (PROVISIONAL; review+deploy owed). §61 prep
+designs in `reviews/20261220_s61prep/`. M1 labelling excluded as instructed.
