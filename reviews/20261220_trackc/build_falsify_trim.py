@@ -18,6 +18,7 @@ out_dir.mkdir(parents=True, exist_ok=True)
 CAPDIR = "/home/gabriele/upb-runtime/exp/nc1/PTPATCH-CAPTURE-ALL88"
 CKPT = "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S11/train/checkpoint_000500.pt"
 STAGE = "/home/gabriele/upb-runtime/staging-ptpatch"
+PANEL = "/home/gabriele/upb-runtime/exp/nc1/PTPATCH-CAPTURE-ALL88/panel_items.jsonl"  # capture panel (13 aligned bases); staging panel has a different base set (FT-00 defect)
 SWEEP = "/home/gabriele/upb-runtime/exp/nc1/PTPATCH-FALSIFY-TRIM25P"
 
 # 13 aligned bases (sweep_readout_all13.json), sorted for stable rotation.
@@ -42,6 +43,8 @@ SNIPPET = (
 
 entries = []
 for i, sel in enumerate(PAIRS):
+    if sel == "pt__2959_2564_000005":
+        continue  # FT batch cells already applied+PASS for this pair
     don = PAIRS[(i + 1) % len(PAIRS)]
     assert don != sel
     for dname, (direction, suffix) in DIRECTIONS.items():
@@ -64,7 +67,7 @@ for i, sel in enumerate(PAIRS):
             "UPB_STAGE_ESTIMATE_H=0.1 /home/gabriele/mynah-s2s/.venv-v2/bin/python "
             "$HOME/upb/experiments/prosody/activation_patching.py"
             f" --spec {STAGE}/spec_faltrim_{tag}.json --checkpoint {CKPT}"
-            f" --panel {STAGE}/pt_nasal_pairs.jsonl --items {STAGE}/items_faltrim_{tag}.json"
+            f" --panel {PANEL} --items {STAGE}/items_faltrim_{tag}.json"
             f" --out-dir {out_run}"
             " --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l"
             " --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts"
@@ -73,7 +76,7 @@ for i, sel in enumerate(PAIRS):
             f" --weights ema > {{run_dir}}/gen.log 2>&1; rc=$?; {SNIPPET}"
         )
         entries.append({
-            "id": f"SA-E1-DGX-PTPATCH-FT-{i:02d}-{dname[:4].upper()}",
+            "id": f"SA-E1-DGX-PTPATCH-FT2-{i:02d}-{dname[:4].upper()}",
             "command": cmd,
             "status": "PENDING",
             "depends": [],
@@ -84,6 +87,6 @@ for i, sel in enumerate(PAIRS):
             ]},
         })
 
-assert len(entries) == 26, len(entries)
+assert len(entries) == 24, len(entries)
 (out_dir / "faltrim_entries.json").write_text(json.dumps(entries, indent=1) + "\n")
 print(f"built {len(entries)} TRIM25P falsifier cells")
