@@ -1,0 +1,109 @@
+Independent read-only review — checking fork equivalence, mode correctness, and stats against the pre-registered design.
+
+Anchor paths look zero at exact fork in principle; now verifying the reference recipe's dropout/history/twin settings and the encoder/model stochastic layers.
+
+## Verdict: **APPROVE-WITH-FIXES**
+
+The core loading pattern and anchor-at-fork reasoning are sound under stated conditions, but the decision-rule implementation deviates from the pre-registered design in two places, the “equals the recipe gradient” claim is broader than what the deterministic probe measures, and a few inputs fail open instead of failing closed. None of these require rejecting the diagnostic concept; they should be fixed or explicitly re-scoped before a worker run whose label will drive the next arm.
+
+Scope note: the workspace contains only `grad_probe3.py`, `objective3.py`, `acquire3.py`, the test file, and the design doc. `train.py`, `encoder.py`, `schema_v3.py`, `train_cpe_distill`, PocketTTS, the parent checkpoint, and the actual reference-recipe command are **not** present, so several items below are conditional on the prompt’s stated reference facts (joint scope, twin weight 0) and on acquire3 defaults.
+
+---
+
+## BLOCKING
+
+### B1. Decision rule does not match the pre-registered rule
+
+**Allocation “≥ half” is implemented as floor, not ceil.**
+`grad_probe3.py:58` uses `allocation >= max(1, len(groups) // 2)`. For odd group counts this triggers below half: 1/3 groups, 2/5, 3/7 qualify. The design requires “AR/(AR+PT) mean-grad energy > 0.8 in ≥ half the scope groups” (`Q5_GRADPROBE_DESIGN.md:43-47`), i.e. `ceil(n/2)`. For even `n` it coincidentally matches; for odd `n` it biases toward ALLOCATION. Fix to `(len(groups)+1)//2` (with the `n=0` case handled) and add exact-half and odd-`n` tests (see Tests).
+
+**Interference counts any group, design says layer groups.**
+`decide()` counts every key in `stats` (`grad_probe3.py:51-53`), and `stats` is built over all `group_of` groups (`grad_probe3.py:213-230`; `objective3.py:516-527` yields `layer_XX`, `upb_encoder`, `flow_net`, `out_eos`, `input_linear`, `speaker_proj_weight`, `out_norm`, `other_backbone`, …). The design criterion is “mean cos(AR,PT) < −0.05 in ≥3 **layer** groups” (`Q5_GRADPROBE_DESIGN.md:39-42`). As written, e.g. `upb_encoder` + `out_eos` + one layer can produce INTERFERENCE without three layer groups. Either filter the interference count to `layer_*` groups or amend the design/docstring before any data exist — this is still pre-data, so amending is legitimate, but it must be a recorded decision, not a silent deviation.
+
+### B2. Fork equivalence holds for the anchor component only; the probe does not measure the recipe’s training-time gradient distribution
+
+**What is correct.** The anchor-vanishing argument itself checks out against `objective3.native_loss3`. With teacher == student and identical inputs/draws: `anchor_terms` is a squared difference (`objective3.py:271-284`), the velocity term is `(v_s − v_t)²` with `v_t` under `no_grad` (`objective3.py:287-316`, called at `:219-221`); both are zero at equality with zero derivative wrt student parameters, for any weights. The implementation attaches them only when weights > 0 (`objective3.py:210-213`), and the teacher pass restores encoder/body RNG snapshots so the student stream is untouched (`objective3.py:177-208`). Acquire3 constructs exactly this identity: student and teacher load the same EMA weights (`acquire3.py:495-498`, `:569-572`), teacher frozen and left in **train** mode precisely so dropout draws match (`acquire3.py:581-591`). So omitting the anchor at the exact fork does not change the native-loss gradient **for the same realized conditioning and noise draw**. Retain/twin-keep local anchors (`objective3.py:340-346`, `:443`, `:512`) would likewise vanish at the fork if active.
+
+**What is not correct.** The docstring claim “the plain-loss gradient equals the recipe gradient there” (`grad_probe3.py:10-15`) overreaches, because the probe changes the native term’s own conditioning:
+
+- `model.eval(); enc.eval()` (`grad_probe3.py:175-176`) plus `text_dropout=0.0, voice_dropout=0.0` (`grad_probe3.py:182-184`) vs. the recipe path in train mode with acquire3’s default rates 0.2/0.2 (`acquire3.py:136-137`, main call at `:835-838`, train mode at `:777`). The expected gradient under 20% text/voice dropping is a mixture over keep/drop branches; the deterministic kept-branch gradient need not have the same cosine or energy share.
+- Eval also disables **module-internal** dropout (encoder language/interaction/unknown-symbol dropout referenced at `objective3.py:16-18`; acquire3’s teacher comment at `:585-589` exists precisely because eval would disable it). Even if the reference recipe set the explicit flags to 0, train-mode encoder dropout would still differ from eval unless the checkpoint’s encoder config rates are all zero — unverifiable here.
+- `history_noise` is gated on `model.training` (`objective3.py:149-150`) and the probe passes the default 0. If the reference recipe used `--history-noise > 0` (default 0 at `acquire3.py:134`, passed at `:837`), the probe measures a clean-history gradient the recipe never takes.
+- By contrast, **flow noise/timestep draws are not mode-gated**: `native_loss3` draws `torch.randn_like(target)` and calls `model.flow.loss` unconditionally (`objective3.py:160`), so eval does not turn off flow stochasticity. That part is fine.
+
+This matches the design’s stated instrument (“eval mode, no dropout”, `Q5_GRADPROBE_DESIGN.md:19-20`), so this is a claim/estimand problem, not an implementation deviation from the design. Either (a) relabel the result everywhere as the **deterministic plain-loss gradient at the fork** and interpret INTERFERENCE/ALLOCATION accordingly, or (b) move the probe to train mode with recipe dropout/history settings. Option (a) is defensible given the pre-registration; retaining the current docstring claim is not.
+
+**Conditional missing terms.** Twin/contrast: acquire3 runs it only if `twin_weight > 0` (`acquire3.py:633`, loss added at `:849`; default 0 at `:110`). Per the prompt’s premise the reference weight is 0, so nothing is missing — but no recipe artifact in the workspace verifies this, and the probe has no way to bind itself to the recipe’s weights. If twin weight were in fact nonzero, its hinge gradient at the fork is generally **nonzero** (`objective3.py:447-448`) and the omission would be material. Same conditional status for `--history-noise`, `--donor-voice-dropout`, `--freeze-modules`, and `--flow-batch-multiplier` (probe default 4 at `grad_probe3.py:93`; acquire3 default 1 at `acquire3.py:135`, eval helper hardcodes 4 at `:296` — expectation-matched marginally, but variance differs if the recipe used 1).
+
+### B3. Fail-open paths can produce a labelled NO_CONFLICT from invalid input
+
+- **Non-finite gradients are never checked.** `grad_of` discards metrics and returns whatever `autograd.grad` produces (`grad_probe3.py:180-186`); acquire3 explicitly aborts on non-finite loss (`acquire3.py:861-862`). A NaN draw propagates through `cosv` (`grad_probe3.py:195-196`), makes every comparison in `decide` false (`:52-58`), and lands in `results.json` as a NO_CONFLICT verdict (Python `json` even emits bare `NaN` by default at `:237`). A diagnostic whose silent failure mode is the “no conflict” label is exactly backwards.
+- **Invalid draw counts are not validated.** No positivity checks on `--draws/--batch-size/--rows/--flow-batch-multiplier` (`grad_probe3.py:90-93`). Negative `--draws` yields zero means, zero energies, cos 0, and a written NO_CONFLICT result.
+- **Empty-after-cache is not checked.** The empty-rows guard covers raw manifest rows (`grad_probe3.py:133-134`), but `cache_audio_rows` results are taken unchecked (`:147-155`); if caching drops everything for a task, the run dies later at `rng.choice([])` (`:181`) with a traceback rather than a clean refusal — loud, but not fail-closed by design, and a 1-row cache silently proceeds with duplicated rows every draw.
+
+Fixes are small: validate positive CLI integers, check `torch.isfinite` on total (and ideally on each grad group energy) per draw, and require non-empty cached rows per task.
+
+---
+
+## NON-BLOCKING
+
+### N1. Statistics: usable as pre-registered, but the noise reference is scale-mismatched and no uncertainty is reported
+
+- The headline cosines are cosines of **mean gradients over 32 draws** (`grad_probe3.py:198-230`), which correctly targets `cos(E[g_AR], E[g_PT])`. But the same-task reference they are compared against is the mean |cos| of **single-draw consecutive pairs** (`:204-207`, `:218-220`). These live on different scales: averaging 32 draws shrinks the noise component ~32× in energy, so a same-task mean-of-means cosine would be far closer to 1 than a per-draw pair cosine. As implemented, the INTERFERENCE test requires `|cos_mean| > mean|cos_pair|`, which is conservative and can false-negative exactly when per-draw signal is strong (per-draw pair cos ≈ 0.5 with true mean cos −0.2 fails the test). The design prescribes this comparison (`Q5_GRADPROBE_DESIGN.md:39-42`), so it is faithful — but it should be understood as a deliberately conservative heuristic, not a calibrated noise band. A split-half same-task reference (cos of two disjoint 16-draw means) would be the scale-matched comparator; at minimum the raw pair-cos distributions are not saved (only their mean-abs reduces into `noise_*`), so no post-hoc recalibration is possible from `results.json`.
+- **Mean-energy share includes residual noise.** `mean_energy = ||Σg||²/draws²` (`grad_probe3.py:221-223`) estimates `||E[g]||² + tr(Cov[g])/32`. ALLOCATION can therefore trigger from larger AR gradient *variance*, not larger signal. Per-draw energies `E||g||²` are never accumulated, so the training-relevant per-step dominance cannot be recovered post hoc. Again design-prescribed (“mean-grad energy”, design `:45`), but worth stating in any conclusion.
+- **Consecutive overlapping pairs** (`prev` reused, `:204-207`) plus sampling **with replacement** (`rng.choice`, `:181`) vs. acquire3’s shuffle-permutation sampler (`acquire3.py:720-729`): expectations are unbiased, but the 31 pair values are mutually correlated and the effective distinct-row count per task is ~189 of 256 draws from a 400-row cache. No SE/CI/bootstrap is reported for any quantity; with thresholds at −0.05 and 0.8, borderline calls will be fragile. The raw numbers are reported and the rule only orders the next arm (design `:52-53`), which is what keeps this non-blocking.
+- **No shared-noise inflation.** Contrary to the concern, tasks are drawn task-major (ar→pt→pv, `grad_probe3.py:200-203`) from one advancing `random.Random` (`:178`) and the global torch RNG is never reseeded per task/draw, so flow noise/timestep draws differ per forward. Cross-task sample means are therefore not positively correlated through common noise; if anything the norm denominators are inflated by independent noise, attenuating |cos| toward 0. This also means the design’s “paired across tasks where batch composition allows” (`Q5_GRADPROBE_DESIGN.md:28-29`) is **not implemented** — but pairing flow noise across tasks would arguably bias cos upward, so the deviation is benign-to-positive; it should still be recorded as a deviation.
+- Raw-gradient cosines also are not optimizer-step cosines under AdamW/clipping (`acquire3.py:866-873`). Per-group positive scalar rescaling (lr, clip) cancels in within-group cos/share, so this does not bias the reported quantities; it bounds their interpretation to loss-geometry, which is the design’s intent.
+
+### N2. Parameter set: matches joint scope; group aggregation has known dilution
+
+Verified parity with the joint recipe: mimi frozen (`grad_probe3.py:157-158` ≈ `acquire3.py:637-638`), backbone all trainable except `conditioner.embed.weight` (`grad_probe3.py:159-161` ≈ `acquire3.py:189-195`), encoder fully included (`grad_probe3.py:168-171` ≈ `acquire3.py:641-647`), fixed log-variance has no parameters after `fix_flow_weight` (`grad_probe3.py:120`; `objective3.py:73`). Excluding the bypassed conditioner embed cannot bias anything (it receives no gradient in the recipe either). Two caveats:
+
+- **No `--freeze-modules` equivalent.** If the reference joint run froze any module, the probe silently includes those parameters and groups. Conditional on the actual command (unverifiable here); the arg is cheap to add or to assert-absent.
+- **`grad=None` is silently zeroed, with a subtle asymmetry.** `allow_unused=True` (`grad_probe3.py:185`) → `dots` skips pairs where either side is `None` (`:191-192`). For mean vectors this is equivalent to zero-filling and is correct. For per-draw pair cosines (`:205-207`) the numerator is taken on the intersection of supports while each denominator uses its own support — a slightly different estimand. A parameter unused in **all** draws still creates its group in `stats`, where it contributes cos 0 / noise 0 / share 0 yet still counts in `len(groups)` for the allocation denominator after B1. Likely harmless for this model (joint scope genuinely trains everything; fixed flow weight has no params), but it is silent — a one-line count of always-None params in the output would close it.
+- **Encoder group heterogeneity.** `upb_encoder` lumps shared trunk parameters with language/segment embedding matrices whose AR vs PT gradients have (near-)disjoint row support, structurally pulling that group’s cosine toward 0 and diluting shared-parameter interference. This is inherited from `group_of` (also used for acquire3 telemetry), so it is consistent-by-design, but a negative result in the encoder group specifically should not be over-read.
+
+### N3. Language admission: matches the default recipe path, diverges outside it
+
+The prompt’s specific check passes: acquire3 parses `--init-language-from ""` → `[]` → `init_from=None` (`acquire3.py:86`, `:537`, `:544`), and the probe uses `init_from=None` (`grad_probe3.py:139`). Divergences from “exactly as acquire3 does” (`grad_probe3.py:8-9`):
+
+- If the donor language **already exists** in the parent, acquire3 refuses without `--allow-existing-language` (`acquire3.py:541-542`); the probe silently proceeds with the existing rows (`grad_probe3.py:138`). Numerically that equals a consolidation fork, but the gate is missing and the mode is not recorded.
+- **Atomic encoder**: no `add_segments`/vocab checks (`acquire3.py:549-564` has no counterpart; the probe records `arm` at `:124` but never branches on it). If the parent is `atomic_fixed` *and* the recipe used `--atomic-add-donor-segments`, AR gradients will differ (segments fall back instead of getting copied `<unk>` rows). Fail-closed improvement: refuse or implement when `arm == "atomic_fixed"` and donor segments are missing.
+- **Profile pool**: probe profiles from its capped 400 hash-sorted donor rows (`grad_probe3.py:128-140`); acquire3 profiles from the recipe’s donor pool after exclusions/caps (`acquire3.py:538`). Matches only if the recipe cap was also 400 (or the pool was ≤400). Also unverifiable here whether `add_language(profile, init_from=None)` is deterministic — if it drew RNG, the probe’s single call at a different RNG-stream position would not reproduce the recipe’s init realization (anchor identity on replay rows would survive regardless, since replay doesn’t select the donor language row).
+- Prompt assignment differs from the recipe: probe assigns within each task pool with seeds `seed/+2/+3` and discards the dropped-row counts (`grad_probe3.py:135-137`), whereas acquire3 assigns replay prompts over the whole replay pool and additionally asserts prompt ≠ target (`acquire3.py:529-535`). The probe has no equivalent prompt-equals-target check. Impact is second-order (prompts are inputs, assignment is per-task consistent), but “independent prompts” is part of the design claim.
+
+### N4. Robustness/provenance/memory — mostly sound, small gaps
+
+- **Sound**: overwrite refusal for `results.json` (`grad_probe3.py:99-101`); checkpoint schema check before use (`:112-114`, mirroring `acquire3.py:472-474`); base-model SHA vs parent config (`:116-117`, mirroring `:493-494`); `_weights_of` is a faithful copy of acquire3’s nested helper including the no-EMA refusal (`:66-76` ≈ `acquire3.py:460-469`); strict state-dict load (`:119`); raw-row emptiness refusal (`:133-134`). Full per-draw gradients are never stored — only running means plus current/previous (`:198-210`) — which is the right memory shape.
+- Gaps: output is a direct `write_text`, not acquire3’s atomic `write_json`+fsync (`acquire3.py:230-236`), so an interrupted write leaves a corrupt `results.json` that then blocks reruns; the output-inside-parent-directory refusal (`acquire3.py:412-413`) has no counterpart (low risk — only `results.json` is written); malformed checkpoints missing `model/cpe/config` keys raise `KeyError` tracebacks rather than clean refusals (still fail-closed, no output); tokenizer SHA is neither checked nor recorded (acquire3 also only records it for the supplied dir, `acquire3.py:492`, so this is parity, not regression); the near-duplicate `_weights_of` “keep in sync by eye” (`grad_probe3.py:67`) is a maintenance hazard inherited from necessity.
+- **Provenance**: `results.json` records parent path/SHA/step/weights/arm (`:122-124`, `:234-236`) but not seed, manifests, `fbm`, `eos_weight`, model-dir/tokenizer, or dropout/mode settings. On a shared worker this makes runs hard to audit after the fact. Acquire3’s config records manifest hashes and source hashes (`acquire3.py:686-713`); even seed+fbm+manifest SHAs would materially help.
+- **Memory/perf**: three float32 copies of all trainable params for the task means (`grad_probe3.py:198`) plus current/previous grad lists and per-param product temporaries in `dots` (`:188-193`, with a GPU sync per parameter via `float(...)`). `stats` recomputes full pairwise dots per group (`:213-224`, ~9 full sweeps per group instead of 6 total) — wasteful but bounded for a diagnostic; total accumulator memory is the main worker-OOM risk and is unverifiable here.
+- **Design omissions**: the secondary hidden-state cosine (design `:33-35`) is not implemented — no B3b argument exists (`grad_probe3.py:79-98`). The expected parent hash in the design (`:24-25`) is recorded but not enforced; enforcement presumably lives in queueing, which is acceptable if stated.
+
+---
+
+## Tests (`tests/test_grad_probe3.py`)
+
+The 7 tests exercise `decide()` at coarse points: 4 conflict groups → INTERFERENCE, 2 → not, wide noise band vetoes, strict −0.05 cut, 6/6 allocation share, interference-over-allocation priority, and the neutral default. They would catch gross rule inversions but **do not discriminate the boundaries that matter**:
+
+- Exact **3** conflict groups (the `>=3` boundary is tested only at 4 vs 2; `>=4` would pass both).
+- Exact-half allocation (3/6) and **odd group counts** (2/5, 3/5) — precisely where the B1 floor bug lives; the suite as written passes with the bug.
+- Share exactly **0.8** (strict `>` untested; only 0.9/0.95 vs 0.5).
+- Cosine exactly at `−noise` (strict `>` in `grad_probe3.py:52` untested; only clearly-inside/clearly-outside).
+- `noise_pt` as the binding max (only `noise_ar` is ever the wide one).
+- Mixed allocation counts, sorted `interference_groups` content, empty/single-group inputs, NaN/missing-key behavior.
+
+Pure-test gaps beyond `decide`: `dots`/`cosv`/`mean_energy`/`noise` are closures inside `main()` and are untestable without a model — extracting them (or `group_of` tests for layer-index parsing, `cpe.→upb_encoder`, `speaker_proj_weight`, `flow_objective` at `objective3.py:516-527`) would cover the aggregation logic that the current suite cannot reach. `_weights_of` (raw/ema/no-EMA/malformed prefix), `grad=None` semantics, and all CLI fail-closed paths are likewise uncovered. Note also the suite’s own caveat: importing `decide` pulls torch via the module (`tests/test_grad_probe3.py:2-6`), so these are worker-only tests, not bare-pytest tests.
+
+---
+
+## What remains unverified without a worker run
+
+1. The actual parent checkpoint: schema/config keys, EMA presence, `arm`, language list, atomic vocabulary, and whether its SHA matches TRIM25P-S23.
+2. The reference recipe’s concrete values: text/voice/donor-voice dropout, `history_noise`, `fbm`, `eos_weight`, `twin_*`/`retain_*` weights, `freeze_modules`, `init_language_from`, atomic flag, `parent_weights`. Several findings above are conditional on these.
+3. Stochastic layers in the (absent) encoder/backbone/flow-net: whether eval disables anything beyond encoder dropout, and whether `model.flow.loss`/`sample_t` uses the global RNG or a dedicated generator (affects reproducibility, not expectations).
+4. Semantics of absent helpers: `make_model`, `collate`, `fresh_encoder`, `profile_from_rows`/`add_language` determinism, `cache_audio_rows` drop behavior, `assign_independent_prompts` guarantees.
+5. Actual group count (even/odd — determines whether B1 bites on this run), actual `grad=None` support patterns, achieved cosines/energies and their sampling variability, GPU memory headroom for the 3× accumulators, and wall time vs the design’s <0.2 GPU-h estimate.
+6. Test execution itself (read-only review; the suite needs torch).
+
+**Bottom line:** fix B1 (ceil + layer-group scope, or record the amendment), B2 (relimit the equality claim to the deterministic plain-loss estimand, or match recipe mode/rates), and B3 (finite/positivity/cache checks) before queueing; the rest can be recorded as known limitations. With those, **APPROVE-WITH-FIXES**.
