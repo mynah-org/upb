@@ -66,7 +66,32 @@ preregistration; B2 PT failure → no B3a, enrichment sweeps halted.
 B3b queued on dgx2 behind Stage-1 (see Stage-1 section); its readout
 decides the Neon Q5 close-vs-continue fork for the next window.
 
-## Stage-1 caps/EOS (pending entries)
+## Stage-1 caps/EOS (inference-only)
+
+**Entry defect (recorded, artifacts preserved):** PV extra-seed GEN
+entries cloned from PV47 kept the expect stage glob `*__s47.wav`, so all
+10 seed generations (5 per worker) verified INCONCLUSIVE despite
+COMPLETE generations (188 wavs each); score entries BLOCKED on the
+dependency. Scores were completed manually with the same validated
+`preserve_score.sh` wrapper (precedent R0P7; dgx for A2 seeds native and
+A1 seeds relayed hash-checked from dgx2 gen dirs; no generation
+repeated). Queue files never edited.
+
+**Caps at 8 gen-seeds (valid-only; distinct-seed pooled /480):**
+A1 **26/480 = 5.42%** (per-seed 11:1, 29:2, 47:3, 53:1, 59:6, 61:8,
+67:4, 71:1); A2 **18/480 = 3.75%** (0,0,2,0,5,8,3,0). Script pooled80
+(s11 rows replicated across PV47S panels, /840): A1 32/840 = 3.81%,
+A2 18/840 = 2.14%. Fresh-seed spikes at 59/61 in both arms.
+**Neon Q3 rule triggered:** A2's 8-seed rate ≥2.0% under either count —
+the §58 2/180 PASS was sampling variance on a shared unresolved
+pathology; no recipe-level caps claim is licensed (any such claim
+would need ≥2 train seeds, §60 precondition).
+
+**EOS diagnose (continuous, parent): EOS_PATHOLOGY** — PV11 good 39.3%,
+late 50.0%, never 3.6% (judged 56); PT11 good 65.2%, early 17.4%,
+late 17.4% (judged 23, labelled share 0.333). The parent itself carries
+the pathology; A1/A2 receipts pending at this writing (label step in
+progress on both workers).
 
 ## NOT verified
 
