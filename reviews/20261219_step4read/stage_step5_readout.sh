@@ -5,12 +5,12 @@
 # Parent/ARFS0 copies reused from /tmp/step4read/files (hashes re-verified
 # against reviews/20261219_step4read/source_hashes_dgx2.txt).
 set -eu
-A1MAP="SEQSTEP5A1AR-S23DE-EMA step4_de
-SEQSTEP5A1AR-S23ES-EMA step4_es
-SEQSTEP5A1AR-S23PT-EMA step4_pt
-SEQSTEP5A1AR-S23AR-EMA step4_ar
-SEQSTEP5A1AR-S23PV500-EMA step4_pv500
-SEQSTEP5A1AR-S23PV47-EMA step4_pv47
+A1MAP="SEQSTEP5A1AR-S23DE-R2-EMA step4_de
+SEQSTEP5A1AR-S23ES-R2-EMA step4_es
+SEQSTEP5A1AR-S23PT-R2-EMA step4_pt
+SEQSTEP5A1AR-S23AR-R2-EMA step4_ar
+SEQSTEP5A1AR-S23PV500-R2-EMA step4_pv500
+SEQSTEP5A1AR-S23PV47-R2-EMA step4_pv47
 SEQSTEP3TRIM25PS23-ARFS0-EMA arfs0"
 mkdir -p /tmp/step5read/a1 /tmp/step5read/a2 /tmp/step5read/parent
 echo "$A1MAP" | while read -r src dst; do
