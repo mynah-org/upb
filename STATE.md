@@ -403,7 +403,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   gates any step-5 GPU; factored q-dose arms A1/A2 after. Night
   addenda: q jitter falsified (AUC~0.5 all shifts); encoder q/k differ
   only by place feature; A2 enriched slice built+synced (draft entries
-  only, no Stage-2 GPU before Stage-0 verdict).
+  only, no Stage-2 GPU before Stage-0 verdict). Stage-0 DONE:
+  EOS_PATHOLOGY (PV late-heavy, PT early-heavy, AR healthiest);
+  Stage-1 refit validate FAIL (regime trade-off) — no export.
+  Stage-2 TRAINs RUNNING in parallel (A1 dgx2 1000-step dose,
+  A2 dgx q-enriched), gens queued after train reads.
   Budget guard (merged inputs, fresh peers) 176.6/380 used, 203.4 rem
   (22:29Z dgx-side; merged-file rebuild moved the 190.2 midday read —
   standalone sums 61.6+46.4h). Disk 647G/703G. Queues: dgx capture

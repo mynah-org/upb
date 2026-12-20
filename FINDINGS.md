@@ -537,6 +537,11 @@ measurer exists.
   falsified). Schema: q vs k differ only in place feature (uvular vs
   velar stop) — conditioning subtlety is structural. A2 enriched donor
   slice built (10,074 rows, q-oversampled; sha 0ed4037e…).
+- **EOS Stage-0/1 on SEQSTEP4AR-S23 (MEASURED):** diagnose
+  EOS_PATHOLOGY proven (PV late 44–53%, PT early 38–43%, AR good
+  82.8%); head-only pooled refit validate FAILS (Δgood ≤0 every
+  regime) — single-head repair trade-offs regimes; no export.
+  Caps mechanism = head drift; trimming falsified as cause.
 - **CV17-ar licence (DOCUMENTED):** CC0-1.0 RECORDED from Mozilla legal
   terms in force at CV17.0 release (captured, hashed;
   reviews/20261219_licence). Donor authoritative for internal diagnostic
