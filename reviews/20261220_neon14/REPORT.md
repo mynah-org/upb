@@ -1,0 +1,77 @@
+# §59 factored discrimination readout (B1/B2, seed S23) — 2026-12-20
+
+Diagnostic-only per §59 preregistration (`docs/SUPERVISED_TRACK.md` §59;
+Neon #14 reconciled in `RECONCILIATION.md`). Promotion stays HALTED.
+Gate forms: §59 declarations (Q3 winsor Type-7 pinned; PV valid-only
+seed-matched unit contract; AR criterion in code; q form recall ≥0.40
+OR Δrecall ≥+0.30 (cluster CI-lo ≥+0.20) AND FA point ≤0.15 AND cluster
+CI-up ≤0.25 AND AUC ≥0.75; ʕ retained Δ≥−0.03 AND CI-lo ≥−0.08 + floors).
+Readout code `corrected_readout.py` v2 sha `c4cb7d42…` (PROVISIONAL).
+Arms: B1 = 1000-step enriched standard replay (dgx); B2 = 500-step
+enriched + PT replay boost ×3 (PT 196→588/3413 rows, sha `f22ba645…`;
+dgx2). Both from TRIM25P-S23, donor slice sha `0ed4037e…`.
+
+## B2 (complete)
+
+Retention dual vs parent (`b2_corrected2.json`): DE PASS (−0.0056/+0.0016
+CI-up pooled; winsor-Q3 −0.0037), ES PASS (pooled −0.0017 CI-up +0.0051),
+PV valid-only PASS vs parent+anchor, **PT FAIL both legs** (pooled
++0.0214 [+0.0077,+0.0370]; winsor-Q3 +0.0133 [+0.0029,+0.0281]) —
+statistically indistinguishable from A2 (+0.0226): PT boost ×3 did not
+rescue PT. PT decomposition (recognizer tokens): Δ vs parent
+ins +60 / del +31 / **sub +177** (substitution-dominated, as A2;
+0 truncated hyps). AR PER 0.2732 pooled / 0.2849 mean-utt PASS, paired
+Δ −0.0465 CI<0. Caps (valid-only, staged files): **1/180 PASS** (0/0/1).
+
+Probe (generated AR500, frozen thr=0): q|k recall **0.296** (16/54),
+FA point 0.109, AUC 0.699, Δrecall +0.241 speaker-cluster CI
+[+0.085,+0.407] (`b2_probe_delta_cluster.json`; parity asserted).
+ʕ|ħ recall 0.892 (58/65), FA 0.000, AUC 0.980, Δ vs parent 0.000
+cluster CI [−0.113,+0.086] — retained-form CI-lo leg FAILs (< −0.08);
+floor legs pass. Diagnostic pairs: ħ|h Δ +0.107 [−0.107,+0.318];
+sˤ|s Δ −0.182 (n=11).
+
+**B2 verdict: DIAGNOSTIC_FAIL — PT boost ineffective (PT dual FAIL);
+q form FAIL (recall/AUC/Δ point); ʕ retained-form FAIL on CI-lo;
+caps PASS; AR PASS.** Per §59 branching: B2 PT failure → no B3a.
+
+## B1 (complete)
+
+Retention dual vs parent (`b1_corrected2.json`): DE PASS, ES PASS, PV
+valid-only PASS vs parent+anchor; **PT FAIL both legs marginally**
+(pooled +0.0096 [−0.0024,+0.0218]; winsor-Q3 +0.0080 [−0.0046,+0.0212] —
+same pooled point as A1 natural-1000). PT decomposition Δ vs parent
+ins +47 / del +52 / sub +21 (deletion-heavier than B2; 0 truncated).
+AR PER 0.2681 pooled PASS, paired Δ −0.0515 CI<0. Caps **FAIL 6/180**
+(2/2/2 spread; pooled >5). Checkpoint sha `0095966e…`.
+
+Probe: q|k recall **0.185** (10/54), FA 0.109, AUC 0.636, Δrecall
++0.130 speaker-cluster CI [0.000,+0.278] (touches 0). ʕ|ħ recall 0.862
+(56/65), FA 0.000, AUC 0.984, Δ −0.031 [−0.189,+0.078] — retained-form
+FAIL (Δ point −0.031 < −0.03 by 0.001; CI-lo leg fails; floors pass).
+
+**B1 verdict: DIAGNOSTIC_FAIL on every §59 form that matters — PT dual
+FAIL (marginal both legs), caps FAIL, q STALL (recall <0.33 AND
+AUC ≤0.72 per Neon Q1 licensing), ʕ retained-form FAIL.**
+
+Factorial reading (MEASURED, single seed): q recall by cell —
+500nat 0.074 / 500enr 0.241 / 1000nat 0.241 / 1000enr 0.185. No monotone
+dose or enrichment effect survives the fourth cell; all enriched/1000
+cells sit in one another's cluster-CI noise (half-width ≈0.11). PT
+fails in every cell except step-4-natural-500 (marginal PASS there),
+worst under enrichment at 500 steps; PT boost ×3 (B2) does not move it.
+
+**§59 branch taken:** B1 stall → B3b (2000-step natural) licensed per
+preregistration; B2 PT failure → no B3a, enrichment sweeps halted.
+B3b queued on dgx2 behind Stage-1 (see Stage-1 section); its readout
+decides the Neon Q5 close-vs-continue fork for the next window.
+
+## Stage-1 caps/EOS (pending entries)
+
+## NOT verified
+
+- Single train seed (s23) throughout; n=54 q-marked tokens.
+- B2 FA cluster CI-up not computed (point 0.109; q form fails on
+  recall/AUC/Δ regardless).
+- Corrected readout code PROVISIONAL (own review owed).
+- No listening; PER/probe numbers only.

@@ -1,0 +1,48 @@
+{
+ "B2": {
+  "q|k": {
+   "n_common": 54,
+   "delta_recall": 0.24074074074074073,
+   "delta_ci95_speakercluster": [
+    0.0847457627118644,
+    0.4074074074074074
+   ],
+   "speakers": 24,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "ʕ|ħ": {
+   "n_common": 65,
+   "delta_recall": 0.0,
+   "delta_ci95_speakercluster": [
+    -0.11320754716981132,
+    0.08571428571428572
+   ],
+   "speakers": 26,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "ħ|h": {
+   "n_common": 28,
+   "delta_recall": 0.10714285714285714,
+   "delta_ci95_speakercluster": [
+    -0.10714285714285714,
+    0.3181818181818182
+   ],
+   "speakers": 18,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "sˤ|s": {
+   "n_common": 11,
+   "delta_recall": -0.18181818181818182,
+   "delta_ci95_speakercluster": [
+    -0.45454545454545453,
+    0.0
+   ],
+   "speakers": 9,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  }
+ }
+}
