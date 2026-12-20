@@ -78,6 +78,31 @@ last_phone_end_s; classes from the same replay join as above.
   within-parent across-seed jitter) is NOT computed: only seed-11
   dumps exist per checkpoint; PV47S generation seeds have no dumps.
 
+## Addendum Q3-2 — caps variance decomposition, item vs seed (`caps_variance_decomp.py`)
+
+B3b PV panels, balanced grid 60 items × 8 seeds = 480/480 cells,
+grand rate 19/480 = 3.96% over the seed panels (PV500/PV47 valid-only
+contract as caps8):
+
+- seed rates: s11 .000, s29 .017, s47 .050, s53 .033, s59 .067,
+  s61 .100, s67 .050, s71 .000.
+- item-effect variance ≈ 0.0091 vs seed-effect ≈ 0.0004 (method of
+  moments net of Bernoulli sampling): **item identity dominates
+  seed by >20×**. 52/60 items never cap, 8 mixed, 0 always.
+- Reading: fresh-seed caps spikes (§59 Stage-1) are item×seed
+  residual cells on a few cap-prone items, not systematic seed
+  effects — consistent with the §59 retraction of the §58 A2 caps
+  PASS as sampling variance at panel level. Caps-rate comparisons
+  across arms should use pooled 8-seed rates (as §59/§60 do), not
+  single-seed panels.
+
+A1/A2 decompositions NOT recomputed: their PV47S scores were
+completed manually (§59, preserve_score.sh) and live in
+evaluator-output layouts outside the standard
+`<panel>_preserve/recognition.json` contract; §59 caps8 counts
+stand as recorded. B3b is the current candidate arm and its grid
+is complete.
+
 ## Limits
 
 Trace logits are the dump's rounded values; subsets are the labelled
