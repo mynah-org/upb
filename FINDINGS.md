@@ -563,6 +563,18 @@ measurer exists.
   valid-only unit forms for step-4/A1/A2: every PASS leg still PASSes;
   every FAIL unchanged. Step-4 gated legs stand as corrected
   (`step4_corrected.json` supersedes the disclosed form deviation).
+- **§59 factored discrimination (MEASURED, PROVISIONAL corrected readout):**
+  B1 1000-enriched stalls on q (0.185, AUC 0.636), PT dual FAIL marginal
+  both legs, caps 6/180 FAIL. B2 PT replay boost ×3 does NOT rescue PT
+  (pooled +0.0214, substitution-dominated +177/+268 excess edits, boost-
+  invariant vs A2) → enrichment line halted, no B3a. Factorial q cells
+  {500nat .074, 500enr .241, 1000nat .241, 1000enr .185}: no monotone
+  dose/enrichment effect (n=54, one seed). Stage-1 caps at 8 gen-seeds:
+  A1 26/480, A2 18/480 distinct-seed (fresh-seed spikes at 59/61) —
+  §58 A2 caps PASS was sampling variance. EOS diagnose PATHOLOGY in
+  parent/A1/A2 (PV late-stop 50.0/44.1/46.0%) — inherited, not
+  recipe-induced; caps belong to the EOS mechanism track.
+  B3b 2000-natural readout pending. reviews/20261220_neon14.
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas

@@ -1033,3 +1033,20 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
   M1 owner labelling still pending (not blocking the above).
 - **NOT verified:** corrected-readout code pending its own independent
   review; AR floor subset identity; single-seed arm comparisons.
+
+## §59 night update (2026-12-20T03:52Z)
+
+- **§59 B1/B2 read out DIAGNOSTIC_FAIL** (`reviews/20261220_neon14/`):
+  PT fails in both (boost ×3 ineffective, substitution-dominated);
+  B1 q stalls (0.185) + caps 6/180 FAIL; B2 caps 1/180 on the standard
+  panel but **8-seed caps A1 26/480 / A2 18/480** — §58 A2 PASS was
+  variance (Neon Q3 rule fired). EOS diagnose PATHOLOGY parent/A1/A2
+  (PV late 50.0/44.1/46.0%) → caps to EOS mechanism track.
+- **Running:** B3b 2000-step natural TRAIN on dgx2 (started 03:18:56Z),
+  gens/scores queued behind it. dgx queue empty (Stage-1 A2 scores +
+  diagnose done manually after the expect-glob INCONCLUSIVE defect;
+  queue files untouched, defect in REPORT §Stage-1).
+- **Next:** B3b readout+probe on terminal → Neon Q5 fork (close AR
+  Track-S line vs §60 design conditions); EOS mechanism track owns
+  caps; M1 owner labelling still pending. Budget guard re-read at
+  close-out (was 112.0/380 at §58 readout).

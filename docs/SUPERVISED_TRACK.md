@@ -2538,3 +2538,16 @@ q+PT succeed but Stage-1 confirms persistent pathology (PV late-stop
 stall (recall <0.33/AUC ≤0.72), or q rises only via FA>0.20 at flat
 AUC, or B2 cannot restore PT without breaking DE/ES/PV → close
 cumulative Track-S AR line to Track C + EOS mechanism work.
+
+**Outcome so far (2026-12-20, `reviews/20261220_neon14/REPORT.md`):**
+B2 PT boost ×3 ineffective (PT dual FAIL +0.0214 pooled, substitution-
+dominated erosion unchanged) → no B3a. B1 factorial cell stalls on q
+(0.185, AUC 0.636; factorial cells 0.074/0.241/0.241/0.185 — no monotone
+dose or enrichment effect within single-seed noise) and fails PT
+marginally both legs + caps 6/180. Stage-1 caps at 8 gen-seeds: A1
+26/480 (5.4%), A2 18/480 (3.75%) distinct-seed — Neon Q3 rule fired:
+§58 A2 caps PASS was sampling variance (fresh-seed spikes 59/61 in
+both arms). EOS diagnose: parent/A1/A2 all EOS_PATHOLOGY (PV late-stop
+50.0%/44.1%/46.0%) — inherited pathology, caps routed to the dedicated
+EOS mechanism track. B3b (2000-step natural, the q-stall branch) in
+training at this writing; its readout completes the §59 fork.

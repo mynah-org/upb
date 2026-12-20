@@ -1448,3 +1448,15 @@ instrument); (3) M1 owner labelling still pending (excluded from the
 night's autonomy). Budget 112.0/380 by local guard sums (merged reads
 historically higher; per-worker queue-time guard authoritative). Both
 queues empty at readout; GPUs idle only behind the §59 design gate.
+
+### 13.21 §59 factored discrimination (2026-12-20, migration night)
+B1 (1000-enriched) stalls on q (0.185) and fails PT marginally + caps
+6/180; B2 (PT boost ×3) does not rescue PT (substitution-dominated,
+boost-invariant) → B3a cancelled, enrichment sweeps halted. Factorial
+q cells {500nat .074, 500enr .241, 1000nat .241, 1000enr .185}: no
+monotone dose/enrichment effect at n=54, one seed. Stage-1: caps at 8
+gen-seeds A1 26/480, A2 18/480 (fresh-seed spikes) — §58 A2 PASS was
+variance; EOS diagnose PATHOLOGY parent/A1/A2 (PV late 44–50%). B3b
+2000-step natural running as the last q-dose cell. Next window:
+B3b readout decides close-vs-continue (Neon Q5 fork); EOS mechanism
+track owns caps; M1 owner labelling still pending.
