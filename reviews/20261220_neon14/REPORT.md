@@ -97,8 +97,10 @@ and stays ≥35% → **Neon Q3 decision rule fires on both legs** (caps
 rate ≥2.0% AND late-stop ≥35%): A2's §58 caps PASS was sampling
 variance on a shared, parent-carried EOS pathology. Caps route to the
 dedicated EOS mechanism track; no recipe-level caps claim licensed.
-A1 diagnose receipt pending (label step in progress at this writing;
-its caps leg already rules independently of the EOS leg).
+A1 EOS_PATHOLOGY likewise — PV11 good 44.1%, late 44.1% (judged 59);
+PT11 good 60.0%, early 28.0% (judged 25). PV late-stop across
+parent/A1/A2: 50.0% / 44.1% / 46.0% — no arm moves the continuous
+mechanism; the pathology is inherited, not recipe-induced.
 
 ## NOT verified
 
