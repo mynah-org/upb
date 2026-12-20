@@ -42,9 +42,15 @@ def keyed(rs):
 
 def main():
     out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "probe_delta_cluster.json"
+    arms = []
+    for a in sys.argv[2:]:
+        label, _, fname = a.partition("=")
+        arms.append((label, fname))
+    if not arms:
+        arms = [("A1", "a1_tokens.jsonl"), ("A2", "a2_tokens.jsonl")]
     base_rows = load("arfs0_tokens.jsonl")
     out = {}
-    for arm, fname in (("A1", "a1_tokens.jsonl"), ("A2", "a2_tokens.jsonl")):
+    for arm, fname in arms:
         rows = load(fname)
         out[arm] = {}
         for pair in PAIRS:
