@@ -588,13 +588,27 @@ measurer exists.
   FA .055), ʕ retained PASS (.969). Natural-dose consolidation across
   seeds is real; q full form still fails recall/CI-lo legs on both
   seeds. B3b EOS completion: PV late .360 (lowest), PT premature .304
-  (worst), caps8 2.26%. Dose curve pending R1B (save-every list defect,
-  fail-closed). EOS CPU: bias cure falsified; PV late inherited
+  (worst), caps8 2.26%. Dose curve MEASURED (R1B retrain): q
+  .074→.241→.296→.333 at 500/1000/1500/2000, AUC .548→.833, ΔCI-lo
+  monotone, FA flat — still rising at 2000 (decelerating), §61.4 fired.
+  EOS CPU: bias cure falsified; PV late inherited
   item-persistent; late=fast/early=slow speech. Q5 gradient probe:
   ALLOCATION (donor energy ~25× PT replay, orthogonal — swamping+drift,
   not interference). Track C falsifier-1: INCONCLUSIVE (instrument) on
   PTACQ pool. reviews/20261220_s60, reviews/20261220_eos_cpu,
   reviews/20261220_s61prep, reviews/20261220_trackc.
+
+- **§61 Track C geometry (MEASURED instrumentation facts, diagnostic):**
+  mismatched-donor whole-trajectory patching (FT3, TRIM25P pool) shifts
+  probe deltas uniformly −12…−39 in BOTH directions — off-manifold
+  collapse; specificity neither confirmed nor falsified, §57 claims stay
+  PROVISIONAL (NEGATIVE for whole-trajectory mismatched patching as a
+  specificity instrument only). Model prefills text once into KV cache
+  (source-verified; no per-step text token). Minimal pairs are 2-token
+  insertions under the model tokenizer (28/35; 0/35 equal-length), so
+  causal specificity must use anchored spans (Neon #18 protocol:
+  suffix-anchored sufficiency primary). reviews/20261220_trackc,
+  reviews/20261221_neon17, reviews/20261221_neon18.
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
