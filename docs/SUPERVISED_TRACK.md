@@ -2469,3 +2469,72 @@ Stopping rule check: caps did not fail in both arms; PT dual-bulk fails
 in both arms (ancestor leg) → cumulative AR line halts for promotion
 purposes; next design (§59) must treat PT protection and q exposure
 response jointly. Budget 112.0/380 (guard local sums, 01:34Z).
+
+## 59. Factored discrimination diagnostic (PREREGISTERED 2026-12-20; Neon #14)
+
+DIAGNOSTIC_ONLY / MECHANISM_DISCRIMINATION throughout; promotion stays
+HALTED per §58 stopping rule (ancestor PT dual-bulk fail in both arms).
+Hard cap **5.0 GPU-h** cumulative for this section (expected 3.0–4.5);
+budget at preregistration 112.0/380. Receipts:
+`reviews/20261220_neon14/` (prompt, answer, reconciliation, Stage-0
+audit). Serial stages; a stage's GPU entries queue only after the
+previous stage's readouts are recorded, except B1/B2 trains which are
+factored against existing arms and may run in parallel with Stage-1
+inference entries on the other worker.
+
+**Stage 0 (CPU, DONE 2026-12-20, 0 GPU-h):** q hit-overlap 7/13 shared
+(not one easy subset); marked-score medians shift −14.2 → −8.9 (A1) /
+−4.0 (A2) vs threshold 0 (partial separation, not threshold artifact);
+PT erosion is substitution-dominated under enrichment (A2 Δsub +190 of
++283 excess edits) with zero truncated hypotheses — drift, not
+early-stop. Expected [q] exposures ~664 (step-4) / ~1328 (A1) /
+~818 (A2): A1 sees ~1.6× A2's at identical recall. Code fixes per
+Neon #14 Q4 applied and recomputed (gates unchanged, v2 hashes in
+step5 REPORT §5).
+
+**Stage 1 (inference-only, ~0.5–1.7 GPU-h depending on dump scope):**
+continuous EOS diagnose on parent TRIM25P-S23 + A1 + A2 (PV500/PT500
+panels) and +5 fresh PV generation seeds on A1/A2 (8 gen-seeds total
+per checkpoint for caps). Decision rule (Neon Q3): A2 PV late-stop
+≥35% OR 8-seed cap rate ≥2.0% → 2/180 was sampling variance on shared
+pathology → caps route to dedicated EOS mechanism work, no recipe
+claims; A2 late-stop −15pp vs A1/step-4 (CI excl. 0) AND 8-seed cap
+rate ≤1.5% → genuine checkpoint effect → 2nd train seed before any
+recipe claim (in §60, not here).
+
+**Stage 2 (factored training from TRIM25P-S23, seed s23, matched
+replay/panel/gates; donor = enriched slice sha `0ed4037e…`):**
+- **B1 (dgx):** 1000 steps enriched, standard replay (factorial
+  completion cell {500,1000}×{natural,enriched}).
+- **B2 (dgx2):** 500 steps enriched + PT replay-share boost ×3
+  (PT 196→588 rows of 3413, share 6.5%→17.2% ≈ DE-level share; donor
+  share 0.25 unchanged) — matched control vs A2 (only replay PT weight
+  changes).
+- **B3 (conditional, gated on B1/B2 readout):** B1 clears q AND B2
+  rescues PT → B3a 1000-step enriched + PT boost (~1.0 GPU-h). B1
+  stalls on q → B3b 2000-step natural (~1.8–2.0 GPU-h). B2 fails PT →
+  no B3a; halt enrichment sweeps.
+
+**Gate declarations (prospective amendments per Neon #14 Q4; §58
+record stands unrewritten):** retention dual-bulk Q3 form with Type-7
+percentile pinned, vs parent AND frozen anchors incl. ANCHOR_PT,
+conjunctive (any PT fail = arm cannot support promotion design);
+PV valid-only seed-matched unit contract (fail-closed asserts),
+caps pooled ≤5/180 AND each ≤3/60 on the standard 3-gen-seed panel;
+AR criterion computed in code (≤ floor+0.05 both estimators AND
+paired CI<0 vs ARFS0); q pass = recall ≥0.40 OR Δrecall ≥+0.30
+(speaker-cluster CI-lo ≥+0.20), AND FA point ≤0.15 AND cluster
+CI-up ≤0.25, AND AUC ≥0.75; ʕ retained = Δrecall vs parent ≥−0.03
+AND cluster CI-lo ≥−0.08, floor recall ≥0.85, AUC ≥0.90, FA point
+≤0.15/CI-up ≤0.25; loops (Q3 companion) = 0 required. Mandatory
+PT Ins/Del/Sub + EOS-bounds breakdown alongside (q recall, AUC, FA).
+
+**Branching (Neon Q5, adopted):** license a §60 promotion-candidate
+DESIGN only if some arm clears the q form AND PT dual-bulk PASSes
+with PT boost AND Stage-1 caps/EOS controlled (8-seed rate ≤2.0%,
+not degraded vs parent) — §60 must still add ≥2 train seeds.
+q+PT succeed but Stage-1 confirms persistent pathology (PV late-stop
+≥35%) → dedicated EOS mechanism track, AR recipe frozen. B1+B3b both
+stall (recall <0.33/AUC ≤0.72), or q rises only via FA>0.20 at flat
+AUC, or B2 cannot restore PT without breaking DE/ES/PV → close
+cumulative Track-S AR line to Track C + EOS mechanism work.
