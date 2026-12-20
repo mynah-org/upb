@@ -73,3 +73,32 @@ identity shape, falsifier tagging in records. Independent review
 NOT verified: token→AR-step map availability in existing
 captures (implementation must confirm; if absent, captures must
 be regenerated with alignment metadata — costed then).
+
+## Addendum 2026-12-21 (Neon #17 + ALIGNMENT_VERIFICATION.md)
+
+Alignment verified ABSENT in existing captures (segments = int
+count; activations are per-position forward-pass rows, not AR
+steps). Neon #17 verdict ADOPT-WITH-CHANGES:
+
+- **Route A adopted as Stage 1:** prefix token-position span
+  (exact minimal-pair positions; same-pair donor/host matched in
+  length and index outside the span). Mandatory pre-check:
+  strict 1-to-1 token alignment per pair (equal length, index
+  invariance outside span vs `tokens_hash`); failures
+  excluded/strata-labelled.
+- **Route B rejected as primary site** (aligner circularity +
+  variable-length windows); forced alignment only as passive
+  acoustic diagnostic.
+- **Route C conditional Stage 2** (regenerated captures) only on a
+  prefix-to-AR mediation gap. Owed before implementation: verify
+  against model source whether decoding prefills prompt+text once
+  (no discrete per-step consumed token).
+- **Six falsifiers (mandatory per run):** same-identity sham;
+  off-target position control (adjacent + distant); wrong-identity
+  donor at same site; bidirectional symmetry; layer-0 anchor +
+  depth profile; on-manifold audio integrity monitor (ASR/EOS/
+  duration on patched audio).
+- **Route-A rejection criteria:** effect only at L<=2 (input
+  substitution, not learned mediation); sham collapse
+  (entanglement → subspace methods needed); large tokenization
+  non-alignment fraction.

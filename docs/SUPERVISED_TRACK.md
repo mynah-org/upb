@@ -2740,3 +2740,25 @@ D3b@3000 (fixed retry entries; mkdir defect per D3B-02) precede any
 **Budget.** Generation + scoring only; cap 3.0 GPU-h for this
 section (expected ~1.5–2.5). Budget at preregistration:
 188.5/380 (guard read 2026-12-20T23:41Z, incl. 0.5 peer margin).
+
+**§62 addendum (Neon #17, 2026-12-21; `reviews/20261221_neon17/`).**
+CPU sizing done before freeze: parent p0 = 0.056, paired SD(d) =
+0.505, speaker ICC rho = 0.082, DEFF = 1.11 at n=54 (optimistic —
+few clusters). Pool ceiling MEASURED: the heldout written pool has
+95 q-rows / 28 speakers — n≥150 and G≥40 are unreachable from it.
+Panel source therefore expands to the full CV17 Arabic test split
+under the same written-IPA route as the heldout pool, receipted,
+speaker-disjoint from donor train, targeting n≥150, G≥40,
+per-speaker cap ≤6, seeded-hash-shuffle builder ordering
+(documented). Estimands: full panel AND disjoint fresh extension
+side by side (extension = unpeeked confirmatory estimand; promotion
+may not rest on the original 54 alone). Holm-Bonferroni 97.5% CIs
+across the two primary comparisons (no fixed-sequence gatekeeper);
+tie-break prefers simpler D3a unless D3b beats it on its criterion
+without regressions; second-seed confirmation required if the
+winner clears only via the delta leg below recall 0.40. FA=0 uses a
+non-degenerate speaker-level exact bound (n_eff), not the degenerate
+bootstrap CI-up = 0. MDE predeclared ≈12–14pp: arm-vs-arm CIs
+spanning zero are INCONCLUSIVE, never equivalence. Sizing target
+n_eff ≥110. Fallback if pool expansion slips: heldout-only panel
+(≤95 items, G=28) labelled UNDER-POWERED in advance.

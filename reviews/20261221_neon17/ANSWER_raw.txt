@@ -1,0 +1,118 @@
+Confirmed: complete bundle received (`END OF INPUT` marker present); 0 attached/inlined source files, 4 content sections (`CONTEXT`, `TRACK C FACTS`, `Q1`, `Q2`).
+
+---
+
+## 1. Classification: Measured Facts vs. Hypotheses & Missing Evidence
+
+### Measured facts (reported in bundle; not independently re-read from files since 0 source files were inlined)
+- **Parent & gates:** Step-4 Arabic incremental acquisition from `TRIM25P`. Pre-registered `q` gate: (`recall >= 0.40` OR [`delta-recall >= +0.30` AND speaker-cluster `CI-lo >= +0.20`]) AND (`FA <= 0.15` / `CI-up <= 0.25`) AND `AUC >= 0.75`.
+- **Current `q` panel (`n = 54`, `24` speakers):**
+  - `B3b` (2000 natural steps, `seed23`): `recall = 0.370`, `AUC = 0.873`, `FA = 0.000`; fails recall-point (`< 0.40`) and `CI-lo` legs.
+  - `R1` (`seed11` replicate): `recall = 0.352`, `AUC = 0.852`.
+  - `seed11` dose curve: `recall = 0.074 / 0.241 / 0.296 / 0.333` at `500 / 1000 / 1500 / 2000` steps; `AUC = 0.548 -> 0.833`.
+- **In-flight runs:** `D3a` (3000 steps natural `seed23`) and `D3b` (same + speaker-maximized PT replay slice, matched seconds).
+- **Track C captures & FT3:** Captures store per-layer activations over one forward pass (`prompt+text`), shape `(42, 1024)` for a record with `68` generated codec frames; `"segments"` is an integer count (`54`), not boundaries; no per-step token IDs or token-to-frame map exists. Whole-trajectory mismatched-donor patching (`FT3`) collapsed uniformly negative (`-12 .. -39`) in both directions (off-manifold); specificity is neither confirmed nor falsified; Section 57 claims remain provisional.
+
+### Unverified assumptions / missing facts in this bundle (must verify before freezing plans)
+1. **Parent baseline recall (`p_0` of `TRIM25P`)** and **observed speaker ICC (`rho`) / design effect (`DEFF`)** on the 54 items are not given; power estimates below therefore span plausible values.
+2. **Discrepancy note:** `R1` (`seed11`) reports `0.352 / 0.852` while the `seed11` dose curve at `2000` reports `0.333 / 0.833` — verify whether these differ by recipe, checkpoint, or evaluation seed.
+3. **Architecture of AR decoding vs. prefix:** The `(42, 1024)` vs `68`-frame shape implies a prefilled `prompt+text` prefix attended to during AR codec decoding, not discrete token-per-AR-step consumption; verify in model source before considering Route C.
+4. **Eval-pool speaker ceiling and panel-builder ordering rule:** Unknown whether the eval pool actually contains `> 24` speakers or whether "next eligible items" is hash-shuffled vs. ordered (non-exchangeable).
+
+### Hypotheses (not yet established)
+- `H1`: Extending `seed23` from 2000 to 3000 steps (`D3a`) continues raising `q` recall enough to clear the gate without regressing other gates.
+- `H2`: Speaker-maximized PT replay (`D3b`) improves or preserves `q` acquisition relative to `D3a` at matched seconds.
+- `H3`: The causal representation distinguishing `/q/` vs. `/k/` is localized on-manifold at the differing text-token position(s) in the conditioning prefix, and `FT3`'s `-12..-39` collapse was purely a whole-trajectory off-manifold artifact rather than absence of localized specificity.
+- `H4`: Expanding the `q` panel to `n >= 150` from the same eval pool preserves item difficulty and yields enough effective speakers to resolve `CI-lo >= +0.20`.
+
+---
+
+## 2. Q1 — Track C v2 Intervention Site
+
+### Recommended route and order (highest causal specificity per GPU-hour)
+**Route A first (prefix token-position span), REJECT Route B as a primary causal intervention site, and hold Route C as a conditional Stage 2 only if Route A triggers an explicit escalation criterion.**
+
+- **Why Route A wins per GPU-hour:**
+  - It matches the verified capture geometry (`prompt+text` forward pass, exact minimal-pair positions) without re-engineering capture code or paying for aligner noise.
+  - Because minimal pairs share identical prefix context outside the differing segment, donor and host activations at site `S` are **length-matched and position-matched by construction** — avoiding the catastrophic global mismatch that broke `FT3`.
+  - **Mandatory pre-check on existing captures:** Verify that every minimal pair in the panel has **strictly equal token length** and **exact index invariance outside `S`** (`tokens_donor[j] == tokens_host[j]` for all `j not in S`, verified against `tokens_hash`). Exclude or separately stratify any pair where subword/IPA tokenization merges across the segment boundary or changes sequence length.
+  - **Architectural precision (causal Transformer mechanics):** Patching `h[L, S]` during prefix prefill leaves layers `0..L-1` KV cache at `S` as the host and propagates the donor representation into layers `L..L_max` at positions `>= S` (and into AR decoding via KV cache of layers `>= L`). Sweeping single layers or short windows across `L = 0 .. L_max` isolates *where* the phonetic representation is computed and read out.
+- **Why Route B should be rejected as a primary intervention site (keep only as a readout diagnostic):**
+  - Existing captures (`(42, 1024)`) do not contain the `68` AR codec frames anyway, so B still requires new captures/hooks.
+  - Worse, forced alignment of generated TTS audio introduces two severe confounds: (1) **alignment error / circularity** on failed host utterances (where `/q/` was mispronounced or merged, shifting estimated boundaries relative to donor successes, especially for short plosive bursts/transitions), and (2) **variable frame-length mismatch** between donor and host segment windows (forcing truncation/padding/warping that recreates `FT3`-like off-manifold artifacts). Halo sweeps measure sensitivity to boundary error; they do not remove length-mismatch or aligner-circularity confounds.
+  - Forced alignment is only safe as a *passive acoustic diagnostic* (checking whether patching changed acoustics inside the target segment without corrupting neighboring segments).
+- **Why Route C should be conditional Stage 2 (not Stage 1):**
+  - Requires code changes, independent review, and GPU re-runs *before* knowing whether prefix-span patching already resolves specificity.
+  - Furthermore, if the model prefills `prompt+text` once and attends to the KV cache during AR decoding, there may **not exist** a discrete "per-step consumed text token" at all — only soft cross/self-attention over prefix positions. Verify the architecture first; escalate to C (capturing AR-step states + attention-to-`S` readout) *only* if Route A passes on-manifold sanity checks yet reveals a prefix-to-AR mediation gap.
+
+### Mandatory falsifiers for Route A
+Every run must include all six controls, with paired common-sample reporting and target recall + twin FA:
+1. **Same-identity sham patch (`q_other -> q_host` and `k_other -> k_host` at `S`):** Quantifies the pure off-manifold / context- or speaker-mismatch cost of transplanting activations at `S`. Without this baseline, a drop in `/q/` score cannot distinguish causal erasure from off-manifold damage.
+2. **Off-target position control (spatial specificity):** Patch donor-to-host activations at an *identical non-differing* token position `S_ctrl != S` (both adjacent and distant). Must yield `~0` contrast shift and no collapse.
+3. **Wrong-identity donor at the same site `S` (content specificity — span-level replacement for `FT3`):** Patch an unrelated phoneme (e.g., `/t/`, `/s/`, or wrong-direction pair) into the exact same position `S`. Must NOT increase `/q/` score and must NOT cause global negative collapse (`-12..-39`).
+4. **Bidirectional symmetry (`k -> q` sufficiency and `q -> k` necessity):** Both directions must shift the target contrast oppositely without inflating twin FA on unrelated contrasts.
+5. **Layer-0 anchor + depth profile:** `L = 0` (input embedding) must reproduce the text swap (proving index/hook integrity); genuine internal mediation requires a non-trivial effect at intermediate/deep shared layers `L > 0`, not immediate collapse after `L = 0`.
+6. **On-manifold audio integrity monitor:** Measure unchanged-context intelligibility/ASR, EOS/duration validity, and speech bounds on patched audio. An intervention that "erases `/q/`" by degrading the utterance into noise/truncation is an invalid necessity claim.
+
+### Conditions under which Route A must be REJECTED as answering a different (less relevant) question than necessity
+Reject Route A as a valid test of **learned phonetic necessity** if any of the following hold:
+1. **Trivial input-substitution dominance:** The causal effect exists only at `L = 0` (or `L <= 1–2`) and vanishes in mid/deep shared layers — meaning Route A is merely editing the conditioning prompt before backbone computation, not intervening on a learned internal representation.
+2. **Prefix-bottleneck / AR-realization dissociation:** In a prefill-then-AR model, Route A tests *prefix-encoding mediation*, not *generation-time decoding necessity*. If (a) mid/late prefix patching at `S` fails to erase `/q/` because downstream prefix positions (`> S`) or AR decoding states carry the decisive representation (false negative on necessity), OR (b) prefix patching succeeds only because it alters a shared upstream conditioning bottleneck without distinguishing whether AR decoding uses a compositional representation vs. memorized per-context acoustic trajectories, then Route A cannot answer the generation-time necessity question alone (escalate to Stage 2 / AR-step or subspace intervention).
+3. **Sham-patch collapse (entanglement failure):** If the same-identity sham patch (`q -> q` across contexts/speakers) still produces severe off-manifold degradation, raw activation replacement at `S` is too entangled with speaker/context to isolate phonetic identity (requires subspace/DAS or contrastive-direction steering rather than raw span replacement).
+4. **Tokenization non-alignment:** If a substantial fraction of minimal pairs fail 1-to-1 token alignment at `S`, Route A loses its exact-span guarantee.
+
+---
+
+## 3. Q2 — Section 62 Enlarged `q` Panel
+
+### (i) Superset / nesting of the original 54 items
+- **Statistical diagnosis:** Re-generating parent and arms on the full `n >= 150` manifest does **not** break the algebra of the paired cluster bootstrap on a fixed design, **but it DOES introduce adaptive-stopping (peeking) bias** if treated as an unadjusted confirmatory test: the decision to enlarge the panel followed directly from observing `B3b@2000` narrowly miss on those exact 54 items. Even though `D3a`/`D3b` are new 3000-step checkpoints, they share `seed23`, training trajectory, and parent `TRIM25P` on those 54 items, so item-level residuals are strongly correlated with the peeked subset.
+- **Required changes:**
+  1. **Pre-declare BOTH estimands:** Report the **full panel (`n >= 150`)** AND the **disjoint fresh extension (`n_new = n - 54`)** explicitly side by side. Require that a promotion claim is **not driven solely by the original 54 items** (e.g., preregister a consistency/confirmatory check on the disjoint extension, and treat the disjoint extension as the **only** unpeeked confirmatory estimand if `B3b@2000` itself is re-evaluated).
+  2. **Audit panel-builder ordering BEFORE freezing:** "Next eligible items" is only exchangeable with the first 54 if the builder draws from a deterministic hash-shuffled order. If the builder sorts by duration, SNR, speaker ID, or corpus index, the extension may come from a systematically different difficulty/speaker stratum — verify and document the ordering rule before manifest freeze.
+  3. **Verify parity on re-generated 54 items:** When redoing `TRIM25P` / `B3b` on the superset, verify deterministic parity (or quantify any seed/drift shift) against Section 60 on the 54-item slice so code/environment drift isn't conflated with panel expansion.
+
+### (ii) Speaker clustering, cluster size, and speaker-count floor
+- **Critical distinction:** For a speaker-cluster bootstrap, **validity depends on the number of clusters `G` and cluster-size balance (`G_eff = (sum_g m_g)^2 / sum_g m_g^2`), NOT on forcing a large minimum cluster size `m_min`.** Singletons (`m_g = 1`) are statistically valid; requiring a high `m_min` would drop speakers and *shrink* `G`, making the bootstrap *worse*.
+- **The hidden trap:** Under intra-speaker correlation `rho`, variance is `Var(p_hat) ≈ [p(1-p)/n] * [1 + (m_bar*(1 + CV^2) - 1)*rho]`. As items per speaker `m` grow while `G` stays fixed at `24`, variance hits a hard floor `p(1-p) * rho / G`. Stacking `150` items onto the same `24` speakers (`m = 6.25`) produces severe design-effect inflation (`DEFF ≈ 2.05` at `rho = 0.20`, `2.58` at `rho = 0.30`).
+- **Required preregistered constraints:**
+  - **Yes — preregister a speaker-count floor AND a per-speaker cap:** Target **`G >= 40` speakers** (absolute hard floor `G >= 30` only if the eval pool cannot supply 40), with a **per-speaker cap** (e.g., `m_max <= 5–6` items/speaker, or effective cluster count `G_eff >= 30`, no single speaker `> 6–8%` of items). Inspect the eval pool's actual eligible speaker count *before* freezing.
+  - **Specify the exact cluster-bootstrap estimator:** Paired cluster resampling (same resampled speaker draws for parent and arms simultaneously) using the ratio-of-sums estimator (`sum_g sum_{i in g} d_{gi} / sum_g m_g`) so item weights match the target estimand.
+  - **Guard against degenerate `FA = 0` bootstrap CIs:** At `FA = 0/n`, resampling gives `CI-up = 0.000` identically. Preregister a non-degenerate upper bound when `FA = 0` (e.g., cluster-adjusted Wilson/Clopper-Pearson using `n_eff` or conservative speaker-level exact bound) so `CI-up <= 0.25` isn't trivially rubber-stamped by bootstrap degeneracy.
+
+### (iii) Multiplicity across the two primary comparisons (and gate selection)
+- **Two distinct multiplicity hazards exist:**
+  1. **Correlated pairwise comparisons:** Comparison (1) `D3a@3000 - B3b@2000` and Comparison (2) `D3b@3000 - D3a@3000` **share `D3a@3000`**, creating negative sampling correlation (`Cov = -Var(D3a) < 0`): a noisy low draw of `D3a` simultaneously makes Dose look worse and Replay look better.
+     - **Fix:** Apply **Holm-Bonferroni** across the 2 primary comparisons (`alpha_1 = 0.025`, `alpha_2 = 0.05`, or report `97.5%` simultaneous CIs — only ~14% wider than `95%`, `z = 2.24` vs `1.96`). Do *not* use a strict fixed-sequence gatekeeper that blocks testing `D3b vs D3a` if `D3a vs B3b` fails, because PT replay could hypothetically unlock 3000-step gains even if plain `D3a` stalls.
+  2. **Gate selection / winner's curse:** Testing two 3000-step arms (`D3a`, `D3b`) on `seed23` only against an unchanged 95% gate inflates false-promotion risk near the `0.35–0.40` boundary.
+     - **Fix:** Pre-declare the **arm-selection / tie-break rule** (e.g., prefer simpler `D3a` unless `D3b` passes all gates AND beats `D3a` on its predeclared criterion without regressing other languages), and require a **second-seed confirmation** before final promotion if the winning arm only clears the gate marginally (recall `< 0.40`, relying on the delta leg).
+
+### (iv) Is `n >= 150` sufficient for `CI-lo >= +0.20` near recall `0.35–0.40`?
+Let's check the exact precision math (note: because `TRIM25P` recall `p_0` and empirical `rho` are absent from the bundle, these are conditional calculations that must be verified on the existing `n = 54` artifacts on CPU before freezing):
+
+1. **Key threshold algebra for the gate leg (`delta >= +0.30` AND `CI-lo >= +0.20`):**
+   - The gap between the point threshold (`+0.30`) and the lower CI threshold (`+0.20`) is exactly **`0.10`**.
+   - Therefore, `CI-lo >= +0.20` stops being the bottleneck (becomes non-binding whenever `delta_hat >= +0.30`) if and only if `1.96 * SE <= 0.10`, i.e., **`SE <= 0.051`**.
+   - With paired item difference `d_i = y_arm - y_parent` near `delta ≈ 0.30–0.35` (assuming low regression rate, `SD(d_i) ≈ 0.47–0.50`, say `0.48`):
+     - `SE = 0.48 * sqrt(DEFF / n) <= 0.051` requires **`n_eff = n / DEFF >= 89`** (target **`n_eff >= 100–120`** for margin against bootstrap skewness).
+2. **Evaluating `n = 150` across realistic clustering regimes:**
+   - **If `DEFF = 1.0` (`rho = 0`):** `n_eff = 150`, `SE = 0.039`, half-width `= 0.077` → **`n = 150` is decisive** (`delta_hat = +0.30` yields `CI-lo ≈ +0.223`).
+   - **If `DEFF = 1.5` (e.g., `G = 45`, `m ≈ 3.3`, `rho ≈ 0.20`):** `n_eff = 100`, `SE = 0.048`, half-width `= 0.094` → **`n = 150` is marginally decisive** (`delta_hat = +0.30` yields `CI-lo ≈ +0.206`, thin margin).
+   - **If `DEFF = 2.0–2.5` (e.g., `G` stays at `24`, `m = 6.25`, `rho = 0.20–0.30`, or skewed speaker clusters):** `n_eff = 60–75`, `SE = 0.055–0.062`, half-width `= 0.109–0.122` → **`n = 150` is NOT decisive** (even `delta_hat = +0.31` can still fail `CI-lo >= +0.20`).
+   - **Important boundary caveat:** If `p_0 ≈ 0.05` and true arm recall is `0.35`, then true `delta = +0.30` sits *directly on the point threshold* — no sample size can make a gate "decisive" when the true effect equals the threshold (`50%` pass rate regardless of `n`). Increasing `n` resolves *uncertainty*, not a sub-threshold true effect.
+3. **Power warning for the two pairwise comparisons (`D3a vs B3b`, `D3b vs D3a`):**
+   - Look at the `seed11` dose curve increments: `+0.167` (500→1000), `+0.055` (1000→1500), `+0.037` (1500→2000). A realistic 2000→3000 gain or replay delta is `+0.04` to `+0.08`.
+   - With paired discordance `p_disc ≈ 0.20` and `DEFF = 1.5` at `n = 150`, `SE_pair ≈ sqrt(0.20 * 1.5 / 150) = 0.045`, giving an 80%-power MDE of **`~12.5 pp` (unadjusted) / `~14 pp` (Holm `alpha = 0.025`)**.
+   - Thus **`n = 150` is severely underpowered for 5–8 pp arm-vs-arm differences**; pre-declare the MDE so a CI spanning zero is classified as **INCONCLUSIVE**, never as equivalence or "no effect."
+4. **Actionable sizing rule (zero GPU cost before freezing):**
+   - Compute empirical `p_0`, `SD(d_i)`, speaker ICC `rho`, and `DEFF` on the existing Section 60 `n = 54` artifacts on CPU **first**.
+   - Choose `n` and speaker cap to guarantee **`n_eff >= 110` on the full panel** (typically **`n = 180–200` with `G >= 40` speakers**, which also yields a clean **`n_new >= 126–146` disjoint fresh extension**!). If the eval pool is speaker-capped near `24` and empirical `rho >= 0.20`, raising `n` alone will not fix the `rho / G` floor — expanding speaker count takes priority over raw item count.
+
+---
+
+## 4. Per-Question Verdicts
+
+| Question | Verdict | Single Most Important Reason |
+|---|---|---|
+| **Q1 (Track C v2 site)** | **ADOPT-WITH-CHANGES** *(Adopt Route A as Stage 1; reject Route B as primary causal site; defer Route C to conditional Stage 2)* | Route A is the only intervention matching the verified prefix capture geometry (`prompt+text`) without aligner-boundary and variable-frame-length confounds (B) or premature capture re-engineering (C), **provided** strict 1-to-1 token-alignment guards, the 6 required falsifiers (especially same-identity sham + wrong-identity at `S` + on-manifold audio checks), and explicit Stage-2 rejection/escalation criteria are enforced. |
+| **Q2 (Section 62 `q` panel)** | **ADOPT-WITH-CHANGES** *(Do not freeze at bare `n = 150` before CPU-checking empirical `rho`/`DEFF`, pool speaker ceiling, and builder ordering)* | Pooling the peeked `n = 54` items without a predeclared disjoint-extension check introduces adaptive-stopping bias, and `n = 150` only makes `CI-lo >= +0.20` decisive if effective speaker count scales up (`G >= 40`, per-speaker cap, `n_eff >= 100–120`) rather than stacking more items onto the same 24 speakers; add Holm-Bonferroni (`97.5%` CIs) across the two `D3a`-coupled primary comparisons, a non-degenerate `FA = 0` bound, and explicit MDE reporting. |
