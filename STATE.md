@@ -7,6 +7,33 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## AGENT MIGRATION + §60 RUNNING — 2026-12-20 (Muse Code native takes over from OpenCode; same objectives, gates, budget)
+
+- **Budget reconciled: 184.43/380 GPU-h entry-wall** (dgx R10 36.750 + SA 65.130; dgx2 R10 31.410 + SA 51.138).
+  The 116.3 night figure was SA-only and omitted the R10 lanes (68.16 h). Receipt:
+  `reviews/20261220_budget/RECONCILIATION.md`. Peer snapshots refreshed (were 16–18 h stale).
+- **§58/§59 closed diagnostic-only; promotion halted.** B3b 2000-natural is the best Arabic arm
+  (PT dual PASS improved, AR PER 0.2588, q 0.370 near-miss failing recall-point/CI-lo, ʕ retained)
+  but §60 is not licensed until the replicate + EOS/caps land. Enrichment and PT-boost lines closed.
+- **RUNNING since 2026-12-20T21:00Z (watchers active, do not poll):** R1 replicate on dgx (train s11
+  save-every-500, full panels, AR curve gens/scores at 500/1000/1500/2000, 19 entries);
+  B3b EOS completion on dgx2 (dumps PV11/PT11, PV47S53–71 gens/scores with fixed globs, 12 entries).
+- **Neon #15 adopted** (`reviews/20261220_neon15/RECONCILIATION.md`): unblock mismatched-donor
+  falsifier first (tool change in progress locally, NOT deployed/reviewed yet), then shared-prefix +
+  span-only Track C; EOS target-end-truth (both acquisition and PV replay targets) is the primary
+  source-prevention test after CPU analyses; Q5 gradient probe before any replay change.
+- **EOS CPU done (0 GPU-h, `reviews/20261220_eos_cpu/EOS_CPU.md`):** no bias shift in [−4,+4] cures PV
+  late (≥23% everywhere; post-speech logits ≪ threshold−4) — bias-only cure falsified on these dumps.
+  PV late items persist 74–79% parent→child (inherited); PT early-stop is training-modulated.
+- **Q5 audit done (`reviews/20261220_neon15/Q5_AUDIT.md`):** PT erosion diffuse (top-5 share
+  0.26–0.45), led by ɐ/ʊ/ɨ vowel drift; boosted arms double it; PT replay = 196 rows / 28 speakers /
+  2,853 s (≈4 draws per unique row at B3 recipe).
+- **Ledger 430 findings** (+S58-01 wrong-step entries, S58-02 asymmetric staging, S59-01 seed-glob;
+  all PATCHED). Blockers: none for running chains. M1 owner labelling stays excluded (fixture ready).
+- **Next on harvest:** R1 corrected readout + q/ʕ curve probes; B3b EOS diagnose + caps8; judge the
+  §60 decision tree (§61 design needs all five Neon gates). Track C falsifier cells only after
+  independent review + symmetric deploy of the pairing-map change.
+
 ## COORDINATOR TAKEOVER — 2026-12-15 (owner GO; P0–P3 in `reviews/20261215_research/` receipts)
 
 - **Roles/process:** coordinator now executes directly; Neon High only for major scientific decisions; Luna is a

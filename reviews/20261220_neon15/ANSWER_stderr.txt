@@ -1,0 +1,25 @@
+ERROR: logging before google.Init: E1220 21:55:48.756833       1 main.go:903] Failed to redirect output for CLI: creating log file: opening log file: open /Users/gabrielemastrapasqua/.gemini/antigravity-cli/log/cli-20261220_215548.log: operation not permitted
+I1220 21:55:48.761569       1 resolver.go:87] Model ID gemini-4-neon-high not in local config, defaulting to CCPA
+I1220 21:55:48.761618       1 resolver.go:115] Model resolved via default
+I1220 21:55:48.763131      82 server.go:3993] Starting language server process with pid 17714
+E1220 21:55:48.766369      82 server.go:3697] Failed to initialize crash reporter: failed to setup crash output: open /Users/gabrielemastrapasqua/.gemini/antigravity-cli/crashes/crash_17714_7eb5dde3-8444-4522-bd48-3047d7716572.log: operation not permitted
+I1220 21:55:48.766390      82 workflow_python.go:21] run_workflow Python: interpreter "", embedded true
+I1220 21:55:48.766828      82 server.go:1717] Setting GOMAXPROCS to 4
+I1220 21:55:48.767724      82 server.go:4069] Language server version: 1.6.1
+I1220 21:55:48.767736      82 server.go:1814] Language server will attempt to listen on host localhost
+E1220 21:55:48.771082      82 main.go:1133] CLI failed to start - listen tcp 127.0.0.1:0: bind: operation not permitted
+(1) attached stack trace
+  -- stack trace:
+  | google3/third_party/jetski/language_server/language_server.setUpServerPortListeners
+  | 	third_party/jetski/language_server/server.go:1838
+  | google3/third_party/jetski/language_server/language_server.CreateLanguageServerAndServe
+  | 	third_party/jetski/language_server/server.go:4090
+  | main.main.func4
+  | 	third_party/jetski/cmd/cli/main.go:1131
+  | runtime.goexit
+  | 	third_party/go/gc/src/runtime/asm_arm64.s:1034
+Wraps: (2) listen tcp 127.0.0.1:0
+Wraps: (3) bind
+Wraps: (4) operation not permitted
+Error types: (1) *withstack.withStack (2) *net.OpError (3) *os.SyscallError (4) syscall.Errno
+Failed to start: listen tcp 127.0.0.1:0: bind: operation not permitted

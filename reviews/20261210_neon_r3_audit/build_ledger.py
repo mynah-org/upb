@@ -1713,6 +1713,26 @@ add("SEQ46-03", "Retrospective SEQ46 sweep (reviews/20261218_retro46/REPORT.md, 
     "8e4f3475", [], [], [])
 
 
+add("S58-01", "Coordinator entry audit 2026-12-20 (reviews/20261220_neon14/REPORT.md section 59 stage-1 notes; reviews/20261219_step5read/)",
+    "entry design", "MEDIUM", "entries",
+    "Section-58 A1 generation entries pointed at checkpoint_000500.pt, a step the 1000-step training run never saved (save-every 1000): gens failed on a nonexistent checkpoint; recovered with R2 entries at checkpoint_001000.pt in distinct -R2-EMA dirs.",
+    "PATCHED", [NC1],
+    "Retrospective impact: none on verdicts (A1/A2 diagnostics completed from R2 artifacts; §58 DIAGNOSTIC_FAIL stands on the corrected readout). Section-60 builders assert checkpoint-step consistency fail-closed (build_r1.py asserts ck in command per curve step). Generic preflight hardening (checkpoint existence vs save-every) still owed, hence PATCHED not VERIFIED.",
+    "reviews/20261220_s60/build_r1.py (see verification)", [], [], [])
+add("S58-02", "Coordinator deployment audit 2026-12-20 (reviews/20261219_step5read/)",
+    "symmetric deployment", "MEDIUM", "provenance",
+    "Asymmetric worker staging: ar500_eval_manifest.jsonl present on dgx2 but missing on dgx, so the A2 AR generation failed on dgx. Repaired by hash-verified copy (aa618dc7...) via Mac relay.",
+    "PATCHED", [NC1],
+    "Retrospective impact: none on verdicts (generation recovered identically). Symmetric-deployment rule requires SHA-256 + environment fingerprint parity proof per worker; a standing manifest-presence parity check is still owed, hence PATCHED not VERIFIED.",
+    "coordinator relay copy 2026-12-20", [], [], [])
+add("S59-01", "Coordinator entry audit 2026-12-20 (reviews/20261220_neon14/REPORT.md; reviews/20261220_s60/)",
+    "entry design", "MEDIUM", "entries",
+    "Section-59 PV47S cloned score entries kept the parent expect glob *__s47.wav while cloning seeds 53-71: generations completed (188 wavs each) but scores stayed BLOCKED (glob never matched).",
+    "PATCHED", [NC1],
+    "Retrospective impact: caps 8-seed counts initially unavailable for dgx-cloned arms; scores completed manually via validated preserve_score.sh (R0P7 precedent), queue files untouched, and the retried Stage-1 reading (caps retracted as sampling variance) rests on those artifacts. Section-60 builders assert glob/seed consistency; regression tests/test_s60_seed_glob.py (2 passed locally). First GPU evidence is the running section-60 B3EOS chain, hence PATCHED not VERIFIED.",
+    "719eae7e, a22382b9", ["tests/test_s60_seed_glob.py::test_b3eos_seed_globs_renamed", "tests/test_s60_seed_glob.py::test_r1_curve_checkpoints_and_seed"], [], [])
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
