@@ -15,9 +15,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **§58/§59 closed diagnostic-only; promotion halted.** B3b 2000-natural is the best Arabic arm
   (PT dual PASS improved, AR PER 0.2588, q 0.370 near-miss failing recall-point/CI-lo, ʕ retained)
   but §60 is not licensed until the replicate + EOS/caps land. Enrichment and PT-boost lines closed.
-- **RUNNING since 2026-12-20T21:00Z (watchers active, do not poll):** R1 replicate on dgx (train s11
-  save-every-500, full panels, AR curve gens/scores at 500/1000/1500/2000, 19 entries);
-  B3b EOS completion on dgx2 (dumps PV11/PT11, PV47S53–71 gens/scores with fixed globs, 12 entries).
+- **§60 endpoint JUDGED (2026-12-20 night):** R1 seed-11 replicate MET the tree criterion
+  (PT dual PASS, q .352/AUC .852, ʕ retained) — two seeds agree, dose line real, promotion still
+  halted (q form incomplete). Curve: run1 saved only {500,2000} (`--save-every` is a step LIST);
+  C500 probe q .074. **RUNNING (watchers active):** R1B lean retrain on dgx (correct list,
+  curve 500–2000 + PT/AR@2000), then scaled TRIM25P falsifier 26 cells (tool deployed symmetric
+  sha `7b04fc19…`). B3b EOS done: PV late .360 / PT premature .304 / caps8 2.26% (§61.3 not fired).
+  Grad probe done: ALLOCATION. Falsifier-1 (PTACQ): INCONCLUSIVE instrument.
 - **Neon #15 adopted** (`reviews/20261220_neon15/RECONCILIATION.md`): unblock mismatched-donor
   falsifier first (tool change in progress locally, NOT deployed/reviewed yet), then shared-prefix +
   span-only Track C; EOS target-end-truth (both acquisition and PV replay targets) is the primary
@@ -30,9 +34,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   2,853 s (≈4 draws per unique row at B3 recipe).
 - **Ledger 430 findings** (+S58-01 wrong-step entries, S58-02 asymmetric staging, S59-01 seed-glob;
   all PATCHED). Blockers: none for running chains. M1 owner labelling stays excluded (fixture ready).
-- **Next on harvest:** R1 corrected readout + q/ʕ curve probes; B3b EOS diagnose + caps8; judge the
-  §60 decision tree (§61 design needs all five Neon gates). Track C falsifier cells only after
-  independent review + symmetric deploy of the pairing-map change.
+- **Next:** R1B curve slope → §61.4 dose-extension decision (3000 steps + context-expanded PT
+  replay companion per grad-probe ALLOCATION branch); TRIM25P falsifier readout vs matched sweep;
+  R1/R1B EOS dumps on dgx after FT batch (PT-premature dose-vs-seed question). §61 preregistered
+  in SUPERVISED_TRACK §61. Ledger owed: save-every-list builder defect + result.json naming defect.
 
 ## COORDINATOR TAKEOVER — 2026-12-15 (owner GO; P0–P3 in `reviews/20261215_research/` receipts)
 

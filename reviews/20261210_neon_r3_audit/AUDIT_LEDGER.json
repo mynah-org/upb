@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "0f87e1dc",
-  "repo_tree_digest": "f13fd855f952a282afc8e3242c6b4678e9bba1533eb67408810666b178ed1575"
+  "repo_tree_digest": "57a504973d52d6fc82d06c102fa566f90368f857f30f24d9d9ba7f81fd717235"
  },
  "revisions": {
   "r4": {
@@ -11368,6 +11368,50 @@
     "tests/test_s60_seed_glob.py::test_b3eos_seed_globs_renamed",
     "tests/test_s60_seed_glob.py::test_r1_curve_checkpoints_and_seed"
    ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S61-01",
+   "source": "Coordinator entry audit 2026-12-20 (reviews/20261220_s60/REPORT.md)",
+   "source_ref": "entry design",
+   "severity": "MEDIUM",
+   "class": "entries",
+   "description": "Section-60 builder replaced --save-every 2000 with 500 assuming a period; acquire3 --save-every is a step LIST (default 250,500,1000), so R1 run1 saved only {500,2000} and curve GENs at 1000/1500 failed closed on missing checkpoints.",
+   "status": "PATCHED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Retrospective impact: dose-curve intermediate points missing from run1 (C500 point recovered); endpoint panels unaffected. R1B retrain with --save-every 500,1000,1500,2000 queued (builder asserts the list and per-step checkpoint presence in GEN commands). GPU evidence pending R1B completion, hence PATCHED not VERIFIED.",
+   "patch": "reviews/20261220_s60/build_r1b.py",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S61-02",
+   "source": "Coordinator entry audit 2026-12-20 (reviews/20261220_trackc/REVIEW_RECONCILIATION.md; queue_worker classify)",
+   "source_ref": "entry design",
+   "severity": "MEDIUM",
+   "class": "entries",
+   "description": "Coordinator diagnostic entries wrote {run_dir}/result.json without pass_statuses; the standalone worker reads results.json (plural) and entry pass_statuses, so completed cells (smoke, falsifier-1, R1 TRAIN) classified NO_RESULT/INCONCLUSIVE despite complete artifacts (expect READY).",
+   "status": "PATCHED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Retrospective impact: queue labels only; all harvests read output artifacts directly (section-57 dgx2 precedent). Builders fixed (results.json + pass_statuses COMPLETE); fixed-form entries (ARPROBE scorers) classify PASS. Already-queued entries keep old labels by design (no mid-flight queue edits).",
+   "patch": "26d9477c",
+   "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
    "overlaps": [],

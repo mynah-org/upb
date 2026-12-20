@@ -1731,6 +1731,18 @@ add("S59-01", "Coordinator entry audit 2026-12-20 (reviews/20261220_neon14/REPOR
     "PATCHED", [NC1],
     "Retrospective impact: caps 8-seed counts initially unavailable for dgx-cloned arms; scores completed manually via validated preserve_score.sh (R0P7 precedent), queue files untouched, and the retried Stage-1 reading (caps retracted as sampling variance) rests on those artifacts. Section-60 builders assert glob/seed consistency; regression tests/test_s60_seed_glob.py (2 passed locally). First GPU evidence is the running section-60 B3EOS chain, hence PATCHED not VERIFIED.",
     "719eae7e, a22382b9", ["tests/test_s60_seed_glob.py::test_b3eos_seed_globs_renamed", "tests/test_s60_seed_glob.py::test_r1_curve_checkpoints_and_seed"], [], [])
+add("S61-01", "Coordinator entry audit 2026-12-20 (reviews/20261220_s60/REPORT.md)",
+    "entry design", "MEDIUM", "entries",
+    "Section-60 builder replaced --save-every 2000 with 500 assuming a period; acquire3 --save-every is a step LIST (default 250,500,1000), so R1 run1 saved only {500,2000} and curve GENs at 1000/1500 failed closed on missing checkpoints.",
+    "PATCHED", [NC1],
+    "Retrospective impact: dose-curve intermediate points missing from run1 (C500 point recovered); endpoint panels unaffected. R1B retrain with --save-every 500,1000,1500,2000 queued (builder asserts the list and per-step checkpoint presence in GEN commands). GPU evidence pending R1B completion, hence PATCHED not VERIFIED.",
+    "reviews/20261220_s60/build_r1b.py", [], [], [])
+add("S61-02", "Coordinator entry audit 2026-12-20 (reviews/20261220_trackc/REVIEW_RECONCILIATION.md; queue_worker classify)",
+    "entry design", "MEDIUM", "entries",
+    "Coordinator diagnostic entries wrote {run_dir}/result.json without pass_statuses; the standalone worker reads results.json (plural) and entry pass_statuses, so completed cells (smoke, falsifier-1, R1 TRAIN) classified NO_RESULT/INCONCLUSIVE despite complete artifacts (expect READY).",
+    "PATCHED", [NC1],
+    "Retrospective impact: queue labels only; all harvests read output artifacts directly (section-57 dgx2 precedent). Builders fixed (results.json + pass_statuses COMPLETE); fixed-form entries (ARPROBE scorers) classify PASS. Already-queued entries keep old labels by design (no mid-flight queue edits).",
+    "26d9477c", [], [], [])
 
 
 def _tool():
