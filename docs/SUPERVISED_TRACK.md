@@ -2831,3 +2831,48 @@ A1 mediation at L12 (one checkpoint, continuous probe deltas). Next per
 Neon #18 branch: A3 leave-one-pair-out composition design. Receipts:
 `reviews/20261221_gate0a/`, `reviews/20261221_trackc_smoke/`,
 `reviews/20261221_trackc_review/`.
+
+## 64. EOS teacher-forced counterfactual + H8-lite gate (2026-12-22, PREREGISTERED)
+
+Context: E6 CPU diagnostic on frozen free-running dumps
+(`reviews/20261222_e6/E6_REPORT.md`): no generalizable linear
+remaining-content signal in z beyond elapsed+length (partial dR2 <= 0
+in 5/6 cells), EOS head orthogonal to all progress probes, no
+pre-cutoff drift elevation, stop time compresses duration
+(stop ~ 0.2*Tend + 0.5*Lsym). Neon EOS review branch rule: TF-clean +
+drift => H2 screen; TF-fails + no remaining signal => H4 -> H8-lite.
+
+Design (0-training diagnostic, `experiments/r9/next/tf_eos.py`):
+evaluator-wrapper like `eos_dump.py`; the evaluator's own generate
+loop runs unchanged except a forward hook on `flow.input_linear`
+replaces the fed latent embedding from step 1 onward with the
+reference utterance's GT latent (Mimi-encoded, normalized
+(raw-emb_mean)/emb_std per `upbn/objective3.py`), armed per row via a
+`voice_latents` wrap (disarmed during the generation-parity probe).
+EOS silenced (threshold 1e9) so the full TF trajectory runs;
+exact logits recorded by an `out_eos` hook and cross-verified against
+the evaluator's own rounded traces (fail-closed on mismatch).
+Injection stops at GT end; the tail free-runs. Classification by
+`eos_replay.classify` (threshold -1.0, countdown 1, margins
+early 0.1 s / late 0.6 s) against the labelled bounds in
+`reviews/20261221_eosmech/D3A3000/items.jsonl` (relayed, sha in receipt).
+
+Arms: PAR = SEQSTEP3TRIM25P-S23/train/checkpoint_000500.pt (ema);
+D3A3000 = SEQSTEP5D3AAR-S23/train/checkpoint_003000.pt (sha256
+cdcf1bf10e...). Panels: pt judged (34) + pv judged (90), seed 11,
+cfg 2, lang-mode true, same manifests/prompts as the S61 dumps.
+
+Decision rules (locked before the run):
+- TF-good >= 80% on both panels (both arms): H2-residual supported ->
+  screen = short-rollout / latent-noise robustness training.
+- TF still premature/late (good < 80% on either panel, either arm):
+  H4 confirmed -> H8-lite screen (training-time auxiliary remaining-
+  frames supervision from z, prediction head discarded at inference;
+  separate preregistration + Neon design review before any training).
+- Intermediate (60-80%): INCONCLUSIVE between H2/H4; Neon consult
+  before choosing. Removing GT-length tail items (>= 240 frames cap)
+  is a counted stratum, never a silent exclusion.
+Falsifiers: hook-slice vs evaluator-trace mismatch aborts the entry;
+armed-sequence mismatch aborts; parity probe runs hook-free.
+Cost estimate <= 1.6 GPU-h total (4 entries x ~0.4), smoke entry first.
+No checkpoint is modified; no gate threshold changes.
