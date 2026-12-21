@@ -625,6 +625,21 @@ measurer exists.
   builder defect (S62-04) corrected and rerun @3000.
   reviews/20261220_s61prep/D3_REPORT.md.
 
+- **§63 E4 duration-weighted replay (NEGATIVE for the tested form; MEASURED):**
+  matched-seconds PT replay with T3 share 41%->66% preserves everything
+  (all dual gates PASS; q|k .556 identical to D3a; s62 seed11 replica joins
+  the enlarged-panel PASS) but PT premature-stop is 0.238 vs D3a 0.280 on
+  judged items -- not a material reduction. Never-stop class 0/78 vs 3/84
+  pooled (directional only). Caps8 D3a@3000: standard panel PASS, 8-seed
+  pooled 2.26% > 2.0% leg FAIL. Promotion HALTED. E4 not adopted.
+  reviews/20261221_e4harvest/E4_REPORT.md.
+- **§63 Track C anchored prefill Gate-0 (MEASURED, diagnostic scope):**
+  alpha=0 identity and L23 structural null reproduce panel-wide; on the
+  TRIM25P pool the A1 creation effect localizes at L12 (frozen-leg median
+  +1.15 at alpha=1, dose-monotone) with distant-suffix (+0.04) and
+  wrong-modifier (-0.36) falsifiers null. PTACQ pool readout INCONCLUSIVE
+  (instrument saturation), Gate-0a. reviews/20261221_gate0a/.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.

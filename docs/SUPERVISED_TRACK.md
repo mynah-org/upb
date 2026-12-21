@@ -2792,3 +2792,42 @@ HALTED per §59 branching (EOS mechanism track next, AR recipe
 frozen at D3a-3000-natural). Seed-11 @3000 replica queued for the
 two-seed gate. Endpoint-checkpoint builder defect S62-04 recorded
 (first-pass endpoint cells ran @2000; corrected entries reran).
+
+## 63. E4 duration-weighted replay + Track C anchored prefill Gate-0 (2026-12-21 night)
+
+**E4 arm (EOS prevention, Neon #19 order).** Duration-weighted PT replay
+(matched PT seconds, T3 share 41%->66%) trained seed23@3000 from the same
+TRIM25P parent/recipe as D3a. Harvest (`reviews/20261221_e4harvest/`):
+corrected-readout dual gates all PASS (DE/ES/PT vs parent + anchors + PV
+valid + AR criterion); AR probe q|k .556/AUC .898/FA .036 identical to
+D3a@3000 (.556/.880/.055), ʕ|ħ retained. Primary EOS endpoint NOT met:
+PT premature 0.2381 (5/21 judged) vs D3a 0.2800 (7/25) -- two judged
+items, within binomial noise; never-stop class 0/78 vs 3/84 pooled
+(directionally favourable, counts too small for a claim); PV late
+0.4035 vs 0.4237 (inherited, unchanged). Frozen rule: E4 not adopted
+over D3a; recipe basis stays D3a-3000-natural. §62 seed-11 @3000 cell
+scored (`s62_extended.json`): recall .521 full / .547 extension-only,
+delta vs parent11 CI975 excludes zero on both estimands -- seed11 joins
+the seed23 enlarged-panel PASS. Caps8 for D3a@3000: standard panel PASS
+(4/180); 8-seed pooled 19/840 = 2.26% exceeds the <=2.0% leg -- FAIL.
+Promotion remains HALTED (EOS diagnose gates + caps8 leg). Next EOS
+step: trajectory-level hypotheses (duration supervision /
+target-end-truth unfired conditions / temporal mechanisms), no repair
+mandate. Budget on completion: 198.9/380 (both workers' guards agree).
+
+**Track C Gate-0 (anchored prefill A1).** Capture `--prefill-capture` +
+runner anchored mode implemented with independent OpenCode review
+(round-1 FAIL -> fixes F1/F2/F3/F5/F7 -> round-2 PASS WITH FINDINGS;
+257 pure tests). Worker smokes: alpha=0 byte-identical end-to-end (L23
+and L12); L23 alpha=1 byte-identical (structural final-layer/KV null,
+measured); L12 alpha=1 reaches audio. Gate-0a (PTACQ pool): machinery
+verified panel-wide, phonetic readout INCONCLUSIVE (instrument:
+host baseline already nasal-side on frozen probe). Gate-0b (TRIM25P
+pool, 15 pairs): rule met at L12 -- frozen-leg median delta monotone
+in dose (0.00/+0.09/+1.15 for alpha 0/0.5/1.0) vs L0 +0.19 and L23 0.00;
+falsifiers pass (distant-suffix +0.04, wrong-modifier -0.36 at L12
+alpha=1). Status: diagnostic-provisional positive for anchored-prefill
+A1 mediation at L12 (one checkpoint, continuous probe deltas). Next per
+Neon #18 branch: A3 leave-one-pair-out composition design. Receipts:
+`reviews/20261221_gate0a/`, `reviews/20261221_trackc_smoke/`,
+`reviews/20261221_trackc_review/`.

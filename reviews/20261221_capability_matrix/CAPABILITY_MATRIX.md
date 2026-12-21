@@ -162,3 +162,12 @@ concentrates premature-stop elevation in the longest-content tercile.
   (e.g. tip PV panel size) the cell says so instead of inventing a count.
 - The E4 section is prospective: E4 has not run (design + E1–E3 only,
   `EOS_MECH_RECEIPT.md` dated 2026-12-21T03:35Z).
+
+## E4 measured outcome (2026-12-21 night, addendum)
+
+E4 (duration-weighted PT replay) measured: retention/acquisition
+guardrails PASS identical to D3a; EOS premature NOT materially reduced
+(0.238 vs 0.280 judged). No capability-matrix cell changes status:
+the EOS promotion gate remains the blocker for the AR tip rows, and
+the E4 checkpoint is a diagnostic arm, not a candidate. Caps8 leg for
+D3a@3000: standard panel PASS, 8-seed pooled 2.26% FAIL vs <=2.0%.

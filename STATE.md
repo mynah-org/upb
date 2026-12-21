@@ -38,9 +38,25 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   PT assenti per licenza non registrata — marcate missing, mai inventate).
 - **Subagent paralleli**: capability matrix (`reviews/20261221_capability_matrix/`),
   duplex recheck (`reviews/20261221_duplex_recheck/REPORT_NIGHT2.md`).
-- **Blocker/next**: E4 harvest → eventuale caps su candidato E4; smoke Track C → riconciliazione
-  review → eventuale batch Gate-0 (§57 falsificatori); promotion resta HALTED (EOS). HF update:
-  solo a fine finestra, solo con gate verdi + GO owner esplicito.
+- **E4 HARVEST CHIUSO (22:50Z)**: readout corretto tutti i gate duali PASS;
+  probe AR q|k .556 identico a D3a; §62 seed11 replica PASS su entrambi gli
+  stimandi (recall .521/.547, CI975 esclude 0); caps8 D3a standard PASS,
+  8-seed 2.26% FAIL vs <=2.0%. Endpoint EOS primario NON soddisfatto:
+  premature PT 0.238 vs 0.280 (rumore) — E4 non adottato, promotion HALTED.
+  Dettagli §63 SUPERVISED_TRACK + reviews/20261221_e4harvest/E4_REPORT.md.
+- **Track C Gate-0 completo**: Gate-0a PTACQ INCONCLUSIVE (strumento);
+  Gate-0b TRIM25P regola di localizzazione soddisfatta a L12 con entrambi
+  i falsificatori (distant +0.04, wrong-modifier -0.36 vs A1 +1.15), stato
+  diagnostico-provisorio. Prossimo: design A3 leave-one-pair-out.
+- **Budget finale finestra: 198.9/380** (guard riletto 22:51Z su entrambi i
+  worker, concordi; ~2.9 GPU-h spesi nella finestra). Deploy simmetrico
+  prefill completato su dgx (hash verificati); code vuote su entrambi,
+  keeper in scadenza ~04:28Z senza pendenti (idle corretto: blocker =
+  decisioni owner su priorità EOS-trajectory vs A3, gate verdi assenti).
+- **Blocker/next**: EOS trajectory-level (target-end-truth/duration
+  supervision condizionati unfired; meccanismi temporali alternativi con
+  Neon); A3 Track C; HF update NON proposto (gate EOS/caps8 non verdi —
+  serve tuo GO esplicito comunque). M1 labeling resta in attesa tua.
 
 ## AGENT MIGRATION + §60 RUNNING — 2026-12-20 (Muse Code native takes over from OpenCode; same objectives, gates, budget)
 
