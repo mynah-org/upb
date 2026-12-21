@@ -7,6 +7,31 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## NOTTE 2026-12-21 (finestra autonoma Muse Code; E4 + Track C prefill + deliverable)
+
+- **Budget: 196.0/380 GPU-h** (guard riletto 20:28Z, entry-wall incl. margine peer 0.5). Nessun reset.
+- **E4 chain RUNNING su dgx** (keeper fino ~04:28Z, watcher sessione 1229): train E4
+  duration-weighted PT replay seed23@3000 + 6 panel + EOS dump pv/pt@3000; cella §62 seed11
+  (GEN+SCORE); gens caps PV47S{53,59,61,67,71}×5 per caps8 su D3a@3000. Harvest a terminale:
+  readout PT premature (primario), PV late, AR q probe, caps8_count. Giudizio E4 vs D3a frozen:
+  PT premature-stop come endpoint primario, q/retention come guardrail.
+- **Track C prefill COMPLETO lato codice** (commits `0b95c4d1` capture `--prefill-capture`,
+  `f7256339` runner anchored prefill; 248 test pure verdi). Deploy su dgx2 (idle) verificato
+  SHA-256; su dgx attende idle (simmetria). Review indipendente OpenCode RUNNING (subagent
+  `reviews/20261221_trackc_review/`). Smoke accodato su dgx2 (watcher 1401):
+  PREFILL-CAPTURE-SMOKE-1 → PATCH-SMOKE-A0 (falsificatore bit-identity α=0) + A1.
+- **Deliverable A — PDF overview v3**: `~/Downloads/UPB_project_overview_v3.pdf` (20pp,
+  verificato visivamente; generatore+receipt in `reviews/20261221_overview_v3/`, commit `43b70965`).
+- **Deliverable B — gallery v3**: prima copia in `~/Downloads/UPB_listening_gallery_v3.zip`
+  (100 card, SHA `54123085…bbbf3` verificato) + dir estratta. Rebuild followup RUNNING:
+  relayati bracci SEQ62D3B23R1/B3B23R1/PARENT11/R1_11 + 345 ref umane (ar CC0, de/es MLS;
+  PT assenti per licenza non registrata — marcate missing, mai inventate).
+- **Subagent paralleli**: capability matrix (`reviews/20261221_capability_matrix/`),
+  duplex recheck (`reviews/20261221_duplex_recheck/REPORT_NIGHT2.md`).
+- **Blocker/next**: E4 harvest → eventuale caps su candidato E4; smoke Track C → riconciliazione
+  review → eventuale batch Gate-0 (§57 falsificatori); promotion resta HALTED (EOS). HF update:
+  solo a fine finestra, solo con gate verdi + GO owner esplicito.
+
 ## AGENT MIGRATION + §60 RUNNING — 2026-12-20 (Muse Code native takes over from OpenCode; same objectives, gates, budget)
 
 - **Budget reconciled: 184.43/380 GPU-h entry-wall** (dgx R10 36.750 + SA 65.130; dgx2 R10 31.410 + SA 51.138).
