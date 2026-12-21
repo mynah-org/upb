@@ -183,6 +183,23 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
     no entry is RUNNING. Known asymmetries (a missing environment or staging tree on one worker) are recorded in
     `STATE.md` with the task that needs them, and closed before that task is assigned there.
 
+## Autonomous windows (owner-delegated, scoped)
+
+When the owner explicitly grants an autonomous research window ("you have autonomy
+for the next N hours" or equivalent), that delegation is a standing instruction for
+the window's duration: choose the next hypothesis (with Neon High consultation for
+substantive decisions), pre-register, implement, review, execute via the queues,
+analyse, and continue to the following motivated experiment without returning for a
+per-experiment GO. A red gate blocks promotion of a candidate, never the research;
+a falsified recipe informs the next hypothesis; an empty queue with justified work
+pending is a defect, not a stopping condition. The delegation NEVER extends to:
+changing the 380 GPU-h ceiling or any gate threshold, HF publication or any external
+release, overwriting checkpoints, deleting ambiguous artifacts/evidence, or any
+irreversible action. It expires at the end of the stated window (default assumption
+if unstated: the next owner wake-up recap). Record the window, its decisions and its
+budget consumption in STATE.md. This section is not a permanent blanket authorisation:
+no explicit window, no delegation.
+
 ## Safety and authorisation (hard)
 - This repository is PUBLIC. Reviewed routine commits and pushes to it are authorised; model or checkpoint
   releases, history rewrites, sensitive material and changes to other repositories need the owner's explicit GO.
