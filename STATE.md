@@ -23,6 +23,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Primo smoke: capture rifiutata fail-closed (geometria parola vs simbolo CPE,
   26 vs 132) — fix coordinate simbolo in `f7a120ed`, smoke ri-accodato come R1
   (`reviews/20261221_trackc_smoke/SMOKE_DIAGNOSIS.md`).
+  Review indipendente: round-1 FAIL -> fix F1/F2/F3/F5/F7 (`4fd0e668`) ->
+  ri-review PASS WITH FINDINGS (254 test su export pulito); residui F7/F9
+  chiusi in `ac2f5815` (255 test). Smoke R3/L23: identità α=0 byte-identica
+  alla generazione capture (falsificatore superato end-to-end), applicazione
+  registrata a posizione assoluta 159; α=1 identico = sito finale nullo per
+  costruzione (confondimento KV/final-layer misurato). Smoke R4/L12 accodato
+  (watcher 1501) per il test di portata a monte.
 - **Deliverable A — PDF overview v3**: `~/Downloads/UPB_project_overview_v3.pdf` (20pp,
   verificato visivamente; generatore+receipt in `reviews/20261221_overview_v3/`, commit `43b70965`).
 - **Deliverable B — gallery v3**: prima copia in `~/Downloads/UPB_listening_gallery_v3.zip`
