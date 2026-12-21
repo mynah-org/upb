@@ -84,10 +84,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Difetto S62-04:** endpoint GEN clonati da B3b puntavano a
   checkpoint_002000 (token byte-identical alla cella C2000);
   corretti e rigenerati @3000 veri. Ledger 436 finding.
-- **RUNNING:** replica D3a seed11@3000 su dgx (train+panels, watcher
-  attivo; keeper dgx scade 06:00Z — catena stimata entro 05:15Z).
-  dgx2 idle (nessuna entry giustificata senza decisione owner/Neon
-  su EOS track vs design promotion).
+- **Seed11@3000 replica COMPLETE (04:53Z):** panels PASS (AR .2645,
+  PT dual −.0082); q rec .593, Δ vs ARFS0 +.537 CI-lo +.364, AUC .913 —
+  q-form PASS on seed 11 too (54-panel). Gate 1 (2-seed q+PT) evidence
+  complete at 3000 on the 54-panel; §62 seed11 cell NOT generated
+  (recorded limit). EOS E1–E3: premature-stop locus = backbone state
+  trajectory (head-swap zero effect), concentrated on long items;
+  E4 duration-weighted prevention design is the next GPU decision.
+  Budget finale finestra: **196.0/380** (guard). Code vuote su
+  entrambi i worker; keeper scadono 06:00Z senza lavoro pendente.
 - **Next:** harvest seed11@3000 (gate due seed); design EOS-mechanism
   (target-end-truth resta non-fired; alternative da Neon);
   Track C A1 implementation (capture prefill + hook + review/smoke);

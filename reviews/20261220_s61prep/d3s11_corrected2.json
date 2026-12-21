@@ -1,0 +1,215 @@
+{
+ "agg": {
+  "ARFS0_AR": {
+   "mean_utt": 0.32687421638846725,
+   "n": 60,
+   "pooled": 0.31962554329655635
+  },
+  "ARM_AR": {
+   "mean_utt": 0.27386193147464216,
+   "n": 60,
+   "pooled": 0.26446004680708796
+  }
+ },
+ "arms_sha256": {
+  "ANCHOR_DE": "676f0a0dc04829d9c0ada0d25f113d03f28bdfc2ef0df6d86daa42beacf9d10f",
+  "ANCHOR_ES": "4fce5d0215009abb70abb7878d43851da73f6b4f3988d52aeb94c0d003a6b6e3",
+  "ANCHOR_PV": "1bdb701d034c9fc57d502b2b3f267d83d47b04121419550af14833a8b4738a84",
+  "ARFS0_AR": "a531452914b892f4a331002105951605eb8bf78d530288e5aebca0dae4e68cb6",
+  "ARM_AR": "3c80365b8f6b68c8587f6365cd33744d46098d37fa405121acc5f8230cae8ee4",
+  "ARM_DE": "7bf7b599ed9978a03227b3dbfcdf7878c566f675fd92d17ba46ab0cbefb10cb7",
+  "ARM_ES": "6548d8150a3791b6623fef49ea5eb7676ab95aef43f3968c01434c7cb07905f7",
+  "ARM_PT": "6e188c7ed0e6a9af86ba0f3eb2fbf9b857236d0f5e31d0e2cb957696701ffe48",
+  "ARM_PV500": "0c6bda92fb4958dc948ac8447bcbf4437e52700889bde90968636ffc2c35db70",
+  "PARENT_DE": "ae0293eaf57bed490f6d21a0792de8765469764c380e15735772b1f552e2d13d",
+  "PARENT_ES": "2172b085155d3b76c989637f420b98d199e4127a8c899ca07b359cab284e9a0c",
+  "PARENT_PT": "ff07aa27ae0ed201a9d34c7fd5c6a9e85fbc37e2a8b11414cdfcc0498762fc8d",
+  "PARENT_PV500": "1e8689f67b2d799a477bd4dd599dfba652f188a3de5007122258981b83b03447"
+ },
+ "contrasts": {
+  "AR_vs_ARFS0": {
+   "ar_criterion": {
+    "bound_meanutt": 0.322,
+    "bound_pooled": 0.315,
+    "floor_meanutt": 0.272,
+    "floor_pooled": 0.265,
+    "meanutt_le_bound": true,
+    "paired_lt0": true,
+    "pass": true,
+    "pooled_le_bound": true
+   },
+   "meanutt_delta": -0.05301228491382514,
+   "n_common": 60,
+   "pooled_ci95": [
+    -0.08116677235256817,
+    -0.028011204481792673
+   ],
+   "pooled_delta": -0.05516549648946839,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.08504510087093589,
+    -0.020613237539764413
+   ],
+   "winsorQ3_delta": -0.05424575678531785,
+   "winsorQ3_gate": true
+  },
+  "DE_vs_ANCHOR_DEACQ": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.007829954780121657,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.013584205197435043,
+    0.0007412287926206601
+   ],
+   "pooled_delta": -0.006376908877328405,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.014802802512421618,
+    -0.000669363735678698
+   ],
+   "winsorQ3_delta": -0.007368609045607133,
+   "winsorQ3_gate": true
+  },
+  "DE_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.012001946225833426,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.016065573770491795,
+    -0.00024689325981401555
+   ],
+   "pooled_delta": -0.008222856183923474,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.019074449587756042,
+    -0.00163192145700856
+   ],
+   "winsorQ3_delta": -0.008153777034973726,
+   "winsorQ3_gate": true
+  },
+  "ES_vs_ANCHOR_SEQTRIM": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.00840018061209596,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.020583038869257955,
+    -0.0009445303108363418
+   ],
+   "pooled_delta": -0.010364950788258873,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.01791038179003952,
+    0.0019017779050519907
+   ],
+   "winsorQ3_delta": -0.007657988727933285,
+   "winsorQ3_gate": true
+  },
+  "ES_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.004001397623036303,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.011551016991713403,
+    0.00198446937014668
+   ],
+   "pooled_delta": -0.004529222193188756,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.009947674740546038,
+    0.004021359791398869
+   ],
+   "winsorQ3_delta": -0.0021440462339119104,
+   "winsorQ3_gate": true
+  },
+  "PT_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.0060022229414821516,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.017141941685357265,
+    0.011726487600031699
+   ],
+   "pooled_delta": -0.003189538314328999,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.021365759960038106,
+    0.005889925009330657
+   ],
+   "winsorQ3_delta": -0.00823104744463297,
+   "winsorQ3_gate": true
+  },
+  "PV_vs_ANCHOR_DEACQ": {
+   "dual_gate_Q3_valid": true,
+   "macro_valid_ci95": [
+    -0.016558233082648505,
+    0.011738248229829785
+   ],
+   "macro_valid_delta": -0.0022576731501250114,
+   "macro_valid_gate": true,
+   "n_units_common": 60,
+   "per_lang_delta": {
+    "cs": -0.010384208172070149,
+    "en": -0.004750827417000424,
+    "it": -0.003981254447738197,
+    "sw": -0.0077701649531359725,
+    "xh": 0.015598089239319686
+   },
+   "pooled_valid_ci95": [
+    -0.018892508143322467,
+    0.008485856905158046
+   ],
+   "pooled_valid_delta": -0.004620271440947177,
+   "pooled_valid_gate": true,
+   "valid_languages": [
+    "cs",
+    "en",
+    "it",
+    "sw",
+    "xh"
+   ],
+   "winsorQ3_valid_ci95": [
+    -0.01593474838791736,
+    0.01274572610853176
+   ],
+   "winsorQ3_valid_delta": -0.001177893728846723,
+   "winsorQ3_valid_gate": true
+  },
+  "PV_vs_PARENT": {
+   "dual_gate_Q3_valid": true,
+   "macro_valid_ci95": [
+    -0.01940314381048381,
+    0.011773391005201998
+   ],
+   "macro_valid_delta": -0.004038436423353284,
+   "macro_valid_gate": true,
+   "n_units_common": 60,
+   "per_lang_delta": {
+    "cs": -0.012267508623892804,
+    "en": 0.0068402710049969,
+    "it": -0.011621372130203372,
+    "sw": 0.006618142307024847,
+    "xh": -0.00976171467469199
+   },
+   "pooled_valid_ci95": [
+    -0.0185483870967742,
+    0.0047271745002701315
+   ],
+   "pooled_valid_delta": -0.006930407161420737,
+   "pooled_valid_gate": true,
+   "valid_languages": [
+    "cs",
+    "en",
+    "it",
+    "sw",
+    "xh"
+   ],
+   "winsorQ3_valid_ci95": [
+    -0.020054814058125186,
+    0.011231418300949562
+   ],
+   "winsorQ3_valid_delta": -0.004013664546525972,
+   "winsorQ3_valid_gate": true
+  }
+ },
+ "notes": "Corrected re-evaluation (REVIEW F1-F3): winsor leg = Q3 form (diffs winsorized inside each resample); PV = valid-only, unit-level. Pooled points unchanged vs step4_readout (common-set identity asserted by construction); pooled CIs unit-level."
+}
