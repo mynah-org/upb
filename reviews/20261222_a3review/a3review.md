@@ -1,0 +1,71 @@
+Read-only review of the A3 steering machinery — checking LOO leakage, provenance fail-closedness, and blend parity against the source.
+
+Builder and runner code read — now verifying the Gate-0b A1 semantics claim and probing the remaining leak paths.
+
+## Verdict: **PASS WITH FINDINGS**
+
+Conditional pass against the literal DESIGN_A3 §5 field-check list. **Not authoritative for a GPU batch** until the High findings are fixed or explicitly waived, and the owed worker smoke (including C9 α=0 bit-equality) runs. Against a stronger reading of locked decision (5) — “provenance *proves* LOO exclusion” — Finding 1 is FAIL-level: the verifier proves internal consistency of fields, not that the delta was actually computed out-of-sample.
+
+Read-only review by inspection only; nothing was executed (see “Not verified”).
+
+---
+
+### Findings, ranked
+
+**F1 — High · Confirmed by reading code — Provenance is self-asserted; no recomputation, row-binding, or pinned estimator universe.**
+`verify_delta_provenance` (`activation_patching.py:921-995`) checks only that the JSON inside the same `.npz` is internally consistent: held-out equality, estimator list excludes held-out (exact string), layer/coordinate equality, `k`/`dim` ints, `capture_hashes` set == estimator set with 64-hex values, `vector_names` subset/uniqueness, `norms` form and presence for requested vectors. `validate_delta_capture` (`:1046-1094`) adds shape `== (k,dim)` and recomputed-norm match **for requested vectors only**. `preflight_deltas` (`:1120-1153`) only loads + validates. Nothing anywhere recomputes the mean from captures, binds hashes to extracted rows/conditions/anchor positions, or pins the estimator set to the expected pool.
+Concrete wrong-but-passing combinations:
+- In-sample delta (actually including held-out rows) with estimators listed excluding held-out, true estimator file hashes, norms recomputed from the in-sample array → passes. Norms are sign-blind, so host/mod-swapped (negated) deltas, `delta_zs` negated, and tgt/wrong-swapped arrays (with norms updated, or if norms coincide within 1e-5) also pass.
+- Rows extracted from the wrong layer or wrong anchor (target vs distant), both `(1,dim)`, with provenance claiming L12/k=1 → passes; capture hashes are whole-file hashes, identical regardless of which rows were extracted.
+- Estimator subset of size 1, or estimators outside the panel, with fabricated 64-hex hashes → passes (no expected-universe parameter); alias estimators (e.g. `"pairA "` / `"pairA_copy"` holding held-out’s rows and hash) pass the exact-string exclusion check at `:947` and land in `hash_unverified`.
+- Builder side is equally trusting: `_check_capture_hashes` (`a3_steering.py:107-124`) checks format/coverage of caller-supplied hashes only; `write_delta_file` (`:245-257`) dumps any dict with a `provenance` key, no cross-check of arrays vs provenance.
+Mitigation present: in `main`, estimator hashes for pairs declared in `donor_captures` are compared to the actual spec donor-file sha256 (`:2536-2538`, `:1080-1086`) — in a full 15-pair entry that covers all 14 estimators. That binds the hash *string* to a file, not the arithmetic or row extraction. The receipt acknowledges extraction is caller-side and not in the tree (no extraction script exists in this export) — that limitation must be carried explicitly; DESIGN §3/§5 does not require runner recomputation, which is why this is High rather than a plain FAIL.
+
+**F2 — High/Medium · Confirmed — Factory `delta_files_loaded` path bypasses verification entirely.**
+`make_generate_patched` checks only key coverage for loaded records (`:1806-1810`); per item it trusts `_rec["vectors"]/["provenance"]/["norms"]` blindly and only runs `combine_delta_vectors` + a shape check (`:2207-2235`). A loaded record whose provenance lists the held-out pair as an estimator, wrong layer, or wrong `k` will be applied without refusal. The CLI path is protected because `main` passes `preflight_deltas` output (`:2620-2624`), but the receipt’s claim that verification runs “per item in the factory” (`RECEIPT.md:95-97`) is inaccurate for this path, and `tests/test_a3_steering.py:491-508` endorses hand-built records. Secondary: malformed loaded records raise `KeyError` at `:2240-2245` outside the `_refuse_item` wrapper — unrecorded crash rather than a recorded refusal. Fix: re-run `verify_delta_provenance` + norm/shape checks on loaded records at factory construction, keyed to held-out/layer/`k`.
+
+**F3 — Medium · Confirmed — Capture-hash cross-check is partial; fallback path has none.**
+`validate_delta_capture` treats `capture_hashes=None/{}` as “all unverified” and passes (`:1079-1091`); estimators absent from the supplied map are merely reported unverified. `main` supplies donor hashes, but subset/single-pair entries leave most estimators unverified, and the factory fallback path (`:2216-2219`) passes no `capture_hashes` at all. This is disclosed in the receipt/docstrings, but it means “capture hashes verified fail-closed” holds only for estimators declared in `donor_captures` on the CLI path.
+
+**F4 — Medium · Confirmed — Unrequested vectors and provenance↔file mismatches are unchecked.**
+Norm/shape recomputation covers requested vectors only (`:1064-1077`); `verify_delta_provenance` requires norms only for requested vectors (`:988-994`). `parse_delta_capture` enforces a common shape among present arrays (`:1030-1043`) but never checks parsed keys == provenance `vector_names`. So a tampered `delta_wrong` passes a tgt-only run, and `vector_names` may list vectors absent from the file (or omit present ones) when unrequested. Applied vectors in a CLI run *are* checked, so impact is record-integrity/future-spec risk.
+
+**F5 — Medium · Confirmed — Steering spec does not lock to the C1–C12 cell matrix.**
+`validate_spec` accepts any anchored mode (`:555-562`), so **A2 + steering passes**, although DESIGN §4 explicitly excludes A2 geometry (`DESIGN_A3.md:229-232`) and a tgt delta estimated at suffix positions would then be applied at the differing segment. Any unique vector subset is accepted (`:447-457`) — e.g. `["tgt","zs"]`, `["wrong","zs"]`, or all three — not just the locked singles and C6 `["tgt","wrong"]`. Sign/direction combos beyond the tested C1/C11 forms pass. The exact-layer check (`:440-442`) rejects `*?[]` but not non-block strings like `"foo.bar"` (passes spec and, with matching provenance layer, preflight; only refused late at runtime resolution `:2050-2052`). These are operator-generated specs, but the machinery does not enforce the locked cells it claims to mirror.
+
+**F6 — Medium/Low · Confirmed (code path) / Hypothesis (magnitude) — Steering is identical to the A1 blend in real arithmetic, not bitwise.**
+Pure identity holds and is tested for lists (`test_a3_steering.py:218-225`). In the hook, α=0 returns `inner` untouched after geometry validation (`:1958-1959`) — bit-exact C9 behaviour, though donor-capture geometry is still required (steering does not use donor *values*; donor tensor is still loaded/validated per item). For α>0 the steering branch (`:1971-1973`) converts the float32 delta to the live dtype first, then scales/adds in live dtype; the A1 donor branch (`:1977-1978`) computes `(1-α)*live.to(f32) + α*donor.to(live_dtype)` in float32 and casts on assignment. Results differ by rounding (up to ~1 ulp of bf16/fp16 if live is low-precision — actual live dtype **hypothesis**, not verified here). Device handling itself is safe: delta tensor is CPU float32 (`:2237-2238`), moved per-row via `.to(device, dtype)`. Shape discipline is good: entry-build check vs span/donor-dim (`:2230-2235`) and hook check vs live dim/span (`:1966-1969`). k=2 (span length == k by construction in `anchored_span.py:118-126`) and the C6 sum (`combine_delta_vectors:885-913`, float64 sum × sign, then α in hook) are correct by reading. Duplicate-position overwrite (`new[0,at]` from `inner`, `:1972`) is a **hypothesis** only — current resolvers return ranges, so unreachable for A1/A1D/A2.
+
+**F7 — Medium · Confirmed (test gap) — Production-path functions with no committed tests.**
+`compute_all_loo_deltas` (`a3_steering.py:234-242`) is never called in the test suite, yet the receipt’s production example uses it (`RECEIPT.md:291-294`). Reading shows correct per-pair delegation, but a mutation returning one held-out’s delta for all pairs survives. `_steering_summary` (`:1156-1174`) and all `main` steering wiring (`:2532-2540,2563-2564,2624,2668-2669`) are likewise untested in-tree; the receipt’s CLI probe was a throwaway script, not committed.
+
+**F8 — Low/Medium · Confirmed (test gap) — Further surviving mutations in `tests/test_a3_steering.py`:**
+- Builder `sorted()` → insertion order (`a3_steering.py:152`): all test dicts are insertion-sorted with exact small integers.
+- `layer_name` bool/negative/string branches (`:80-91`): only int 12/0 tested.
+- `write_delta_file` dropping `delta_zs`, and all `read_delta_file` refusal paths (`:245-301`): roundtrip tests request only tgt/wrong.
+- `verify_delta_provenance`: duplicate/empty estimator lists, missing `dim`, bogus `vector_names`, bogus/negative norm values — only the exercised subset in `test_a3_steering.py:272-302`.
+- `validate_delta_capture`: tampering the *second* requested vector’s norm, partial donor-hash maps, cross-checking only the first estimator (mismatch tests only ever flip the first/only estimator, `:341-345,386-391`); `parse_delta_capture` unknown-`delta_*`/shape-mismatch refusals (`:998-1043`).
+- `preflight_deltas`: dropping the `k=` or `layer=` forwarding (`:1142-1146`) — happy path is L12/k=1 only; `path_sha256` asserted only for length 64 (`test:384`).
+- Spec: missing `vectors`/`delta_files`/`coordinate_system` keys, `?`/`[]` wildcards (only `*` tested), float `sign=1.0` acceptance (`:459`) — bad-spec list (`test:433-450`) never deletes keys.
+- Arithmetic: `steering_rows` at α>0, `combine_delta_vectors` at k=2, and the entire torch hook branch (`:1960-1974`) — the factory test constructs the callable but never calls `generate`; no torch code is exercised.
+- Legacy: `test_a3_steering.py:459-467` asserts only absence of `steering`/`donor_pairing` keys, not an exact normalised dict/sha golden. (Other legacy suites may cover this; not read or run here.)
+
+---
+
+### Direct answers
+
+1. **LOO leak paths:** Builder proper — no leak found (*confirmed*): estimators are `sorted(pid != held_out)` (`a3_steering.py:152`) and only estimator rows are read (`:167-193`); held-out values are never touched beyond key presence, consistent with the NaN/garbage test (`test:139-146`). Sorted order makes the mean deterministic. Leaks enter via F1 (fabricated/aliased provenance, caller extraction under estimator keys) and F2 (unverified loaded records). `compute_all_loo_deltas` delegates correctly per pair by reading.
+2. **Provenance checks present:** all nine `DELTA_PROVENANCE_FIELDS` (`:295-297`) presence; held-out equality; estimator non-empty/unique/string/excludes-held; exact layer; locked coordinate; `k`/`dim` int ≥1 and `k` == anchored `k`; hash set equality + lowercase sha256 format; `vector_names` unique subset; norms dict-over-known-names, finite ≥0, present for requested; plus parse-level finite/2-D/common-shape, requested shape-vs-provenance, norm recomputation (rel 1e-5), donor-hash equality where declared, and exact delta-file coverage. Gaps are F1/F3/F4. Wrong layer/`k`/shape/held-inclusion *as field values* are correctly refused; wrong extraction/sign/subset *behind correct fields* are not detectable.
+3. **Arithmetic:** real-arithmetic identity with the A1 blend toward `target + sign·Δ` holds in all branches (α=0 identity, k=2 row order, C6 pre-sum then single α scaling); bitwise identity in the tensor hook does not (F6). Gate-0b specs confirm A1 `k=1` exact-layer semantics (`build_gate0b.py:70-81`, distant A1D `build_falsifier_distant.py:45-57`, wrong-modifier via `donor_pairing`+`wrong_modifier` `build_wrongmod.py:124-133` — both correctly refused with steering, `:573-579`). Same hook, row 0 only, prefill positions, clone-then-assign as A1.
+4. **Legacy regression:** by reading, absent `steering` leaves the normalised spec unchanged (conditional insertion only, `:569-580`), and marker/instrument/run-record/site-record/hook paths are all guarded (`:1802,1960,2397,2563,2573-2574,2589,2668`). `FIELD_DESCRIPTIONS` gains a `steering` entry globally, popped for legacy instruments in `main`. Byte-identity against the *pre-change* baseline was **not** verified — no baseline/git history exists in this exported tree.
+5. **Test adequacy:** see F7/F8. The builder core (hand-computed means, held-out mutation/garbage invariance, mixed-wrong refusal) and field-level provenance refusals are genuinely discriminating; the hook, `compute_all`, summary/main wiring, loaded-record path, and several verifier branches are not.
+6. **Spec holes:** unknown keys are refused at every level (top `:483-485`, site `:511-513`, anchored `:549-551`, steering `:430-432`, direction `:410-412`); `donor_pairing` and truthy `wrong_modifier` are refused with steering; vectors are unique/non-empty/subset with duplicates refused. Remaining holes are F5 (A2 mode, arbitrary vector subsets, non-block exact layer strings) plus untested missing-key defaults.
+
+Positives worth recording: C13 two-span is genuinely absent (one site, one span); raw-mean/no-renormalisation with recorded norms (`a3_steering.py:199-224`); CLI preflight runs before any write (`:2534-2549`); F6-missing limitation is stated in both docstrings.
+
+### Explicitly NOT verified
+- **No execution**: tests, `py_compile`, and the receipt’s CLI probe were not run (read-only instruction); all pass-count claims are unverified by me.
+- GPU/worker hook execution, KV reach at L12, deployed block names/shapes/live dtype, C9 bit-equality on device.
+- Offline row extraction from Gate-0b captures (anchor positions per pair/condition, wrong-modifier rows, L0 rows) and worker capture-hash lineage — no such script/files in scope.
+- Legacy byte-identity versus the pre-change code (no baseline in tree).
+- The 136 existing patching tests and any mutation claims beyond reading the new test file.
