@@ -105,3 +105,18 @@ def test_segment_substitution_width2_refused():
     al = classify_pair(["a", "b", "c", "d"], ["a", "x", "y", "d"])
     with pytest.raises(AnchoredSpanError):
         substitution_span(al)
+
+
+def test_segment_distant_span_substitution():
+    from experiments.prosody.anchored_span import segment_distant_span, AnchoredSpanError
+    host = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    mod = ["a", "b", "X", "d", "e", "f", "g", "h"]
+    al = classify_pair(host, mod)
+    assert segment_distant_span(al, 1) == ((6,), (6,))          # diff 2 + gap 4
+    assert segment_distant_span(al, 2) == ((6, 7), (6, 7))
+    assert segment_distant_span(al, 1, min_gap=1) == ((3,), (3,))
+    with pytest.raises(AnchoredSpanError):                       # suffix too short
+        segment_distant_span(al, 1, min_gap=6)
+    with pytest.raises(AnchoredSpanError):                       # insertion pair: wrong geometry
+        hi = classify_pair(["a", "b", "c"], ["a", "b", "x", "y", "c"])
+        segment_distant_span(hi, 1)

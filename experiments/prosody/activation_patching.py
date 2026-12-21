@@ -268,7 +268,7 @@ FIELD_DESCRIPTIONS = {
     "sites": "declared sites: layer pattern, frame_range [start, end|null]|null, alpha in [0,1]",
     "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
     "donor_pairing": "opt-in {selected base: donor base} mismatched-donor map; the resolved map and the per-item donor base actually used are recorded in the marker/run record (mismatched items marked, never silent)",
-    "anchored": "opt-in {mode: A1|A2, k: 1|2} anchored-span (Track C v2) prefill-position patching for insertion-type pairs; span positions resolved per item from host/mod token lists (fail-closed on COMPLEX_DIFF); sites must declare frame_range null",
+    "anchored": "opt-in {mode: A1|A2|A1D, k: 1|2} anchored-span (Track C v2) prefill-position patching for insertion-type pairs; span positions resolved per item from host/mod token lists (fail-closed on COMPLEX_DIFF); sites must declare frame_range null",
     "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
     "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
     "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
@@ -457,13 +457,13 @@ def validate_spec(spec: dict) -> dict:
         # Absent keeps the normalised legacy shape byte-identical.
         anch_raw = spec["anchored"]
         if not isinstance(anch_raw, dict):
-            raise SpecError("anchored must be a mapping {mode: A1|A2, k?: 1|2}")
+            raise SpecError("anchored must be a mapping {mode: A1|A2|A1D, k?: 1|2}")
         unknown_a = sorted(set(anch_raw) - {"mode", "k"})
         if unknown_a:
             raise SpecError(f"anchored unknown keys {unknown_a}")
         mode = anch_raw.get("mode")
-        if mode not in ("A1", "A2"):
-            raise SpecError(f"anchored.mode must be A1 or A2, got {mode!r}")
+        if mode not in ("A1", "A2", "A1D"):
+            raise SpecError(f"anchored.mode must be A1, A2 or A1D, got {mode!r}")
         k = anch_raw.get("k", 1)
         if k not in (1, 2) or isinstance(k, bool):
             raise SpecError(f"anchored.k must be 1 or 2, got {k!r}")
@@ -544,13 +544,17 @@ def cpe_symbols(cpe, ipa) -> list:
 def resolve_anchored_span(host_tokens, mod_tokens, anchored: dict):
     """-> (target_positions, donor_positions) for one pair under the anchored spec.
 
-    Pure resolution over token-id lists via anchored_span (sibling module).
-    Refuses (SpecError) anything but INSERTION_2TOK pairs: COMPLEX_DIFF and
-    IDENTICAL pairs are excluded strata, never aligned by guesswork.
+    Pure resolution over token lists via anchored_span (sibling module).
+    Modes: A1 suffix-anchored transplant (primary), A2 segment-final,
+    A1D distant-suffix off-target control (falsifier). Refuses (SpecError)
+    COMPLEX_DIFF and IDENTICAL pairs: excluded strata, never aligned by
+    guesswork. Operative geometry on the UPB-native evaluator is CPE
+    symbols (equal-length single-symbol substitutions); the INSERTION_2TOK
+    branch serves the pocket serving tokenization.
     Direction (which side is target) is applied by the caller: A1 creation
     reads (host_positions <- mod donor positions); abolition reverses.
     """
-    if not isinstance(anchored, dict) or anchored.get("mode") not in ("A1", "A2"):
+    if not isinstance(anchored, dict) or anchored.get("mode") not in ("A1", "A2", "A1D"):
         raise SpecError(f"anchored mode required, got {anchored!r}")
     mod = _load_sibling_by_path("anchored_span")
     if mod is None:
@@ -562,13 +566,20 @@ def resolve_anchored_span(host_tokens, mod_tokens, anchored: dict):
             # SP-token path (pocket serving tokenization; retained for completeness)
             if anchored["mode"] == "A1":
                 return mod.a1_span(al, int(anchored.get("k", 1)))
+            if anchored["mode"] == "A1D":
+                span = mod.distant_suffix_span(al, int(anchored.get("k", 1)))
+                if span is None:
+                    raise SpecError("distant-suffix control unavailable: suffix too short")
+                return span
             return mod.a2_span(al)
         if al.verdict == "SUBSTITUTION_SPAN":
             # CPE segment path (UPB-native evaluator): single differing segment.
             # A1 = suffix-anchored (first k segments after diff, equal indices);
-            # A2 = the differing segment itself.
+            # A2 = the differing segment itself; A1D = distant off-target control.
             if anchored["mode"] == "A1":
                 return mod.segment_suffix_span(al, int(anchored.get("k", 1)))
+            if anchored["mode"] == "A1D":
+                return mod.segment_distant_span(al, int(anchored.get("k", 1)))
             (d,) = mod.substitution_span(al)
             return (d,), (d,)
     except mod.AnchoredSpanError as e:

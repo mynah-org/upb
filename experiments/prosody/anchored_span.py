@@ -126,6 +126,24 @@ def segment_suffix_span(al: PairAlignment, k: int = 1):
     return tuple(range(d + 1, d + 1 + k)), tuple(range(d + 1, d + 1 + k))
 
 
+def segment_distant_span(al: PairAlignment, k: int = 1, min_gap: int = 4):
+    """Off-target control for equal-length substitution pairs (Track C v2
+    falsifier): positions >= min_gap segments downstream of the diff,
+    identical indices both sides. Refuses (missing-sample stratum) when
+    the suffix is too short -- never silently falls back to a nearer span."""
+    (d,) = substitution_span(al)
+    if k < 1:
+        raise AnchoredSpanError("k must be >= 1")
+    if min_gap < 1:
+        raise AnchoredSpanError("min_gap must be >= 1")
+    start = d + min_gap
+    if start + k > al.len_host:
+        raise AnchoredSpanError(
+            f"distant span [{start}:{start + k}] past last segment "
+            f"(diff at {d}, len {al.len_host}); suffix too short")
+    return tuple(range(start, start + k)), tuple(range(start, start + k))
+
+
 def splice_wrong_modifier(host_tokens, lo: int, wrong_tokens):
     """Insert wrong_tokens (exactly 2) at lo in the host sequence.
     Builds the same-host mod_wrong token sequence for falsifier 3."""

@@ -913,3 +913,16 @@ def test_offset_from_extra_strictness():
             ap.offset_from_extra(bad)
     with pytest.raises(ap.SpecError):
         ap.require_integral_offset(True)
+
+
+def test_anchored_a1d_spec_and_resolution():
+    norm = ap.validate_spec(_anchored_spec(anchored={"mode": "A1D", "k": 1}))
+    assert norm["anchored"] == {"mode": "A1D", "k": 1}
+    host = ["a", "b", "c", "d", "e", "f", "g", "h"]
+    mod = ["a", "b", "X", "d", "e", "f", "g", "h"]
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1D", "k": 1}) == ((6,), (6,))
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1D", "k": 2}) == ((6, 7), (6, 7))
+    with pytest.raises(ap.SpecError):                            # short suffix refuses
+        ap.resolve_anchored_span(host, mod, {"mode": "A1D", "k": 3})
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(anchored={"mode": "A9"}))
