@@ -20,6 +20,9 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   SHA-256; su dgx attende idle (simmetria). Review indipendente OpenCode RUNNING (subagent
   `reviews/20261221_trackc_review/`). Smoke accodato su dgx2 (watcher 1401):
   PREFILL-CAPTURE-SMOKE-1 → PATCH-SMOKE-A0 (falsificatore bit-identity α=0) + A1.
+  Primo smoke: capture rifiutata fail-closed (geometria parola vs simbolo CPE,
+  26 vs 132) — fix coordinate simbolo in `f7a120ed`, smoke ri-accodato come R1
+  (`reviews/20261221_trackc_smoke/SMOKE_DIAGNOSIS.md`).
 - **Deliverable A — PDF overview v3**: `~/Downloads/UPB_project_overview_v3.pdf` (20pp,
   verificato visivamente; generatore+receipt in `reviews/20261221_overview_v3/`, commit `43b70965`).
 - **Deliverable B — gallery v3**: prima copia in `~/Downloads/UPB_listening_gallery_v3.zip`
