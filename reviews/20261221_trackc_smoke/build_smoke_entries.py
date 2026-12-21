@@ -21,7 +21,7 @@ POCKET = "/home/gabrielemastrapasqua/upb-remote-evacuation-20261129/upb-pocket-t
 # NOTE: pocket root corrected below from worker-verified path.
 POCKET = "/home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts"
 PHON = "/home/gabriele/upb-remote-evacuation-20261129/upb-remote"
-CAP_OUT = f"/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-SMOKE"
+CAP_OUT = f"/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-SMOKE-R2"
 CAP_NPZ = f"{CAP_OUT}/{PAIR}__capture.npz"
 PY = "/home/gabriele/mynah-s2s/.venv-v2/bin/python"
 result_snippet = (
@@ -38,7 +38,7 @@ cap_cmd = (
     f" --evaluator {EVAL} --model-dir {MODEL_DIR} --pocket-root {POCKET}"
     f" --phoneme-root {PHON} --weights ema > {{run_dir}}/gen.log 2>&1; rc=$?; {result_snippet}"
 )
-cap_entry = {"id": "SA-E1-DGX2-PREFILL-CAPTURE-SMOKE-1", "command": cap_cmd,
+cap_entry = {"id": "SA-E1-DGX2-PREFILL-CAPTURE-SMOKE-R2-1", "command": cap_cmd,
              "status": "PENDING", "depends": []}
 (out_dir / "items_capture_smoke.json").write_text(json.dumps(cap_items) + "\n")
 
@@ -58,7 +58,7 @@ for tag, alpha in (("A0", 0.0), ("A1", 1.0)):
     }
     spec_path = f"{STAGE}/spec_prefill_smoke_{tag}.json"
     items_path = f"{STAGE}/items_patch_smoke_{tag}.json"
-    out_run = f"/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-PATCH-SMOKE-{tag}/{PAIR}__L12_a{alpha}"
+    out_run = f"/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-PATCH-SMOKE-{tag}-R2/{PAIR}__L12_a{alpha}"
     (out_dir / f"spec_prefill_smoke_{tag}.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     (out_dir / f"items_patch_smoke_{tag}.json").write_text(json.dumps([f"{PAIR}__base"]) + "\n")
     cmd = (
@@ -68,8 +68,8 @@ for tag, alpha in (("A0", 0.0), ("A1", 1.0)):
         f" --model-dir {MODEL_DIR} --pocket-root {POCKET} --phoneme-root {PHON}"
         f" --evaluator {EVAL} --weights ema > {{run_dir}}/gen.log 2>&1; rc=$?; {result_snippet}"
     )
-    entries.append({"id": f"SA-E1-DGX2-PREFILL-PATCH-SMOKE-{tag}-1", "command": cmd,
-                    "status": "PENDING", "depends": ["SA-E1-DGX2-PREFILL-CAPTURE-SMOKE-1"]})
+    entries.append({"id": f"SA-E1-DGX2-PREFILL-PATCH-SMOKE-{tag}-R2-1", "command": cmd,
+                    "status": "PENDING", "depends": ["SA-E1-DGX2-PREFILL-CAPTURE-SMOKE-R2-1"]})
 
 (out_dir / "prefill_smoke_entries.json").write_text(json.dumps(entries, indent=1) + "\n")
 print("built:", [e["id"] for e in entries])
