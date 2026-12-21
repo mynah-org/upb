@@ -1,0 +1,48 @@
+{
+ "D3B3000": {
+  "q|k": {
+   "n_common": 54,
+   "delta_recall": 0.46296296296296297,
+   "delta_ci95_speakercluster": [
+    0.3275862068965517,
+    0.6
+   ],
+   "speakers": 24,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "ʕ|ħ": {
+   "n_common": 65,
+   "delta_recall": 0.07692307692307693,
+   "delta_ci95_speakercluster": [
+    -0.023255813953488372,
+    0.16304347826086957
+   ],
+   "speakers": 26,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "ħ|h": {
+   "n_common": 28,
+   "delta_recall": 0.17857142857142858,
+   "delta_ci95_speakercluster": [
+    0.058823529411764705,
+    0.34615384615384615
+   ],
+   "speakers": 18,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  },
+  "sˤ|s": {
+   "n_common": 11,
+   "delta_recall": 0.45454545454545453,
+   "delta_ci95_speakercluster": [
+    0.0,
+    0.7692307692307693
+   ],
+   "speakers": 9,
+   "file_order_parity_marked": true,
+   "speaker_mismatch_paired": 0
+  }
+ }
+}
