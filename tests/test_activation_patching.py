@@ -785,3 +785,78 @@ def test_resolve_anchored_span_refuses_complex_and_identical():
     changed = [42, 11, 12, 99, 13]
     with pytest.raises(ap.SpecError):
         ap.resolve_anchored_span(host, changed, {"mode": "A1", "k": 1})
+
+
+def test_resolve_anchored_span_segment_substitution():
+    host = ["a", "b", "xx", "d", "e"]
+    mod = ["a", "b", "yy", "d", "e"]
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1", "k": 1}) == ((3,), (3,))
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A1", "k": 2}) == ((3, 4), (3, 4))
+    assert ap.resolve_anchored_span(host, mod, {"mode": "A2"}) == ((2,), (2,))
+
+
+def test_resolve_anchored_span_width2_substitution_refused():
+    with pytest.raises(ap.SpecError):
+        ap.resolve_anchored_span(["a", "b", "c", "d"], ["a", "x", "y", "d"], {"mode": "A2"})
+
+
+# --- anchored prefill donor keys / capture validation (Track C v2) ----------
+
+def test_prefill_donor_key_for_layer():
+    assert ap.prefill_donor_key_for_layer("transformer.layers.12", "host") == \
+        "transformer.layers.12_prefill@t0.00__host"
+    with pytest.raises(ap.SpecError):
+        ap.prefill_donor_key_for_layer("transformer.layers.*", "host")
+    with pytest.raises(ap.SpecError):
+        ap.prefill_donor_key_for_layer("transformer.layers.12", "single")
+
+
+def test_donor_keys_for_pattern_anchored_only_prefill():
+    keys = ["transformer.layers.12@t0.00__host",
+            "transformer.layers.12_prefill@t0.00__host",
+            "transformer.layers.20_prefill@t0.00__host",
+            "transformer.layers.12_prefill@t0.50__host",
+            "tokens_hash"]
+    assert ap.donor_keys_for_pattern(keys, "transformer.layers.12", "host") == \
+        ["transformer.layers.12@t0.00__host"]  # legacy mode never sees prefill rows
+    assert ap.donor_keys_for_pattern(keys, "transformer.layers.12", "host", anchored=True) == \
+        ["transformer.layers.12_prefill@t0.00__host"]
+    assert ap.donor_keys_for_pattern(keys, "transformer.layers.*", "host", anchored=True) == \
+        ["transformer.layers.12_prefill@t0.00__host",
+         "transformer.layers.20_prefill@t0.00__host"]
+
+
+def _anchored_donor_capture(pair, *, offset=2, rows=6, with_extras=True):
+    cap = {
+        ac.capture_key("transformer.layers.12_prefill", 0.0, "host"):
+            np.full((rows, 2), 1.0, dtype=np.float32),
+        ac.capture_key("transformer.layers.20_prefill", 0.0, "host"):
+            np.full((rows, 2), 1.0, dtype=np.float32),
+        "tokens_hash": np.asarray(ap.expected_tokens_hash(pair)),
+    }
+    if with_extras:
+        cap["prefill_offset__host"] = np.asarray(offset)
+        cap["segments__host"] = np.asarray(["a", "z", "a"])
+    return cap
+
+
+def test_validate_donor_capture_anchored_prefill():
+    pair = _pair()
+    spec = ap.validate_spec(_anchored_spec())
+    rec = ap.validate_donor_capture(_anchored_donor_capture(pair), spec, "pairA",
+                                    ap.expected_tokens_hash(pair))
+    assert rec["donor_keys"]["transformer.layers.12"] == \
+        ["transformer.layers.12_prefill@t0.00__host"]
+    assert rec["anchored"] == {"mode": "A1", "k": 1, "donor_offset": 2, "donor_segments": 3}
+    # legacy (non-prefill) capture refuses under an anchored spec
+    with pytest.raises(ap.SpecError, match="no prefill donor capture key"):
+        ap.validate_donor_capture(_donor_capture(pair), spec, "pairA",
+                                  ap.expected_tokens_hash(pair))
+    # missing extras refuse
+    with pytest.raises(ap.SpecError, match="lacks prefill extras"):
+        ap.validate_donor_capture(_anchored_donor_capture(pair, with_extras=False), spec,
+                                  "pairA", ap.expected_tokens_hash(pair))
+    # row-count geometry mismatch refuses (offset 2 + 3 segments + 1 != 5)
+    with pytest.raises(ap.SpecError, match="expected offset 2"):
+        ap.validate_donor_capture(_anchored_donor_capture(pair, rows=5), spec,
+                                  "pairA", ap.expected_tokens_hash(pair))

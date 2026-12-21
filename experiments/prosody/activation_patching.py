@@ -496,15 +496,24 @@ def resolve_anchored_span(host_tokens, mod_tokens, anchored: dict):
         raise SpecError("anchored_span sibling module unavailable next to this file "
                         "(deploy experiments/prosody/anchored_span.py alongside)")
     al = mod.classify_pair(host_tokens, mod_tokens)
-    if al.verdict != "INSERTION_2TOK":
-        raise SpecError(
-            f"anchored spans require INSERTION_2TOK pairs, got {al.verdict}")
     try:
-        if anchored["mode"] == "A1":
-            return mod.a1_span(al, int(anchored.get("k", 1)))
-        return mod.a2_span(al)
+        if al.verdict == "INSERTION_2TOK":
+            # SP-token path (pocket serving tokenization; retained for completeness)
+            if anchored["mode"] == "A1":
+                return mod.a1_span(al, int(anchored.get("k", 1)))
+            return mod.a2_span(al)
+        if al.verdict == "SUBSTITUTION_SPAN":
+            # CPE segment path (UPB-native evaluator): single differing segment.
+            # A1 = suffix-anchored (first k segments after diff, equal indices);
+            # A2 = the differing segment itself.
+            if anchored["mode"] == "A1":
+                return mod.segment_suffix_span(al, int(anchored.get("k", 1)))
+            (d,) = mod.substitution_span(al)
+            return (d,), (d,)
     except mod.AnchoredSpanError as e:
         raise SpecError(str(e)) from e
+    raise SpecError(
+        f"anchored spans require INSERTION_2TOK or single-segment substitution pairs, got {al.verdict}")
 
 
 def spec_sha(spec: dict) -> str:
@@ -653,7 +662,23 @@ def donor_key_for_layer(layer, donor_condition) -> str:
     return f"{layer}@t{PRE_FLOW_T:.2f}__{donor_condition}"
 
 
-def donor_keys_for_pattern(capture_keys, pattern, donor_condition) -> list:
+def prefill_donor_key_for_layer(layer, donor_condition) -> str:
+    """Exact donor prefill capture key ``<layer>_prefill@t0.00__<donor>`` (pure).
+
+    Anchored-span mode (Track C v2) patches full prefill-sequence rows captured by
+    ``activation_capture --prefill-capture``; the ``_prefill`` label suffix keeps those
+    sequence matrices disjoint from the per-token ``@t0.00`` rows."""
+    if donor_condition not in CONDITIONS:
+        raise SpecError(f"donor condition must be one of {CONDITIONS}, got {donor_condition!r}")
+    if (not isinstance(layer, str) or not layer or "@" in layer or "__" in layer
+            or any(ch in layer for ch in "*?[]")):
+        raise SpecError(f"layer {layer!r} is not an exact resolved module name")
+    if _ac is not None and hasattr(_ac, "capture_key"):
+        return _ac.capture_key(f"{layer}_prefill", PRE_FLOW_T, donor_condition)
+    return f"{layer}_prefill@t{PRE_FLOW_T:.2f}__{donor_condition}"
+
+
+def donor_keys_for_pattern(capture_keys, pattern, donor_condition, *, anchored=False) -> list:
     """Donor capture keys at ``@t0.00__<donor>`` whose layer fnmatches ``pattern`` (pure).
 
     Non-capture keys (``tokens_hash``), routing keys (``@attn__``), other flow times and the
@@ -676,6 +701,12 @@ def donor_keys_for_pattern(capture_keys, pattern, donor_condition) -> list:
             continue
         if float(t) != PRE_FLOW_T or cond != donor_condition:
             continue
+        if anchored:
+            # Prefill-sequence keys carry the ``_prefill`` label suffix; match the
+            # underlying block name against the site pattern.
+            if not layer.endswith("_prefill"):
+                continue
+            layer = layer[: -len("_prefill")]
         if fnmatch.fnmatchcase(layer, pat):
             out.append(key)
     return sorted(out)
@@ -796,17 +827,44 @@ def validate_donor_capture(capture, spec, pair_base, expected_hash) -> dict:
     spec = validate_spec(spec)
     tokens = assert_donor_aligned(capture, expected_hash, label=str(pair_base))
     donor_cond = spec["direction"]["donor"]
+    anchored = bool(spec.get("anchored"))
     keys_by_pattern, shapes = {}, {}
     for site in spec["sites"]:
         pat = site["layer"]
-        keys = donor_keys_for_pattern(list(capture.keys()), pat, donor_cond)
+        keys = donor_keys_for_pattern(list(capture.keys()), pat, donor_cond, anchored=anchored)
         if not keys:
-            raise SpecError(f"pair {pair_base!r}: no donor capture key matches site pattern {pat!r} "
+            kind = "prefill donor capture key" if anchored else "donor capture key"
+            raise SpecError(f"pair {pair_base!r}: no {kind} matches site pattern {pat!r} "
                             f"at @t0.00__{donor_cond} (available keys: {sorted(str(k) for k in capture)})")
         keys_by_pattern[pat] = keys
         for key in keys:
             shapes[key] = list(validate_donor_matrix(capture[key], label=f"pair {pair_base!r} donor {key}"))
-    return {"tokens_hash": tokens, "donor_keys": keys_by_pattern, "shapes": shapes}
+    result = {"tokens_hash": tokens, "donor_keys": keys_by_pattern, "shapes": shapes}
+    if anchored:
+        # Prefill geometry extras are mandatory: without the donor offset/segments
+        # the sequence row of a donor matrix cannot be located fail-closed.
+        if np is None:
+            raise SpecError(f"pair {pair_base!r}: anchored validation needs numpy (unavailable)")
+        off_key, seg_key = f"prefill_offset__{donor_cond}", f"segments__{donor_cond}"
+        if off_key not in capture or seg_key not in capture:
+            raise SpecError(f"pair {pair_base!r}: anchored donor capture lacks prefill extras "
+                            f"{off_key!r}/{seg_key!r} (re-capture with --prefill-capture)")
+        try:
+            donor_offset = int(np.asarray(capture[off_key]).reshape(-1)[0])
+            donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
+        except Exception as exc:
+            raise SpecError(f"pair {pair_base!r}: unreadable prefill extras in donor capture: {exc}") from exc
+        if donor_offset < 0:
+            raise SpecError(f"pair {pair_base!r}: negative prefill offset {donor_offset}")
+        expect_rows = donor_offset + len(donor_segs) + 1
+        for key, shp in shapes.items():
+            if int(shp[0]) != expect_rows:
+                raise SpecError(f"pair {pair_base!r}: donor prefill matrix {key!r} has {shp[0]} rows, "
+                                f"expected offset {donor_offset} + segments {len(donor_segs)} + 1 = "
+                                f"{expect_rows}; refusing a misaligned donor sequence")
+        result["anchored"] = {"mode": spec["anchored"]["mode"], "k": spec["anchored"]["k"],
+                              "donor_offset": donor_offset, "donor_segments": len(donor_segs)}
+    return result
 
 
 def validate_donor_pairing(selected_bases, donor_pairing, all_bases=None) -> dict:
@@ -1273,6 +1331,81 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
             return [_blend_tensor(out[0])] + list(out[1:])
         return _blend_tensor(out)
 
+    def _blend_prefill(out, entry, layer, ctx, step):
+        """Anchored-span blend at the single prefill forward (Track C v2).
+
+        Returns the (possibly rebuilt) output when the prefill call is patched,
+        None when the call is a post-prefill decode step (entry inert), and raises
+        PatchRefusalError on any geometry violation. Only batch row 0 (the
+        conditional row, the only row donor prefill captures store) is patched;
+        the unconditioned row's KV state is untouched -- the documented
+        KV-bypass confound of reviews/20261220_trackc/."""
+        import torch
+
+        alpha = entry["alpha"]
+
+        def _refuse(msg):
+            raise PatchRefusalError(msg, layer=layer, pattern=entry["pattern"], step=step)
+
+        def _apply(inner):
+            if not torch.is_tensor(inner):
+                _refuse(f"anchored site layer {layer!r} output head is not a tensor "
+                        f"({type(inner).__name__}); cannot patch")
+            if inner.ndim != 3:
+                _refuse(f"anchored site layer {layer!r} live activation is {inner.ndim}-D with shape "
+                        f"{list(inner.shape)}; expected (rows, positions, dim)")
+            rows, seq, dim = (int(inner.shape[0]), int(inner.shape[1]), int(inner.shape[2]))
+            if rows < 1 or dim < 1:
+                _refuse(f"site layer {layer!r} live activation has shape {list(inner.shape)}")
+            if seq == 1:
+                if entry["applied_prefill_positions"]:
+                    return None  # decode step after the prefill: anchored entry is inert
+                _refuse(f"anchored site layer {layer!r} saw a single-position call before any "
+                        "prefill call; refusing (prefill must be patched, not skipped)")
+            if entry["applied_prefill_positions"]:
+                _refuse(f"anchored site layer {layer!r} saw a second prefill-shaped call "
+                        f"(seq={seq}); refusing a double patch")
+            donor = entry["donor_tensor"]
+            if donor.ndim != 2 or int(donor.shape[1]) != dim:
+                _refuse(f"dim mismatch at layer {layer!r}: donor prefill matrix "
+                        f"{list(donor.shape)} vs live activation {list(inner.shape)}; refusing")
+            n_seg_live, width = ctx.get("n_seg"), ctx.get("prefill_width")
+            if n_seg_live is None or width is None:
+                _refuse(f"prefill geometry not recorded for item {ctx.get('filename')!r}; refusing")
+            if len(entry["target_tokens"]) != int(n_seg_live):
+                _refuse(f"target segment count {len(entry['target_tokens'])} != live n_seg "
+                        f"{int(n_seg_live)} at layer {layer!r}; refusing a misaligned span")
+            offset = int(width) - int(n_seg_live)
+            abs_t = [offset + int(p) for p in entry["target_positions"]]
+            abs_d = [int(entry["donor_offset"]) + int(p) for p in entry["donor_positions"]]
+            if any(a < 0 or a >= seq for a in abs_t):
+                _refuse(f"target prefill positions {abs_t} outside live sequence length {seq} "
+                        f"at layer {layer!r} (offset {offset}); refusing")
+            if any(a < 0 or a >= int(donor.shape[0]) for a in abs_d):
+                _refuse(f"donor prefill positions {abs_d} outside donor sequence length "
+                        f"{int(donor.shape[0])} at layer {layer!r}; refusing")
+            entry["applied_prefill_positions"] = [int(a) for a in abs_t]
+            entry["applied_steps"].append(int(step))
+            if alpha == 0.0:
+                return inner  # identity control: geometry validated above, nothing blended
+            new = inner.clone()
+            for at, ad in zip(abs_t, abs_d):
+                new[0, at] = (1.0 - alpha) * inner[0, at].to(dtype=donor.dtype) \
+                    + alpha * donor[ad].to(device=inner.device, dtype=inner.dtype)
+            return new
+
+        if isinstance(out, tuple):
+            if not out:
+                _refuse(f"site layer {layer!r} returned an empty tuple; cannot patch")
+            head = _apply(out[0])
+            return None if head is None else (head,) + tuple(out[1:])
+        if isinstance(out, list):
+            if not out:
+                _refuse(f"site layer {layer!r} returned an empty list; cannot patch")
+            head = _apply(out[0])
+            return None if head is None else [head] + list(out[1:])
+        return _apply(out)
+
     def _make_hook(layer):
         def _hook(_mod, _inputs, out):
             ctx = state["active"]
@@ -1284,6 +1417,12 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
             step = int(ctx["step"])
             patched, touched = out, False
             for entry in entries:
+                if entry.get("anchored"):
+                    blended = _blend_prefill(patched, entry, layer, ctx, step)
+                    if blended is not None:
+                        patched = blended
+                        touched = True
+                    continue
                 try:
                     idx = donor_row_index(step, entry["frame_range"], entry["donor_len"])
                 except ValueError as exc:
@@ -1393,9 +1532,79 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                                      label=str(donor_base))
             except Exception as exc:
                 _refuse_item(str(exc))
+            anchored_info = None
+            if spec.get("anchored"):
+                # Resolve the per-item span once (fail closed): resolver returns
+                # (host_positions, mod_positions) for target=host; abolition swaps.
+                try:
+                    host_toks = str(pair["host"]["ipa"]).split()
+                    mod_toks = str(pair["mod"]["ipa"]).split()
+                    h_pos, m_pos = resolve_anchored_span(host_toks, mod_toks, spec["anchored"])
+                except Exception as exc:
+                    _refuse_item(str(exc))
+                if target_cond == "host" and donor_cond == "mod":
+                    t_pos, d_pos = h_pos, m_pos
+                    t_toks, d_toks = host_toks, mod_toks
+                elif target_cond == "mod" and donor_cond == "host":
+                    t_pos, d_pos = m_pos, h_pos
+                    t_toks, d_toks = mod_toks, host_toks
+                else:
+                    _refuse_item(f"anchored mode needs direction host<->mod, got "
+                                 f"target={target_cond!r} donor={donor_cond!r}")
+                anchored_info = {"target_positions": [int(x) for x in t_pos],
+                                 "donor_positions": [int(x) for x in d_pos],
+                                 "target_tokens": list(t_toks), "donor_tokens": list(d_toks)}
             entries_by_layer = {}
             for layer, template_entries in state["sites_by_layer"].items():
                 for template in template_entries:
+                    if anchored_info is not None:
+                        key = prefill_donor_key_for_layer(layer, donor_cond)
+                        if key not in capture:
+                            _refuse_item(f"donor capture has no prefill key {key!r} for resolved "
+                                         f"site layer {layer!r} (pattern {template['pattern']!r}); "
+                                         "anchored mode needs --prefill-capture donor captures")
+                        try:
+                            shape = validate_donor_matrix(capture[key], label=key)
+                        except Exception as exc:
+                            _refuse_item(str(exc))
+                        off_key = f"prefill_offset__{donor_cond}"
+                        seg_key = f"segments__{donor_cond}"
+                        if off_key not in capture or seg_key not in capture:
+                            _refuse_item(f"donor capture lacks prefill extras {off_key!r}/{seg_key!r} "
+                                         f"for {key!r}; refusing an unlocatable donor sequence",
+                                         layer=layer, pattern=template["pattern"], donor_key=key)
+                        try:
+                            donor_offset = int(np.asarray(capture[off_key]).reshape(-1)[0])
+                            donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
+                        except Exception as exc:
+                            _refuse_item(f"unreadable prefill extras in donor capture: {exc}",
+                                         layer=layer, pattern=template["pattern"], donor_key=key)
+                        if donor_segs != anchored_info["donor_tokens"]:
+                            _refuse_item(f"donor capture segments {seg_key!r} do not match the donor "
+                                         f"pair segments for {key!r}; refusing a misaligned donor",
+                                         layer=layer, pattern=template["pattern"], donor_key=key)
+                        if int(shape[0]) != donor_offset + len(donor_segs) + 1:
+                            _refuse_item(f"donor prefill matrix {key!r} has {int(shape[0])} rows, expected "
+                                         f"offset {donor_offset} + segments {len(donor_segs)} + 1; refusing",
+                                         layer=layer, pattern=template["pattern"], donor_key=key)
+                        if any(int(d) < 0 or int(d) >= len(donor_segs)
+                               for d in anchored_info["donor_positions"]):
+                            _refuse_item(f"donor positions {anchored_info['donor_positions']} outside the "
+                                         f"donor segment list at layer {layer!r}; refusing",
+                                         layer=layer, pattern=template["pattern"], donor_key=key)
+                        entry = {"pattern": template["pattern"], "layer": layer,
+                                 "frame_range": None, "alpha": template["alpha"],
+                                 "donor_len": int(shape[0]), "donor_key": key,
+                                 "donor_tensor": torch.as_tensor(
+                                     np.asarray(capture[key]), dtype=torch.float32),
+                                 "applied_steps": [], "anchored": True,
+                                 "donor_offset": donor_offset,
+                                 "target_positions": anchored_info["target_positions"],
+                                 "donor_positions": anchored_info["donor_positions"],
+                                 "target_tokens": anchored_info["target_tokens"],
+                                 "applied_prefill_positions": []}
+                        entries_by_layer.setdefault(layer, []).append(entry)
+                        continue
                     key = donor_key_for_layer(layer, donor_cond)
                     if key not in capture:
                         _refuse_item(f"donor capture has no key {key!r} for resolved site layer "
@@ -1448,6 +1657,11 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                 prefix = torch.zeros(R, width, row_cond.shape[-1], device=dev, dtype=dtype)
                 for b, r in enumerate(rows):
                     prefix[b, width - r.shape[0]:] = r
+                if ctx is not None:
+                    # Row 0 is exactly `width` long (the conditional row, no left pad),
+                    # so segment j sits at absolute prefill position (width - n_seg) + j.
+                    ctx["n_seg"] = int(n_seg)
+                    ctx["prefill_width"] = int(width)
                 state_t = init_states(flow_lm, R, width + int(max_frames) + 2)
                 pad_t = torch.tensor(pads, device=dev, dtype=torch.long)
                 for s in state_t.values():
@@ -1512,12 +1726,20 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
         if ctx is not None:
             for entries in ctx["entries_by_layer"].values():
                 for e in entries:
-                    site_records.append({
+                    rec = {
                         "pattern": e["pattern"], "layer": e["layer"], "alpha": e["alpha"],
                         "frame_range": e["frame_range"], "donor_key": e["donor_key"],
                         "donor_frames": int(e["donor_len"]),
                         "applied_steps": [int(s) for s in e["applied_steps"]],
-                        "n_applied": len(e["applied_steps"])})
+                        "n_applied": len(e["applied_steps"])}
+                    if e.get("anchored"):
+                        rec["anchored"] = {"mode": spec["anchored"]["mode"], "k": spec["anchored"]["k"]}
+                        rec["target_positions"] = [int(x) for x in e["target_positions"]]
+                        rec["donor_positions"] = [int(x) for x in e["donor_positions"]]
+                        rec["donor_offset"] = int(e["donor_offset"])
+                        rec["applied_prefill_positions"] = [int(x) for x in e["applied_prefill_positions"]]
+                        rec["patched_rows"] = [0]
+                    site_records.append(rec)
         patch_status = "parity_inert" if is_parity else ("null_alpha0" if is_null(spec) else "applied")
         item_record = {"base": (pair or {}).get("base"), "filename": name, "mode": "parity" if is_parity else "patched",
                        "patch_status": patch_status, "live_steps": len(trace),
