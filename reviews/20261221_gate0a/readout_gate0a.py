@@ -4,8 +4,8 @@
 Adapted from reviews/20261220_trackc/sweep_readout_falsify.py: same frozen
 atilde legs (win/L10 rel1.0 + span/L12 rel0.1 LDA on R1 pools, posterior f5
 R1 threshold), but Gate-0a cells carry 15 patched items per patch_run.json
-instead of one. Cells are globbed as PTPREFILL-GATE0A-* roots under
-SWEEP_ROOT; each patched item contributes one export row keyed
+instead of one. Cells are globbed as PTPREFILL-GATE0* roots under
+SWEEP_ROOT (Gate-0a/0b); each patched item contributes one export row keyed
 "<cell_tag>::<filename>". Endpoints per (pair, cell, item): token calls at
 the pair's target js (from clean mod marked tokens) with continuous probe
 scores; integrity (frames/live_steps/patch_status) recorded per item and
@@ -57,7 +57,7 @@ for base in bases:
                      "audio": one_wav(cap_dir / "evaluator/wav", f"*__{base}{suffix}__s11.wav"),
                      "ipa": src["ipa"], "language": "pt",
                      "speaker": src.get("speaker", "pt")})
-for pr in sorted(sweep_root.glob("PTPREFILL-GATE0A-*/**/patch_run.json")):
+for pr in sorted(sweep_root.glob("PTPREFILL-GATE0*/**/patch_run.json")):
     tag = pr.parent.name  # cell root, e.g. PTPREFILL-GATE0A-L12-a1.0-host
     run = json.loads(pr.read_text())
     for it in run.get("items", []):
