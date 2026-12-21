@@ -1,0 +1,124 @@
+{
+  "url": "file:///Users/gabrielemastrapasqua/Downloads/UPB_listening_gallery_v3/index.html",
+  "browser": "/Users/gabrielemastrapasqua/.cache/puppeteer/chrome-headless-shell/mac_arm-131.0.6778.204/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "checks": {
+    "goto_ms": 1030,
+    "title": "UPB Listening Gallery v3",
+    "base": {
+      "cards": 100,
+      "audios": 323,
+      "countText": "100 shown",
+      "visibleCards": 100,
+      "bodyBlind": false,
+      "langOptions": 16,
+      "ckOptions": 72
+    },
+    "audio": {
+      "total": 323,
+      "with_duration": 323,
+      "failures": [],
+      "sample": [
+        {
+          "src": "norm__ar-dose-aa-common_voice_ar_24052986__reference.wav",
+          "duration": 6.66,
+          "readyState": 1,
+          "networkState": 2,
+          "error": null,
+          "event": "loadedmetadata",
+          "ms": 20
+        },
+        {
+          "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_B3b_S23__2000.wav",
+          "duration": 5.04,
+          "readyState": 1,
+          "networkState": 2,
+          "error": null,
+          "event": "loadedmetadata",
+          "ms": 3
+        },
+        {
+          "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_D3a-3000-natural_S23__3000.wav",
+          "duration": 5.12,
+          "readyState": 1,
+          "networkState": 2,
+          "error": null,
+          "event": "loadedmetadata",
+          "ms": 8
+        }
+      ]
+    },
+    "audio_play_probe": [
+      {
+        "src": "norm__ar-dose-aa-common_voice_ar_24052986__reference.wav",
+        "playing": true,
+        "currentTime": 0.34705,
+        "duration": 6.66
+      },
+      {
+        "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_B3b_S23__2000.wav",
+        "playing": true,
+        "currentTime": 0.359912,
+        "duration": 5.04
+      },
+      {
+        "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_D3a-3000-natural_S23__3000.wav",
+        "playing": true,
+        "currentTime": 0.358116,
+        "duration": 5.12
+      },
+      {
+        "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_D3b-3000-PTcontext_S23__3000.wav",
+        "playing": true,
+        "currentTime": 0.35767,
+        "duration": 5.04
+      },
+      {
+        "src": "norm__ar-dose-aa-common_voice_ar_24052986__gen_R1_seed11__2000__B3_recipe_replica.wav",
+        "playing": true,
+        "currentTime": 0.352187,
+        "duration": 4.64
+      }
+    ],
+    "filter_it": {
+      "countText": "9 shown",
+      "visible": 9,
+      "visibleLangs": [
+        "it"
+      ]
+    },
+    "filter_quality_pass": {
+      "countText": "9 shown",
+      "visible": 9
+    },
+    "filter_search": {
+      "countText": "0 shown",
+      "visible": 0
+    },
+    "filter_reset": {
+      "countText": "100 shown",
+      "visible": 100
+    },
+    "blind_on": {
+      "bodyBlind": true,
+      "metricsDisplay": "none",
+      "badgeDisplay": "none",
+      "noteDisplay": "block",
+      "labelledTexts": [
+        "Reference",
+        "Variant 1",
+        "Variant 1"
+      ]
+    },
+    "blind_off": {
+      "bodyBlind": false,
+      "metricsDisplay": "block",
+      "labelledTexts": [
+        "Human reference",
+        "B3b S23 @2000",
+        "B3b S23 @2000"
+      ]
+    }
+  },
+  "js_errors": [],
+  "console": []
+}
