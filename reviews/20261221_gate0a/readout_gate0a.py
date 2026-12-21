@@ -58,7 +58,7 @@ for base in bases:
                      "ipa": src["ipa"], "language": "pt",
                      "speaker": src.get("speaker", "pt")})
 for pr in sorted(sweep_root.glob("PTPREFILL-GATE0A-*/**/patch_run.json")):
-    tag = pr.parent.parent.name  # cell root, e.g. PTPREFILL-GATE0A-L12-a1.0-host
+    tag = pr.parent.name  # cell root, e.g. PTPREFILL-GATE0A-L12-a1.0-host
     run = json.loads(pr.read_text())
     for it in run.get("items", []):
         if it.get("mode") != "patched":
