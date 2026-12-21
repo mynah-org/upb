@@ -926,3 +926,16 @@ def test_anchored_a1d_spec_and_resolution():
         ap.resolve_anchored_span(host, mod, {"mode": "A1D", "k": 3})
     with pytest.raises(ap.SpecError):
         ap.validate_spec(_anchored_spec(anchored={"mode": "A9"}))
+
+
+def test_wrong_modifier_spec_and_helper():
+    norm = ap.validate_spec(_anchored_spec(anchored={"mode": "A1", "k": 1, "wrong_modifier": True}))
+    assert norm["anchored"] == {"mode": "A1", "k": 1, "wrong_modifier": True}
+    norm2 = ap.validate_spec(_anchored_spec())
+    assert "wrong_modifier" not in norm2["anchored"]  # absent keeps legacy shape
+    with pytest.raises(ap.SpecError):
+        ap.validate_spec(_anchored_spec(anchored={"mode": "A1", "wrong_modifier": "yes"}))
+    assert ap.donor_tokens_for_resolution(["a", "b"], ["a", "X"], True) == ["a", "X"]
+    assert ap.donor_tokens_for_resolution(["a", "b"], None, False) == ["a", "b"]
+    with pytest.raises(ap.SpecError):
+        ap.donor_tokens_for_resolution(["a", "b"], None, True)

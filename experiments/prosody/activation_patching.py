@@ -458,9 +458,12 @@ def validate_spec(spec: dict) -> dict:
         anch_raw = spec["anchored"]
         if not isinstance(anch_raw, dict):
             raise SpecError("anchored must be a mapping {mode: A1|A2|A1D, k?: 1|2}")
-        unknown_a = sorted(set(anch_raw) - {"mode", "k"})
+        unknown_a = sorted(set(anch_raw) - {"mode", "k", "wrong_modifier"})
         if unknown_a:
             raise SpecError(f"anchored unknown keys {unknown_a}")
+        wrong_modifier = anch_raw.get("wrong_modifier", False)
+        if not isinstance(wrong_modifier, bool):
+            raise SpecError("anchored.wrong_modifier must be a bool")
         mode = anch_raw.get("mode")
         if mode not in ("A1", "A2", "A1D"):
             raise SpecError(f"anchored.mode must be A1, A2 or A1D, got {mode!r}")
@@ -473,6 +476,8 @@ def validate_spec(spec: dict) -> dict:
             raise SpecError("anchored mode requires frame_range null on every site "
                             "(the span is resolved per item from token alignment)")
         out["anchored"] = {"mode": mode, "k": k}
+        if wrong_modifier:
+            out["anchored"]["wrong_modifier"] = True
     if "note" in spec:
         if not isinstance(spec["note"], str):
             raise SpecError("note must be a string")
@@ -509,6 +514,23 @@ def offset_from_extra(arr, label: str = "prefill offset") -> int:
     if v < 0:
         raise SpecError(f"{label} must be >= 0, got {v}")
     return v
+
+
+def donor_tokens_for_resolution(pair_donor_tokens, capture_segments, wrong_modifier):
+    """Donor symbol list for anchored span resolution (pure).
+
+    Normal mode: the selected pair's donor-side symbols (recomputed from the
+    panel IPA under the live encoder config). Wrong-modifier falsifier mode:
+    the donor CAPTURE's stored segments (the synthetic wrong-modifier
+    sequence actually generated), so resolution/alignment run in the donor
+    sequence's own coordinates. Fail-closed SpecError when the capture
+    carries no segments in wrong-modifier mode."""
+    if wrong_modifier:
+        if capture_segments is None:
+            raise SpecError("wrong_modifier mode needs donor capture segments "
+                            "(segments__<donor>) to resolve the donor span")
+        return [str(x) for x in capture_segments]
+    return list(pair_donor_tokens)
 
 
 def anchored_unapplied(entries_by_layer) -> list:
@@ -1616,11 +1638,22 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
             if spec.get("anchored"):
                 # Resolve the per-item span once (fail closed): resolver returns
                 # (host_positions, mod_positions) for target=host; abolition swaps.
+                wrong_mod = bool(spec["anchored"].get("wrong_modifier"))
+                if wrong_mod and not (target_cond == "host" and donor_cond == "mod"):
+                    _refuse_item("wrong_modifier falsifier mode is creation-only "
+                                 "(target=host, donor=mod); refusing another direction")
                 try:
                     # Symbol coordinates (CPE), not whitespace words: the live
                     # encoder segmentation defines prefill positions.
                     host_toks = cpe_symbols(cpe, pair["host"]["ipa"])
                     mod_toks = cpe_symbols(cpe, pair["mod"]["ipa"])
+                    if wrong_mod:
+                        # Donor coordinates come from the synthetic donor
+                        # capture actually generated (segments__<donor>).
+                        seg_key0 = f"segments__{donor_cond}"
+                        cap_segs = ([str(x) for x in np.asarray(capture[seg_key0]).reshape(-1).tolist()]
+                                    if seg_key0 in capture else None)
+                        mod_toks = donor_tokens_for_resolution(mod_toks, cap_segs, True)
                     h_pos, m_pos = resolve_anchored_span(host_toks, mod_toks, spec["anchored"])
                 except Exception as exc:
                     _refuse_item(str(exc))
@@ -1827,6 +1860,8 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                         "n_applied": len(e["applied_steps"])}
                     if e.get("anchored"):
                         rec["anchored"] = {"mode": spec["anchored"]["mode"], "k": spec["anchored"]["k"]}
+                        if spec["anchored"].get("wrong_modifier"):
+                            rec["anchored"]["wrong_modifier"] = True
                         rec["target_positions"] = [int(x) for x in e["target_positions"]]
                         rec["donor_positions"] = [int(x) for x in e["donor_positions"]]
                         rec["donor_offset"] = int(e["donor_offset"])
