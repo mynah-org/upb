@@ -860,3 +860,14 @@ def test_validate_donor_capture_anchored_prefill():
     with pytest.raises(ap.SpecError, match="expected offset 2"):
         ap.validate_donor_capture(_anchored_donor_capture(pair, rows=5), spec,
                                   "pairA", ap.expected_tokens_hash(pair))
+
+
+def test_cpe_symbols_delegates_and_refuses_without_segmenter():
+    from types import SimpleNamespace
+    from upbn import phonetics_v2 as v2
+    fake_cpe = SimpleNamespace(cfg=SimpleNamespace(
+        segmenter=v2.SegmenterConfig(), phonetic_word_boundaries=False))
+    syms = ap.cpe_symbols(fake_cpe, "a z a")
+    assert len(syms) == 3
+    with pytest.raises((ap.SpecError, ValueError)):
+        ap.cpe_symbols(SimpleNamespace(cfg=SimpleNamespace()), "a z a")

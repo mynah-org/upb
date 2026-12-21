@@ -480,6 +480,26 @@ def validate_spec(spec: dict) -> dict:
     return out
 
 
+def cpe_symbols(cpe, ipa) -> list:
+    """CPE symbol list under the live encoder config (delegates to the capture
+    sibling when available). Anchored spans resolve in symbol coordinates:
+    ``ipa.split()`` word indices do not address prefill positions."""
+    if _ac is not None and hasattr(_ac, "cpe_symbols"):
+        return _ac.cpe_symbols(cpe, ipa)
+    try:
+        from upbn import encoder as _enc
+        from upbn import phonetics_v2 as _v2
+    except Exception as exc:
+        raise SpecError(f"upbn encoder unavailable for CPE segmentation: {exc}") from exc
+    cfg_obj = getattr(cpe, "cfg", None)
+    seg_cfg = getattr(cfg_obj, "segmenter", None)
+    if seg_cfg is None:
+        raise SpecError("encoder config has no segmenter; cannot segment CPE symbols")
+    pb = bool(getattr(cfg_obj, "phonetic_word_boundaries", False))
+    toks = _enc._segment_tokens(_v2.normalize_ipa(str(ipa), seg_cfg), seg_cfg, pb)
+    return [str(t.text) for t in toks]
+
+
 def resolve_anchored_span(host_tokens, mod_tokens, anchored: dict):
     """-> (target_positions, donor_positions) for one pair under the anchored spec.
 
@@ -1537,8 +1557,10 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                 # Resolve the per-item span once (fail closed): resolver returns
                 # (host_positions, mod_positions) for target=host; abolition swaps.
                 try:
-                    host_toks = str(pair["host"]["ipa"]).split()
-                    mod_toks = str(pair["mod"]["ipa"]).split()
+                    # Symbol coordinates (CPE), not whitespace words: the live
+                    # encoder segmentation defines prefill positions.
+                    host_toks = cpe_symbols(cpe, pair["host"]["ipa"])
+                    mod_toks = cpe_symbols(cpe, pair["mod"]["ipa"])
                     h_pos, m_pos = resolve_anchored_span(host_toks, mod_toks, spec["anchored"])
                 except Exception as exc:
                     _refuse_item(str(exc))

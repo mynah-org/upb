@@ -667,3 +667,22 @@ def test_write_capture_default_has_no_extras(tmp_path):
 def test_prefill_capture_key_naming():
     assert ac.capture_key("tf3_prefill", 0.0, "host") == "tf3_prefill@t0.00__host"
     assert ac.capture_key("tf3_prefill", 0.0, "single") == "tf3_prefill@t0.00__single"
+
+
+def test_cpe_symbols_pt_pair_geometry():
+    # Real §57 PT pair (instrument.json of the 2026-12-21 smoke): whitespace
+    # words (26) vs CPE symbols (132) -- anchored geometry must use symbols.
+    from types import SimpleNamespace
+    from upbn import phonetics_v2 as v2
+    fake_cpe = SimpleNamespace(cfg=SimpleNamespace(
+        segmenter=v2.SegmenterConfig(), phonetic_word_boundaries=False))
+    host = ("mˌuɾɐlidˈadɨ nˈɛʃtɐ fˌɐbˈulɐ dʊ kˌɐsɐdˈoɹ sɨ ʁˌepɹɨbˈeɪŋdɨ ɐ "
+            "vˌaɪdˈadɨ dʊʃ ˌɐʃtɹˈɔluɡʊʃ kɨ kˈeɾeɪŋ ˌɐdiviɲˈaɹ ˈɐʃ kˈowzɐʃ dʊ "
+            "sˈiʊ nˌɐʊ̃ ˌeɪŋteɪŋdˈeɪŋdʊ pˈelɐ maɪˈɔɹ pˈaɾətɨ ˈɐʃ dɐ tˈɛʁɐ")
+    mod = host.replace("nˌɐʊ̃", "nˌɐ̃ʊ̃")
+    lh, lm = ac.cpe_symbols(fake_cpe, host), ac.cpe_symbols(fake_cpe, mod)
+    assert len(lh) == len(lm) > len(host.split())
+    diffs = [i for i, (a, b) in enumerate(zip(lh, lm)) if a != b]
+    assert len(diffs) == 1  # single-symbol substitution (nasalised ɐ̃)
+    with pytest.raises(ValueError):
+        ac.cpe_symbols(SimpleNamespace(cfg=SimpleNamespace()), host)  # no segmenter

@@ -347,6 +347,28 @@ def pair_tokens_hash(host_row: dict, mod_row: dict) -> str:
     return tokens_hash(str(host_row["ipa"]).split(), str(mod_row["ipa"]).split())
 
 
+def cpe_symbols(cpe, ipa) -> list:
+    """CPE symbol list for one IPA string under the live encoder config.
+
+    Anchored prefill geometry (Track C v2) lives in CPE symbol coordinates:
+    the encoder segments each whitespace word into phonetic symbols
+    (``upbn.encoder._segment_tokens`` over ``phonetics_v2.normalize_ipa``),
+    so symbol indices -- not ``ipa.split()`` word indices -- address prefill
+    positions. Raises ValueError on any unavailability; callers fail closed."""
+    try:
+        from upbn import encoder as _enc
+        from upbn import phonetics_v2 as _v2
+    except Exception as exc:
+        raise ValueError(f"upbn encoder unavailable for CPE segmentation: {exc}") from exc
+    cfg_obj = getattr(cpe, "cfg", None)
+    seg_cfg = getattr(cfg_obj, "segmenter", None)
+    if seg_cfg is None:
+        raise ValueError("encoder config has no segmenter; cannot segment CPE symbols")
+    pb = bool(getattr(cfg_obj, "phonetic_word_boundaries", False))
+    toks = _enc._segment_tokens(_v2.normalize_ipa(str(ipa), seg_cfg), seg_cfg, pb)
+    return [str(t.text) for t in toks]
+
+
 def _pair_problems(host: dict, mod: dict) -> list:
     """Matched-pair refusal reasons between two candidate rows (pure; empty list = matched)."""
     problems = []
@@ -1243,8 +1265,12 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                                   flow_lm.speaker_proj_weight)[0]
                 n_b, n_v = int(flow_lm.bos_before_voice[0].shape[0]), int(v_emb.shape[0])
                 if record and prefill_capture:
+                    try:
+                        symbols = cpe_symbols(cpe, ipa)
+                    except Exception:
+                        symbols = None  # harvest refuses below, with reason
                     state["prefill_meta"] = {"offset": n_b + n_v, "n_seg": n_seg,
-                                             "segments": str(ipa).split()}
+                                             "segments": symbols}
                 if record and pair is not None:
                     state["target_pos"] = n_b + n_v + int(pair_target_seg[pair["base"]])
                 elif record and single_row is not None:
@@ -1359,19 +1385,29 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
             prefill_extras = {}
             if prefill_capture:
                 meta = state.get("prefill_meta")
-                ok = meta is not None and len(meta["segments"]) == meta["n_seg"]
+                reason = None
+                if meta is None:
+                    reason = "prefill_meta missing"
+                elif meta.get("segments") is None:
+                    reason = "CPE symbols unavailable from live encoder config"
+                elif len(meta["segments"]) != meta["n_seg"]:
+                    reason = (f"CPE symbol count {len(meta['segments'])} != live n_seg "
+                              f"{meta['n_seg']} (encoder config mismatch)")
                 seqs = {}
-                if ok:
+                if reason is None:
                     for label, lst in sorted(prefill_local.items()):
                         if len(lst) != 1:
-                            ok = False
+                            reason = f"layer {label!r}: {len(lst)} prefill-shaped forwards, expected 1"
                             break
                         arr = lst[0].float().numpy()
                         if arr.shape[0] != meta["offset"] + meta["n_seg"] + 1:
-                            ok = False
+                            reason = (f"layer {label!r}: prefill seq {arr.shape[0]} != offset "
+                                      f"{meta['offset']} + n_seg {meta['n_seg']} + 1")
                             break
                         seqs[label] = arr
-                if ok and seqs:
+                    if reason is None and not seqs:
+                        reason = "no prefill-shaped forward captured on any tapped layer"
+                if reason is None:
                     for label, arr in seqs.items():
                         mats[(label, "prefill", PRE_FLOW_T)] = arr
                     cond_suffix = condition if mode == "pair" else "single"
@@ -1382,6 +1418,7 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                 else:
                     _record_failure({"mode": mode, "filename": (single_row or {}).get("filename") or (pair or {}).get("base"),
                                      "seed": int(seed), "status": "prefill_capture_refused",
+                                     "reason": reason,
                                      "note": "prefill forwards/seq/meta inconsistent; legacy keys only written"})
             if mode == "single":
                 payload = {}
