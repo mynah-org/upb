@@ -1,0 +1,54 @@
+{
+ "R1_states": {
+  "r1s11_child": {
+   "judged": 32,
+   "premature": 8,
+   "premature_rate": 0.25,
+   "counts": {
+    "good": 21,
+    "early": 8,
+    "never": 1,
+    "late": 3
+   },
+   "max_recon_diff": 2.651915206541844e-06
+  },
+  "parent11": {
+   "judged": 32,
+   "premature": 8,
+   "premature_rate": 0.25,
+   "counts": {
+    "good": 21,
+    "early": 8,
+    "never": 1,
+    "late": 3
+   },
+   "max_recon_diff": null
+  }
+ },
+ "D3A3000_states": {
+  "d3a3000_child": {
+   "judged": 33,
+   "premature": 7,
+   "premature_rate": 0.21212121212121213,
+   "counts": {
+    "good": 25,
+    "never": 1,
+    "early": 7,
+    "late": 1
+   },
+   "max_recon_diff": 2.351437409231494e-06
+  },
+  "parent23": {
+   "judged": 33,
+   "premature": 7,
+   "premature_rate": 0.21212121212121213,
+   "counts": {
+    "good": 25,
+    "never": 1,
+    "early": 7,
+    "late": 1
+   },
+   "max_recon_diff": null
+  }
+ }
+}
