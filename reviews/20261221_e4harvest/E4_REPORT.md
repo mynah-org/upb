@@ -16,7 +16,7 @@ AR pooled PER 0.2578 vs 0.2658 (criterion PASS both).
 
 AR probe 60-item panel (`e4_probe_tokens.jsonl`): q|k judged recall
 .556 / AUC .898 / FA .036 vs D3a@3000 .556/.880/.055 -- acquisition
-identical; ASA|ħ retained (recall 1.0, FA 0.0).
+identical; ʕ|ħ retained (recall 1.0, FA 0.0).
 
 Section-62 seed11 cell (`s62_extended.json`): D3a seed11 @3000 recall
 .521 full / .547 extension-only; delta vs parent11 CI975 excludes
