@@ -94,7 +94,9 @@ def main(argv):
             f" --evaluator {EVAL} --weights ema > {{run_dir}}/gen.log 2>&1; rc=$?; {RESULT_SNIPPET}"
         )
         entry = {"id": f"SA-E1-DGX2-A3-{cell}-1", "command": cmd, "status": "PENDING",
-                 "depends": []}
+                 "depends": [], "pass_statuses": ["COMPLETE"],
+                 "expect": {"version": 1, "stages": [{"name": "patch", "nonempty": [
+                     out_run + "/patch_run.json", out_run + "/PATCHED.json"]}]}}
         (smoke if cell == "C9" else batch).append(entry)
     (out_dir / "a3_smoke_entries.json").write_text(json.dumps(smoke, indent=1) + "\n")
     (out_dir / "a3_batch_entries.json").write_text(json.dumps(batch, indent=1) + "\n")
