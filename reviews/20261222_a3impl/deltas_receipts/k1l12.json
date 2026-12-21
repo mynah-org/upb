@@ -1,0 +1,1901 @@
+{
+ "below_floor": false,
+ "captures_root": {
+  "listing": [
+   {
+    "name": "pt__10107_11436_000816__capture.npz",
+    "sha256": "4900001918a61867295e413c289b58275500f66576c0d0ecdf7bb776463414e9"
+   },
+   {
+    "name": "pt__10250_6390_000016__capture.npz",
+    "sha256": "96651f7f6a5a5a7b7fa4cb3f0f14a12ac910b952e1a34bcf41d3c8b92b00f59b"
+   },
+   {
+    "name": "pt__12249_10229_000212__capture.npz",
+    "sha256": "5215462c7f5f18a81b211c17d506d48a460d7c4f38656f0f36ff1dcf2481fcc9"
+   },
+   {
+    "name": "pt__12249_10229_000259__capture.npz",
+    "sha256": "e1142ab8aa2b27687d8f21120c1ba1592561b97a7c71651ae910c72da5b0f199"
+   },
+   {
+    "name": "pt__12865_13396_000016__capture.npz",
+    "sha256": "b6b0738f7b703cb34c2840a7dc9473c35f1247f6545aaf66283f60719ce8552b"
+   },
+   {
+    "name": "pt__2959_2564_000005__capture.npz",
+    "sha256": "afa3a47a09563bff211714321867727f5caa5ac90b7b4fece8faf4fb1cdec1c3"
+   },
+   {
+    "name": "pt__2959_2564_000020__capture.npz",
+    "sha256": "fd09bd45a6f6e7a4da30ac3b96dc7eee9e91b62e20328dd52b819259e1853135"
+   },
+   {
+    "name": "pt__4367_3648_000117__capture.npz",
+    "sha256": "d7577b71622fb1b60471de0857cff52672a4a5bb35aa11f6bdfce024c01974c8"
+   },
+   {
+    "name": "pt__5677_4272_000136__capture.npz",
+    "sha256": "ba236f4aacdc717c72d62efe22ef270fd9c4b34a2ecfc67f993bc3cd91f20635"
+   },
+   {
+    "name": "pt__5677_4272_000173__capture.npz",
+    "sha256": "12fdaf0c4a98fffdbf29f4aeac3fcd6424bb2e4263ff60e32825b41ec81167f8"
+   },
+   {
+    "name": "pt__5888_4811_000001__capture.npz",
+    "sha256": "6ad6bac0e0485d68d2e126b3e540eeb7b9a17ab88443d32bab3a2d438ffafbf6"
+   },
+   {
+    "name": "pt__5888_5270_000002__capture.npz",
+    "sha256": "92b2ba7d093fdc28f5a6de0ee24b33d1e8eddc5e32b29e1ae187a6b12f553c18"
+   },
+   {
+    "name": "pt__7028_5323_000018__capture.npz",
+    "sha256": "06ee98c6bf7c215b135ff8d7376e41b51e1ad12c4c5542788b5eb52077682a2e"
+   },
+   {
+    "name": "pt__9217_6390_000016__capture.npz",
+    "sha256": "471a70aa6c33dc3bd928d953c0516367c7a03439ba157db5de5134a98bb488c4"
+   },
+   {
+    "name": "pt__9217_6390_000031__capture.npz",
+    "sha256": "39fc3dbfe9faa3cf9e029154f01dc238fbfb0723066824d0dd3086cb02aad620"
+   }
+  ],
+  "path": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B"
+ },
+ "counts": {
+  "excluded": 0,
+  "panel_pairs": 15,
+  "qualified": 15,
+  "refusals": 0
+ },
+ "estimator_universe": [
+  "pt__10107_11436_000816",
+  "pt__10250_6390_000016",
+  "pt__12249_10229_000212",
+  "pt__12249_10229_000259",
+  "pt__12865_13396_000016",
+  "pt__2959_2564_000005",
+  "pt__2959_2564_000020",
+  "pt__4367_3648_000117",
+  "pt__5677_4272_000136",
+  "pt__5677_4272_000173",
+  "pt__5888_4811_000001",
+  "pt__5888_5270_000002",
+  "pt__7028_5323_000018",
+  "pt__9217_6390_000016",
+  "pt__9217_6390_000031"
+ ],
+ "layers": {
+  "12": {
+   "files": [
+    {
+     "estimator_pair_ids": [
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__10107_11436_000816_L12.npz",
+     "held_out_pair_id": "pt__10107_11436_000816",
+     "norms": {
+      "tgt": 5.281141102379814,
+      "wrong": 6.137703427390253,
+      "zs": 5.857053382036486
+     },
+     "sha256": "fe9bf40d4a968c0bc87dc316bffda3f03810d72a327fdca731ecc84e61d768df",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__10250_6390_000016_L12.npz",
+     "held_out_pair_id": "pt__10250_6390_000016",
+     "norms": {
+      "tgt": 5.340969901748906,
+      "wrong": 6.164941265672819,
+      "zs": 5.939974763100694
+     },
+     "sha256": "9e65a143c6db49307e6de4eb5617065a70a29ebe6eac9a15d49dc2e485eaf91b",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__12249_10229_000212_L12.npz",
+     "held_out_pair_id": "pt__12249_10229_000212",
+     "norms": {
+      "tgt": 5.412026948550015,
+      "wrong": 6.547489960706939,
+      "zs": 6.063171971104603
+     },
+     "sha256": "6010d3cf11d746aef9fcb88a022113ba66c7a7236821e72548a6567d295f6360",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__12249_10229_000259_L12.npz",
+     "held_out_pair_id": "pt__12249_10229_000259",
+     "norms": {
+      "tgt": 5.399453369795217,
+      "wrong": 6.4567778089030625,
+      "zs": 6.088951295630969
+     },
+     "sha256": "5457b004062544b8898ccfc769905a1cbf2450858bcdf000aa37c25f285756c4",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__12865_13396_000016_L12.npz",
+     "held_out_pair_id": "pt__12865_13396_000016",
+     "norms": {
+      "tgt": 5.338810946623777,
+      "wrong": 6.195509074044736,
+      "zs": 5.939327578227702
+     },
+     "sha256": "f02953ac41b05479bba245b92671f6f5f609d361af003ccd2e7aad7710305556",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__2959_2564_000005_L12.npz",
+     "held_out_pair_id": "pt__2959_2564_000005",
+     "norms": {
+      "tgt": 5.44111202332582,
+      "wrong": 6.611318854629431,
+      "zs": 6.181282630247434
+     },
+     "sha256": "44d7a3ac425f98199d7b2d30f9922cffffec7266adbe38f07c15805923447c45",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__2959_2564_000020_L12.npz",
+     "held_out_pair_id": "pt__2959_2564_000020",
+     "norms": {
+      "tgt": 5.298385345121438,
+      "wrong": 6.165436032631517,
+      "zs": 5.909578396790517
+     },
+     "sha256": "1472263e3f46bcb78e4306c255a3aa915de79351a1fcd7efe14dfdb248614987",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__4367_3648_000117_L12.npz",
+     "held_out_pair_id": "pt__4367_3648_000117",
+     "norms": {
+      "tgt": 5.353018159721905,
+      "wrong": 6.335788157612755,
+      "zs": 6.087315827039393
+     },
+     "sha256": "880eac5dfc81eb1ca32179f7d9e383bdb64cc45691bc553222d8fb2b6da7cb8d",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__5677_4272_000136_L12.npz",
+     "held_out_pair_id": "pt__5677_4272_000136",
+     "norms": {
+      "tgt": 5.291278501134872,
+      "wrong": 6.25618969284055,
+      "zs": 5.932806797970514
+     },
+     "sha256": "8725ca40ee2fc9daf75130c08ce13e89aa1b87ed4164cb5d98511428c7b614f7",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__5677_4272_000173_L12.npz",
+     "held_out_pair_id": "pt__5677_4272_000173",
+     "norms": {
+      "tgt": 5.29726655781773,
+      "wrong": 6.319030933462658,
+      "zs": 5.935592036014291
+     },
+     "sha256": "ef88d90b074c10695421fa7269666d864868279539baf0fe31438a8bf45c536e",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__5888_4811_000001_L12.npz",
+     "held_out_pair_id": "pt__5888_4811_000001",
+     "norms": {
+      "tgt": 5.458171405371306,
+      "wrong": 6.366935076410349,
+      "zs": 5.973229411495903
+     },
+     "sha256": "8c9482ddbdd09bbea36bc3fa56412f695cb8353306194b8019ce39ca45305aac",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__5888_5270_000002_L12.npz",
+     "held_out_pair_id": "pt__5888_5270_000002",
+     "norms": {
+      "tgt": 5.429820629729286,
+      "wrong": 6.586457173330683,
+      "zs": 6.156806926046543
+     },
+     "sha256": "512f161a144cec6bc137978b4c7aa5351615873d2868f384d8dce0771e989141",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__9217_6390_000016",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__7028_5323_000018_L12.npz",
+     "held_out_pair_id": "pt__7028_5323_000018",
+     "norms": {
+      "tgt": 5.434792789908966,
+      "wrong": 6.611279885832505,
+      "zs": 6.168746615798003
+     },
+     "sha256": "cf7b8e2b0ddc285ce707a10929a715d74149d5da02f8410a7ec630909af504d1",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000031"
+     ],
+     "file": "delta_pt__9217_6390_000016_L12.npz",
+     "held_out_pair_id": "pt__9217_6390_000016",
+     "norms": {
+      "tgt": 5.384503932355166,
+      "wrong": 6.219231029092524,
+      "zs": 5.884578724391959
+     },
+     "sha256": "301a67ba7c39cc5118bc84f7bfc7b28a92de590533388d0764e7ba102052863a",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    },
+    {
+     "estimator_pair_ids": [
+      "pt__10107_11436_000816",
+      "pt__10250_6390_000016",
+      "pt__12249_10229_000212",
+      "pt__12249_10229_000259",
+      "pt__12865_13396_000016",
+      "pt__2959_2564_000005",
+      "pt__2959_2564_000020",
+      "pt__4367_3648_000117",
+      "pt__5677_4272_000136",
+      "pt__5677_4272_000173",
+      "pt__5888_4811_000001",
+      "pt__5888_5270_000002",
+      "pt__7028_5323_000018",
+      "pt__9217_6390_000016"
+     ],
+     "file": "delta_pt__9217_6390_000031_L12.npz",
+     "held_out_pair_id": "pt__9217_6390_000031",
+     "norms": {
+      "tgt": 5.4300287071258335,
+      "wrong": 6.414838510430339,
+      "zs": 6.023020318732665
+     },
+     "sha256": "eb0fc0c8e83fc9733397168e52ed5f689d647ef45b35ae9cd00cf688f1951c14",
+     "vector_names": [
+      "tgt",
+      "wrong",
+      "zs"
+     ]
+    }
+   ],
+   "form": "full",
+   "wrong_status_by_pair": {
+    "pt__10107_11436_000816": "ok",
+    "pt__10250_6390_000016": "ok",
+    "pt__12249_10229_000212": "ok",
+    "pt__12249_10229_000259": "ok",
+    "pt__12865_13396_000016": "ok",
+    "pt__2959_2564_000005": "ok",
+    "pt__2959_2564_000020": "ok",
+    "pt__4367_3648_000117": "ok",
+    "pt__5677_4272_000136": "ok",
+    "pt__5677_4272_000173": "ok",
+    "pt__5888_4811_000001": "ok",
+    "pt__5888_5270_000002": "ok",
+    "pt__7028_5323_000018": "ok",
+    "pt__9217_6390_000016": "ok",
+    "pt__9217_6390_000031": "ok"
+   }
+  }
+ },
+ "pairs": [
+  {
+   "base": "pt__10107_11436_000816",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__10107_11436_000816__capture.npz",
+     "sha256": "4900001918a61867295e413c289b58275500f66576c0d0ecdf7bb776463414e9",
+     "tokens_hash": "63d8f6b9bfea800cab1e25e6631fd68a232b733e9b944bdb70f99f33f56fab45",
+     "tokens_hash_expected": "63d8f6b9bfea800cab1e25e6631fd68a232b733e9b944bdb70f99f33f56fab45"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__10107_11436_000816__wrongmod__capture.npz",
+     "sha256": "90cd1128374f406eaeb0fa17ea1004bd6500cab57b62deca7331fdeb6c0961ba",
+     "synth_base": "pt__10107_11436_000816__wrongmod"
+    }
+   },
+   "common_prefix": 72,
+   "common_suffix": 46,
+   "diff_index": 72,
+   "host_filename": "pt__10107_11436_000816__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       137
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       184,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       137
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       184,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      137
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__10107_11436_000816__replace_nasal",
+   "pair_id": "pt__10107_11436_000816",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     73
+    ],
+    "mod_seg": [
+     73
+    ],
+    "wrong_seg": [
+     73
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 119,
+    "mod": 119,
+    "wrong": 119
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__10250_6390_000016",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__10250_6390_000016__capture.npz",
+     "sha256": "96651f7f6a5a5a7b7fa4cb3f0f14a12ac910b952e1a34bcf41d3c8b92b00f59b",
+     "tokens_hash": "a81493d3088a9c0937ec2d612579d1dc54c47c2b455dc93f394b4de16d6da251",
+     "tokens_hash_expected": "a81493d3088a9c0937ec2d612579d1dc54c47c2b455dc93f394b4de16d6da251"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__10250_6390_000016__wrongmod__capture.npz",
+     "sha256": "92dfc2ca3feaff5bf8c3eef383294140d3b39b36addce01ad713eb5bfc5d59eb",
+     "synth_base": "pt__10250_6390_000016__wrongmod"
+    }
+   },
+   "common_prefix": 62,
+   "common_suffix": 53,
+   "diff_index": 62,
+   "host_filename": "pt__10250_6390_000016__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       127
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       181,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       127
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       181,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      127
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__10250_6390_000016__replace_nasal",
+   "pair_id": "pt__10250_6390_000016",
+   "polarity": {
+    "host_symbol": "ɐ",
+    "mod_symbol": "ɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     63
+    ],
+    "mod_seg": [
+     63
+    ],
+    "wrong_seg": [
+     63
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 116,
+    "mod": 116,
+    "wrong": 116
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__12249_10229_000212",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__12249_10229_000212__capture.npz",
+     "sha256": "5215462c7f5f18a81b211c17d506d48a460d7c4f38656f0f36ff1dcf2481fcc9",
+     "tokens_hash": "a8b78f4f8ffb21d7d70bbc7f4a0cf2f030db044109719294015b78f477d1015a",
+     "tokens_hash_expected": "a8b78f4f8ffb21d7d70bbc7f4a0cf2f030db044109719294015b78f477d1015a"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__12249_10229_000212__wrongmod__capture.npz",
+     "sha256": "6b4602e6007f82d403ab828e83f3929a77283a8c2a09c00cb7ca4ae26d635b96",
+     "synth_base": "pt__12249_10229_000212__wrongmod"
+    }
+   },
+   "common_prefix": 2,
+   "common_suffix": 99,
+   "diff_index": 2,
+   "host_filename": "pt__12249_10229_000212__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       67
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       167,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       67
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       167,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      67
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__12249_10229_000212__replace_nasal",
+   "pair_id": "pt__12249_10229_000212",
+   "polarity": {
+    "host_symbol": "ɐ",
+    "mod_symbol": "ɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     3
+    ],
+    "mod_seg": [
+     3
+    ],
+    "wrong_seg": [
+     3
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 102,
+    "mod": 102,
+    "wrong": 102
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__12249_10229_000259",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__12249_10229_000259__capture.npz",
+     "sha256": "e1142ab8aa2b27687d8f21120c1ba1592561b97a7c71651ae910c72da5b0f199",
+     "tokens_hash": "e1198fe650e75e7634688d740a8d8892dc23e2f55ed1f3f45db2d5d3ea4b90cf",
+     "tokens_hash_expected": "e1198fe650e75e7634688d740a8d8892dc23e2f55ed1f3f45db2d5d3ea4b90cf"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__12249_10229_000259__wrongmod__capture.npz",
+     "sha256": "9807e5718d1863c82ddc6dc5397b24497341d1791883469f14213db30fab4bab",
+     "synth_base": "pt__12249_10229_000259__wrongmod"
+    }
+   },
+   "common_prefix": 65,
+   "common_suffix": 40,
+   "diff_index": 65,
+   "host_filename": "pt__12249_10229_000259__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       130
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       171,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       130
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       171,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      130
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__12249_10229_000259__replace_nasal",
+   "pair_id": "pt__12249_10229_000259",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     66
+    ],
+    "mod_seg": [
+     66
+    ],
+    "wrong_seg": [
+     66
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 106,
+    "mod": 106,
+    "wrong": 106
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__12865_13396_000016",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__12865_13396_000016__capture.npz",
+     "sha256": "b6b0738f7b703cb34c2840a7dc9473c35f1247f6545aaf66283f60719ce8552b",
+     "tokens_hash": "e68d6136e7974e1b6621149192039ea47ccfd01ecd1487b64e6a88c160812ac5",
+     "tokens_hash_expected": "e68d6136e7974e1b6621149192039ea47ccfd01ecd1487b64e6a88c160812ac5"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__12865_13396_000016__wrongmod__capture.npz",
+     "sha256": "f1f4a528e621f216ec9c50394aad80922c5154bf7842ea8410dfc55e5114adb5",
+     "synth_base": "pt__12865_13396_000016__wrongmod"
+    }
+   },
+   "common_prefix": 90,
+   "common_suffix": 20,
+   "diff_index": 90,
+   "host_filename": "pt__12865_13396_000016__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       155
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       155
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      155
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__12865_13396_000016__replace_nasal",
+   "pair_id": "pt__12865_13396_000016",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     91
+    ],
+    "mod_seg": [
+     91
+    ],
+    "wrong_seg": [
+     91
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 111,
+    "mod": 111,
+    "wrong": 111
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__2959_2564_000005",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__2959_2564_000005__capture.npz",
+     "sha256": "afa3a47a09563bff211714321867727f5caa5ac90b7b4fece8faf4fb1cdec1c3",
+     "tokens_hash": "73323a9c0ae3329b1f360a60a91c2af09477b01fe984bd178c467d7c25cdf6e5",
+     "tokens_hash_expected": "73323a9c0ae3329b1f360a60a91c2af09477b01fe984bd178c467d7c25cdf6e5"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__2959_2564_000005__wrongmod__capture.npz",
+     "sha256": "d37af37642deb32cd9a7a02dc127187d3cdbbe2aeb98b5cd36c346bc4ab96987",
+     "synth_base": "pt__2959_2564_000005__wrongmod"
+    }
+   },
+   "common_prefix": 95,
+   "common_suffix": 15,
+   "diff_index": 95,
+   "host_filename": "pt__2959_2564_000005__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       160
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       160
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      160
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__2959_2564_000005__replace_nasal",
+   "pair_id": "pt__2959_2564_000005",
+   "polarity": {
+    "host_symbol": "ˌɐ",
+    "mod_symbol": "ˌɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     96
+    ],
+    "mod_seg": [
+     96
+    ],
+    "wrong_seg": [
+     96
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 111,
+    "mod": 111,
+    "wrong": 111
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__2959_2564_000020",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__2959_2564_000020__capture.npz",
+     "sha256": "fd09bd45a6f6e7a4da30ac3b96dc7eee9e91b62e20328dd52b819259e1853135",
+     "tokens_hash": "95bd419954559cf96d543148a49d1bace2034531b359f3cca465acd7e7493f44",
+     "tokens_hash_expected": "95bd419954559cf96d543148a49d1bace2034531b359f3cca465acd7e7493f44"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__2959_2564_000020__wrongmod__capture.npz",
+     "sha256": "8b0ba3767523cd9466f7db6630f6c9e32591b04828406dfb0e8fdf0243f524cb",
+     "synth_base": "pt__2959_2564_000020__wrongmod"
+    }
+   },
+   "common_prefix": 39,
+   "common_suffix": 68,
+   "diff_index": 39,
+   "host_filename": "pt__2959_2564_000020__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       104
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       173,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       104
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       173,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      104
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__2959_2564_000020__replace_nasal",
+   "pair_id": "pt__2959_2564_000020",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     40
+    ],
+    "mod_seg": [
+     40
+    ],
+    "wrong_seg": [
+     40
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 108,
+    "mod": 108,
+    "wrong": 108
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__4367_3648_000117",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__4367_3648_000117__capture.npz",
+     "sha256": "d7577b71622fb1b60471de0857cff52672a4a5bb35aa11f6bdfce024c01974c8",
+     "tokens_hash": "8e5a8c5963a3b113f1c0583e1a43d57564cf891f0863d68567a6cef5e94c9aa3",
+     "tokens_hash_expected": "8e5a8c5963a3b113f1c0583e1a43d57564cf891f0863d68567a6cef5e94c9aa3"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__4367_3648_000117__wrongmod__capture.npz",
+     "sha256": "90abb22e977a955a4024ddb05c1d4b199fc5586bb7100e6ffda0b73b738dc19a",
+     "synth_base": "pt__4367_3648_000117__wrongmod"
+    }
+   },
+   "common_prefix": 94,
+   "common_suffix": 38,
+   "diff_index": 94,
+   "host_filename": "pt__4367_3648_000117__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       159
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       198,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       159
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       198,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      159
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__4367_3648_000117__replace_nasal",
+   "pair_id": "pt__4367_3648_000117",
+   "polarity": {
+    "host_symbol": "ˌɐ",
+    "mod_symbol": "ˌɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     95
+    ],
+    "mod_seg": [
+     95
+    ],
+    "wrong_seg": [
+     95
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 133,
+    "mod": 133,
+    "wrong": 133
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__5677_4272_000136",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__5677_4272_000136__capture.npz",
+     "sha256": "ba236f4aacdc717c72d62efe22ef270fd9c4b34a2ecfc67f993bc3cd91f20635",
+     "tokens_hash": "d8aa72fd155313557b86ea0c2024c0b1138496dfc5bde4b684b5af906a4262a3",
+     "tokens_hash_expected": "d8aa72fd155313557b86ea0c2024c0b1138496dfc5bde4b684b5af906a4262a3"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__5677_4272_000136__wrongmod__capture.npz",
+     "sha256": "47b0f304b28184cb29ecd63223718a18a6c6ffa34d5dfff5b21a2d29fd5a66cd",
+     "synth_base": "pt__5677_4272_000136__wrongmod"
+    }
+   },
+   "common_prefix": 38,
+   "common_suffix": 57,
+   "diff_index": 38,
+   "host_filename": "pt__5677_4272_000136__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       103
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       161,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       103
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       161,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      103
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__5677_4272_000136__replace_nasal",
+   "pair_id": "pt__5677_4272_000136",
+   "polarity": {
+    "host_symbol": "ɐ",
+    "mod_symbol": "ɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     39
+    ],
+    "mod_seg": [
+     39
+    ],
+    "wrong_seg": [
+     39
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 96,
+    "mod": 96,
+    "wrong": 96
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__5677_4272_000173",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__5677_4272_000173__capture.npz",
+     "sha256": "12fdaf0c4a98fffdbf29f4aeac3fcd6424bb2e4263ff60e32825b41ec81167f8",
+     "tokens_hash": "c2283149be0ef34beca0635cb0ebebc7d9e77d99a90e5f907fd358db24cd3c9b",
+     "tokens_hash_expected": "c2283149be0ef34beca0635cb0ebebc7d9e77d99a90e5f907fd358db24cd3c9b"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__5677_4272_000173__wrongmod__capture.npz",
+     "sha256": "ff768de78a24fb174404e8246ff7b6964b8a34f76604a94a2e14655577ddde2d",
+     "synth_base": "pt__5677_4272_000173__wrongmod"
+    }
+   },
+   "common_prefix": 1,
+   "common_suffix": 114,
+   "diff_index": 1,
+   "host_filename": "pt__5677_4272_000173__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       66
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       181,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       66
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       181,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      66
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__5677_4272_000173__replace_nasal",
+   "pair_id": "pt__5677_4272_000173",
+   "polarity": {
+    "host_symbol": "ɐ",
+    "mod_symbol": "ɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     2
+    ],
+    "mod_seg": [
+     2
+    ],
+    "wrong_seg": [
+     2
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 116,
+    "mod": 116,
+    "wrong": 116
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__5888_4811_000001",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__5888_4811_000001__capture.npz",
+     "sha256": "6ad6bac0e0485d68d2e126b3e540eeb7b9a17ab88443d32bab3a2d438ffafbf6",
+     "tokens_hash": "100f9378b9f5169d557d016bdf5bc9e8fcd12593cc95b8a6fc1fe3db73452efc",
+     "tokens_hash_expected": "100f9378b9f5169d557d016bdf5bc9e8fcd12593cc95b8a6fc1fe3db73452efc"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__5888_4811_000001__wrongmod__capture.npz",
+     "sha256": "f433ccea448d71dd56c70e7b28719a818218429c11ba14aa7f5982fedae60aba",
+     "synth_base": "pt__5888_4811_000001__wrongmod"
+    }
+   },
+   "common_prefix": 14,
+   "common_suffix": 100,
+   "diff_index": 14,
+   "host_filename": "pt__5888_4811_000001__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       79
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       180,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       79
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       180,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      79
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__5888_4811_000001__replace_nasal",
+   "pair_id": "pt__5888_4811_000001",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     15
+    ],
+    "mod_seg": [
+     15
+    ],
+    "wrong_seg": [
+     15
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 115,
+    "mod": 115,
+    "wrong": 115
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__5888_5270_000002",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__5888_5270_000002__capture.npz",
+     "sha256": "92b2ba7d093fdc28f5a6de0ee24b33d1e8eddc5e32b29e1ae187a6b12f553c18",
+     "tokens_hash": "92e3632cddea83f7e5ee68f86ab0534326100bec1778f5a1b407f4b3078160b8",
+     "tokens_hash_expected": "92e3632cddea83f7e5ee68f86ab0534326100bec1778f5a1b407f4b3078160b8"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__5888_5270_000002__wrongmod__capture.npz",
+     "sha256": "6fc3c25e01b9d8791507f86c71deb74b0d6a1490581818c55219d8e9d5d2e4fa",
+     "synth_base": "pt__5888_5270_000002__wrongmod"
+    }
+   },
+   "common_prefix": 94,
+   "common_suffix": 37,
+   "diff_index": 94,
+   "host_filename": "pt__5888_5270_000002__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       159
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       197,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       159
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       197,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      159
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__5888_5270_000002__replace_nasal",
+   "pair_id": "pt__5888_5270_000002",
+   "polarity": {
+    "host_symbol": "ˌɐ",
+    "mod_symbol": "ˌɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     95
+    ],
+    "mod_seg": [
+     95
+    ],
+    "wrong_seg": [
+     95
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 132,
+    "mod": 132,
+    "wrong": 132
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__7028_5323_000018",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__7028_5323_000018__capture.npz",
+     "sha256": "06ee98c6bf7c215b135ff8d7376e41b51e1ad12c4c5542788b5eb52077682a2e",
+     "tokens_hash": "52b3637699a8f62e3fa69c5790731ff6df538660752f3480e30bc5d2574f278a",
+     "tokens_hash_expected": "52b3637699a8f62e3fa69c5790731ff6df538660752f3480e30bc5d2574f278a"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__7028_5323_000018__wrongmod__capture.npz",
+     "sha256": "38550776e3d50ecef23c877303b092acf0c5d569beea906dd36d575d52a606c6",
+     "synth_base": "pt__7028_5323_000018__wrongmod"
+    }
+   },
+   "common_prefix": 108,
+   "common_suffix": 11,
+   "diff_index": 108,
+   "host_filename": "pt__7028_5323_000018__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       173
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       185,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       173
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       185,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      173
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__7028_5323_000018__replace_nasal",
+   "pair_id": "pt__7028_5323_000018",
+   "polarity": {
+    "host_symbol": "ˌɐ",
+    "mod_symbol": "ˌɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     109
+    ],
+    "mod_seg": [
+     109
+    ],
+    "wrong_seg": [
+     109
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 120,
+    "mod": 120,
+    "wrong": 120
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__9217_6390_000016",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__9217_6390_000016__capture.npz",
+     "sha256": "471a70aa6c33dc3bd928d953c0516367c7a03439ba157db5de5134a98bb488c4",
+     "tokens_hash": "e1b8b24a3267e6ce23daaca96d848f829d45f39fb24ed952a6246a2432a34ebe",
+     "tokens_hash_expected": "e1b8b24a3267e6ce23daaca96d848f829d45f39fb24ed952a6246a2432a34ebe"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__9217_6390_000016__wrongmod__capture.npz",
+     "sha256": "9190d77679b2be36af77c6a5878b7fe365334b2a2bb97282b89a4b0ca16d7250",
+     "synth_base": "pt__9217_6390_000016__wrongmod"
+    }
+   },
+   "common_prefix": 99,
+   "common_suffix": 11,
+   "diff_index": 99,
+   "host_filename": "pt__9217_6390_000016__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       164
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       164
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       176,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      164
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__9217_6390_000016__replace_nasal",
+   "pair_id": "pt__9217_6390_000016",
+   "polarity": {
+    "host_symbol": "ˈɐ",
+    "mod_symbol": "ˈɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     100
+    ],
+    "mod_seg": [
+     100
+    ],
+    "wrong_seg": [
+     100
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 111,
+    "mod": 111,
+    "wrong": 111
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  },
+  {
+   "base": "pt__9217_6390_000031",
+   "captures": {
+    "hostmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pt__9217_6390_000031__capture.npz",
+     "sha256": "39fc3dbfe9faa3cf9e029154f01dc238fbfb0723066824d0dd3086cb02aad620",
+     "tokens_hash": "262a428514de9189f453a946236512ad2820818806294ae090747f004d66be3a",
+     "tokens_hash_expected": "262a428514de9189f453a946236512ad2820818806294ae090747f004d66be3a"
+    },
+    "wrongmod": {
+     "file": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD/pt__9217_6390_000031__wrongmod__capture.npz",
+     "sha256": "65c7c5367450fdad2ffa29d5ac23ab544adc036ecd6751789107f3dc54886c4c",
+     "synth_base": "pt__9217_6390_000031__wrongmod"
+    }
+   },
+   "common_prefix": 29,
+   "common_suffix": 83,
+   "diff_index": 29,
+   "host_filename": "pt__9217_6390_000031__base",
+   "layers": {
+    "12": {
+     "host": {
+      "abs_rows": [
+       94
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__host",
+      "offset": 64,
+      "shape": [
+       178,
+       1024
+      ]
+     },
+     "mod": {
+      "abs_rows": [
+       94
+      ],
+      "key": "transformer.layers.12_prefill@t0.00__mod",
+      "offset": 64,
+      "shape": [
+       178,
+       1024
+      ]
+     },
+     "wrong_abs_rows": [
+      94
+     ],
+     "wrong_key": "transformer.layers.12_prefill@t0.00__mod",
+     "wrong_offset": 64,
+     "wrong_status": "ok"
+    }
+   },
+   "mod_filename": "pt__9217_6390_000031__replace_nasal",
+   "pair_id": "pt__9217_6390_000031",
+   "polarity": {
+    "host_symbol": "ɐ",
+    "mod_symbol": "ɐ̃",
+    "ok": true
+   },
+   "positions": {
+    "host_seg": [
+     30
+    ],
+    "mod_seg": [
+     30
+    ],
+    "wrong_seg": [
+     30
+    ]
+   },
+   "qualification": {
+    "qualified": true,
+    "reasons": []
+   },
+   "segment_counts": {
+    "host": 113,
+    "mod": 113,
+    "wrong": 113
+   },
+   "source": "filename_suffix",
+   "verdict": "SUBSTITUTION_SPAN"
+  }
+ ],
+ "panel": {
+  "n_rows": 30,
+  "path": "/home/gabriele/upb-runtime/staging-ptpatch/pt_nasal_pairs.jsonl",
+  "sha256": "ee64e1b670346d7061782bebafe2d64ca6bd945812cd26525e4e81b8b0fd05f6"
+ },
+ "params": {
+  "coordinate_system": "symbol",
+  "floor": 12,
+  "k": 1,
+  "layers": [
+   12
+  ]
+ },
+ "refusals": [],
+ "schema": "upb-a3-delta-build/1",
+ "tool": "a3_build_deltas",
+ "wrongmod": {
+  "info": {
+   "arg": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD",
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-WRONGMOD",
+   "form": "dir_scan",
+   "manifest": null,
+   "manifest_sha256": null
+  },
+  "listing": [
+   {
+    "name": "pt__10107_11436_000816__wrongmod__capture.npz",
+    "sha256": "90cd1128374f406eaeb0fa17ea1004bd6500cab57b62deca7331fdeb6c0961ba"
+   },
+   {
+    "name": "pt__10250_6390_000016__wrongmod__capture.npz",
+    "sha256": "92dfc2ca3feaff5bf8c3eef383294140d3b39b36addce01ad713eb5bfc5d59eb"
+   },
+   {
+    "name": "pt__12249_10229_000212__wrongmod__capture.npz",
+    "sha256": "6b4602e6007f82d403ab828e83f3929a77283a8c2a09c00cb7ca4ae26d635b96"
+   },
+   {
+    "name": "pt__12249_10229_000259__wrongmod__capture.npz",
+    "sha256": "9807e5718d1863c82ddc6dc5397b24497341d1791883469f14213db30fab4bab"
+   },
+   {
+    "name": "pt__12865_13396_000016__wrongmod__capture.npz",
+    "sha256": "f1f4a528e621f216ec9c50394aad80922c5154bf7842ea8410dfc55e5114adb5"
+   },
+   {
+    "name": "pt__2959_2564_000005__wrongmod__capture.npz",
+    "sha256": "d37af37642deb32cd9a7a02dc127187d3cdbbe2aeb98b5cd36c346bc4ab96987"
+   },
+   {
+    "name": "pt__2959_2564_000020__wrongmod__capture.npz",
+    "sha256": "8b0ba3767523cd9466f7db6630f6c9e32591b04828406dfb0e8fdf0243f524cb"
+   },
+   {
+    "name": "pt__4367_3648_000117__wrongmod__capture.npz",
+    "sha256": "90abb22e977a955a4024ddb05c1d4b199fc5586bb7100e6ffda0b73b738dc19a"
+   },
+   {
+    "name": "pt__5677_4272_000136__wrongmod__capture.npz",
+    "sha256": "47b0f304b28184cb29ecd63223718a18a6c6ffa34d5dfff5b21a2d29fd5a66cd"
+   },
+   {
+    "name": "pt__5677_4272_000173__wrongmod__capture.npz",
+    "sha256": "ff768de78a24fb174404e8246ff7b6964b8a34f76604a94a2e14655577ddde2d"
+   },
+   {
+    "name": "pt__5888_4811_000001__wrongmod__capture.npz",
+    "sha256": "f433ccea448d71dd56c70e7b28719a818218429c11ba14aa7f5982fedae60aba"
+   },
+   {
+    "name": "pt__5888_5270_000002__wrongmod__capture.npz",
+    "sha256": "6fc3c25e01b9d8791507f86c71deb74b0d6a1490581818c55219d8e9d5d2e4fa"
+   },
+   {
+    "name": "pt__7028_5323_000018__wrongmod__capture.npz",
+    "sha256": "38550776e3d50ecef23c877303b092acf0c5d569beea906dd36d575d52a606c6"
+   },
+   {
+    "name": "pt__9217_6390_000016__wrongmod__capture.npz",
+    "sha256": "9190d77679b2be36af77c6a5878b7fe365334b2a2bb97282b89a4b0ca16d7250"
+   },
+   {
+    "name": "pt__9217_6390_000031__wrongmod__capture.npz",
+    "sha256": "65c7c5367450fdad2ffa29d5ac23ab544adc036ecd6751789107f3dc54886c4c"
+   }
+  ],
+  "mapping": {
+   "pt__10107_11436_000816": "pt__10107_11436_000816__wrongmod",
+   "pt__10250_6390_000016": "pt__10250_6390_000016__wrongmod",
+   "pt__12249_10229_000212": "pt__12249_10229_000212__wrongmod",
+   "pt__12249_10229_000259": "pt__12249_10229_000259__wrongmod",
+   "pt__12865_13396_000016": "pt__12865_13396_000016__wrongmod",
+   "pt__2959_2564_000005": "pt__2959_2564_000005__wrongmod",
+   "pt__2959_2564_000020": "pt__2959_2564_000020__wrongmod",
+   "pt__4367_3648_000117": "pt__4367_3648_000117__wrongmod",
+   "pt__5677_4272_000136": "pt__5677_4272_000136__wrongmod",
+   "pt__5677_4272_000173": "pt__5677_4272_000173__wrongmod",
+   "pt__5888_4811_000001": "pt__5888_4811_000001__wrongmod",
+   "pt__5888_5270_000002": "pt__5888_5270_000002__wrongmod",
+   "pt__7028_5323_000018": "pt__7028_5323_000018__wrongmod",
+   "pt__9217_6390_000016": "pt__9217_6390_000016__wrongmod",
+   "pt__9217_6390_000031": "pt__9217_6390_000031__wrongmod"
+  }
+ }
+}
