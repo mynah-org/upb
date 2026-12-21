@@ -57,3 +57,20 @@ the live geometry matches the capture-side assertion exactly.
   structural null site for this geometry (the Neon #19 final-layer/KV
   confound, now measured). R4 repeats the smoke at L12, where prefill
   edits propagate through later blocks.
+
+## R4 L12 result (2026-12-21T20:55Z)
+
+All three entries artifact-COMPLETE (rc=0). Capture R4 (explicit layers
+12+23) stores prefill matrices at both sites, 197x1024 each side.
+Records at L12 identical in shape to R3: target [95], donor [95],
+offset 64, applied [159], applied_steps [0].
+
+- A0_L12 sha256 == capture host (`7d490b87...d35594`): alpha=0 identity
+  also passes at the upstream site.
+- A1_L12 sha256 `17f9675f...bed9c` differs from BOTH capture host and
+  capture mod (`6bfcb28e...cb647`), same frame count (132): the anchored
+  prefill intervention at L12 propagates to the audio. Reach is proven;
+  phonetic effect size is NOT measured by this smoke (no readout run).
+- Contrast with R3: L23 alpha=1 byte-identical (structural null), L12
+  alpha=1 differs -- layer position, not the patch machinery, decides
+  reach, exactly the KV-bypass/final-layer distinction of Neon #19.
