@@ -1,0 +1,215 @@
+{
+ "agg": {
+  "ARFS0_AR": {
+   "mean_utt": 0.32687421638846725,
+   "n": 60,
+   "pooled": 0.31962554329655635
+  },
+  "ARM_AR": {
+   "mean_utt": 0.26772984321427906,
+   "n": 60,
+   "pooled": 0.2577733199598796
+  }
+ },
+ "arms_sha256": {
+  "ANCHOR_DE": "676f0a0dc04829d9c0ada0d25f113d03f28bdfc2ef0df6d86daa42beacf9d10f",
+  "ANCHOR_ES": "4fce5d0215009abb70abb7878d43851da73f6b4f3988d52aeb94c0d003a6b6e3",
+  "ANCHOR_PV": "1bdb701d034c9fc57d502b2b3f267d83d47b04121419550af14833a8b4738a84",
+  "ARFS0_AR": "a531452914b892f4a331002105951605eb8bf78d530288e5aebca0dae4e68cb6",
+  "ARM_AR": "56b88066d07263f25d9aa32004c0743edbefeeda0f258f23ad823b4269cc43af",
+  "ARM_DE": "b494c45800ee46c87d7e46eebef6d7dd2d64c320994c7808189c4f326f82af79",
+  "ARM_ES": "227709ead11ac1dcaea6334f6266c70145b36ac2de37f105848906a08aa029c6",
+  "ARM_PT": "a0703a0801e2eb52757cc4918b3e8eff800ec0a713de8e11bd40fca848cb29d8",
+  "ARM_PV500": "96ab7d59da2a0a3246abde820d957ca9a37f44e13618f1f22d3880a7248e505a",
+  "PARENT_DE": "ae0293eaf57bed490f6d21a0792de8765469764c380e15735772b1f552e2d13d",
+  "PARENT_ES": "2172b085155d3b76c989637f420b98d199e4127a8c899ca07b359cab284e9a0c",
+  "PARENT_PT": "ff07aa27ae0ed201a9d34c7fd5c6a9e85fbc37e2a8b11414cdfcc0498762fc8d",
+  "PARENT_PV500": "1e8689f67b2d799a477bd4dd599dfba652f188a3de5007122258981b83b03447"
+ },
+ "contrasts": {
+  "AR_vs_ARFS0": {
+   "ar_criterion": {
+    "bound_meanutt": 0.322,
+    "bound_pooled": 0.315,
+    "floor_meanutt": 0.272,
+    "floor_pooled": 0.265,
+    "meanutt_le_bound": true,
+    "paired_lt0": true,
+    "pass": true,
+    "pooled_le_bound": true
+   },
+   "meanutt_delta": -0.05914437317418819,
+   "n_common": 60,
+   "pooled_ci95": [
+    -0.08808456117873156,
+    -0.03451644415499833
+   ],
+   "pooled_delta": -0.061852223336676726,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.0869976011912992,
+    -0.028344031278493408
+   ],
+   "winsorQ3_delta": -0.057927084343393616,
+   "winsorQ3_gate": true
+  },
+  "DE_vs_ANCHOR_DEACQ": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": 0.0011263217305526232,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.00642271613284881,
+    0.011212046812341434
+   ],
+   "pooled_delta": 0.0015942272193320978,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.00931819393749716,
+    0.008738106192512082
+   ],
+   "winsorQ3_delta": -0.002217007395664932,
+   "winsorQ3_gate": true
+  },
+  "DE_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.0030456697151591467,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.00884423836510391,
+    0.009319286871961097
+   ],
+   "pooled_delta": -0.00025172008726297157,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.008957240420196008,
+    0.006916739913122758
+   ],
+   "winsorQ3_delta": -0.0020471874207601327,
+   "winsorQ3_gate": true
+  },
+  "ES_vs_ANCHOR_SEQTRIM": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": -0.0032591127434979305,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.015285599356395813,
+    0.003853564547206173
+   ],
+   "pooled_delta": -0.005313126034317578,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.011846003413963437,
+    0.00655722839797769
+   ],
+   "winsorQ3_delta": -0.0009157095135573441,
+   "winsorQ3_gate": true
+  },
+  "ES_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": 0.001139670245561724,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.007144701730222941,
+    0.007894270001773993
+   ],
+   "pooled_delta": 0.0005226025607525386,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.005471662191951153,
+    0.009643792496271068
+   ],
+   "winsorQ3_delta": 0.0023878224006767955,
+   "winsorQ3_gate": true
+  },
+  "PT_vs_PARENT": {
+   "dual_gate_Q3": true,
+   "meanutt_delta": 0.005263246190283091,
+   "n_common": 100,
+   "pooled_ci95": [
+    -0.005432579258898895,
+    0.015834252402709942
+   ],
+   "pooled_delta": 0.005262738218642843,
+   "pooled_gate": true,
+   "winsorQ3_ci95": [
+    -0.005712921262176897,
+    0.018118610733927475
+   ],
+   "winsorQ3_delta": 0.0067387900195747495,
+   "winsorQ3_gate": true
+  },
+  "PV_vs_ANCHOR_DEACQ": {
+   "dual_gate_Q3_valid": true,
+   "macro_valid_ci95": [
+    -0.024405378766840256,
+    0.0020940538642427987
+   ],
+   "macro_valid_delta": -0.011176127954487788,
+   "macro_valid_gate": true,
+   "n_units_common": 60,
+   "per_lang_delta": {
+    "cs": -0.0224361510032389,
+    "en": -0.0027976402998562445,
+    "it": -0.0006497661071162472,
+    "sw": -0.025919684321667538,
+    "xh": -0.00407739804056001
+   },
+   "pooled_valid_ci95": [
+    -0.01667641895845523,
+    0.0037270642201834847
+   ],
+   "pooled_valid_delta": -0.00620848974877275,
+   "pooled_valid_gate": true,
+   "valid_languages": [
+    "cs",
+    "en",
+    "it",
+    "sw",
+    "xh"
+   ],
+   "winsorQ3_valid_ci95": [
+    -0.024286244475215154,
+    0.002734656493835877
+   ],
+   "winsorQ3_valid_delta": -0.010976926485977376,
+   "winsorQ3_valid_gate": true
+  },
+  "PV_vs_PARENT": {
+   "dual_gate_Q3_valid": true,
+   "macro_valid_ci95": [
+    -0.024680937285016965,
+    -0.0016781544036160393
+   ],
+   "macro_valid_delta": -0.012956891227716061,
+   "macro_valid_gate": true,
+   "n_units_common": 60,
+   "per_lang_delta": {
+    "cs": -0.024319451455061553,
+    "en": 0.008793458122141079,
+    "it": -0.00828988378958142,
+    "sw": -0.011531377061506719,
+    "xh": -0.029437201954571685
+   },
+   "pooled_valid_ci95": [
+    -0.01687170474516697,
+    -0.0007076139258420655
+   ],
+   "pooled_valid_delta": -0.00851862546924631,
+   "pooled_valid_gate": true,
+   "valid_languages": [
+    "cs",
+    "en",
+    "it",
+    "sw",
+    "xh"
+   ],
+   "winsorQ3_valid_ci95": [
+    -0.025062747400742262,
+    0.00019746685317122218
+   ],
+   "winsorQ3_valid_delta": -0.011650835537587797,
+   "winsorQ3_valid_gate": true
+  }
+ },
+ "notes": "Corrected re-evaluation (REVIEW F1-F3): winsor leg = Q3 form (diffs winsorized inside each resample); PV = valid-only, unit-level. Pooled points unchanged vs step4_readout (common-set identity asserted by construction); pooled CIs unit-level."
+}

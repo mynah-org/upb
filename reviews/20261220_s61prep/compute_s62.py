@@ -24,7 +24,7 @@ TIERS = json.load(open(sys.argv[2]))
 OUT = Path(sys.argv[3])
 B = 20000
 SEED = 20261219
-CELLS = ["parent23", "b3b23", "d3a23", "d3b23", "parent11", "r1_11"]
+CELLS = ["parent23", "b3b23", "d3a23", "d3b23", "parent11", "r1_11", "d3a11"]
 
 
 def load(cell):
@@ -152,7 +152,7 @@ def main():
     # gate legs vs parent (same train-seed family), full + extension
     for sname, filt in strata.items():
         for arm, parent in (("b3b23", "parent23"), ("d3a23", "parent23"),
-                            ("d3b23", "parent23"), ("r1_11", "parent11")):
+                            ("d3b23", "parent23"), ("r1_11", "parent11"), ("d3a11", "parent11")):
             if data.get(arm) is None or data.get(parent) is None:
                 continue
             d = paired_delta(data[arm], data[parent], "q|k", "marked", filt)
