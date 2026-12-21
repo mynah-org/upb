@@ -640,6 +640,24 @@ measurer exists.
   wrong-modifier (-0.36) falsifiers null. PTACQ pool readout INCONCLUSIVE
   (instrument saturation), Gate-0a. reviews/20261221_gate0a/.
 
+- **E6 EOS mechanism CPU diagnostic (MEASURED on frozen dumps; linear-probe scope):**
+  on R1/D3A3000/E4C3000 free-running z-states (pre-end frames, grouped CV),
+  remaining content is NOT linearly decodable from z beyond elapsed+length
+  covariates (partial dR2 <= 0 in 5/6 cells; D3A3000 significantly negative
+  on both panels), while elapsed decodes at R2 0.52-0.71. The EOS head
+  direction is orthogonal to elapsed/remaining probes (|cos| <= 0.05).
+  Early-stopping items show NO pre-cutoff Mahalanobis drift elevation
+  (closer to the good manifold than good items near the true end).
+  Stop time compresses true duration (stop ~ 0.2*Tend + 0.5*Lsym, all
+  panels), unifying PT premature (long items) and PV late (short items).
+  Supports H4 (absent progress representation) over H2 (drift) per the
+  Neon EOS branch rules; TF counterfactual sec.64 is the discriminating
+  test. reviews/20261222_e6/E6_REPORT.md.
+- **Neon EOS mechanism review (advisory, reconciled):** ranking H4 > H2 >
+  H5 > H1 (untested) > H6 (falsified as root) > H3; H8 aux progress
+  supervision is the leading intervention only if TF also fails.
+  reviews/20261222_neon_eosmech/RECONCILIATION.md.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.
