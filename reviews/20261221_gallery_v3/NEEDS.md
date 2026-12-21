@@ -2,13 +2,27 @@
 
 ## Relay status (2026-12-21, during build)
 
-Received in `audio_inbox/` (1484 files, both workers): §62 AR parent+D3a,
-AR preserve ×4 checkpoints, PT preserve ×3, DE/ES preserve ×2 (D3a/D3b),
-PV preserve. All consumed by adapter F (18 cards). Still missing, in
-priority order: §62 D3B23/B3B23/PARENT11/R1_11 cells; human reference
-wavs for relayed items (only worker pool paths relayed — players marked
-missing); DE parent/FS0 gen for true parent-vs-acquired ç comparison
-(current DE cards are D3a/D3b retention-through-AR); PTACQ nasal panel.
+Received and built in: §62 all six cells (PARENT23, D3A23, D3B23R1,
+B3B23R1, PARENT11, R1_11 — R1_11 records step 2000), AR preserve ×4,
+PT preserve ×3, DE/ES preserve ×2, PV preserve, root
+`s62_eval_manifest.jsonl`, and `refs/` (345 human wavs: ar/de/es
+attached by basename; PT deliberately excluded). Adapter F now emits
+21 relay cards, 17 with reference players.
+
+**Remaining gaps (still needed):**
+
+1. **PT reference licence** — PT human wavs were deliberately not
+   relayed (recipe_eu pt licence unrecorded). Needed: recorded licence
+   terms for the PT preserve pool items, then the wavs (basename match
+   as for de/es). Until then 4 PT cards show marked-missing references.
+2. **PTACQ nasal panel** — generation/preserve dir not located on
+   workers (checkpoint `exp/nc1/PTACQ-S11/` known; its gen dir is not).
+   Needed: dir name + relay of ≥4 nasal items with twins if they exist.
+3. **DE parent FS0 gen** — not located. Current DE cards are
+   D3a/D3b retention-through-AR only; a true parent-vs-acquired ç
+   comparison needs the parent (FS0/W2) DE generation on the same
+   preserve items. Needed: gen dir name + relay (≥2 ç + 1 x items).
+
 Re-running `build_gallery_v3.py` after further relay picks new panels up
 automatically where dir names match adapter F.
 

@@ -612,7 +612,7 @@ class Builder:
         for e in extra:
             by_x[e["id"]].append(e)
         for xid, items in sorted(by_x.items()):
-            if xid == "X_ko_1":  # space reserved for relayed panels
+            if xid in ("X_ko_1", "X_rw_1", "X_zu_1"):  # space reserved for relayed panels
                 continue
             cid = f"resX-{xid}"
             lang = items[0]["language"]
@@ -665,6 +665,8 @@ class Builder:
     def add_inbox(self, inbox: Path) -> int:
         n = 0
         for jf in sorted(inbox.glob("*.jsonl")):
+            if jf.name == "s62_eval_manifest.jsonl":
+                continue  # §62 panel manifest: consumed via gen panels (adapter F); identical item set verified
             rows = [json.loads(l) for l in jf.read_text(encoding="utf-8").splitlines() if l.strip()]
             by_item: dict[str, list[dict]] = defaultdict(list)
             for r in rows:
@@ -734,6 +736,10 @@ class Builder:
     CKPT_LABELS = {
         "SEQ62PARENT23-EMA": "TRIM25P-S23 parent @500 (step-4 parent)",
         "SEQ62D3A23-EMA": "D3a-3000-natural S23 @3000",
+        "SEQ62D3B23R1-EMA": "D3b-3000-PTcontext S23 @3000 (§62 R1 cell)",
+        "SEQ62B3B23R1-EMA": "B3b S23 @2000 (§62 R1 cell)",
+        "SEQ62PARENT11-EMA": "TRIM25P-S11 parent @500 (seed11 parent, §62)",
+        "SEQ62R1_11-EMA": "R1 seed11 replica (§62 cell; step from results.json)",
         "SEQSTEP5B3AR-S23AR-EMA": "B3b S23 @2000",
         "SEQSTEP5D3AAR-S23AR3K-EMA": "D3a-3000-natural S23 @3000",
         "SEQSTEP5D3BAR-S23R1AR3K-EMA": "D3b-3000-PTcontext S23 @3000",
@@ -747,10 +753,18 @@ class Builder:
         "SEQSTEP5D3BAR-S23R1ES3K-EMA": "D3b cumulative @3000 (ES retention)",
     }
     REF_LICENCE_NOTE = {
-        "ar": "CV17-ar CC0-1.0 (documented 2026-12-19); human wav NOT relayed",
-        "de": "MLS CC BY 4.0 (20261216 audit); human wav NOT relayed",
-        "es": "MLS CC BY 4.0 (20261216 audit); human wav NOT relayed",
-        "pt": "recipe_eu pt (licence not recorded in relay); human wav NOT relayed",
+        "ar": "CV17-ar CC0-1.0 (documented 2026-12-19); ref wav relayed in refs/ when present",
+        "de": "MLS CC BY 4.0 (20261216 audit); ref wav relayed in refs/ when present",
+        "es": "MLS CC BY 4.0 (20261216 audit); ref wav relayed in refs/ when present",
+        "pt": "recipe_eu pt (licence not recorded in relay); refs deliberately NOT relayed — marked missing",
+    }
+    REF_LICENCE = {
+        "ar": {"license": "CC0-1.0", "dataset": "Common Voice CV17-ar",
+               "basis": "CC0-1.0 documented 2026-12-19 (FINDINGS); wav relayed in audio_inbox/refs/"},
+        "de": {"license": "CC BY 4.0", "dataset": "MLS de",
+               "basis": "20261216 rights audit; wav relayed in audio_inbox/refs/"},
+        "es": {"license": "CC BY 4.0", "dataset": "MLS es",
+               "basis": "20261216 rights audit; wav relayed in audio_inbox/refs/"},
     }
 
     def _gen_panel(self, inbox: Path, dirname: str) -> dict | None:
@@ -793,7 +807,7 @@ class Builder:
                                  "reference_worker_file": Path(str(row.get("audio", ""))).name,
                                  "speaker": row.get("speaker"), "split": row.get("split") if isinstance(row.get("split"), str) else "eval"},
                     "reference": None,
-                    "reference_note": ("human reference NOT relayed (worker pool file above); "
+                    "reference_note": ("human reference: see relay match below (worker pool file above); "
                                        + self.REF_LICENCE_NOTE.get(lang, "licence unrecorded in relay")),
                     "prompt": {"metadata_only": True,
                                "note": (f"prompt {Path(str(row.get('prompt_audio', ''))).name} "
@@ -801,6 +815,31 @@ class Builder:
                                         + (f" prompt_ipa={row.get('prompt_ipa')}" if row.get("prompt_ipa") else "")
                                         + " (corpus prompt; metadata only, no player)")},
                     "variants": []}
+            # human reference from relay refs/ (basename match; never invented)
+            refs_dir = inbox / "refs"
+            stem = re.sub(r"^(ar|de|es|pt)__", "", str(row.get("filename") or ""))
+            cands = [Path(str(row.get("audio") or "")).name,
+                     f"{row.get('filename')}.wav", f"{row.get('filename')}.flac",
+                     f"{stem}.wav", f"{stem}.flac"]
+            ref_path = next((refs_dir / c for c in cands if c and (refs_dir / c).is_file()), None)
+            if ref_path is not None and lang in self.REF_LICENCE:
+                lic = self.REF_LICENCE[lang]
+                role = self.audio_role(cid, "reference", ref_path.read_bytes(), ref_path.suffix,
+                                       "audio_inbox/refs", f"refs/{ref_path.name}", None,
+                                       licence=lic, kind="reference")
+                role["licence"] = lic
+                card["reference"] = role
+                card["measures"]["reference_relay_file"] = f"refs/{ref_path.name}"
+                card["reference_note"] = (f"human reference relayed (refs/{ref_path.name}); "
+                                          f"licence {lic['license']} ({lic['basis']})")
+            elif ref_path is not None:
+                card["measures"]["reference_relay_file"] = f"refs/{ref_path.name}"
+                card["reference_note"] = (f"ref wav present (refs/{ref_path.name}) but licence unrecorded "
+                                          "for this language — player withheld (fail closed)")
+            else:
+                card["reference_note"] = ("no relayed reference wav (basename absent from refs/; "
+                                          "worker pool file in measures); "
+                                          + self.REF_LICENCE_NOTE.get(lang, "licence unrecorded in relay"))
             cfg = panels[0]["config"]
             for p in panels:
                 rec = p["records"].get(str(row["filename"])) or {}
@@ -845,22 +884,40 @@ class Builder:
 
         n = 0
         used: set[str] = set()
-        # --- AR §62: parent vs D3a@3000, q|k and ʕ|ħ
-        p_par = self._gen_panel(inbox, "SEQ62PARENT23-EMA")
-        p_d3a = self._gen_panel(inbox, "SEQ62D3A23-EMA")
-        if p_par and p_d3a and set(p_par["rows"]) == set(p_d3a["rows"]):
-            rows = p_par["rows"]
+        # --- AR §62 seed23 lineage: parent/B3b@2000/D3a@3000/D3b@3000, q|k and ʕ|ħ
+        s62_23 = [self._gen_panel(inbox, d) for d in
+                  ("SEQ62PARENT23-EMA", "SEQ62B3B23R1-EMA", "SEQ62D3A23-EMA", "SEQ62D3B23R1-EMA")]
+        s62_23 = [p for p in s62_23 if p]
+        if len(s62_23) == 4 and len({frozenset(p["rows"]) for p in s62_23}) == 1:
+            rows = s62_23[0]["rows"]
             for fn in pick(rows, lambda r: "q" in (r.get("ipa") or "") and "ʕ" not in (r.get("ipa") or ""), 4, used):
                 used.add(fn)
                 mkcard(f"ar62-q-{fn}", "ar", "acquisition", "q_k_contrast", rows[fn],
-                       [p_par, p_d3a], "q|k (uvular vs velar stop; parent vs 3000-step)",
-                       "§62 enlarged panel: hash-order first 4 q-items without ʕ (seed 20261221)")
+                       s62_23, "q|k (uvular vs velar stop; parent→B3b@2000→D3a/D3b@3000)",
+                       "§62 panel (4 cells, identical 150-item sets verified): hash-order first 4 q-items without ʕ (seed 20261221)")
                 n += 1
             for fn in pick(rows, lambda r: "ʕ" in (r.get("ipa") or ""), 3, used):
                 used.add(fn)
                 mkcard(f"ar62-aa-{fn}", "ar", "acquisition", "pharyngeal_contrast", rows[fn],
-                       [p_par, p_d3a], "ʕ|ħ (pharyngeal contrast retained through AR training)",
-                       "§62 enlarged panel: hash-order first 3 ʕ-items")
+                       s62_23, "ʕ|ħ (pharyngeal contrast retained through AR training)",
+                       "§62 panel (4 cells, identical sets verified): hash-order first 3 ʕ-items")
+                n += 1
+        # --- AR §62 seed11 lineage: parent vs R1 replica (paired only if sets match)
+        s62_11 = [self._gen_panel(inbox, d) for d in ("SEQ62PARENT11-EMA", "SEQ62R1_11-EMA")]
+        s62_11 = [p for p in s62_11 if p]
+        if len(s62_11) == 2 and len({frozenset(p["rows"]) for p in s62_11}) == 1:
+            rows = s62_11[0]["rows"]
+            for fn in pick(rows, lambda r: "q" in (r.get("ipa") or "") and "ʕ" not in (r.get("ipa") or ""), 2, used):
+                used.add(fn)
+                mkcard(f"ar62s11-q-{fn}", "ar", "acquisition", "q_k_contrast_seed11", rows[fn],
+                       s62_11, "q|k seed11 lineage (parent vs R1 replica; step per variant record)",
+                       "§62 seed11 cells (identical sets verified): hash-order first 2 fresh q-items without ʕ")
+                n += 1
+            for fn in pick(rows, lambda r: "ʕ" in (r.get("ipa") or ""), 1, used):
+                used.add(fn)
+                mkcard(f"ar62s11-aa-{fn}", "ar", "acquisition", "pharyngeal_contrast_seed11", rows[fn],
+                       s62_11, "ʕ|ħ seed11 lineage (parent vs R1 replica)",
+                       "§62 seed11 cells: hash-order first fresh ʕ-item")
                 n += 1
         # --- AR preserve dose curve (4 checkpoints, same 60 items)
         ar_panels = [self._gen_panel(inbox, d) for d in
@@ -1150,12 +1207,12 @@ def build(out_root: Path, stit_src: str | None) -> dict:
                         section="lineage", prefix="mit",
                         comparable="paired: same item/prompt/seed/cfg (CPU strict-IPA); G1-original vs A0, historical route")
         diag = need("UPB_PROSODY_PROMPT_DIAGNOSTIC_PACK_20261215_v1.zip")
-        diag_ids = sorted(s["id"] for s in diag.manifest("manifest.json")["spec"]["samples"])[:3]
+        diag_ids = sorted(s["id"] for s in diag.manifest("manifest.json")["spec"]["samples"])[:2]
         b.add_spec_pack(diag, section="eos", prefix="pdiag", only_ids=set(diag_ids),
                         comparable="prompt intervention: same checkpoint/text/seed; prompt trimmed/swapped vs base")
         for c in b.cards:
             if c["id"].startswith("pdiag-"):
-                c["selection_note"] = ("prompt-diagnostic intervention demo (first 3 sorted sample ids of "
+                c["selection_note"] = ("prompt-diagnostic intervention demo (first 2 sorted sample ids of "
                                        "source pack; base vs prompt_trim vs prompt_swap)")
         b.add_public_pack(need("UPB_G1_public_listening_20261214.zip"))
         b.add_preview_pack(need("UPB_G1_v0.2.0-preview.1_LISTENING_PACK.zip"))
@@ -1194,7 +1251,7 @@ def build(out_root: Path, stit_src: str | None) -> dict:
                            "stit_src": stit.get("src"), "stit_available": stit["available"]},
                     "selection": ("deterministic: all samples of each local source pack (documented "
                                   "exclusions: preview 01_release_samples duplicating public voices; "
-                                  "promptdiag first-3-sorted-ids intervention demos; research cleanvoice/"
+                                  "promptdiag first-2-sorted-ids intervention demos; research cleanvoice/"
                                   "variety duplicates excluded); FAILURE routing by rule in finish_card "
                                   "(hit_cap OR generated QC FAIL OR PER>=0.85 OR preset documented limit)"),
                     "counts": {"cards": len(cards),
