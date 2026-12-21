@@ -40,3 +40,20 @@ as PREFILL-*-R1-1 on dgx2 with the fixed deploy (hashes verified).
 - Patch-only R3 entries were queued against the existing R2 capture at
   `transformer.layers.23` (`build_patch_r3_l23.py`): A0 remains the α=0
   bit-identity falsifier and A1 the α=1 anchored intervention.
+
+## R3 L23 result (2026-12-21T20:49Z)
+
+Both patch entries artifact-COMPLETE (rc=0; queue INCONCLUSIVE labels are
+expect-glob artifacts). Records: applied_steps [0], target_positions [95],
+donor_positions [95], donor_offset 64, applied_prefill_positions [159] --
+the live geometry matches the capture-side assertion exactly.
+
+- A0 wav sha256 == capture-run host wav sha256
+  (`7d490b87...d35594`): the alpha=0 bit-identity falsifier PASSES on the
+  worker path end to end.
+- A1 wav is byte-identical to A0 despite the recorded application. At the
+  final block, a prefill-row edit at a non-final position has no
+  downstream block and its K/V were computed before the hook, so L23 is a
+  structural null site for this geometry (the Neon #19 final-layer/KV
+  confound, now measured). R4 repeats the smoke at L12, where prefill
+  edits propagate through later blocks.
