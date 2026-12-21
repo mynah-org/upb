@@ -57,7 +57,9 @@ for base in bases:
                      "audio": one_wav(cap_dir / "evaluator/wav", f"*__{base}{suffix}__s11.wav"),
                      "ipa": src["ipa"], "language": "pt",
                      "speaker": src.get("speaker", "pt")})
-for pr in sorted(sweep_root.glob("PTPREFILL-GATE0*/**/patch_run.json")):
+prs = sorted(sweep_root.glob("PTPREFILL-GATE0*/**/patch_run.json")) + \
+    sorted(sweep_root.glob("PTPREFILL-WRONGMOD-*/**/patch_run.json"))
+for pr in prs:
     tag = pr.parent.name  # cell root, e.g. PTPREFILL-GATE0A-L12-a1.0-host
     run = json.loads(pr.read_text())
     for it in run.get("items", []):
