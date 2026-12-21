@@ -47,8 +47,16 @@ Next EOS step per Neon #19 order: trajectory-level hypotheses beyond
 replay composition (duration supervision/target-end-truth conditions
 unfired; architectural temporal mechanisms) -- no repair mandate.
 
+## Caps8 leg for D3a@3000 (completed 2026-12-21T22:50Z)
+
+`caps8_count.py` over PV500{11,29} + PV47{47} + PV47S{53,59,61,67,71}
+(token SEQSTEP5D3AAR-S23, suffix 3K-EMA): pooled 19/840 = 2.26%.
+Standard 3-gen-seed panel: 4/180 pooled, each seed <=3/60 -- PASS.
+8-seed leg (<=2.0%): FAIL at 2.26% (per-seed extra-seed counts
+53:2, 59:5, 61:4, 67:3, 71:1 per 60). Promotion remains HALTED
+on this leg as well as the EOS diagnose gates.
+
 ## Pending at writing
 
-- caps8_count for D3a@3000 (PV47S{59,61,67,71} gens/scores running).
 - Budget guard re-read; symmetric deploy of prefill files to dgx
   when idle (dgx2 deployed hash-verified).
