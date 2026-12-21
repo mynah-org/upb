@@ -7,6 +7,31 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
+
+- **Budget: 198.886/380 GPU-h** (guard riletto 23:32Z su dgx; dgx2 concorda).
+  Code vuote a inizio finestra; keeper cron live su entrambi.
+- **EOS E6 CPU COMPLETO** (`reviews/20261222_e6/`): nessun segnale lineare
+  generalizzabile di contenuto rimanente in z oltre elapsed+lunghezza
+  (partial dR2 <= 0 in 5/6 celle; D3A3000 negativo significativo su entrambi
+  i panel); head EOS ortogonale a tutte le direzioni di progresso; nessun
+  drift pre-cutoff; stop ~0.2*Tend + 0.5*Lsym (compressione di durata).
+  Supporta H4 > H2 (Neon EOS review in `reviews/20261222_neon_eosmech/`).
+- **§64 TF counterfactual PREREGISTRATO** (SUPERVISED_TRACK sec.64):
+  `experiments/r9/next/tf_eos.py` (hook input_linear, GT latents, EOS
+  silenziato). Smoke1 fallito dagli artefatti (prompt condivisi x5 ->
+  arming FIFO per-prompt + verifica fail-closed); smoke2 RUNNING su dgx
+  (D3A3000 pt11r2). PAR23/pt e pv accodabili dopo lettura receipt smoke
+  (ckpt D3A presente solo su dgx; PAR su entrambi).
+- **Track C A3**: decisioni coordinator BLOCCATE (minimale Neon-faithful
+  LOPO steering L12, coordinate simbolo, soglie sec.8 design). Machinery
+  implementata+commit (`8e80da82`); review indipendente OpenCode
+  PASS WITH FINDINGS (`reviews/20261222_a3review/`): fix F2/F4/F5 delegati,
+  builder delta da capture Gate-0b delegato. Batch bloccato fino a fix +
+  builder + worker smoke (C9 bit-equality).
+- Deliverable v3 invariati (PDF + gallery in Downloads; verifica browser
+  Chromium 131 passata, sandbox headless impossibile — limite documentato).
+
 ## NOTTE 2026-12-21 (finestra autonoma Muse Code; E4 + Track C prefill + deliverable)
 
 - **Budget: 196.0/380 GPU-h** (guard riletto 20:28Z, entry-wall incl. margine peer 0.5). Nessun reset.

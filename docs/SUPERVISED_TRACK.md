@@ -2876,3 +2876,29 @@ Falsifiers: hook-slice vs evaluator-trace mismatch aborts the entry;
 armed-sequence mismatch aborts; parity probe runs hook-free.
 Cost estimate <= 1.6 GPU-h total (4 entries x ~0.4), smoke entry first.
 No checkpoint is modified; no gate threshold changes.
+
+## 65. Track C A3 LOPO steering (2026-12-22, PREREGISTERED under delegated window)
+
+Authority: `reviews/20261222_a3design/DESIGN_A3.md` (design draft) with
+coordinator decisions LOCKED 2026-12-22 (delegated autonomous window):
+(1) minimal Neon-faithful instantiation — LOO steering-direction
+primary at L12 (cells C1-C12), weak same-site additivity C6; C13
+two-span two-feature composition BLOCKED (no second-feature panel
+exists; must not be relabelled); (2) symbol (CPE segment) coordinates
+locked; (3) steering semantics mirror Gate-0b A1 (live + alpha*sign*
+Delta at anchored prefill row, conditional row only — KV-bypass
+confound carried explicitly); (4) raw-mean Delta, norms recorded, no
+renormalisation; (5) thresholds locked as DESIGN sec.8 (C1 median
+>= 25% of clean gap, S = median[d(C1)-d(C3)] > 0, dose monotone,
+C7/C10 null bands |median| <= 0.25 x C1, N >= 12 pairs floor,
+additivity band +/-0.25 x d(C1)); (6) F6 local gates absent — every
+claim carries the limitation. Machinery: commit 8e80da82; independent
+review PASS WITH FINDINGS (reviews/20261222_a3review/): F2/F4/F5 fixes
+and the capture-side Delta builder must land before the batch; worker
+smoke incl. C9 alpha=0 bit-equality gates the batch. Panel: Gate-0b
+15-pair PT nasal pool, checkpoint TRIM25P-S23@500, frozen readout legs
+unchanged. Cost estimate 2.2-2.4 GPU-h for 11-12 entries (Gate-0a
+basis, +/-50%). A clean negative routes to the Neon #18 pivot
+(mod_A<->mod_B), not to larger-N steering. Results are PROVISIONAL
+until review+smoke complete; no claim ceiling above "shared direction
++ same-site additivity" on one checkpoint/one panel.
