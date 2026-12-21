@@ -610,6 +610,21 @@ measurer exists.
   suffix-anchored sufficiency primary). reviews/20261220_trackc,
   reviews/20261221_neon17, reviews/20261221_neon18.
 
+- **§61/§62 dose + enlarged panel (MEASURED):** natural-dose curves rise
+  to 3000 steps on both arms (D3a q .167→.222→.407→.500→.556; D3b
+  .130→.204→.370→.500→.519; plateau falsifier not met). On the §62
+  enlarged panel (213 marked/81 speakers) D3a@3000 (rec .446, ΔCI-lo
+  +.338) and D3b@3000 (.502, +.386) pass the §59 q form on full AND
+  disjoint-extension estimands; dose primary D3a−B3b +.103 with 97.5%
+  CI [+.023,+.190] excludes 0; context D3b−D3a +.056 [−.004,+.120] is
+  INCONCLUSIVE (tie-break: simpler D3a recipe; D3b PT retention better
+  −.0189 vs −.0056). EOS diagnose at 1000/2000/3000: EOS_PATHOLOGY
+  throughout (PV late .42–.47 inherited; PT premature .24–.32 present
+  from step 1000) — clean-EOS gate fails, promotion HALTED, AR recipe
+  frozen at D3a-3000-natural per §59 branching. Endpoint-checkpoint
+  builder defect (S62-04) corrected and rerun @3000.
+  reviews/20261220_s61prep/D3_REPORT.md.
+
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
 −0.02 … +0.03 with intervals mostly containing zero.

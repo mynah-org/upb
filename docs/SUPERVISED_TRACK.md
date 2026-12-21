@@ -2776,3 +2776,19 @@ written subset is reported as a continuity stratum alongside the
 full panel and the disjoint extension (116 items). No §62
 generation may run on any other manifest; deployment to the second
 worker requires the same sha256 verified.
+
+**§62 outcome (2026-12-21; `reviews/20261220_s61prep/D3_REPORT.md`).**
+Enlarged panel (213 marked / 81 speakers): D3a@3000 recall .446
+(Δ+.404, CI-lo +.338, AUC .893, FA .038) and D3b@3000 .502
+(Δ+.460, CI-lo +.386, AUC .922, FA .009) pass the §59 q form on
+full AND extension-only estimands; B3b passes via the delta leg
+(Δ+.300, CI-lo +.226). Primary comparisons at 97.5% simultaneous
+CIs: dose D3a−B3b +.103 [+.023,+.190] (real); context D3b−D3a
++.056 [−.004,+.120] (INCONCLUSIVE — tie-break selects the simpler
+D3a recipe; D3b PT-retention advantage recorded). EOS diagnose on
+all D3 checkpoints: EOS_PATHOLOGY throughout (PV late .42–.47,
+PT premature .24–.32) — clean-EOS gate not met, promotion stays
+HALTED per §59 branching (EOS mechanism track next, AR recipe
+frozen at D3a-3000-natural). Seed-11 @3000 replica queued for the
+two-seed gate. Endpoint-checkpoint builder defect S62-04 recorded
+(first-pass endpoint cells ran @2000; corrected entries reran).

@@ -66,6 +66,33 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   AUC ≤.87 chiude la linea dose); consulto Neon su Track C route A/B e §62 panel;
   findings ledger S62-01..03 owed.
 
+## §61/§62 OUTCOME — 2026-12-21T03:30Z (overnight window closed)
+
+- **Budget: 194.5/380** (guard end-to-end 03:21Z, incl. margine peer).
+- **Dose reale e confermata:** curve q in salita fino a 3000 su entrambi
+  i bracci (falsifier plateau NON scattato); §62 enlarged panel
+  (213 marked/81 speaker): D3a@3000 rec .446 ΔCI-lo +.338, D3b@3000
+  .502/+.386 — q-form PASS full+extension per entrambi; dose primario
+  +.103 CI975 esclude 0; contesto +.056 CI975 include 0 →
+  INCONCLUSIVO, tie-break Neon = ricetta più semplice (D3a).
+  Dettagli: `reviews/20261220_s61prep/D3_REPORT.md`.
+- **EOS: patologia a tutte le dosi** (PV late .42–.47 ereditata;
+  PT premature .24–.32 già a 1000 step). Gate EOS pulito FALLITO →
+  promotion resta HALTED; per branching §59: EOS mechanism track,
+  ricetta AR congelata a D3a-3000-natural. Diagnose receipt in
+  `reviews/20261220_s61prep/eosdiag_*`.
+- **Difetto S62-04:** endpoint GEN clonati da B3b puntavano a
+  checkpoint_002000 (token byte-identical alla cella C2000);
+  corretti e rigenerati @3000 veri. Ledger 436 finding.
+- **RUNNING:** replica D3a seed11@3000 su dgx (train+panels, watcher
+  attivo; keeper dgx scade 06:00Z — catena stimata entro 05:15Z).
+  dgx2 idle (nessuna entry giustificata senza decisione owner/Neon
+  su EOS track vs design promotion).
+- **Next:** harvest seed11@3000 (gate due seed); design EOS-mechanism
+  (target-end-truth resta non-fired; alternative da Neon);
+  Track C A1 implementation (capture prefill + hook + review/smoke);
+  capability matrix + spec review per eventuale promotion design.
+
 ## COORDINATOR TAKEOVER — 2026-12-15 (owner GO; P0–P3 in `reviews/20261215_research/` receipts)
 
 - **Roles/process:** coordinator now executes directly; Neon High only for major scientific decisions; Luna is a
