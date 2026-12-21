@@ -101,9 +101,10 @@ def a2_span(al: PairAlignment):
 def substitution_span(al: PairAlignment):
     """Single-segment substitution (CPE segment path): the one differing index.
 
-    UPB-native evaluator prefills CPE segment embeddings (ipa.split()), so
-    minimal pairs are equal-length with one differing SEGMENT (measured
-    35/35 pairs). Returns (diff_index,). Refuses width != 1 / non-contiguous.
+    UPB-native evaluator prefills CPE segment embeddings segmented per
+    symbol by the encoder segmenter, so minimal pairs are equal-length
+    with one differing SEGMENT (measured 35/35 pairs). Returns
+    (diff_index,). Refuses width != 1 / non-contiguous.
     """
     if al.verdict != "SUBSTITUTION_SPAN":
         raise AnchoredSpanError(

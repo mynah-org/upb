@@ -900,3 +900,16 @@ def test_anchored_unapplied_detection():
     assert ap.anchored_unapplied(entries) == [("transformer.layers.12", "transformer.layers.12")]
     assert ap.anchored_unapplied({}) == []
     assert ap.anchored_unapplied(None) == []
+
+
+def test_offset_from_extra_strictness():
+    # F7 residuals: multi-element, bool, negative, fractional all refuse.
+    assert ap.offset_from_extra(np.asarray(14)) == 14
+    assert ap.offset_from_extra(np.asarray(14.0)) == 14
+    assert ap.offset_from_extra(np.array([14])) == 14
+    for bad in (np.asarray([14, 15]), np.asarray(True), np.asarray(-1),
+                np.asarray(14.5), np.asarray(float("nan"))):
+        with pytest.raises(ap.SpecError):
+            ap.offset_from_extra(bad)
+    with pytest.raises(ap.SpecError):
+        ap.require_integral_offset(True)

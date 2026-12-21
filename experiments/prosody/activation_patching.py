@@ -483,6 +483,8 @@ def validate_spec(spec: dict) -> dict:
 def require_integral_offset(value, label: str = "prefill offset") -> int:
     """Fail closed unless ``value`` is an integral number (F7: no silent int()
     truncation of a fractional donor offset). Returns the int."""
+    if isinstance(value, bool):
+        raise SpecError(f"{label} must be integral, got bool {value!r}")
     try:
         v = float(value)
     except (TypeError, ValueError) as exc:
@@ -490,6 +492,23 @@ def require_integral_offset(value, label: str = "prefill offset") -> int:
     if not math.isfinite(v) or v != int(v):
         raise SpecError(f"{label} must be integral, got {value!r}; refusing truncation")
     return int(v)
+
+
+def offset_from_extra(arr, label: str = "prefill offset") -> int:
+    """Extract a donor prefill offset from a stored extra array (F7 residuals):
+    exactly one element, non-bool, integral, and >= 0 -- else SpecError."""
+    try:
+        a = np.asarray(arr)
+    except Exception as exc:
+        raise SpecError(f"{label} is not a readable array: {exc}") from exc
+    if a.size != 1:
+        raise SpecError(f"{label} must hold exactly one value, got shape {list(a.shape)}")
+    if a.dtype.kind == "b":
+        raise SpecError(f"{label} must be integral, got bool array")
+    v = require_integral_offset(a.reshape(-1)[0], label=label)
+    if v < 0:
+        raise SpecError(f"{label} must be >= 0, got {v}")
+    return v
 
 
 def anchored_unapplied(entries_by_layer) -> list:
@@ -894,8 +913,8 @@ def validate_donor_capture(capture, spec, pair_base, expected_hash) -> dict:
             raise SpecError(f"pair {pair_base!r}: anchored donor capture lacks prefill extras "
                             f"{off_key!r}/{seg_key!r} (re-capture with --prefill-capture)")
         try:
-            donor_offset = require_integral_offset(
-                np.asarray(capture[off_key]).reshape(-1)[0], label=f"pair {pair_base!r} {off_key}")
+            donor_offset = offset_from_extra(
+                capture[off_key], label=f"pair {pair_base!r} {off_key}")
             donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
         except SpecError:
             raise
@@ -1431,6 +1450,9 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
             if any(a < 0 or a >= int(donor.shape[0]) for a in abs_d):
                 _refuse(f"donor prefill positions {abs_d} outside donor sequence length "
                         f"{int(donor.shape[0])} at layer {layer!r}; refusing")
+            if len(abs_t) != len(abs_d):
+                _refuse(f"target/donor span length mismatch at layer {layer!r}: "
+                        f"{len(abs_t)} vs {len(abs_d)}; refusing")
             entry["applied_prefill_positions"] = [int(a) for a in abs_t]
             entry["applied_steps"].append(int(step))
             if alpha == 0.0:
@@ -1623,8 +1645,7 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                                          f"for {key!r}; refusing an unlocatable donor sequence",
                                          layer=layer, pattern=template["pattern"], donor_key=key)
                         try:
-                            donor_offset = require_integral_offset(
-                                np.asarray(capture[off_key]).reshape(-1)[0], label=off_key)
+                            donor_offset = offset_from_extra(capture[off_key], label=off_key)
                             donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
                         except Exception as exc:
                             _refuse_item(f"unreadable prefill extras in donor capture: {exc}",

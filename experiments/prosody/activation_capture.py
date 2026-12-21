@@ -365,9 +365,10 @@ def cpe_symbols(cpe, ipa) -> list:
     if seg_cfg is None:
         raise ValueError("encoder config has no segmenter; cannot segment CPE symbols")
     text = str(ipa)
-    # Deployed-rev path first: phonetics_v2.segment_utterance is what the
-    # pinned evaluator's featurize_texts uses across revisions; the newer
-    # encoder._segment_tokens wrapper yields identical symbol texts.
+    # Deployed-rev path first: phonetics_v2.segment_utterance (used by the
+    # pinned evaluator's deployed featurize_texts); the newer
+    # encoder._segment_tokens wrapper yields identical symbol texts via the
+    # shared segment_word segmentation.
     seg_utt = getattr(_v2, "segment_utterance", None)
     if callable(seg_utt):
         toks = seg_utt(text, seg_cfg)
