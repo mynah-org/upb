@@ -81,6 +81,7 @@ def main(argv: list[str]) -> int:
     by_prompt = {}
     for r in rows:
         by_prompt.setdefault(str(r["prompt_audio"]), []).append(r)
+    prompt_fifo = {k: list(v) for k, v in by_prompt.items()}
     os.makedirs(out)
     with open(os.path.join(out, "TF_MARKER.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "upb-tf-eos-marker/1", "evaluator_args": rest,
@@ -153,12 +154,19 @@ def main(argv: list[str]) -> int:
             out_v = orig_vl(path)
             if state["voice_calls"] == 1:
                 return out_v  # generation-parity probe: disarmed
-            cand = by_prompt.get(str(path), [])
-            if len(cand) != 1:
+            queue = prompt_fifo.get(str(path), [])
+            if not queue:
                 state["refusals"].append(
-                    {"prompt": str(path), "candidates": len(cand)})
-                raise RuntimeError(f"prompt {path} maps to {len(cand)} manifest rows")
-            row = cand[0]
+                    {"prompt": str(path), "candidates": 0})
+                raise RuntimeError(f"prompt {path} has no queued manifest row")
+            row = queue.pop(0)
+            stem = os.path.splitext(os.path.basename(str(row["audio"])))[0]
+            if stem not in row["filename"]:
+                state["refusals"].append(
+                    {"prompt": str(path), "filename": row["filename"],
+                     "audio_stem": stem, "reason": "audio stem not in filename"})
+                raise RuntimeError(
+                    f"GT audio stem {stem} not in filename {row['filename']}")
             gt = encode_gt(row["audio"])
             state["armed"] = {"filename": row["filename"], "gt": gt,
                               "logit_start": len(state["logits"])}
@@ -211,6 +219,11 @@ def main(argv: list[str]) -> int:
         bounds = {}
         trows = []
         for i, (arm, tr) in enumerate(zip(state["arms"], traces)):
+            if arm["filename"] != tr["filename"]:
+                receipt["error"] = (f"armed/trace filename mismatch at item {i}: "
+                                    f"{arm['filename']} != {tr['filename']}")
+                ok = False
+                break
             lo = arm["logit_start"]
             hi = (state["arms"][i + 1]["logit_start"] if i + 1 < len(state["arms"])
                   else len(state["logits"]))
