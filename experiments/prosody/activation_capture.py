@@ -628,7 +628,7 @@ def resolve_layer_patterns(flow_names, cpe_names, patterns, *, has_flow_net: boo
     return sorted(resolved)
 
 
-def write_capture(path, matrices: dict, tokens_hash_value: str) -> None:
+def write_capture(path, matrices: dict, tokens_hash_value: str, extra_arrays: dict | None = None) -> None:
     """Write one capture .npz {<layer>@t<tt>__<condition> / <layer>@attn__<condition>: float32
     matrix, tokens_hash} (pure+numpy).
 
@@ -652,6 +652,16 @@ def write_capture(path, matrices: dict, tokens_hash_value: str) -> None:
         if not np.all(np.isfinite(out)):
             raise ValueError(f"{key}: non-finite values are refused")
         payload[key] = out
+    if extra_arrays:
+        for key, arr in extra_arrays.items():
+            if key in payload or key == "tokens_hash":
+                raise ValueError(f"extra array key {key!r} collides with a matrix key")
+            a = np.asarray(arr)
+            if a.dtype.kind == "f" and bool(np.all(a == np.round(a))):
+                a = a.astype(np.int64)  # device-derived scalar lengths arrive as float
+            if a.dtype.kind not in "fiubUS":
+                raise ValueError(f"extra {key}: unsupported dtype {a.dtype}")
+            payload[key] = a
     payload["tokens_hash"] = np.asarray(tokens_hash_value)
     if path.exists():
         raise FileExistsError(f"refusing to overwrite existing capture: {path}")
@@ -894,7 +904,7 @@ def _safe_name(base) -> str:
 
 
 def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_real=2.0,
-                          resolution_sink=None, mode="pair", single_rows=()):
+                          resolution_sink=None, mode="pair", single_rows=(), prefill_capture=False):
     """Factory with the pinned evaluator's generate signature (plus boundary kwargs), adapted from
     cfg_tomography.make_generate_diag / eos_factorial_gen.make_generate.
 
@@ -955,7 +965,7 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
 
     state = {"resolved": False, "labels": None, "handles": [], "sink": None, "phase": None,
              "pending_t": UNKNOWN_T, "in_transformer": False, "attn_frame": [],
-             "target_pos": None, "attn_wanted": None}
+             "target_pos": None, "attn_wanted": None, "prefill_sink": None, "prefill_meta": None}
     pending: dict = {}
 
     def _record_failure(record):
@@ -1015,6 +1025,12 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                     sink = state["sink"]
                     if sink is None or label == "flow_net" and state["phase"] == "probe":
                         return  # inert during parity; flow_net probe output taken from the return value
+                    if prefill_capture and state["phase"] == "pre" and state["prefill_sink"] is not None:
+                        o = out[0] if isinstance(out, (tuple, list)) and out else out
+                        if torch.is_tensor(o) and o.ndim == 3 and o.shape[1] > 1:
+                            # full prefill sequence, real-cfg batch row 0 (rows are cfg pair)
+                            state["prefill_sink"].setdefault(label, []).append(
+                                o[0].detach().float().cpu())
                     row = _extract(out)
                     if row is not None:
                         # pre-flow captures are t-independent: always PRE_FLOW_T (never a stale
@@ -1202,6 +1218,9 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
 
         sink: dict = {}
         state["sink"] = sink if record else None
+        prefill_local: dict = {}
+        state["prefill_sink"] = prefill_local if (record and prefill_capture) else None
+        state["prefill_meta"] = None
         state["phase"] = "pre"
         try:
             with torch.no_grad():
@@ -1223,6 +1242,9 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                 v_emb = Fn.linear(voice_latents[None].to(dev, flow_lm.speaker_proj_weight.dtype),
                                   flow_lm.speaker_proj_weight)[0]
                 n_b, n_v = int(flow_lm.bos_before_voice[0].shape[0]), int(v_emb.shape[0])
+                if record and prefill_capture:
+                    state["prefill_meta"] = {"offset": n_b + n_v, "n_seg": n_seg,
+                                             "segments": str(ipa).split()}
                 if record and pair is not None:
                     state["target_pos"] = n_b + n_v + int(pair_target_seg[pair["base"]])
                 elif record and single_row is not None:
@@ -1329,19 +1351,54 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                 if phase == "real":
                     key_label = label  # collision with probe resolved at write time below
                 mats[(key_label, phase, float(t_val))] = arr
+            # Track C v2 prefill extension (opt-in): full prefill sequence per
+            # layer + segment/offset metadata. Fail-closed per item: exactly
+            # one seq>1 prefill forward per layer and offset+nseg+1 == seq len
+            # (the +1 is the first latent input appended after the prefix);
+            # otherwise prefill keys are excluded and the failure recorded.
+            prefill_extras = {}
+            if prefill_capture:
+                meta = state.get("prefill_meta")
+                ok = meta is not None and len(meta["segments"]) == meta["n_seg"]
+                seqs = {}
+                if ok:
+                    for label, lst in sorted(prefill_local.items()):
+                        if len(lst) != 1:
+                            ok = False
+                            break
+                        arr = lst[0].float().numpy()
+                        if arr.shape[0] != meta["offset"] + meta["n_seg"] + 1:
+                            ok = False
+                            break
+                        seqs[label] = arr
+                if ok and seqs:
+                    for label, arr in seqs.items():
+                        mats[(label, "prefill", PRE_FLOW_T)] = arr
+                    cond_suffix = condition if mode == "pair" else "single"
+                    prefill_extras = {
+                        f"prefill_offset__{cond_suffix}": np.asarray(meta["offset"], dtype=np.int64),
+                        f"segments__{cond_suffix}": np.asarray(meta["segments"]),
+                    }
+                else:
+                    _record_failure({"mode": mode, "filename": (single_row or {}).get("filename") or (pair or {}).get("base"),
+                                     "seed": int(seed), "status": "prefill_capture_refused",
+                                     "note": "prefill forwards/seq/meta inconsistent; legacy keys only written"})
             if mode == "single":
                 payload = {}
                 probe_keys_s = {(l, t) for (l, ph, t) in mats if ph == "probe"}
                 for (label, phase, t_val), arr in sorted(mats.items()):
                     if phase == "attn":
                         payload[routing_key(label, "single")] = arr
+                    elif phase == "prefill":
+                        payload[capture_key(f"{label}_prefill", t_val, "single")] = arr
                     else:
                         wl = f"{label}_real" if phase == "real" and \
                             (label, t_val) in probe_keys_s else label
                         payload[capture_key(wl, t_val, "single")] = arr
                 out_path = out_dir / f"{_safe_name(single_row['filename'])}__capture_single.npz"
                 try:
-                    write_capture(out_path, payload, single_tokens_hash(single_row))
+                    write_capture(out_path, payload, single_tokens_hash(single_row),
+                                  extra_arrays=prefill_extras or None)
                     status = "written"
                 except FileExistsError:
                     status = "refused_file_exists"
@@ -1355,10 +1412,11 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                          "file": str(out_path), "n_layers_written": len(payload)})
             else:
                 buf_key = (pair["base"], int(seed))
-                pending.setdefault(buf_key, {})[condition] = mats
+                pending.setdefault(buf_key, {})[condition] = (mats, prefill_extras)
                 if set(pending[buf_key]) == set(CONDITIONS):
                     both = pending.pop(buf_key)
-                    host_m, mod_m = both["host"], both["mod"]
+                    host_m, host_extra = both["host"]
+                    mod_m, mod_extra = both["mod"]
                     payload, skipped = {}, []
                     probe_keys = {(l, t) for (l, ph, t) in host_m if ph == "probe"} | \
                                  {(l, t) for (l, ph, t) in mod_m if ph == "probe"}
@@ -1377,6 +1435,10 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                             payload[routing_key(label, "host")] = a_arr
                             payload[routing_key(label, "mod")] = b_arr
                             continue
+                        if phase == "prefill":
+                            payload[capture_key(f"{label}_prefill", t_val, "host")] = a_arr
+                            payload[capture_key(f"{label}_prefill", t_val, "mod")] = b_arr
+                            continue
                         write_label = label
                         if phase == "real" and (label, t_val) in probe_keys:
                             write_label = f"{label}_real"
@@ -1384,7 +1446,9 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                         payload[capture_key(write_label, t_val, "mod")] = b_arr
                     out_path = out_dir / f"{_safe_name(pair['base'])}__capture.npz"
                     if payload:
-                        write_capture(out_path, payload, pair_tokens_hash(pair["host"], pair["mod"]))
+                        merged_extra = {**host_extra, **mod_extra} or None
+                        write_capture(out_path, payload, pair_tokens_hash(pair["host"], pair["mod"]),
+                                      extra_arrays=merged_extra)
                         status = "written"
                     else:
                         status = "refused_no_aligned_layers"
@@ -1443,6 +1507,9 @@ def main(argv=None) -> int:
     ap.add_argument("--phoneme-root", type=Path, required=True)
     ap.add_argument("--cpe-root", type=Path, default=None)
     ap.add_argument("--temp", type=float, default=0.3)
+    ap.add_argument("--prefill-capture", action="store_true",
+                    help="opt-in Track C v2: also store full prefill-sequence block outputs "
+                         "(<layer>_prefill@t0.00__<condition>) + segments/offset extras per item")
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--eos-threshold", type=float, default=-1.0)
     ap.add_argument("--eos-countdown", type=int, default=1)
@@ -1566,7 +1633,8 @@ def main(argv=None) -> int:
     ev.generate = make_generate_capture(out_dir, selected_pairs, timesteps=timesteps,
                                         layer_patterns=layer_patterns, cfg_real=float(args.cfg),
                                         resolution_sink=resolution_sink, mode=args.mode,
-                                        single_rows=selected_single)
+                                        single_rows=selected_single,
+                                        prefill_capture=bool(args.prefill_capture))
 
     ev_argv = [str(evaluator), "--checkpoint", str(args.checkpoint), "--model-dir", str(args.model_dir),
                "--pocket-root", str(args.pocket_root), "--phoneme-root", str(args.phoneme_root),

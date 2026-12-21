@@ -639,3 +639,31 @@ def test_cli_single_bad_row_and_limit_exits_without_writing(tmp_path):
         ac.main(_base_argv(tmp_path, good) + ["--mode", "single", "--limit", "0"])
     assert exc.value.code != 0
     assert not (tmp_path / "out").exists()
+
+
+# ---- Track C v2 prefill-capture extension (opt-in) -------------------------
+
+def test_write_capture_prefill_extras_roundtrip(tmp_path):
+    path = tmp_path / "c.npz"
+    ac.write_capture(path, {ac.capture_key("enc", 0.1, "host"): np.zeros((2, 3), np.float32)}, "h" * 64,
+                     extra_arrays={"segments__host": np.array([1, 2, 3]),
+                                   "prefill_offset__host": np.array(14)})
+    got = dict(np.load(path))
+    assert got["segments__host"].tolist() == [1, 2, 3]
+    assert int(got["prefill_offset__host"]) == 14
+    assert ac.capture_key("enc", 0.1, "host") in got
+
+
+def test_write_capture_default_has_no_extras(tmp_path):
+    path = tmp_path / "c2.npz"
+    ac.write_capture(path, {ac.capture_key("enc", 0.1, "host"): np.zeros((2, 3), np.float32)}, "h" * 64)
+    assert "prefill_offset__host" not in dict(np.load(path))
+    path2 = tmp_path / "c3.npz"
+    ac.write_capture(path2, {ac.capture_key("enc", 0.1, "host"): np.zeros((2, 3), np.float32)}, "h" * 64,
+                     extra_arrays={"prefill_offset__x": np.array(14.0)})
+    assert dict(np.load(path2))["prefill_offset__x"].dtype == np.int64
+
+
+def test_prefill_capture_key_naming():
+    assert ac.capture_key("tf3_prefill", 0.0, "host") == "tf3_prefill@t0.00__host"
+    assert ac.capture_key("tf3_prefill", 0.0, "single") == "tf3_prefill@t0.00__single"
