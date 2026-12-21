@@ -213,6 +213,7 @@ import importlib.util
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -292,6 +293,13 @@ TOKENS_HASH_KEYS = ("tokens_hash", "tokens_sha256", "tokens_digest")
 # symbol (CPE segment) coordinates locked; raw-mean LOO deltas, no renormalisation.
 STEERING_VECTOR_NAMES = ("tgt", "wrong", "zs")
 STEERING_COORDINATE_SYSTEM = "symbol"
+# F5 (a3review): the steering spec locks to the DESIGN_A3 cell matrix -- the only
+# vector forms are the three singles (C1-C5) and the C6 pair sum, in this order;
+# and the exact site layer must use the Gate-0b spec shape
+# "transformer.layers.<N>" (reviews/20261221_gate0a/build_gate0b.py:69), so an
+# arbitrary non-block string refuses at spec time instead of at runtime resolution.
+STEERING_VECTOR_SETS = (("tgt",), ("wrong",), ("zs",), ("tgt", "wrong"))
+STEERING_LAYER_RE = re.compile(r"transformer\.layers\.\d+")
 DELTA_PROVENANCE_FIELDS = ("held_out_pair_id", "estimator_pair_ids", "layer",
                            "coordinate_system", "k", "dim", "capture_hashes",
                            "vector_names", "norms")
@@ -304,7 +312,7 @@ FIELD_DESCRIPTIONS = {
     "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
     "donor_pairing": "opt-in {selected base: donor base} mismatched-donor map; the resolved map and the per-item donor base actually used are recorded in the marker/run record (mismatched items marked, never silent)",
     "anchored": "opt-in {mode: A1|A2|A1D, k: 1|2} anchored-span (Track C v2) prefill-position patching for insertion-type pairs; span positions resolved per item from host/mod token lists (fail-closed on COMPLEX_DIFF); sites must declare frame_range null",
-    "steering": "opt-in A3 LOPO steering-vector donor mode {delta_files: {pair_base: .npz}, vectors: [tgt|wrong|zs...] (summed for C6), coordinate_system: symbol (locked), sign: 1|-1}; requires anchored + exactly one exact-layer site; live anchored row becomes target + alpha*sign*Delta (identical to A1 blend with donor=target+sign*Delta); Delta provenance (held-out excluded from estimators, layer/coordinate/k/capture hashes) verified fail-closed at preflight and recorded per item in patch_run.json. F6 local integrity gates NOT implemented (locked limitation)",
+    "steering": "opt-in A3 LOPO steering-vector donor mode {delta_files: {pair_base: .npz}, vectors: exactly [tgt], [wrong], [zs] or [tgt, wrong] (locked C1-C6 cell forms), coordinate_system: symbol (locked), sign: 1|-1}; requires anchored A1/A1D (A2 refused) + exactly one site on an exact transformer.layers.<N> layer; live anchored row becomes target + alpha*sign*Delta (identical to A1 blend with donor=target+sign*Delta); Delta provenance (held-out excluded from estimators, layer/coordinate/k/capture hashes, every stored vector's shape/norm) verified fail-closed at preflight and again at factory construction for loaded records, and recorded per item in patch_run.json. F6 local integrity gates NOT implemented (locked limitation)",
     "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
     "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
     "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
@@ -421,25 +429,33 @@ def _normalise_direction(value) -> dict:
     return {"target": target, "donor": donor}
 
 
-def _normalise_steering(value, sites, has_anchored: bool) -> dict:
+def _normalise_steering(value, sites, anchored) -> dict:
     """Syntax of the opt-in A3 ``steering`` block (pure; file/provenance checks live in
-    ``preflight_deltas``). Fail closed: anchored required, exactly one site on an exact
-    (wildcard-free) layer, locked symbol coordinates, known vector names only."""
+    ``preflight_deltas``). Fail closed: anchored required with mode A1/A1D (A2 geometry
+    excluded per DESIGN_A3 section 4), exactly one site on an exact Gate-0b-shaped
+    ``transformer.layers.<N>`` layer, locked symbol coordinates, and ``vectors``
+    exactly one locked cell form (``tgt`` / ``wrong`` / ``zs`` single, or the C6
+    ``tgt+wrong`` sum in that order)."""
     if not isinstance(value, dict):
         raise SpecError("steering must be a mapping {delta_files, vectors, coordinate_system, sign?}")
     unknown_s = sorted(set(value) - {"delta_files", "vectors", "coordinate_system", "sign"})
     if unknown_s:
         raise SpecError(f"steering unknown keys {unknown_s}")
-    if not has_anchored:
+    if anchored is None:
         raise SpecError("steering mode requires the anchored block (steering applies at the "
                         "resolved anchored position; declare anchored {mode, k} alongside)")
+    if anchored.get("mode") == "A2":
+        raise SpecError("steering mode refuses anchored mode A2 (DESIGN_A3 section 4 excludes "
+                        "A2 geometry: a target-estimated Delta applied at the differing "
+                        "segment is not a locked A3 cell; use A1 or A1D)")
     if len(sites) != 1:
         raise SpecError(f"steering mode requires exactly one site, got {len(sites)} "
                         "(one Delta per held-out pair at one exact layer)")
     layer_pat = sites[0]["layer"]
-    if any(ch in layer_pat for ch in "*?[]"):
-        raise SpecError(f"steering mode requires an exact site layer (no wildcards), got {layer_pat!r}: "
-                        "the Delta provenance layer must match the site exactly")
+    if STEERING_LAYER_RE.fullmatch(layer_pat) is None:
+        raise SpecError(f"steering mode requires an exact site layer in the Gate-0b shape "
+                        f"'transformer.layers.<N>' (no wildcards, no arbitrary strings), "
+                        f"got {layer_pat!r}: the Delta provenance layer must match the site exactly")
     coord = value.get("coordinate_system")
     if coord != STEERING_COORDINATE_SYSTEM:
         raise SpecError(f"steering.coordinate_system is locked to {STEERING_COORDINATE_SYSTEM!r} "
@@ -455,6 +471,11 @@ def _normalise_steering(value, sites, has_anchored: bool) -> dict:
         if v in norm_vectors:
             raise SpecError(f"steering.vectors repeats {v!r}; each vector is summed at most once (C6 sums tgt+wrong)")
         norm_vectors.append(str(v))
+    if tuple(norm_vectors) not in STEERING_VECTOR_SETS:
+        raise SpecError(f"steering.vectors must be exactly one locked cell form "
+                        f"{[list(s) for s in STEERING_VECTOR_SETS]} (C1-C5 singles, C6 "
+                        f"tgt+wrong sum in that order), got {norm_vectors}; refusing an "
+                        f"unlocked vector combination")
     sign = value.get("sign", 1)
     if isinstance(sign, bool) or sign not in (1, -1):
         raise SpecError(f"steering.sign must be 1 or -1, got {sign!r}")
@@ -577,7 +598,7 @@ def validate_spec(spec: dict) -> dict:
             raise SpecError("steering mode refuses anchored.wrong_modifier: the wrong-modifier "
                             "contrast enters as the Delta_wrong/delta_zs vectors in the Delta "
                             "file, not as a synthetic donor capture transplant")
-        out["steering"] = _normalise_steering(spec["steering"], norm_sites, "anchored" in out)
+        out["steering"] = _normalise_steering(spec["steering"], norm_sites, out.get("anchored"))
     if "note" in spec:
         if not isinstance(spec["note"], str):
             raise SpecError("note must be a string")
@@ -985,6 +1006,14 @@ def verify_delta_provenance(provenance, *, held_out_pair_id, layer,
     for n, v in norms.items():
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) < 0:
             raise SpecError(f"{where}: Delta provenance norms[{n!r}] must be finite >= 0, got {v!r}")
+    # F4 (a3review): every vector the provenance lists must carry a recorded norm,
+    # requested or not -- an unrequested stored vector is still recomputed against
+    # its norm in validate_delta_capture, so a missing norm must refuse here.
+    for name in names:
+        if name not in norms:
+            raise SpecError(f"{where}: Delta provenance records no norm for vector {name!r} "
+                            f"listed in vector_names {list(names)}; refusing (norms are "
+                            f"required recorded covariates for every stored vector)")
     for name in (vectors or []):
         if name not in names:
             raise SpecError(f"{where}: Delta provenance vector_names {list(names)} lacks requested "
@@ -999,7 +1028,9 @@ def parse_delta_capture(data):
     """Delta file mapping -> ``(vectors, provenance)``; shape/finiteness fail closed (pure+numpy).
 
     ``data`` is ``{delta_<name>: (k, dim) matrix, provenance_json: <json string>}``
-    as written by ``a3_steering.write_delta_file``. Unknown ``delta_*`` keys refuse."""
+    as written by ``a3_steering.write_delta_file``. Unknown ``delta_*`` keys refuse,
+    and the stored ``delta_*`` arrays must be exactly the provenance ``vector_names``
+    (F4: a listed-but-absent or present-but-unlisted vector refuses fail-closed)."""
     if not hasattr(data, "keys") or not hasattr(data, "__getitem__"):
         raise SpecError("Delta capture must be a mapping name -> array")
     unknown = sorted(k for k in data if isinstance(k, str) and k.startswith("delta_")
@@ -1040,6 +1071,19 @@ def parse_delta_capture(data):
         vectors[name] = np.asarray(data[key]) if np is not None else data[key]
     if not vectors:
         raise SpecError("Delta capture stores no delta_tgt/delta_wrong/delta_zs arrays; refusing")
+    # F4 (a3review): the file's stored arrays must be exactly the vectors the
+    # provenance claims -- a listed-but-absent or present-but-unlisted vector is a
+    # provenance/file mismatch and refuses fail-closed (requested or not).
+    prov_names = provenance.get("vector_names")
+    if not isinstance(prov_names, (list, tuple)) \
+            or any(not isinstance(n, str) for n in prov_names):
+        raise SpecError(f"Delta provenance vector_names must be a list of vector names, "
+                        f"got {prov_names!r}; refusing a provenance/file mismatch")
+    if set(prov_names) != set(vectors) or len(set(prov_names)) != len(prov_names):
+        raise SpecError(f"Delta provenance vector_names {sorted(set(prov_names))} != delta "
+                        f"arrays stored in the file {sorted(vectors)}; refusing a "
+                        f"provenance/file mismatch (listed vectors must be exactly the "
+                        f"stored delta_* arrays)")
     return vectors, provenance
 
 
@@ -1048,9 +1092,11 @@ def validate_delta_capture(data, *, held_out_pair_id, layer,
                            vectors, k=None, capture_hashes=None) -> dict:
     """Parse + provenance-verify one Delta file mapping (pure+numpy; fail closed).
 
-    Beyond ``verify_delta_provenance``: every requested vector array must exist with
-    shape ``(k, dim)`` matching the provenance, and its recomputed Frobenius norm must
-    match the provenance norm (raw-mean covariate, never renormalised here). When
+    Beyond ``verify_delta_provenance``: every requested vector array must exist, and
+    EVERY vector array present in the file (requested or not, F4) must have shape
+    ``(k, dim)`` matching the provenance with its recomputed Frobenius norm matching
+    the provenance norm (raw-mean covariate, never renormalised here); the returned
+    ``norms`` therefore covers all stored vectors. When
     ``capture_hashes`` ({pair_id: sha256}, e.g. the spec's donor file hashes) is given,
     any estimator present in it must match the provenance hash exactly; estimators not
     declared there are reported as hash-unverified rather than silently trusted."""
@@ -1065,12 +1111,22 @@ def validate_delta_capture(data, *, held_out_pair_id, layer,
         if name not in parsed_vectors:
             raise SpecError(f"held-out pair {held_out_pair_id!r}: Delta file stores no "
                             f"delta_{name} array; refusing a missing steering vector")
+    # F4 (a3review): shape + norm recomputation covers ALL vectors present in the
+    # file, not only the requested ones -- a tampered unrequested vector refuses a
+    # run that does not even apply it (record integrity / future-spec safety).
+    for name in STEERING_VECTOR_NAMES:
+        if name not in parsed_vectors:
+            continue
         shp = shapes[name]
         if shp[0] != int(provenance["k"]) or shp[1] != int(provenance["dim"]):
             raise SpecError(f"held-out pair {held_out_pair_id!r}: delta_{name} shape {shp} != "
                             f"provenance (k={provenance['k']}, dim={provenance['dim']}); refusing")
+        want = provenance["norms"].get(name)
+        if want is None:
+            raise SpecError(f"held-out pair {held_out_pair_id!r}: Delta provenance records "
+                            f"no norm for stored vector delta_{name}; refusing")
         got = float(np.linalg.norm(np.asarray(parsed_vectors[name], dtype=np.float64)))
-        want = float(provenance["norms"][name])
+        want = float(want)
         if not math.isclose(got, want, rel_tol=1e-5, abs_tol=1e-9):
             raise SpecError(f"held-out pair {held_out_pair_id!r}: delta_{name} norm {got} != "
                             f"provenance norm {want}; refusing a tampered/mismatched Delta file")
@@ -1092,6 +1148,72 @@ def validate_delta_capture(data, *, held_out_pair_id, layer,
     return {"vectors": parsed_vectors, "provenance": provenance, "shapes": shapes,
             "norms": norms, "hash_verified_pair_ids": sorted(verified),
             "hash_unverified_pair_ids": sorted(unverified)}
+
+
+def validate_loaded_delta_record(record, *, held_out_pair_id, layer,
+                                 coordinate_system=STEERING_COORDINATE_SYSTEM,
+                                 vectors, k=None) -> dict:
+    """Re-verify one factory-loaded Delta record at construction (F2, fail closed).
+
+    A ``delta_files_loaded`` record is normally ``preflight_deltas`` output, but the
+    factory must not trust it blindly: the record shape, its provenance
+    (``verify_delta_provenance`` keyed to the spec's held-out pair / layer / ``k``),
+    the stored vectors (exactly the provenance ``vector_names``, each ``(k, dim)``
+    with recomputed norm matching BOTH the provenance norm and the record ``norms``)
+    are all rechecked here. Any malformation refuses with ``SpecError`` at factory
+    construction -- never a ``KeyError`` mid-generate. Returns the record unchanged."""
+    _require_np()
+    where = f"held-out pair {held_out_pair_id!r}: loaded steering Delta record"
+    if not isinstance(record, dict):
+        raise SpecError(f"{where} must be a dict {{vectors, provenance, norms, ...}} "
+                        f"(preflight_deltas output), got {type(record).__name__}; refusing")
+    missing = [key for key in ("vectors", "provenance", "norms") if key not in record]
+    if missing:
+        raise SpecError(f"{where} lacks required key(s) {missing}; refusing at factory "
+                        f"construction (a malformed loaded record must never surface "
+                        f"mid-generate)")
+    provenance = record["provenance"]
+    verify_delta_provenance(provenance, held_out_pair_id=held_out_pair_id, layer=layer,
+                            coordinate_system=coordinate_system, vectors=vectors, k=k)
+    rec_vectors = record["vectors"]
+    if not hasattr(rec_vectors, "keys"):
+        raise SpecError(f"{where}: vectors must be a mapping {{name: (k, dim) array}}, "
+                        f"got {type(rec_vectors).__name__}; refusing")
+    if set(rec_vectors) != set(provenance["vector_names"]):
+        raise SpecError(f"{where}: stored vectors {sorted(map(str, rec_vectors))} != "
+                        f"provenance vector_names {sorted(provenance['vector_names'])}; "
+                        f"refusing a provenance/record mismatch")
+    rec_norms = record["norms"]
+    if not isinstance(rec_norms, dict) \
+            or any(n not in STEERING_VECTOR_NAMES for n in rec_norms):
+        raise SpecError(f"{where}: record norms must be a dict over "
+                        f"{list(STEERING_VECTOR_NAMES)}, got {rec_norms!r}; refusing")
+    for n, v in rec_norms.items():
+        if isinstance(v, bool) or not isinstance(v, (int, float)) \
+                or not math.isfinite(float(v)) or float(v) < 0:
+            raise SpecError(f"{where}: record norms[{n!r}] must be finite >= 0, got {v!r}")
+    for name in STEERING_VECTOR_NAMES:
+        if name not in rec_vectors:
+            continue
+        shp = validate_donor_matrix(rec_vectors[name], label=f"delta_{name}")
+        if shp != (int(provenance["k"]), int(provenance["dim"])):
+            raise SpecError(f"{where}: delta_{name} shape {list(shp)} != provenance "
+                            f"(k={provenance['k']}, dim={provenance['dim']}); refusing")
+        if name not in rec_norms:
+            raise SpecError(f"{where}: record records no norm for stored vector "
+                            f"delta_{name}; refusing (norms are required recorded covariates)")
+        got = float(np.linalg.norm(np.asarray(rec_vectors[name], dtype=np.float64)))
+        for label, want in (("provenance norm", provenance["norms"].get(name)),
+                            ("record norm", rec_norms.get(name))):
+            if want is None or not math.isclose(got, float(want), rel_tol=1e-5, abs_tol=1e-9):
+                raise SpecError(f"{where}: delta_{name} norm {got} != {label} {want}; "
+                                f"refusing a tampered/mismatched loaded Delta record")
+    for key in ("hash_verified_pair_ids", "hash_unverified_pair_ids"):
+        val = record.get(key)
+        if val is not None and not isinstance(val, (list, tuple)):
+            raise SpecError(f"{where}: {key} must be a list of pair ids or absent, "
+                            f"got {type(val).__name__}; refusing")
+    return record
 
 
 def load_delta_file(path) -> dict:
@@ -1763,8 +1885,11 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
     D, resolved from ``all_pairs`` -- the full panel pair list, required for any mismatched
     mapping); the per-item record then carries ``donor_base``/``donor_mismatched``. With the A3
     ``steering`` block, ``delta_files_loaded`` (from ``preflight_deltas``) supplies the
-    per-held-out-pair Delta records; absent it, each item loads and verifies its Delta
-    file from the spec. Steering entries record their Delta provenance per site.
+    per-held-out-pair Delta records; loaded records are RE-verified here at
+    construction (``validate_loaded_delta_record`` keyed to the spec's held-out /
+    layer / ``k`` -- a malformed record refuses with ``SpecError`` now, never
+    mid-generate); absent it, each item loads and verifies its Delta file from the
+    spec. Steering entries record their Delta provenance per site.
 
     Per-item refusals (unidentifiable row, wrong condition, tokens mismatch, missing/shape-bad
     donor site, donor exhausted mid-generation) are appended to ``<out_dir>/patch_failures.jsonl``
@@ -1803,11 +1928,23 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
         # A3 steering: Delta records keyed by held-out (= selected) pair base, exactly
         # covering the selected pairs. Loaded records come from preflight_deltas (main);
         # when absent the per-item path loads + verifies each Delta file fail-closed.
+        # F2 (a3review): loaded records are re-verified AT CONSTRUCTION (provenance +
+        # shape/norms keyed to spec held-out/layer/k) -- the factory never trusts a
+        # hand-built record, and a malformed one refuses here with SpecError instead
+        # of surfacing as a KeyError mid-generate. The CLI path is unchanged:
+        # preflight_deltas output simply passes this re-verification.
         if delta_files_loaded is not None:
             if not hasattr(delta_files_loaded, "keys"):
                 raise TypeError("delta_files_loaded must be a mapping {pair_base: delta record}")
             validate_delta_coverage(selected_bases, dict(delta_files_loaded))
             loaded_deltas = {str(k): v for k, v in dict(delta_files_loaded).items()}
+            _st = spec["steering"]
+            for _base in sorted(loaded_deltas):
+                validate_loaded_delta_record(
+                    loaded_deltas[_base], held_out_pair_id=_base,
+                    layer=spec["sites"][0]["layer"],
+                    coordinate_system=_st["coordinate_system"],
+                    vectors=_st["vectors"], k=spec["anchored"]["k"])
     out_dir = Path(out_dir)
     sink = resolution_sink if resolution_sink is not None else {}
     target_cond, donor_cond = spec["direction"]["target"], spec["direction"]["donor"]

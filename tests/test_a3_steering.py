@@ -508,6 +508,207 @@ def test_factory_construction_with_steering_delta_records(tmp_path):
                                  loaded_donors, delta_files_loaded={"other": record})
 
 
+# --- a3review fixes: F2 factory re-verification, F4 completeness, F5 locked cells -----
+# --- (F7 compute_all coverage, F8 legacy golden) ---------------------------------------
+
+
+def test_unrequested_vector_tamper_refused():
+    # F4: a tampered vector the run does not even request must refuse -- norm
+    # recomputation covers every stored vector, not only requested ones.
+    rows = _rows()
+    res = a3.compute_loo_delta(rows, "p2", layer=12, capture_hashes=_hashes(*rows))
+    # Provenance norm for the unrequested "wrong" vector is lied about.
+    data = _delta_data(res, tamper=lambda p: p["norms"].__setitem__("wrong", 99.0))
+    with pytest.raises(ap.SpecError, match="norm"):
+        ap.validate_delta_capture(data, held_out_pair_id="p2", layer=LAYER12,
+                                  vectors=["tgt"], k=1)
+    # The stored array itself is scaled (its recomputed norm no longer matches).
+    data2 = _delta_data(res)
+    data2["delta_wrong"] = data2["delta_wrong"] * np.float32(3.0)
+    with pytest.raises(ap.SpecError, match="norm"):
+        ap.validate_delta_capture(data2, held_out_pair_id="p2", layer=LAYER12,
+                                  vectors=["tgt"], k=1)
+    # Sanity (non-vacuous): the untampered file validates for a tgt-only run, and
+    # the returned norms now cover every stored vector.
+    rec = ap.validate_delta_capture(_delta_data(res), held_out_pair_id="p2", layer=LAYER12,
+                                    vectors=["tgt"], k=1)
+    assert set(rec["norms"]) == {"tgt", "wrong", "zs"}
+
+
+def test_provenance_vector_names_must_match_file_arrays():
+    # F4: set(provenance vector_names) must equal set(file delta keys), fail closed.
+    rows = _rows()
+    res = a3.compute_loo_delta(rows, "p2", layer=12, capture_hashes=_hashes(*rows))
+    # Provenance claims only tgt, but the file also stores wrong/zs arrays.
+    data = _delta_data(res, tamper=lambda p: p.__setitem__("vector_names", ["tgt"]))
+    with pytest.raises(ap.SpecError, match="vector_names"):
+        ap.parse_delta_capture(data)
+    with pytest.raises(ap.SpecError, match="vector_names"):
+        ap.validate_delta_capture(data, held_out_pair_id="p2", layer=LAYER12,
+                                  vectors=["tgt"], k=1)
+    # Provenance claims wrong/zs, but the file stores only delta_tgt.
+    data2 = {"delta_tgt": np.asarray(res["delta_tgt"], dtype=np.float32),
+             "provenance_json": np.asarray(json.dumps(res["provenance"], sort_keys=True))}
+    with pytest.raises(ap.SpecError, match="vector_names"):
+        ap.validate_delta_capture(data2, held_out_pair_id="p2", layer=LAYER12,
+                                  vectors=["tgt"], k=1)
+
+
+def test_spec_steering_a2_refused():
+    # F5: DESIGN_A3 section 4 excludes A2 geometry from the locked A3 cells.
+    with pytest.raises(ap.SpecError, match="A2"):
+        ap.validate_spec(example_c1_spec(anchored={"mode": "A2", "k": 1}))
+    # A1 (target) and A1D (distant) remain the locked steering spans.
+    for mode in ("A1", "A1D"):
+        norm = ap.validate_spec(example_c1_spec(anchored={"mode": mode, "k": 1}))
+        assert norm["anchored"]["mode"] == mode
+
+
+def test_spec_steering_vector_whitelist_locked():
+    # F5: only [tgt] / [wrong] / [zs] / [tgt, wrong] (C1-C6, in this order) pass;
+    # any other subset or order refuses at spec time.
+    def with_vectors(vecs):
+        return example_c1_spec(steering={
+            "delta_files": {"pairA": "deltas/pairA__delta.npz"},
+            "vectors": vecs, "coordinate_system": "symbol", "sign": 1})
+
+    for vecs in (["tgt"], ["wrong"], ["zs"], ["tgt", "wrong"]):
+        assert ap.validate_spec(with_vectors(vecs))["steering"]["vectors"] == vecs
+    for vecs in (["tgt", "zs"], ["wrong", "zs"], ["tgt", "wrong", "zs"],
+                 ["wrong", "tgt"], ["zs", "tgt"]):
+        with pytest.raises(ap.SpecError, match="vectors"):
+            ap.validate_spec(with_vectors(vecs))
+    # Missing required steering keys refuse (never defaulted).
+    no_vectors = example_c1_spec(steering={
+        "delta_files": {"pairA": "deltas/pairA__delta.npz"},
+        "coordinate_system": "symbol", "sign": 1})
+    with pytest.raises(ap.SpecError, match="vectors"):
+        ap.validate_spec(no_vectors)
+    no_deltas = example_c1_spec(steering={
+        "vectors": ["tgt"], "coordinate_system": "symbol", "sign": 1})
+    with pytest.raises(ap.SpecError, match="delta_files"):
+        ap.validate_spec(no_deltas)
+
+
+def test_spec_steering_exact_layer_shape():
+    # F5: Gate-0b specs use transformer.layers.<N> (build_gate0b.py:69); steering
+    # requires exactly that shape at spec time -- arbitrary strings refuse now,
+    # not late at runtime resolution.
+    for layer in ("transformer.layers.0", "transformer.layers.6", "transformer.layers.12",
+                  "transformer.layers.18", "transformer.layers.23"):
+        norm = ap.validate_spec(example_c1_spec(sites=[{"layer": layer, "alpha": 1.0}]))
+        assert norm["sites"][0]["layer"] == layer
+    for layer in ("foo.bar", "layers.12", "transformer.layers", "transformer.layers.x",
+                  "transformer.layers.*", "transformer.layers.-1", "encoder_output"):
+        with pytest.raises(ap.SpecError, match="layer"):
+            ap.validate_spec(example_c1_spec(sites=[{"layer": layer, "alpha": 1.0}]))
+
+
+def test_compute_all_loo_deltas_each_held_out_gets_its_own_delta():
+    # F7: compute_all_loo_deltas is the production entry (RECEIPT example); each
+    # held-out pair must get its OWN LOO delta -- a mutation returning one pair's
+    # delta for all held-outs must fail here.
+    rows = _rows()
+    all_deltas = a3.compute_all_loo_deltas(rows, layer=12, capture_hashes=_hashes(*rows))
+    assert set(all_deltas) == set(rows)
+    for pid, res in all_deltas.items():
+        expected = a3.compute_loo_delta(rows, pid, layer=12, capture_hashes=_hashes(*rows))
+        assert res["provenance"]["held_out_pair_id"] == pid
+        assert pid not in res["provenance"]["estimator_pair_ids"]
+        assert res["provenance"] == expected["provenance"]
+        assert res["norms"] == expected["norms"]
+        for key in ("delta_tgt", "delta_wrong", "delta_zs"):
+            np.testing.assert_allclose(res[key], expected[key])
+    # Mutation guard: held-outs genuinely differ (p1 tgt mean [1,1,1] vs p2 [2,1,1]).
+    np.testing.assert_allclose(all_deltas["p1"]["delta_tgt"], [[1.0, 1.0, 1.0]])
+    np.testing.assert_allclose(all_deltas["p2"]["delta_tgt"], [[2.0, 1.0, 1.0]])
+    assert not np.allclose(all_deltas["p1"]["delta_tgt"], all_deltas["p2"]["delta_tgt"])
+    assert all_deltas["p1"]["provenance"]["estimator_pair_ids"] == ["p2", "p3", "p4"]
+    assert all_deltas["p2"]["provenance"]["estimator_pair_ids"] == ["p1", "p3", "p4"]
+
+
+def _factory_setup(tmp_path):
+    pair = _pair_a()
+    pairs, _ = ac.select_pairs([pair["host"], pair["mod"]])
+    rows = {"pairA": {"host": [[0.0, 0.0]], "mod": [[1.0, 1.0]], "wrong": [[0.0, 1.0]]},
+            "pairB": {"host": [[0.0, 0.0]], "mod": [[3.0, 1.0]], "wrong": [[0.0, 3.0]]}}
+    res = a3.compute_loo_delta(rows, "pairA", layer=12, capture_hashes=_hashes(*rows))
+    delta_path = a3.write_delta_file(tmp_path / "pairA__delta.npz", res)
+    record = ap.validate_delta_capture(ap.load_delta_file(delta_path),
+                                       held_out_pair_id="pairA", layer=LAYER12,
+                                       vectors=["tgt"], k=1)
+    record.update({"path": str(delta_path), "path_sha256": ap._sha256_file(delta_path)})
+    loaded_donors = {"pairA": {"tokens_hash": np.asarray(ap.expected_tokens_hash(pair))}}
+    return pairs, loaded_donors, record
+
+
+def test_factory_loaded_delta_records_reverified_at_construction(tmp_path):
+    # F2: the delta_files_loaded path must not trust hand-built records -- provenance
+    # and shape/norm checks re-run at construction, keyed to spec held-out/layer/k.
+    pairs, loaded_donors, record = _factory_setup(tmp_path)
+    gen = ap.make_generate_patched("/tmp/ap_a3_factory_out", pairs, example_c1_spec(),
+                                   loaded_donors, delta_files_loaded={"pairA": record})
+    assert callable(gen)  # sanity: the genuine preflight record still constructs
+
+    leaked = copy.deepcopy(record)
+    leaked["provenance"]["estimator_pair_ids"] = ["pairA", "pairB"]  # held-out leaks in
+    leaked["provenance"]["capture_hashes"]["pairA"] = _hash("pairA")
+    with pytest.raises(ap.SpecError, match="INCLUDES the held-out pair"):
+        ap.make_generate_patched("/tmp/ap_a3_factory_out", pairs, example_c1_spec(),
+                                 loaded_donors, delta_files_loaded={"pairA": leaked})
+
+    wrong_layer = copy.deepcopy(record)
+    wrong_layer["provenance"]["layer"] = "transformer.layers.0"
+    with pytest.raises(ap.SpecError, match="layer"):
+        ap.make_generate_patched("/tmp/ap_a3_factory_out", pairs, example_c1_spec(),
+                                 loaded_donors, delta_files_loaded={"pairA": wrong_layer})
+
+    # Malformed record: refuses at construction with SpecError, never a KeyError
+    # mid-generate (the pre-fix factory accepted it and crashed at item build).
+    malformed = copy.deepcopy(record)
+    del malformed["vectors"]
+    with pytest.raises(ap.SpecError, match="vectors"):
+        ap.make_generate_patched("/tmp/ap_a3_factory_out", pairs, example_c1_spec(),
+                                 loaded_donors, delta_files_loaded={"pairA": malformed})
+
+
+def test_legacy_gate0b_spec_normalisation_golden():
+    # F8: byte-identity pin for a minimal legacy (non-steering) Gate-0b-style spec
+    # (shape of reviews/20261221_gate0a/build_gate0b.py:70-81). The A3 fixes must
+    # not change legacy normalisation -- exact dict, exact JSON, exact sha.
+    ckpt = "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S23/train/checkpoint_000500.pt"
+    cap_out = "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B"
+    note = ("Track C Gate-0b (TRIM25P pool rerun of Gate-0a) L12 alpha=1.0 mod->host "
+            "(reviews/20261221_gate0a/DESIGN_GATE0B.md)")
+    spec = {
+        "schema": ap.SCHEMA,
+        "name": "gate0b-l12-a1.0-host<-mod",
+        "checkpoint": ckpt,
+        "donor_checkpoint": ckpt,
+        "donor_captures": {"pairA": f"{cap_out}/pairA__capture.npz"},
+        "direction": {"target": "host", "donor": "mod"},
+        "anchored": {"mode": "A1", "k": 1},
+        "sites": [{"layer": "transformer.layers.12", "alpha": 1.0}],
+        "note": note,
+    }
+    expected = {
+        "schema": "upb-activation-patch/1",
+        "name": "gate0b-l12-a1.0-host<-mod",
+        "checkpoint": ckpt,
+        "donor_checkpoint": ckpt,
+        "donor_captures": {"pairA": f"{cap_out}/pairA__capture.npz"},
+        "direction": {"target": "host", "donor": "mod"},
+        "sites": [{"layer": "transformer.layers.12", "frame_range": None, "alpha": 1.0}],
+        "anchored": {"mode": "A1", "k": 1},
+        "note": note,
+    }
+    norm = ap.validate_spec(spec)
+    assert norm == expected
+    assert "steering" not in norm
+    assert json.dumps(norm, ensure_ascii=False, sort_keys=True) == '{"anchored": {"k": 1, "mode": "A1"}, "checkpoint": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S23/train/checkpoint_000500.pt", "direction": {"donor": "mod", "target": "host"}, "donor_captures": {"pairA": "/home/gabriele/upb-runtime/exp/nc1/PTPREFILL-CAPTURE-GATE0B/pairA__capture.npz"}, "donor_checkpoint": "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP3TRIM25P-S23/train/checkpoint_000500.pt", "name": "gate0b-l12-a1.0-host<-mod", "note": "Track C Gate-0b (TRIM25P pool rerun of Gate-0a) L12 alpha=1.0 mod->host (reviews/20261221_gate0a/DESIGN_GATE0B.md)", "schema": "upb-activation-patch/1", "sites": [{"alpha": 1.0, "frame_range": null, "layer": "transformer.layers.12"}]}'
+    assert ap.spec_sha(spec) == "fd19e563032a9d97c023ab2a49c32c3089fd31516f03bc8d7e26c054907a182c"
+
+
 # --- import discipline ----------------------------------------------------------------
 
 def test_no_torch_imports_in_a3_modules():
