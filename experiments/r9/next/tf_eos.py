@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Teacher-forced EOS counterfactual (SUPERVISED_TRACK sec.64).
+
+Wrapper around the pinned free-running evaluator, mirroring eos_dump.py:
+the evaluator's own generate loop runs unchanged except that a forward
+hook on flow.input_linear feeds the reference utterance's GT latent
+(Mimi-encoded, normalized (raw-emb_mean)/emb_std) from step 1 onward
+instead of the model-produced latent. EOS is silenced (--eos-threshold
+>= 1e8 required) so the full trajectory runs; exact logits are recorded
+by an out_eos hook and cross-verified against the evaluator's rounded
+eos_trace (fail-closed). Injection stops at GT end (tail free-runs).
+
+Arming: voice_latents is wrapped; call 1 is the evaluator's generation
+-parity probe (hook disarmed). Each later call arms the GT of the
+manifest row whose prompt_audio was passed. The pinned evaluator calls
+generate once per row for cfg=2/seed=11/lang=true; anything else is a
+recorded refusal. Outputs under --tf-out: tf_traces.jsonl (exact logits
+per item), TF_RECEIPT.json (classification + provenance).
+"""
+import hashlib
+import json
+import os
+import sys
+
+SILENCED = 1e8
+
+
+def _arg(argv, name):
+    if any(a.startswith(name + "=") for a in argv) or argv.count(name) > 1:
+        raise SystemExit(f"{name} must be given once, as `{name} VALUE`")
+    if name not in argv or argv.index(name) + 1 >= len(argv):
+        raise SystemExit(f"the evaluator arguments must include {name}")
+    return argv[argv.index(name) + 1]
+
+
+def _own(argv, name):
+    """Own wrapper argument, given as `--tf-name VALUE` inside rest."""
+    return _arg(argv, name)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    evaluator, rest = os.path.realpath(argv[0]), argv[1:]
+    out = _own(rest, "--tf-out")
+    items_path = _own(rest, "--items")
+    if float(_arg(rest, "--eos-threshold")) < SILENCED:
+        print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
+        return 4
+    if any(a.startswith(("--cfg=", "--seed=", "--lang-mode=")) for a in rest) \
+            or rest.count("--cfg") != 1 or rest.count("--seed") != 1 or rest.count("--lang-mode") != 1:
+        print("a TF run is made for exactly ONE guidance value, ONE seed and ONE "
+              "language mode, all given explicitly", file=sys.stderr)
+        return 4
+    if "--base-text-control" in rest:
+        print("--base-text-control is not supported in a TF run", file=sys.stderr)
+        return 4
+    if _arg(rest, "--cfg") != "2" or _arg(rest, "--seed") != "11" or _arg(rest, "--lang-mode") != "true":
+        print("TF sec.64 is preregistered for --cfg 2 --seed 11 --lang-mode true only",
+              file=sys.stderr)
+        return 4
+    if os.path.exists(out):
+        print(f"{out} exists", file=sys.stderr)
+        return 6
+    manifest_path = _arg(rest, "--manifest")
+    rows = [json.loads(l) for l in open(manifest_path) if l.strip()]
+    items = {}
+    for l in open(items_path):
+        if l.strip():
+            r = json.loads(l)
+            items[r["id"].split("|")[1]] = r
+    by_prompt = {}
+    for r in rows:
+        by_prompt.setdefault(str(r["prompt_audio"]), []).append(r)
+    os.makedirs(out)
+    with open(os.path.join(out, "TF_MARKER.json"), "w", encoding="utf-8") as f:
+        json.dump({"schema": "upb-tf-eos-marker/1", "evaluator_args": rest,
+                   "evaluator_sha256": sha256_file(evaluator),
+                   "items_sha256": sha256_file(items_path),
+                   "manifest_sha256": sha256_file(manifest_path)}, f,
+                  ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    for p in (os.path.dirname(evaluator), _arg(rest, "--cpe-root"),
+              _arg(rest, "--phoneme-root"), _arg(rest, "--pocket-root")):
+        sys.path.insert(0, os.path.abspath(p))
+    import numpy as np
+    import torch
+    import torch.nn.functional as Fn
+    from hybrid.tts.phonemes import batch as serving
+
+    state = {"armed": None, "step": 0, "voice_calls": 0, "logits": [],
+             "arms": [], "refusals": []}
+    load = serving.PhonemeBatchTTS.load
+
+    def load_tf(*a, **k):
+        tts = load(*a, **k)
+        fl = tts.flow
+
+        def eos_hook(_m, inputs, output):
+            z = inputs[0].detach().float().cpu()
+            if z.ndim != 2 or z.shape[0] != 1 or output.numel() != 1:
+                raise RuntimeError(f"unexpected EOS head call: {tuple(z.shape)}")
+            state["logits"].append(float(output.detach().float().reshape(-1)[0]))
+
+        fl.out_eos.register_forward_hook(eos_hook)
+
+        def il_hook(module, inputs, output):
+            if state["armed"] is None:
+                return None
+            gt = state["armed"]["gt"]
+            k = state["step"]
+            state["step"] += 1
+            if k == 0 or k - 1 >= len(gt):
+                return None
+            R = inputs[0].shape[0]
+            g = gt[k - 1].to(module.weight.dtype)
+            x = g.view(1, 1, -1).expand(R, 1, -1).contiguous()
+            return Fn.linear(x, module.weight, module.bias)
+
+        fl.input_linear.register_forward_hook(il_hook)
+        orig_vl = tts.voice_latents
+
+        def encode_gt(audio_path):
+            from pocket_tts.data.audio import audio_read
+            from pocket_tts.data.audio_utils import convert_audio
+            try:
+                wav, sr = audio_read(audio_path)
+            except Exception:
+                import soundfile as sf
+                x, sr = sf.read(str(audio_path), dtype="float32", always_2d=True)
+                wav = torch.from_numpy(x.T.copy())
+            wav = wav.mean(0, keepdim=True) if wav.dim() == 2 else wav[None]
+            wav = convert_audio(wav, sr, tts.sr, 1)
+            with torch.no_grad():
+                raw = tts.mimi.encode_to_latent(wav[None].to(fl.bos_emb.device).float())[0]
+            if raw.shape[-1] != fl.ldim:
+                raise RuntimeError(f"GT latent dim {raw.shape[-1]} != ldim {fl.ldim}")
+            norm = (raw.float() - fl.emb_mean.float()) / fl.emb_std.float()
+            return norm
+
+        def vl_wrap(path):
+            state["voice_calls"] += 1
+            out_v = orig_vl(path)
+            if state["voice_calls"] == 1:
+                return out_v  # generation-parity probe: disarmed
+            cand = by_prompt.get(str(path), [])
+            if len(cand) != 1:
+                state["refusals"].append(
+                    {"prompt": str(path), "candidates": len(cand)})
+                raise RuntimeError(f"prompt {path} maps to {len(cand)} manifest rows")
+            row = cand[0]
+            gt = encode_gt(row["audio"])
+            state["armed"] = {"filename": row["filename"], "gt": gt,
+                              "logit_start": len(state["logits"])}
+            state["step"] = 0
+            state["arms"].append({"filename": row["filename"],
+                                  "gt_len": int(gt.shape[0]),
+                                  "logit_start": len(state["logits"])})
+            return out_v
+
+        tts.voice_latents = vl_wrap
+        state["tts"] = tts
+        return tts
+
+    serving.PhonemeBatchTTS.load = staticmethod(load_tf)
+    import runpy
+    ev_rest = []
+    skip = False
+    for a in rest:
+        if skip:
+            skip = False
+            continue
+        if a in ("--tf-out", "--items"):
+            skip = True
+            continue
+        ev_rest.append(a)
+    sys.argv = [evaluator] + ev_rest
+    rc, crash = 0, None
+    try:
+        runpy.run_path(evaluator, run_name="__main__")
+    except SystemExit as e:
+        rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    except BaseException as e:
+        rc, crash = 1, e
+    ev_out = _arg(rest, "--out")
+    receipt = {"schema": "upb-tf-eos/1", "evaluator_rc": rc,
+               "crash": repr(crash) if crash else None,
+               "voice_calls": state["voice_calls"],
+               "refusals": state["refusals"], "n_logits": len(state["logits"])}
+    ok = (rc == 0 and crash is None and not state["refusals"]
+          and os.path.exists(os.path.join(ev_out, "eos_traces.jsonl"))
+          and os.path.exists(os.path.join(ev_out, "results.json")))
+    if ok:
+        traces = [json.loads(l) for l in open(os.path.join(ev_out, "eos_traces.jsonl"))]
+        arms = state["arms"]
+        if len(arms) != len(traces):
+            receipt["error"] = f"arms {len(arms)} != traces {len(traces)}"
+            ok = False
+    if ok:
+        import eos_replay as er
+        bounds = {}
+        trows = []
+        for i, (arm, tr) in enumerate(zip(state["arms"], traces)):
+            lo = arm["logit_start"]
+            hi = (state["arms"][i + 1]["logit_start"] if i + 1 < len(state["arms"])
+                  else len(state["logits"]))
+            exact = state["logits"][lo:hi]
+            ref = tr["eos"]
+            if len(exact) != len(ref) or any(
+                    round(a, 3) != b for a, b in zip(exact, ref)):
+                receipt["error"] = (f"hook/trace mismatch at item {i} "
+                                    f"{arm['filename']}")
+                ok = False
+                break
+            it = items.get(arm["filename"])
+            frames, fired, _ = er.stop_frame(exact, -1.0, countdown=1)
+            if it is None or it.get("end_min") is None:
+                cls = "unjudged"
+            else:
+                cls = er.classify(frames, fired, it["end_min"], it["end_max"])
+            trows.append({"filename": arm["filename"], "cls": cls,
+                          "stop_frame": int(frames) if fired else None,
+                          "fired": bool(fired), "gt_len": arm["gt_len"],
+                          "n_frames_run": len(exact),
+                          "tend_frames": (0.5 * (it["end_min"] + it["end_max"]) * er.FPS
+                                          if it and it.get("end_min") is not None else None)})
+        if ok:
+            from collections import Counter
+            receipt["cls_counts"] = dict(Counter(r["cls"] for r in trows))
+            receipt["n_items"] = len(trows)
+            with open(os.path.join(out, "tf_traces.jsonl"), "w") as f:
+                for r in trows:
+                    f.write(json.dumps(r) + "\n")
+            bounds = {r["filename"]: r for r in trows if r["tend_frames"] is not None}
+            receipt["cap_stratum"] = sum(1 for r in trows if r["n_frames_run"] >= 375)
+    receipt["status"] = "COMPLETE" if ok and "error" not in receipt else "FAILED"
+    with open(os.path.join(out, "TF_RECEIPT.json"), "w") as f:
+        json.dump(receipt, f, indent=1)
+    print(json.dumps({"status": receipt["status"], "evaluator_rc": rc,
+                      "cls_counts": receipt.get("cls_counts"),
+                      "error": receipt.get("error")}))
+    return 0 if receipt["status"] == "COMPLETE" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
