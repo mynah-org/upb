@@ -81,10 +81,39 @@ def main(argv: list[str]) -> int:
     by_prompt = {}
     for r in rows:
         by_prompt.setdefault(str(r["prompt_audio"]), []).append(r)
-    prompt_fifo = {k: list(v) for k, v in by_prompt.items()}
+    # Replicate the pinned evaluator's choose_rows order exactly (group by
+    # language sorted, sha256(filename) order, duration window, per-language
+    # cap): generation order is NOT manifest order (smoke r2 caught this
+    # fail-closed). The armed-vs-trace filename check remains as the net.
+    def _opt(name, default):
+        return _arg(rest, name) if name in rest else default
+    _langs = set()
+    _lang_arg = _opt("--languages", "")
+    if _lang_arg:
+        _langs = {s for s in _lang_arg.split(",") if s}
+    _per_lang = int(_opt("--per-language", "0"))
+    _min_s = float(_opt("--min-seconds", "1.5"))
+    _max_s = float(_opt("--max-seconds", "14.0"))
+    _by_lang = {}
+    for r in rows:
+        if _langs and str(r["language"]) not in _langs:
+            continue
+        d = r.get("duration")
+        if d is not None and not (_min_s <= float(d) <= _max_s):
+            continue
+        _by_lang.setdefault(str(r["language"]), []).append(r)
+    ordered = []
+    for lang in sorted(_by_lang):
+        o = sorted(_by_lang[lang],
+                   key=lambda r: hashlib.sha256(str(r["filename"]).encode()).hexdigest())
+        ordered.extend(o[:_per_lang] if _per_lang else o)
+    prompt_fifo = {}
+    for r in ordered:
+        prompt_fifo.setdefault(str(r["prompt_audio"]), []).append(r)
     os.makedirs(out)
     with open(os.path.join(out, "TF_MARKER.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "upb-tf-eos-marker/1", "evaluator_args": rest,
+                   "ordered_filenames": [r["filename"] for r in ordered],
                    "evaluator_sha256": sha256_file(evaluator),
                    "items_sha256": sha256_file(items_path),
                    "manifest_sha256": sha256_file(manifest_path)}, f,
