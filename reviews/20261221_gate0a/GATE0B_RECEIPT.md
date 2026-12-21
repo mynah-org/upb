@@ -42,3 +42,25 @@ extensions owed). Status: PROVISIONAL positive for anchored-prefill
 A1 mediation at L12; no causal claim published from Gate-0b alone.
 Next per Neon #18 branch rule: A1 passes -> A3 design (leave-one-pair-
 out with wrong-modifier contrasts) after the two falsifier extensions.
+
+## Falsifier addendum (2026-12-21T22:20Z): distant-suffix + wrong-modifier
+
+Cells (same capture/pool/readout; `gate0b_falsifier_readout.json`,
+420 cell items). Frozen-leg paired medians vs clean host:
+
+- A1 L12 a1.0 (positive control, reproduced): +1.15 (mean +1.14, n=22)
+- DIST L12 a1.0 (span >=4 symbols downstream): +0.04 (mean -0.30)
+- DIST L6 a1.0: +0.12 (mean -0.04, 1 cap item excluded)
+- WRONGMOD L12 a1.0 (length-marked wrong donor, same site/span): -0.36
+  (mean -0.77)
+- WRONGMOD L12 a0.5: -0.46 (mean +0.05)
+
+Both falsifiers pass: the L12 effect is span-localized (off-target
+span null) and donor-identity-specific (wrong-modifier donor null),
+under the same application/integrity records (15/15 applied per cell,
+wrong_modifier recorded). Verdict upgrade: diagnostic positive at L12
+on TRIM25P-S23@500 (15 pairs, continuous probe deltas, saturated host
+baseline -- no binary endpoint). Still PROVISIONAL as a mechanism
+claim: single checkpoint/pool; independent replication owed. Next per
+Neon #18 branch rule: A3 design (leave-one-pair-out composition with
+wrong-modifier contrasts), not run tonight.
