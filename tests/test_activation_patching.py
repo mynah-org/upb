@@ -871,3 +871,32 @@ def test_cpe_symbols_delegates_and_refuses_without_segmenter():
     assert len(syms) == 3
     with pytest.raises((ap.SpecError, ValueError)):
         ap.cpe_symbols(SimpleNamespace(cfg=SimpleNamespace()), "a z a")
+
+
+def test_donor_keys_legacy_wildcard_excludes_prefill():
+    # F3: legacy matching must never see _prefill keys, even via wildcards.
+    keys = ["transformer.layers.12@t0.00__host",
+            "transformer.layers.12_prefill@t0.00__host"]
+    assert ap.donor_keys_for_pattern(keys, "transformer.layers.*", "host") == \
+        ["transformer.layers.12@t0.00__host"]
+    assert ap.donor_keys_for_pattern(keys, "transformer.layers.*", "host", anchored=True) == \
+        ["transformer.layers.12_prefill@t0.00__host"]
+
+
+def test_require_integral_offset():
+    assert ap.require_integral_offset(14) == 14
+    assert ap.require_integral_offset(14.0) == 14
+    for bad in (14.5, float("inf"), float("nan"), "x", None):
+        with pytest.raises(ap.SpecError):
+            ap.require_integral_offset(bad)
+
+
+def test_anchored_unapplied_detection():
+    entries = {"transformer.layers.12": [
+        {"pattern": "transformer.layers.12", "anchored": True, "applied_prefill_positions": []},
+        {"pattern": "transformer.layers.12", "anchored": True, "applied_prefill_positions": [30]}],
+        "transformer.layers.20": [
+            {"pattern": "transformer.layers.20", "applied_prefill_positions": []}]}
+    assert ap.anchored_unapplied(entries) == [("transformer.layers.12", "transformer.layers.12")]
+    assert ap.anchored_unapplied({}) == []
+    assert ap.anchored_unapplied(None) == []

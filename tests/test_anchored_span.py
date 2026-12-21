@@ -84,3 +84,24 @@ def test_splice_wrong_modifier_roundtrip():
         splice_wrong_modifier(HOST, 3, [55])
     with pytest.raises(AnchoredSpanError):
         splice_wrong_modifier(HOST, 0, [55, 56])
+
+
+# --- CPE segment substitution path -------------------------------------------
+def test_segment_substitution_single_diff():
+    from anchored_span import segment_suffix_span, substitution_span
+    host = ["a", "b", "xx", "d", "e"]
+    mod = ["a", "b", "yy", "d", "e"]
+    al = classify_pair(host, mod)
+    assert al.verdict == "SUBSTITUTION_SPAN"
+    assert substitution_span(al) == (2,)
+    assert segment_suffix_span(al, 1) == ((3,), (3,))
+    assert segment_suffix_span(al, 2) == ((3, 4), (3, 4))
+    with pytest.raises(AnchoredSpanError):
+        segment_suffix_span(al, 3)  # past end
+
+
+def test_segment_substitution_width2_refused():
+    from anchored_span import substitution_span
+    al = classify_pair(["a", "b", "c", "d"], ["a", "x", "y", "d"])
+    with pytest.raises(AnchoredSpanError):
+        substitution_span(al)

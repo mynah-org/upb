@@ -480,6 +480,28 @@ def validate_spec(spec: dict) -> dict:
     return out
 
 
+def require_integral_offset(value, label: str = "prefill offset") -> int:
+    """Fail closed unless ``value`` is an integral number (F7: no silent int()
+    truncation of a fractional donor offset). Returns the int."""
+    try:
+        v = float(value)
+    except (TypeError, ValueError) as exc:
+        raise SpecError(f"{label} is not numeric: {value!r}") from exc
+    if not math.isfinite(v) or v != int(v):
+        raise SpecError(f"{label} must be integral, got {value!r}; refusing truncation")
+    return int(v)
+
+
+def anchored_unapplied(entries_by_layer) -> list:
+    """(layer, pattern) pairs whose anchored entry never applied at prefill (F5)."""
+    out = []
+    for layer, entries in (entries_by_layer or {}).items():
+        for e in entries:
+            if e.get("anchored") and not e.get("applied_prefill_positions"):
+                out.append((layer, e.get("pattern")))
+    return out
+
+
 def cpe_symbols(cpe, ipa) -> list:
     """CPE symbol list under the live encoder config (delegates to the capture
     sibling when available). Anchored spans resolve in symbol coordinates:
@@ -727,6 +749,8 @@ def donor_keys_for_pattern(capture_keys, pattern, donor_condition, *, anchored=F
             if not layer.endswith("_prefill"):
                 continue
             layer = layer[: -len("_prefill")]
+        elif layer.endswith("_prefill"):
+            continue  # legacy mode: prefill sequence keys never match (F3)
         if fnmatch.fnmatchcase(layer, pat):
             out.append(key)
     return sorted(out)
@@ -870,8 +894,11 @@ def validate_donor_capture(capture, spec, pair_base, expected_hash) -> dict:
             raise SpecError(f"pair {pair_base!r}: anchored donor capture lacks prefill extras "
                             f"{off_key!r}/{seg_key!r} (re-capture with --prefill-capture)")
         try:
-            donor_offset = int(np.asarray(capture[off_key]).reshape(-1)[0])
+            donor_offset = require_integral_offset(
+                np.asarray(capture[off_key]).reshape(-1)[0], label=f"pair {pair_base!r} {off_key}")
             donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
+        except SpecError:
+            raise
         except Exception as exc:
             raise SpecError(f"pair {pair_base!r}: unreadable prefill extras in donor capture: {exc}") from exc
         if donor_offset < 0:
@@ -1596,7 +1623,8 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
                                          f"for {key!r}; refusing an unlocatable donor sequence",
                                          layer=layer, pattern=template["pattern"], donor_key=key)
                         try:
-                            donor_offset = int(np.asarray(capture[off_key]).reshape(-1)[0])
+                            donor_offset = require_integral_offset(
+                                np.asarray(capture[off_key]).reshape(-1)[0], label=off_key)
                             donor_segs = [str(x) for x in np.asarray(capture[seg_key]).reshape(-1).tolist()]
                         except Exception as exc:
                             _refuse_item(f"unreadable prefill extras in donor capture: {exc}",
@@ -1744,6 +1772,17 @@ def make_generate_patched(out_dir, pairs, spec, donor_captures_loaded=None, *, c
         finally:
             state["active"] = None
 
+        if ctx is not None:
+            unapplied = anchored_unapplied(ctx["entries_by_layer"])
+            if unapplied:
+                # F5: an anchored entry that never blended at prefill must not
+                # masquerade as an applied patch -- recorded refusal, fail closed.
+                _record_failure({"base": pair.get("base") if pair else None, "filename": name,
+                                 "target_condition": target_cond, "donor_condition": donor_cond,
+                                 "reason": f"anchored entries never applied at prefill: {unapplied}",
+                                 "unapplied": [{"layer": l, "pattern": p} for l, p in unapplied]})
+                raise RuntimeError(f"activation_patching: anchored entries never applied for item "
+                                   f"{name!r}: {unapplied}; refusing an unpatched generation")
         site_records = []
         if ctx is not None:
             for entries in ctx["entries_by_layer"].values():

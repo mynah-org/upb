@@ -686,3 +686,14 @@ def test_cpe_symbols_pt_pair_geometry():
     assert len(diffs) == 1  # single-symbol substitution (nasalised ɐ̃)
     with pytest.raises(ValueError):
         ac.cpe_symbols(SimpleNamespace(cfg=SimpleNamespace()), host)  # no segmenter
+
+
+def test_pair_write_skip_reason_prefill_exempt():
+    # F2 (independent review): insertion pairs differ in prefill rows per side;
+    # legacy phases keep the equality rule.
+    assert ac.pair_write_skip_reason("prefill", 10, 12) is None
+    assert ac.pair_write_skip_reason("prefill", 10, 10) is None
+    assert ac.pair_write_skip_reason("real", 10, 12) == \
+        "host/mod token counts differ: 10 vs 12"
+    assert ac.pair_write_skip_reason("real", 10, 10) is None
+    assert ac.pair_write_skip_reason("probe", 3, 4) is not None

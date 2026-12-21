@@ -364,9 +364,33 @@ def cpe_symbols(cpe, ipa) -> list:
     seg_cfg = getattr(cfg_obj, "segmenter", None)
     if seg_cfg is None:
         raise ValueError("encoder config has no segmenter; cannot segment CPE symbols")
-    pb = bool(getattr(cfg_obj, "phonetic_word_boundaries", False))
-    toks = _enc._segment_tokens(_v2.normalize_ipa(str(ipa), seg_cfg), seg_cfg, pb)
-    return [str(t.text) for t in toks]
+    text = str(ipa)
+    # Deployed-rev path first: phonetics_v2.segment_utterance is what the
+    # pinned evaluator's featurize_texts uses across revisions; the newer
+    # encoder._segment_tokens wrapper yields identical symbol texts.
+    seg_utt = getattr(_v2, "segment_utterance", None)
+    if callable(seg_utt):
+        toks = seg_utt(text, seg_cfg)
+        return [str(getattr(t, "text", t)) for t in toks]
+    seg_tokens = getattr(_enc, "_segment_tokens", None)
+    if callable(seg_tokens):
+        pb = bool(getattr(cfg_obj, "phonetic_word_boundaries", False))
+        toks = seg_tokens(_v2.normalize_ipa(text, seg_cfg), seg_cfg, pb)
+        return [str(getattr(t, "text", t)) for t in toks]
+    raise ValueError("encoder exposes no CPE segmentation entry point")
+
+
+def pair_write_skip_reason(phase, a_rows, b_rows):
+    """Pure pair-writer skip decision (Track C v2 F2): prefill sequence matrices
+    legitimately differ in row count between host/mod (insertion pairs), and
+    their per-side geometry was already asserted at harvest, so they are never
+    skipped for count mismatch. Legacy phases keep the equality rule.
+    Returns a skip-reason string, or None to write both sides."""
+    if phase == "prefill":
+        return None
+    if a_rows != b_rows:
+        return f"host/mod token counts differ: {a_rows} vs {b_rows}"
+    return None
 
 
 def _pair_problems(host: dict, mod: dict) -> list:
@@ -1463,10 +1487,10 @@ def make_generate_capture(out_dir, pairs, *, timesteps, layer_patterns=(), cfg_r
                                             "reason": "present on one condition only"})
                             continue
                         a_arr, b_arr = host_m[(label, phase, t_val)], mod_m[(label, phase, t_val)]
-                        if a_arr.shape[0] != b_arr.shape[0]:
+                        skip_reason = pair_write_skip_reason(phase, int(a_arr.shape[0]), int(b_arr.shape[0]))
+                        if skip_reason is not None:
                             skipped.append({"layer": label, "phase": phase, "t": t_val,
-                                            "reason": f"host/mod token counts differ: "
-                                                      f"{a_arr.shape[0]} vs {b_arr.shape[0]}"})
+                                            "reason": skip_reason})
                             continue
                         if phase == "attn":
                             payload[routing_key(label, "host")] = a_arr

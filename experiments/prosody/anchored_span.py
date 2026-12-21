@@ -98,6 +98,33 @@ def a2_span(al: PairAlignment):
     return (lo - 1,), (lo + 1,)
 
 
+def substitution_span(al: PairAlignment):
+    """Single-segment substitution (CPE segment path): the one differing index.
+
+    UPB-native evaluator prefills CPE segment embeddings (ipa.split()), so
+    minimal pairs are equal-length with one differing SEGMENT (measured
+    35/35 pairs). Returns (diff_index,). Refuses width != 1 / non-contiguous.
+    """
+    if al.verdict != "SUBSTITUTION_SPAN":
+        raise AnchoredSpanError(
+            f"substitution span requires SUBSTITUTION_SPAN, got {al.verdict}")
+    width = al.len_host - al.common_prefix - al.common_suffix
+    if width != 1:
+        raise AnchoredSpanError(f"diff width {width} != 1 (not a primary substitution pair)")
+    return (al.common_prefix,)
+
+
+def segment_suffix_span(al: PairAlignment, k: int = 1):
+    """Suffix-anchored positions for equal-length substitution pairs:
+    first k segment positions after the diff (identical indices both sides)."""
+    (d,) = substitution_span(al)
+    if k < 1:
+        raise AnchoredSpanError("k must be >= 1")
+    if d + k >= al.len_host:
+        raise AnchoredSpanError(f"k={k} reaches past last segment (diff at {d}, len {al.len_host})")
+    return tuple(range(d + 1, d + 1 + k)), tuple(range(d + 1, d + 1 + k))
+
+
 def splice_wrong_modifier(host_tokens, lo: int, wrong_tokens):
     """Insert wrong_tokens (exactly 2) at lo in the host sequence.
     Builds the same-host mod_wrong token sequence for falsifier 3."""
