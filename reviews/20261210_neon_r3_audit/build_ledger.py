@@ -1761,6 +1761,12 @@ add("S62-03", "Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCI
     "PATCHED", [NC1],
     "Retrospective impact: D3b train delayed ~15 min; module preserved byte-identical (sha256 c0be1a52) outside the checkout under staging-step4/held-from-checkout/, both worker trainer trees symmetric again, retry train passed the gate. No gate edited. Forward rule: diagnostics deploy outside upbn/ or via a reviewed gate revision bump. GPU evidence is the running D3b train, hence PATCHED not VERIFIED.",
     "reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md", [], [], [])
+add("S62-04", "Coordinator entry audit 2026-12-21 (reviews/20261220_s61prep/HARVEST_NOTES.md)",
+    "entry design", "HIGH", "entries",
+    "D3a/D3b builders cloned B3b panel GEN entries without retargeting the checkpoint: endpoint generations ran checkpoint_002000.pt on a 3000-step train, so first-pass endpoint readouts/probes duplicated the C2000 curve cell (token files byte-identical).",
+    "PATCHED", [NC1],
+    "Retrospective impact: first-pass endpoint numbers relabeled @2000 (valid same-seed retrain measurements); curve points C500-C2500 unaffected (own targets). True @3000 endpoint entries (checkpoint_003000 asserted, preflight-clean) enqueued on both workers; dose judgement deferred until they land, hence PATCHED not VERIFIED. Forward rule: builders assert checkpoint step == arm step in every GEN command (the C2000==endpoint token-md5 equality check at harvest caught this).",
+    "reviews/20261220_s61prep/HARVEST_NOTES.md", [], [], [])
 
 
 def _tool():

@@ -61,7 +61,7 @@ def cell_entries(cell, ckpt):
     }
     # preserve_score.sh arg form follows the D3a/AR500 pattern: <NAME>@<gen_dir_abs>.
     score_cmd = (
-        f"bash $HOME/upb/experiments/nc1/preserve_score.sh {name}@{gen_dir} "
+        f"bash $HOME/upb/experiments/nc1/preserve_score.sh {name}@$HOME/upb-runtime/exp/nc1/{name}/gen_{PANEL_TOKEN} "
         f"> {{run_dir}}/preserve.log 2>&1; rc=$?; {SNIPPET}")
     score = {
         "id": f"SA-E1-S62-{cell}-SCORE",

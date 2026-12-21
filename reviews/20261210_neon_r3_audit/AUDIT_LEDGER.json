@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "0f87e1dc",
-  "repo_tree_digest": "57a504973d52d6fc82d06c102fa566f90368f857f30f24d9d9ba7f81fd717235"
+  "repo_tree_digest": "cf50760e1a3dfa8f1f5cacd3380d23d99640266a6b76a05a40ec2d90e7c925bd"
  },
  "revisions": {
   "r4": {
@@ -11477,6 +11477,28 @@
    ],
    "verification": "Retrospective impact: D3b train delayed ~15 min; module preserved byte-identical (sha256 c0be1a52) outside the checkout under staging-step4/held-from-checkout/, both worker trainer trees symmetric again, retry train passed the gate. No gate edited. Forward rule: diagnostics deploy outside upbn/ or via a reviewed gate revision bump. GPU evidence is the running D3b train, hence PATCHED not VERIFIED.",
    "patch": "reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S62-04",
+   "source": "Coordinator entry audit 2026-12-21 (reviews/20261220_s61prep/HARVEST_NOTES.md)",
+   "source_ref": "entry design",
+   "severity": "HIGH",
+   "class": "entries",
+   "description": "D3a/D3b builders cloned B3b panel GEN entries without retargeting the checkpoint: endpoint generations ran checkpoint_002000.pt on a 3000-step train, so first-pass endpoint readouts/probes duplicated the C2000 curve cell (token files byte-identical).",
+   "status": "PATCHED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Retrospective impact: first-pass endpoint numbers relabeled @2000 (valid same-seed retrain measurements); curve points C500-C2500 unaffected (own targets). True @3000 endpoint entries (checkpoint_003000 asserted, preflight-clean) enqueued on both workers; dose judgement deferred until they land, hence PATCHED not VERIFIED. Forward rule: builders assert checkpoint step == arm step in every GEN command (the C2000==endpoint token-md5 equality check at harvest caught this).",
+   "patch": "reviews/20261220_s61prep/HARVEST_NOTES.md",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],

@@ -4,7 +4,7 @@ Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`
 
 Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `0f87e1dc`.
 
-Status counts: OPEN 2, CONFIRMED 72, PATCHED 180, VERIFIED 130, REJECTED 20, DEFERRED 31 (total 435).
+Status counts: OPEN 2, CONFIRMED 72, PATCHED 181, VERIFIED 130, REJECTED 20, DEFERRED 31 (total 436).
 
 - Stage `R10_RELEASE`: 42 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 12 blocking findings, 1 unresolved: L3-16
@@ -37,7 +37,7 @@ Status counts: OPEN 2, CONFIRMED 72, PATCHED 180, VERIFIED 130, REJECTED 20, DEF
 - Stage `RELS` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `RELT` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `P2H` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
-- Stage `NC1` (includes LATER_ARMS, R10_RELEASE): 54 blocking findings, 11 unresolved: SEQ46-01, SEQ46-02, SEQ46-03, S58-01, S58-02, S59-01, S61-01, S61-02, S62-01, S62-02, S62-03
+- Stage `NC1` (includes LATER_ARMS, R10_RELEASE): 55 blocking findings, 12 unresolved: SEQ46-01, SEQ46-02, SEQ46-03, S58-01, S58-02, S59-01, S61-01, S61-02, S62-01, S62-02, S62-03, S62-04
 - Stage `R6P` (includes LATER_ARMS, R10_RELEASE): 45 blocking findings, 0 unresolved.
 - Stage `ANCHOR28` (includes LATER_ARMS, R10_RELEASE): 46 blocking findings, 0 unresolved.
 - Stage `VELDIST8` (includes LATER_ARMS, R10_RELEASE): 45 blocking findings, 0 unresolved.
@@ -481,6 +481,7 @@ Status counts: OPEN 2, CONFIRMED 72, PATCHED 180, VERIFIED 130, REJECTED 20, DEF
 | S62-01 | Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md) entry design (MEDIUM) | entries | D3b entries first appended to dgx2 worker/standalone/queue.json (non-live); the keeper reads queues/standalone.json and a sync copy overwrote the append within seconds (entries silently absent). | **PATCHED** | NC1 | reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md |  | Retrospective impact: none on artifacts (append never ran); recovery re-appended to the live file with backup recorded. Forward rule: confirm the keeper --queue argument before every enqueue. GPU evidence is the running D3b TRAINR1 chain, hence PATCHED not VERIFIED. |
 | S62-02 | Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md) entry design (MEDIUM) | entries | EOS dump entry commands ran mkdir -p <outdir> before eos_dump.py --out <outdir>; eos_dump refuses a pre-existing out dir (rc 6, fail-closed), so R1 EOS dumps (dgx) and inherited D3A-C1000/2000 dumps failed in seconds after their trains. | **PATCHED** | NC1 | reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md |  | Retrospective impact: R1 EOS diagnose delayed; fixed retries (fresh out dirs, no mkdir) enqueued as EOSDUMP-S60-R1B on dgx; D3A-C1000/2000/3000 dump retries owed at D3a harvest. No artifacts affected (dirs created by the failed attempts left in place). GPU evidence pending the retries, hence PATCHED not VERIFIED. |
 | S62-03 | Coordinator entry audit 2026-12-20 (reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md) evidence validity (MEDIUM) | environment | Diagnostic module upbn/grad_probe3.py deployed into the dgx2 worker checkout changed the hashed trainer tree, so the r8/VELDIST8 ledger gate refused the D3b train in 4 s (fail-closed, correct behaviour). | **PATCHED** | NC1 | reviews/20261220_s61prep/INCIDENT_D3B_ENQUEUE.md |  | Retrospective impact: D3b train delayed ~15 min; module preserved byte-identical (sha256 c0be1a52) outside the checkout under staging-step4/held-from-checkout/, both worker trainer trees symmetric again, retry train passed the gate. No gate edited. Forward rule: diagnostics deploy outside upbn/ or via a reviewed gate revision bump. GPU evidence is the running D3b train, hence PATCHED not VERIFIED. |
+| S62-04 | Coordinator entry audit 2026-12-21 (reviews/20261220_s61prep/HARVEST_NOTES.md) entry design (HIGH) | entries | D3a/D3b builders cloned B3b panel GEN entries without retargeting the checkpoint: endpoint generations ran checkpoint_002000.pt on a 3000-step train, so first-pass endpoint readouts/probes duplicated the C2000 curve cell (token files byte-identical). | **PATCHED** | NC1 | reviews/20261220_s61prep/HARVEST_NOTES.md |  | Retrospective impact: first-pass endpoint numbers relabeled @2000 (valid same-seed retrain measurements); curve points C500-C2500 unaffected (own targets). True @3000 endpoint entries (checkpoint_003000 asserted, preflight-clean) enqueued on both workers; dose judgement deferred until they land, hence PATCHED not VERIFIED. Forward rule: builders assert checkpoint step == arm step in every GEN command (the C2000==endpoint token-md5 equality check at harvest caught this). |
 
 ## Evidence
 
