@@ -19,3 +19,24 @@ Fix (commit f7a120ed): `cpe_symbols(cpe, ipa)` helper in capture
 stores symbols; refusal records carry the precise reason. Smoke re-queued
 as PREFILL-*-R1-1 on dgx2 with the fixed deploy (hashes verified).
 α=0 bit-identity falsifier still owed on the R1 capture.
+
+## R1/R2 follow-up (2026-12-21T20:47Z)
+
+- R1 capture refused with reason `CPE symbols unavailable from live
+  encoder config`: the deployed dgx2 encoder revision has no
+  `upbn.encoder._segment_tokens`. Commit `4fd0e668` therefore prefers
+  `phonetics_v2.segment_utterance`, the segmentation entry point used by
+  the pinned evaluator's deployed `featurize_texts`; a direct dgx2 probe
+  with PTACQ-S11's real config then returned symbols successfully.
+- R2 capture artifact is valid despite the queue's INCONCLUSIVE label:
+  run results.json is COMPLETE/rc=0, no layers were skipped, and the NPZ
+  contains L23 prefill matrices for both conditions. Geometry verified
+  on dgx2: offset 64 + 132 symbols + 1 = 197 rows for host and mod;
+  offsets are int64 and segment extras have length 132.
+- R2 A0/A1 patch entries failed in donor preflight (rc=2, no patch out
+  dirs): their specs requested `transformer.layers.12`, while the default
+  capture stores prefill matrices only for `transformer.layers.23`.
+  This is a smoke-spec layer mismatch, not a capture failure.
+- Patch-only R3 entries were queued against the existing R2 capture at
+  `transformer.layers.23` (`build_patch_r3_l23.py`): A0 remains the α=0
+  bit-identity falsifier and A1 the α=1 anchored intervention.
