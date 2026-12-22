@@ -657,6 +657,23 @@ measurer exists.
   H5 > H1 (untested) > H6 (falsified as root) > H3; H8 aux progress
   supervision is the leading intervention only if TF also fails.
   reviews/20261222_neon_eosmech/RECONCILIATION.md.
+- **TF counterfactual v1 (MEASURED, both arms pt):** under GT latents the
+  EOS head fires at reference audio end (stop-gt_len median 0, real
+  crossings 34/34), not at labelled content end: D3A3000 good 5/early
+  7/late 22, PAR23 4/7/23 (free-run D3A 25/7/1). Early items coincide
+  TF/free-run 6/7 (item-intrinsic locus). PAR and D3A profiles identical
+  -> TF/E6 do not explain the PAR->D3A EOS difference. Neon H8 consult:
+  HOLD; naive trim non-discriminating (causality); corrected paired
+  Tend vs 0.5*Tend design owed. H1 audit (STIT n=300+300): replay trail
+  p90 1.0s/17% >0.6s vs AR donor p90 0.15s/0%; AR lead median 0.66s.
+  reviews/20261222_tfsmoke/TF_V1_ANALYSIS.md, reviews/20261222_neon_h8/.
+- **Track C A3 batch execution (MEASURED machinery, readout pending):**
+  LOPO steering machinery reviewed (PASS WITH FINDINGS; F2/F4/F5 fixed),
+  deltas built from real Gate-0b captures (15/15 qualified), C9 smoke
+  bit-identical 15/15, batch 12/12 cells COMPLETE 15/15 applied on dgx2.
+  Scientific verdict awaits readout (exporter pt_hidden_export not
+  located in repo/worker trees searched; blocked, recorded in STATE).
+  reviews/20261222_a3impl/, reviews/20261222_a3review/.
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
