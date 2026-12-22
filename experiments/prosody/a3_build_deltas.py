@@ -318,16 +318,31 @@ def _wrongmod_mapping(arg: Path):
     raise BuildError(f"--wrongmod-captures {arg} is neither a file nor a directory")
 
 
-def _resolve_a1(host_segs, mod_segs, k: int):
-    """(host_positions, mod_positions) segment indices, runner A1 semantics."""
+def _resolve_span(host_segs, mod_segs, k: int, mode: str = "A1"):
+    """(host_positions, mod_positions) segment indices, runner anchored
+    semantics for mode A1 (suffix, k rows after the diff) or A2 (the
+    differing segment itself; k ignored, runner parity)."""
+    if mode not in ("A1", "A2"):
+        raise BuildError(f"unknown anchored mode {mode!r}")
     if _ap is not None:
-        return _ap.resolve_anchored_span(list(host_segs), list(mod_segs), {"mode": "A1", "k": int(k)})
+        spec = {"mode": mode}
+        if mode == "A1":
+            spec["k"] = int(k)
+        return _ap.resolve_anchored_span(list(host_segs), list(mod_segs), spec)
     al = _asp.classify_pair(list(host_segs), list(mod_segs))
     if al.verdict == "INSERTION_2TOK":
-        return _asp.a1_span(al, int(k))
+        return _asp.a1_span(al, int(k)) if mode == "A1" else _asp.a2_span(al)
     if al.verdict == "SUBSTITUTION_SPAN":
-        return _asp.segment_suffix_span(al, int(k))
+        if mode == "A1":
+            return _asp.segment_suffix_span(al, int(k))
+        (d,) = _asp.substitution_span(al)
+        return (d,), (d,)
     raise BuildError(f"anchored spans require INSERTION_2TOK or SUBSTITUTION_SPAN, got {al.verdict}")
+
+
+def _resolve_a1(host_segs, mod_segs, k: int):
+    """(host_positions, mod_positions) segment indices, runner A1 semantics."""
+    return _resolve_span(host_segs, mod_segs, k, "A1")
 
 
 def _polarity_ok(host_sym: str, mod_sym: str) -> bool:
@@ -386,7 +401,7 @@ def _extract(capture, cond: str, layer_int: int, seg_positions, label: str):
 
 
 def _process_pair(pair, captures_root, wrong_dir, wrong_mapping, wrong_info,
-                  layers, k, refusals):
+                  layers, k, refusals, mode="A1"):
     """-> (record, host_rows_by_layer, wrong_rows_by_layer) for one pair."""
     base = pair["base"]
     rec = {"pair_id": base, "base": base, "source": pair["source"],
@@ -453,9 +468,14 @@ def _process_pair(pair, captures_root, wrong_dir, wrong_mapping, wrong_info,
                 "do not share a base symbol after stripping combining marks")
         return rec, {}, {}
     try:
-        h_pos, m_pos = _resolve_a1(host_segs, mod_segs, k)
+        h_pos, m_pos = _resolve_span(host_segs, mod_segs, k, mode)
     except Exception as exc:
-        _refuse("qualification_suffix", f"A1 suffix span refused (suffix < k={k}?): {exc}")
+        if mode == "A1":
+            _refuse("qualification_suffix",
+                    f"A1 suffix span refused (suffix < k={k}?): {exc}")
+        else:
+            _refuse("qualification_suffix",
+                    f"A2 anchored span refused (mode={mode}, k={k}): {exc}")
         return rec, {}, {}
     rec["positions"]["host_seg"] = [int(x) for x in h_pos]
     rec["positions"]["mod_seg"] = [int(x) for x in m_pos]
@@ -506,7 +526,7 @@ def _process_pair(pair, captures_root, wrong_dir, wrong_mapping, wrong_info,
                 raise BuildError("wrongmod capture segments__host != host/mod capture segments__host")
             if _stored_tokens(wrong_capture) is None:
                 raise BuildError("wrongmod capture stores no tokens_hash")
-            _wh, w_pos = _resolve_a1(host_segs, wrong_segs, k)
+            _wh, w_pos = _resolve_span(host_segs, wrong_segs, k, mode)
             if [int(x) for x in _wh] != rec["positions"]["host_seg"]:
                 raise BuildError(f"wrongmod host anchor {list(_wh)} != host/mod anchor "
                                  f"{rec['positions']['host_seg']}")
@@ -575,6 +595,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", type=Path, required=True,
                     help="delta_<pair>_L<layer>.npz + build_receipt.json go here")
     ap.add_argument("--k", type=int, default=1, help="anchored suffix rows (default 1; runner allows 1|2)")
+    ap.add_argument("--mode", choices=["A1", "A2"], default="A1",
+                    help="anchored mode: A1 suffix (default, frozen A3 behaviour) "
+                         "or A2 segment-final (sec.68 follow-up)")
     ap.add_argument("--layers", action="append", default=None, metavar="N[,N...]",
                     help="layer index/indices, repeatable or comma-list (default 12)")
     args = ap.parse_args(argv)
@@ -587,7 +610,8 @@ def main(argv=None) -> int:
     out_dir = Path(args.out_dir)
     refusals: list = []
     receipt = {"schema": SCHEMA, "tool": "a3_build_deltas",
-               "params": {"k": int(args.k), "layers": [int(x) for x in layers],
+               "params": {"k": int(args.k), "mode": args.mode,
+                          "layers": [int(x) for x in layers],
                           "coordinate_system": COORDINATE_SYSTEM, "floor": FLOOR},
                "panel": None, "captures_root": {"path": str(args.captures_root), "listing": []},
                "wrongmod": None, "estimator_universe": [], "below_floor": False,
@@ -625,7 +649,8 @@ def main(argv=None) -> int:
     for pair in pairs:
         rec, host_rows, wrong_rows = _process_pair(
             pair, Path(args.captures_root), wrong_dir, wrong_mapping,
-            wrong_info if isinstance(wrong_info, dict) else {}, layers, int(args.k), refusals)
+            wrong_info if isinstance(wrong_info, dict) else {}, layers, int(args.k), refusals,
+            mode=args.mode)
         records.append(rec)
         if rec["qualification"]["qualified"]:
             rows_store[pair["base"]] = (host_rows, wrong_rows)

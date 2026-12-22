@@ -250,6 +250,50 @@ def test_tgt_only_layer_without_wrong_captures(tmp_path):
         assert set(v12) == {"tgt", "wrong", "zs"}
 
 
+def test_a2_mode_segment_final_positions_and_values(tmp_path):
+    # sec.68: --mode A2 anchors at the differing segment itself (DIFF),
+    # not the first segment after it (DIFF+1); A1 default unchanged.
+    panel, capdir, wdir = _world(tmp_path)
+    argv = ["--panel", str(panel), "--captures-root", str(capdir),
+            "--wrongmod-captures", str(wdir), "--out-dir",
+            str(tmp_path / "outA2"), "--k", "1", "--layers", "12",
+            "--mode", "A2"]
+    rc = bd.main(argv)
+    assert rc == 0
+    receipt = json.loads((tmp_path / "outA2" / "build_receipt.json").read_text(encoding="utf-8"))
+    assert receipt["params"]["mode"] == "A2"
+    rec_a = next(r for r in receipt["pairs"] if r["pair_id"] == "pairA")
+    assert rec_a["positions"] == {"host_seg": [DIFF], "mod_seg": [DIFF],
+                                  "wrong_seg": [DIFF]}
+    assert rec_a["layers"]["12"]["host"]["abs_rows"] == [OFF["host"] + DIFF]
+    assert rec_a["layers"]["12"]["mod"]["abs_rows"] == [OFF["mod"] + DIFF]
+    assert rec_a["layers"]["12"]["wrong_abs_rows"] == [OFF_WRONG + DIFF]
+
+    def anchor_a2(pair_idx, cond):
+        off = OFF_WRONG if cond == "wrong" else OFF[cond]
+        row = off + DIFF
+        return np.array([_value(pair_idx, cond, row, c) for c in range(DIM)])
+
+    exp_tgt = np.mean([anchor_a2(1, "mod") - anchor_a2(1, "host"),
+                       anchor_a2(2, "mod") - anchor_a2(2, "host")], axis=0)
+    exp_wrong = np.mean([anchor_a2(1, "wrong") - anchor_a2(1, "host"),
+                         anchor_a2(2, "wrong") - anchor_a2(2, "host")], axis=0)
+    exp_zs = np.mean([anchor_a2(1, "mod") - anchor_a2(1, "wrong"),
+                      anchor_a2(2, "mod") - anchor_a2(2, "wrong")], axis=0)
+    vectors, prov = a3.read_delta_file(tmp_path / "outA2" / "delta_pairA_L12.npz")
+    assert np.allclose(vectors["tgt"], exp_tgt)
+    assert np.allclose(vectors["wrong"], exp_wrong)
+    assert np.allclose(vectors["zs"], exp_zs)
+    assert prov["held_out_pair_id"] == "pairA" and prov["k"] == 1
+    # fixture values are row-linear, so A1/A2 tgt values coincide numerically;
+    # the modes are distinguished by the anchored rows asserted above
+    # A1 default build records mode A1 and keeps DIFF+1 positions
+    rc1, out1, receipt1 = _run(tmp_path, panel, capdir, wdir, out_name="outA1")
+    assert rc1 == 0 and receipt1["params"]["mode"] == "A1"
+    rec1 = next(r for r in receipt1["pairs"] if r["pair_id"] == "pairA")
+    assert rec1["positions"]["host_seg"] == [DIFF + 1]
+
+
 def test_wrongmod_manifest_form(tmp_path):
     panel, capdir, wdir = _world(tmp_path)
     manifest = wdir / "wrongmod_manifest.json"

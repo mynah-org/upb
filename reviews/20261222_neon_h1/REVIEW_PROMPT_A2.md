@@ -1,0 +1,12 @@
+Independent implementation review (read-only). Read a3_build_deltas.py, build_a2.py, readout_a2.py, test_a3_build_deltas.py, test_a2_readout_decide.py, SEC68.md in this workspace.
+
+Context: Track C A3 (A1 suffix-anchored LOPO steering) read INCONCLUSIVE. This change adds the preregistered sec.68 follow-up: A2 segment-final anchoring. (1) a3_build_deltas.py gains --mode {A1,A2} (default A1; A1 builder output must be value-identical to before — positions DIFF+1 for k=1). (2) build_a2.py generates activation-patching specs/queue entries for cells C1 (tgt a1.0), C2 (tgt a0.5), C3 (wrong a1.0), C9 (tgt a0.0) at L12 mode A2 from LOPO delta files. (3) readout_a2.py clones the frozen A3 readout extraction but reads A2-* cell dirs, subset C1/C2/C3/C9, and embeds the sec.68 decision (decide_a2): SUPPORTED-directional iff median d(C1) >= 25% of median clean gap AND specificity S=median[d(C1)-d(C3)] bootstrap CI95 lower bound > 0 AND median d(C2) <= median d(C1); NEGATIVE-A2-form iff C1 below floor with CI95 entirely below floor; C9 per-pair deltas must be exactly 0.0 or the batch is void (INCONCLUSIVE). Cap-frame items (frames >= CAP_FRAMES) excluded from deltas and counted.
+
+Review specifically:
+1. --mode extension: A1 path bit-parity (positions, refusal reasons, receipt params), A2 positions (differing segment), wrong-modifier anchoring consistency (host anchor equality check still meaningful in A2), no silent change to A1 qualification (suffix>=k refusal).
+2. build_a2: spec correctness vs the runner contract (anchored mode A2, k, sign, direction host<-mod, delta files per held-out pair, donor captures), entry ids/expect stages, smoke (C9) vs batch split, refusal integrity (missing delta/capture fails before writing entries).
+3. readout_a2 clone fidelity: extraction unchanged vs A3 except cell table/dirs/scratch namespace; no cross-contamination with A3 scratch cache; skipped dirs/items counted, never silent.
+4. decide_a2 vs SEC68.md: floor fraction, S sign and CI side, dose gate direction, NEGATIVE CI side, C9 exactness semantics (per-pair token-mean delta == 0.0), cap exclusion, fail-closed None paths, bootstrap seeding determinism (same seed for S and C1 CIs — intended?).
+5. Tests: do they pin A2 positions/values and each decision branch? Name surviving mutations.
+
+Answer with: verdict (PASS / PASS WITH FINDINGS / FAIL), findings numbered with severity and file:line, and explicitly what you could not verify. Do not edit anything.

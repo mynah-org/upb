@@ -3096,3 +3096,49 @@ both |Δ|≤0.03 → abandon H1-as-training-fix (target-end-truth
 still adopted for labels); anything else → INCONCLUSIVE, no
 continuation without a design change. No checkpoint promotion on
 red gates; budget guard per entry as usual.
+
+### 68. Track C A2-position steering follow-up (2026-12-22 night, PREREGISTERED)
+
+Context: sec.65 A3 (A1 suffix-anchored LOPO steering, L12) read
+INCONCLUSIVE: C1 median +0.212 vs clean gap +3.43 (floor 0.857),
+CI95 contains 0; falsifiers in-band; C9 identity exact. Geometry
+check on the Gate-0A captures at exact A1 parity (d+1, the A1 suffix
+row): per-pair L12 deltas are weakly shared there (pairwise cosine
+median 0.34; cos to LOPO median 0.60; LOPO attenuation along own-pair
+direction median 0.38 own-units; LOPO norm 0.62x median own norm),
+whereas at the differing segment itself (d, the A2 segment-final
+row) the same quantities are 0.59 / 0.76 / 0.64
+(reviews/20261222_neon_h1/TRACKC_GEOMETRY_RECEIPT.md). A3's A1 cell
+therefore delivered ~0.38 own-delta units per pair; much of the
+Gate-0b transplant (+1.15 pooled, full donor rows) vs A3 gap is
+geometric dose attenuation at the suffix site, before any downstream
+nonlinearity. A3 verdict unchanged.
+
+Hypothesis: LOPO mean-delta steering anchored at the differing
+segment (A2) delivers a materially larger shared causal push than
+the A1 suffix site, on identical pairs/falsifiers.
+
+Cells (L12, k=1, symbol coordinates, LOPO deltas from Gate-0B
+captures via a3_build_deltas --mode A2; A1 rebuild parity vs the
+frozen A3 delta files is exact, max abs diff 0.0):
+- A2-C1: tgt alpha 1.0 target host (primary)
+- A2-C2: tgt alpha 0.5 (dose)
+- A2-C3: wrong alpha 1.0 (specificity)
+- A2-C9: tgt alpha 0.0 (identity, machinery)
+Same checkpoint/panel/probe/thresholds as sec.65. Smoke A2-C9 first
+(bit-equality vs clean host), then batch.
+
+Decision (locked before queueing; per-pair estimand as sec.65):
+primary leg probe_frozen per-pair median d(cell) vs own clean.
+- SUPPORTED-directional: median d(A2-C1) >= 0.25 x median clean gap
+  AND S = median[d(A2-C1) - d(A2-C3)] bootstrap CI95 excludes 0
+  AND median d(A2-C2) <= median d(A2-C1) (dose monotone).
+- NEGATIVE for the A2-steering form: median d(A2-C1) below the floor
+  with CI95 excluding the floor (underpowered geometry-dose reading
+  rejected; A1 INCONCLUSIVE verdict untouched).
+- otherwise INCONCLUSIVE. Identity failure (A2-C9 not exactly clean)
+  voids the batch readout (machinery), never a PASS.
+No checkpoint promotion; research cells only. If A2 also fails at
+adequate geometric dose, the limiting stage is downstream of the
+span representation (probe/decoding propagation) and Track C
+redirects there; that reading requires its own preregistration.
