@@ -9,7 +9,8 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
-- **Budget: 198.886/380 GPU-h** (guard riletto 23:32Z su dgx; dgx2 concorda).
+- **Budget: 199.486/380 GPU-h** (guard riletti 05:58Z, entrambi concordi;
+  spesa finestra ~0.6 GPU-h a questo punto + entry TF/A3 in chiusura).
   Code vuote a inizio finestra; keeper cron live su entrambi.
 - **EOS E6 CPU COMPLETO** (`reviews/20261222_e6/`): nessun segnale lineare
   generalizzabile di contenuto rimanente in z oltre elapsed+lunghezza
@@ -17,18 +18,31 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   i panel); head EOS ortogonale a tutte le direzioni di progresso; nessun
   drift pre-cutoff; stop ~0.2*Tend + 0.5*Lsym (compressione di durata).
   Supporta H4 > H2 (Neon EOS review in `reviews/20261222_neon_eosmech/`).
-- **§64 TF counterfactual PREREGISTRATO** (SUPERVISED_TRACK sec.64):
-  `experiments/r9/next/tf_eos.py` (hook input_linear, GT latents, EOS
-  silenziato). Smoke1 fallito dagli artefatti (prompt condivisi x5 ->
-  arming FIFO per-prompt + verifica fail-closed); smoke2 RUNNING su dgx
-  (D3A3000 pt11r2). PAR23/pt e pv accodabili dopo lettura receipt smoke
-  (ckpt D3A presente solo su dgx; PAR su entrambi).
+- **§64 TF counterfactual ESEGUITO (v1)**: `tf_eos.py` (hook input_linear,
+  GT latents, EOS silenziato; arming FIFO con replica choose_rows +
+  assign_prompts, verifica fail-closed nome/traces). D3A3000 pt giudicati:
+  good 5/early 7/late 22; PAR23 pt: 4/7/23 (free-run D3A: 25/7/1).
+  stop-gt_len median 0 (crossing reale 34/34 verificato); logit spike-like.
+  Early TF==free-run su 6/7 item (locus intrinseco). Neon H8 consult:
+  HOLD H8; TF v2 naive non discriminante (causalita') — serve disegno
+  differenziale Tend vs 0.5*Tend + continuazione silenzio, entrambi i
+  panel (sec.64b SUPERSEDATO lato disegno, emendamento dovuto).
+  Audit H1 (STIT, n=300+300): replay trail p90 1.0s (17% >0.6s; hi med
+  0.74s) vs donor AR p90 0.15s (0% >0.6s), lead AR med 0.66s vs replay
+  0.08s. pv TF v1 (D3A pv11r2 dgx, PAR pv r2 dgx2) accodate, in attesa
+  pickup keeper (worker scaduti 04:16/04:28Z, round cron in corso).
 - **Track C A3**: decisioni coordinator BLOCCATE (minimale Neon-faithful
-  LOPO steering L12, coordinate simbolo, soglie sec.8 design). Machinery
-  implementata+commit (`8e80da82`); review indipendente OpenCode
-  PASS WITH FINDINGS (`reviews/20261222_a3review/`): fix F2/F4/F5 delegati,
-  builder delta da capture Gate-0b delegato. Batch bloccato fino a fix +
-  builder + worker smoke (C9 bit-equality).
+  LOPO steering L12, coordinate simbolo, soglie sec.8 design, sec.65).
+  Machinery + review OpenCode PASS WITH FINDINGS (`20261222_a3review/`):
+  fix F2/F4/F5 committati (`868d9d19`, 193 test); builder delta committato
+  (`01def9f5`) ed eseguito su dgx2 (15/15 pair, 0 rifiuti, L12k1/L0k1/
+  L12k2); readout+decide committati (`77cfb17d`, 74 test). Smoke C9 PASS
+  (bit-equality 15/15 vs clean Gate-0b). **Batch A3 COMPLETO: 11/11 entry
+  PASS su dgx2** (capture solo li'). Readout BLOCCATO: pt_hidden_export/
+  feat_candidates/probe_fit + pool R1 non trovati in repo ne' negli
+  alberi worker cercati nel timebox; primo task prossima finestra =
+  localizzare l'exporter (cercato in ~/upb, ~/upb-runtime,
+  ~/fable-upb-staging, evacuation tree su dgx2, maxdepth 6-7).
 - Deliverable v3 invariati (PDF + gallery in Downloads; verifica browser
   Chromium 131 passata, sandbox headless impossibile — limite documentato).
 
