@@ -2998,3 +2998,95 @@ pattern, not on either rate alone). Cost estimate 0.2-0.5 GPU-h per
 cell-set. No gate changes. Owed alongside: sec.64 _eos_loss
 longest-in-batch label-drop audit; TF pause/stretch anti-leakage
 probe design before any H8 claim.
+
+### 66. EOS pause/stretch anti-leakage probe, Tend_GT-anchored (2026-12-22 night, PREREGISTERED)
+
+Phase-0 clock audit (reviews/20261222_neon_h1/PHASE0_TEND_AUDIT.md,
+Neon H-clock confirmed): items.jsonl bounds are labelled on
+head-silenced GENERATED dumps (eos_label_dump), not GT audio;
+misalignment vs GT speech end: pt median −0.96 s (29/34 beyond
+0.5 s), pv −0.36 s (58/90 beyond 0.5 s), 21/124 beyond the GT
+recording. TF v3's A1 branch stands under its preregistered clock,
+but all cells below anchor to **Tend_GT** = STIT speech_bounds
+speech_end on the GT audio (pent items_gt file from the audit;
+primary denominator: speech_found and Tend_GT ≥ 35 frames).
+
+Purpose: separate (i) open-loop elapsed/remaining timer,
+(ii) closed-loop phonetic-progress tracking, (iii) residual-content
+representation, (iv) acoustic-end/silence cues. Design per Neon
+consultation (reviews/20261222_neon_h1/) + implementation design
+(STRETCH_DESIGN.md there). Arm D3A3000 only (PAR23 profiles were
+near-identical in v1/v3); pv primary, pt secondary.
+
+Cells (per judged item, paired, trailing silence-25 identical):
+- BASE: Tend_GT trim + sil25 (items_gt, --trim-frac 1.0).
+- FREEZE_FULL: repeat last latent frame K=25 at 0.5*Tend_GT, run to
+  manip_Tend + sil25 (manip_Tend = Tend_GT+25).
+- SIL_FULL: silence latents K=25 at 0.5*Tend_GT, run to manip_Tend
+  + sil25 (matched K/length vs FREEZE_FULL).
+- FREEZE_TRUNC: freeze K=25 at 0.5*Tend_GT then truncate the fed
+  stream at the ORIGINAL Tend_GT elapsed frame + sil25.
+- DELETE: delete D=round(0.25*Tend_GT) at 0.5*Tend_GT + sil25.
+Smoke FREEZE_TRUNC pt first; read receipt/trace fields before batch.
+
+Endpoints (pinned indexing exact[0]=boundary, GT frame i at step
+i+1): j_fire (first logit > −1 strict, censored=None never firing),
+d_orig = j_fire−(Tend_GT+1), d_manip = j_fire−(manip_Tend+1),
+fire_during_insert, manip-window firing via silence_endpoint at
+manip_Tend, paired Δlogit k∈{3,6,12} vs BASE. Pre-insert identity
+exact[0..ins] must match BASE per item (fail-closed check reported).
+
+Decision patterns (preregistered): TIMER if FREEZE_TRUNC fires at
+original Tend clock (d_orig≈0) while FREEZE_FULL/SIL_FULL fire at
+manip clock; PROGRESS if FREEZE_FULL+SIL_FULL+FREEZE_TRUNC all fire
+at manip/original completion respectively (d_manip≈0) and DELETE
+shows no manip-window fire; RESIDUAL if DELETE fires at d_manip≈0
+despite unseen completion; SILENCE-CUE (iv) only if SIL_FULL fires
+during insert and FREEZE_FULL does not. Non-convergent kinds =
+artifact, no claim. DELETE timer prediction (fire at sil-k=D,
+D up to ~44 > fed 25) handled by j_fire censoring/survival read.
+No gate changes; H8-lite remains excluded unless this probe
+falsifies closed-loop tracking (sec.64c reopening trigger).
+
+### 67. H1 target-end-truth screen: speech-bounds-trimmed pools (2026-12-22 night, PREREGISTERED)
+
+Hypothesis H1 (sec.64): inconsistent target-end labelling across
+pools teaches a completion signal contaminated by trailing
+silence. Measured asymmetry (Phase-0 re-audit via
+reviews/20261222_neon_h1/H1_PREP.md checklist on dgx1 before any
+training): replay trail p90 ~1.0 s vs Arabic donor ~0.15 s; donor
+was trimmed at build (speech_end+0.15 s), replay only partially.
+
+Phase-0 gates (CPU, fail-closed, all must pass before queueing):
+pool census on live D3a manifests; estimator cross-check
+(speech_bounds vs stit.audio ends; H1 estimator = STIT
+speech_bounds.measure_file per owner routing, deviation from the
+sec.44 estimator recorded); removed-tail energy guard (frac of
+trimmed tails clearly above noise floor; precedent alarm 10%);
+terminal-phone ASR/forced-alignment check (final-phone deletion
+delta ≤1.5% overall, no systematic AR /q/ or PT-nasal drop; widen
+pad 0.24→0.32 s and re-audit on breach); trim-build dry run with
+per-row hashes, 1:1 row identity, prompt_audio untouched.
+
+Screen (single GPU dgx1): parent PAR23 (TRIM25P-S23@500), seed 23,
+constant LR, batch 8, donor share 0.25 — exactly the D3a recipe —
+1000 steps, saves at 500/1000. Arm T01 consumes speech-bounds-
+trimmed manifests (pad 0.24 s, min-saving 0.10 s, 25 ms fade,
+above-floor tails kept verbatim and logged). Control = existing
+D3a@1000 (untrimmed, already trained; no new control GPU cost).
+Exposure accounting (donor/replay seconds and 12.5 fps frames
+before/after per language) reported with every readout; a replay
+frame shift >15% flags the dose confound explicitly.
+
+Endpoints vs D3a@1000 on identical panels: PV late-stop (primary
+timing), PT premature-stop, generated silent-tail duration
+distribution, caps at 375, repetition proxy (duration ratio),
+retention duals (DE/ES/PV vs PAR23 parent), AR /q/ recall guard.
+Decision rule (Neon-adopted): PV late Δ≤−0.05 with CI excluding 0
+and PT premature Δ≤+0.03 → promote to 3000-step continuation;
+PV late Δ≤−0.05 with PT premature Δ≥+0.05 → bias-tradeoff branch
+(consolidate target-end-truth, no training-only fix claimed);
+both |Δ|≤0.03 → abandon H1-as-training-fix (target-end-truth
+still adopted for labels); anything else → INCONCLUSIVE, no
+continuation without a design change. No checkpoint promotion on
+red gates; budget guard per entry as usual.
