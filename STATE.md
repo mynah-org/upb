@@ -54,7 +54,7 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   (reviewed, dgx1 9237dea2; dgx2 NON aggiornata — asimmetria da
   chiudere); `A2_READOUT_RECEIPT.md`, ledger S68-01 (ledger 443).
   dgx2: zero entry UPB attive per tutta la finestra (solo letture/
-  trasferimenti captures+pool R1 per analisi CPU); Dynoiper resta
+  trasferimenti captures+pool R1 per analisi CPU); resta libera
   per Pocket Duplex. NON verificato: retention duals e AR/q recall
   H1 (non dovuti: gate EOS non positivo), propagazione acustica A2,
   generalizzazione composizionale.
