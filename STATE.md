@@ -19,6 +19,23 @@ UPB, nessuna modifica a code/processi/ambienti dgx2. Verificato
 (PID 824732/1223332) sono stati fermati su GO owner esplicito
 prima di questa finestra. Budget iniziale finestra: **202.099/380**
 (guard dgx, 20:28Z).
+- **Progresso 22/12 sera (CET)**: consulto Neon High completato e
+  riconciliato (`reviews/20261222_neon_h1/`). Phase-0 clock audit:
+  bounds items.jsonl su dump generati, disallineati vs GT (mediana pt
+  −0.96 s) → §66 Tend_GT-anchored + §67 H1 preregistrati. Wiring stretch
+  in `tf_eos.py` (sha feb16eab, deploy dgx1 only; dgx2 non aggiornata —
+  asimmetria registrata, da chiudere alla prossima finestra dgx2):
+  review indipendente PASS WITH FINDINGS, F1/F6–F9 fixati (87 test).
+  `items_gt` pv/pt verificati 124/124 vs audit Phase-0. Smoke §66
+  FREEZE_TRUNC pt in esecuzione su dgx1 (keeper standalone riavviato
+  20:43Z dopo scadenza naturale; heartbeat fermo alle 13:59Z).
+  H1 Phase-0 completo: census pool live (donor trail med 0.13 s vs
+  replay code lunghe; flips estimator 3.6% donor / 32.8% replay),
+  trim sb-build deterministica (dose replay −1.62%), gate
+  terminal-phone 0/89 violazioni misurate ma cieco su AR/q e PT-nasali
+  (abstention 67%/75%) → emendamento §67: donor verbatim R1, replay
+  trimmed. Receipt `phase0/PHASE0_H1_RECEIPT.md`. Entry H1T01
+  generata, in coda dopo le celle §66.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
