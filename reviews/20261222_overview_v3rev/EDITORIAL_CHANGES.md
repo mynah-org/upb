@@ -1,7 +1,7 @@
 # Editorial change summary — revised UPB project overview (2026-12-22)
 
 Deliverable: `UPB_project_overview_v3rev.pdf` (8 pages, A4), copied to
-`~/Downloads/` (SHA-256 `764e4bf4…`, identical to the repo copy).
+`~/Downloads/` (SHA-256 `c77c9392…`, identical to the repo copy).
 Source: `build_overview_v3rev.py` + generated HTML in this directory
 (Chrome print + PyMuPDF stamp, same pipeline as the 20-page v3).
 The 20-page v3 (`reviews/20261221_overview_v3/UPB_project_overview_v3.pdf`)
@@ -103,8 +103,16 @@ release/upload, no historical record edited.
 - Extracted-text scan: no PASS/FAIL/HALTED/FALSIFIED/REJECTED, no
   GPU-h/budget figures, no §62/D3a/D3b/B3b/seed identifiers in figures,
   no literal entities or escapes; ħ/ˤ/ˠ codepoints verified.
-- Final PDF SHA-256 `764e4bf4267946a9217bb7ccf6c80d6a160ceec5771dfc631f5b58ebc6321327`
-  (repo copy ≡ Downloads copy). HTML `9de5f453…`, generator `85577e11…`.
+- Final PDF SHA-256 `c77c93924bda12e9687eb832287ea6ef2dbe41c16e10b24dc12a6761582afcce`
+  (repo copy ≡ Downloads copy). HTML `7e225e9e…`, generator `6bf25ff9…`.
+- Post-delivery owner correction (2026-12-22): every reference to the
+  internal 20-page detailed report removed from the PDF (cover
+  paragraph, Section 9 reproducibility paragraph, References item
+  dropped and list renumbered). The internal report itself is
+  unchanged in the repo but is no longer cited by the overview.
+  Extracted-text scan after rebuild: “20-page” ×0, “detailed
+  report” ×0, “Project Overview v3” ×0 (the single remaining
+  “companion” is the listening gallery).
 
 ## NOT verified / limits of this revision
 

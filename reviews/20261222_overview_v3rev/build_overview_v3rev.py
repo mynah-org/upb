@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """UPB Project Overview — revised concise edition (December 2026).
 
-Editorial restructuring of the 20-page internal v3 report
-(reviews/20261221_overview_v3/) into an 8-10 page external-facing
-overview, following the v2 editorial/visual reference. Same pipeline
-as v3: HTML + inline SVG -> Chrome print-to-PDF -> PyMuPDF stamp.
+Concise external-facing overview (8 pages), following the v2
+editorial/visual reference. Same pipeline as the earlier internal
+report: HTML + inline SVG -> Chrome print-to-PDF -> PyMuPDF stamp.
+The overview does not cite the internal detailed report.
 
 Usage:
   python3 build_overview_v3rev.py html
@@ -16,8 +16,8 @@ Usage:
       stamps header/footer + page numbers -> UPB_project_overview_v3rev.pdf
       and renders pages/pNN.png for visual QA
 
-Every quantitative claim traces to a receipt named in RECEIPT.md in
-this directory. The 20-page v3 remains the detailed evidence report.
+Every quantitative claim traces to a receipt named in
+EDITORIAL_CHANGES.md in this directory.
 """
 import sys
 from pathlib import Path
@@ -323,9 +323,7 @@ bounds the claim. Negative and inconclusive results are reported as precisely as
 
 <p>Start from the public release: <a href="https://huggingface.co/gabrione/pocket-tts-upb">huggingface.co/gabrione/pocket-tts-upb</a>
 (G1.1 at the repository root) and the code at <a href="https://github.com/mynah-org/upb">github.com/mynah-org/upb</a>.
-Section 9 documents foundations, datasets, licences and reproducibility in full; the companion
-20-page detailed report (v3, December 2026) carries the complete experimental record behind
-every number here.</p>
+Section 9 documents foundations, datasets, licences and reproducibility in full.</p>
 
 <h2><span class="n">1</span>&nbsp; The research question</h2>
 <p>Today&rsquo;s multilingual speech synthesis mostly scales outward: more languages, more data,
@@ -585,15 +583,11 @@ than presenting them as MIT-sourced. No broader licensing claim is made than the
 support.</p>
 <p><b>Reproducibility.</b> Datasets are built deterministically with recorded hashes;
 two independent builds must agree byte-for-byte before a pool becomes authoritative, and
-checkpoints carry their parent, recipe and panel provenance. The 20-page detailed v3 report
-and the findings register it draws on are the full evidence record behind this overview; every
-headline number above can be traced to a named receipt there.</p>
+checkpoints carry their parent, recipe and panel provenance, so every headline number above
+can be traced to a named experimental receipt in the project record.</p>
 
 <h2><span class="n">R</span>&nbsp; References</h2>
 <ol class="refs">
-<li>UPB Project Overview v3 (detailed research and evidence report), December 2026 &mdash;
-the 20-page companion to this overview: full acquisition curves, capability matrix,
-negative results and source/receipt map.</li>
 <li>UPB capability snapshot and model registry &mdash; which checkpoints exist, what each
 contains, and how the public releases relate to the experimental lineage.</li>
 <li>UPB findings register &mdash; established, preliminary and withdrawn claims with their
