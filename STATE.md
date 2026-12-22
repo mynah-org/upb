@@ -9,9 +9,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
-- **Budget: 199.486/380 GPU-h** (guard riletti 05:58Z, entrambi concordi;
-  spesa finestra ~0.6 GPU-h a questo punto + entry TF/A3 in chiusura).
-  Code vuote a inizio finestra; keeper cron live su entrambi.
+- **Budget: 200.207/380 GPU-h** (guard riletti 06:26Z, entrambi concordi;
+  spesa finestra +1.32 GPU-h: TF 6 entry + A3 batch 12 entry). Code vuote
+  a inizio e a fine finestra; keeper cron live su entrambi (worker
+  ripresi ai round 06:00Z dopo scadenza naturale 04:16/04:28Z).
 - **EOS E6 CPU COMPLETO** (`reviews/20261222_e6/`): nessun segnale lineare
   generalizzabile di contenuto rimanente in z oltre elapsed+lunghezza
   (partial dR2 <= 0 in 5/6 celle; D3A3000 negativo significativo su entrambi
@@ -29,8 +30,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   panel (sec.64b SUPERSEDATO lato disegno, emendamento dovuto).
   Audit H1 (STIT, n=300+300): replay trail p90 1.0s (17% >0.6s; hi med
   0.74s) vs donor AR p90 0.15s (0% >0.6s), lead AR med 0.66s vs replay
-  0.08s. pv TF v1 (D3A pv11r2 dgx, PAR pv r2 dgx2) accodate, in attesa
-  pickup keeper (worker scaduti 04:16/04:28Z, round cron in corso).
+  0.08s. TF pv COMPLETO su entrambi gli arm (giudicati 90): D3A
+  good 15/early 12/late 63, PAR 14/12/64 (free-run D3A pv: 36/12/39):
+  stesso firing all'audio-end, profili arm quasi identici. Smoke v2 trim
+  pt11v2 COMPLETE con conteggi identici a v1 (5/7/22), come da causalita'
+  Neon: descrittivo, non discriminante. Disco: dgx 506G, dgx2 652G liberi.
 - **Track C A3**: decisioni coordinator BLOCCATE (minimale Neon-faithful
   LOPO steering L12, coordinate simbolo, soglie sec.8 design, sec.65).
   Machinery + review OpenCode PASS WITH FINDINGS (`20261222_a3review/`):
