@@ -1,0 +1,678 @@
+#!/usr/bin/env python3
+"""UPB Project Overview — revised concise edition (December 2026).
+
+Editorial restructuring of the 20-page internal v3 report
+(reviews/20261221_overview_v3/) into an 8-10 page external-facing
+overview, following the v2 editorial/visual reference. Same pipeline
+as v3: HTML + inline SVG -> Chrome print-to-PDF -> PyMuPDF stamp.
+
+Usage:
+  python3 build_overview_v3rev.py html
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --disable-gpu --no-sandbox --print-to-pdf-no-header \
+      --print-to-pdf=UPB_project_overview_v3rev_raw.pdf UPB_project_overview_v3rev.html
+      (run escalated outside the sandbox; Chrome cannot run sandboxed on this Mac)
+  python3 build_overview_v3rev.py stamp
+      stamps header/footer + page numbers -> UPB_project_overview_v3rev.pdf
+      and renders pages/pNN.png for visual QA
+
+Every quantitative claim traces to a receipt named in RECEIPT.md in
+this directory. The 20-page v3 remains the detailed evidence report.
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+HTML_OUT = HERE / "UPB_project_overview_v3rev.html"
+RAW_PDF = HERE / "UPB_project_overview_v3rev_raw.pdf"
+FINAL_PDF = HERE / "UPB_project_overview_v3rev.pdf"
+
+NAVY = "#16324f"
+TEAL = "#0e7c7b"
+SLATE = "#7d8ea3"
+AMBER = "#b97a1a"
+GRID = "#d5dee8"
+INK = "#18222e"
+
+CSS = """
+@page { size: A4; margin: 22mm 16mm 18mm 16mm; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans", sans-serif;
+       font-size: 10.2pt; line-height: 1.42; color: #18222e; margin: 0; }
+p { margin: 0 0 7px 0; text-align: justify; }
+ul, ol { margin: 2px 0 9px 0; padding-left: 18px; }
+li { margin-bottom: 3px; text-align: justify; }
+h2 { font-size: 14.5pt; color: #16324f; margin: 16px 0 8px 0; padding-bottom: 3px;
+     border-bottom: 1.6px solid #0e7c7b; page-break-after: avoid; }
+h2 .n { color: #0e7c7b; }
+h3 { font-size: 11.3pt; color: #16324f; margin: 12px 0 4px 0; page-break-after: avoid; }
+.kicker { color: #0e7c7b; font-size: 9.5pt; font-weight: bold; letter-spacing: 1.2px;
+          margin: 0 0 4px 0; }
+.title { font-size: 30pt; line-height: 1.12; color: #16324f; font-weight: bold; margin: 0 0 8px 0; }
+.subtitle { font-size: 13pt; line-height: 1.35; color: #33475e; margin: 0 0 10px 0; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9.1pt; margin: 6px 0 8px 0; }
+th { background: #16324f; color: #ffffff; text-align: left; padding: 4px 6px; font-size: 9.2pt; }
+td { border: 1px solid #c9d4e0; padding: 4px 6px; vertical-align: top; }
+tr:nth-child(even) td { background: #f2f6fa; }
+tr { page-break-inside: avoid; }
+.caption { font-size: 8.6pt; color: #5b6b7d; font-style: italic; margin: 2px 0 10px 0; text-align: left; }
+.src { font-size: 8.2pt; color: #5b6b7d; margin: -4px 0 10px 0; }
+.callout { border: 1px solid #0e7c7b; background: #eef6f5; padding: 8px 12px; margin: 8px 0 12px 0; }
+.callout p { margin-bottom: 4px; }
+.statstrip { width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; }
+.statstrip td { background: #eef3f8; border: 1px solid #c9d4e0; padding: 7px 9px; width: 25%;
+                font-size: 9.3pt; vertical-align: top; }
+.statstrip b { color: #16324f; }
+.fig { page-break-inside: avoid; margin: 8px 0 2px 0; }
+.fig svg { width: 100%; height: auto; }
+a { color: #0e7c7b; text-decoration: underline; }
+.small { font-size: 9pt; }
+.refs { font-size: 9pt; }
+.refs li { margin-bottom: 4px; }
+sup { font-size: 7.5pt; color: #0e7c7b; }
+"""
+
+
+def svg_open(w, h):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+            f'font-family="Helvetica,Arial,sans-serif">')
+
+
+def _box(x, y, w, h, title, sub="", fill="#eef3f8", stroke=NAVY, tsize=13):
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" '
+         f'stroke="{stroke}" stroke-width="1.4"/>'
+         f'<text x="{x + w / 2}" y="{y + h / 2 - 2}" text-anchor="middle" font-size="{tsize}" '
+         f'font-weight="bold" fill="{NAVY}">{title}</text>')
+    if sub:
+        s += (f'<text x="{x + w / 2}" y="{y + h / 2 + 16}" text-anchor="middle" font-size="10.5" '
+              f'fill="#33475e">{sub}</text>')
+    return s
+
+
+def _arrow(x1, y1, x2, y2, color="#34506b"):
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.6" '
+            f'marker-end="url(#arr)"/>')
+
+
+_ARROW_DEF = ('<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" '
+              'orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#34506b"/></marker></defs>')
+
+
+def fig_architecture():
+    """Conceptual diagram (not measured data): inference path, as in v2/v3."""
+    w, h = 760, 196
+    bw, gap, y, bh = 128, 22, 34, 74
+    xs = [8 + i * (bw + gap) for i in range(5)]
+    parts = [_ARROW_DEF]
+    steps = [("Frontend", "orthography \u2192 IPA", "#eef3f8"),
+             ("Segments", "/s/  /\u0283/  /\u03b8/  /a\u0303/  /s\u02e4/", "#eef3f8"),
+             ("Phonetic encoder", "core + modifier lanes", "#e6f3f1"),
+             ("FlowLM backbone", "flow matching", "#eef3f8"),
+             ("Speech", "waveform", "#e9f4ec")]
+    for i, (t, s, f) in enumerate(steps):
+        parts.append(_box(xs[i], y, bw, bh, t, s, fill=f, tsize=12.5))
+        if i < 4:
+            parts.append(_arrow(xs[i] + bw + 2, y + bh / 2, xs[i + 1] - gap + 4, y + bh / 2))
+    parts.append(f'<line x1="{xs[2] + bw / 2}" y1="{y + bh}" x2="{xs[2] + bw / 2}" y2="{y + bh + 22}" '
+                 f'stroke="{TEAL}" stroke-width="1.6"/>')
+    parts.append(f'<text x="{xs[2] + bw / 2 + 8}" y="{y + bh + 38}" font-size="10.5" fill="{TEAL}">'
+                 f'consented voice prompt · encoder runs once · no extra module</text>')
+    parts.append(f'<text x="8" y="{h - 6}" font-size="11.5" font-style="italic" fill="#5b6b7d">'
+                 f'Conceptual diagram. Text reaches the model only as IPA segments; the encoder decomposes '
+                 f'each segment into shared features.</text>')
+    return svg_open(w, h) + "".join(parts) + "</svg>"
+
+
+def fig_chain():
+    """Cumulative acquisition chain (conceptual, labels from measured receipts)."""
+    w, h = 760, 210
+    bw, gap, y, bh = 128, 22, 40, 84
+    xs = [8 + i * (bw + gap) for i in range(5)]
+    parts = [_ARROW_DEF]
+    steps = [("English foundation", "open pretrained backbone", "#eef3f8"),
+             ("G1 anchor", "7 languages · 11,412 rows", "#e6f3f1"),
+             ("+ DE \u2192 ES \u2192 PT", "sequential + replay", "#e6f3f1"),
+             ("+ Arabic (steps)", "dose to 3,000 steps", "#fdf6ea"),
+             ("Public release", "G1.1 · research preview", "#e9f4ec")]
+    for i, (t, s, f) in enumerate(steps):
+        parts.append(_box(xs[i], y, bw, bh, t, s, fill=f, tsize=11.5))
+        if i < 4:
+            parts.append(_arrow(xs[i] + bw + 2, y + bh / 2, xs[i + 1] - gap + 4, y + bh / 2))
+    parts.append(f'<text x="{xs[2] + bw / 2}" y="{y + bh + 34}" text-anchor="middle" font-size="10.5" fill="#33475e">'
+                 f'one shared checkpoint grows step by step · earlier languages replayed throughout</text>')
+    parts.append(f'<text x="8" y="{h - 6}" font-size="11.5" font-style="italic" fill="#5b6b7d">'
+                 f'Conceptual genealogy. Public releases remain the G1 anchor line; DE/ES/PT and Arabic are experimental.</text>')
+    return svg_open(w, h) + "".join(parts) + "</svg>"
+def _bars(title, rows, ymax, ylabel_fmt="{:.3f}", w=560, h=250):
+    """rows: [(label, value, color, value_label)]."""
+    L, R, T, B = 52, 12, 30, 46
+    pw, ph = w - L - R, h - T - B
+    y = lambda v: T + ph * (1 - v / ymax)
+    p = [f'<text x="{w / 2}" y="17" text-anchor="middle" font-size="13" font-weight="bold" '
+         f'fill="{NAVY}">{title}</text>']
+    for i in range(5):
+        v = ymax * i / 4
+        p.append(f'<line x1="{L}" x2="{w - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="{GRID}"/>'
+                 f'<text x="{L - 5}" y="{y(v) + 4:.1f}" text-anchor="end" font-size="10" '
+                 f'fill="#5b6b7d">{ylabel_fmt.format(v)}</text>')
+    gw = pw / len(rows)
+    bw = min(74, gw * 0.55)
+    for gi, (label, v, color, vlab) in enumerate(rows):
+        x = L + gi * gw + (gw - bw) / 2
+        p.append(f'<rect x="{x:.1f}" y="{y(v):.1f}" width="{bw}" height="{y(0) - y(v):.1f}" fill="{color}"/>')
+        p.append(f'<text x="{x + bw / 2:.1f}" y="{y(v) - 4:.1f}" text-anchor="middle" font-size="11.5" '
+                 f'font-weight="bold" fill="{NAVY}">{vlab}</text>')
+        p.append(f'<text x="{x + bw / 2:.1f}" y="{h - B + 16}" text-anchor="middle" font-size="11" '
+                 f'fill="{INK}">{label}</text>')
+    p.append(f'<line x1="{L}" x2="{w - R}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="#8fa3b8"/>')
+    return svg_open(w, h) + "".join(p) + "</svg>"
+
+
+def fig_french():
+    """Measured: FX3 EMA continuation, seed 11, frozen 100-item French panel (v2 values)."""
+    return _bars("French continuation — phone error by dose (lower is better)",
+                 [("500 steps", 0.104, NAVY, "0.104"), ("2,000 steps", 0.109, NAVY, "0.109"),
+                  ("4,000 steps", 0.144, TEAL, "0.144")],
+                 0.20, ylabel_fmt="{:.2f}")
+
+
+def fig_s62():
+    """Measured: S62 enlarged panel, 213 marked / 81 speakers (D3_REPORT.md)."""
+    rows = [("parent", 0.042, SLATE, ".042"), ("baseline · 2,000 steps", 0.343, "#34506b", ".343"),
+            ("natural dose · 3,000", 0.446, NAVY, ".446"), ("+ PT context · 3,000", 0.502, TEAL, ".502"),
+            ("baseline, seed replicate", 0.343, "#34506b", ".343")]
+    return _bars("Arabic /q/ recall on the enlarged panel (213 marked, 81 speakers)",
+                 rows, 0.60, ylabel_fmt="{:.2f}", w=740, h=262)
+
+
+def fig_dose():
+    """Measured: 54-item panel judged recall vs steps, D3 arms (D3_REPORT.md table)."""
+    w, h = 560, 262
+    L, R, T, B = 52, 14, 32, 48
+    pw, ph = w - L - R, h - T - B
+    xs = [500, 1000, 2000, 2500, 3000]
+    a = [0.167, 0.222, 0.407, 0.500, 0.556]
+    b = [0.130, 0.204, 0.370, 0.500, 0.519]
+    X = lambda s: L + pw * (s - 400) / 2800
+    Y = lambda v: T + ph * (1 - v / 0.65)
+    p = [f'<text x="{w / 2}" y="17" text-anchor="middle" font-size="13" font-weight="bold" '
+         f'fill="{NAVY}">Arabic /q/ dose curve — 54-item panel, judged recall</text>']
+    for i in range(5):
+        v = 0.65 * i / 4
+        p.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{GRID}"/>'
+                 f'<text x="{L - 5}" y="{Y(v) + 4:.1f}" text-anchor="end" font-size="10" '
+                 f'fill="#5b6b7d">{v:.2f}</text>')
+    for s in xs:
+        p.append(f'<text x="{X(s):.1f}" y="{h - B + 16}" text-anchor="middle" font-size="11" '
+                 f'fill="{INK}">{s:,}</text>')
+    p.append(f'<text x="{L + pw / 2}" y="{h - 8}" text-anchor="middle" font-size="10.5" fill="#5b6b7d">'
+             f'training steps</text>')
+    for vals, color, lab in ((a, NAVY, "natural dose"), (b, TEAL, "PT-context replay")):
+        pts = " ".join(f"{X(s):.1f},{Y(v):.1f}" for s, v in zip(xs, vals))
+        p.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.4"/>')
+        for s, v in zip(xs, vals):
+            p.append(f'<circle cx="{X(s):.1f}" cy="{Y(v):.1f}" r="4" fill="{color}"/>')
+        dy = -14 if lab.startswith("D3a") else 28
+        p.append(f'<text x="{X(3000) - 6:.1f}" y="{Y(vals[-1]) + dy:.1f}" '
+                 f'text-anchor="end" font-size="11" font-weight="bold" fill="{color}" '
+                 f'style="paint-order:stroke;stroke:#ffffff;stroke-width:3.5">{lab}</text>')
+    p.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="#8fa3b8"/>')
+    return svg_open(w, h) + "".join(p) + "</svg>"
+
+
+def fig_eos():
+    """Measured: EOS diagnose estimand on D3A lineage + parent (D3_REPORT.md)."""
+    w, h = 560, 252
+    L, R, T, B = 52, 14, 32, 48
+    pw, ph = w - L - R, h - T - B
+    steps = [0, 1000, 2000, 3000]
+    pv = [0.500, 0.474, 0.441, 0.424]
+    pt = [0.174, 0.318, 0.238, 0.280]
+    X = lambda s: L + pw * s / 3000
+    Y = lambda v: T + ph * (1 - v / 0.55)
+    p = [f'<text x="{w / 2}" y="17" text-anchor="middle" font-size="13" font-weight="bold" '
+         f'fill="{NAVY}">Stopping errors persist as Arabic training increases</text>']
+    for i in range(5):
+        v = 0.55 * i / 4
+        p.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{GRID}"/>'
+                 f'<text x="{L - 5}" y="{Y(v) + 4:.1f}" text-anchor="end" font-size="10" '
+                 f'fill="#5b6b7d">{v:.2f}</text>')
+    for s in steps:
+        p.append(f'<text x="{X(s):.1f}" y="{h - B + 16}" text-anchor="middle" font-size="11" '
+                 f'fill="{INK}">{"parent" if s == 0 else f"{s:,}"}</text>')
+    for vals, color, lab, dy in ((pv, NAVY, "PV late-stop (inherited)", -12),
+                                 (pt, AMBER, "PT premature-stop (from step 1,000)", 28)):
+        pts = " ".join(f"{X(s):.1f},{Y(v):.1f}" for s, v in zip(steps, vals))
+        p.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.4"/>')
+        for s, v in zip(steps, vals):
+            p.append(f'<circle cx="{X(s):.1f}" cy="{Y(v):.1f}" r="4" fill="{color}"/>')
+        p.append(f'<text x="{X(3000) - 6:.1f}" y="{Y(vals[-1]) + dy:.1f}" text-anchor="end" '
+                 f'font-size="11" font-weight="bold" fill="{color}" '
+                 f'style="paint-order:stroke;stroke:#ffffff;stroke-width:3.5">{lab}</text>')
+    p.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="#8fa3b8"/>')
+    return svg_open(w, h) + "".join(p) + "</svg>"
+
+
+def build_html():
+    arch = fig_architecture()
+    chain = fig_chain()
+    french = fig_french()
+    s62 = fig_s62()
+    dose = fig_dose()
+    eos = fig_eos()
+    parts = []
+    parts.append(f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UPB — Universal Phonetic Backbone: project overview (revised)</title>
+<style>{CSS}</style></head><body>
+
+<p class="kicker">UNIVERSAL PHONETIC BACKBONE &middot; TEXT-TO-SPEECH RESEARCH</p>
+<p class="title">UPB: one backbone,<br>many sounds.</p>
+<p class="subtitle">UPB studies whether a single compact speech-synthesis backbone can learn
+<b>reusable phonetic structure</b> from a few carefully chosen languages &mdash; acquiring new
+sounds economically from small amounts of real speech, retaining earlier abilities, and reusing
+what is learned across languages and speakers &mdash; without per-language models or extra modules
+at inference. Inside: the cumulative acquisition chain (German &rarr; Spanish &rarr;
+Portuguese), the Arabic experiments, and the investigation of the project&rsquo;s main open
+problem &mdash; reliable stopping.</p>
+
+<table class="statstrip"><tr>
+<td><b>7 languages</b><br>11,412 training rows (&asymp;22 h)</td>
+<td><b>&asymp;317M parameters</b><br>0.86M phonetic encoder</td>
+<td><b>Cumulative chain</b><br>DE &rarr; ES &rarr; PT demonstrated</td>
+<td><b>Arabic /q/ recall</b><br>0.04 &rarr; 0.45 on the enlarged panel</td>
+</tr></table>
+
+<p style="color:#16324f;font-weight:bold;margin-bottom:2px;">The project in brief</p>
+<ul>
+<li><b>Problem.</b> Multilingual speech synthesis usually scales by adding languages and data.
+UPB asks whether phonetic knowledge can instead be learned <b>once</b> from representative
+languages and reused across languages and speakers.</li>
+<li><b>Approach.</b> A shared, feature-indexed phonetic encoder over a flow-matching backbone.
+Languages are chosen for <b>phonetic coverage</b> &mdash; features, contrasts and combinations
+&mdash; not for count. New languages enter through short, balanced training continuations.</li>
+<li><b>Status.</b> The UPB-native G1 anchor is trained and publicly previewed (G1.1 at the
+repository root is the recommended starting point). Cumulative acquisition of German, Spanish
+and Portuguese is demonstrated experimentally; Arabic sounds are measurably acquired with
+enough training. Reliable stopping remains the main obstacle to promoting experimental
+checkpoints, and composition of acquired components without new supervision is still open.</li>
+</ul>
+
+<table style="margin-top:2px;"><tr>
+<td style="width:25%;text-align:center;"><b>/s/ + pharyngealisation</b><br><i>/s&#x2e4;/</i></td>
+<td style="width:25%;text-align:center;"><b>/a/ + nasalisation</b><br><i>/&#x251;&#x303;/</i></td>
+<td style="width:25%;text-align:center;"><b>/&#x3b8;/ &middot; /&#x283;/</b><br>place &amp; manner</td>
+<td style="width:25%;text-align:center;"><b>/&#x3a;/ length</b><br><i>/t&#601;.m&#593;&#720;.to&#x28a;/</i> syllables</td>
+</tr></table>
+<p class="caption">One representation, many realisations: base identity, secondary articulations
+(&#x2e4;), nasalisation (&#x303;), length (&#720;) and syllable structure are all part of the
+phonetic input &mdash; shared across languages instead of re-learned per language.</p>
+
+<div style="page-break-inside:avoid;"><table><tr>
+<th style="width:46%;">Contents</th><th>How to read the evidence</th></tr>
+<tr><td>1&nbsp; The research question<br>2&nbsp; Architecture: one shared representation<br>
+3&nbsp; Learning languages cumulatively<br>4&nbsp; Arabic: a genuinely new sound inventory<br>
+5&nbsp; Capability snapshot<br>6&nbsp; Representations, causality and composition<br>
+7&nbsp; Stopping: the main open problem, investigated mechanistically<br>
+8&nbsp; What this could become &mdash; and its current limits<br>
+9&nbsp; Provenance, licences and reproducibility<br>References</td>
+<td>Every capability claim is tied to a matched comparison: same parent, recipe and panel,
+scored against the recogniser&rsquo;s real-speech floor and paired twin controls (target recall
+<i>and</i> false alarm). Where an evaluator cannot judge a language, the overview says so and
+bounds the claim. Negative and inconclusive results are reported as precisely as positive ones.</td></tr></table></div>
+
+<p>Start from the public release: <a href="https://huggingface.co/gabrione/pocket-tts-upb">huggingface.co/gabrione/pocket-tts-upb</a>
+(G1.1 at the repository root) and the code at <a href="https://github.com/mynah-org/upb">github.com/mynah-org/upb</a>.
+Section 9 documents foundations, datasets, licences and reproducibility in full; the companion
+20-page detailed report (v3, December 2026) carries the complete experimental record behind
+every number here.</p>
+
+<h2><span class="n">1</span>&nbsp; The research question</h2>
+<p>Today&rsquo;s multilingual speech synthesis mostly scales outward: more languages, more data,
+more capacity per language. UPB tests the complementary hypothesis &mdash; that much of what
+distinguishes languages is a shared inventory of phonetic features (place and manner of
+articulation, secondary articulations such as pharyngealisation and nasalisation, vowel length,
+syllable structure) and that a compact model which learns these features <i>once</i>, from a few
+linguistically representative languages, should acquire additional languages quickly &mdash; from
+small amounts of real speech, in short training continuations &mdash; while retaining what it
+already knows, and should be able to recombine acquired components in combinations never
+trained.</p>
+<p>That hypothesis has three testable parts, and this overview keeps them apart because the
+evidence differs: <b>acquisition</b> (can a new language or sound be learned cheaply from real
+speech?), <b>retention</b> (does learning it damage earlier languages?), and <b>composition</b>
+(do acquired components recombine zero-shot?). Acquisition and retention are demonstrated
+experimentally (Sections 3&ndash;4); composition is measured and remains open (Section 6). A
+fourth issue cuts across all three: synthesis must also know <i>when to stop</i>, and that is
+currently the least reliable part of the system (Section 7).</p>
+
+<h2><span class="n">2</span>&nbsp; Architecture: one shared representation</h2>
+<div class="fig">{arch}</div>
+<p class="caption">Figure 1 &mdash; Inference path (conceptual). Text reaches the model only as IPA
+segments; a small phonetic encoder decomposes each segment into shared core and modifier
+features before the flow-matching backbone generates speech. The voice prompt is processed once.</p>
+<p>The model has two parts. A small phonetic encoder (&asymp;0.86M parameters) turns each IPA
+segment into a representation built from reusable features: segment identity plus secondary
+articulations &mdash; nasalisation (/&#x251;&#x303;/ from /&#x251;/), pharyngealisation
+(/s&#x2e4;/ from /s/; the modifier &#x2e4; marks pharyngealisation, distinct from velarisation
+&#x2e0;), length and syllable position. A flow-matching backbone (&asymp;316M parameters in the
+current anchor) then generates audio conditioned on that representation and on a short voice
+prompt. There are no per-language modules and nothing language-specific is added at inference:
+moving to a new language means training the shared checkpoint further on that language&rsquo;s
+speech, with replay of earlier languages to protect them (Section 3).</p>
+<p>Two model lineages exist and should not be conflated. The <b>historical line</b> (G0, public
+preview v0.1.0) placed UPB encoders over a frozen, separately trained 23-language backbone.
+The <b>UPB-native line</b> (G1 and its descendants, including the G1.1 public preview) trains
+the backbone together with the phonetic encoder from an open English foundation. All
+acquisition results below belong to the UPB-native line.</p>
+""")
+    parts.append(f"""
+<h2><span class="n">3</span>&nbsp; Learning languages cumulatively</h2>
+<div class="fig">{chain}</div>
+<p class="caption">Figure 2 &mdash; Cumulative genealogy (conceptual). One shared checkpoint grows
+step by step; earlier languages are replayed during each continuation. Public releases remain
+the G1 anchor line (Section 9).</p>
+<p>The anchor model was trained on seven languages &mdash; Czech, English, Hindi, Italian,
+Swahili, Xhosa and Yoruba (11,412 rows, about 22 hours) &mdash; chosen because together they
+cover a wide range of phonetic features and contrasts rather than because they are the most
+spoken languages. On standard evaluation its phone error rate sits at the recogniser&rsquo;s
+own real-speech floor for Italian, English, Czech and Swahili; for Hindi, Xhosa and Yoruba the
+floor itself is so high that the recogniser can certify little, a limitation Section 8 returns
+to.</p>
+<p>German, Spanish and Portuguese were then added <b>sequentially</b>: short continuations of
+the same checkpoint (hundreds to a few thousand optimiser steps each), with a balanced replay
+of earlier languages mixed in so that new learning does not overwrite old abilities. Retention
+was measured directly, by comparing each continuation against its own parent on the earlier
+languages&rsquo; evaluation panels. The full chain qualified in <b>two of the three training
+seeds</b>; the third missed a single Spanish retention criterion by 0.0005 pooled phone error
+&mdash; a margin-level miss, not a collapse. That is the precise sense in which cumulative
+acquisition is demonstrated here: a reproducible procedure whose outcome varies slightly by
+seed, reported with its margins rather than as a blanket success.</p>
+<p>Two findings make this economical in practice. First, dose: in a controlled French
+experiment, 500 continuation steps already reached a phone error rate of 0.104 on a 100-item
+panel &mdash; below the recogniser&rsquo;s 0.178 real-speech floor on the same panel &mdash;
+while 2,000 steps gave 0.109 and 4,000 steps degraded to 0.144 (Figure 3). More training is
+not better; the operating point is early, which is what makes per-language additions cheap.
+Second, replay compression: cutting the replay pool to 25% (647 rows) kept German retention
+within measurement noise (upper confidence bound +0.0081 pooled error), kept Spanish and
+Portuguese passing, and produced no capped generations on the parent panel. A fourfold smaller
+replay pool cost nothing measurable at that step &mdash; the storage footprint of incremental
+training can stay small as the language set grows.</p>
+<div class="fig" style="width:74%;margin-left:auto;margin-right:auto;">{french}<p class="caption">Figure 3 &mdash; French phone error by continuation dose (100-item panel;
+lower is better). The real-speech floor of the recogniser on this panel is 0.178. Acquiring a
+language is a matter of hundreds of steps at the right operating point, not of retraining.</p></div>
+
+<h2><span class="n">4</span>&nbsp; Arabic: a genuinely new sound inventory</h2>
+<p>Arabic adds sounds the anchor never contained &mdash; most diagnostically the uvular stop
+/q/ (against /k/) and the pharyngeal pair <span style="font-family:'Arial Unicode MS','Noto Sans',sans-serif">/&#x295;/&#x127;/</span> &mdash; so it tests whether
+new phonetic categories, not just new languages with familiar sounds, can be acquired by the
+same continuation procedure. The first diagnostic step is instructive: after 500 steps the
+pharyngeal contrast was essentially acquired (generated recall 0.969 at zero false alarms),
+while /q/ was not (recall 0.074, indistinguishable from the zero-shot parent at 0.056).
+Different sounds have different dose requirements; a single short continuation is not a
+universal recipe.</p>
+<p>Extending the Arabic dose to 3,000 steps with natural replay closes most of that gap
+(Figure 4). On an enlarged evaluation panel (213 marked /q/ tokens from 81 speakers), /q/
+recall rises from 0.042 in the parent to 0.446 for the natural-dose recipe (paired difference
++0.404, confidence-interval lower bound +0.338) and 0.502 for a variant with expanded
+Portuguese-context replay. The dose effect itself is measured: 3,000 steps beats 2,000 by
++0.103 [+0.023, +0.190]. The context variant&rsquo;s additional +0.056 comes with an interval
+that includes zero, so the simpler natural-dose recipe is the candidate basis. Throughout,
+German, Spanish and Portuguese retention held under replay in the same runs &mdash; Arabic was
+added without measurably damaging the earlier languages.</p>
+<div class="fig">{s62}</div>
+<p class="caption">Figure 4 &mdash; Arabic /q/ recall on the enlarged panel (213 marked tokens,
+81 speakers). The parent checkpoint, which never saw Arabic training of this kind, scores
+0.042; supervised continuations reach 0.446&ndash;0.502. False-alarm rates stay at or below 0.038.</p>
+<div class="fig" style="width:84%;margin-left:auto;margin-right:auto;">{dose}</div>
+<p class="caption">Figure 5 &mdash; /q/ recall by training dose on the smaller 54-item panel.
+The two recipes track each other closely; the enlarged-panel verdict in Figure 4 is the
+primary evidence.</p>
+<div class="callout"><p><b>Supervised acquisition is not zero-shot composition.</b> The Arabic
+gains above come from supervised training continuations on real Arabic speech. Whether the
+components acquired this way &mdash; a new place of articulation, a new secondary articulation
+&mdash; can then be <i>recombined</i> in untrained combinations is a different question,
+measured separately in Section 6 and still open.</p></div>
+
+<h2><span class="n">5</span>&nbsp; Capability snapshot</h2>
+<p>The table summarises what the evidence supports, separating the public anchor from
+experimental candidates: the cumulative and Arabic checkpoints demonstrate acquisition under
+controlled comparison but are not the public release (Section 7).</p>
+<div style="page-break-inside:avoid;"><table style="font-size:8.8pt;">
+<tr><th style="width:30%;">Capability</th><th style="width:36%;">What is demonstrated</th><th>Limits</th></tr>
+<tr><td>Anchor languages (cs, en, hi, it, sw, xh, yo)</td>
+<td>Intelligible synthesis from IPA; phone error at the recogniser&rsquo;s real-speech floor
+for it, en, cs, sw under the standard evaluation</td>
+<td>For hi, xh and yo the recogniser floor is too high to certify quality; Yoruba stopping is
+unreliable in the anchor</td></tr>
+<tr><td>German, Spanish, Portuguese</td>
+<td>Sequentially acquired on one shared checkpoint with earlier languages retained, in two
+of three seeds (third misses one margin by 0.0005)</td>
+<td>Experimental lineage, not the public release; stopping reliability (Section 7) applies</td></tr>
+<tr><td>Arabic contrasts</td>
+<td>Pharyngeal pair acquired within 500 steps; /q/ recall 0.04 &rarr; 0.45 with dose (enlarged
+panel), retention of DE/ES/PT maintained</td>
+<td>Experimental; /q/ needs the full dose; zero-shot composition not established</td></tr>
+<tr><td>Stopping</td>
+<td>Mechanism localised (Section 7); completion-contingent response measured</td>
+<td>Late stops inherited at all doses; premature stops on long items; the main open problem</td></tr>
+<tr><td>Naturalness and voice fidelity</td>
+<td>Listening gallery provided for direct inspection (Section 8)</td>
+<td>No systematic human listening study completed yet; no naturalness or speaker-similarity
+score is claimed</td></tr>
+<tr><td>Long utterances (&gt;~19 s)</td>
+<td>&mdash;</td><td>Not evaluated; training and evaluation panels stay below this length</td></tr>
+</table>
+<p class="caption">Table 1 &mdash; Capability snapshot. &ldquo;Demonstrated&rdquo; always means
+measured against the recogniser&rsquo;s real-speech floor and matched controls on the stated
+panel &mdash; never inferred from training loss or from a single listening impression.</p></div>
+""")
+    parts.append(f"""
+<h2><span class="n">6</span>&nbsp; Representations, causality and composition</h2>
+<p>Does the backbone actually <i>represent</i> phonetic identity and modifiers in a reusable
+way, or does it merely memorise surface patterns? Three kinds of evidence bear on this, and
+they point in different directions &mdash; which is why the overview separates them.</p>
+<p><b>Decodability is strong.</b> Linear probes trained on backbone hidden states distinguish
+nasalised from oral vowels on speakers never used for probe training (areas under the curve
+with confidence-interval lower bounds of 0.968 or better), and the Portuguese nasal marking
+survives the cumulative chain (0.772 after three acquisitions). The information is present,
+generalises across speakers, and is carried through the backbone&rsquo;s own geometry.</p>
+<p><b>Causal control is localised but narrow.</b> When activations from a nasalised donor are
+transplanted into an oral host at the anchored position during generation, the result shifts
+toward nasal along the probe direction (median +1.15 on the frozen leg, against a clean
+host-to-nasal gap of +3.43) &mdash; but only at the transplanted span: a distant span gives
++0.04 and a wrong-modifier donor gives &minus;0.36. The effect is span-localised and
+donor-specific at layer 12 on this checkpoint (a diagnostic-scope result; the clean host
+baseline is already saturated, so the claim is about continuous scores, not flipped
+percepts).</p>
+<p><b>Composition by steering is not yet demonstrated.</b> The most direct test &mdash; build a
+steering direction for &ldquo;nasalise here&rdquo; from other utterance pairs (leave-one-pair-out),
+then apply it to a held-out pair &mdash; was executed in full (12 cells, exact identity at zero
+strength, clean application everywhere). The held-out effect at the target site was small:
+median +0.21 against a preregistered magnitude floor of 25% of the clean gap (0.86), with
+intervals covering zero. In plain terms: the steering direction estimated from other pairs does
+not reliably reproduce the effect at a new site, even though direct transplantation from a
+matched donor works. Whether this is a span-width issue (a two-position variant was
+descriptively larger), estimation noise, or a deeper non-compositionality of the representation
+is unresolved. Zero-shot recombining of acquired components therefore remains an open research
+question, and no claim is made for it here.</p>
+
+<h2><span class="n">7</span>&nbsp; Stopping: the main open problem, investigated mechanistically</h2>
+<div class="fig">{eos}<p class="caption">Figure 6 &mdash; Stopping errors as Arabic training increases.
+Late stops on the PV panel are inherited from the parent at every dose; premature stops on
+Portuguese appear from 1,000 steps. Neither trend is cured by more of the same training.</p></div>
+<p>Every generated utterance must end. In the current checkpoints the model&rsquo;s stopping
+behaviour is the least reliable component, and it is also the reason experimental checkpoints
+are not promoted to public releases. The symptoms are two-sided. On the PV panel the model
+stops <i>late</i> &mdash; generations run long past the reference end &mdash; and this is
+inherited from the parent at every training dose (late-stop rates 0.42&ndash;0.47). On
+Portuguese it stops <i>early</i> from 1,000 steps onward (premature-stop rates 0.24&ndash;0.32),
+concentrated on long items. Swapping stop-head weights between parent and child changes
+nothing; the locus is the backbone&rsquo;s state trajectory, not the stopping head itself.</p>
+<p>Teacher-forced counterfactuals &mdash; feeding the reference audio latents into the model
+and watching its stopping logit &mdash; sharpen the picture. Under ground-truth history the
+head fires at the <i>audio</i> end of the reference, trailing silence included, not at the
+labelled content end; and the two arms (parent-lineage and Arabic-trained) show near-identical
+profiles, so this behaviour does not explain what changed between them. A paired differential
+design then separated the remaining hypotheses cleanly: slice the reference at its content
+end and continue with silence, versus slice mid-utterance and continue with the identical
+silence. On the large panel the head fires within twelve silence frames after the
+content-end slice in about half of items, but after the mid-utterance slice in only about 1%
+(38 versus 0 discordant items; paired logit differences around +10 at the third silence frame,
+intervals excluding zero throughout). The stopping response is therefore <b>contingent on
+content completion</b> &mdash; the model does track completion, while also remaining sensitive
+to trailing silence in its training targets.</p>
+<p>That last point is measurable in the data: the replay pool&rsquo;s utterances carry trailing
+silence with a 90th percentile of 1.0 s, against 0.15 s for the Arabic donor pool &mdash; the
+models are being taught inconsistent notions of where speech ends. A label-construction audit
+found no missing stopping examples (every training row, longest included, contributes exactly
+one positive stopping frame). The next intervention therefore targets the data, not the loss:
+trim training audio to measured speech bounds so that &ldquo;end of content&rdquo; and
+&ldquo;end of audio&rdquo; coincide, then re-measure. An auxiliary countdown-supervision head
+was considered as an alternative and is on hold: the differential evidence says completion is
+already tracked, so fixing target-end consistency comes first. Until stopping is reliable,
+this remains the obstacle between the experimental results in Sections 3&ndash;4 and a release
+that contains them.</p>
+
+<h2><span class="n">8</span>&nbsp; What this could become &mdash; and its current limits</h2>
+<p>The practical implication is a different scaling shape for multilingual synthesis: instead
+of one model per language (or one ever-growing joint training), a single compact checkpoint
+gains languages through short continuations with a small replay of earlier ones &mdash;
+hundreds to a few thousand steps per language at the operating points measured here, with
+retention checked against the parent at every step. The public inference export is verified to
+reproduce the research evaluator&rsquo;s samples exactly on its release check (12 of 12 items),
+and the architecture keeps inference free of per-language machinery: the same weights serve
+every language the checkpoint has acquired. For speech-to-speech systems the relevant property
+is the same one: reusable phonetic representations learned once, recombined at inference
+through the IPA input rather than through language-specific components.</p>
+<p>The limits are equally concrete. Stopping (Section 7) is unresolved and gates promotion.
+Intelligibility numbers for Hindi, Xhosa and Yoruba rest on a recogniser whose own error floor
+is too high to certify quality there. No systematic human listening study &mdash; naturalness,
+speaker similarity &mdash; has been completed, so none is claimed. Utterances longer than about
+19 seconds are unevaluated. And the cumulative/Arabic checkpoints that demonstrate acquisition
+are experimental candidates, distinct from the public G1.1 anchor that users can download
+today.</p>
+<h3>Listening to the evidence</h3>
+<p>The companion listening gallery (<i>UPB_listening_gallery_v3.zip</i>) collects 100
+demonstration cards. Each card shows the text and its effective IPA (with the frontend route
+used), the voice prompt, the human reference recording, and the synthesised output of the
+relevant checkpoint, together with its measured phone-error and stopping indicators. Cards are
+grouped by language and by acquisition stage, so the effect of each cumulative step &mdash;
+German added, then Spanish, then Portuguese, then Arabic &mdash; can be heard side by side on
+matched items. The gallery is an inspection tool, not a listening study: no formal human
+evaluation has been completed, and the overview&rsquo;s claims rest on the measured comparisons
+cited throughout, not on selected examples.</p>
+
+<h2><span class="n">9</span>&nbsp; Provenance, licences and reproducibility</h2>
+<p><b>Foundations.</b> The UPB-native line starts from an openly available English pretrained
+backbone (the Pocket&nbsp;TTS family) and trains the phonetic encoder and backbone jointly; the
+historical G0 line instead froze a separately trained 23-language backbone (Mixed23). Public
+releases are the G1.1 anchor preview (repository root, recommended starting point),
+v0.2.0-preview.1 (the immutable seven-language anchor) and the rev3 prosody pair
+(v0.2.0-preview.2-rev3); the experimental cumulative and Arabic checkpoints are not public
+releases.</p>
+<p><b>Data.</b> Training pools are public, licence-recorded datasets, documented per language
+in dataset receipts (source, revision, split, selection rules and every transformation needed
+to rebuild them). Two honesty notes belong here. First, some historical archive revisions
+underlying early pools (Common Voice and MLS snapshots) could not be recovered; those gaps are
+labelled as gaps in the receipts rather than reconstructed after the fact. Second, training
+rights for a pool and rights to redistribute its recordings are recorded separately &mdash;
+corpus recordings are not redistributed as voice prompts in the gallery.</p>
+<p><b>Licences.</b> Code is released under MIT; published weights under CC&nbsp;BY, per their
+release cards. Component licences are audited separately: the G1.1 release ships MIT-sourced
+grapheme-to-phoneme tables for Swahili, Xhosa and Yoruba with recorded lineage, and declares
+its historical eSpeak-based routes for Czech, English, Hindi and Italian explicitly rather
+than presenting them as MIT-sourced. No broader licensing claim is made than these receipts
+support.</p>
+<p><b>Reproducibility.</b> Datasets are built deterministically with recorded hashes;
+two independent builds must agree byte-for-byte before a pool becomes authoritative, and
+checkpoints carry their parent, recipe and panel provenance. The 20-page detailed v3 report
+and the findings register it draws on are the full evidence record behind this overview; every
+headline number above can be traced to a named receipt there.</p>
+
+<h2><span class="n">R</span>&nbsp; References</h2>
+<ol class="refs">
+<li>UPB Project Overview v3 (detailed research and evidence report), December 2026 &mdash;
+the 20-page companion to this overview: full acquisition curves, capability matrix,
+negative results and source/receipt map.</li>
+<li>UPB capability snapshot and model registry &mdash; which checkpoints exist, what each
+contains, and how the public releases relate to the experimental lineage.</li>
+<li>UPB findings register &mdash; established, preliminary and withdrawn claims with their
+evidence classes, including the Arabic dose results, the causal-localisation diagnostics and
+the EOS mechanism investigations summarised in Sections 4, 6 and 7.</li>
+<li>Public releases: <a href="https://huggingface.co/gabrione/pocket-tts-upb">huggingface.co/gabrione/pocket-tts-upb</a>
+(G1.1 at the repository root; G1 v0.2.0-preview.1; A0/A1 rev3; historical G0 v0.1.0) and source
+at <a href="https://github.com/mynah-org/upb">github.com/mynah-org/upb</a>.</li>
+<li>Listening gallery v3 (<i>UPB_listening_gallery_v3.zip</i>) &mdash; 100 matched demonstration
+cards with text, IPA and route, voice prompt, human reference and synthesised output.</li>
+</ol>
+
+</body></html>
+""")
+    return "".join(parts)
+
+
+def stamp():
+    """Stamp running header/footer + page numbers; render page images for QA."""
+    import fitz
+    doc = fitz.open(str(RAW_PDF))
+    W, H = 595.28, 841.89
+    for i, page in enumerate(doc):
+        n = i + 1
+        page.draw_rect(fitz.Rect(0, 0, W, 58), color=(1, 1, 1), fill=(1, 1, 1))
+        page.draw_rect(fitz.Rect(0, H - 50, W, H), color=(1, 1, 1), fill=(1, 1, 1))
+        page.insert_text((45, 34), "UPB  —  Universal Phonetic Backbone", fontsize=9,
+                         fontname="hebo", color=(0.086, 0.196, 0.31))
+        tw = fitz.get_text_length("Project overview", fontname="helv", fontsize=9)
+        page.insert_text((W - 45 - tw, 34), "Project overview", fontsize=9,
+                         fontname="helv", color=(0.36, 0.42, 0.49))
+        page.draw_line((45, 40), (W - 45, 40), color=(0.055, 0.486, 0.482), width=1.1)
+        fy = H - 38
+        page.insert_text((45, fy), "UPB · Universal Phonetic Backbone", fontsize=8.5,
+                         fontname="helv", color=(0.42, 0.48, 0.54))
+        mid = "huggingface.co/gabrione/pocket-tts-upb"
+        mw = fitz.get_text_length(mid, fontname="helv", fontsize=8.5)
+        page.insert_text(((W - mw) / 2, fy), mid, fontsize=8.5, fontname="helv",
+                         color=(0.42, 0.48, 0.54))
+        pw_ = fitz.get_text_length(str(n), fontname="helv", fontsize=9)
+        page.insert_text((W - 45 - pw_, fy), str(n), fontsize=9, fontname="helv",
+                         color=(0.42, 0.48, 0.54))
+        if i == 0:
+            sub = "Gabriele Mastrapasqua · December 2026 · revised overview"
+            sw = fitz.get_text_length(sub, fontname="helv", fontsize=8.5)
+            page.insert_text(((W - sw) / 2, fy + 12), sub, fontsize=8.5, fontname="helv",
+                             color=(0.42, 0.48, 0.54))
+    doc.set_metadata({
+        "title": "UPB — Universal Phonetic Backbone: project overview (revised)",
+        "author": "Gabriele Mastrapasqua",
+        "subject": "A shared phonetic backbone for efficient, compositional speech synthesis",
+        "keywords": "UPB, phonetic backbone, Pocket TTS, IPA, text-to-speech, multilingual",
+        "creator": "", "producer": "",
+    })
+    doc.save(str(FINAL_PDF), garbage=3, deflate=True)
+    doc.close()
+    doc = fitz.open(str(FINAL_PDF))
+    outdir = HERE / "pages"
+    outdir.mkdir(exist_ok=True)
+    for old in outdir.glob("*.png"):
+        old.unlink()
+    for i, page in enumerate(doc):
+        pix = page.get_pixmap(dpi=130)
+        pix.save(str(outdir / f"p{i + 1:02d}.png"))
+    print(f"stamped {len(doc)} pages -> {FINAL_PDF}")
+    print(f"page images -> {outdir}")
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "html"
+    if mode == "html":
+        HTML_OUT.write_text(build_html(), encoding="utf-8")
+        print(f"wrote {HTML_OUT} ({HTML_OUT.stat().st_size} bytes)")
+        print("next: Chrome --print-to-pdf-no-header (escalated), then: stamp")
+    elif mode == "stamp":
+        stamp()
+    else:
+        sys.exit(f"unknown mode {mode!r} (use html|stamp)")
+
+
+if __name__ == "__main__":
+    main()
