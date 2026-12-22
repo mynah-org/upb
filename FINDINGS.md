@@ -667,6 +667,18 @@ measurer exists.
   Tend vs 0.5*Tend design owed. H1 audit (STIT n=300+300): replay trail
   p90 1.0s/17% >0.6s vs AR donor p90 0.15s/0%; AR lead median 0.66s.
   reviews/20261222_tfsmoke/TF_V1_ANALYSIS.md, reviews/20261222_neon_h8/.
+- **TF v3 paired differential (MEASURED, branch A1):** Tend-trim vs
+  0.5*Tend negative control, both +25 silence frames, uncensored
+  firing (clipped items excluded: pt 6/34, pv 13/90). pv: firing
+  51%/48% (D3A/PAR) vs 1% control, discordant 38v0/36v0. pt: 32%/36%
+  vs 7%, discordant 9v2/10v2. Paired delta-logit CIs exclude 0 at
+  k=3/6/12 in all four arm x panel pairings; arm profiles again
+  near-identical. Per locked sec.64c branch: A1 (completion-
+  contingent response) -> H8-lite does not run; H1 pool trimming and
+  free-run/TF calibration are next. `_eos_loss` audit: no long-row
+  label drop (collate terminal EOS slot). Closed-loop vs open-loop
+  timer not distinguished (pause/stretch probe owed).
+  reviews/20261222_tfsmoke/TF_V3_ANALYSIS.md + v3/ traces.
 - **Track C A3 readout (INCONCLUSIVE, locked sec.8 rule):** LOPO
   steering machinery reviewed (PASS WITH FINDINGS; F2/F4/F5 fixed),
   deltas built from real Gate-0b captures (15/15 qualified), C9 smoke

@@ -35,18 +35,22 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   stesso firing all'audio-end, profili arm quasi identici. Smoke v2 trim
   pt11v2 COMPLETE con conteggi identici a v1 (5/7/22), come da causalita'
   Neon: descrittivo, non discriminante. Disco: dgx 506G, dgx2 652G liberi.
-- **TF v3 (§64c) implementato + batch in coda**: disegno paired
-  Tend vs 0.5*Tend + silenzio-25 preregistrato (bande §64b
-  SUPERSEDATE); review indipendente PASS WITH FINDINGS
-  (`reviews/20261222_tfrev3/`), fix F1-F9 prima del batch. Smoke
-  pt11v3f10 PASS COMPLETE su dgx (07:22-07:30Z, codice pre-fix:
-  sola verifica meccanica) — ha rivelato F4 in pratica: 6/34 item
-  giudicati pt con Tend etichettato oltre l'audio encodato
-  (3-81 frame); fix finale = clip effettivo + trim_requested
-  registrato + item clipati fuori dal denominatore paired (56
-  test verdi). Batch 8 celle PENDING (D3A3000 pt/pv x f1.0/f0.5 su
-  dgx, PAR23 idem su dgx2; codice `5bea2315…` deployato simmetrico).
-  Budget letto 07:32Z: **200.355/380** su entrambi i guard.
+- **TF v3 (§64c) ESEGUITO — branch A1**: batch 8 celle COMPLETE
+  (D3A3000 pt/pv x f1.0/f0.5 su dgx, PAR23 idem su dgx2). Paired
+  (clipati esclusi: pt 6/34, pv 13/90): firing Tend+silenzio pv
+  51%/48% vs controllo 0.5Tend 1% (discordanti 38v0/36v0, p~1e-11);
+  pt 32%/36% vs 7% (9v2/10v2, p .065/.039, caveat: 2 item/arm
+  firing solo al controllo); Dl(k) CI escludono 0 in 12/12
+  combinazioni. Branch preregistrato **A1** (risposta contingente
+  al completamento): **H8-lite NON corre**; prossimi = H1
+  (trim pool ai speech bounds STIT) + calibrazione free-run vs TF.
+  Audit `_eos_loss`: nessuna label persa (slot EOS terminale nel
+  collate). Dettagli: `reviews/20261222_tfsmoke/TF_V3_ANALYSIS.md`.
+  Budget finale batch 202.099/380 (entrambi i guard, 08:27Z).
+  **Code vuote a fine batch**: prossimo passo = decisione H1
+  (trim dei pool di training ai speech bounds STIT, prereg owed)
+  + calibrazione free-run vs TF; nessun training accodato senza
+  quella decisione preregistrata (idle con blocker scritto).
 - **Track C A3**: decisioni coordinator BLOCCATE (minimale Neon-faithful
   LOPO steering L12, coordinate simbolo, soglie sec.8 design, sec.65).
   Machinery + review OpenCode PASS WITH FINDINGS (`20261222_a3review/`):

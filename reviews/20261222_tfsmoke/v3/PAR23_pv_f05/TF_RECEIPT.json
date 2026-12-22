@@ -1,0 +1,24 @@
+{
+ "schema": "upb-tf-eos/1",
+ "evaluator_rc": 0,
+ "crash": null,
+ "voice_calls": 203,
+ "trim_frac": 0.5,
+ "silence_continue": 25,
+ "tf_eos_sha256": "5bea2315ff101e36f0b665826ea3bc26d1ec8f3f0a31abfdbe1ce916128edd8d",
+ "refusals": [],
+ "n_logits": 75870,
+ "n_trimmed": 90,
+ "n_silenced": 90,
+ "n_trim_clipped": 6,
+ "cls_counts": {
+  "late": 73,
+  "early": 12,
+  "unjudged": 112,
+  "good": 2,
+  "never": 3
+ },
+ "n_items": 202,
+ "cap_stratum": 202,
+ "status": "COMPLETE"
+}
