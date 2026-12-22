@@ -3008,7 +3008,7 @@ misalignment vs GT speech end: pt median −0.96 s (29/34 beyond
 0.5 s), pv −0.36 s (58/90 beyond 0.5 s), 21/124 beyond the GT
 recording. TF v3's A1 branch stands under its preregistered clock,
 but all cells below anchor to **Tend_GT** = STIT speech_bounds
-speech_end on the GT audio (pent items_gt file from the audit;
+speech_end on the GT audio (items_gt file built from the audit;
 primary denominator: speech_found and Tend_GT ≥ 35 frames).
 
 Purpose: separate (i) open-loop elapsed/remaining timer,

@@ -154,6 +154,143 @@ def silence_endpoint(logits, trim_len, silence_len=0,
     return out
 
 
+STRETCH_KINDS = ("freeze", "silence", "freeze-trunc", "delete")
+
+
+def parse_tf_stretch_flags(rest):
+    """(kind, frames) from own `--stretch-kind/--stretch-frames` (sec.66).
+
+    Canonical spellings only; `=` forms refused; kind!=0 requires the
+    frames matrix (freeze/silence/freeze-trunc: exactly 25; delete:
+    exactly 0) and refuses combination with any v3 trim flag (a
+    stretch run implies its own Tend trim + trailing silence-25).
+    Absent = ("0", 0), i.e. no stretch (v1/v3 behaviour unchanged).
+    """
+    for flag in ("--stretch-kind", "--stretch-frames"):
+        if any(a.startswith(flag + "=") for a in rest):
+            raise SystemExit(f"{flag}=VALUE form is refused; use `{flag} VALUE`")
+    kind = "0"
+    if "--stretch-kind" in rest:
+        kind = _arg(rest, "--stretch-kind")
+        if kind not in ("0",) + STRETCH_KINDS:
+            raise SystemExit(f"--stretch-kind must be one of 0/{'/'.join(STRETCH_KINDS)}, got {kind!r}")
+    frames = 0
+    if "--stretch-frames" in rest:
+        raw = _arg(rest, "--stretch-frames")
+        if raw not in ("0", "25"):
+            raise SystemExit(f"--stretch-frames must be exactly 0 or 25, got {raw!r}")
+        frames = int(raw)
+    if kind == "0" and frames != 0:
+        raise SystemExit("--stretch-frames without a stretch kind is refused")
+    if kind in ("freeze", "silence", "freeze-trunc") and frames != 25:
+        raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 25")
+    if kind == "delete" and frames != 0:
+        raise SystemExit("--stretch-kind delete requires --stretch-frames 0")
+    if kind != "0":
+        if "--trim-frac" in rest or "--silence-continue" in rest:
+            raise SystemExit("--stretch-kind cannot combine with --trim-frac/--silence-continue")
+        if "--trim-content-end" in rest and _arg(rest, "--trim-content-end") == "1":
+            raise SystemExit("--stretch-kind cannot combine with --trim-content-end 1")
+    return kind, frames
+
+
+def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
+    """Pure plan for one judged item (sec.66). Returns dict with tend_eff
+    (clipped Tend_GT frames), ins (insert/delete point), insert_len,
+    delete_len, manip_tend (last manipulated-stream GT index)."""
+    if kind == "0":
+        if int(frames) != 0:
+            raise ValueError("kind 0 requires frames 0")
+        return {"kind": "0", "ins": None, "insert_len": 0, "delete_len": 0,
+                "tend_eff": None, "manip_tend": None}
+    if kind not in ("freeze", "silence", "freeze-trunc", "delete"):
+        raise ValueError(f"unknown stretch kind {kind!r}")
+    if kind == "delete":
+        if int(frames) != 0:
+            raise ValueError("delete requires frames 0")
+    elif int(frames) != 25:
+        raise ValueError(f"{kind} requires frames 25")
+    tend_eff = clip_trim(tend_requested, gt_len_full)
+    ins = clip_trim(trim_length(0.5, end_min, end_max), tend_eff)
+    if tend_eff <= 0 or ins <= 0 or ins >= tend_eff:
+        raise ValueError(f"stretch plan degenerate: tend_eff={tend_eff} ins={ins}")
+    if kind == "delete":
+        d = int(round(0.25 * tend_eff))
+        if d <= 0 or ins + d >= tend_eff:
+            raise ValueError(f"delete plan degenerate: tend_eff={tend_eff} ins={ins} D={d}")
+        return {"kind": kind, "ins": ins, "insert_len": 0, "delete_len": d,
+                "tend_eff": tend_eff, "manip_tend": tend_eff - d}
+    k = int(frames)
+    if kind == "freeze-trunc" and tend_eff - ins <= k:
+        raise ValueError(f"freeze-trunc needs tail after insert: tend_eff={tend_eff} ins={ins} K={k}")
+    manip = tend_eff if kind == "freeze-trunc" else tend_eff + k
+    return {"kind": kind, "ins": ins, "insert_len": k, "delete_len": 0,
+            "tend_eff": tend_eff, "manip_tend": manip}
+
+
+def stretch_stream(gt, plan, silence_frames=None):
+    """Assemble the manipulated GT stream (without trailing silence)
+    for a plan from stretch_plan. `gt` is the full encoded GT latent;
+    frames after tend_eff are never read. silence_frames: (K, C) tensor
+    required iff kind == silence (caller supplies encoded silence)."""
+    import torch
+    ins = plan["ins"]
+    tend_eff = plan["tend_eff"]
+    kind = plan.get("kind")
+    if kind in ("freeze", "silence", "freeze-trunc"):
+        k = plan["insert_len"]
+        if kind == "freeze":
+            block = gt[ins - 1:ins].repeat(k, 1)
+        elif kind == "silence":
+            if silence_frames is None or int(silence_frames.shape[0]) != k:
+                raise ValueError("silence kind needs silence_frames of length K")
+            block = silence_frames
+        else:  # freeze-trunc
+            block = gt[ins - 1:ins].repeat(k, 1)
+        tail_end = tend_eff - k if kind == "freeze-trunc" else tend_eff
+        return torch.cat([gt[:ins], block, gt[ins:tail_end]], 0)
+    if kind == "delete":
+        d = plan["delete_len"]
+        return torch.cat([gt[:ins], gt[ins + d:tend_eff]], 0)
+    raise ValueError(f"unknown stretch kind {kind!r}")
+
+
+def stretch_endpoint(logits, manip_tend, tend_eff, ins, insert_len,
+                     silence_len=25):
+    """j_fire + clock offsets + manip-window firing (sec.66).
+
+    j_fire: first index with logit > -1 (strict); None = censored
+    (never fires in the recorded run). d_orig/d_manip are offsets of
+    j_fire from the original/manipulated Tend clocks (last-GT index
+    convention as in silence_endpoint). Window fields reuse
+    silence_endpoint at manip_tend.
+    """
+    j = next((i for i, v in enumerate(logits) if v > -1.0), None)
+    out = {"j_fire": j,
+           "d_orig": (j - (tend_eff + 1)) if j is not None and tend_eff is not None else None,
+           "d_manip": (j - (manip_tend + 1)) if j is not None and manip_tend is not None else None,
+           "fire_during_insert": None}
+    if ins is not None and insert_len:
+        seg = logits[ins + 1:ins + insert_len + 1]
+        if any(v > -1.0 for v in seg):
+            out["fire_during_insert"] = True
+        elif len(seg) >= insert_len:
+            out["fire_during_insert"] = False
+        # else: insert segment censored by run length -> None (unknown)
+    if manip_tend is not None:
+        ep = silence_endpoint(logits, manip_tend, silence_len)
+        out["window_fired"] = ep["window_fired"]
+        out["window_censored"] = ep["window_censored"]
+        out["logit_silence_k3"] = ep["logit_silence_k3"]
+        out["logit_silence_k6"] = ep["logit_silence_k6"]
+        out["logit_silence_k12"] = ep["logit_silence_k12"]
+    else:
+        out.update({"window_fired": None, "window_censored": None,
+                    "logit_silence_k3": None, "logit_silence_k6": None,
+                    "logit_silence_k12": None})
+    return out
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__, file=sys.stderr)
@@ -164,6 +301,7 @@ def main(argv: list[str]) -> int:
     trim_content_end = ("--trim-content-end" in rest
                         and _arg(rest, "--trim-content-end") == "1")
     trim_frac, silence_n = parse_tf_v3_flags(rest)
+    stretch_kind, stretch_frames = parse_tf_stretch_flags(rest)
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
@@ -269,6 +407,7 @@ def main(argv: list[str]) -> int:
                    "ordered_filenames": [r["filename"] for r in ordered],
                    "trim_content_end": trim_content_end,
                    "trim_frac": trim_frac, "silence_continue": silence_n,
+                   "stretch_kind": stretch_kind, "stretch_frames": stretch_frames,
                    "tf_eos_sha256": sha256_file(os.path.realpath(__file__)),
                    "evaluator_sha256": sha256_file(evaluator),
                    "items_sha256": sha256_file(items_path),
@@ -374,7 +513,32 @@ def main(argv: list[str]) -> int:
             trim_requested = None
             sil_len = 0
             it = items.get(row["filename"])
-            if trim_frac is not None:
+            stretch_info = {"stretch_kind": stretch_kind,
+                            "stretch_frames": stretch_frames, "ins": None,
+                            "insert_len": 0, "delete_len": 0, "manip_tend": None,
+                            "tend_eff": None, "stretch_applied": False}
+            if stretch_kind != "0":
+                if it is not None and it.get("end_min") is not None \
+                        and it.get("end_max") is not None:
+                    n_req = trim_length(1.0, it["end_min"], it["end_max"])
+                    if n_req <= 0:
+                        raise RuntimeError(
+                            f"trim length {n_req} for {row['filename']}")
+                    try:
+                        plan = stretch_plan(stretch_kind, stretch_frames, n_req,
+                                            gt_len_full, it["end_min"], it["end_max"])
+                    except ValueError as e:
+                        raise RuntimeError(f"stretch plan refused for {row['filename']}: {e}")
+                    sil_block = (silence_latents(stretch_frames)
+                                 if stretch_kind == "silence" else None)
+                    stream = stretch_stream(gt, plan, sil_block)
+                    gt = torch.cat([stream, silence_latents(25)], 0)
+                    sil_len = 25
+                    trim_requested = n_req
+                    trim_len_val = plan["manip_tend"]
+                    stretch_info.update(plan)
+                    stretch_info["stretch_applied"] = True
+            elif trim_frac is not None:
                 if it is not None and it.get("end_min") is not None \
                         and it.get("end_max") is not None:
                     n_req = trim_length(trim_frac, it["end_min"], it["end_max"])
@@ -407,6 +571,9 @@ def main(argv: list[str]) -> int:
                                   "trim_requested": trim_requested,
                                   "silence_len": sil_len,
                                   "trim_frac": trim_frac,
+                                  "speech_found": (it.get("speech_found")
+                                                   if it else None),
+                                  **stretch_info,
                                   "logit_start": len(state["logits"])})
             return out_v
 
@@ -423,7 +590,8 @@ def main(argv: list[str]) -> int:
             skip = False
             continue
         if a in ("--tf-out", "--items", "--trim-content-end",
-                 "--trim-frac", "--silence-continue"):
+                 "--trim-frac", "--silence-continue",
+                 "--stretch-kind", "--stretch-frames"):
             skip = True
             continue
         ev_rest.append(a)
@@ -440,6 +608,7 @@ def main(argv: list[str]) -> int:
                "crash": repr(crash) if crash else None,
                "voice_calls": state["voice_calls"],
                "trim_frac": trim_frac, "silence_continue": silence_n,
+               "stretch_kind": stretch_kind, "stretch_frames": stretch_frames,
                "tf_eos_sha256": sha256_file(os.path.realpath(__file__)),
                "refusals": state["refusals"], "n_logits": len(state["logits"])}
     ok = (rc == 0 and crash is None and not state["refusals"]
@@ -456,9 +625,13 @@ def main(argv: list[str]) -> int:
                                     if a.get("trim_len") is not None)
         receipt["n_silenced"] = sum(1 for a in state["arms"]
                                      if a.get("silence_len", 0) > 0)
+        # legacy field: v3 trim paths only (for stretch runs trim_len is
+        # manip_tend, so this comparison would mis-measure clipping;
+        # use n_stretch_clipped there)
         receipt["n_trim_clipped"] = sum(
             1 for a in state["arms"]
-            if a.get("trim_requested") is not None
+            if a.get("stretch_kind", "0") == "0"
+            and a.get("trim_requested") is not None
             and a.get("trim_len") is not None
             and a["trim_requested"] > a["trim_len"])
         if trim_frac is not None and receipt["n_trimmed"] == 0:
@@ -466,6 +639,20 @@ def main(argv: list[str]) -> int:
             ok = False
         if silence_n > 0 and receipt["n_silenced"] == 0:
             receipt["error"] = "silence-continue run fed silence to no item"
+            ok = False
+        receipt["n_stretched"] = sum(1 for a in state["arms"]
+                                      if a.get("stretch_applied"))
+        receipt["n_stretch_unapplied"] = sum(
+            1 for a in state["arms"] if not a.get("stretch_applied")) \
+            if stretch_kind != "0" else 0
+        receipt["n_stretch_clipped"] = sum(
+            1 for a in state["arms"]
+            if a.get("stretch_applied")
+            and a.get("trim_requested") is not None
+            and a.get("tend_eff") is not None
+            and a["trim_requested"] > a["tend_eff"])
+        if stretch_kind != "0" and receipt["n_stretched"] == 0:
+            receipt["error"] = "stretch run manipulated no item (no judged items?)"
             ok = False
     if ok:
         import eos_replay as er
@@ -497,8 +684,14 @@ def main(argv: list[str]) -> int:
                 cls = "unjudged"
             else:
                 cls = er.classify(frames, fired, it["end_min"], it["end_max"])
-            ep = silence_endpoint(exact, arm.get("trim_len"),
-                                  arm.get("silence_len", 0))
+            if arm.get("stretch_applied"):
+                ep = stretch_endpoint(exact, arm.get("manip_tend"),
+                                      arm.get("tend_eff"), arm.get("ins"),
+                                      arm.get("insert_len", 0),
+                                      arm.get("silence_len", 0))
+            else:
+                ep = silence_endpoint(exact, arm.get("trim_len"),
+                                      arm.get("silence_len", 0))
             trows.append({"filename": arm["filename"], "cls": cls,
                           "stop_frame": int(frames) if fired else None,
                           "fired": bool(fired), "gt_len": arm["gt_len"],
@@ -507,6 +700,19 @@ def main(argv: list[str]) -> int:
                           "trim_requested": arm.get("trim_requested"),
                           "silence_len": arm.get("silence_len", 0),
                           "trim_frac": arm.get("trim_frac"),
+                          "speech_found": arm.get("speech_found"),
+                          "stretch_kind": arm.get("stretch_kind"),
+                          "stretch_frames": arm.get("stretch_frames"),
+                          "stretch_applied": bool(arm.get("stretch_applied")),
+                          "ins": arm.get("ins"),
+                          "insert_len": arm.get("insert_len", 0),
+                          "delete_len": arm.get("delete_len", 0),
+                          "manip_tend": arm.get("manip_tend"),
+                          "tend_eff": arm.get("tend_eff"),
+                          "j_fire": ep.get("j_fire"),
+                          "d_orig": ep.get("d_orig"),
+                          "d_manip": ep.get("d_manip"),
+                          "fire_during_insert": ep.get("fire_during_insert"),
                           "window_fired": ep["window_fired"],
                           "window_censored": ep["window_censored"],
                           "logit_silence_k3": ep["logit_silence_k3"],
