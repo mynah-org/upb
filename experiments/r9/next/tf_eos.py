@@ -10,6 +10,16 @@ instead of the model-produced latent. EOS is silenced (--eos-threshold
 by an out_eos hook and cross-verified against the evaluator's rounded
 eos_trace (fail-closed). Injection stops at GT end (tail free-runs).
 
+TF v3 (SUPERVISED_TRACK sec.64c, Neon-paired differential): --trim-frac
+{1.0,0.5} slices pre-encoded GT latents at round(frac*Tend_frames)
+(Tend = midpoint of labelled [end_min,end_max], audio clock, FPS=12.5)
+and --silence-continue S appends S Mimi-encoded digital-silence latent
+frames (encoded once per run, normalized identically) after the trim
+instead of a free tail. Primary endpoint per judged item: uncensored
+firing (any exact logit > -1) in the 12 logits after the last
+GT-influenced logit, plus paired delta-logit at silence-relative
+k in {3,6,12}. Flags default off: absent, behaviour is v1/v2.
+
 Arming: voice_latents is wrapped; call 1 is the evaluator's generation
 -parity probe (hook disarmed). Each later call arms the GT of the
 manifest row whose prompt_audio was passed. The pinned evaluator calls
@@ -46,6 +56,77 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+FPS = 12.5  # must equal eos_replay.FPS (asserted in the receipt section)
+TRIM_FRACS = (0.5, 1.0)
+SILENCE_KS = (3, 6, 12)
+SILENCE_WINDOW = 12
+
+
+def parse_tf_v3_flags(rest):
+    """(trim_frac|None, silence_n) from own `--trim-frac/--silence-continue`.
+
+    Fail-closed refusals (SystemExit): unknown frac, silence without a
+    frac trim, silence combined with the v2 --trim-content-end trim, or
+    a negative/non-integer silence count. Duplicates are refused by _arg.
+    """
+    has_frac = "--trim-frac" in rest
+    trim_content_end = ("--trim-content-end" in rest
+                        and _arg(rest, "--trim-content-end") == "1")
+    if has_frac and trim_content_end:
+        raise SystemExit("--trim-frac and --trim-content-end are mutually exclusive")
+    frac = None
+    if has_frac:
+        raw = _arg(rest, "--trim-frac")
+        try:
+            frac = float(raw)
+        except ValueError:
+            raise SystemExit(f"--trim-frac must be one of {TRIM_FRACS}, got {raw!r}")
+        if frac not in TRIM_FRACS:
+            raise SystemExit(f"--trim-frac must be one of {TRIM_FRACS}, got {raw!r}")
+    sil = 0
+    if "--silence-continue" in rest:
+        raw = _arg(rest, "--silence-continue")
+        try:
+            sil = int(raw)
+        except ValueError:
+            raise SystemExit(f"--silence-continue must be an integer >= 0, got {raw!r}")
+        if sil < 0:
+            raise SystemExit(f"--silence-continue must be an integer >= 0, got {raw!r}")
+        if sil > 0 and frac is None:
+            raise SystemExit("--silence-continue requires --trim-frac (TF v3)")
+    return frac, sil
+
+
+def trim_length(frac, end_min, end_max, fps=FPS):
+    """GT latent frames kept: round(frac * Tend_frames), audio clock."""
+    tend = 0.5 * (float(end_min) + float(end_max)) * fps
+    return int(round(frac * tend))
+
+
+def silence_endpoint(logits, trim_len, window=SILENCE_WINDOW, ks=SILENCE_KS):
+    """Uncensored firing + silence-relative logits for one item.
+
+    Index convention (pinned by the hook): exact[0] is the boundary
+    step (no injection); GT frame i is injected at step i+1, so its
+    logit is exact[i+1]. The last GT-influenced logit index is therefore
+    trim_len, and silence-relative logit k (1-based) is exact[trim_len+k].
+    window_censored records a run that ended before the window filled;
+    loop-end is never counted as firing.
+    """
+    out = {"window_fired": None, "window_censored": None}
+    for k in ks:
+        out[f"logit_silence_k{k}"] = None
+    if trim_len is None:
+        return out
+    seg = logits[trim_len + 1:trim_len + 1 + window]
+    out["window_censored"] = len(seg) < window
+    out["window_fired"] = any(v > -1.0 for v in seg) if seg else False
+    for k in ks:
+        idx = trim_len + k
+        out[f"logit_silence_k{k}"] = float(logits[idx]) if idx < len(logits) else None
+    return out
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__, file=sys.stderr)
@@ -55,6 +136,7 @@ def main(argv: list[str]) -> int:
     items_path = _own(rest, "--items")
     trim_content_end = ("--trim-content-end" in rest
                         and _arg(rest, "--trim-content-end") == "1")
+    trim_frac, silence_n = parse_tf_v3_flags(rest)
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
@@ -159,6 +241,7 @@ def main(argv: list[str]) -> int:
         json.dump({"schema": "upb-tf-eos-marker/1", "evaluator_args": rest,
                    "ordered_filenames": [r["filename"] for r in ordered],
                    "trim_content_end": trim_content_end,
+                   "trim_frac": trim_frac, "silence_continue": silence_n,
                    "evaluator_sha256": sha256_file(evaluator),
                    "items_sha256": sha256_file(items_path),
                    "manifest_sha256": sha256_file(manifest_path)}, f,
@@ -216,12 +299,28 @@ def main(argv: list[str]) -> int:
                 wav = torch.from_numpy(x.T.copy())
             wav = wav.mean(0, keepdim=True) if wav.dim() == 2 else wav[None]
             wav = convert_audio(wav, sr, tts.sr, 1)
+            return _normalize(wav)
+
+        def _normalize(wav_1ch):
             with torch.no_grad():
-                raw = tts.mimi.encode_to_latent(wav[None].to(fl.bos_emb.device).float())[0]
+                raw = tts.mimi.encode_to_latent(wav_1ch[None].to(fl.bos_emb.device).float())[0]
             if raw.shape[-1] != fl.ldim:
                 raise RuntimeError(f"GT latent dim {raw.shape[-1]} != ldim {fl.ldim}")
-            norm = (raw.float() - fl.emb_mean.float()) / fl.emb_std.float()
-            return norm
+            return (raw.float() - fl.emb_mean.float()) / fl.emb_std.float()
+
+        _silence_cache = {}
+
+        def silence_latents(n):
+            """First n normalized latents of 3 s digital silence (once/run)."""
+            if "lat" not in _silence_cache:
+                from pocket_tts.data.audio_utils import convert_audio
+                wav = convert_audio(torch.zeros(1, int(tts.sr * 3)), tts.sr, tts.sr, 1)
+                _silence_cache["lat"] = _normalize(wav)
+            lat = _silence_cache["lat"]
+            if n > lat.shape[0]:
+                raise RuntimeError(
+                    f"encoded silence has {lat.shape[0]} frames < requested {n}")
+            return lat[:n]
 
         def vl_wrap(path):
             state["voice_calls"] += 1
@@ -242,20 +341,38 @@ def main(argv: list[str]) -> int:
                 raise RuntimeError(
                     f"GT audio stem {stem} not in filename {row['filename']}")
             gt = encode_gt(row["audio"])
-            trim_len = int(gt.shape[0])
-            if trim_content_end:
-                it = items.get(row["filename"])
-                if it is not None and it.get("end_max") is not None:
-                    n = int(round(float(it["end_max"]) * 12.5))
+            gt_len_full = int(gt.shape[0])
+            trim_len_val = None
+            sil_len = 0
+            it = items.get(row["filename"])
+            if trim_frac is not None:
+                if it is not None and it.get("end_min") is not None \
+                        and it.get("end_max") is not None:
+                    n = trim_length(trim_frac, it["end_min"], it["end_max"])
                     if n <= 0:
                         raise RuntimeError(f"trim length {n} for {row['filename']}")
                     gt = gt[:n]
-                    trim_len = n
+                    trim_len_val = n
+                    if silence_n > 0:
+                        gt = torch.cat([gt, silence_latents(silence_n)], 0)
+                        sil_len = silence_n
+            elif trim_content_end:
+                if it is not None and it.get("end_max") is not None:
+                    n = int(round(float(it["end_max"]) * FPS))
+                    if n <= 0:
+                        raise RuntimeError(f"trim length {n} for {row['filename']}")
+                    gt = gt[:n]
+                    trim_len_val = n
             state["armed"] = {"filename": row["filename"], "gt": gt,
                               "logit_start": len(state["logits"])}
             state["step"] = 0
             state["arms"].append({"filename": row["filename"],
-                                  "gt_len": trim_len,
+                                  "gt_len": (trim_len_val if trim_len_val is not None
+                                             else gt_len_full),
+                                  "gt_len_full": gt_len_full,
+                                  "trim_len": trim_len_val,
+                                  "silence_len": sil_len,
+                                  "trim_frac": trim_frac,
                                   "logit_start": len(state["logits"])})
             return out_v
 
@@ -271,7 +388,8 @@ def main(argv: list[str]) -> int:
         if skip:
             skip = False
             continue
-        if a in ("--tf-out", "--items", "--trim-content-end"):
+        if a in ("--tf-out", "--items", "--trim-content-end",
+                 "--trim-frac", "--silence-continue"):
             skip = True
             continue
         ev_rest.append(a)
@@ -287,6 +405,7 @@ def main(argv: list[str]) -> int:
     receipt = {"schema": "upb-tf-eos/1", "evaluator_rc": rc,
                "crash": repr(crash) if crash else None,
                "voice_calls": state["voice_calls"],
+               "trim_frac": trim_frac, "silence_continue": silence_n,
                "refusals": state["refusals"], "n_logits": len(state["logits"])}
     ok = (rc == 0 and crash is None and not state["refusals"]
           and os.path.exists(os.path.join(ev_out, "eos_traces.jsonl"))
@@ -299,6 +418,9 @@ def main(argv: list[str]) -> int:
             ok = False
     if ok:
         import eos_replay as er
+        if er.FPS != FPS:
+            receipt["error"] = f"eos_replay FPS {er.FPS} != tf_eos FPS {FPS}"
+            ok = False
         bounds = {}
         trows = []
         for i, (arm, tr) in enumerate(zip(state["arms"], traces)):
@@ -324,9 +446,20 @@ def main(argv: list[str]) -> int:
                 cls = "unjudged"
             else:
                 cls = er.classify(frames, fired, it["end_min"], it["end_max"])
+            ep = silence_endpoint(exact, arm.get("trim_len"))
             trows.append({"filename": arm["filename"], "cls": cls,
                           "stop_frame": int(frames) if fired else None,
                           "fired": bool(fired), "gt_len": arm["gt_len"],
+                          "gt_len_full": arm.get("gt_len_full"),
+                          "trim_len": arm.get("trim_len"),
+                          "silence_len": arm.get("silence_len", 0),
+                          "trim_frac": arm.get("trim_frac"),
+                          "window_fired": ep["window_fired"],
+                          "window_censored": ep["window_censored"],
+                          "logit_silence_k3": ep["logit_silence_k3"],
+                          "logit_silence_k6": ep["logit_silence_k6"],
+                          "logit_silence_k12": ep["logit_silence_k12"],
+                          "logits_exact": [float(v) for v in exact],
                           "n_frames_run": len(exact),
                           "tend_frames": (0.5 * (it["end_min"] + it["end_max"]) * er.FPS
                                           if it and it.get("end_min") is not None else None)})
