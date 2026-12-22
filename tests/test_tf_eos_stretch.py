@@ -220,6 +220,22 @@ def test_stretch_endpoint_censoring_kfields():
     assert ep["logit_silence_k6"] == -3.0
 
 
+def test_freeze_trunc_tail_refusal_is_distinct_subclass():
+    # short item (the pvbase-panel crash): Tend 36, ins 18, tail 18 <= K=25
+    # must raise the distinct StretchTailRefusal (handled in vl_wrap as an
+    # unapplied BASE-fed item), NOT a plain ValueError crash path — while
+    # still being a ValueError for generic refusal callers.
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("freeze-trunc", 25, 36, 36, 2.88, 2.88)
+    # boundary tail == K also raises the subclass (not plain ValueError)
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("freeze-trunc", 25, 50, 50, 4.0, 4.0)
+    assert issubclass(tf.StretchTailRefusal, ValueError)
+    # other kinds on the same short item still plan fine
+    p = tf.stretch_plan("freeze", 25, 36, 36, 2.88, 2.88)
+    assert p["manip_tend"] == 61
+
+
 def test_stretch_endpoint_censored_and_threshold():
     # never fires: j None, offsets None, window not fired
     ep = tf.stretch_endpoint([-5.0] * 120, 75, 50, 25, 25, 25)

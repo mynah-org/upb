@@ -1,0 +1,13 @@
+Independent implementation review (read-only). Read tf_eos.py (focus: StretchTailRefusal, stretch_plan freeze-trunc branch, the vl_wrap stretch branch try/except, receipt n_stretch_tail_refused, trace tail_refused field) and test_tf_eos_stretch.py (new test_freeze_trunc_tail_refusal_is_distinct_subclass).
+
+Context: sec.66 freeze-trunc cell on the pv panel crashed on its first item: Tend_eff=36, ins=18, tail=18 <= K=25 raised a plain ValueError from stretch_plan, converted to RuntimeError in vl_wrap, killing the cell. The pv panel median Tend is ~52 frames, so most items have tail <= K. Fix: a distinct ValueError subclass StretchTailRefusal for exactly the freeze-trunc tail condition; vl_wrap catches it BEFORE the generic ValueError handler and feeds the BASE stream (Tend-trimmed GT + 25 silence latents), marks the item unapplied (stretch_applied=False, tail_refused=True, ins/tend_eff recorded, manip_tend stays None), so the paired readout denominator (applied items only) excludes it. All other plan refusals still crash fail-closed. Receipt gains n_stretch_tail_refused; traces gain tail_refused bool.
+
+Review:
+1. Exception ordering: StretchTailRefusal caught before ValueError in vl_wrap; no other plain-ValueError path accidentally downgraded. stretch_stream unreachable for refused items.
+2. Fallback stream identity: gt[:trim_len_val] + silence_latents(25) where trim_len_val=clip_trim(n_req, gt_len_full) — exactly the BASE (trim_frac=1.0 + silence-continue 25) stream for the same item? Check trim_requested/trim_len recording vs BASE semantics, and arm gt_len field consistency (trim_len_val vs manip_tend None paths in endpoint selection: stretch_endpoint only called when stretch_applied — verify tail-refused items take silence_endpoint at trim_len).
+3. Any path where tail_refused items could enter paired denominators downstream (trace fields: stretch_applied False, manip_tend None, tail_refused True; d_orig/d_manip from silence_endpoint lack those keys — readout uses .get).
+4. Receipt integrity: a freeze-trunc run where ALL judged items are tail-refused — does it still fail closed? (n_stretched==0 guard) and mixed runs COMPLETE with counts recorded.
+5. Tests: does the new test pin the subclass + the Tend=36 geometry? What vl_wrap-level mutation survives (e.g. fallback feeding full GT instead of trimmed)?
+6. Scope: any behaviour change for kinds base/freeze/silence/delete or for pt-panel freeze-trunc items with tail>K?
+
+Answer with verdict (PASS / PASS WITH FINDINGS / FAIL), numbered findings with severity and file:line, and what you could not verify. Do not edit anything.

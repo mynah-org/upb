@@ -194,6 +194,14 @@ def parse_tf_stretch_flags(rest):
     return kind, frames
 
 
+class StretchTailRefusal(ValueError):
+    """freeze-trunc only: tail after the insert point is <= K frames, so
+    the matched-elapsed manipulation is undefined for this item. Unlike
+    other plan refusals this is an expected panel condition (short
+    items), handled by feeding the BASE stream and marking the item
+    unapplied (paired denominators already restrict to applied items)."""
+
+
 def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
     """Pure plan for one judged item (sec.66). Returns dict with tend_eff
     (clipped Tend_GT frames), ins (insert/delete point), insert_len,
@@ -222,7 +230,8 @@ def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
                 "tend_eff": tend_eff, "manip_tend": tend_eff - d}
     k = int(frames)
     if kind == "freeze-trunc" and tend_eff - ins <= k:
-        raise ValueError(f"freeze-trunc needs tail after insert: tend_eff={tend_eff} ins={ins} K={k}")
+        raise StretchTailRefusal(
+            f"freeze-trunc needs tail after insert: tend_eff={tend_eff} ins={ins} K={k}")
     manip = tend_eff if kind == "freeze-trunc" else tend_eff + k
     return {"kind": kind, "ins": ins, "insert_len": k, "delete_len": 0,
             "tend_eff": tend_eff, "manip_tend": manip}
@@ -516,7 +525,8 @@ def main(argv: list[str]) -> int:
             stretch_info = {"stretch_kind": stretch_kind,
                             "stretch_frames": stretch_frames, "ins": None,
                             "insert_len": 0, "delete_len": 0, "manip_tend": None,
-                            "tend_eff": None, "stretch_applied": False}
+                            "tend_eff": None, "stretch_applied": False,
+                            "tail_refused": False}
             if stretch_kind != "0":
                 if it is not None and it.get("end_min") is not None \
                         and it.get("end_max") is not None:
@@ -527,17 +537,31 @@ def main(argv: list[str]) -> int:
                     try:
                         plan = stretch_plan(stretch_kind, stretch_frames, n_req,
                                             gt_len_full, it["end_min"], it["end_max"])
+                    except StretchTailRefusal:
+                        # short item: freeze-trunc undefined -> feed the BASE
+                        # stream (Tend trim + sil25), mark unapplied; the
+                        # paired readout denominator excludes it by design.
+                        trim_requested = n_req
+                        trim_len_val = clip_trim(n_req, gt_len_full)
+                        gt = torch.cat([gt[:trim_len_val], silence_latents(25)], 0)
+                        sil_len = 25
+                        stretch_info["tail_refused"] = True
+                        stretch_info["tend_eff"] = trim_len_val
+                        stretch_info["ins"] = clip_trim(
+                            trim_length(0.5, it["end_min"], it["end_max"]),
+                            trim_len_val)
                     except ValueError as e:
                         raise RuntimeError(f"stretch plan refused for {row['filename']}: {e}")
-                    sil_block = (silence_latents(stretch_frames)
-                                 if stretch_kind == "silence" else None)
-                    stream = stretch_stream(gt, plan, sil_block)
-                    gt = torch.cat([stream, silence_latents(25)], 0)
-                    sil_len = 25
-                    trim_requested = n_req
-                    trim_len_val = plan["manip_tend"]
-                    stretch_info.update(plan)
-                    stretch_info["stretch_applied"] = True
+                    else:
+                        sil_block = (silence_latents(stretch_frames)
+                                     if stretch_kind == "silence" else None)
+                        stream = stretch_stream(gt, plan, sil_block)
+                        gt = torch.cat([stream, silence_latents(25)], 0)
+                        sil_len = 25
+                        trim_requested = n_req
+                        trim_len_val = plan["manip_tend"]
+                        stretch_info.update(plan)
+                        stretch_info["stretch_applied"] = True
             elif trim_frac is not None:
                 if it is not None and it.get("end_min") is not None \
                         and it.get("end_max") is not None:
@@ -645,6 +669,9 @@ def main(argv: list[str]) -> int:
         receipt["n_stretch_unapplied"] = sum(
             1 for a in state["arms"] if not a.get("stretch_applied")) \
             if stretch_kind != "0" else 0
+        receipt["n_stretch_tail_refused"] = sum(
+            1 for a in state["arms"] if a.get("tail_refused")) \
+            if stretch_kind != "0" else 0
         receipt["n_stretch_clipped"] = sum(
             1 for a in state["arms"]
             if a.get("stretch_applied")
@@ -704,6 +731,7 @@ def main(argv: list[str]) -> int:
                           "stretch_kind": arm.get("stretch_kind"),
                           "stretch_frames": arm.get("stretch_frames"),
                           "stretch_applied": bool(arm.get("stretch_applied")),
+                          "tail_refused": bool(arm.get("tail_refused")),
                           "ins": arm.get("ins"),
                           "insert_len": arm.get("insert_len", 0),
                           "delete_len": arm.get("delete_len", 0),
