@@ -3072,7 +3072,13 @@ Screen (single GPU dgx1): parent PAR23 (TRIM25P-S23@500), seed 23,
 constant LR, batch 8, donor share 0.25 — exactly the D3a recipe —
 1000 steps, saves at 500/1000. Arm T01 consumes speech-bounds-
 trimmed manifests (pad 0.24 s, min-saving 0.10 s, 25 ms fade,
-above-floor tails kept verbatim and logged). Control = existing
+above-floor tails kept verbatim and logged). AMENDMENT (2026-12-22
+night, before queueing; reviews/20261222_neon_h1/phase0/
+PHASE0_H1_RECEIPT.md): donor = verbatim R1, replay = sb-trimmed —
+donor trim is 0.2% of seconds (pool already trimmed at build) while
+its terminal-phone gate subset is 67% abstained (emphatics unmapped);
+the measured gate is clean (0/89 violations) but blind exactly on
+AR/q and PT-nasal classes. Control = existing
 D3a@1000 (untrimmed, already trained; no new control GPU cost).
 Exposure accounting (donor/replay seconds and 12.5 fps frames
 before/after per language) reported with every readout; a replay

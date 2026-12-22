@@ -1,0 +1,1362 @@
+{
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20755031.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 9.22,
+  "trail_s": 1.028,
+  "tail_rel_db": -27.926,
+  "ipa": "laː jaħzunuhumu lfazaʕu lʔakbaru watatalaqːaːhumu lmalaːʔikatu haðaː jawmukumu lːaðiː kuntum tuːʕaduːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24023828.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.66,
+  "trail_s": 0.396,
+  "tail_rel_db": -28.743,
+  "ipa": "ʔaw ðanbun sˤaʁiːrun tastaʁfiru lahu quwːatu wasaːʔilih"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24025348.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.36,
+  "trail_s": 0.39,
+  "tail_rel_db": -30.494,
+  "ipa": "alːaðiːna jariθuːna lfirdawsa hum fiːhaː χaːliduːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24028388.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.28,
+  "trail_s": 0.696,
+  "tail_rel_db": -32.442,
+  "ipa": "fiːma ʔanta min ðikraːhaː"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24028870.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.46,
+  "trail_s": 0.75,
+  "tail_rel_db": -36.359,
+  "ipa": "waʔiðaː batˤaʃtum batˤaʃtum d͡ʒabːaːriːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24029799.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 6.04,
+  "trail_s": 0.5,
+  "tail_rel_db": -25.507,
+  "ipa": "walaqad d͡ʒiʔnaːhum bikitaːbin fasˤːalnaːhu ʕalaː ʕilmin hudanaː waraħmatan liqawmin juʔminuːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24031337.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.68,
+  "trail_s": 0.536,
+  "tail_rel_db": -24.593,
+  "ipa": "waʔiðaː raʔawka ʔin jatːaχiðuːnaka ʔilːaː huzuwa ʔahaðaː lːaðiː baʕaθa lːahu rasuːla"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24031717.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.14,
+  "trail_s": 0.404,
+  "tail_rel_db": -21.167,
+  "ipa": "maː lakum laː tanaːsˤaruːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24033904.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 6.76,
+  "trail_s": 0.71,
+  "tail_rel_db": -41.572,
+  "ipa": "wad͡ʒaʕalaniː mubaːrakan ʔajna maː kuntu waʔawsˤaːniː bisˤːalaːti wazːakaːti maː dumtu ħajːa"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24035836.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.18,
+  "trail_s": 1.028,
+  "tail_rel_db": -28.211,
+  "ipa": "ʔinːaː hadajnaːhu sːabiːla ʔimːaː ʃaːkiran waʔimːaː kafuːra"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24037963.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 6.06,
+  "trail_s": 0.408,
+  "tail_rel_db": -26.592,
+  "ipa": "waʔaːχariːna minhum lamːaː jalħaquː bihim wahuwa lʕaziːzu lħakiːm"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24042327.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 7.72,
+  "trail_s": 0.35,
+  "tail_rel_db": -38.208,
+  "ipa": "qaːla rabːi ʔinːiː ðˤalamtu nafsiː faːʁfir liː faʁafara lahu ʔinːahu huwa lʁafuːru rːaħiːm"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24045623.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 6.38,
+  "trail_s": 0.45,
+  "tail_rel_db": -28.775,
+  "ipa": "law kaːna fiːhimaː ʔaːlihatun ʔilːaː lːahu lafasadataː fasubħaːna lːahi rabːi lʕarʃi ʕamːaː jasˤifuːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24047867.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 8.36,
+  "trail_s": 0.49,
+  "tail_rel_db": -31.268,
+  "ipa": "fakaʔajːin min qarjatin ʔahlaknaːhaː wahija ðˤaːlimatun fahija χaːwijatun ʕalaː ʕuruːʃihaː wabiʔrin muʕatˤːalatin waqasˤrin maʃiːd"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24049605.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.42,
+  "trail_s": 0.45,
+  "tail_rel_db": -29.841,
+  "ipa": "rabːi falaː tad͡ʒʕalniː fiː lqawmi ðˤːaːlimiːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24051451.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 7.4,
+  "trail_s": 0.39,
+  "tail_rel_db": -33.422,
+  "ipa": "aʃːaːrida wajaqbal lʕaːʔida wajaħfaðˤ lmustawdaʕa faqada lmawd͡ʒuːda walam jad͡ʒid lmafquːd"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24052499.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.76,
+  "trail_s": 0.72,
+  "tail_rel_db": -25.162,
+  "ipa": "fajabdaʔu biʔawaːχiri lʕuluːm"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24053439.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.18,
+  "trail_s": 0.976,
+  "tail_rel_db": -27.549,
+  "ipa": "walʔamaːnati ʕalajhaː"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24054152.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.44,
+  "trail_s": 0.35,
+  "tail_rel_db": -37.747,
+  "ipa": "qaːla ʔalam nurabːika fiːnaː waliːdan walabiθta fiːnaː min ʕumurika siniːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24056165.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.36,
+  "trail_s": 0.57,
+  "tail_rel_db": -27.716,
+  "ipa": "waqiːla lilfudˤajli bni ʕijaːdˤin radˤija lːahu ʕanhu radˤija lːahu ʕank"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057988.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.28,
+  "trail_s": 0.36,
+  "tail_rel_db": -28.969,
+  "ipa": "faqad tanqasimu ʔaħwaːlu man daχala fiː ʕadadi lʔiχwaːni ʔarbaʕatu ʔaqsaːm"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24061264.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.58,
+  "trail_s": 0.62,
+  "tail_rel_db": -34.081,
+  "ipa": "walaqad raʔaːhu bilʔufuqi lmubiːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24064774.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.48,
+  "trail_s": 0.49,
+  "tail_rel_db": -27.078,
+  "ipa": "waqad qaːla baʕdˤu lbulaʁaːʔ"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24071917.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 7.9,
+  "trail_s": 0.43,
+  "tail_rel_db": -22.684,
+  "ipa": "wabadaː lahum sajːiʔaːtu maː ʕamiluː waħaːqa bihim maː kaːnuː bihi jastahziʔuːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24073837.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.2,
+  "trail_s": 0.568,
+  "tail_rel_db": -31.459,
+  "ipa": "θumːa ʔawlaː laka faʔawlaː"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24077263.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.58,
+  "trail_s": 0.41,
+  "tail_rel_db": -28.814,
+  "ipa": "falamːaː ħadˤarathu lwafaːtu ʔanʃada jaquːl"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24078241.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.76,
+  "trail_s": 0.69,
+  "tail_rel_db": -32.612,
+  "ipa": "wasːamaːʔa rafaʕahaː wawadˤaʕa lmiːzaːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24081748.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.7,
+  "trail_s": 0.35,
+  "tail_rel_db": -34.031,
+  "ipa": "jaː ʔajːuhaː lːaðiːna ʔaːmanuː lima taquːluːna maː laː tafʕaluːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24082769.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 6.54,
+  "trail_s": 0.35,
+  "tail_rel_db": -39.811,
+  "ipa": "faχarad͡ʒa minhaː χaːʔifan jataraqːabu qaːla rabːi nad͡ʒːiniː mina lqawmi ðˤːaːlimiːn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24082982.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.78,
+  "trail_s": 0.41,
+  "tail_rel_db": -34.103,
+  "ipa": "wajawma junaːdiːhim fajaquːlu ʔajna ʃurakaːʔija lːaðiːna kuntum tazʕumuːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24083812.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 8.56,
+  "trail_s": 0.428,
+  "tail_rel_db": -20.995,
+  "ipa": "juχrid͡ʒu lħajːa mina lmajːiti wajuχrid͡ʒu lmajːita mina lħajːi wajuħjiː lʔardˤa baʕda mawtihaː wakaðalika tuχrad͡ʒuːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24086456.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.1,
+  "trail_s": 0.38,
+  "tail_rel_db": -37.687,
+  "ipa": "laː jasmaʕuːna fiːhaː laʁwa walaː taʔθiːma"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24088005.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.48,
+  "trail_s": 0.39,
+  "tail_rel_db": -28.733,
+  "ipa": "lijaʔkuluː min θamarihi wamaː ʕamilathu ʔajdiːhim ʔafalaː jaʃkuruːn"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24090863.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 7.64,
+  "trail_s": 0.808,
+  "tail_rel_db": -29.277,
+  "ipa": "ʔinːa rabːaka jabsutˤu rːizqa liman jaʃaːʔu wajaqdiru ʔinːahu kaːna biʕibaːdihi χabiːran basˤiːra"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24092464.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.72,
+  "trail_s": 0.688,
+  "tail_rel_db": -26.641,
+  "ipa": "waðˤaːhira ʁadrihim wafaːʔ"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24093998.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.96,
+  "trail_s": 0.39,
+  "tail_rel_db": -33.021,
+  "ipa": "ʔanhaːkum ʕan qiːla waqaːla wakaθrati sːuʔaːli waʔidˤaːʕati lmaːl"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24096454.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.3,
+  "trail_s": 0.676,
+  "tail_rel_db": -31.859,
+  "ipa": "sahlun ʕalaː man ʕalimah"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24099116.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.96,
+  "trail_s": 0.356,
+  "tail_rel_db": -31.491,
+  "ipa": "faʔaχaðnaːhu wad͡ʒunuːdahu fanabaðnaːhum fiː ljamːi wahuwa muliːm"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24144804.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.08,
+  "trail_s": 0.716,
+  "tail_rel_db": -23.984,
+  "ipa": "walqismu θːaːliθ"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24145191.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.76,
+  "trail_s": 0.764,
+  "tail_rel_db": -25.728,
+  "ipa": "ʔin taqrab mina nːaːri taʃʕur biħaraːratihaː"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24145729.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.52,
+  "trail_s": 0.644,
+  "tail_rel_db": -33.649,
+  "ipa": "wataːbaʕahaː ʕalaː haðihi ʃːahwa"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24150523.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.48,
+  "trail_s": 0.47,
+  "tail_rel_db": -30.285,
+  "ipa": "walħirsˤu waʃːuħːu ʔasˤlun likulːi ðamː"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24151888.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 5.08,
+  "trail_s": 0.37,
+  "tail_rel_db": -56.83,
+  "ipa": "faʔamːaː lʕuquːdu fahuwa ʔan jakuːna fiːhaː sahla lmunaːd͡ʒaza"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24152126.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.2,
+  "trail_s": 0.81,
+  "tail_rel_db": -39.115,
+  "ipa": "waħulmu nːijaːm"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24152517.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.1,
+  "trail_s": 0.65,
+  "tail_rel_db": -40.953,
+  "ipa": "man ʔaraːd"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24153713.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 9.14,
+  "trail_s": 0.82,
+  "tail_rel_db": -30.707,
+  "ipa": "faʔamːaː man munija biʕuluwːi lhimːati wasuliba ʃarafu nːafsi faqad sˤaːra ʕurdˤatan liʔamrin ʔaʕwazathu ʔaːlatuh"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24157894.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.98,
+  "trail_s": 0.87,
+  "tail_rel_db": -32.902,
+  "ipa": "waħaːd͡ʒizan ʕan muχaːlafatih"
+ },
+ "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24158267.wav": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.48,
+  "trail_s": 0.656,
+  "tail_rel_db": -34.055,
+  "ipa": "ʔafatasmaʕuːna sˤawaːban ʔaw χatˤaʔan qaːluː"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24158991.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.58,
+  "trail_s": 0.39,
+  "tail_rel_db": -29.506,
+  "ipa": "man ʔaʕtˤaː fadˤla maːlihi fahuwa χajrun lah"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24160400.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 3.94,
+  "trail_s": 0.39,
+  "tail_rel_db": -31.205,
+  "ipa": "waqiːla liħamːaːdin rːaːwija"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24162387.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.58,
+  "trail_s": 0.63,
+  "tail_rel_db": -34.432,
+  "ipa": "waʕinda taqaːbulihimaː jakuːnu sˤːidqu ʔalzama lʔamrajn"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24166167.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 4.4,
+  "trail_s": 0.45,
+  "tail_rel_db": -31.676,
+  "ipa": "waːʕlam ʔanːa kulːa lʕuluːmi ʃariːfa"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24170651.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 8.72,
+  "trail_s": 0.37,
+  "tail_rel_db": -67.682,
+  "ipa": "ʔan juraːʕija maχaːrid͡ʒa kalaːmihi biħasabi maqaːsˤidihi waʔaʁraːdˤihi faʔin kaːna tarʁiːban qaranahu bilːiːni walːutˤf"
+ },
+ "/home/gabriele/upb-runtime/staging-step4/ar_donor/audio/ar__common_voice_ar_24279991.flac": {
+  "pool": "ar",
+  "language": "ar",
+  "cut_s": 2.14,
+  "trail_s": 0.39,
+  "tail_rel_db": -36.389,
+  "ipa": "wabulija bihi min mihna"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__common_voice_cs_25946904.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 3.12,
+  "trail_s": 0.49,
+  "tail_rel_db": -34.192,
+  "ipa": "nˌebo zɟˈiːleɲiː ˈinformˌat͡siː o prˈoduktu t͡ʃˈi slˈuʒbje"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__1380875787489431529.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 11.3,
+  "trail_s": 1.05,
+  "tail_rel_db": -33.125,
+  "ipa": "se ktˈeriːmi lˈeːtaːte nˈeɪt͡ʃascˌeji mɲˈeli bˌiste vzˈiːt v ˈuːvahu ʒe nˈabiːzˌeneː vˈiːhodi jsoʊ t͡ʃˈasto ˈodliʃneː a vjˈernostɲiː bˈodi mˈohoʊ biːt v pr̝̊ˈiːpaɟe jˈiniːx ˈaerˌolinek pˈatr̝̊iːt͡siːx do stˈeɪneː ˈaliˌant͡se vˈiːhodɲˌejʃiː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/cs__r9__15718729096457744055.wav": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 6.26,
+  "trail_s": 0.49,
+  "tail_rel_db": -29.987,
+  "ipa": "skˈutet͡ʃnost ʒe nˈabiːziː vˈelmi pˈestreː a kvˈalitɲiː mˈoʒnosci zˈaːbavi pro t͡sˈeloʊ rˈoɟinu"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/cs__r9__common_voice_cs_22443089.wav": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 3.78,
+  "trail_s": 0.396,
+  "tail_rel_db": -35.924,
+  "ipa": "plˈodu se v dˈalʃiːm vˈiːvoji lˈiʃiː ot tˈaksonu"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__common_voice_cs_20480145.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 2.08,
+  "trail_s": 0.53,
+  "tail_rel_db": -31.698,
+  "ipa": "a vˈesmɲes tˈeplota cˈesɲe kˈolem nˈuli"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__13977070020186659910.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 5.78,
+  "trail_s": 0.41,
+  "tail_rel_db": -30.298,
+  "ipa": "ˈobavu ʒe ɲˈekolik zˈaːsahuː na nˈeɪviʃʃiː ˈuːrovɲi bi mˈohlo zˈapr̝̊iːt͡ʃˌiɲit ˈotevr̝ˌenoʊ vˈaːlku o nˈaːsledɲˌit͡stviː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/cs__r9__common_voice_cs_23613586.wav": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 1.74,
+  "trail_s": 1.265736961,
+  "tail_rel_db": -23.313,
+  "ipa": "kˈe svˈeːmu plˈuku do pˈolska"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__8546350885140260778.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 3.78,
+  "trail_s": 0.73,
+  "tail_rel_db": -31.576,
+  "ipa": "spˈolet͡ʃnost frˈekvent flˈier ktˈeraː je sˈoʊt͡ʃaːsciː ˈaliˌant͡se"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__common_voice_cs_20497719.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 3.28,
+  "trail_s": 0.39,
+  "tail_rel_db": -45.281,
+  "ipa": "ˈabi na mˈiːstex nˈeopsˌahujˌiːt͡siːx ˈoblit͡ʃeɪ skˈont͡ʃil t͡sˈo nˈeɪdr̝iːve"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__common_voice_cs_22473619.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 2.42,
+  "trail_s": 0.39,
+  "tail_rel_db": -36.349,
+  "ipa": "str̝̊ˈedɲiːx ʃkˈol v sˈeverɲiːm rˈeɡiˌonu"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__12120316899520826152.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 2.02,
+  "trail_s": 0.63,
+  "tail_rel_db": -33.578,
+  "ipa": "maː vˈiːt͡se stˈilu nˈeʃ pˈot͡stati"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/cs__cs__r9__5492160075433676370.flac": {
+  "pool": "replay",
+  "language": "cs",
+  "cut_s": 1.66,
+  "trail_s": 0.41,
+  "tail_rel_db": -30.795,
+  "ipa": "nˌebo v zˈaːjmu jˈejix ɟˈiːcete"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/2840_2130_000020.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 10.6,
+  "trail_s": 0.36,
+  "tail_rel_db": -23.368,
+  "ipa": "ɡˈuːt ɡəhˈyːtət ˈaltɜ dɾˈaxə hˈɑːpt iːɾ deːn ʃˈat͡s das lˈoːp ɪç miːɾ lˈaxt ˈɛtt͡saɾt als ɛɾ viːdɜkˈeːɾtə jˌɛt͡st kˈɔmt iːɾ mɪt aʊf mˌaɪnə bˈaɾk"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/2840_2130_000022.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 17.3,
+  "trail_s": 0.68,
+  "tail_rel_db": -23.049,
+  "ipa": "dɑːmˈɪt hat ziː zɪç iːm ɛntvˈʊndən ʊnt dɾˈɛŋt iːn ʃnˈɛl t͡suːɾ tˈyːɾ hɪnˈaʊs dan bɾˈax als ziː alˈaɪn ɪm t͡sˈɪmɜ ɛs jˈuːbəlnt ˌaʊs dɛɾ zˈeːlə ɡɾˈʊnt baɪ fˈɔøçtɜ ˈaʊɡən ɡlˈant͡s ʊnt ʃˈɪmɜ zˈaŋ ziː mɪt lˈiːdɜfrˌoːəm mˈʊnt"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/de__252_1552_000112.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 14.64,
+  "trail_s": 0.37,
+  "tail_rel_db": -25.507,
+  "ipa": "vˈɛk vˈɛk fɔm ɪç tˈant͡st nˈuːɾ vˈiːdɜ fˈɔɾt iːɾ lˈaɾvən jˈɛt͡st ʃtˈaɪkt diː nˈɔnə ɪn diː ɡɾˈʊft hɪnˈap ˈoː ˈɛndət dɔx das ʃpˈiːl das ˈɪçs ɛɾfˈɑːrə ˈoːps ˈaɪɡəntlɪç aʊf ʃˈɛɾt͡s ˌoːdɜ aʊf ˈɛɾnst hɪnˈaʊslˌɔøft"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3631_1614_000039.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 14.96,
+  "trail_s": 0.37,
+  "tail_rel_db": -25.097,
+  "ipa": "jˈɑː ɡəvˈiːs ɛɾvˈiːdɜtə ɪç ˈaʊsvˌaɪçənt ˌɑːbɜ aʊf ˌaɪnəm ˈʊmvˌɛk viː ɛs mˈaɪnəm hˈɛɾn bəlˈiːpt ˈoː ɛs mˈaxt vˈeːnɪç ˌaʊs aɪn nˈɪçt ɡˌant͡s dˈiːrɛktɜ vˈɛk das ɪst ˈaləs viːɾ fˈɑːrən mɪt aʊf deːm"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3631_1614_000024.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 11.6,
+  "trail_s": 0.57,
+  "tail_rel_db": -23.189,
+  "ipa": "ˌɑːbɜ nˈɪçt͡s kˈɔntə mɪç t͡suːrˈykhˌaltən ɪç fɛɾɡˈɑːs ˈaləs ɛɾmˈyːdʊŋ frˈɔøndə zˈamlʊŋən ʊnt nˈɑːm ˈoːnə vˈaɪtərəs bədˈɛŋkən diː ˈanɛɾbˌiːtʊŋ dɛɾ ˌɑmeːriːkˈɑnɪʃən reːɡˈiːrʊŋ an"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/12776_13109_000018.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 13.42,
+  "trail_s": 0.43,
+  "tail_rel_db": -23.675,
+  "ipa": "zoː fˈiːl ɛɾrˈaɪçtən viː ˌʊnzrə moːdˈɛɾnstən vˈɪsənʃˌaftlɪçən ɡɾˈøːsən mɪt ˈal deːn fˈoːɾtˌaɪlən dɛɾ rˈiːzənˌaɾbaɪt ˌiːrɜ fˈoːɾɡˌɛŋɜ ʊnt dɛɾ fɔlkˈɔmənstən ˌɪnstɾuːmˈɛntə"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/12776_13109_000050.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 14.66,
+  "trail_s": 0.43,
+  "tail_rel_db": -21.009,
+  "ipa": "zˈɔndɜn das ziː ˌaʊx ɪn ˌaɪnəm jˈɑːrə zɪç ʊm diː zˈɔnə bəvˈeːkt diː deːn ʃtˈɪlʃteːəndən mˈɪtəlpˌʊŋkt ˌʊnzərəs zˈɔnənzystˌeːms bˈɪldə ʊm deːn zɪç ˌaʊx diː ˈandɜn planˈeːtən ˌoːdɜ vˈandəlstɜnə dɾˈeːən"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/252_1552_000378.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 19.4,
+  "trail_s": 0.74,
+  "tail_rel_db": -24.155,
+  "ipa": "ɪn deːn tɾˈaʊbən bɾˈɛnəndə dˌiːamˈantən diː ʃmˈɛtɜlˌɪŋə als flˈiːɡəndə ɡˈaʊkəlndə blˈʊmən ɪn deːn lˈyftən ɡəzˈaŋ ˌaʊs tˈaʊzənt kˈeːlən ʃmˈɛtɛɾnt jˈuːbəlnt lˈɔppɾaɪzənt ʊnt das ˈaʊɡə ɡˈɔtəs ˌaʊs deːm ˈʊnˌɛntlɪçən vˈɛltmeːrə t͡suːrˈykʃaʊənt ʊnt ˌaʊs dɛɾ pˈɛɾlə ɪm"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/252_1552_000081.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 14.06,
+  "trail_s": 0.74,
+  "tail_rel_db": -25.806,
+  "ipa": "ɪn dɛɾ ˌyːbɜ diː ɡɾˈʊft ɡəbˈaʊətən kˈɪɾçə hˈɛɾʃtə tˈiːfə ʃtˈɪlə ˌʊntɜ deːn hˈaɪlɪɡən diː fɔn deːn vˈɛndən hɛrˈabʃˌaʊətən nˈuːɾ vˌɛn dan ʊnt vˈan aɪn vˈɪnt͡stoːs dʊɾç das ˈɔɾɡəlvˌɛɾk fˈuːɾ hˈɔøltə ˌaɪnə pfˈaɪfə ˈʊnanɡənˌeːm"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3631_1614_000008.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 11.6,
+  "trail_s": 0.45,
+  "tail_rel_db": -20.475,
+  "ipa": "dɑːrˈaʊf fˈuːɾ diː frˈeːɡatə ɪn dɛɾ rˈɪçtʊŋ fɔn njˈuː jˈɛɾzaɪ an deːm vˈʊndɜʃˌøːnən rˈɛçtən ɡˌant͡s mɪt lˈanthˌɔøzɜn bədˈɛktən ˈuːfɜ dɛs flˈʊsəs t͡svˈɪʃən deːn fˈɔɾt͡s dʊɾç vˈɛlçə ziː mɪt ˌiːrən ɡɾˈœstən kanˈoːnən bəɡɾˈystən"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/2497_1614_000133.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 10.68,
+  "trail_s": 0.75,
+  "tail_rel_db": -27.883,
+  "ipa": "aʊf zˌaɪnən bəfˈeːl vˌʊɾdə das fˈɑːɾt͡sɔøk lˈaɪçtɜ ɡəmˈaxt dˈeː hˈɑː dʊɾç mˈɪndərˌʊŋ zˌaɪnəs ʃpeːkˈiːfɪʃən ɡəvˈɪçt͡s fɔn zˌaɪnəm ˈaɪsboːdən"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3759_1614_000627.flac": {
+  "pool": "replay",
+  "language": "de",
+  "cut_s": 13.28,
+  "trail_s": 0.37,
+  "tail_rel_db": -30.869,
+  "ipa": "viːɾ zɪnt nɔx nˈɪçt fˈɛɾtɪç hˈɛɾ ˈaroːnˌɑːks zˈɑːɡtə dɛɾ kˈɑpiːtˌɛːn nˈeːmoː ɪndˈeːm ɛɾ ˈaʊfʃtˌant ʊnt vˈɛns ˌiːnən bəlˈiːpt mɪç t͡suː bəɡlˈaɪtən vɔlən viːɾ deːn hˈɪntɜn tˈaɪl dɛs nˈaʊtiːlˌʊs ˌaʊx bəzˈɪçtɪɡən"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/en__en__r9__4035495187673933548.flac": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 5.36,
+  "trail_s": 2.05,
+  "tail_rel_db": -25.859,
+  "ipa": "fˌɪləsˈɑːfɪkəl ænd saɪəntˈɪfɪk skˈɑːlɚz fɔːɹ θˈaʊzənd͡z ʌv jˈɪɹz"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/en__en__r9__17333200737226560528.flac": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 13.78,
+  "trail_s": 0.85,
+  "tail_rel_db": -25.098,
+  "ipa": "sˈɛnt ɪn tˈæŋks tə ɹᵻstˈoːɹ ˈɔːɹdɚ hiː dˈɪd ɡˈɪv wˈeɪ tə sˌʌm ˌiːkənˈɑːmɪk dᵻmˈænd͡z ænd ɐɡɹˈiːd tə ɐpˈɔɪnt ðə pˈɑːpjʊlɚ dˈʌbəljˌuːlˈeɪdɪslˌɔː ɡˈɑːmʌlkə æz ðə nˈuː pɹˈaɪm mˈɪnɪstɚ"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/en__4362894153497708467.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 3.68,
+  "trail_s": 1.0025,
+  "tail_rel_db": -33.4,
+  "ipa": "ʌv ᵻvˈɛnt͡s pˈæsɪŋ fɹʌm ðə fjˈuːt͡ʃɚ θɹuː ðə pɹˈɛzənt tə ðə pˈæst"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/en__7085738058679183015.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 2.52,
+  "trail_s": 0.751,
+  "tail_rel_db": -24.628,
+  "ipa": "ænd jʊɹ ɪnʃˈʊɹɹɚz kˈɑːntækt diːtˈeɪlz wɪð juː"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/en__en__r9__16271617634604516079.flac": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 6.76,
+  "trail_s": 0.43,
+  "tail_rel_db": -26.837,
+  "ipa": "ɐkˌɑːmədˈeɪʃənz nˈiːd tə ɹˈɛd͡ʒɪstɚ haʊˈɛvɚ ðɪs mˈeɪks ðə lˈɔː mˈʌt͡ʃ mˈoːɹ əbskjˈʊɹ sˌoʊ fˈaɪnd ˈaʊt bᵻfˈoːɹhænd"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/en__12016693100057522153.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 3.26,
+  "trail_s": 1.112,
+  "tail_rel_db": -22.608,
+  "ipa": "ˈeɪd͡ʒənt ɪz pɹəmˈoʊɾɪŋ wˈɛðɚ ˌɔn ɐ wˈɛbsaɪt ɔːɹ ɪn ɐ ʃˈɑːp wˈɪndoʊ"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/en__r9__9377665802810433699.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 6.78,
+  "trail_s": 0.975,
+  "tail_rel_db": -33.94,
+  "ipa": "fˈɜːst ɔːɹ bˈɪznəs klˈæs ɪz tə fˈɔːɹk ˈaʊt ɐ θˈɪk wˈɑːd ʌv mˈʌni fɔːɹ ðə pɹˈɪvᵻlɪd͡ʒ ɔːɹ bˈɛɾɚ jˈɛt ɡɛt jʊɹ kˈʌmpəni tə dˈuː ɪt fɔːɹ juː"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/en__en__r9__8754139285286431784.flac": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 6.72,
+  "trail_s": 0.81,
+  "tail_rel_db": -25.043,
+  "ipa": "bˌʌt flˈoʊ dˈaʊn ðə mˈaʊntɪn ðɪs wɪl kˈɔːz kɹˈæks kɹˈɛvəsᵻz wˌɪt͡ʃ mˈeɪ biː əbskjˈʊɹd baɪ snˈoʊ bɹˈɪd͡ʒᵻz"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/en__r9__14797790232506097459.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 5.32,
+  "trail_s": 0.4205,
+  "tail_rel_db": -20.08,
+  "ipa": "tə ɐtˈɛnd tə ðə nˈiːd͡z ʌv ðə ɡˈɑːd͡z θɹuː sˈɛɹᵻməniz ænd fˈɛstɪvəlz"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/en__en__r9__8687473166357350415.flac": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 9.26,
+  "trail_s": 1.39,
+  "tail_rel_db": -20.415,
+  "ipa": "t͡ʃˈiːf ɪnspˈɛktɚ dˈeɪvɪd oʊʃˈænnəsi tˈoʊld ðə ˌeɪbˌiːsˈiː ðæt sɚvˈeɪləns ænd ɪnspˈɛkʃənz ʌv ˈæbɐtwˌɑːɹz ʃˌʊd biː kˈɑːmənplˌeɪs ɪn ɔːstɹˈeɪliə"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/en__r9__18099153413729214252.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 4.54,
+  "trail_s": 0.543,
+  "tail_rel_db": -27.704,
+  "ipa": "ðə mˈoʊst tˈæləntᵻd spˈiːsiːz ɪn ɹˈiːdɪŋ ðə mˈaɪnd͡z ʌv ˈʌðɚz"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/en__r9__1585510877596472309.wav": {
+  "pool": "replay",
+  "language": "en",
+  "cut_s": 7.96,
+  "trail_s": 1.435,
+  "tail_rel_db": -24.479,
+  "ipa": "ðə wˈɜːd sˈɛl kˈʌmz fɹʌm ðə lˈætɪn wˈɜːd t͡ʃˈɛlə mˈiːnɪŋ smˈɔːl ɹˈuːm ænd ɪt wʌz fˈɜːst kˈɔɪnd baɪ ɐ mˈaɪkɹəskˌɑːpɪst əbzˈɜːvɪŋ ðə stɹˈʌkt͡ʃɚ ʌv kˈɔːɹk"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/5051_4006_000100.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 14.84,
+  "trail_s": 0.39,
+  "tail_rel_db": -23.918,
+  "ipa": "i ˌaroxˈo la ɡˈora lˌamentˈando nˈo poðˈeɾ aθˈeɾ lo mˈismo kon los θapˈatos tenˈia komfjˈanθa ˈel naðˈaβa mˈut͡ʃo se sentˈia kon aɣwˈante pˌaɾa ðˈos ˈoɾas los ðe la bˈaɾka bˌiɾaɾˈian pˌaɾa peskˈaɾle ˈun rˌemoxˈon i nˈaða mˈas"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/8060_7405_000051.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 15.84,
+  "trail_s": 1.02,
+  "tail_rel_db": -20.716,
+  "ipa": "tˈoðos ˌoβeðeθjˈeɾon mˈuðos i sombɾˈios ˌatɾaβesˈaɾon kˌoreðˈoɾes baxˈaɾon estɾˈet͡ʃas ˌeskalˈeɾas saljˈeɾon ðe la pɾisjˈon i se dˌiɾixjˈeɾon a la ˌeksplanˈaða en la ke ˌaɣwaɾðˈaβan mˈas solðˈaðos i ˌofiθjˈales reβˈelðes"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/12367_10604_000010.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 10.38,
+  "trail_s": 0.8,
+  "tail_rel_db": -26.397,
+  "ipa": "ˌintaŋxˈiβle el peɾfˈume se derˈama i el ˈaɪɾe tˈoðo kon su et͡ʃˈiθo ʎˈena en tˈanto ke la kˈaɾne ðe la fɾˈuta en tˈomo i bˈulto al ɡˈusto se kondˈɛnsa"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/12692_11991_000007.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 16.58,
+  "trail_s": 0.56,
+  "tail_rel_db": -27.892,
+  "ipa": "waltˈeɾ nˈo kɾeʝˈo nˌeθesˈaɾjo ˌoponˈeɾ la ˌoβxeθjˈon mˈas nˈimja ˈe ˌisaβˈel lˌimitˈose a miɾˈaɾ el asˈunto kon ˌindifeɾˈɛnθja i fɾialðˈad el kˌapitˈan wentwˈoɾt dwˈeɲo ðe bˌeɪntiθˈinko mˈil lˈiβɾas i ˌokupˈando en su pɾˌofesjˈon la kˌateɣoɾˈia a ke le aθˈian ˌakɾeeðˈoɾ su lˌaβoɾjˌosiðˈad i su mˈeɾito nˈo ˈeɾa ʝˈa ˈun nˈaðje"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/8060_7405_000156.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 13.46,
+  "trail_s": 0.76,
+  "tail_rel_db": -22.399,
+  "ipa": "ðˈos dˈias aθˈia ke aβˈia ʎeɣˈaðo kwˌando le ʎamˈaɾon pˌaɾa ˈuna bˈoða las ˌamonˌestaθjˈones aβˈian korˈiðo en bˈiða ðel ˈotɾo kˈuɾa i nˈo keɾˈia el nˈoβjo ˌaplaθˈaɾ el kˌasamjˈɛnto poɾ el kˈambjo ðe sˌaθeɾðˈote"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/5051_4006_000009.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 10.34,
+  "trail_s": 0.63,
+  "tail_rel_db": -25.971,
+  "ipa": "ˌasomˈaɾon ˈunas mˈanos kɾispˈaðas i bolβjˈo a salˈiɾ los bɾˈaθos se doɾmˈian la kaβˈeθa se ˌinklinˈaβa sˌoβɾe el pˈet͡ʃo kˌomo benθˈiða poɾ el swˈeɲo"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/12692_11991_000029.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 18.76,
+  "trail_s": 0.37,
+  "tail_rel_db": -28.466,
+  "ipa": "tenjˈɛndo bwˈen kwiðˈaðo ðe ke el kˌapitˈan wentwˈoɾt nˈo se bjˈeɾa fˌaβoɾeθˈiðo kon el tˈitulo ðe bˌaɾonˈet la sˌitwaθjˈon sˈuʝa respˈekto ðe ˈana nˈo ˌekspeɾˌimentˈaβa bˌaɾjaθjˈon alɣˈuna mˈuj ðe dˌeseˈaɾ uβjˈeɾa sˈiðo ke la eɾmˈana maʝˈoɾ la pɾˌimoxˈenita uβjˈeɾa bˈisto kon aɣɾˈaðo el nwˈeβo estˈaðo ðe kˈosas pˌoɾke nˈo ˈeɾa lˈoxiko pɾeβˈeɾ niŋɡˈun kˈambjo futˈuɾo"
+ },
+ "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/12692_11991_000021.flac": {
+  "pool": "replay",
+  "language": "es",
+  "cut_s": 14.84,
+  "trail_s": 0.42,
+  "tail_rel_db": -29.69,
+  "ipa": "θjˈeɾto ke ˈaʊn les keðˈaβan sus pɾˈimas kˌomo supɾˈemo rekˈuɾso ðe konswˈelo pˌeɾo nˈo tˌaɾðaɾˈian en ˌaðβeɾtˈiɾ ke biβˈiɾ peɾpˈetwamˈente lˌisoŋxeˈando a ˈotɾos i siɾβjˈendoles ðe koɾtˈexo sin rˌeθiβˈiɾ ðe nˈaðje pˌaɾeθˈiðo ˌomenˈaxe kˌonstitwˈia ˈun plaθˈeɾ mˈuj rˌelatˈiβo"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/hi__r9__3188315097128540023.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 2.56,
+  "trail_s": 0.57,
+  "tail_rel_db": -24.097,
+  "ipa": "ˈaːtaː hɛː ɟˈɪskˌaː ˈʌɾtʰ hɛː cʰˈoːʈaː kˈʌmɾˌaː"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/hi__572940754948889578.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 6.78,
+  "trail_s": 0.65,
+  "tail_rel_db": -23.384,
+  "ipa": "ˈeːk ɡˈuːɡəl tɹanslˈeɪt hɛː ɟˈoː mˌəncˈaːhi bʰˈaːʂaː ɖˈeːʈaː ɖˌaːʊnlˈoːɖ kˈʌɾnˌeː keː bˈaːd ˌɔflˈaːɪn ˌʌnʊʋˈaːd kˈʌɾnˌeː dˈeːtaː hɛː"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__r9__8221103416172038088.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 15.52,
+  "trail_s": 0.49,
+  "tail_rel_db": -23.887,
+  "ipa": "ɾˈuːrhɪʋˌaːdi sˌəɾkˈaːɾ nˈeː kːjˈoːʈoː ki pˈʊʂʈɪ kˈʌɾnˌeː seː mˈʌnaː kˈʌɾtˌeː hˈʊeː kˈʌhaː kˈɪ ɟˈʌbkˌɪ bʰˈaːɾət ɔːɾ cˈiːn ɟˈɛːseː dˈeːʃ ʊt͡sˈʌɾɟən lˈʌkʃjə seː nˈʌhĩ bˈʌndʰeː hɛ̃ ˈɪssˌeː kˈoːjlˌeː keː nɪrjˈaːt pˈʌɾ bʰˈaːɾi nˈɪɾbʰəɾtaː keː sˈaːtʰ ˌʌɾtʰəʋjəʋˈʌstʰaː koː nˌʊksˈaːn hˈoːɡaː"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__15056334328370562721.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 6.7,
+  "trail_s": 0.59,
+  "tail_rel_db": -25.277,
+  "ipa": "ʋeː ɟˈoː cˈiːzẽː kʰˈaːteː hɛ̃ ɔːɾ ˈʊnhẽː ˈʌndəɾ hˈi pəcˈaːteː hɛ̃ ˈʌdʰɪkˌətəɾ ɟˈaːnəʋˌəɾ cˈʌl sˈʌktˌeː hɛ̃"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__r9__12561167804932150570.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 8.02,
+  "trail_s": 0.43,
+  "tail_rel_db": -29.921,
+  "ipa": "ɾˈuːp seː ˈɪtnˌeː cʰˈoːʈeː hɛ̃ kˈɪ ʋeː kʰˈʌɾbˌõ ki sˈʌŋkʰjaː mẽː ʋˈaːkːjə keː ˈʌnt mẽː lˈʌɡnˌeː ʋˈaːleː bˈĩdʊ mẽː pʰˈɪʈ hoː sˈʌktˌeː hɛ̃"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__413049112401356768.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 5.32,
+  "trail_s": 0.53,
+  "tail_rel_db": -26.659,
+  "ipa": "nˈoːʈs mẽː ɖeːʈˈĩɡ kˈɔːʃəl sɪkʰˈaːtaː tʰaː ɔːɾ cʰˈaːtɾõ keː dˈoːst ki tˈʌɾəh tʰaː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/hi__r9__249861311615420133.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 1.58,
+  "trail_s": 0.46,
+  "tail_rel_db": -22.151,
+  "ipa": "ˌʊskˌi mɾˈɪtːjʊ hoː ɡˈʌi"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__r9__15100652753640934428.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 3.18,
+  "trail_s": 0.55,
+  "tail_rel_db": -22.24,
+  "ipa": "ˌoːʋəɾskˈɛːn sˈʌbsˌeː ˈaːm sˌəmsjˈaːw mẽː seː ˈeːk hɛː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/hi__r9__747353226372789048.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 5.12,
+  "trail_s": 0.59,
+  "tail_rel_db": -22.705,
+  "ipa": "hˈʌmlˌaː kˈɪjaː neːpˈaːl mẽː ʃˈaːdi seː bʰˈaːɡ nˈɪklˌaː ɔːɾ bʰˈaːɾət mẽː ɡˌɪɾpʰtˈaːɾ kˈʌɾ lˈɪjaː ɡˈʌjaː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/hi__r9__1056376648544381597.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 13.02,
+  "trail_s": 1.08,
+  "tail_rel_db": -20.688,
+  "ipa": "ˈʊdjəmˌi ʋjˌəʋhˈaːɾ keː pˈɪcʰlˌeː ʊdˈaːhəɾˌəɳ ki jˈaːdõ ɔːɾ sˌəfəltˈaːw nˈeː stʰaːnˈiːj cˈʌɾc koː nˈʌeː bˌədlˈaːʋõ ɔːɾ nɪɾdˈeːʃõ keː sˈaːtʰ kʰˈoːlnˌeː mẽː lˈoːɡõ ki mˈʌdəd ki"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/hi__hi__r9__15912249963240002618.flac": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 9.54,
+  "trail_s": 0.35,
+  "tail_rel_db": -32.22,
+  "ipa": "sˈaːmjˌɪk səŋkˈeːtõ ki pɾˌətɪkɾɪjˈaːj nˈʌhĩ hɛ̃ koː bˈɛːkʈiɾˌɪjaː kˈʌʋək pˈɔːdʰõ ɔːɾ ɟˈaːnəʋɾõ sˈʌhɪt zjaːdˈaːtəɾ ɟˈiːʋɪt pɾˈaːɳɪjˌõ keː lˈɪeː dˈʌɾɟ kˈɪjaː ɡˈʌjaː hɛː"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/hi__r9__16452386778981021879.wav": {
+  "pool": "replay",
+  "language": "hi",
+  "cut_s": 6.64,
+  "trail_s": 0.9,
+  "tail_rel_db": -25.118,
+  "ipa": "pˈuːɾi dˈʊnɪjˌaː mẽː isˈaːi dʰˈʌrm seː ˈʌləɡ dˈuːsɾˌeː dʰˈʌrmõ keː lˈoːɡõ nˈeː ˈʌpnˌaː lˈi hɛ̃"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__1989_1590_000006.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 9.3,
+  "trail_s": 0.406,
+  "tail_rel_db": -23.679,
+  "ipa": "e tʊtːˈora d͡ʒemˈɛa lassjˈɔlo ke d͡ʒˈa spint͡ʃonˈava il friŋɡwˈɛllo tra i pinˈastrɪ ˌɛra lˈalba ke i rˈivɪ mirˈava diʃˈɛndere d͡ʒˈu"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__1901831223764904370.flac": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 8.28,
+  "trail_s": 1.73,
+  "tail_rel_db": -26.051,
+  "ipa": "tristemˈente nˈɔto kwˈando sˌono venˈutɪ ˌalla lˈut͡ʃe ʎɪ abˈuzɪ kommˈessɪ sˈui detenˈutɪ dˈopo lokːʊpat͡siˈone da pˈarte dˌelle fˈɔrt͡se statʊnitˈɛnsɪ"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__541088808648590872.flac": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 2.1,
+  "trail_s": 0.41,
+  "tail_rel_db": -28.902,
+  "ipa": "ke ezˈɛrt͡ʃita ʊnat͡siˈone kontˈinʊa sʊllʊnivˈɛrso"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__18043738775209395503.flac": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 14.82,
+  "trail_s": 2.15,
+  "tail_rel_db": -24.879,
+  "ipa": "la d͡ʒeoɡrafˈia a kondit͡sjonˈato ʎɪ indivˈidʊi e nel kˈorso del tˈɛmpo sˌono sˈɔrtɪ ˈuzɪ kostˈumɪ e kʊltˈura leɡˈatɪ a tˈale d͡ʒeoɡrafˈia ke essˈɛndo in armonˈia kon il kontˈɛsto dˌella sot͡ʃetˈa sˌono rizʊltˈatɪ pjʊ effikˈat͡ʃɪ dˌelle lˈed͡ʒːˌɪ impˈɔste in mˈɔdo arbitrˈario"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__16881686749342186199.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 2.4,
+  "trail_s": 2.17,
+  "tail_rel_db": -23.672,
+  "ipa": "dˌella sitʊat͡siˈone polˈitika dɪ un paˈeze"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__8913302702545816123.flac": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 8.24,
+  "trail_s": 0.93,
+  "tail_rel_db": -32.673,
+  "ipa": "e komprˈɛndere i vˈarɪ aspˈɛtːɪ dˌelle prˈatike dɪ inteɡrat͡siˈone pʊˈɔ ajʊtˈare ʎɪ atlˈɛtɪ a miʎorˈare le lˌɔro prestat͡siˈonɪ ˈoltre ad aʊmentˈare il pjat͡ʃˈere dɪ pratikˈare spˈɔrt"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__13024502126988349800.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 9.86,
+  "trail_s": 0.5640625,
+  "tail_rel_db": -23.835,
+  "ipa": "skrˈitːo in sˈanskrito dˈopo la kompozit͡siˈone dˌelle ʊpanˈiʃad il sˈanskrito perdˈetːe dɪ importˈant͡sa"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__115873087436923105.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 3.96,
+  "trail_s": 0.7030625,
+  "tail_rel_db": -30.506,
+  "ipa": "ˌanno spˈesso la fʊnt͡siˈone dɪ pˈunto dɪ kontˈatːo per il lˌɔro prˈɔssimo ɡrˈupːo fˈiziko"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/it__it__r9__14360632617513818593.flac": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 2.28,
+  "trail_s": 0.37,
+  "tail_rel_db": -43.008,
+  "ipa": "la bˈuka kjamˈata ɡrˈiːn vjˈɛne taʎˈata pjʊ kˈorta"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__17740108521882844030.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 13.56,
+  "trail_s": 1.237,
+  "tail_rel_db": -24.875,
+  "ipa": "disponˈibilɪ in kwˌeste ˈaːree pˈɔssono prezentˈare dˈue tˈipɪ dɪ problˈɛmɪ alkˈunɪ pˈɔssono ˈɛssere dˌelle imitat͡siˈonɪ e kwˈellɪ aʊtˈɛntit͡ʃɪ importˈatɪ pˈɔssono ˈɛssere pjʊ kostˈɔzɪ rispˈɛtːo a kwˈellɪ akːwistˈatɪ nel prˈɔprio paˈeze"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__1112691324590009621.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 3.12,
+  "trail_s": 0.8125625,
+  "tail_rel_db": -21.203,
+  "ipa": "sˌono ʊzˈatɪ per manipolˈare immˈad͡ʒinɪ e vˈideo"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/it__r9__1267397220913894144.wav": {
+  "pool": "replay",
+  "language": "it",
+  "cut_s": 3.48,
+  "trail_s": 1.289,
+  "tail_rel_db": -21.397,
+  "ipa": "le probabilitˈa dɪ ˈɛsserne d͡ʒˈa immˈunɪ sˌono mˈolto ˈalte"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/6207_5270_000007.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 11.6,
+  "trail_s": 0.5,
+  "tail_rel_db": -23.041,
+  "ipa": "ˌɐkuɾədˈow ʊ lɐdɹˈɐ̃ʊ̃ i ˌɐpɐɾətˈɐ̃ŋdʊsˈɨ dɐ pˌɐɾˈedɨ vˈiʊ ɐ vˈiɹ dɨ sˈubitʊ aʊ ʃˈɐ̃ʊ̃ fikˈow dˈeʃtɨ ˌɐkuŋtˌesimˈeɪŋtʊ mwˈiŋtʊ ˌɐlˈɛɡɹɨ i sˌubˈeɾəbʊ kɹˈeɪŋdʊ kɨ puɹ sˌuɐ vˌiɾətˈudɨ ʊ ɡwˌɐɾədˈaɾɐ dˈiʊʃ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5103_4572_000002.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 13.56,
+  "trail_s": 0.47,
+  "tail_rel_db": -22.682,
+  "ipa": "sˌimpɐtˈiɐ ɛ ʊ sˌeɪŋtimˈeɪŋtʊ kɨ nˈasɨ nũŋ sˈɔ mˌumˈeɪŋtʊ sˌiŋsˈɛɾʊ nʊ kˌuɾɐsˈɐ̃ʊ̃ sɐ̃ʊ̃ dˈoɪʃ ˌɔʎˈaɾɨʃ ˌɐsˈezʊʃ bˈeɪŋ ʒˈũŋtʊʃ ˌunˈidʊʃ pɹˈezʊʃ nˌumɐ mˈaʒikɐ ˌɐtɹɐsˈɐ̃ʊ̃"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4341_3604_000005.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 11.46,
+  "trail_s": 0.42,
+  "tail_rel_db": -36.798,
+  "ipa": "ˈɐ̃nʊʃ kɨ vʊʃ vˈadɨʃ pˈoɾəkɨ ˈeʃtɨʃ tˈɐ̃ʊ̃ lˌiʒˈeɪɾʊʃ kɨ pɐsˈaɪʃ nˈeɪŋ tˈodʊʃ pˌɐɾɐ ũŋ ɡˈoʃtʊ sɐ̃ʊ̃ iɡwˈaɪʃ nˈeɪŋ sˌeɪmpɹɨ sɐ̃ʊ̃ kˌuŋfˈoɾəmɨʃ ˈɐʃ vˌuŋtˈadɨʃ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5103_4744_000000.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 12.96,
+  "trail_s": 5.42425,
+  "tail_rel_db": -23.142,
+  "ipa": "kˈomʊ nˈɛʃtɐ fˌɐbˈulɐ sɨ fˈiŋʒɨ kɨ ˌɛɾɐ ʊ sˈɔl i dˈɛveɪŋ pɨdˈiɹ ɐ dˈiʊʃ kɨ ˈʊʃ ˌemˈeɪŋdɨ ˈow ˈʊʃ tˈiɾɨ dʊ mˈũŋdʊ i dˈaɹ fɐvˈoɹ a ʒˌuʃtˈisɐ pˌɐɾɐ kɨ pˈɔsɐ kˌɐʃtiɡˈalʊʃ ʊ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5103_3962_000000.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 10.98,
+  "trail_s": 0.5,
+  "tail_rel_db": -24.678,
+  "ipa": "fˈinʊʃ i tɹˌɐ̃ŋspɐɾˈeɪŋtɨʃ fˌuwʒˈidʊʃ ʁˌɐdiˈɐ̃ŋtɨʃ kɨ ˌelˈɛvɐ̃ʊ̃ sɨ ˌɐʊʃ ʃpˈasʊʃ ˌuŋdulˈɐ̃ŋtɨʃ ˈeɪŋ kˌimˈeɾɐʃ i sˈoɲʊʃ dˌiɐmɐ̃ŋtˈinʊʃ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/4778_3962_000003.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 18.42,
+  "trail_s": 0.42,
+  "tail_rel_db": -27.24,
+  "ipa": "tˌɑlvˈeʃ kɨ ʊ sˈɐ̃ŋɡwɨ ˌimpˈuɾʊ i flɐmɨʒˈɐ̃ŋtɨ dʊ teʊ lˈɐ̃ŋɡwidʊ kˈoɾəpʊ dɨ bˌɐkˈɐ̃ŋtɨ dɐ lˈɐ̃ŋɡwɨ ˌuŋdulɐsˈɐ̃ʊ̃ dɨ ˈaɡwɐʃ dʊ ʁˈenʊ ʃtɹˌɐ̃ɲɐmˈeɪŋtɨ sɨ pˌuɾifikˈasɨ pˈoɪʃ kɨ ũŋ vˌenˈenʊ dɨ ˈaʃpidɨ vˌuɾˈasɨ dˈɛvɨ sɨɹ mˈoɾətʊ kˈom iɡwˈɑl vˌenˈenʊ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5068_3962_000000.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 19.2,
+  "trail_s": 0.55,
+  "tail_rel_db": -28.554,
+  "ipa": "dˌezˈeʒʊ tˈɔɾəvɐ bɐbˈɛl dɐʃ lˈaɡɹimɐʃ dʊʃ ɡɹˈitʊʃ dʊʃ sˌulˈusʊʃ dʊʃ ˈaɪʃ dʊʃ lˈoŋɡʊʃ bɹˈadʊʃ ɐ dˈoɹ ɡˌɑlɡˈow ˈʊʃ mˈũŋdʊʃ ˌiɡnuɾˈadʊʃ ˈʊʃ mˈaɪʃ ʁˌemˈotʊʃ vˈaɡʊʃ ˌiŋfinˈitʊʃ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5025_3962_000001.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 19.64,
+  "trail_s": 0.49,
+  "tail_rel_db": -25.323,
+  "ipa": "nˌɐ̃ʊ̃ ɛs nʊ ˌeɪŋtˈɐ̃ŋtʊ ɐ tˈɔɾəvɐ mˈɔɾətɨ ˌuʁˈeɪŋdɐ ˈatɹɐ sˌinˈiʃtɹɐ ʒˈɛlidɐ tɹˌemˈeɪŋdɐ kɨ ˈɐʃ ˌɐvɐlˈɐ̃ŋʃɨʃ dɐ ˌiluzˈɐ̃ʊ̃ ɡˌuvˈɛɾənɐ mɐʃ ˈa ɛs dɐ ˌɐɡunˈiɐ ɐ nˈoɪvɐ tɹˈiʃtɨ kɨ ˈʊʃ lˈoŋɡʊʃ bɹˈasʊʃ lˈividʊʃ ˌɐbɹˈiʃtɨ pˌɐɾɐ ˌɐbɹɐsˈaɹ mɨ pˌɐɾɐ ɐ vˈidɐ ˌetˈɛɾənɐ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/533_5270_000004.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 10.64,
+  "trail_s": 0.83,
+  "tail_rel_db": -23.639,
+  "ipa": "mɐʃ ˈʊʃ nˈɛsiʊʃ kˈomʊ nˌɐ̃ʊ̃ ʒuwɡˈɐ̃ʊ̃ ˈiʃtʊ puɹ ˌɐvˈizʊ sɨnˈɐ̃ʊ̃ puɹ kˌubɐɾədˈiɐ nˈeɪŋ ˌeɪŋtˈeɪŋdeɪŋ ˈɐʃ kˈowzɐʃ kˈomʊ kˌɐɾənˈeɪɾʊʃ mɐmˈõjʃ zumbˈɐ̃ʊ̃ sˌimplɨʒmˈeɪŋtɨ dʊʃ ˈomeɪŋʃ ˌɐbɐlizˈadʊʃ"
+ },
+ "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/533_5833_000003.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 17.62,
+  "trail_s": 0.37,
+  "tail_rel_db": -26.863,
+  "ipa": "ˌumɐʃ pˌɨsˈoɐʃ dɨpˈoɪʃ kɨ ˌuwvˈiɾɐ̃ʊ̃ ɐ nˈɔvɐ sˌuʁˈiɾɐ̃ʊ̃ kˈomʊ vˌeɪŋsˈidɐʃ dɨ tˌeɪŋtɐsˈɐ̃ʊ̃ dˌɨlisiˈɔzɐ i kˌumˈeɾɐ̃ʊ̃ kˈaɾənɨʃ ˈowtɹɐʃ ˌiŋvuwnˌeɾɐvˈeɪʃ i ˌiŋflˈeksɐʃ nɐ sˌuɐ ˌɐbstineɪŋsˈiɐ mˌɐɾətiɾizˈaɾɐ̃ʊ̃ sɨ kˈom tɹˈutɐʃ i sˌɑlmˈõjʃ kˈomʊ kˈɛɹ kɨ fˈosɨ ˈowvɨ"
+ },
+ "/home/gabriele/upb-runtime/staging-trim4/pt_dose/audio/pt__6207_5270_000000.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 13.8,
+  "trail_s": 1.41,
+  "tail_rel_db": -26.287,
+  "ipa": "pˈoɪʃ fˈaʃ kɨ ʊ ˌɐsˈukɐɹ pˌɐɾˈesɐ fˈɛl kˈomʊ sɨ vˈe mˈuɪtɐʃ vˈezɨʃ kwˈɐ̃ŋdʊ ɐ bˈoɐ ˈɔbɹɐ kɨ ˈũŋ ˌinimˈiɡʊ fˈaʃ dɐ ˈowtɹʊ ˈɛlɨ ɐ dtˈiʊ kˈɛɹ ˌɐseɪtˈaɹ ˈɐ̃ŋtɨʃ ɐ dˌeʃpɹˈezɐ i teɪŋ pˈoɹ mˈa fˌɐbˈulɐ vˌeˈɛl ʊ ˈaʒnʊ ɐ"
+ },
+ "/home/gabriele/upb-runtime/staging-trim4/pt_dose/audio/pt__5103_3962_000004.flac": {
+  "pool": "replay",
+  "language": "pt",
+  "cut_s": 16.0,
+  "trail_s": 1.35,
+  "tail_rel_db": -24.049,
+  "ipa": "teʊ kˌuɾɐsˈɐ̃ʊ̃ lˈeɪmbɹɐ ɐ ˌɔɾəʒˈiɐ dʊʃ tɹˌiklˈiniʊʃ i ˈʊʃ ʁˈeɪʃ dˈɔɾəmeɪŋ bˌizˈaʁʊʃ i sˌɐ̃ŋɡuˈiniʊʃ nɐ sˈedɐ bɹˈɐ̃ŋkɐ i pˈuwkɹɐ dʊʃ tˈeʊʃ bɹˈasʊʃ ˌɐpɐɾisˈɐ̃ʊ̃ puɹ ˌumɐ ʃtɹˈadɐ dɨ ˈaʃtɹʊʃ i pˌeɾəfˈumɨʃ ɐ"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/sw__sw__common_voice_sw_35990798.flac": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 2.64,
+  "trail_s": 0.37,
+  "tail_rel_db": -33.193,
+  "ipa": "ˈn̩t͡ʃi jeɲˈewe hˈasa nˈi ja kˌidemˌokrasˈia na"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/sw__8313318630926975566.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 4.92,
+  "trail_s": 1.04,
+  "tail_rel_db": -20.381,
+  "ipa": "sˈio mahˈali pazˈuri kwa mɡˈeni wa ɲɟˈe ja ˈn̩t͡ʃi kˌutaŋɡamˈana"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/sw__sw__common_voice_sw_28583420.flac": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 2.16,
+  "trail_s": 0.39,
+  "tail_rel_db": -29.692,
+  "ipa": "t͡ʃˈake hˌaiɟˌulikˈani kwa ˌuhakˈika"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/sw__sw__r9__common_voice_sw_29864565.flac": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 3.06,
+  "trail_s": 0.35,
+  "tail_rel_db": -36.19,
+  "ipa": "kˌutokˈana na ʃerˈia ja mˈambo ja kˈale"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__16826820300979900311.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 5.5,
+  "trail_s": 0.86,
+  "tail_rel_db": -24.141,
+  "ipa": "za kˌitaalˈamu sˌerikˈali fˈeða bˌiaʃˈara na ˌutalˈii"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__735382266767254165.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 8.16,
+  "trail_s": 0.76,
+  "tail_rel_db": -27.915,
+  "ipa": "na hˌawaˈii wakˈati mwiŋɡˈine visˈiwa hˈivjo hˌufikirˈiwa kˌuwa hˌawaˈii ja t͡ʃˈini kwa t͡ʃˈini"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__common_voice_sw_30630334.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 3.74,
+  "trail_s": 0.628,
+  "tail_rel_db": -22.356,
+  "ipa": "jˈule mˌuwindˈaɟi mluɡˈulu nˈae ˌakapˈiɡa kˈambi"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__common_voice_sw_28681856.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 4.34,
+  "trail_s": 0.968,
+  "tail_rel_db": -21.546,
+  "ipa": "ˌinajˌoɟulikˈana kˌuwa ˌilitumˈiwa na bˌinadˈamu katˌika hˌistorˈia jˈake"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__common_voice_sw_28820746.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 3.66,
+  "trail_s": 0.37603125,
+  "tail_rel_db": -35.244,
+  "ipa": "ɟˈuu ja imˈani mbˌalimbˈali kˈama sabˈabu ja destˈuri hˈijo"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__15953231306162568418.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 3.52,
+  "trail_s": 1.14,
+  "tail_rel_db": -25.694,
+  "ipa": "zˌilisˌababˈiʃa ˌuharibˈifu wowˈote wa ɡˈari"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__2569414640911147783.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 17.96,
+  "trail_s": 1.62,
+  "tail_rel_db": -20.364,
+  "ipa": "mˈambo jasˈiwe kˈama jalˈivjo ɲumbˈani tabˈia ʃerˈia t͡ʃakˈula trafˈiki mahˈali pa kulˈala viwˈaŋɡo lˈuɣa na kˌaðalˈika zˌitatˌofaˌutiˈana kwa kiwˈaŋɡo fulˈani na mahˈali ˌunapoˈiʃi"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/sw__r9__common_voice_sw_35683173.wav": {
+  "pool": "replay",
+  "language": "sw",
+  "cut_s": 3.06,
+  "trail_s": 0.96,
+  "tail_rel_db": -25.466,
+  "ipa": "mˌaiɡˈizo ja redˈio bˌila kˌutazˈama"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__2982973636291836064.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 7.0,
+  "trail_s": 0.88,
+  "tail_rel_db": -21.464,
+  "ipa": "evulelekilejo kube se kubakʰo isaᵑǀtuarj enɡapʰakatʰi ekunɡena kupʰela abapriste kujo"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__7566561231916069136.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 5.58,
+  "trail_s": 0.43,
+  "tail_rel_db": -25.098,
+  "ipa": "eliɲe nehawaii nɡoko nɡamaɲe amaǁeʃa kutʰiwa zihawaii down under"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__9283215813902955294.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 7.74,
+  "trail_s": 0.54,
+  "tail_rel_db": -24.399,
+  "ipa": "kodwa ndibone umbono owojikisajo ɲd͡ʒenɡoko abantu bebezama ukopʰula iifestile ukuze bapʰume"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__13873894239832958510.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 5.38,
+  "trail_s": 0.58,
+  "tail_rel_db": -24.68,
+  "ipa": "nowokuvala kuɲe neziɡaneko zemiɮalo jomkʰeᵑǀe owenziwe nɡapʰakatʰi"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/xh__xh__5805764252242504490.flac": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 5.54,
+  "trail_s": 0.71,
+  "tail_rel_db": -23.943,
+  "ipa": "ublake ukuba bekunɡekʰo kuᵑǀeda wajezakuja ed͡ʒele"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/xh__xh__4438565828007481816.flac": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 4.52,
+  "trail_s": 0.43,
+  "tail_rel_db": -20.52,
+  "ipa": "abantu abaninzi balojamanisa nohambo ireǀreation tourisim"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__17986610344254941024.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 3.6,
+  "trail_s": 0.67,
+  "tail_rel_db": -21.295,
+  "ipa": "ezid͡ʒinɡa emazant͡sʼi eɲawo kumaǀala esadile"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__460538707163215156.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 6.98,
+  "trail_s": 0.42,
+  "tail_rel_db": -23.069,
+  "ipa": "sisonɡelo set͡sʼunami abaɬali baǃala ukotʰuka kwaje baǃala ukuʃija amaʃiʃini kuɲe namakʰaja abo"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__10535404967314153383.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 3.18,
+  "trail_s": 0.53,
+  "tail_rel_db": -20.273,
+  "ipa": "kodwa ukwazile ukubujela emɮalweni"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__13744269281816202588.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 5.84,
+  "trail_s": 0.7200625,
+  "tail_rel_db": -21.217,
+  "ipa": "manzi eziɲe zisebenza kakʰulu ukususa okuǁʰalabisajo okuǀaǀilejo"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__1977520667158395211.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 3.04,
+  "trail_s": 0.38,
+  "tail_rel_db": -24.267,
+  "ipa": "utʰatʰa isiᶢǃʱibo sokuɲuka kwirainforest"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/xh__14966168997827881508.wav": {
+  "pool": "replay",
+  "language": "xh",
+  "cut_s": 6.0,
+  "trail_s": 0.5200625,
+  "tail_rel_db": -21.86,
+  "ipa": "nɡenɡabaɮali beǃonɡa ababalaselejo nɡokulandelelana"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__r9__12928563488224331639.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 6.7,
+  "trail_s": 0.73,
+  "tail_rel_db": -25.906,
+  "ipa": "i˩bä˥ŋid͡ʒɛ˥d͡ʒɔ˥ ɔ˩däɾä˩ŋ ä˥ti ä˩wɔ̃ o˩lo˥ɾi˥ i˩d͡ʒɔbä it͡ʃelãd ä˩ti k͡päkistã kɔ˩we˥ fi˩k͡posi˥le˩"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/yo__r9__4448063359212978841.wav": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 13.56,
+  "trail_s": 5.76,
+  "tail_rel_db": -23.312,
+  "ipa": "jɔ oɾi˥lɛ˩ e˩de˩ ämɛɾi˥kä si˥lɛ˩ ti˥ jo˥o˩ si˩ wä˥ di oɾi˥lɛ˥ e˩de˩ kã ʃoʃo ŋi˥ ä˩ɡ͡bä˥je˥ ti˥ o˥ dä˩ɡ͡bä˩ ti˥ ko˩ si˩ wä˥ ä˩tu˥ŋʃe si˥ ä˩d͡ʒu˩mɔ˩ɡ͡bä˩"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__4911456033108528720.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 2.14,
+  "trail_s": 2.41,
+  "tail_rel_db": -35.181,
+  "ipa": "ki o ɾã de ĩä od͡ʒu oɾũ mod͡ʒu"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__10837968872139844317.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 3.28,
+  "trail_s": 0.53,
+  "tail_rel_db": -29.024,
+  "ipa": "ɡ͡bɛ˥kɛ˩ le˥ ki˥kɔd͡ʒu˥ i˩d͡ʒä˩kädi˩ lä˥ti ibi ɔ˩tɔ˩tɔ˩ mɛ˥tä"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__r9__2238071444951969826.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 9.6,
+  "trail_s": 0.49,
+  "tail_rel_db": -34.051,
+  "ipa": "ä˩ɡɔ˥ so˥ɾi˥ ohũ i˩ŋi˥ ɔlɔ˥dãŋi tä˩bi˥ ŋi˥ i˩lu˥ le fä ä˩fod͡ʒu˥si˥ ti˥ ä ko˩ fɛ˥"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/yo__r9__8518861743610132769.wav": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 10.46,
+  "trail_s": 3.22,
+  "tail_rel_db": -27.832,
+  "ipa": "ä˩ŋä˩mɔ˥ ko˩ko˥ ko˩ dɛ˩ si˥ äɾä˥ ɾoomu ä˩tid͡ʒɔ˥ kã kã to˥ tɔ˥ k͡pɛ˥k͡pɛ˥jɛ wo˩ ɾi˥"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__r9__17778564787603099798.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 16.82,
+  "trail_s": 0.67,
+  "tail_rel_db": -28.466,
+  "ipa": "kekeke wɔ̃ ä mu˥ ä˩wɔ̃ ɔ˩bɔ ed͡ʒo˩ ɛ˩ku˥tɛ˥ ä˩ti ɛjɛ ti˥ ɔwɔ˥ wɔ̃ bä˥ tɛ˩ bi˥ i ɡ͡boɡ͡bo ɛɾãko ti olo˥ŋ˥ɡ͡bo d͡ʒɛɾãd͡ʒɛɾã fi ŋ ʃe ɔdɛ ɾɛ ŋi o kɛ˥ɾɛ˥ d͡ʒuu lɔ"
+ },
+ "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/yo__17105983693672937878.wav": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 6.74,
+  "trail_s": 0.84,
+  "tail_rel_db": -22.397,
+  "ipa": "mä ŋ sä˥bä˩ du˥ɾo˥ ɡɛ˥ɡɛ˥ bi˥ ɛ̃i ti˥ ä le˩ kɔ˥kɔ˥ k͡pe˩ si˥ fu˥ŋ ɛɡ͡bɛ˥ wɔ̃ lod͡ʒu˥ äje˥"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__r9__6666262569763740567.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 9.38,
+  "trail_s": 0.77,
+  "tail_rel_db": -25.058,
+  "ipa": "e˩to˩ ɔɾɔ˩ äd͡ʒe˥ ɔ̃ä˩ me˥d͡ʒi˩ ti˥ moldovä k͡pi˥ŋ si˥ lä˥i˩bi˩ki˥tä˩ ŋi˥k͡pä k͡pe˥ i˩ʃo˩ɾo i˩du˥ŋä˩du˥ɾä˩ o˩ʃe˩lu˥ wä˩ ŋi˥lɛ˩"
+ },
+ "/home/gabriele/upb-runtime/staging-trim3/audio/yo__yo__r9__9047125159824277074.flac": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 6.74,
+  "trail_s": 0.63,
+  "tail_rel_db": -30.13,
+  "ipa": "äwoŋ e˩e˩jä˩ŋ k͡puk͡po leŋuije äwoŋ äɾä ilu ämeɾikä tio wä läti ile äfiɾikä k͡po d͡ʒu äwoŋ omo bibi ilu t͡ʃãädä lɔ"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/yo__r9__10936266133943112996.wav": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 7.46,
+  "trail_s": 1.04,
+  "tail_rel_db": -21.207,
+  "ipa": "lɛ˥ɛ˩kã si ŋi˥ɡ͡bä˩ti˥ wɔ˥ŋ ɡ͡bä odo˩ mäɾä kɔd͡ʒä˥ lɛ˥ji˩ŋ ä˩ko˥ko˩ o˩d͡ʒo˩ ŋi˥ oʃu˩ kɛɾĩ"
+ },
+ "/home/gabriele/fable-upb-staging/data/r9pool7/wav/target/yo__r9__13479494612239730577.wav": {
+  "pool": "replay",
+  "language": "yo",
+  "cut_s": 13.66,
+  "trail_s": 1.42,
+  "tail_rel_db": -20.692,
+  "ipa": "bi˥ i ä˩wɔ̃ ilɛ˩ belɡiã ãd swiss ŋi ji˥ o˩ kɔ˥ i˩lä˩ŋä˩ ile˥ ɛ˩kɔ˥ ilɛ˩ fäɾãse˥ ki˥ wɔ˥ŋ le˩ ɡ͡bɔ˥ ɔ je˥ ko˥dä˩ bi˥ o bä˥ lo i˩lä˩ŋä˩ o˩ŋ˩kä˩ ilɛ˩ fäɾãse˥"
+ }
+}

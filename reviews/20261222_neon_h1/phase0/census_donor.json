@@ -1,0 +1,50 @@
+{
+ "label": "donor_ar",
+ "manifest": "/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.jsonl",
+ "manifest_sha256": "f06103f3616748f1312e67444b9d1e372ff11769f0cfa26d640a3067972fac45",
+ "n_rows": 10074,
+ "n_unique_audio": 10074,
+ "n_missing_or_unreadable": 0,
+ "per_language": {
+  "ar": {
+   "rows": 10074,
+   "seconds": 41895.108,
+   "speech_found_frac": 1.0,
+   "trail": {
+    "n": 10074,
+    "mean": 0.1376938653960691,
+    "median": 0.1299999999999999,
+    "p75": 0.1499999999999999,
+    "p90": 0.16999999999999993,
+    "p99": 0.6099999999999994,
+    "max": 2.1879999999999997
+   },
+   "lead": {
+    "n": 10074,
+    "mean": 0.6213817748659917,
+    "median": 0.64,
+    "p75": 0.84,
+    "p90": 1.02,
+    "p99": 1.5,
+    "max": 2.84
+   },
+   "frac_trail_gt025": 0.043081199126464166,
+   "frac_trail_gt034": 0.028985507246376812,
+   "saved_s_pad024": 99.632,
+   "saved_frames_pad024": 1245.4
+  }
+ },
+ "estimator_crosscheck": {
+  "n": 305,
+  "median_delta_speechbounds_minus_audio": 0.020000000000000018,
+  "frac_decision_flips_at_pad024": 0.036065573770491806
+ },
+ "tail_energy_guard": {
+  "n_would_trim_checked": 292,
+  "n_tails_within_20db_of_speech_rms": 29,
+  "frac_flagged": 0.09931506849315068
+ },
+ "stit_pin": "8b9631f",
+ "pad_s": 0.24,
+ "min_saving_s": 0.1
+}
