@@ -667,13 +667,20 @@ measurer exists.
   Tend vs 0.5*Tend design owed. H1 audit (STIT n=300+300): replay trail
   p90 1.0s/17% >0.6s vs AR donor p90 0.15s/0%; AR lead median 0.66s.
   reviews/20261222_tfsmoke/TF_V1_ANALYSIS.md, reviews/20261222_neon_h8/.
-- **Track C A3 batch execution (MEASURED machinery, readout pending):**
-  LOPO steering machinery reviewed (PASS WITH FINDINGS; F2/F4/F5 fixed),
+- **Track C A3 readout (INCONCLUSIVE, locked sec.8 rule):** LOPO
+  steering machinery reviewed (PASS WITH FINDINGS; F2/F4/F5 fixed),
   deltas built from real Gate-0b captures (15/15 qualified), C9 smoke
   bit-identical 15/15, batch 12/12 cells COMPLETE 15/15 applied on dgx2.
-  Scientific verdict awaits readout (exporter pt_hidden_export not
-  located in repo/worker trees searched; blocked, recorded in STATE).
-  reviews/20261222_a3impl/, reviews/20261222_a3review/.
+  Readout executed 2026-12-22 (exporter located in repo
+  reviews/20261218_ptnasal/ and dgx2 /tmp/ptpatch_read + /tmp/ptnasal18,
+  hashes identical; thresholds reproduce Gate-0a exactly; embedded and
+  locally recomputed decisions agree): verdict INCONCLUSIVE,
+  c1_median_below_25pct_of_clean_gap — C1 median +0.212 vs clean gap
+  +3.43 (floor 0.857), CI contains 0; C9 alpha=0 exactly 0; C3/C12
+  descriptives exceed C1 (untested hypotheses). Not a clean negative:
+  no pivot or larger-N licensed by this read alone.
+  reviews/20261222_a3impl/A3_READOUT_RECEIPT.md + a3_readout.json,
+  reviews/20261222_a3review/.
 
 ## INCONCLUSIVE: no difference shown (underpowered; not evidence of absence)
 Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas

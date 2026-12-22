@@ -35,6 +35,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   stesso firing all'audio-end, profili arm quasi identici. Smoke v2 trim
   pt11v2 COMPLETE con conteggi identici a v1 (5/7/22), come da causalita'
   Neon: descrittivo, non discriminante. Disco: dgx 506G, dgx2 652G liberi.
+- **TF v3 (§64c) implementato + batch in coda**: disegno paired
+  Tend vs 0.5*Tend + silenzio-25 preregistrato (bande §64b
+  SUPERSEDATE); review indipendente PASS WITH FINDINGS
+  (`reviews/20261222_tfrev3/`), fix F1-F9 prima del batch. Smoke
+  pt11v3f10 PASS COMPLETE su dgx (07:22-07:30Z, codice pre-fix:
+  sola verifica meccanica) — ha rivelato F4 in pratica: 6/34 item
+  giudicati pt con Tend etichettato oltre l'audio encodato
+  (3-81 frame); fix finale = clip effettivo + trim_requested
+  registrato + item clipati fuori dal denominatore paired (56
+  test verdi). Batch 8 celle PENDING (D3A3000 pt/pv x f1.0/f0.5 su
+  dgx, PAR23 idem su dgx2; codice `5bea2315…` deployato simmetrico).
+  Budget letto 07:32Z: **200.355/380** su entrambi i guard.
 - **Track C A3**: decisioni coordinator BLOCCATE (minimale Neon-faithful
   LOPO steering L12, coordinate simbolo, soglie sec.8 design, sec.65).
   Machinery + review OpenCode PASS WITH FINDINGS (`20261222_a3review/`):
@@ -42,11 +54,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (`01def9f5`) ed eseguito su dgx2 (15/15 pair, 0 rifiuti, L12k1/L0k1/
   L12k2); readout+decide committati (`77cfb17d`, 74 test). Smoke C9 PASS
   (bit-equality 15/15 vs clean Gate-0b). **Batch A3 COMPLETO: 11/11 entry
-  PASS su dgx2** (capture solo li'). Readout BLOCCATO: pt_hidden_export/
-  feat_candidates/probe_fit + pool R1 non trovati in repo ne' negli
-  alberi worker cercati nel timebox; primo task prossima finestra =
-  localizzare l'exporter (cercato in ~/upb, ~/upb-runtime,
-  ~/fable-upb-staging, evacuation tree su dgx2, maxdepth 6-7).
+  PASS su dgx2** (capture solo li'). **Readout ESEGUITO 2026-12-22
+  (ripresa post-crash tmux): verdetto INCONCLUSIVE**
+  (`c1_median_below_25pct_of_clean_gap`): C1 mediana +0.212 vs gap
+  pulito +3.43 (floor 0.857), CI contiene 0; C9 esatto 0; C3/C12
+  descrittivi > C1 (ipotesi non testate). Exporter localizzato in repo
+  (`reviews/20261218_ptnasal/`) e su dgx2 in /tmp/ptpatch_read +
+  /tmp/ptnasal18 (hash identici, deploy simmetrico su dgx); finding
+  ledger S65-01 (439, consistente). Dettagli:
+  `reviews/20261222_a3impl/A3_READOUT_RECEIPT.md`.
 - Deliverable v3 invariati (PDF + gallery in Downloads; verifica browser
   Chromium 131 passata, sandbox headless impossibile — limite documentato).
 

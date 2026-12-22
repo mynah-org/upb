@@ -1779,6 +1779,12 @@ add("S64-01", "TF counterfactual smokes 2026-12-22 (reviews/20261222_tfsmoke/, r
     "PATCHED", [NC1],
     "Fixes: per-prompt FIFO arming with audio-stem assert and fail-closed filename verification (2153bdf2); exact choose_rows replication validated against the r2 trace order (705ce626, smoke r3 PASS both arms pt); exact assign_prompts replication (a4c64dec). Retrospective impact: none published (all failures pre-science, fail-closed); TF v1 pt results stand on the r3 revision for ordering, pv cells on the a4c64dec revision pending completion. Forward rule: wrappers over the pinned evaluator must replicate its row preprocessing/ordering or verify armed identity against evaluator-emitted filenames.",
     "reviews/20261222_tfsmoke/TF_RECEIPT_r3.json", [], [], [])
+add("S65-01", "Track C A3 readout 2026-12-22 (reviews/20261222_a3impl/A3_READOUT_RECEIPT.md)",
+    "entry design", "LOW", "entries",
+    "A3 readout was recorded blocked in the early 2026-12-22 window: the exporter search covered worker home trees (upb, upb-runtime, fable-upb-staging, evacuation tree, maxdepth 6-7 on dgx2) and missed both the repo copies (reviews/20261218_ptnasal/) and the live worker copies (/tmp/ptpatch_read exporter set and /tmp/ptnasal18 R1 pools on dgx2, where the Gate-0a/0b readouts had run).",
+    "PATCHED", [NC1],
+    "Located the same window from the Gate-0a commit record and the repo copies; SHA-256 identical across checkout and both workers after symmetric deploy (exporter 73a3e6b0, feat 1db156b2, probe 6fe1c27d, pt_nasal_export c4d5bf1b). Readout executed: 15 pairs, 180 cell items, verdict INCONCLUSIVE (c1_median_below_25pct_of_clean_gap) under the locked sec.8 rule; embedded and locally recomputed decisions agree. Retrospective impact: readout delayed within the window; no published result was wrong (no A3 claim had been made). Forward rule: readout input searches include /tmp staging dirs named in prior readout commits before declaring an exporter missing.",
+    "reviews/20261222_a3impl/A3_READOUT_RECEIPT.md", [], [], [])
 
 
 def _tool():
