@@ -1,7 +1,9 @@
 # Editorial change summary — revised UPB project overview (2026-12-22)
 
 Deliverable: `UPB_project_overview_v3rev.pdf` (8 pages, A4), copied to
-`~/Downloads/` (SHA-256 `c77c9392…`, identical to the repo copy).
+`~/Downloads/UPB_project_overview_v3rev.pdf` (SHA-256 `c77c9392…`).
+Final polished build (below): `~/Downloads/UPB_project_overview_v3rev_final.pdf`
+(SHA-256 `2a767f3f…`), previous Downloads version preserved.
 Source: `build_overview_v3rev.py` + generated HTML in this directory
 (Chrome print + PyMuPDF stamp, same pipeline as the 20-page v3).
 The 20-page v3 (`reviews/20261221_overview_v3/UPB_project_overview_v3.pdf`)
@@ -105,6 +107,11 @@ release/upload, no historical record edited.
   no literal entities or escapes; ħ/ˤ/ˠ codepoints verified.
 - Final PDF SHA-256 `c77c93924bda12e9687eb832287ea6ef2dbe41c16e10b24dc12a6761582afcce`
   (repo copy ≡ Downloads copy). HTML `7e225e9e…`, generator `6bf25ff9…`.
+- Final polish build: PDF SHA-256
+  `2a767f3f42f417f51c2e590761f6ea8d1206a5976cb1410255d4928a695b2d26`,
+  HTML `cfb2e9bc…`, generator `64fea06a…`. Previous PDF preserved as
+  `UPB_project_overview_v3rev_prev.pdf` in this directory and as
+  `~/Downloads/UPB_project_overview_v3rev.pdf`.
 - Post-delivery owner correction (2026-12-22): every reference to the
   internal 20-page detailed report removed from the PDF (cover
   paragraph, Section 9 reproducibility paragraph, References item
@@ -113,6 +120,43 @@ release/upload, no historical record edited.
   Extracted-text scan after rebuild: “20-page” ×0, “detailed
   report” ×0, “Project Overview v3” ×0 (the single remaining
   “companion” is the listening gallery).
+
+## Final surgical polish (owner-requested, same day)
+
+Structure, narrative and numbers unchanged; targeted fixes only:
+
+- Cover IPA example corrected to /ɑ/ → /ɑ̃/ (was /a/ → /ɑ̃/).
+- Genealogy diagram redrawn branched: public line ends at the G1.1
+  anchor release; DE/ES/PT and Arabic continuations hang below the
+  anchor as an explicitly labelled experimental branch (previously
+  drawn in sequence toward “Public release”, implying descent).
+- “Closes most of that gap” replaced by the measured statement
+  (0.042 → 0.446 on the enlarged panel, Figure 4).
+- EOS limitation mentions de-duplicated (cover, capability rows,
+  Section 8 limits) while keeping the Section 7 mechanistic
+  investigation intact and framed as progress toward resolving the
+  release blocker (data-side intervention next).
+- Acronyms defined at first use: PV = multilingual parent-preservation
+  panel (panel_test8), EOS = end-of-speech, IPA spelled out,
+  Multilingual LibriSpeech spelled out.
+- “Two honesty notes” → “Two provenance notes are worth recording”,
+  disclosures retained verbatim in substance.
+- Explicit Kyutai Pocket TTS attribution added (Section 9 +
+  References item 1): `kyutai/pocket-tts`
+  `languages/english_2026-09_24l` revision `db04f0e`, CC BY 4.0;
+  sample voices `kyutai/tts-voices` CC0 (per release LICENSE /
+  MODEL_CARD / DATA_LICENCES records).
+- Gallery description corrected against its receipt: human
+  references on 63/100 cards where licence/QC allow; Portuguese
+  references (licence unrecorded) and 6 gate-held references marked
+  missing rather than redistributed.
+- Browser print headers removed properly: stamp now redacts the
+  header/footer zones (text objects deleted, not covered) before
+  stamping. Extracted-text scan: no `file://`, no local paths, no
+  timestamps, no duplicate “1/8” numbering; metadata clean.
+- All 8 pages re-rendered and visually inspected (IPA strip,
+  branched genealogy, PV/EOS definitions, gallery counts, Kyutai
+  references, pagination).
 
 ## NOT verified / limits of this revision
 
