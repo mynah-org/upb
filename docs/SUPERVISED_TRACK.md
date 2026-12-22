@@ -2902,3 +2902,26 @@ basis, +/-50%). A clean negative routes to the Neon #18 pivot
 (mod_A<->mod_B), not to larger-N steering. Results are PROVISIONAL
 until review+smoke complete; no claim ceiling above "shared direction
 + same-site additivity" on one checkpoint/one panel.
+
+### 64b. TF v2 trimmed-GT amendment (2026-12-22, PREREGISTERED)
+
+TF v1 result (D3A3000 pt, judged 34): good 5 / early 7 / late 22 under
+content-end labels; stop_frame - gt_len median 0 (firing at reference
+audio end incl. trailing silence); TF logit at Tend-1 median -13.1 for
+late items vs free-run good items -8.9 (both far from threshold -1:
+the head logit is spike-like, not a ramp). TF v1 therefore measures
+audio-end firing under GT history, confounded by trailing silence
+(gt_len/Tend median 1.15) for the sec.64 H2/H4 branch rule.
+Amendment (same script + --trim-content-end flag, default off):
+GT injection truncated at round(end_max*FPS) frames for judged items
+(content end, audio clock); free tail after trim. Classification,
+thresholds and labels unchanged. Endpoints: (i) good/early/late/never
+counts on judged pt (34) and pv (90); (ii) median TF logit at
+Tend-1/Tend/Tend+12. Decision: v2-good >= 80% -> head fires at stream
+end when the stream ends at content end (audio-end semantics
+confirmed; H8 target = remaining-to-stream-end is well-posed);
+v2-good < 50% with flat logits at Tend -> head does not read
+content/stream completion from GT-shaped states (H4 strengthened,
+H8 design must include the head in the loop). Intermediate ->
+INCONCLUSIVE, Neon decides. Smoke entry first (D3A3000 pt), then PAR
+pt + pv panels as queued. No gate changes.
