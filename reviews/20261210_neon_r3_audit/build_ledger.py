@@ -1773,6 +1773,12 @@ add("S62-05", "Coordinator entry audit 2026-12-21 (reviews/20261220_s61prep/D3_R
     "PATCHED", [NC1],
     "Retrospective impact: section-62 B3B23/D3B23 cells delayed ~1 h. Recovery: scorer deployed byte-identical (sha256 acaa e40d verified), 170 missing audio files relayed dgx->dgx2 via Mac with placement verified (0 missing), retry cells PASS. Symmetric-deployment gap recorded here; audio inventory should be hash-checked before assigning eval cells to a worker.",
     "reviews/20261220_s61prep/D3_REPORT.md", [], [], [])
+add("S64-01", "TF counterfactual smokes 2026-12-22 (reviews/20261222_tfsmoke/, reviews/20261222_neon_h8/)",
+    "entry design", "MEDIUM", "entries",
+    "tf_eos.py arming assumed (a) prompt_audio unique per manifest row (prompts are shared, up to 5 rows), (b) generation in manifest order (pinned evaluator generates in choose_rows sha256(filename) order after duration filtering), (c) every row carries prompt_audio (pv panel rows derive prompts via assign_prompts speaker mates; unpromptable rows are skipped by the evaluator). Smoke pt11 failed on (a), pt11r2 failed closed on (b) via armed-vs-trace filename verification, pv11 entries failed KeyError on (c).",
+    "PATCHED", [NC1],
+    "Fixes: per-prompt FIFO arming with audio-stem assert and fail-closed filename verification (2153bdf2); exact choose_rows replication validated against the r2 trace order (705ce626, smoke r3 PASS both arms pt); exact assign_prompts replication (a4c64dec). Retrospective impact: none published (all failures pre-science, fail-closed); TF v1 pt results stand on the r3 revision for ordering, pv cells on the a4c64dec revision pending completion. Forward rule: wrappers over the pinned evaluator must replicate its row preprocessing/ordering or verify armed identity against evaluator-emitted filenames.",
+    "reviews/20261222_tfsmoke/TF_RECEIPT_r3.json", [], [], [])
 
 
 def _tool():
