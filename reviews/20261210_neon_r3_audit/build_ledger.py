@@ -1785,6 +1785,30 @@ add("S65-01", "Track C A3 readout 2026-12-22 (reviews/20261222_a3impl/A3_READOUT
     "PATCHED", [NC1],
     "Located the same window from the Gate-0a commit record and the repo copies; SHA-256 identical across checkout and both workers after symmetric deploy (exporter 73a3e6b0, feat 1db156b2, probe 6fe1c27d, pt_nasal_export c4d5bf1b). Readout executed: 15 pairs, 180 cell items, verdict INCONCLUSIVE (c1_median_below_25pct_of_clean_gap) under the locked sec.8 rule; embedded and locally recomputed decisions agree. Retrospective impact: readout delayed within the window; no published result was wrong (no A3 claim had been made). Forward rule: readout input searches include /tmp staging dirs named in prior readout commits before declaring an exporter missing.",
     "reviews/20261222_a3impl/A3_READOUT_RECEIPT.md", [], [], [])
+add("S66-01", "Sec.66 freeze-trunc cell crash on short-Tend items 2026-12-22 (reviews/20261222_neon_h1/Q2_FINAL_RECEIPT.md)",
+    "entry design", "MEDIUM", "entries",
+    "The sec.66 FREEZE_TRUNC pv cell failed 19 s after start: stretch_plan raised a plain ValueError for tend_eff=36/ins=18/tail=18<=K=25, converted to a cell-fatal RuntimeError in vl_wrap. The pv panel median Tend_GT is 52.5 frames, so most items have tail<=K; the pt smoke had passed only because pt items are long (median 146).",
+    "PATCHED", [NC1],
+    "Fix: distinct StretchTailRefusal(ValueError) for exactly the freeze-trunc tail condition; vl_wrap feeds the BASE stream and marks the item unapplied (paired denominators already restrict to applied items); other refusals still crash fail-closed; all-refused runs still fail via n_stretched==0 (reviewed PASS WITH FINDINGS, tests/test_tf_eos_stretch.py). Retry pvftrunc2 COMPLETE (104 stretched / 96 tail-refused), hash 2f2fcdaf. Retrospective impact: the failed entry produced no usable cell (crash on item 1); no result was published from it. Forward rule: panel-geometry refusals (Tend distribution vs manipulation constants) must be census-checked before queueing a manipulation cell.",
+    "reviews/20261222_neon_h1/Q2_FINAL_RECEIPT.md", [], [], [])
+add("S66-02", "Sec.66 Q2 EOS mechanism readout 2026-12-22 (reviews/20261222_neon_h1/Q2_FINAL_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Pause/stretch TF probe (Tend_GT-anchored, items_gt verified 124/124 vs Phase-0 audit) on D3A3000, pv primary (n=159; freeze-trunc applied n=104) + pt secondary (n=100): pre-insert identity exact in every cell. Insertions shift firing by exactly K (median d_orig +25, d_manip 0 both panels); FREEZE_TRUNC fires at the original clock (pv median d_orig 0, pt +1.5) but with strongly depressed EOS logits vs BASE (median delta-k3 approx -2.0 both panels); DELETE is panel-divergent (pv remaining-completion clock, pt d_manip +58.5 with window 22/100) under its known size-scaling caveat; no silence-cue separation in during-insert fires.",
+    "CONFIRMED", [NC1],
+    "Reading: mixed mechanism — an elapsed-time component (pauses delay firing by exactly their length; truncated stream still crosses first near original Tend) gated by content-progress evidence (depressed logits when completion content is missing). Pure open-loop timer rejected as the whole mechanism; H8-lite stays excluded (sec.64c reopening trigger not met). Retrospective impact: TF v3 branch A1 stands under its preregistered clock with the Phase-0 caveat that its bounds were misaligned vs GT (median pt -0.96 s); sec.66 cells used the corrected Tend_GT clock.",
+    "reviews/20261222_neon_h1/Q2_FINAL_RECEIPT.md", [], [], [])
+add("S67-01", "H1 target-end-truth screen readout 2026-12-22 (reviews/20261222_neon_h1/H1_EOS_READOUT_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "H1T01@1000 (speech-bounds-trimmed replay, verbatim donor per sec.67 amendment, parent PAR23) vs D3a@1000 matched EOS dumps: PV late rate identical (0.459 both, paired delta 0.000 CI95 [-0.059,+0.059], silent-tail median worse 0.35->0.52 s); PT premature 0.258->0.323 (paired delta +0.065 CI95 [0,+0.161]). Phase-0 recorded estimator divergence (32.8% trim-decision flips on replay) and an energy guard holding 290 replay tails verbatim; dose shift -1.62%.",
+    "CONFIRMED", [NC1],
+    "Verdict INCONCLUSIVE under the locked sec.67 rule (no branch fires; no 3000-step continuation without a design change; checkpoint not promoted). Queue INCONCLUSIVE taxonomy for the train entry is an expect-count artifact (2 checkpoints saved vs count 1 declared); producer COMPLETE verified from results.json. Retrospective impact: target-end-truth labelling remains adopted for pool builds on census evidence, but the training-side hypothesis is unsupported at 1000 steps on this screen (single seed, PV n=85 / PT n=31 judged).",
+    "reviews/20261222_neon_h1/H1_EOS_READOUT_RECEIPT.md", [], [], [])
+add("S68-01", "Track C A2 segment-final steering readout 2026-12-22 (reviews/20261222_neon_h1/A2_READOUT_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Sec.68 A2 LOPO steering at L12 on the A3 pairs: A2-C1 median +3.384 vs clean gap +3.430 (floor 0.857), S=+2.954 CI95 [1.118,3.602], dose C2 +1.277 <= C1, C9 identity exact (mean and per-token; 1 cap-excluded). A3 A1 suffix site on identical pairs read C1 median +0.212 INCONCLUSIVE. Geometry check on Gate-0A/Gate-0B captures: LOPO attenuation median 0.38 own-units at the A1 suffix row (d+1) vs 0.64 at the differing segment (d). Runner change: DESIGN_A3 sec.4 A2-steering refusal lifted for sec.68 at k=1 (reviewed, deployed dgx1 9237dea2; dgx2 not updated tonight by allocation).",
+    "CONFIRMED", [NC1],
+    "Verdict SUPPORTED-directional under the locked sec.68 rule (primary + specificity + dose; C1 CI95 lower bound 0.798 sits just below the floor, recorded). Scope: probe_frozen leg on 15 PT pairs — directional causal control at the differing segment, not compositional generalisation or acoustic realisation. Retrospective impact: A3 INCONCLUSIVE verdict unchanged (same measurement chain; the site, not the machinery, was dose-limiting).",
+    "reviews/20261222_neon_h1/A2_READOUT_RECEIPT.md", [], [], [])
 
 
 def _tool():

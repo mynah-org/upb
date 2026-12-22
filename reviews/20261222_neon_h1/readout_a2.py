@@ -300,9 +300,17 @@ def decide_a2(results, *, seed=20261222, n_bootstrap=2000):
     import random as _random
     from collections import Counter
 
-    repo_root = Path(__file__).resolve().parents[2]
-    if (repo_root / "experiments" / "prosody" / "a3_decide.py").exists():
-        sys.path.insert(0, str(repo_root))
+    # Locate the repo root by walking up from this file (the worker copy
+    # lives in /tmp, where parents[2] does not exist); fall back to cwd.
+    _found = None
+    for _up in Path(__file__).resolve().parents:
+        if (_up / "experiments" / "prosody" / "a3_decide.py").exists():
+            _found = _up
+            break
+    if _found is None and (Path.cwd() / "experiments" / "prosody" / "a3_decide.py").exists():
+        _found = Path.cwd()
+    if _found is not None:
+        sys.path.insert(0, str(_found))
     from experiments.prosody import a3_decide as D
 
     pairs = results.get("pairs") if isinstance(results, dict) else None

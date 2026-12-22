@@ -36,6 +36,28 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   (abstention 67%/75%) → emendamento §67: donor verbatim R1, replay
   trimmed. Receipt `phase0/PHASE0_H1_RECEIPT.md`. Entry H1T01
   generata, in coda dopo le celle §66.
+- **Risultati notte 22/12 (dgx1, budget 202.099→205.172/380, +3.07 h)**:
+  §66 Q2 completo (pv+pt, identità pre-insert esatta ovunque):
+  inserzioni spostano il firing di esattamente K; freeze-trunc spara
+  sul clock originale ma con logit EOS deprimessi (Δk3 ≈ −2) →
+  meccanismo misto timer+progresso, timer puro rigettato;
+  `Q2_FINAL_RECEIPT.md`, ledger S66-01/02. Incidente freeze-trunc
+  (tail<=K crash) fixato con StretchTailRefusal (reviewed, deploy
+  2f2fcdaf), retry 104 stretched/96 refused.
+  H1 screen (§67): train COMPLETE (queue INCONCLUSIVE = mio expect
+  count 1 vs 2 checkpoint), EOS readout **INCONCLUSIVE** (PV late
+  Δ=0.000, PT premature +0.065) → nessuna continuazione a 3000,
+  nessuna promozione; `H1_EOS_READOUT_RECEIPT.md`, ledger S67-01.
+  Track C A2 (§68): **SUPPORTED-directional** (C1 mediana +3.384 vs
+  gap +3.430, S +2.954 CI>0, dose monotona, C9 esatta) contro A3-A1
+  INCONCLUSIVE sulle stesse coppie; runner sbloccato per A2-steering
+  (reviewed, dgx1 9237dea2; dgx2 NON aggiornata — asimmetria da
+  chiudere); `A2_READOUT_RECEIPT.md`, ledger S68-01 (ledger 443).
+  dgx2: zero entry UPB attive per tutta la finestra (solo letture/
+  trasferimenti captures+pool R1 per analisi CPU); Dynoiper resta
+  per Pocket Duplex. NON verificato: retention duals e AR/q recall
+  H1 (non dovuti: gate EOS non positivo), propagazione acustica A2,
+  generalizzazione composizionale.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
