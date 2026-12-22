@@ -53,6 +53,8 @@ def main(argv: list[str]) -> int:
     evaluator, rest = os.path.realpath(argv[0]), argv[1:]
     out = _own(rest, "--tf-out")
     items_path = _own(rest, "--items")
+    trim_content_end = ("--trim-content-end" in rest
+                        and _arg(rest, "--trim-content-end") == "1")
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
@@ -73,6 +75,48 @@ def main(argv: list[str]) -> int:
         return 6
     manifest_path = _arg(rest, "--manifest")
     rows = [json.loads(l) for l in open(manifest_path) if l.strip()]
+    # Replicate the pinned evaluator's assign_prompts exactly: rows without
+    # prompt_audio get a deterministic same-speaker mate; unpromptable rows
+    # are skipped by the evaluator and must not enter the FIFO queues.
+    def _select_prompt(row):
+        audio = os.path.realpath(str(row["audio"]))
+        prompt = row.get("prompt_audio")
+        if not prompt:
+            return None, "no_prompt_audio"
+        if os.path.realpath(str(prompt)) == audio:
+            return None, "prompt_is_target_recording"
+        split = row.get("split") or {}
+        if row.get("self_prompt") and split:
+            ps, ts = split.get("prompt_s"), split.get("target_start_s")
+            if ps is None or ts is None or float(ts) < float(ps):
+                return None, "self_prompt_overlaps_target"
+            return str(prompt), "self_split"
+        if row.get("prompt_ipa") is not None and \
+                str(row["prompt_ipa"]).strip() == str(row["ipa"]).strip():
+            return None, "prompt_shares_target_text"
+        return str(prompt), "explicit_independent"
+
+    _by_spk = {}
+    for r in rows:
+        _by_spk.setdefault((str(r["language"]), str(r["speaker"])), []).append(r)
+    _kept = []
+    for r in rows:
+        prompt, policy = _select_prompt(r)
+        if prompt is None and policy == "no_prompt_audio":
+            audio = os.path.realpath(str(r["audio"]))
+            mates = sorted(
+                (m for m in _by_spk[(str(r["language"]), str(r["speaker"]))]
+                 if os.path.realpath(str(m["audio"])) != audio
+                 and str(m["ipa"]).strip() != str(r["ipa"]).strip()),
+                key=lambda m: m["filename"])
+            if mates:
+                digest = int(hashlib.sha256(
+                    str(r["filename"]).encode()).hexdigest(), 16)
+                prompt, policy = str(mates[digest % len(mates)]["audio"]), "speaker_mate"
+        if prompt is None:
+            continue
+        _kept.append({**r, "prompt_audio": prompt, "prompt_policy": policy})
+    rows = _kept
     items = {}
     for l in open(items_path):
         if l.strip():
@@ -114,6 +158,7 @@ def main(argv: list[str]) -> int:
     with open(os.path.join(out, "TF_MARKER.json"), "w", encoding="utf-8") as f:
         json.dump({"schema": "upb-tf-eos-marker/1", "evaluator_args": rest,
                    "ordered_filenames": [r["filename"] for r in ordered],
+                   "trim_content_end": trim_content_end,
                    "evaluator_sha256": sha256_file(evaluator),
                    "items_sha256": sha256_file(items_path),
                    "manifest_sha256": sha256_file(manifest_path)}, f,
@@ -197,11 +242,20 @@ def main(argv: list[str]) -> int:
                 raise RuntimeError(
                     f"GT audio stem {stem} not in filename {row['filename']}")
             gt = encode_gt(row["audio"])
+            trim_len = int(gt.shape[0])
+            if trim_content_end:
+                it = items.get(row["filename"])
+                if it is not None and it.get("end_max") is not None:
+                    n = int(round(float(it["end_max"]) * 12.5))
+                    if n <= 0:
+                        raise RuntimeError(f"trim length {n} for {row['filename']}")
+                    gt = gt[:n]
+                    trim_len = n
             state["armed"] = {"filename": row["filename"], "gt": gt,
                               "logit_start": len(state["logits"])}
             state["step"] = 0
             state["arms"].append({"filename": row["filename"],
-                                  "gt_len": int(gt.shape[0]),
+                                  "gt_len": trim_len,
                                   "logit_start": len(state["logits"])})
             return out_v
 
@@ -217,7 +271,7 @@ def main(argv: list[str]) -> int:
         if skip:
             skip = False
             continue
-        if a in ("--tf-out", "--items"):
+        if a in ("--tf-out", "--items", "--trim-content-end"):
             skip = True
             continue
         ev_rest.append(a)
