@@ -1,0 +1,17 @@
+{
+ "schema": "upb-tf-eos/1",
+ "evaluator_rc": 0,
+ "crash": null,
+ "voice_calls": 101,
+ "refusals": [],
+ "n_logits": 37620,
+ "cls_counts": {
+  "unjudged": 66,
+  "late": 23,
+  "good": 4,
+  "early": 7
+ },
+ "n_items": 100,
+ "cap_stratum": 100,
+ "status": "COMPLETE"
+}
