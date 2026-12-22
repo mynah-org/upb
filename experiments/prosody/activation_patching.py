@@ -139,8 +139,9 @@ Specification (JSON, schema ``upb-activation-patch/1``)
                     {"delta_files": {pair_base: path-to-LOPO-delta-.npz},
                      "vectors": ["tgt"] | ["wrong"] | ["zs"] | ["tgt", "wrong"] | ...,
                      "coordinate_system": "symbol", "sign": 1 | -1 (optional, default 1)}.
-                    Requires ``anchored`` (any mode: A1 target / A1D distant spans resolve
-                    exactly as in donor mode), exactly one site, and that site's layer must
+                    Requires ``anchored`` (any mode: A1 target / A1D distant / A2
+                    segment-final spans resolve exactly as in donor mode; A2 under
+                    SUPERVISED_TRACK sec.68, k=1), exactly one site, and that site's layer must
                     be an exact block name (no wildcards). At the resolved anchored target
                     positions the live row becomes ``target + alpha * sign * Delta`` --
                     identical to the anchored A1 blend at the site alpha with
@@ -312,7 +313,7 @@ FIELD_DESCRIPTIONS = {
     "donor_captures": "pair base -> existing activation_capture .npz (path + sha256 in marker/run record)",
     "donor_pairing": "opt-in {selected base: donor base} mismatched-donor map; the resolved map and the per-item donor base actually used are recorded in the marker/run record (mismatched items marked, never silent)",
     "anchored": "opt-in {mode: A1|A2|A1D, k: 1|2} anchored-span (Track C v2) prefill-position patching for insertion-type pairs; span positions resolved per item from host/mod token lists (fail-closed on COMPLEX_DIFF); sites must declare frame_range null",
-    "steering": "opt-in A3 LOPO steering-vector donor mode {delta_files: {pair_base: .npz}, vectors: exactly [tgt], [wrong], [zs] or [tgt, wrong] (locked C1-C6 cell forms), coordinate_system: symbol (locked), sign: 1|-1}; requires anchored A1/A1D (A2 refused) + exactly one site on an exact transformer.layers.<N> layer; live anchored row becomes target + alpha*sign*Delta (identical to A1 blend with donor=target+sign*Delta); Delta provenance (held-out excluded from estimators, layer/coordinate/k/capture hashes, every stored vector's shape/norm) verified fail-closed at preflight and again at factory construction for loaded records, and recorded per item in patch_run.json. F6 local integrity gates NOT implemented (locked limitation)",
+    "steering": "opt-in A3 LOPO steering-vector donor mode {delta_files: {pair_base: .npz}, vectors: exactly [tgt], [wrong], [zs] or [tgt, wrong] (locked C1-C6 cell forms), coordinate_system: symbol (locked), sign: 1|-1}; requires anchored A1/A1D/A2 (A2 segment-final under SUPERVISED_TRACK sec.68) + exactly one site on an exact transformer.layers.<N> layer; live anchored row becomes target + alpha*sign*Delta (identical to A1 blend with donor=target+sign*Delta); Delta provenance (held-out excluded from estimators, layer/coordinate/k/capture hashes, every stored vector's shape/norm) verified fail-closed at preflight and again at factory construction for loaded records, and recorded per item in patch_run.json. F6 local integrity gates NOT implemented (locked limitation)",
     "tokens_hash": "pair tokens hash the donor capture must match (activation_capture convention)",
     "patch": "embedded in results.patched.json: spec + sha + null flag + per-item run record",
     "patch_failures.jsonl": "per-item recorded refusals (tokens/shape/length/site), never silent",
@@ -431,8 +432,9 @@ def _normalise_direction(value) -> dict:
 
 def _normalise_steering(value, sites, anchored) -> dict:
     """Syntax of the opt-in A3 ``steering`` block (pure; file/provenance checks live in
-    ``preflight_deltas``). Fail closed: anchored required with mode A1/A1D (A2 geometry
-    excluded per DESIGN_A3 section 4), exactly one site on an exact Gate-0b-shaped
+    ``preflight_deltas``). Fail closed: anchored required with mode A1/A1D/A2
+    (A2 segment-final admitted by SUPERVISED_TRACK sec.68, k=1 enforced by the
+    anchored normaliser), exactly one site on an exact Gate-0b-shaped
     ``transformer.layers.<N>`` layer, locked symbol coordinates, and ``vectors``
     exactly one locked cell form (``tgt`` / ``wrong`` / ``zs`` single, or the C6
     ``tgt+wrong`` sum in that order)."""
@@ -444,10 +446,12 @@ def _normalise_steering(value, sites, anchored) -> dict:
     if anchored is None:
         raise SpecError("steering mode requires the anchored block (steering applies at the "
                         "resolved anchored position; declare anchored {mode, k} alongside)")
-    if anchored.get("mode") == "A2":
-        raise SpecError("steering mode refuses anchored mode A2 (DESIGN_A3 section 4 excludes "
-                        "A2 geometry: a target-estimated Delta applied at the differing "
-                        "segment is not a locked A3 cell; use A1 or A1D)")
+    if anchored.get("mode") == "A2" and anchored.get("k", 1) != 1:
+        # A2 segment-final steering admitted under SUPERVISED_TRACK sec.68
+        # (the A3 DESIGN sec.4 exclusion lifted for that preregistered
+        # follow-up); the anchored normaliser already enforces k==1 for
+        # A2, this is defence in depth for direct _normalise_steering calls.
+        raise SpecError("steering mode A2 (segment-final) requires anchored k=1")
     if len(sites) != 1:
         raise SpecError(f"steering mode requires exactly one site, got {len(sites)} "
                         "(one Delta per held-out pair at one exact layer)")

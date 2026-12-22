@@ -554,11 +554,21 @@ def test_provenance_vector_names_must_match_file_arrays():
                                   vectors=["tgt"], k=1)
 
 
-def test_spec_steering_a2_refused():
-    # F5: DESIGN_A3 section 4 excludes A2 geometry from the locked A3 cells.
-    with pytest.raises(ap.SpecError, match="A2"):
-        ap.validate_spec(example_c1_spec(anchored={"mode": "A2", "k": 1}))
-    # A1 (target) and A1D (distant) remain the locked steering spans.
+def test_spec_steering_a2_segment_final_sec68():
+    # Sec.68 lifts the DESIGN_A3 sec.4 exclusion for the preregistered A2
+    # follow-up: segment-final steering at k=1 is admitted; A2 with k!=1
+    # still refuses (anchored normaliser); A1/A1D unchanged.
+    norm = ap.validate_spec(example_c1_spec(anchored={"mode": "A2", "k": 1}))
+    assert norm["anchored"] == {"mode": "A2", "k": 1}
+    with pytest.raises(ap.SpecError, match="A2 has no k"):
+        ap.validate_spec(example_c1_spec(anchored={"mode": "A2", "k": 2}))
+    # defence in depth: direct _normalise_steering call with A2 k!=1 refuses
+    # on its own check (not only via the upstream anchored normaliser)
+    with pytest.raises(ap.SpecError, match="k=1"):
+        ap._normalise_steering(
+            {"delta_files": {}, "vectors": ["tgt"], "coordinate_system": "symbol"},
+            [{"layer": "transformer.layers.12", "alpha": 1.0}],
+            {"mode": "A2", "k": 2})
     for mode in ("A1", "A1D"):
         norm = ap.validate_spec(example_c1_spec(anchored={"mode": mode, "k": 1}))
         assert norm["anchored"]["mode"] == mode
