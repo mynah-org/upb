@@ -1,0 +1,221 @@
+I can see the `END OF INPUT` marker and confirm all **9** inlined files (`TF_V3_ANALYSIS.md`, `EOS_LOSS_AUDIT.md`, `A3_READOUT_RECEIPT.md`, `GATE0B_RECEIPT.md`, `excerpt_60.md`, `excerpt_62.md`, `excerpt_64.md`, `excerpt_64c.md`, `tf_eos.py`).
+
+---
+
+## Evidence Classification Baseline (Across the 9 Files)
+
+**MEASURED FACTS:**
+1. **TF v3 paired differential (`TF_V3_ANALYSIS.md`)**: On unclipped judged items (seed 11, cfg 2), firing within 12 silence frames after `1.0*Tend` vastly exceeds `0.5*Tend`: `pv` 51%/48% vs 1% (discordant 38v0 / 36v0, $p \sim 10^{-11}$); `pt` 32%/36% vs 7% (discordant 9v2 / 10v2). All 12 paired $\Delta\text{logit}(k)$ CIs exclude 0 ($+8.05$ to $+9.81$ at $k=3$, falling to $+3.02$ to $+3.22$ at $k=12$). **However**, `D3A3000` and `PAR23` are near-identical in TF v3 (as in TF v1/E6), and ~49% of `pv` and ~64–68% of `pt` items still fail to cross `-1.0` within 12 silence frames at `1.0*Tend`.
+2. **Clipped overshoot (`excerpt_64c.md`, `tf_eos.py`)**: 6/34 judged `pt` items and 13/90 judged `pv` items had `Tend` from `D3A3000/items.jsonl` exceeding `gt_len_full` by **3–81 frames (0.24–6.5 s)**.
+3. **H1 pool audit & `_eos_loss` audit (`TF_V3_ANALYSIS.md`, `EOS_LOSS_AUDIT.md`)**: Replay pool trailing silence p90 = `1.0 s` (~12.5 frames) vs Arabic donor `0.15 s` (~1.9 frames). `_eos_loss` does **not** drop the longest-in-batch positive (collate allocates `t_max = max_len + 1`, positive sits at `t == L`).
+4. **Track S state (`excerpt_60.md`, `excerpt_62.md`)**: On the frozen 150-item / 81-speaker §62 panel, `D3a@3000` passes `/q/` (recall `0.446`, $\Delta+0.404$, CI-lo `+0.338`, AUC `0.893`, FA `0.038`; dose vs `B3b@2000` $+0.103\,[+0.023,+0.190]$; `D3b` context $+0.056\,[-0.004,+0.120]$ inconclusive). Promotion is blocked solely by `EOS_PATHOLOGY`: `PV` late `0.42–0.47` (inherited from `PAR23`, parent `0.500`; `B3b` lowest at `0.360`), `PT` premature `0.24–0.32` (emerges from 1k steps; `B3b` worst at `0.304`).
+5. **Track C state (`GATE0B_RECEIPT.md`, `A3_READOUT_RECEIPT.md`)**: On `TRIM25P-S23@500` (15 PT nasal pairs, clean gap `+3.43`), Gate-0b matched-donor transplant at L12 gives `+1.15` pooled (`a0.0`: `0.00`, `a0.5`: `+0.09`, `a1.0`: `+1.15`), passing `DIST` (`+0.04`) and `WRONGMOD` (`-0.36`). A3 LOPO steering (`k=1`) is **INCONCLUSIVE** (`C1` median `+0.212`, mean `+1.028`, pooled `-0.147`, floor `0.857`; `C9` exact `0.0`), while descriptives `C3` (wrong-delta, `+1.252`) and `C12` (`k=2` tgt, `+1.345`, mean `+2.264`) both exceed `C1`, even though paired `S = median[d(C1)-d(C3)] = +0.247` (`[-1.21,+0.79]`).
+
+**KEY WORKING HYPOTHESES (UNVERIFIED — MUST BE TESTED):**
+- **H-clock (urgent data-hygiene hypothesis)**: The 3–81 frame overshoot of `Tend` beyond `gt_len_full` suggests `reviews/20261221_eosmech/D3A3000/items.jsonl` may hold bounds labelled on **D3A3000's generated audio** rather than GT audio. If true, even unclipped TF v3 items had misaligned cuts relative to GT speech end (partially explaining why ~50–68% did not fire at `f1.0`), and Q2 **must** re-anchor to GT-audio `Tend_GT`.
+- **H-EOS-dual**: Inherited `PV` late (`0.42–0.50`) is driven by replay's high-variance trailing silence (p90 `1.0 s`, teaching EOS to wait ~12 frames after speech end), whereas `PAR23 -> D3a` `PT` premature (`0.24–0.32`, invisible in GT-TF v1/v3!) is driven by either (a) free-run acoustic/pause/rate shift on PT, (b) Arabic's `0.15 s` tail pulling EOS earlier (note the `B3b` anti-correlation: lowest `PV` late `0.360` paired with worst `PT` premature `0.304`), or (c) fast-speaking complete PT utterances misclassified against GT `end_min`.
+- **H-C-mismatch**: A3's failure relative to Gate-0b reflects a combination of Gate-0b's superlinear threshold (`+0.09` at `a0.5` $\to$ `+1.15` at `a1.0`) × LOPO projection shrinkage ($\alpha_{\text{eff}} < 1$), `k=1` vs `k=2` span coverage, vowel-conditioned direction heterogeneity (explaining `C1` mean `+1.028` vs median `+0.212`), and raw-mean norm/off-manifold leakage on `probe_frozen` (explaining `C3 = +1.252`).
+
+---
+
+## Q1 — H1 Speech-Bounds Trimming Intervention
+
+### 1. Which pools to trim & harmonized tail policy
+- **Trim BOTH replay pools AND Arabic donor** under one deterministic, harmonized target-end rule: keep `[0, speech_end + pad_s]` (leaving leading silence untouched in this screen so causal attribution stays strictly on trailing silence; log leading-silence quantiles in the receipt).
+- **Recommended `pad_s = 0.24 s` (3 frames at 12.5 FPS)** with a **25 ms cosine fade-out** at the cut point, **never** extending past EOF and **never** padding short files with synthetic digital silence.
+  - *Why both pools?* Trimming only replay leaves the top 10% Arabic outliers (`> 0.15 s`) uncontrolled; trimming only Arabic misses the `1.0 s` replay tail. Harmonizing both to `~0.24 s` removes the cross-pool EOS-target asymmetry (`1.0 s` vs `0.15 s`).
+  - *Why `0.24 s` rather than `0.0 s`?* `eos_replay.classify` defines good stops as `[Tend - 0.1 s, Tend + 0.6 s]`. Placing the `_eos_loss` positive (`t == L`) at `Tend + 0.24 s` centers the target safely inside the good window (0.34 s margin above premature, 0.36 s margin below late) and protects weak final consonants (`/p,t,k,q/`, fricatives, PT nasal codas) from VAD underestimation.
+
+### 2. Pre-training verification with existing STIT instruments (CPU, 0 GPU-h)
+Before any GPU training, run a full CPU audit (recording STIT commit `8b9631f` + versioned sidecar receipt per `docs/reproducibility.md`):
+1. **Pool distribution scan (`stit.speech_bounds`, `stit.audio`)**: Compute per-language (each replay language + Arabic) quantiles (p10/p50/p75/p90/p99) of original duration, `speech_end`, trailing silence, leading silence, active RMS, and noise-floor RMS. Check whether replay's `1.0 s` p90 is uniform across languages or concentrated in one corpus.
+2. **Removed-tail energy guardrail (`stit.acoustic` / `stit.audio`)**: For every trimmed file, verify the removed segment `[speech_end + pad_s, EOF]` has RMS within noise floor (e.g., $\ge 20\text{–}25\text{ dB}$ below active speech RMS and no localized energy peak). **Fail-closed rule**: if a file fails bounds confidence, has low SNR, or has a removed-tail energy spike, **leave that file untrimmed** (do not drop it, preserving exact 1:1 utterance-set identity with `D3a`) and log the untrimmed fraction (must be `< 5%` of pool to proceed).
+3. **Terminal phonetic-content preservation gate (`stit.asrtext` / `stit.recognition`)**: Run ASR/IPA on a stratified sample of `n = 150–200` utterances (oversampling weak codas: Arabic final `/q/`, stops, fricatives, PT final nasals/sibilants, and the top-20 largest trims), comparing **original vs trimmed**.
+   - **Pre-training hard gate**: final-2-phone / final-word deletion rate delta must be `<= 1.5%` overall and `0` systematic drops on Arabic `/q/` or PT nasal codas. If exceeded at `pad_s = 0.24 s`, widen to `0.32 s` (4 frames) and re-audit before training.
+
+### 3. Parent checkpoint, dose, and matched controls
+- **Recommended primary screen**: **Fresh `PAR23 (TRIM25P-S23@500) -> 1000 steps` (seed 23, save `@500` and `@1000`)**, identical recipe/optimizer/LR/utterance-set to `D3a`, compared directly against **existing `D3a@1000` (seed 23, untrimmed)**.
+  - *Why `PAR23 -> 1000` instead of `D3a@3000 -> +500`?*
+    1. **Cost (1 GPU)**: `D3a@1000` already exists with EOS dumps (`excerpt_62.md`), giving a **zero-GPU-cost matched untrimmed control**. Continuing from `D3a@3000` has no `D3a@3500` control, forcing **two** 500-step runs (= same 1000 training steps anyway) plus LR-schedule restart confounds.
+    2. **Diagnostic sensitivity**: `PT` premature (`0.24–0.32`) already emerges by 1000 steps (`excerpt_62.md`) and `PV` late (`0.42–0.50`) is already present from step 0, while `/q/` is already measurable (`~0.24` on R1B@1000).
+    3. **Resumability**: If `H1@1000` passes, you continue directly `H1@1000 -> 3000` with zero wasted compute.
+- **Separating target-end semantics from exposure/duration confounds (two-tier control)**:
+  - *Tier 1 (built into screen)*: Keep utterance sampling schedule and active-speech content 100% identical; record exact frame-ratio shift (below).
+  - *Tier 2 (run ONLY if `H1@1000` passes and before claiming mechanism or if retention shifts)*: **`pad-1.0s` matched-bounds control** (exact same `speech_end` detection, but keeping/padding to a uniform `1.0 s` tail vs `0.24 s`, OR a **duration-matched untrimmed** replay sub-sampling) to isolate target-end placement from shorter batch lengths / higher replay EOS-positive density.
+
+### 4. Donor/replay ratio (seconds & frames) and clean retention attribution
+Record all four ratios in the H1 dataset receipt before training:
+- $R_{\text{utt}} = N_{\text{AR}} / N_{\text{replay}}$ (**invariant** under 1:1 utterance preservation).
+- $R_{\text{speech}} = \sum T^{\text{speech}}_{\text{AR}} / \sum T^{\text{speech}}_{\text{replay}}$ (**invariant** if terminal phones are preserved).
+- $R_{\text{total}} = \sum L_{\text{AR}} / \sum L_{\text{replay}}$ (in seconds and 12.5 FPS frames): **will increase slightly** because replay loses trailing silence (~0.3–0.6 s/utt, roughly `-8%` to `-14%` total replay frames) while Arabic loses `< 2%`.
+- Per-pool EOS positive density $1 / \bar{L}_{\text{frames}}$: increases on replay, narrowing the positive-to-negative EOS-label ratio gap between Arabic and replay.
+- **Attribution rule**: Do **not** alter utterance sampling weights in the first screen (keep `R_utt` and `R_speech` locked to `D3a`). If `R_total` shifts by `> 15%` AND PT dual degrades, adjust replay utterance weight by $\bar{L}_{\text{replay,orig}} / \bar{L}_{\text{replay,trim}}$ in a follow-up rather than conflating two changes at once.
+
+### 5. Primary endpoints & Promote-vs-Abandon decision rule (`H1@1000` vs `D3a@1000`)
+- **Primary EOS endpoints** (frozen `PV11` + `PT11` EOS panels, `eos_replay.classify`):
+  1. `PV` late-stop rate (baseline `~0.42–0.47`).
+  2. `PT` premature-stop rate (baseline `~0.24–0.32`).
+  3. **Signed stop-error spread**: median AND **IQR / SD of `(stop_frame - Tend_gen)`** (essential to distinguish genuine **variance contraction** from a pure threshold/bias shift!).
+  4. Generated silent-tail duration (`dur_gen - speech_end_gen` via `stit.speech_bounds`, p50/p90).
+  5. Cap-hit rate and repetition/loop rate (hard gate: `loops == 0`).
+  6. **ASR completion split on PT premature** (`stit.asrtext`): separate true mid-utterance truncations from fast-speaking complete utterances.
+- **Retention & Arabic guards**: PT dual-bulk Q3 (`PASS`), Arabic `/q/` at 1000 steps (within `-0.05` of `D3a@1000`, FA `<= 0.15`), `ʕ` retained (`PASS`).
+- **Locked decision rule**:
+  - **PROMOTE to `H1@1000 -> 3000`**: `PV` late drops `>= 15 pp` (e.g., to `<= 0.29`) **AND** `PT` premature does **not** regress (`<= D3a@1000 + 0.03`, ideally drops `>= 8 pp`) **AND** `(stop - Tend)` IQR contracts **AND** `loops == 0`, caps `<= baseline + 1 pp`, PT dual PASS, `/q/` within `-0.05` of `D3a@1000`, `ʕ` PASS.
+  - **BIAS-TRADEOFF ONLY (HOLD & REDESIGN)**: `PV` late drops `>= 15 pp` **BUT** `PT` premature worsens `>= 5 pp` with flat `(stop - Tend)` IQR $\implies$ `0.24 s` pad only shifted the bias along the same curve; inspect ASR-completion split and increase `pad_s` or pair with free-run calibration.
+  - **ABANDON H1 (NEGATIVE)**: `PV` late drops `< 8 pp` AND `PT` premature drops `< 5 pp` despite verified training-tail collapse $\implies$ trailing silence is not the causal driver; stop H1 training and pivot via Q2 + free-run diagnostics.
+
+### 6. Key risks
+1. *Bounds clipping terminal phones* $\to$ mitigated by `0.24 s` pad + STIT ASR/energy gates + fail-closed skip.
+2. *Abrupt-EOF click / distribution shift* $\to$ mitigated by natural room-tone pad + 25 ms cosine fade-out (never hard-cut speech, never append digital zeros).
+3. *Bias shift trading PV late for PT premature* $\to$ mitigated by non-regression gate on `PT` premature + IQR contraction check (note `B3b`'s historical PV-late/PT-premature anti-correlation!).
+4. *Effective-dose shift via replay shortening* $\to$ mitigated by 1:1 utterance preservation + exact frame-ratio accounting.
+
+---
+
+## Q2 — Anti-Leakage Pause / Stretch / Compress TF Probe (`tf_eos.py`)
+
+### Critical prerequisite (before running Q2)
+Verify the source of the 3–81 frame `Tend` overshoot in `D3A3000/items.jsonl`. For Q2, **every manipulation and endpoint MUST be anchored to GT-audio speech end $T = T_{\text{end,GT}}$** computed directly on `row["audio"]` via `stit.speech_bounds` (asserting $28 \le T \le \text{gt\_len\_full}$, i.e., $\ge 2.24\text{ s}$ so all windows are disjoint).
+
+### Why TF v3 alone is under-identified (the `Timer × Silence` confound)
+TF v3 compared `1.0*T + sil` vs `0.5*T + sil`. An **open-loop timer gated by silence (`Timer(t >= T) AND Silence`)** predicts the exact same A1 pattern as closed-loop tracking — AND it **also** mimics closed-loop tracking under a naive `PAUSE_FULL` or `STRETCH_FULL` (because at $t = T$ speech is playing so silence is absent, and at $t = T' > T$ the timer has already expired when silence arrives!).
+Breaking `Timer × Silence` requires **symmetric fixed-elapsed-time contrasts**:
+- **Fixed $t = T$** (100% content vs 65–69% content, identical elapsed time $T$ and silence onset $T$), AND
+- **Fixed $t = 0.70T$** (100% compressed content vs 70% truncated content, identical elapsed time $0.70T$ and silence onset $0.70T$).
+
+### Manipulations on pre-encoded GT latent stream `gt[:T]` (all followed by `S = 25` silence frames)
+Let $t_{\text{ins}} = \text{round}(0.30\,T)$ and $D = \text{round}(0.35\,T)$ (for $T \ge 28$, $D \ge 10$; restrict primary paired denominator to $T \ge 35$ frames $= 2.8\text{ s}$ so $D \ge 13 > 12$, guaranteeing **zero window overlap** between $[T+1, T+12]$ and $[T'+1, T'+12]$, AND guaranteeing the pause $[0.30T, 0.65T)$ finishes strictly **before** original $T$, so active speech plays throughout $[T+1, T+12]$!).
+
+1. **`BASE_1.0`**: `gt[:T] + sil_25` (elapsed $T$, content $100\%$, silence at $T$).
+2. **`PAUSE_TRUNC_T`**: `gt[:0.30T] + pause(D) + gt[0.30T : 0.65T] + sil_25` (elapsed **$T$**, content **$65\%$**, silence at **$T$**).
+   - `pause(D)`: **Mimi-encoded natural quiet room-tone** (or `-45 dBFS` low-level pink noise encoded once via `_normalize`, *not* digital zeros and *not* raw latent Gaussian noise) to prevent a digital-zero splice artifact.
+3. **`PAUSE_FULL`**: `gt[:0.30T] + pause(D) + gt[0.30T : T] + sil_25` (elapsed **$1.35T$**, content **$100\%$**, silence at **$1.35T$**).
+4. **`STRETCH_TRUNC_T`**: Norm-preserving linear resample of `gt[:T]` to length $\text{round}(1.45T)$, then sliced to `[:T] + sil_25` (elapsed **$T$**, content **$69\%$**, **no pause splice**, silence at **$T$**).
+   - *Norm-preserving linear resample (3 lines in PyTorch)*: linearly interpolate `gt[:T]` AND linearly interpolate its per-frame L2 norms $\|g_i\|_2$, then rescale each interpolated frame to the interpolated norm. Eliminates BOTH exact frame-repeat leakage ($\Delta g = 0$) AND linear-interpolation norm shrinkage!
+5. **`COMPRESS_0.7`**: Norm-preserving linear resample of `gt[:T]` to length $T' = \text{round}(0.70T)$, then `+ sil_25` (elapsed **$0.70T$**, content **$100\%$**, silence at **$0.70T$**).
+6. **`BASE_0.7`**: `gt[:round(0.70T)] + sil_25` (elapsed **$0.70T$**, content **$70\%$**, silence at **$0.70T$**).
+
+*(Optional diagnostic audit, 0 extra cells needed if built into `PAUSE_FULL`: also log `window_fired` and `logit` during the mid-utterance pause `[0.30T+1, 0.30T+12]`!)*
+
+### Mechanism Prediction Matrix (4 Hypotheses)
+
+| Manipulation & Readout Window | (i) Open-loop Timer (`Timer` / `Timer×Sil`) | (ii) Closed-loop Boundary (final-phone align) | (iii) Graded Residual-Content Tracking | (iv) Acoustic-End / Silence Cue |
+|---|---|---|---|---|
+| **`BASE_1.0`** at $T + [1..12]$ | **HIGH** (fires) | **HIGH** (fires) | **HIGH** (fires) | **HIGH** (fires) |
+| **`PAUSE_TRUNC_T`** at $T + [1..12]$ *(matched $t=T$, 65% content)* | **HIGH** ($\Delta l \approx 0$ vs `BASE_1.0`) | **LOW** (strongly suppressed, $\Delta l \ll 0$) | **LOW** (strongly suppressed, $\Delta l \ll 0$) | **HIGH** ($\Delta l \approx 0$) |
+| **`STRETCH_TRUNC_T`** at $T + [1..12]$ *(matched $t=T$, 69% content, no splice)* | **HIGH** ($\Delta l \approx 0$) | **LOW** (suppressed, matches `PAUSE_TRUNC_T`) | **LOW** (suppressed, matches `PAUSE_TRUNC_T`) | **HIGH** ($\Delta l \approx 0$) |
+| **`PAUSE_FULL`** at orig $T + [1..12]$ *(active speech)* | **HIGH** (pure timer) / LOW (`Timer×Sil`) | **LOW** (still speaking) | **LOW** (still speaking) | **LOW** (active speech) |
+| **`PAUSE_FULL`** at shift $T' = 1.35T + [1..12]$ | **HIGH** | **HIGH** (recovers to `BASE_1.0`) | **HIGH** (recovers to `BASE_1.0`) | **HIGH** |
+| **`PAUSE_FULL`** *inside* pause $[0.30T+1..+12]$ | LOW (logit keeps rising with $t$) | LOW (logit flat) | LOW (**logit plateaus/freezes**, resumes in Part 2) | **HIGH / rises sharply** |
+| **`COMPRESS_0.7`** vs **`BASE_0.7`** at $0.70T + [1..12]$ *(matched $t=0.70T$, 100% vs 70%)* | **NULL** ($\Delta l \approx 0$; fires late near $t \approx T$) | **HIGH** (`COMPRESS_0.7 >> BASE_0.7`, fires immediately at $0.70T$) | **HIGH** (`COMPRESS_0.7 >> BASE_0.7`, fires immediately at $0.70T$) | **NULL** ($\Delta l \approx 0$, both fire) |
+| **Graded pre-end check**: `BASE_0.5` $\to$ `BASE_0.7` $\to$ `BASE_1.0` & speech logit slope | Monotone with $t$ | Flat until last ~3–5 frames of speech, then step jump at 100% | **Monotone rise** from `0.5` $\to$ `0.7` $\to$ `1.0` + freeze during pause | Flat across fractions |
+
+### Leakage & alignment controls (built into `tf_eos.py`)
+- **No frame-repeat as primary**: norm-matched linear resampling prevents $\Delta g = 0$ OOD detection and norm shrinkage (record mean step cosine similarity & norm ratio in `TF_RECEIPT.json`).
+- **Room-tone pause vs digital-silence end**: avoids mid-utterance digital-zero click triggering (iv); if `PAUSE_TRUNC_T` and `STRETCH_TRUNC_T` disagree materially (`|Δrate| > 15 pp`), splice/resampling artifact is flagged immediately.
+- **Bidirectional OOD guard**: any OOD artifact that merely suppresses EOS would fake closed-loop tracking in `STRETCH_TRUNC_T`, **but** would *fail* in `COMPRESS_0.7` (where the resampled stream must **increase** EOS firing above clean `BASE_0.7`!).
+- **Exact endpoints**: paired uncensored `window_fired` (12-frame post-end silence window) + paired $\Delta\text{logit}(k)$ at $k \in \{3, 6, 12\}$ for the 3 primary contrasts:
+  1. **Suppression (`t=T`)**: `BASE_1.0 - PAUSE_TRUNC_T` and `BASE_1.0 - STRETCH_TRUNC_T`
+  2. **Recovery (`T'=1.35T`)**: `PAUSE_FULL(T') - PAUSE_TRUNC_T(T)` and `PAUSE_FULL(T') - PAUSE_FULL(T)`
+  3. **Advance (`t=0.70T`)**: `COMPRESS_0.7 - BASE_0.7`
+
+### Minimal cell set & cost
+- **6 cells × 1 arm (`D3A3000`) × `pv` panel (90 judged items; ~65–75 qualifying with $T_{\text{end,GT}} \ge 35$ frames)** = **540 item-runs (~0.9–1.1 GPU-h on `dgx1`)**.
+  - *Why `D3A3000` + `pv` only first?* `PAR23` and `D3A3000` were indistinguishable in TF v3, and `pv` has the clean high-SNR signal (51% vs 1%, 38v0). Smoke `PAUSE_TRUNC_T` first (1 cell, 90 items, ~10 min), verify `TF_RECEIPT.json`, then run the remaining 5 cells.
+
+---
+
+## Q3 — Track C Diagnosis After A3 INCONCLUSIVE & Next Experiment
+
+### Why Gate-0b (`+1.15`, clean falsifiers) did not appear as an A3 LOPO effect (`+0.212` median, `C3 = +1.252`, `C12 = +1.345`)
+1. **Estimand mismatch is RULED OUT as an explanation (measured fact)**: `A3_READOUT_RECEIPT.md` reports the Gate-0b pooled-token estimand for `C1` as **`-0.147`** (worse than the per-pair median `+0.212`). Switching estimands does not recover the signal.
+2. **Gate-0b superlinear threshold × LOPO projection shrinkage (high-probability hypothesis)**: Gate-0b was sharply non-linear in dose (`a0.0`: `0.00`, `a0.5`: **`+0.09`**, `a1.0`: **`+1.15`**). Replacing pair-specific $d_i = h_{\text{mod},i} - h_{\text{host},i}$ with the LOPO average $\Delta_{-i} = \frac{1}{14}\sum_{j\ne i} d_j$ yields an effective projection onto $d_i$ of $\alpha_{\text{eff},i} = (\Delta_{-i}\cdot d_i)/\|d_i\|^2 < 1$. If $\alpha_{\text{eff}} \approx 0.3\text{–}0.6$, `C1` lands directly inside Gate-0b's `a0.5` dead zone (`+0.09`).
+3. **Heterogeneous / vowel-conditioned directions (strong clue in the data)**: In Gate-0b, median (`+1.15`) $\approx$ mean (`+1.14`). In A3 `C1`, **mean is `+1.028` while median is `+0.212` and pooled median is `-0.147`**. Furthermore, `median(C1 - C3) = +0.247 > 0` even though `median(C1) = +0.212 << median(C3) = +1.252`! That mathematically requires strong pair-to-pair heterogeneity (a subset of pairs aligns well with $\Delta_{\text{nasal}}$, while a different subset blows up under `C3`).
+4. **Span mismatch (`k=1` vs `k=2`) & downstream KV-bypass competition**: By L12, modifier information has likely diffused across adjacent CPE symbols (vowel + modifier/coda), and L0–L11 KV cache still carries the unmodified oral host (`KV-bypass`, confirmed by null abolition in both Gate-0b `+0.08` and A3 `C11` `+0.242`). Steering only `k=1` leaves neighboring L12 positions reinforcing the oral KV state, whereas `C12` (`k=2`) jumped to median **`+1.345`** (mean `+2.264`).
+5. **Raw-mean norm mismatch & off-manifold probe leakage explaining `C3 = +1.252` vs Gate-0b `WRONGMOD = -0.36`**:
+   - Gate-0b `WRONGMOD` inserted an **on-manifold** length-marked hidden state (`-0.36`).
+   - A3 `C3` added an **unnormalized raw-mean** length vector (`DECISION 4: no renormalisation`) onto an oral state. If $\|\Delta_{\text{wrongmod}}\| > \|\Delta_{\text{nasal}}\|$, OR if off-manifold vowel-lengthening perturbations push `probe_frozen` positive (PT nasal vowels are naturally longer/spectrally flatter than oral vowels!), then `C3 = +1.252` — and potentially `C12 = +1.345`! — could be a **non-specific perturbation/duration artifact**, NOT specific nasal steering.
+
+### Mandatory 0-GPU CPU pre-check (10 min, existing Gate-0b capture NPZs + `a3_readout.json`)
+Before queueing any Track C GPU cell, compute on CPU:
+- Pairwise cosine matrix $\cos(d_i, d_j)$ at L12 (stratified **same host vowel vs different host vowel**) and top-$k$ SVD explained variance of $\{d_i\}_{i=1..15}$.
+- $\|\Delta_{\text{nasal}}\|$, $\|\Delta_{\text{wrongmod}}\|$, $\cos(\Delta_{\text{nasal}}, \Delta_{\text{wrongmod}})$, and per-pair $\alpha_{\text{eff},i}$.
+- Per-pair table of `(d_Gate0b, d_C1, d_C3, d_C12, vowel, n_tokens)` to resolve the `S = +0.247` vs `C3 = +1.252` inversion.
+
+### Recommended ONE next discriminating Track C GPU experiment (no training; generation/scoring only)
+**`L12 k=2 Specificity + Cross-Pair Transplant Decomposition`** (same `TRIM25P-S23@500`, 15-pair PT nasal pool, frozen readout legs + vowel-duration acoustic check to detect length-leakage).
+**8 compact cells (~1.0–1.3 GPU-h total on `dgx1`, smoke `ID_0` + `K2_TGT_1.0` first)**:
+1. `ID_0`: `alpha = 0` at `k=2` (must be exact `0.00`).
+2. `K2_TGT_0.5`: LOPO $\Delta_{\text{nasal}}$ at `k=2`, `alpha = 0.5` (dose-response leg).
+3. `K2_TGT_1.0`: LOPO $\Delta_{\text{nasal}}$ at `k=2`, `alpha = 1.0` (primary target, replicates `C12`).
+4. `K2_WRONGMOD_NM_1.0`: **Norm-matched** LOPO $\Delta_{\text{wrongmod}}$ at `k=2` (scaled to exact $\|\Delta_{\text{nasal}}\|$) — directly tests whether `C12` beats wrong-modifier once norm is controlled!
+5. `K2_RAND_NM_1.0`: **Norm-matched random orthogonal direction** at `k=2` (same L2 norm as $\Delta_{\text{nasal}}$, orthogonal to $\Delta_{\text{nasal}}$ inside the L12 span subspace) — directly tests off-manifold perturbation sensitivity of `probe_frozen`!
+6. `K2_DIST_1.0`: LOPO $\Delta_{\text{nasal}}$ at `k=2` on distant span ($\ge 4$ symbols downstream) — spatial locality control.
+7. `XPAIR_TRANSPLANT_1.0`: **Cross-pair single-donor delta transplant** $h_{\text{host},i} + (h_{\text{mod},j} - h_{\text{host},j})$ for $j \ne i$ at `k=2` (paired **same-vowel $j$** where available, with same-vowel vs cross-vowel strata reported) — tests full-norm transferable direction without mean-cancellation, directly bridging to the Neon #18 pivot!
+8. `K2_ABOLISH_1.0`: `mod` host with $-\Delta_{\text{nasal}}$ at `k=2`, `alpha = 1.0` (bidirectionality check; **explicitly carries the L0–L11 KV-bypass caveat** — null is expected under KV-bypass, whereas a *positive* shift in the wrong direction flags non-specific perturbation, and a negative shift would show `k=2` overcomes KV-bypass).
+
+### Locked Decision Rule (Progress vs Closure)
+- **PROGRESS (Shared linear nasal steering at L12 `k=2` PROVISIONALLY SUPPORTED)**:
+  - `K2_TGT_1.0` median $\ge 0.86$ (25% of clean gap), CI95 $> 0$, dose monotone (`0 = ID_0 < K2_TGT_0.5 < K2_TGT_1.0`) **AND**
+  - **Both specificity margins pass**: `median[d(K2_TGT_1.0) - d(K2_WRONGMOD_NM_1.0)] > 0` (CI95 $> 0$) AND `median[d(K2_TGT_1.0) - d(K2_RAND_NM_1.0)] > 0` (CI95 $> 0$) **AND**
+  - Null controls inside band: `|median(K2_DIST_1.0)| <= 0.25 * median(K2_TGT_1.0)` and `|median(K2_RAND_NM_1.0)| <= 0.25 * median(K2_TGT_1.0)`.
+- **CLOSURE OF GLOBAL LINEAR L12 STEERING $\to$ PIVOT TO NEON #18**:
+  - Either `K2_WRONGMOD_NM_1.0` or `K2_RAND_NM_1.0` fails specificity (proving `C3`/`C12` were off-manifold probe artifacts $\implies$ audit `probe_frozen` sensitivity & close linear steering), OR `K2_TGT_1.0` fails while `XPAIR_TRANSPLANT_1.0` succeeds specifically on same-vowel pairs (proving a **vowel-conditioned**, not global, representation $\implies$ route to Neon #18 `mod_A <-> mod_B` / vowel-factorized analysis), OR both fail (Gate-0b was item-specific).
+
+---
+
+## Q4 — Routing: H8-lite Status & High-Value Pre-Training Diagnostics
+
+### 1. Is H8-lite correctly excluded, and what evidence tonight reopens it?
+- **YES, correctly excluded right now** — both procedurally (locked sec.64c A1 branch rule) and scientifically (Track S forbids adding auxiliary losses before ruling out the measured H1 target-end mismatch; `_eos_loss` label drop is falsified).
+- **However, the exclusion is conditional**, because TF v3 did not separate closed-loop tracking from `Timer × Silence`, and ~50–68% of items still failed to fire within 12 frames at `f1.0`.
+- **Concrete reopening triggers tonight** (any ONE legitimately reopens a newly preregistered H8-lite):
+  1. **Q2 falsifies closed-loop tracking**: On `pv`, `PAUSE_TRUNC_T` and `STRETCH_TRUNC_T` fail to suppress EOS relative to `BASE_1.0` (`|Dl(k3)| < 2.0` and firing drop `< 15 pp`) **AND/OR** `COMPRESS_0.7` fails to advance EOS over `BASE_0.7` $\implies$ the backbone is running an open-loop timer, so data trimming alone cannot create closed-loop remaining-content awareness.
+  2. **H1 trimming fails on clean bounds**: `H1@1000` shows a clean **NEGATIVE** (`PV` late drops `< 8 pp` and `PT` premature drops `< 5 pp`, or pure bias tradeoff with flat IQR) despite verified collapse of training trailing silence.
+  - *Contrast (when NOT to reopen H8-lite)*: If Q2 confirms genuine closed-loop tracking **and** free-run diagnostics show `PT` premature is caused by self-generated pauses/drift, the right intervention is **H2 (rollout/latent-noise robustness)** or prosody stabilization — **not** H8-lite.
+
+### 2. High-value diagnostics before committing to training tonight
+**Zero-GPU CPU diagnostics (Phase 0, ~30–40 min total on `cpu.sh` / Mac):**
+1. **`items.jsonl` clock & 81-frame overshoot audit + TF v3 `logit(k)` curve (`k=1..25`)**: Verify whether `D3A3000/items.jsonl` bounds are on D3A3000 generated audio vs GT audio, compute true `Tend_GT` via `stit.speech_bounds`, and check why `Dl(k)` dropped from `+9.6` ($k=3$) to `+3.0` ($k=12$).
+2. **Free-run PT-premature decomposition on existing `PAR23` & `D3A3000` dumps (`stit.speech_bounds` + `stit.asrtext`)**: Classify every "premature" PT utterance into: (a) **true mid-utterance truncation at a self-generated pause**, (b) **true truncation mid-speech**, or (c) **fast-speaking complete utterance** (all text spoken, stopped cleanly, misclassified against GT `end_min`). Directly resolves why `PAR23` and `D3A3000` look identical in TF yet differ in free-run PT premature!
+3. **H1 pool bounds + terminal-phone STIT audit** (Q1 §2) and **Track C L12 capture geometry check** (Q3 CPU pre-check).
+
+**Tiny optional GPU diagnostic (~0.15–0.20 GPU-h, 2 cells × 34 `pt` items, if CPU Diagnostic #2 shows real truncations):**
+- **Self-generated-prefix TF swap (`D3A3000` free-run PT audio fed as TF latents into BOTH `PAR23` and `D3A3000`)**:
+  - If **`PAR23` also fires early** on `D3A3000`'s generated latents $\implies$ the regression is in `D3A3000`'s *generated PT acoustics/pauses*, not the EOS head.
+  - If **only `D3A3000` fires early** on its own latents $\implies$ exposure-bias / off-GT-manifold EOS hypersensitivity (points to H2).
+
+---
+
+## Ranked Tonight-Plan (Single GPU: `dgx1`, Cheapest Discriminating First)
+
+**Phase 0 (CPU-only, ~35 min, 0 GPU-h — start immediately; overlap H1 audit with Exp 1):**
+- Run CPU Diagnostics 1 (`Tend_GT` vs `items.jsonl` overshoot), 2 (`PT` premature ASR/pause decomposition), 3a (H1 pool bounds + terminal-phone preservation receipt), and 3b (Track C L12 geometry + `a3_readout.json` per-pair table).
+
+**Sequential `dgx1` Queue (~3.5–4.8 GPU-h total, smoke-first on every new wrapper):**
+
+1. **Experiment 1 — Q2 Anti-Leakage Pause/Stretch/Compress TF Probe (`~1.0 GPU-h`, + optional `0.2 GPU-h` PT self-prefix swap)**
+   - `tf_eos.py` extended with `PAUSE_TRUNC_T`, `PAUSE_FULL`, `STRETCH_TRUNC_T`, `COMPRESS_0.7`, `BASE_0.7`, `BASE_1.0` anchored strictly to verified `Tend_GT`; `D3A3000`, `pv` panel (6 cells × 90 items = 540 runs; smoke `PAUSE_TRUNC_T` first).
+   - *Gate*: Decides closed-loop vs `Timer × Silence` (controls H8-lite reopening).
+2. **Experiment 2 — Q1 H1 Speech-Bounds Trimming Screen (`~1.6–2.2 GPU-h`)** *(swap after Exp 3 if Phase 0 H1 terminal-phone audit requires adjusting `pad_s`)*
+   - Train `PAR23 -> 1000` (seed 23, save `@500/@1000`, harmonized `pad = 0.24 s` + 25 ms fade on replay + AR, 1:1 utterance set) vs existing `D3a@1000`; score EOS (`PV11`/`PT11` + `stop - Tend` IQR + silent-tail + ASR completion), `PT` dual, `AR` `/q/` + `ʕ` guard.
+   - *Gate*: Promotes `H1@1000` to `3000`-step continuation vs bias-redesign vs abandon.
+3. **Experiment 3 — Q3 Track C `k=2` Specificity + Cross-Pair Transplant (`~1.0–1.3 GPU-h`)**
+   - 8 cells on `TRIM25P-S23@500` (15 PT nasal pairs): `ID_0`, `K2_TGT_{0.5,1.0}`, `K2_WRONGMOD_NM_1.0`, `K2_RAND_NM_1.0`, `K2_DIST_1.0`, `XPAIR_TRANSPLANT_1.0`, `K2_ABOLISH_1.0` (smoke `ID_0` + `K2_TGT_1.0` first).
+   - *Gate*: Decides progress on `k=2` linear steering vs closure & Neon #18 pivot.
+
+### What NOT to Run Tonight
+- **No H8-lite training** (excluded by locked A1 branch; awaits Q2 falsifier or H1 negative).
+- **No 3000-step H1 run or second-seed H1 replica** (unscreened transform on 1 GPU; screen at 1000 steps against existing `D3a@1000` first).
+- **No `D3a@3000 + 500` H1 continuation without a matched `+500` untrimmed control** (uninterpretable step/LR-restart confound).
+- **No A3 `k=1` alpha sweeps or larger-N steering** (disallowed by sec.65; leaves `C3` specificity inversion unresolved).
+- **No `D3a@3000` promotion `PV47S` caps-8** (promotion is already blocked by `EOS_PATHOLOGY`).
+- **No Q2 run using unverified `D3A3000/items.jsonl` bounds** (must re-anchor to `Tend_GT` after resolving the 81-frame overshoot).
+- **Zero jobs on `dgx2`** (reserved for independent project).
+
+---
+
+## Verdict
+
+**PROCEED (CONDITIONAL ON PHASE 0 CPU CHECKS)** with the 3-step sequential `dgx1` plan above: **(1) Q2 anti-leakage TF probe anchored to `Tend_GT` $\to$ (2) Q1 `PAR23 -> 1000` harmonized `0.24 s`-pad H1 screen vs existing `D3a@1000` $\to$ (3) Q3 `k=2` norm-matched specificity + cross-pair transplant**, keeping H8-lite **EXCLUDED** unless Q2 falsifies closed-loop tracking or H1 fails cleanly. *(Scientific recommendation only; not an implementation test, release gate, or owner GO.)*
