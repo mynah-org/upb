@@ -7,6 +7,19 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## NOTTE 2026-12-22→23 — finestra autonoma aperta (owner GO, fino ~08:00–09:00 CET 23/12)
+
+**Allocation vincolo (owner, 2026-12-22 sera; temporaneo, non modifica
+l'infrastruttura):** dgx1 (`ssh dgx`) dedicata UPB; dgx2 (`ssh dgx2`)
+riservata al progetto indipendente Pocket Duplex — solo consultazione
+leggera (file/hash/trasferimenti), nessun training/generazione/scoring
+UPB, nessuna modifica a code/processi/ambienti dgx2. Verificato
+20:28Z: nessuna entry UPB PENDING/RUNNING sulla standalone dgx2
+(861 PASS terminali + 1 HELD storico); gli orfani python inline
+(PID 824732/1223332) sono stati fermati su GO owner esplicito
+prima di questa finestra. Budget iniziale finestra: **202.099/380**
+(guard dgx, 20:28Z).
+
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
 - **Budget: 200.207/380 GPU-h** (guard riletti 06:26Z, entrambi concordi;
