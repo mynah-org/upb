@@ -12,8 +12,9 @@ eos_trace (fail-closed). Injection stops at GT end (tail free-runs).
 
 TF v3 (SUPERVISED_TRACK sec.64c, Neon-paired differential): --trim-frac
 {1.0,0.5} slices pre-encoded GT latents at round(frac*Tend_frames)
-(Tend = midpoint of labelled [end_min,end_max], audio clock, FPS=12.5)
-and --silence-continue S appends S Mimi-encoded digital-silence latent
+(Tend = midpoint of labelled [end_min,end_max], audio clock, FPS=12.5;
+a request beyond the encoded GT is clipped to the encoded length and
+recorded) and --silence-continue S appends S Mimi-encoded digital-silence latent
 frames (encoded once per run, normalized identically) after the trim
 instead of a free tail. Primary endpoint per judged item: uncensored
 firing (any exact logit > -1) in the 12 logits after the last
@@ -107,6 +108,18 @@ def trim_length(frac, end_min, end_max, fps=FPS):
     """GT latent frames kept: round(frac * Tend_frames), audio clock."""
     tend = 0.5 * (float(end_min) + float(end_max)) * fps
     return int(round(frac * tend))
+
+
+def clip_trim(requested, available):
+    """Effective trim actually fed: min(requested, encoded GT frames).
+
+    A labelled Tend beyond the encoded audio (smoke pt11v3f10: 6/34
+    judged items, overshoot 3-81 frames) cannot be sliced further
+    than the audio that exists; silence then starts at the physical
+    audio end. The requested length is recorded per item and clipped
+    items leave the paired primary denominator (sec.64c amended).
+    """
+    return min(int(requested), int(available))
 
 
 def silence_endpoint(logits, trim_len, silence_len=0,
@@ -358,35 +371,31 @@ def main(argv: list[str]) -> int:
             gt = encode_gt(row["audio"])
             gt_len_full = int(gt.shape[0])
             trim_len_val = None
+            trim_requested = None
             sil_len = 0
             it = items.get(row["filename"])
             if trim_frac is not None:
                 if it is not None and it.get("end_min") is not None \
                         and it.get("end_max") is not None:
-                    n = trim_length(trim_frac, it["end_min"], it["end_max"])
-                    if n <= 0:
-                        raise RuntimeError(f"trim length {n} for {row['filename']}")
-                    if n > gt_len_full:
+                    n_req = trim_length(trim_frac, it["end_min"], it["end_max"])
+                    if n_req <= 0:
                         raise RuntimeError(
-                            f"trim length {n} exceeds encoded GT {gt_len_full} "
-                            f"for {row['filename']} (slice would be a no-op and "
-                            f"silence would start one step early)")
-                    gt = gt[:n]
-                    trim_len_val = n
+                            f"trim length {n_req} for {row['filename']}")
+                    trim_requested = n_req
+                    trim_len_val = clip_trim(n_req, gt_len_full)
+                    gt = gt[:trim_len_val]
                     if silence_n > 0:
                         gt = torch.cat([gt, silence_latents(silence_n)], 0)
                         sil_len = silence_n
             elif trim_content_end:
                 if it is not None and it.get("end_max") is not None:
-                    n = int(round(float(it["end_max"]) * FPS))
-                    if n <= 0:
-                        raise RuntimeError(f"trim length {n} for {row['filename']}")
-                    if n > gt_len_full:
+                    n_req = int(round(float(it["end_max"]) * FPS))
+                    if n_req <= 0:
                         raise RuntimeError(
-                            f"trim length {n} exceeds encoded GT {gt_len_full} "
-                            f"for {row['filename']}")
-                    gt = gt[:n]
-                    trim_len_val = n
+                            f"trim length {n_req} for {row['filename']}")
+                    trim_requested = n_req
+                    trim_len_val = clip_trim(n_req, gt_len_full)
+                    gt = gt[:trim_len_val]
             state["armed"] = {"filename": row["filename"], "gt": gt,
                               "logit_start": len(state["logits"])}
             state["step"] = 0
@@ -395,6 +404,7 @@ def main(argv: list[str]) -> int:
                                              else gt_len_full),
                                   "gt_len_full": gt_len_full,
                                   "trim_len": trim_len_val,
+                                  "trim_requested": trim_requested,
                                   "silence_len": sil_len,
                                   "trim_frac": trim_frac,
                                   "logit_start": len(state["logits"])})
@@ -446,6 +456,11 @@ def main(argv: list[str]) -> int:
                                     if a.get("trim_len") is not None)
         receipt["n_silenced"] = sum(1 for a in state["arms"]
                                      if a.get("silence_len", 0) > 0)
+        receipt["n_trim_clipped"] = sum(
+            1 for a in state["arms"]
+            if a.get("trim_requested") is not None
+            and a.get("trim_len") is not None
+            and a["trim_requested"] > a["trim_len"])
         if trim_frac is not None and receipt["n_trimmed"] == 0:
             receipt["error"] = "trim-frac run trimmed no item (no judged items?)"
             ok = False
@@ -489,6 +504,7 @@ def main(argv: list[str]) -> int:
                           "fired": bool(fired), "gt_len": arm["gt_len"],
                           "gt_len_full": arm.get("gt_len_full"),
                           "trim_len": arm.get("trim_len"),
+                          "trim_requested": arm.get("trim_requested"),
                           "silence_len": arm.get("silence_len", 0),
                           "trim_frac": arm.get("trim_frac"),
                           "window_fired": ep["window_fired"],

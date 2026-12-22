@@ -2950,9 +2950,14 @@ tests/test_tf_eos_v3.py):
   --trim-content-end flag (mutually exclusive trims). Flag values
   are canonical-spelling only (frac exactly "1.0"/"0.5", silence
   exactly "0"/"25", `--trim-content-end` exactly "0"/"1"; `=` forms
-  refused) and a trim longer than the encoded GT refuses the run
-  (review F1/F2/F4/F6, reviews/20261222_tfrev3/; amended before any
-  v3 batch entry ran).
+  refused; review F1/F2/F6, reviews/20261222_tfrev3/). A requested
+  trim longer than the encoded GT is CLIPPED to the encoded length
+  (silence then starts at the physical audio end), recorded per
+  item as trim_requested vs trim_len with a receipt count, and
+  clipped items leave the paired primary denominator — smoke
+  pt11v3f10 evidence: 6/34 judged pt items overshoot by 3-81
+  frames, so refuse-the-run (the first F4 fix) would have killed
+  the batch; amended before any v3 batch entry ran.
 - Index convention (hook-pinned): exact[0] is the boundary step (no
   injection); GT frame i is injected at step i+1, so the last
   GT-influenced logit index is trim_len and silence-relative logit

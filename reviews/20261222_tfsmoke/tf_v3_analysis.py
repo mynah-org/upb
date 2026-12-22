@@ -54,13 +54,27 @@ def analyse_pair(name, f10, f05):
     paired = [fn for fn in common
               if f10[fn].get("tend_frames") is not None
               and f05[fn].get("tend_frames") is not None]
+    def clipped(r):
+        # New traces: trim_requested > trim_len (effective). Legacy
+        # smoke traces (pre-clip code): gt_len held the requested
+        # length, detectable against gt_len_full.
+        req = r.get("trim_requested")
+        if req is not None:
+            return r.get("trim_len") is not None and req > r["trim_len"]
+        return (r.get("gt_len") is not None and r.get("gt_len_full") is not None
+                and r["gt_len"] > r["gt_len_full"])
+
     # Censored windows report window_fired=None and are excluded from
-    # the paired denominator (sec.64c as amended after review F3).
+    # the paired denominator (sec.64c as amended after review F3);
+    # clipped items (labelled Tend beyond the encoded audio) are
+    # likewise excluded and counted (sec.64c clip amendment).
     judged = [fn for fn in paired
               if f10[fn].get("window_fired") is not None
               and f05[fn].get("window_fired") is not None
               and not f10[fn].get("window_censored")
-              and not f05[fn].get("window_censored")]
+              and not f05[fn].get("window_censored")
+              and not clipped(f10[fn]) and not clipped(f05[fn])]
+    n_clipped = sum(1 for fn in paired if clipped(f10[fn]) or clipped(f05[fn]))
     both = sum(1 for fn in judged if f10[fn]["window_fired"] and f05[fn]["window_fired"])
     f10_only = sum(1 for fn in judged if f10[fn]["window_fired"] and not f05[fn]["window_fired"])
     f05_only = sum(1 for fn in judged if f05[fn]["window_fired"] and not f10[fn]["window_fired"])
@@ -71,6 +85,7 @@ def analyse_pair(name, f10, f05):
         "pair": name,
         "n_judged_paired": len(judged),
         "n_paired_excluded_censored": len(paired) - len(judged),
+        "n_paired_clipped_either_cell": n_clipped,
         "n_both_fire": both,
         "n_f10_only": f10_only,
         "n_f05_only": f05_only,

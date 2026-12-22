@@ -21,9 +21,17 @@ cell is re-run under the fixed code with a fresh output dir):
   Censored => window_fired=null (unknown); paired analysis excludes
   censored items from the denominator and counts them separately.
   Test now pins a partial-window crossing staying null.
-- F4 (no trim_len <= GT-length guard): FIXED in both trim branches;
-  the run refuses (FAILED receipt) instead of silently shifting
-  silence by one step.
+- F4 (no trim_len <= GT-length guard): FIXED AMENDED after the
+  smoke. First fix refused the run; smoke pt11v3f10 (pre-fix code)
+  then showed 6/34 judged pt items with labelled Tend beyond the
+  encoded audio (overshoot 3-81 frames), so refuse-the-run would
+  kill every batch cell. Final fix: clip the effective trim to the
+  encoded GT length in both trim branches, record trim_requested
+  vs trim_len per item plus a receipt n_trim_clipped count, and
+  exclude clipped items from the paired primary denominator
+  (sec.64c amended; analysis script counts them). Silence starts
+  at the physical audio end for clipped items, which is exactly
+  the stream-end the differential contrasts against 0.5*Tend.
 - F5 (all-unjudged run still COMPLETE): FIXED. Receipt gains
   n_trimmed/n_silenced; a frac run trimming nothing, or a silence
   run silencing nothing, is FAILED with no traces written.

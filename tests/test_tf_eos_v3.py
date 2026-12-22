@@ -81,6 +81,13 @@ def test_trim_length_hand_values():
     assert tf.trim_length(0.5, 4.0, 4.0) == 25
 
 
+def test_clip_trim_effective_length():
+    assert tf.clip_trim(50, 50) == 50
+    assert tf.clip_trim(30, 50) == 30
+    assert tf.clip_trim(211, 130) == 130  # smoke pt__9217 overshoot case
+    assert tf.clip_trim(131, 128) == 128
+
+
 def test_silence_endpoint_indexing_and_firing():
     # exact[i] = i-20; trim_len=10, silence 25 -> silence k at exact[10+k]
     logits = [float(i - 20) for i in range(40)]
