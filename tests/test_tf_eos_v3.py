@@ -1,11 +1,15 @@
 """Pure tests for the TF v3 helpers in experiments/r9/next/tf_eos.py
 (sec.64c paired Tend vs 0.5*Tend trim + silence continuation).
 
-Mutation target: the failure modes are (a) accepting an unpreregistered
-trim fraction or a silence continuation without a frac trim (the cell
-would silently not be the paired differential), (b) an off-by-one in
-the silence-relative logit indexing (the endpoint would read GT-side
-logits), and (c) counting a censored/short run as firing or not firing.
+Mutation targets (incl. reviews/20261222_tfrev3 findings):
+(a) accepting an unpreregistered trim fraction, a non-25 silence
+length, an `=`-form spelling or a loose spelling — the run would
+silently not be the paired differential cell; (b) an off-by-one in
+the silence-relative logit indexing or window bounds — the endpoint
+would read GT-side or free-tail logits; (c) counting a censored or
+partial window as firing (F3: window_fired must be None there);
+(d) labelling free-tail steps as silence-relative when the fed
+silence is shorter than k.
 """
 import importlib.util
 from pathlib import Path
@@ -39,12 +43,29 @@ def test_parse_valid_cells():
     ["--trim-frac", "0.75"],
     ["--trim-frac", "0"],
     ["--trim-frac", "abc"],
+    ["--trim-frac", "1"],
+    ["--trim-frac", "01"],
+    ["--trim-frac", "1e0"],
+    ["--trim-frac", "+1.0"],
+    ["--trim-frac", "0.50"],
     ["--trim-frac", "1.0", "--trim-frac", "0.5"],
+    ["--trim-frac", "1.0", "--silence-continue", "25",
+     "--silence-continue", "25"],
+    ["--trim-frac=1.0"],
+    ["--trim-frac", "1.0", "--silence-continue=25"],
+    ["--trim-content-end=1"],
     ["--silence-continue", "25"],
     ["--trim-content-end", "1", "--silence-continue", "25"],
     ["--trim-frac", "1.0", "--silence-continue", "-1"],
     ["--trim-frac", "1.0", "--silence-continue", "2.5"],
+    ["--trim-frac", "1.0", "--silence-continue", "3"],
+    ["--trim-frac", "1.0", "--silence-continue", "26"],
+    ["--trim-frac", "1.0", "--silence-continue", "025"],
+    ["--trim-frac", "1.0", "--silence-continue", "+25"],
     ["--trim-frac", "1.0", "--trim-content-end", "1"],
+    ["--trim-content-end", "01"],
+    ["--trim-content-end", "true"],
+    ["--trim-content-end", "1.0"],
 ])
 def test_parse_refusals(rest):
     with pytest.raises(SystemExit):
@@ -61,9 +82,9 @@ def test_trim_length_hand_values():
 
 
 def test_silence_endpoint_indexing_and_firing():
-    # exact[i] = i-20; trim_len=10 -> silence k at exact[10+k]
-    logits = [float(i - 20) for i in range(30)]
-    ep = tf.silence_endpoint(logits, 10)
+    # exact[i] = i-20; trim_len=10, silence 25 -> silence k at exact[10+k]
+    logits = [float(i - 20) for i in range(40)]
+    ep = tf.silence_endpoint(logits, 10, 25)
     assert ep["window_censored"] is False
     assert ep["window_fired"] is True  # exact[22]=2 > -1 inside window
     assert ep["logit_silence_k3"] == -7.0   # exact[13]
@@ -71,28 +92,80 @@ def test_silence_endpoint_indexing_and_firing():
     assert ep["logit_silence_k12"] == 2.0   # exact[22]
 
 
+def test_silence_endpoint_window_bounds_pinned():
+    base = [-5.0] * 40
+    # only the last window logit (trim+12) fires -> fired
+    logits = list(base); logits[22] = 0.0
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is True
+    # only trim+13 (first post-window logit) fires -> not fired
+    logits = list(base); logits[23] = 0.0
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is False
+    # only trim+0 (last GT-influenced logit) fires -> not fired
+    logits = list(base); logits[10] = 0.0
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is False
+    # only the first silence logit (trim+1) fires -> fired
+    logits = list(base); logits[11] = 0.0
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is True
+
+
 def test_silence_endpoint_strict_threshold():
     # logit exactly -1.0 must NOT count as firing (strict > -1)
-    logits = [-5.0] * 30
+    logits = [-5.0] * 40
     logits[15] = -1.0
-    ep = tf.silence_endpoint(logits, 10)
-    assert ep["window_fired"] is False
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is False
     logits[16] = -0.999
-    assert tf.silence_endpoint(logits, 10)["window_fired"] is True
+    assert tf.silence_endpoint(logits, 10, 25)["window_fired"] is True
 
 
-def test_silence_endpoint_censored_short_run():
+def test_silence_endpoint_censored_short_run_unknown_not_fired():
     logits = [-5.0] * 15  # ends before trim+13
-    ep = tf.silence_endpoint(logits, 10)
+    ep = tf.silence_endpoint(logits, 10, 25)
     assert ep["window_censored"] is True
-    assert ep["window_fired"] is False  # loop-end never counts as firing
+    assert ep["window_fired"] is None  # unknown, never counts as firing
     assert ep["logit_silence_k3"] == -5.0   # exact[13] exists
     assert ep["logit_silence_k6"] is None   # exact[16] absent
     assert ep["logit_silence_k12"] is None
+    # a partial window containing a crossing is still censored/unknown (F3)
+    logits[13] = -0.5
+    ep = tf.silence_endpoint(logits, 10, 25)
+    assert ep["window_censored"] is True
+    assert ep["window_fired"] is None
+
+
+def test_silence_endpoint_exact_boundary_lengths():
+    # len == trim+13: full window, k12 present, uncensored
+    ep = tf.silence_endpoint([-5.0] * 23, 10, 25)
+    assert ep["window_censored"] is False
+    assert ep["window_fired"] is False
+    assert ep["logit_silence_k12"] == -5.0
+    # len == trim+12: 11 window logits, censored, k12 absent
+    ep = tf.silence_endpoint([-5.0] * 22, 10, 25)
+    assert ep["window_censored"] is True
+    assert ep["window_fired"] is None
+    assert ep["logit_silence_k12"] is None
+    # len == trim+1: empty segment
+    ep = tf.silence_endpoint([-5.0] * 11, 10, 25)
+    assert ep["window_censored"] is True
+    assert ep["window_fired"] is None
+    assert ep["logit_silence_k3"] is None
+
+
+def test_silence_endpoint_short_silence_never_labels_free_tail():
+    logits = [float(i - 20) for i in range(40)]
+    ep = tf.silence_endpoint(logits, 10, 6)
+    assert ep["logit_silence_k3"] == -7.0    # exact[13], silence-fed
+    assert ep["logit_silence_k6"] == -4.0    # exact[16], silence-fed
+    assert ep["logit_silence_k12"] is None   # exact[22] is free tail here
+    assert ep["window_censored"] is True     # 6 silence frames < window 12
+    assert ep["window_fired"] is None
+    # no silence fed at all: everything null/censored
+    ep = tf.silence_endpoint(logits, 10, 0)
+    assert ep["window_fired"] is None
+    assert ep["logit_silence_k3"] is None
 
 
 def test_silence_endpoint_no_trim_is_null_not_zero():
-    ep = tf.silence_endpoint([-5.0] * 30, None)
+    ep = tf.silence_endpoint([-5.0] * 40, None, 25)
     assert ep["window_fired"] is None
     assert ep["window_censored"] is None
     assert ep["logit_silence_k3"] is None

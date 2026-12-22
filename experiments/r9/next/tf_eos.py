@@ -65,33 +65,39 @@ SILENCE_WINDOW = 12
 def parse_tf_v3_flags(rest):
     """(trim_frac|None, silence_n) from own `--trim-frac/--silence-continue`.
 
-    Fail-closed refusals (SystemExit): unknown frac, silence without a
-    frac trim, silence combined with the v2 --trim-content-end trim, or
-    a negative/non-integer silence count. Duplicates are refused by _arg.
+    Fail-closed refusals (SystemExit): `=`-form spellings (they would
+    escape the exact-token checks and leak into the evaluator argv),
+    non-canonical values (frac must be exactly "1.0"/"0.5", silence
+    exactly "0"/"25" per sec.64c, --trim-content-end exactly "0"/"1"),
+    silence without a frac trim, and both trims together. Duplicates
+    and missing values are refused by _arg.
     """
+    for flag in ("--trim-frac", "--silence-continue", "--trim-content-end"):
+        if any(a.startswith(flag + "=") for a in rest):
+            raise SystemExit(f"{flag}=VALUE form is refused; use `{flag} VALUE`")
     has_frac = "--trim-frac" in rest
-    trim_content_end = ("--trim-content-end" in rest
-                        and _arg(rest, "--trim-content-end") == "1")
+    trim_content_end = False
+    if "--trim-content-end" in rest:
+        val = _arg(rest, "--trim-content-end")
+        if val not in ("0", "1"):
+            raise SystemExit(
+                f"--trim-content-end must be exactly 0 or 1, got {val!r}")
+        trim_content_end = val == "1"
     if has_frac and trim_content_end:
         raise SystemExit("--trim-frac and --trim-content-end are mutually exclusive")
     frac = None
     if has_frac:
         raw = _arg(rest, "--trim-frac")
-        try:
-            frac = float(raw)
-        except ValueError:
-            raise SystemExit(f"--trim-frac must be one of {TRIM_FRACS}, got {raw!r}")
-        if frac not in TRIM_FRACS:
-            raise SystemExit(f"--trim-frac must be one of {TRIM_FRACS}, got {raw!r}")
+        if raw not in ("1.0", "0.5"):
+            raise SystemExit(f"--trim-frac must be exactly 1.0 or 0.5, got {raw!r}")
+        frac = float(raw)
     sil = 0
     if "--silence-continue" in rest:
         raw = _arg(rest, "--silence-continue")
-        try:
-            sil = int(raw)
-        except ValueError:
-            raise SystemExit(f"--silence-continue must be an integer >= 0, got {raw!r}")
-        if sil < 0:
-            raise SystemExit(f"--silence-continue must be an integer >= 0, got {raw!r}")
+        if raw not in ("0", "25"):
+            raise SystemExit(
+                f"--silence-continue must be exactly 0 or 25 (sec.64c), got {raw!r}")
+        sil = int(raw)
         if sil > 0 and frac is None:
             raise SystemExit("--silence-continue requires --trim-frac (TF v3)")
     return frac, sil
@@ -103,27 +109,35 @@ def trim_length(frac, end_min, end_max, fps=FPS):
     return int(round(frac * tend))
 
 
-def silence_endpoint(logits, trim_len, window=SILENCE_WINDOW, ks=SILENCE_KS):
+def silence_endpoint(logits, trim_len, silence_len=0,
+                     window=SILENCE_WINDOW, ks=SILENCE_KS):
     """Uncensored firing + silence-relative logits for one item.
 
     Index convention (pinned by the hook): exact[0] is the boundary
     step (no injection); GT frame i is injected at step i+1, so its
     logit is exact[i+1]. The last GT-influenced logit index is therefore
     trim_len, and silence-relative logit k (1-based) is exact[trim_len+k].
-    window_censored records a run that ended before the window filled;
-    loop-end is never counted as firing.
+    Only silence-fed steps count: the window spans at most silence_len
+    logits and k is reported only for k <= silence_len (free-tail steps
+    are never labelled silence-relative). window_censored records a
+    window that did not fill (run ended or silence shorter than the
+    window); a censored window reports window_fired=None (unknown,
+    excluded from paired denominators) — loop-end and partial windows
+    never count as firing.
     """
     out = {"window_fired": None, "window_censored": None}
     for k in ks:
         out[f"logit_silence_k{k}"] = None
     if trim_len is None:
         return out
-    seg = logits[trim_len + 1:trim_len + 1 + window]
+    seg = logits[trim_len + 1:trim_len + 1 + min(window, silence_len)]
     out["window_censored"] = len(seg) < window
-    out["window_fired"] = any(v > -1.0 for v in seg) if seg else False
+    out["window_fired"] = (None if out["window_censored"]
+                           else any(v > -1.0 for v in seg))
     for k in ks:
         idx = trim_len + k
-        out[f"logit_silence_k{k}"] = float(logits[idx]) if idx < len(logits) else None
+        if k <= silence_len and idx < len(logits):
+            out[f"logit_silence_k{k}"] = float(logits[idx])
     return out
 
 
@@ -242,6 +256,7 @@ def main(argv: list[str]) -> int:
                    "ordered_filenames": [r["filename"] for r in ordered],
                    "trim_content_end": trim_content_end,
                    "trim_frac": trim_frac, "silence_continue": silence_n,
+                   "tf_eos_sha256": sha256_file(os.path.realpath(__file__)),
                    "evaluator_sha256": sha256_file(evaluator),
                    "items_sha256": sha256_file(items_path),
                    "manifest_sha256": sha256_file(manifest_path)}, f,
@@ -351,6 +366,11 @@ def main(argv: list[str]) -> int:
                     n = trim_length(trim_frac, it["end_min"], it["end_max"])
                     if n <= 0:
                         raise RuntimeError(f"trim length {n} for {row['filename']}")
+                    if n > gt_len_full:
+                        raise RuntimeError(
+                            f"trim length {n} exceeds encoded GT {gt_len_full} "
+                            f"for {row['filename']} (slice would be a no-op and "
+                            f"silence would start one step early)")
                     gt = gt[:n]
                     trim_len_val = n
                     if silence_n > 0:
@@ -361,6 +381,10 @@ def main(argv: list[str]) -> int:
                     n = int(round(float(it["end_max"]) * FPS))
                     if n <= 0:
                         raise RuntimeError(f"trim length {n} for {row['filename']}")
+                    if n > gt_len_full:
+                        raise RuntimeError(
+                            f"trim length {n} exceeds encoded GT {gt_len_full} "
+                            f"for {row['filename']}")
                     gt = gt[:n]
                     trim_len_val = n
             state["armed"] = {"filename": row["filename"], "gt": gt,
@@ -406,6 +430,7 @@ def main(argv: list[str]) -> int:
                "crash": repr(crash) if crash else None,
                "voice_calls": state["voice_calls"],
                "trim_frac": trim_frac, "silence_continue": silence_n,
+               "tf_eos_sha256": sha256_file(os.path.realpath(__file__)),
                "refusals": state["refusals"], "n_logits": len(state["logits"])}
     ok = (rc == 0 and crash is None and not state["refusals"]
           and os.path.exists(os.path.join(ev_out, "eos_traces.jsonl"))
@@ -415,6 +440,17 @@ def main(argv: list[str]) -> int:
         arms = state["arms"]
         if len(arms) != len(traces):
             receipt["error"] = f"arms {len(arms)} != traces {len(traces)}"
+            ok = False
+    if ok:
+        receipt["n_trimmed"] = sum(1 for a in state["arms"]
+                                    if a.get("trim_len") is not None)
+        receipt["n_silenced"] = sum(1 for a in state["arms"]
+                                     if a.get("silence_len", 0) > 0)
+        if trim_frac is not None and receipt["n_trimmed"] == 0:
+            receipt["error"] = "trim-frac run trimmed no item (no judged items?)"
+            ok = False
+        if silence_n > 0 and receipt["n_silenced"] == 0:
+            receipt["error"] = "silence-continue run fed silence to no item"
             ok = False
     if ok:
         import eos_replay as er
@@ -442,11 +478,12 @@ def main(argv: list[str]) -> int:
                 break
             it = items.get(arm["filename"])
             frames, fired, _ = er.stop_frame(exact, -1.0, countdown=1)
-            if it is None or it.get("end_min") is None:
+            if it is None or it.get("end_min") is None or it.get("end_max") is None:
                 cls = "unjudged"
             else:
                 cls = er.classify(frames, fired, it["end_min"], it["end_max"])
-            ep = silence_endpoint(exact, arm.get("trim_len"))
+            ep = silence_endpoint(exact, arm.get("trim_len"),
+                                  arm.get("silence_len", 0))
             trows.append({"filename": arm["filename"], "cls": cls,
                           "stop_frame": int(frames) if fired else None,
                           "fired": bool(fired), "gt_len": arm["gt_len"],
@@ -462,7 +499,8 @@ def main(argv: list[str]) -> int:
                           "logits_exact": [float(v) for v in exact],
                           "n_frames_run": len(exact),
                           "tend_frames": (0.5 * (it["end_min"] + it["end_max"]) * er.FPS
-                                          if it and it.get("end_min") is not None else None)})
+                                          if it and it.get("end_min") is not None
+                                          and it.get("end_max") is not None else None)})
         if ok:
             from collections import Counter
             receipt["cls_counts"] = dict(Counter(r["cls"] for r in trows))

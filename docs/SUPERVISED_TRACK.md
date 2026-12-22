@@ -2947,7 +2947,12 @@ tests/test_tf_eos_v3.py):
   S Mimi-encoded digital-silence latent frames (3 s silence encoded
   once per run, normalised identically to GT) are fed instead of a
   free tail. Refused without --trim-frac and combined with the v2
-  --trim-content-end flag (mutually exclusive trims).
+  --trim-content-end flag (mutually exclusive trims). Flag values
+  are canonical-spelling only (frac exactly "1.0"/"0.5", silence
+  exactly "0"/"25", `--trim-content-end` exactly "0"/"1"; `=` forms
+  refused) and a trim longer than the encoded GT refuses the run
+  (review F1/F2/F4/F6, reviews/20261222_tfrev3/; amended before any
+  v3 batch entry ran).
 - Index convention (hook-pinned): exact[0] is the boundary step (no
   injection); GT frame i is injected at step i+1, so the last
   GT-influenced logit index is trim_len and silence-relative logit
@@ -2959,9 +2964,11 @@ tests/test_tf_eos_v3.py):
   trim 1.0), read its TF_RECEIPT/output files, then the rest.
 
 Primary endpoint: uncensored firing rate per cell (any exact logit
-> -1 strictly within the 12 logits after trim_len; a run ending
-before the window fills is window_censored and never counts as
-firing) + paired delta-logit
+> -1 strictly within the 12 silence-fed logits after trim_len; a run
+ending before the window fills is window_censored, reports
+window_fired=null, and is excluded from the paired denominator —
+never counted as firing; free-tail steps are never labelled
+silence-relative) + paired delta-logit
 Dl(k) = logit_Tend(trim+k) - logit_0.5Tend(0.5trim+k), k in {3,6,12}
 (silence-relative indices as above), median + paired bootstrap CI
 over judged items per panel/arm-pair. Secondary: logit@Tend and
