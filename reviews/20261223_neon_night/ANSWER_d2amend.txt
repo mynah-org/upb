@@ -1,0 +1,132 @@
+Confirmed marker END-OF-INPUT-NEON-D2AMEND-20261223; file count: 0 inlined (self-contained prompt).
+
+---
+
+### Classification: Facts vs. Deductions vs. Hypotheses
+
+**Measured Facts (from prompt)**
+- D2 battery ran `lv60` `p_complete` (`stit.ctc_tail.verify`) on 196 real PT pool rows (`COMPLETE_REAL` vs `TRUNC_ONLY_30`, `DROP_LAST1`, `DROP_LAST2`, `WRONG_FINAL`; controls `LAST1`/`LAST2`).
+- Preregistered lock (`recall >= 0.90` over attempted positives with abstain = not complete; `false-complete <= 0.10` over pooled defects) returned **`LOCK_FAILED`**.
+- 138/196 rows (70.4%) abstain at row level due to `>=1` unmapped/dropped phone in `map_phones` (`lv60` vocab gaps); 58/196 rows (29.6%) are measured.
+- On the 58 measured rows, `p_complete` AUCs are: `TRUNC_ONLY_30 = 0.999`, `WRONG_FINAL = 0.907`, `DROP_LAST2 = 0.890`, `DROP_LAST1 = 0.715` (`expected_missing = 0.700`, `margin_raw = 0.717`).
+- Measured `COMPLETE_REAL` `p_complete` 5-number summary is `[0, 0.187, 0.93, 0.994, 1.0]` (bimodal).
+- At descriptive best-Youden `tau = 0.122`: `recall(attempted) = 0.235`, `pooled false-complete = 0.056`, `DROP_LAST false-complete = 0.102`.
+- `EOSDUMP` rows have not yet been read for selection.
+
+**Exact / Conditional Mathematical Deductions**
+- `recall(attempted)` is mathematically capped at `58/196 = 0.296` for any `tau`.
+- At `tau = 0.122`, `0.235 * 196 ≈ 46` positives pass, so **`recall(measured) = 46/58 = 0.793`**; 12/58 (**20.7%**) of measured `COMPLETE_REAL` rows lie strictly below `0.122`.
+- Achieving `recall(measured) >= 0.90` requires `>= 53/58 = 0.914` positives above `tau`, forcing **`tau << 0.122`**.
+- **Denominator inference (to verify in raw D2 output):** The reported `0.056` pooled and `0.102` `DROP_LAST` false-complete rates at `tau = 0.122` are almost certainly **attempted-denominator** rates (where 70% abstention counts as "not complete"). Scaling by `196/58 = 3.38x` gives `0.189` pooled and `0.345` `DROP_LAST` on measured rows—matching smooth binormal predictions (`0.208` and `0.343`) to `<0.02`. Conversely, `0.102` on measured rows would fall far below the concave ROC lower bound (`0.188`) for `DROP_LAST1`/`DROP_LAST2` at `TPR = 0.793`.
+
+**Hypotheses (unverified until checked on raw data/code)**
+- **H1 (Selection bias in coverage):** Row-level abstention (`>=1` unmapped phone anywhere) strongly selects for shorter, phonetically simpler PT utterances (`P(measured) ≈ (1 - p_gap)^L`), preferentially excluding long utterances where TTS EOS truncation occurs most often.
+- **H2 (Root cause of `COMPLETE_REAL` bimodality and `DROP_LAST1` weakness):** `lv60` cross-lingual acoustic mismatch on Portuguese final phones (reduced/devoiced unstressed vowels `/ɨ, ɐ, u/`, nasal vowels, final `/s~ʃ/` and `/l~w/` allophony) causes ~20–25% of genuine complete PT utterances to score low on their canonical final phone.
+- **H3 (Infeasibility under amendment):** Switching to measured denominators + dropping `DROP_LAST1` will likely still fail `recall >= 0.90 & false-complete <= 0.10`, because lowering `tau` below `0.122` inflates `DROP_LAST2` and `WRONG_FINAL` false-completes to ~20–35% each.
+
+---
+
+### Q1: Legitimacy vs. Gate-Shopping, and Required Safeguards
+
+The two parts of the amendment have different epistemological statuses, and **together they do not produce a valid Part A measurer**:
+
+1. **Part (a) (measured denominator + explicit coverage): Legitimate separation in principle, *unusable* at 30% coverage in practice.**
+   - Separating coverage from conditional accuracy on covered items is standard, **provided `D2_v1` remains permanently recorded as `LOCK_FAILED`** (never overwritten) and the new spec is registered as a distinct v2 scope.
+   - **Fatal flaw at 30% coverage:** Propagating 70% abstention as missing-item bounds yields **70-percentage-point uncertainty intervals** (e.g. `[0.25, 0.95]`) on every downstream Part A rate—rendering Part A scientifically inconclusive. Worse, missingness is **not MCAR** (H1): row-level abstention disproportionately drops longer utterances and utterances containing PT-specific phones, so even the conditional rate on the 58 measured rows is biased relative to the PT pool.
+   - **Small-sample variance:** $n = 58$ has wide 95% Wilson CIs (`53/58 = 0.914` -> `[0.81, 0.96]`; `5/58 = 0.086` -> `[0.04, 0.19]`).
+
+2. **Part (b) (excluding `DROP_LAST1`): Post-hoc gate weakening unless strictly re-scoped and re-validated out-of-sample.**
+   - Inspecting per-class AUCs on the 58 calibration rows, seeing `DROP_LAST1` at `0.715`, removing it from the gate, and locking `tau` on those **same 58 rows** is post-hoc specification search even though `EOSDUMP` is unread.
+   - Scientifically, excluding `DROP_LAST1` is only permissible if Part A explicitly narrows its claim to **"coarse tail completeness (`>=2` missing phones or wrong final)"** and accepts blindness to 1-phone final omissions (a realistic EOS clipping mode in Portuguese).
+   - **Pooling dilution hazard:** In the 3-class pool (`TRUNC_ONLY_30`, `DROP_LAST2`, `WRONG_FINAL`), `TRUNC_ONLY_30` (AUC `0.999`) has ~0% FPR and dilutes the pooled mean by 1/3—allowing `pooled <= 0.10` to mask `~15%` false-complete on `DROP_LAST2` and `WRONG_FINAL`.
+
+3. **Minimum safeguards to make *any* v2 scoped lock defensible:**
+   - Preserve `D2_v1 = LOCK_FAILED` in the ledger; version the new contract (`D2_v2_coarse`).
+   - **Pre-registered coverage floor `>= 0.80–0.85`** (30% cannot be rescued by bounds), plus a length/final-phone covariate-balance check between measured and abstained rows.
+   - **Out-of-sample lock validation:** Tune `tau` on a separate calibration fold/split (or fresh PT rows) before evaluating the lock gate—do not lock and certify on the same 58 rows already inspected.
+   - **Per-class false-complete cap** (e.g., `pooled <= 0.10` AND `max_class <= 0.15`), or separate locks for gross truncation (`TRUNC_ONLY_30`) vs short tail defects (`DROP_LAST2`/`WRONG_FINAL`).
+   - **Dual-denominator + missing-item bound reporting** in all Part A outputs, explicitly labeled with the coarse (`>=2` phone) scope and `DROP_LAST1` blind-class sensitivity.
+
+---
+
+### Q2: Feasibility of `tau` Under (a)+(b) — Quantitative Prediction
+
+**Prediction: A feasible `tau` is UNLIKELY to exist even under (a)+(b), and if one barely exists it will rely on `TRUNC_ONLY_30` dilution and degenerate ROC geometry.**
+
+Let's bound the operating point at `recall(measured) >= 0.90` (`>= 53/58` measured positives):
+
+1. **Threshold region:** Because `recall(measured) = 0.793` at `tau = 0.122` (and `Q1 = 0.187`), reaching `0.90` requires pushing `tau` well below `0.122`, directly into the lower mode of the bimodal `COMPLETE_REAL` distribution.
+2. **Double effect of switching denominators:** If `0.056`/`0.102` at `tau = 0.122` are attempted-denominator rates, switching to measured denominators raises recall by `3.38x` **and raises false-complete by `~3.38x`** (removing the 70% free abstention credit on defects).
+3. **Exact concave ROC lower bound vs. smooth binormal estimate at `TPR = 0.90`:**
+   For any concave ROC curve, $\text{AUC} \ge \frac{1 + \text{TPR} - \text{FPR}}{2} \implies \text{FPR} \ge 1 + \text{TPR} - 2\cdot\text{AUC}$ (attained only by an unrealistically sharp two-segment corner). For a smooth symmetric binormal ROC ($d' = \sqrt{2}\,\Phi^{-1}(\text{AUC})$), $\text{FPR} = \Phi(\Phi^{-1}(0.90) - d')$:
+
+| Defect class (in amended pool) | Measured AUC | Concave-ROC lower bound FPR @ `TPR=0.90` | Smooth binormal FPR @ `TPR=0.90` |
+|---|---:|---:|---:|
+| `TRUNC_ONLY_30` | `0.999` | `0.000` | `~0.000` |
+| `WRONG_FINAL` | `0.907` | `>= 0.086` | `~0.278` |
+| `DROP_LAST2` | `0.890` | `>= 0.120` | `~0.325` |
+| **3-class equal-weight pooled** | — | **`>= 0.069`** | **`~0.201`** |
+
+- **Effect of `COMPLETE_REAL` bimodality:** Having 20.7% of positives below `0.122` flattens the ROC curve between `TPR = 0.75` and `1.00`, which typically makes FPR at `TPR = 0.90` *comparable to or worse than* the binormal curve—unless `DROP_LAST2`/`WRONG_FINAL` pile up at exact `0` while the 10th–20th percentile of `COMPLETE_REAL` sits at small non-zero values (say `1e-3–0.10`).
+- **Predicted tradeoff:**
+  - At `recall(measured) = 0.90`: predicted 3-class pooled `false-complete(measured) ≈ 0.15–0.22` (fails `<= 0.10`).
+  - Holding 3-class pooled `false-complete(measured) <= 0.10`: predicted `recall(measured) ≈ 0.75–0.83` (near `tau ≈ 0.12–0.20`, fails `>= 0.90`).
+- **Binding defect class:** **`DROP_LAST2`** binds tightest (`AUC 0.890`; even under the theoretical concave lower bound its individual FPR is `>= 0.120`), closely followed by **`WRONG_FINAL`** (`AUC 0.907`). `TRUNC_ONLY_30` is non-binding and only masks the other two in a pooled average.
+
+---
+
+### Q3: `DROP_LAST1` at AUC ~0.72 — Fundamental Limit vs. Statistics Worth Testing
+
+**Diagnosis:** The `0.715` ceiling is **not** primarily a 20 ms frame-stride Nyquist limit (most phones last 3–5 frames = 60–100 ms; only flaps/devoiced final vowels approach 1–2 frames). It is primarily the combination of:
+1. **`lv60` PT acoustic/inventory mismatch** (already evidenced by 25% of *complete* rows scoring `<= 0.187`),
+2. **Real PT final-phone reduction** (unstressed final vowel devoicing/elision, low-energy final fricatives/stops), and
+3. **CTC single-phone variance** (deleting 1 phone costs only a few nats of CTC log-likelihood, which is why `p_complete = 0.715`, `expected_missing = 0.700`, and `margin_raw = 0.717` all plateau together).
+
+**Statistics ranked by expected value vs. implementation cost (before accepting blindness):**
+1. **Error stratification of existing outputs (Cost: ~1 hour CPU, 0 code changes to scorer):**
+   Stratify the 12–15 low-`p_complete` `COMPLETE_REAL` rows and `DROP_LAST1` errors by final phone class and utterance length. If failures concentrate on a few PT final phones where `lv60` substitutes a confusable phone (not blank), tail non-blank mass will help; if they are acoustically silent/elided in real PT speech, no `lv60` statistic will fix it.
+2. **Post-penultimate non-blank mass & final-phone posterior mass (Cost: ~2–4 hours Python + tests; reuses existing `lv60` frame logits, 0 GPU):**
+   Anchor the penultimate phone $p_{L-1}$ at its Viterbi/forward peak frame $t^*$, then compute on $t > t^*$: (a) $\max / \sum P(p_L | t)$ and (b) total non-blank mass $\sum_{t > t^*} (1 - P(\text{blank}|t))$.
+   - *Hypothesis:* `+0.03 to +0.08` AUC on `DROP_LAST1` when `lv60` confuses the final phone's identity but still sees speech after $t^*$.
+   - *Tradeoff:* Non-blank mass alone cannot catch `WRONG_FINAL`, so it must be paired with target-phone score.
+3. **Boundary-frame speech-end energy (`stit.speech_bounds`) + CTC anchor residual duration $\Delta t = t_{\text{end}} - t^*(p_{L-1})$ (Cost: ~0.5–1 day; reuses STIT `speech_bounds` + `lv60` timestamps):**
+   - *Hypothesis:* `+0.05 to +0.10` AUC on voiced/sibilant final phones; vulnerable to trailing breath/noise/reverb and still weak on final voiceless stops or devoiced vowels.
+4. **Forced-alignment duration prior (Cost: ~1–3 days; requires external PT-trained aligner + calibration):**
+   - **Not recommended on top of `lv60`.** Utterance-final phone duration has huge prosodic variance (final lengthening), so a duration prior alone is weak for 1-phone drops—and if you are adding a PT-trained model anyway, use it to replace `lv60` directly (Q4).
+
+**Bottom line for Q3:** Only (1) and optionally (2)/(3) are cheap enough to test, and on `lv60` they are unlikely to bring `DROP_LAST1` to `0.90/0.10` gate quality. Accepting `DROP_LAST1` as a known lower-sensitivity class is reasonable **once** coverage and `>=2`-phone separation are actually solved on a PT-matched recognizer.
+
+---
+
+### Q4: Cheapest Valid Path to a Part A Completeness Measurer (When Rejecting the Amendment)
+
+Compare the options on **cost, coverage, and acoustic validity**:
+
+1. **BEST PATH (~0.5–1 day, highest ROI): Swap recognizer to a PT-native pure-CTC acoustic model inside existing `stit.ctc_tail.verify`.**
+   - Use a Portuguese-trained orthographic/character **pure-CTC** model (no external LM and **not** an encoder-decoder ASR like Whisper, which can hallucinate/auto-complete dropped endings—making it unsafe on `DROP_LAST` and `WRONG_FINAL`). Examples to check against UPB eval-licence policy: Apache-2.0 Portuguese Wav2Vec2-CTC models (e.g., `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`) or `mms-1b-all` `por` adapter (verify CC-BY-NC compatibility for internal eval).
+   - **Why it wins:**
+     - **Coverage jumps from 30% to ~98–100%** immediately (PT orthography/characters have no IPA vocab gaps).
+     - **Fixes the acoustic root cause** (`COMPLETE_REAL` bimodality from cross-lingual mismatch) rather than papering over it.
+     - **Minimal engineering:** Reuses `stit.ctc_tail.verify` forward-backward unchanged; only swaps the HF model and replaces `map_phones` with deterministic PT text normalization, then re-runs the **exact same 196-row preregistered D2 battery** (minutes on dgx1).
+
+2. **SECOND-BEST FALLBACK (~0.5–1 day, only if no PT-native CTC checkpoint is permissible): Audit `map_phones` + prefix-wildcard / tail-only mapping on `lv60`.**
+   - Why should an unmapped phone in word 1 of a 50-phone utterance force a tail detector to abstain? Audit which 3–6 PT symbols trigger 70% abstention (normalization/diacritic gaps vs true missing phones), and in `ctc_tail` allow prefix unmapped phones to map to a CTC wildcard / base-phone class while requiring exact mapping **only in the final $K$ (e.g. 4–6) tail phones**.
+   - **Warning:** This should lift coverage from ~30% to ~85–90%, **but it will NOT fix `lv60`'s `COMPLETE_REAL` bimodality (`Q1 = 0.187`)**—so it may still fail the `0.90/0.10` lock on `DROP_LAST2`/`WRONG_FINAL` (and remain viable only for gross truncation `TRUNC_ONLY_30`).
+
+3. **NOT RECOMMENDED: Segment-level audio slicing / row-segment restriction.**
+   - On unlabeled `EOSDUMP` TTS generations, you do not have ground-truth segment boundaries for the final word/clause; slicing the last $X$ seconds of audio is circular when the utterance is truncated earlier. Transcript-side tail-only mapping (Option 2) is strictly superior to audio slicing, and a PT-native CTC model (Option 1) is strictly superior to both.
+
+---
+
+### Verdict
+
+**REJECT the proposed amendment.** Keep `D2_v1 (lv60)` permanently recorded as **`LOCK_FAILED`** and **do not** unlock `EOSDUMP` evaluation with this instrument.
+
+**Why:**
+1. **30% coverage is disqualifying** (70-point missing-item bounds + non-MCAR length/phonetic selection bias).
+2. **The lock is quantitatively predicted to fail again under (a)+(b)** (`DROP_LAST2` and `WRONG_FINAL` projected to drive 3-class pooled measured FPR to `~0.15–0.22` at `recall = 0.90`, with `DROP_LAST2` individually `>= 0.12` even at the theoretical concave lower bound).
+3. **Dropping `DROP_LAST1` after inspecting the same 58 calibration rows** is post-hoc gate narrowing without out-of-sample verification.
+
+**Recommended Next Steps:**
+1. **1-hour CPU diagnostic on existing D2 outputs:** Confirm the denominator of `0.056`/`0.102`, list the top unmapped phones causing the 138 abstentions, and inspect length/final-phone identity of the low-`p_complete` `COMPLETE_REAL` rows.
+2. **Primary fix (~0.5–1 day):** Plug a **PT-native pure-CTC acoustic model** (no LM, licence-checked) into `stit.ctc_tail.verify` and re-run the **unchanged preregistered D2 lock** on all 196 PT rows. Only after coverage is `>=85%` and PT acoustic mismatch is removed should you decide whether `DROP_LAST1` genuinely requires a separate coarse-only v2 contract (locked on a clean split with per-class FPR caps).
