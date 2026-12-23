@@ -85,6 +85,21 @@ collapse at completion; L1H9 complementary). Correlational only —
 causal ABL-TERM / SHIFT-END interventions remain the test. Curves
 data: worker stdout of this run; analyzer `d4_aligned.py`.
 
+## Causal ablation follow-up (queued 2026-12-23 night)
+
+Fork `experiments/r9/next/tf_attn_abl.py` adds `--ablate L:H,...`
+(terminal-prefix mask, width 10). Cells queued on dgx1 behind the
+D2B training: ablcollapse (L0H5,L1H13,L21H13,L0H6,L11H13), ablrise
+(L1H9), ablall (six). Readout: paired stop-frame deltas vs ptbase.
+Worker tests caught two kv0 shape bugs in the new mask helper
+before any GPU run (tests/test_tf_attn_abl.py, 5/5 pass after fix).
+
+Pre-existing finding (untouched tf_attn.py, sha 249827c1…):
+5 tests in tests/test_tf_attn_capture.py fail on dgx1
+(test_captured_weights_* shape expectations: got [B,H,KV] nested,
+expected [H,KV]). Not caused by the abl fork (file unchanged);
+recorded here for the ledger/backlog, not fixed tonight.
+
 ## Costs / storage
 3 cells x 100 items, ~41 GB attn npz per cell (123 GB total;
 360 GB free on dgx1 after capture, guard >= 100 GB OK). GPU time
