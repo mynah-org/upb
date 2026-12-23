@@ -51,7 +51,7 @@ import statistics
 import sys
 from collections import Counter
 
-BATTERY_VERSION = 2
+BATTERY_VERSION = 3
 # v2 (2026-12-23 night, after v1 LOCK_FAILED): the ONLY unmapped PT phone
 # in the pool is U+028A U+0303 (nasalised small capital U, 273 occurrences,
 # all 138 v1 row abstentions). lv60 vocab has the oral counterpart
@@ -59,8 +59,23 @@ BATTERY_VERSION = 2
 # completeness scoring (phone identity for tail purposes is preserved
 # positionally; nasality of this one phone is not scored). Recorded in
 # meta; v1 output/receipt remain the LOCK_FAILED record.
+# v3: pin map_phones records equiv rewrites in its `collapsed` audit
+# list ([phone, replacement, rule]), so v2 (which abstained on any
+# collapsed entry) reproduced v1 abstentions exactly. v3 abstains only
+# on collapsed entries that are NOT the declared equiv rewrite
+# (dedupe merges / unlength rewrites still abstain, as in v1).
 MAP_EQUIV = {"ʊ̃": "ʊ"}
 MAP_CFG = {"equiv": MAP_EQUIV}
+
+
+def _bad_collapsed(mapped):
+    """Collapsed-audit entries other than the declared equiv rewrite (pure)."""
+    out = []
+    for c in mapped.get("collapsed") or []:
+        if len(c) >= 3 and c[0] in MAP_EQUIV and c[2] == "equiv":
+            continue
+        out.append(c)
+    return out
 
 LABELS = ("COMPLETE_REAL", "TRUNC_ONLY_30", "DROP_LAST1", "DROP_LAST2",
           "WRONG_FINAL", "LAST1", "LAST2")
@@ -374,7 +389,7 @@ def main(argv):
         phones = [p for w in ipa.split() for p in expected_phones(w)]
         mapped = map_phones(phones, vocab, MAP_CFG) if phones else None
         if (not phones or mapped is None or mapped["unmapped"]
-                or mapped.get("dropped") or mapped.get("collapsed")
+                or mapped.get("dropped") or _bad_collapsed(mapped)
                 or not mapped["ids"]):
             emit_all_abstain(row, "abstain_mapping", speech_end_s=speech_end,
                              n_phones=len(phones))
@@ -393,7 +408,7 @@ def main(argv):
             emit(row, "WRONG_FINAL", None, {}, "no_substitute_phone", **base)
         else:
             mw = map_phones(phones[:-1] + [q], vocab, MAP_CFG)
-            if mw["unmapped"] or mw.get("dropped") or mw.get("collapsed"):
+            if mw["unmapped"] or mw.get("dropped") or _bad_collapsed(mw):
                 emit(row, "WRONG_FINAL", None, {}, "abstain_mapping_wrong",
                      substitute=q, **base)
             else:
