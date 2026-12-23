@@ -56,6 +56,12 @@ def test_parse_ok_and_refusals():
             tf.parse_ablate_flags(bad)
 
 
+def test_strip_own_flags_removes_ablate_and_attn():
+    rest = ["--out", "o", "--attn", "--ablate", "1:9", "--ablate-width", "10",
+            "--cfg", "2", "--attn-out", "attn", "--seed", "11"]
+    assert tf.strip_own_flags(rest) == ["--out", "o", "--cfg", "2", "--seed", "11"]
+
+
 def test_only_named_layers_masked_terminal_slice():
     fake = FakeF()
     cap = []

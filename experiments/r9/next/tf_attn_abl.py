@@ -262,6 +262,28 @@ def parse_attn_flags(rest):
     return attn_on, attn_out
 
 
+def strip_own_flags(rest):
+    """rest minus this wrapper's own flags (bare --attn; valued flags and
+    their values). Pure; the evaluator must never see own flags."""
+    valued = ("--tf-out", "--items", "--trim-content-end",
+              "--trim-frac", "--silence-continue",
+              "--stretch-kind", "--stretch-frames", "--attn-out",
+              "--ablate", "--ablate-width")
+    out = []
+    skip = False
+    for a in rest:
+        if skip:
+            skip = False
+            continue
+        if a == "--attn":
+            continue
+        if a in valued:
+            skip = True
+            continue
+        out.append(a)
+    return out
+
+
 def parse_ablate_flags(rest):
     """(spec, width) from `--ablate L:H,...` / `--ablate-width W` (D4 causal).
 
@@ -974,20 +996,7 @@ def main(argv: list[str]) -> int:
 
     serving.PhonemeBatchTTS.load = staticmethod(load_tf)
     import runpy
-    ev_rest = []
-    skip = False
-    for a in rest:
-        if skip:
-            skip = False
-            continue
-        if a == "--attn":
-            continue
-        if a in ("--tf-out", "--items", "--trim-content-end",
-                 "--trim-frac", "--silence-continue",
-                 "--stretch-kind", "--stretch-frames", "--attn-out"):
-            skip = True
-            continue
-        ev_rest.append(a)
+    ev_rest = strip_own_flags(rest)
     sys.argv = [evaluator] + ev_rest
     rc, crash = 0, None
     try:
