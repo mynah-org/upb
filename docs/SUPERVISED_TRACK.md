@@ -3255,3 +3255,87 @@ medians/windows/dlogits vs sec.66 cells; a coherent pattern requires
 DELETE_ABS convergence across panels. H1 not reopened (sec.67
 INCONCLUSIVE stands); H8-lite stays excluded unless DELETE_ABS +
 FREEZE50 jointly falsify closed-loop tracking (sec.64c trigger).
+
+### 69c. Acoustic measurer development (2026-12-23, PREREGISTERED)
+
+Outcome of sec.69/69b (`reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md`):
+leg INCONCLUSIVE-measurer (CTC anchor calibration failed; LDA probe
+held-out real AUC 0.529). Sec.70 remains blocked. This section develops a
+calibrated measurer on REAL speech only; steered wavs are not scored until
+the front-end is locked by calibration gates.
+
+Front-end candidates (fixed set, selection blind to steered cells):
+frozen lv60 layers {6,8,10,12,16,20} x pooling {segment-mean,
+centre-3-frames} over forced-aligned vowel spans from real PT pool
+recordings (labels from recording IPA; speaker-disjoint train/hold-out
+split fixed by speaker id hash before any fit). Also record span-duration
+distribution and alignment-feasibility rate (the sec.69b empty-span
+abstentions are a front-end defect to diagnose here, on real speech).
+Selection rule: a front-end locks iff held-out-speaker AUC >= 0.80 overall
+AND >= 0.70 per vowel pair (pairs with >= 30 held segments). If several
+lock, the locked one is the LOWEST layer passing (least contextual bleed,
+per Neon Q2); mean pooling preferred over centre-3 at equal layer. If none locks, the leg
+stays INCONCLUSIVE-measurer and the candidate measurer of record becomes
+blind human A/B listening on the 15 pairs (separate preregistration).
+
+Locked-measurer gates (sec.69b hardened per Neon consultation #2,
+`reviews/20261223_neon_arch/RECONCILIATION.md`):
+G_ac = median[M(clean_mod) - M(clean_host)] on Gate-0B anchors; require
+G_ac > 0 with >= 75% sign consistency AND synthetic anchors inside the
+real-speech score distribution (median within held-out real IQR extended
+1.5x). Negative controls on existing wavs: low-pass/muffled clean_host
+and norm-matched random-vector steering (A2-C_rand, one 15-pair CPU/GPU
+generation cell if GPU available; else deferred and the gate is reported
+as NOT RUN, weakening SUPPORTED to descriptive).
+Decision (locked): SUPPORTED-acoustic iff calibration gates pass AND
+median paired dM(C1-C9) >= 0.25*G_ac with CI95 > 0 AND sign consistency
+>= 75% AND dM(C1-C3) > 0 CI95 > 0 AND muffling/random controls < 0.15*G_ac
+AND non-target oral-vowel |dM| < 0.15*G_ac (same utterances, non-target
+vowel spans). NEGATIVE-acoustic iff calibration passes AND CI95 upper
+bound < 0.20*G_ac (equivalence bound; CI containing 0 alone is
+INCONCLUSIVE). Otherwise INCONCLUSIVE. Dual alignment (host-seq and
+mod-seq spans) reported; primary = host-seq as sec.69.
+
+### 70 amendment (2026-12-23, Neon consultation #2 adopted)
+
+Sec.70's "clean-anchor calibration in B" must NOT use UPB's own B-language
+generations (circular: conflates measurer validity with model capability).
+Measurer calibration for sec.70: real 3rd-language nasal-vowel speech
+(FR or PL; AUC >= 0.80) + real B oral-vowel false-positive rate, gates
+before any B generation is scored. Sec.70 remains conditional on a
+SUPPORTED-acoustic sec.69c readout and is NOT started.
+
+### 71b. EOS identifiability cells + free-run decomposition (2026-12-23, PREREGISTERED)
+
+Corrigendum to sec.66 (Neon consultation #2, confirmed): FREEZE_TRUNC has
+Tend_manip == Tend_orig by construction, so its sec.66 pattern does not
+identify an elapsed-time component; pure progress x acoustic-silence
+remains viable. Corrected sec.66 reading: pure TIMER rejected (insertions
+shift firing +K exactly); timer-vs-pure-progress OPEN. Measured sec.66
+values unchanged.
+
+New TF cells (D3A3000, items_gt, pv+pt): TRUNC_ONLY (kind trunc, K=25:
+last 25 speech frames cut, no insertion; fed trailing silence extended
+to >= 50 frames so Tend_orig is observable) and RATE_SLOW (kind
+rate-slow: every 4th frame duplicated, 1.25x duration, full content
+preserved, no midpoint cliff). Predictions (locked):
+- Pure progress x silence: TRUNC_ONLY fires at manip Tend (median
+  d_manip ~ 0, d_orig ~ -25) with logit depression within +-0.5 of
+  FREEZE_TRUNC25; RATE_SLOW fires at manip Tend (d_manip ~ 0,
+  d_orig ~ +0.25*Tend).
+- Genuine elapsed-time component: TRUNC_ONLY median d_manip >= +12
+  (waits toward Tend_orig) OR RATE_SLOW fires before completion
+  (median d_manip <= -0.10*Tend).
+Decision: descriptive-pattern vs sec.66/sec.71 cells; no promotion.
+H8-lite reopening only under the sec.64c trigger as amended by these
+cells jointly.
+
+Part A (CPU, existing artifacts): free-run decomposition on D3A3000 pt
+dump + sec.71 pv dump (when landed): forced alignment / STIT
+speech_bounds on GENERATED audio decomposes t_stop - Tend_GT into
+speaking-rate difference on complete utterances, silent-tail lag, and
+terminal-phone omission rate. Architectural trigger (explicit progress
+readout, Neon Q4) only if >= 50% of pt early stops (< -0.1 s) show genuine
+missing terminal phones OR >= 50% of pv late stops show post-speech
+silent tails > 0.6 s after complete realisation. Until then: measurement
+roadmap only, no architecture change (Neon Q4 verdict adopted).

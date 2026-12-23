@@ -22,10 +22,11 @@ import sys
 from collections import Counter, defaultdict
 
 CELLS = ["base", "freeze", "silence", "freeze-trunc", "delete",
-         "delete-abs", "freeze50", "freeze-trunc50"]
+         "delete-abs", "freeze50", "freeze-trunc50", "trunc", "rate-slow"]
 KIND_TO_CELL = {"0": "base", "freeze": "freeze", "silence": "silence",
                 "freeze-trunc": "freeze-trunc", "delete": "delete",
-                "delete-abs": "delete-abs"}
+                "delete-abs": "delete-abs", "trunc": "trunc",
+                "rate-slow": "rate-slow"}
 
 
 def cell_name(kind, frames):

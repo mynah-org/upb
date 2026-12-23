@@ -154,7 +154,8 @@ def silence_endpoint(logits, trim_len, silence_len=0,
     return out
 
 
-STRETCH_KINDS = ("freeze", "silence", "freeze-trunc", "delete", "delete-abs")
+STRETCH_KINDS = ("freeze", "silence", "freeze-trunc", "delete", "delete-abs",
+                 "trunc", "rate-slow")
 
 
 def parse_tf_stretch_flags(rest):
@@ -162,7 +163,8 @@ def parse_tf_stretch_flags(rest):
 
     Canonical spellings only; `=` forms refused; kind!=0 requires the
     frames matrix (freeze/silence/freeze-trunc: 25 (sec.66) or 50
-    (sec.71 dose); delete/delete-abs: exactly 0) and refuses
+    (sec.71 dose); trunc: exactly 25 (sec.71b); delete/delete-abs/
+    rate-slow: exactly 0) and refuses
     combination with any v3 trim flag (a stretch run implies its own
     Tend trim + trailing silence-25).
     Absent = ("0", 0), i.e. no stretch (v1/v3 behaviour unchanged).
@@ -185,7 +187,9 @@ def parse_tf_stretch_flags(rest):
         raise SystemExit("--stretch-frames without a stretch kind is refused")
     if kind in ("freeze", "silence", "freeze-trunc") and frames not in (25, 50):
         raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 25 or 50")
-    if kind in ("delete", "delete-abs") and frames != 0:
+    if kind == "trunc" and frames != 25:
+        raise SystemExit("--stretch-kind trunc requires --stretch-frames 25")
+    if kind in ("delete", "delete-abs", "rate-slow") and frames != 0:
         raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 0")
     if kind != "0":
         if "--trim-frac" in rest or "--silence-continue" in rest:
@@ -212,16 +216,36 @@ def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
             raise ValueError("kind 0 requires frames 0")
         return {"kind": "0", "ins": None, "insert_len": 0, "delete_len": 0,
                 "tend_eff": None, "manip_tend": None}
-    if kind not in ("freeze", "silence", "freeze-trunc", "delete", "delete-abs"):
+    if kind not in ("freeze", "silence", "freeze-trunc", "delete", "delete-abs",
+                    "trunc", "rate-slow"):
         raise ValueError(f"unknown stretch kind {kind!r}")
-    if kind in ("delete", "delete-abs"):
+    if kind in ("delete", "delete-abs", "rate-slow"):
         if int(frames) != 0:
             raise ValueError(f"{kind} requires frames 0")
+    elif kind == "trunc":
+        if int(frames) != 25:
+            raise ValueError("trunc requires frames 25")
     elif int(frames) not in (25, 50):
         raise ValueError(f"{kind} requires frames 25 or 50")
     tend_eff = clip_trim(tend_requested, gt_len_full)
+    if tend_eff <= 0:
+        raise ValueError(f"stretch plan degenerate: tend_eff={tend_eff}")
+    if kind == "rate-slow":
+        # sec.71b: uniform 1.25x warp, duplicate every 4th frame; no ins
+        return {"kind": kind, "ins": None, "insert_len": 0, "delete_len": 0,
+                "tend_eff": tend_eff,
+                "manip_tend": tend_eff + tend_eff // 4}
+    if kind == "trunc":
+        # sec.71b: cut last K=25 speech frames, no insertion (paired with
+        # freeze-trunc: same missing content, Tend_manip = Tend_orig - K)
+        if tend_eff <= 25:
+            raise StretchTailRefusal(
+                f"trunc needs tend_eff > 25: tend_eff={tend_eff}")
+        return {"kind": kind, "ins": None, "insert_len": 0, "delete_len": 0,
+                "trunc_len": 25, "tend_eff": tend_eff,
+                "manip_tend": tend_eff - 25}
     ins = clip_trim(trim_length(0.5, end_min, end_max), tend_eff)
-    if tend_eff <= 0 or ins <= 0 or ins >= tend_eff:
+    if ins <= 0 or ins >= tend_eff:
         raise ValueError(f"stretch plan degenerate: tend_eff={tend_eff} ins={ins}")
     if kind == "delete":
         d = int(round(0.25 * tend_eff))
@@ -270,6 +294,17 @@ def stretch_stream(gt, plan, silence_frames=None):
     if kind in ("delete", "delete-abs"):
         d = plan["delete_len"]
         return torch.cat([gt[:ins], gt[ins + d:tend_eff]], 0)
+    if kind == "trunc":
+        return gt[:plan["manip_tend"]]
+    if kind == "rate-slow":
+        # duplicate every 4th frame (indices 3,7,11,...): 1.25x duration;
+        # count of duplicates = tend_eff//4, so len == plan manip_tend
+        idx = []
+        for i in range(tend_eff):
+            idx.append(i)
+            if i % 4 == 3:
+                idx.append(i)
+        return gt[torch.tensor(idx, dtype=torch.long)]
     raise ValueError(f"unknown stretch kind {kind!r}")
 
 
@@ -496,12 +531,24 @@ def main(argv: list[str]) -> int:
         _silence_cache = {}
 
         def silence_latents(n):
-            """First n normalized latents of 3 s digital silence (once/run)."""
-            if "lat" not in _silence_cache:
-                from pocket_tts.data.audio_utils import convert_audio
-                wav = convert_audio(torch.zeros(1, int(tts.sr * 3)), tts.sr, tts.sr, 1)
-                _silence_cache["lat"] = _normalize(wav)
-            lat = _silence_cache["lat"]
+            """First n normalized latents of digital silence (once/run).
+
+            n<=37 uses the historical 3 s source (sec.64-71 cells
+            unchanged); larger n (sec.71b trunc trailing 50) uses a
+            separate 6 s source so existing cells stay bit-identical.
+            """
+            if n > 37:
+                if "lat_long" not in _silence_cache:
+                    from pocket_tts.data.audio_utils import convert_audio
+                    wav = convert_audio(torch.zeros(1, int(tts.sr * 6)), tts.sr, tts.sr, 1)
+                    _silence_cache["lat_long"] = _normalize(wav)
+                lat = _silence_cache["lat_long"]
+            else:
+                if "lat" not in _silence_cache:
+                    from pocket_tts.data.audio_utils import convert_audio
+                    wav = convert_audio(torch.zeros(1, int(tts.sr * 3)), tts.sr, tts.sr, 1)
+                    _silence_cache["lat"] = _normalize(wav)
+                lat = _silence_cache["lat"]
             if n > lat.shape[0]:
                 raise RuntimeError(
                     f"encoded silence has {lat.shape[0]} frames < requested {n}")
@@ -565,8 +612,11 @@ def main(argv: list[str]) -> int:
                         sil_block = (silence_latents(stretch_frames)
                                      if stretch_kind == "silence" else None)
                         stream = stretch_stream(gt, plan, sil_block)
-                        gt = torch.cat([stream, silence_latents(25)], 0)
-                        sil_len = 25
+                        # sec.71b trunc: trailing silence >= K+25 so the
+                        # original Tend stays observable past manip end
+                        trail = 50 if stretch_kind == "trunc" else 25
+                        gt = torch.cat([stream, silence_latents(trail)], 0)
+                        sil_len = trail
                         trim_requested = n_req
                         trim_len_val = plan["manip_tend"]
                         stretch_info.update(plan)

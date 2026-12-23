@@ -1,0 +1,226 @@
+{
+ "records": {
+  "pt__10107_11436_000816": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__10250_6390_000016": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__12249_10229_000212": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__12249_10229_000259": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__12865_13396_000016": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__2959_2564_000005": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__2959_2564_000020": {
+   "clean_host": {
+    "M": -1.493546485900879,
+    "context": -18.101082783824992
+   },
+   "clean_mod": {
+    "M": -3.187636375427246,
+    "context": -19.907450028185576
+   },
+   "C9": {
+    "M": -1.493546485900879,
+    "context": -18.101082783824992
+   },
+   "C2": {
+    "M": -1.3827104568481445,
+    "context": -19.292155049881845
+   },
+   "C1": {
+    "M": 2.6746110916137695,
+    "context": -19.244780504478598
+   },
+   "C3": {
+    "M": -29.388145446777344,
+    "context": -19.244869987919646
+   }
+  },
+  "pt__4367_3648_000117": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__5677_4272_000136": {
+   "clean_host": {
+    "M": -25.006858825683594,
+    "context": -19.820473762268715
+   },
+   "clean_mod": {
+    "M": -16.3785400390625,
+    "context": -17.536811138721223
+   },
+   "C9": {
+    "M": -25.006858825683594,
+    "context": -19.820473762268715
+   },
+   "C2": {
+    "M": -26.085371017456055,
+    "context": -22.92979721312827
+   },
+   "C1": {
+    "M": -18.946731567382812,
+    "context": -20.218881546182836
+   },
+   "C3": {
+    "M": -20.579721450805664,
+    "context": -19.686194967716297
+   }
+  },
+  "pt__5677_4272_000173": {
+   "clean_host": {
+    "M": -30.93769073486328,
+    "context": -19.87947140241924
+   },
+   "clean_mod": {
+    "M": -28.0086612701416,
+    "context": -21.09490018141897
+   },
+   "C9": {
+    "M": -30.93769073486328,
+    "context": -19.87947140241924
+   },
+   "C2": {
+    "M": -31.511737823486328,
+    "context": -21.227190101355838
+   },
+   "C1": {
+    "M": -27.92318344116211,
+    "context": -20.103571565527666
+   },
+   "C3": {
+    "M": -28.549236297607422,
+    "context": -20.982007193983648
+   }
+  },
+  "pt__5888_4811_000001": {
+   "clean_host": {
+    "M": -12.680222511291504,
+    "context": -23.612370473997935
+   },
+   "clean_mod": {
+    "M": -30.819149017333984,
+    "context": -21.849067977496556
+   },
+   "C9": {
+    "M": -12.680222511291504,
+    "context": -23.612370473997935
+   },
+   "C2": {
+    "M": -17.018321990966797,
+    "context": -20.938693668161118
+   },
+   "C1": {
+    "M": -18.220256805419922,
+    "context": -21.679381574903214
+   },
+   "C3": {
+    "M": -24.585033416748047,
+    "context": -21.479310750961304
+   }
+  },
+  "pt__5888_5270_000002": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__7028_5323_000018": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__9217_6390_000016": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  },
+  "pt__9217_6390_000031": {
+   "clean_host": null,
+   "clean_mod": null,
+   "C9": null,
+   "C2": null,
+   "C1": null,
+   "C3": null
+  }
+ },
+ "reasons": {
+  "empty_span_clean_host": 4,
+  "empty_span_clean_mod": 4,
+  "empty_span_C9": 4,
+  "empty_span_C2": 4,
+  "empty_span_C1": 4,
+  "empty_span_C3": 4,
+  "unmapped_or_dropped": 7
+ },
+ "decision": {
+  "n_pairs_total": 15,
+  "coverage": {
+   "anchors": "4/15",
+   "all_sources": "4/15"
+  },
+  "calibration": {},
+  "medians": {},
+  "paired": {},
+  "verdict": "INCONCLUSIVE",
+  "reasons": [
+   "INCONCLUSIVE-coverage"
+  ],
+  "probe": {
+   "held_out_auc": 0.5292922046867526,
+   "train_segments": 1296,
+   "held_segments": 509,
+   "layer": 12,
+   "front_end": "lv60 wav2vec2 hidden"
+  }
+ }
+}

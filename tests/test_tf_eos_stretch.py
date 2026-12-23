@@ -271,6 +271,57 @@ def test_sec71_delete_abs_and_dose50():
     assert st.shape[0] == 75 and float(st[50, 0]) == 75.0
 
 
+def test_review_mutants_boundary_and_ftrunc50_stream():
+    # reviewer mutant 1: >= in delete-abs refusal (boundary Tend=50, ins=25)
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("delete-abs", 0, 50, 50, 4.0, 4.0)
+    # one frame past the boundary applies (ins+25 < tend)
+    p = tf.stretch_plan("delete-abs", 0, 51, 51, 4.0, 4.0)
+    assert p["ins"] == 25 and p["delete_len"] == 25
+    # reviewer mutant 2: freeze-trunc-50 stream tail_end = tend-K (not 25)
+    import torch
+    gt = torch.arange(200, dtype=torch.float32).reshape(200, 1)
+    p = tf.stretch_plan("freeze-trunc", 50, 160, 160, 12.8, 12.8)
+    st = tf.stretch_stream(gt, p)
+    assert st.shape[0] == 160
+    assert float(st[79, 0]) == 79.0 and float(st[80, 0]) == 79.0
+    assert float(st[129, 0]) == 79.0 and float(st[130, 0]) == 80.0
+    assert float(st[-1, 0]) == 109.0
+
+
+def test_sec71b_trunc_and_rate_slow():
+    import torch
+    # trunc: cut last 25, manip_tend = tend-25, refusal at tend<=25
+    p = tf.stretch_plan("trunc", 25, 100, 100, 8.0, 8.0)
+    assert p["manip_tend"] == 75 and p["ins"] is None and p["trunc_len"] == 25
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("trunc", 25, 25, 25, 2.0, 2.0)
+    gt = torch.arange(120, dtype=torch.float32).reshape(120, 1)
+    st = tf.stretch_stream(gt, p)
+    assert st.shape[0] == 75 and float(st[-1, 0]) == 74.0
+    # rate-slow: 1.25x warp, duplicate every 4th frame
+    p = tf.stretch_plan("rate-slow", 0, 100, 100, 8.0, 8.0)
+    assert p["manip_tend"] == 125 and p["ins"] is None
+    st = tf.stretch_stream(gt, p)
+    assert st.shape[0] == 125
+    vals = [float(x) for x in st[:, 0]]
+    assert vals[:10] == [0, 1, 2, 3, 3, 4, 5, 6, 7, 7]
+    # parse matrix
+    assert tf.parse_tf_stretch_flags(
+        ["--stretch-kind", "trunc", "--stretch-frames", "25"]) == ("trunc", 25)
+    assert tf.parse_tf_stretch_flags(
+        ["--stretch-kind", "rate-slow"]) == ("rate-slow", 0)
+    with pytest.raises(SystemExit):
+        tf.parse_tf_stretch_flags(["--stretch-kind", "trunc"])
+    with pytest.raises(SystemExit):
+        tf.parse_tf_stretch_flags(
+            ["--stretch-kind", "rate-slow", "--stretch-frames", "25"])
+    with pytest.raises(ValueError):
+        tf.stretch_plan("trunc", 0, 100, 100, 8.0, 8.0)
+    with pytest.raises(ValueError):
+        tf.stretch_plan("rate-slow", 25, 100, 100, 8.0, 8.0)
+
+
 def test_stretch_endpoint_censored_and_threshold():
     # never fires: j None, offsets None, window not fired
     ep = tf.stretch_endpoint([-5.0] * 120, 75, 50, 25, 25, 25)
