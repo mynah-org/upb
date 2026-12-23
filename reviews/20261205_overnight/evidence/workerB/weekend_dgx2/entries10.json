@@ -1,4 +1,0 @@
-[{"id": "WKD2-B30M-readout-L2", "status": "PENDING", "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30M-train 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30m_readout.sh {run_dir}",
-  "depends": ["WKD2-B30-readout-L2"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED", "BLOCKED"], "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 20000,
-  "result_file": "{run_dir}/results.json", "package": "fable-upb-staging/regression/weekend_dgx2",
-  "hypothesis": "Weekend DGX2 B30M dev readout (CPU, lane 2): frozen readout vs specialists + paired b30m - merged start / - B30 targeted / - B30 uniform per cell, clip tails; decision with the B30 rule."}]

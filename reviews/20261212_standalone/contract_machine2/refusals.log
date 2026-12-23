@@ -1,5 +1,0 @@
-refused as required: refused: UPB_STAGE_ESTIMATE_H is not set (GPU-hours of this stage, for the budget guard)
-refused as required: }
-refused as required: refused: a training of more than 10 steps needs a passing ledger gate (UPB_GATE_RESULT, UPB_LEDGER)
-refused as required: refused: a training of more than 10 steps needs a passing ledger gate (UPB_GATE_RESULT, UPB_LEDGER)
-refused as required: refused: UPB_STAGE_ESTIMATE_H is not set (GPU-hours of this stage, for the budget guard)

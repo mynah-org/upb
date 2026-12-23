@@ -1,8 +1,0 @@
-0 600 {'ok': 1} 1
-100 600 {'ok': 101, 'abstained_alignment': 4, 'unlocated': 1} 66
-200 600 {'ok': 201, 'abstained_alignment': 4, 'unlocated': 1} 119
-300 600 {'ok': 301, 'abstained_alignment': 4, 'unlocated': 1} 157
-400 600 {'ok': 401, 'abstained_alignment': 4, 'unlocated': 1} 204
-500 600 {'ok': 501, 'abstained_alignment': 4, 'unlocated': 1} 249
-{"ok": 600, "abstained_alignment": 4, "unlocated": 1}
-U7_INLANG_SCORE_DONE

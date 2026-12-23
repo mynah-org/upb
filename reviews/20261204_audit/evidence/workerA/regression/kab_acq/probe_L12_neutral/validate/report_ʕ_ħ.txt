@@ -1,8 +1,0 @@
-stit contrast_validate :
-  context  status      auc    ci95            null_p99  unseen_word  unseen_group
-  *        validated   0.998  [0.996, 0.999]  0.578     0.968        0.976       
-  final    not_tested  None   None            None      None         None        
-  initial  validated   0.997  [0.992, 1.0]    0.607     0.924        0.937       
-  medial   validated   0.998  [0.995, 1.0]    0.561     0.978        0.981       
-VERDICT: PASS
-Next step: nothing blocks; INFO lines are for reading only.

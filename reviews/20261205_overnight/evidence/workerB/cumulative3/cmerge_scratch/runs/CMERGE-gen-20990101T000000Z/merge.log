@@ -1,2 +1,0 @@
-{"status": "COMPLETE", "layout": {"keys": 97, "dtypes": ["torch.float32"], "params": 306093056, "contiguous": true}, "order_parity_bitwise": true, "merged_minus_kab_vs_ta_max_abs": 7.450580596923828e-09, "sequential_vs_merged_application_max_abs": 5.960464477539063e-08, "tied_candidates": ["flow_lm.conditioner.embed.weight"]}
-table {"rows": 4007, "touched_ta": 1321, "touched_kab": 1362, "overlap": 1313, "only_ta": 8, "only_kab": 49, "rule": "overlapping rows summed (additive)", "overlap_cos_mean": 0.6057, "overlap_cos_min": -0.2781, "target_twin_rows": {}}

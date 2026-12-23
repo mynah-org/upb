@@ -1,7 +1,0 @@
-{
- "units_done": 4,
- "units_planned": 4,
- "stopped": null,
- "minutes": 9.6,
- "head_note": "WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead"
-}

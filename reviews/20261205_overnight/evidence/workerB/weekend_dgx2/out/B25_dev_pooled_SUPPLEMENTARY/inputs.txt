@@ -1,6 +1,0 @@
-split dev gen /home/gabriele/fable-upb-staging/regression/weekend_dgx2/supp_b25_pooled/dev
-c83f34ceb6afdf868649d1c9e51e9ad3249ca306aba9efd78210bbae06fd7aff  /home/gabriele/fable-upb-staging/weekend/shared/dev.json
-3e445267226d4d58a76b61fc5236b5cb0a9608d895e23af77e19577bb9dade1f  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/supp_b25_pooled/dev/results.json
-a0037423c75ba7a0f7c9c89ec32e62b0928027fdd03d331759bf42aae54e9c7b  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/supp_b25_pooled/dev/per.json
-8adfcc3fbfb72994b7e7c144caf0e1d377149acb4684ca5650b4623cb7f3075e  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_triage.py
-7f5ad97c881c3bfe6862e9b44e27834e7744fae7a4965a171d795383251b5963  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_decide.py

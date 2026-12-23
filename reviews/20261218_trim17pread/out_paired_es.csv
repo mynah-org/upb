@@ -1,3 +1,0 @@
-pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
-ES_S3TRIM17P_vs_TRIM,100,100,100,100,1.0,1.0,0.0933390209955644,0.09744969706648178,-0.004110676070917382,-0.012802637325606521,0.0039916943515117525,45,38,17,0,0,0,0
-ES_S3TRIM17P_vs_S3TRIM2,100,100,100,100,1.0,1.0,0.0933390209955644,0.09381730042311826,-0.00047827942755386126,-0.009166976896797957,0.0075437036052966415,42,45,13,0,0,0,0

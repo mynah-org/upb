@@ -1,6 +1,0 @@
-S11 pooled PER recomputation matches by_condition_language: True
-S11 seed 11 macroPER(valid)= 0.234754 {'cs': 0.2091, 'en': 0.2072, 'it': 0.1686, 'sw': 0.2606, 'xh': 0.3282}
-S11 seed 29 macroPER(valid)= 0.233126 {'cs': 0.2123, 'en': 0.1884, 'it': 0.1817, 'sw': 0.266, 'xh': 0.3173}
-S23 pooled PER recomputation matches by_condition_language: True
-S23 seed 11 macroPER(valid)= 0.224067 {'cs': 0.1929, 'en': 0.1884, 'it': 0.1635, 'sw': 0.2473, 'xh': 0.3282}
-S23 seed 29 macroPER(valid)= 0.251779 {'cs': 0.2058, 'en': 0.2214, 'it': 0.1875, 'sw': 0.2766, 'xh': 0.3676}

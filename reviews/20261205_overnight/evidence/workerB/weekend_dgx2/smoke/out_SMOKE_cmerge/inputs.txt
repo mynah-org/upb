@@ -1,6 +1,0 @@
-split dev gen /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/gr_cmerge/dev
-f1c842438a1f39e709de31064acbcbd379c67862da9cdf08d9989c900d0470ca  /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_items.json
-8ee0a6b217cec56cef8c9436e9bb54f5e22c08b76aea6e27993a7a7537a52822  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/gr_cmerge/dev/results.json
-00d6050606e943c628ac55b09e1f791a14f3ec4e161b446d5f5318026dd6937e  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/gr_cmerge/dev/per.json
-6d572e6bd21e49a92208744c1c0280e7e26193abfc7078b4cb4b1b0c05949175  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_triage.py
-07cb40a289f23867403d914ddd0133328dc788f9a7c1a87f58dd28f984c67dad  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_decide.py

@@ -1,5 +1,0 @@
-{
-  "selection_rule": "R1 dev screen (probe_dev_r1.json, both speaker directions): per cell, config maximising min-direction AUC subject to min-direction BA>=0.85; written before any eval-reader score was computed. Primary a-priori config (span/L12/rel0.1) is always reported beside the frozen choice.",
-  "atilde": {"pooling": "win", "layer": 10, "rel": 1.0},
-  "utilde": {"pooling": "span", "layer": 18, "rel": 1.0}
-}

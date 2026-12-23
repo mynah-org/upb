@@ -1,9 +1,0 @@
-{
- "status": "COMPLETE",
- "decision": "FAIL",
- "selected": null,
- "arms": {
-  "b30u": "FAIL"
- },
- "out": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B30U_dev"
-}

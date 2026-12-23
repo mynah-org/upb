@@ -1,5 +1,0 @@
-# U2 manipulation checks (prompt windows; recogniser greedy phones + log-mel statistic)
-  kab  scr  n  40  ned(scrambled, intact) median 0.814 vs unrelated 0.857 -> M1 PASS;  log-mel cos 0.9989, NN self 1.00 -> M2 PASS
-  kab  fine n  40  ned(scrambled, intact) median 0.831 vs unrelated 0.857 -> M1 PASS;  log-mel cos 0.9890, NN self 0.95 -> M2 PASS
-  host scr  n  85  ned(scrambled, intact) median 0.786 vs unrelated 0.817 -> M1 PASS;  log-mel cos 0.9982, NN self 0.93 -> M2 PASS
-  host fine n  85  ned(scrambled, intact) median 0.804 vs unrelated 0.817 -> M1 PASS;  log-mel cos 0.9840, NN self 0.71 -> M2 FAIL

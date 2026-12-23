@@ -1,9 +1,0 @@
-0 316 {'ok': 1} 0
-50 316 {'ok': 49, 'too_short': 2} 23
-100 316 {'ok': 97, 'too_short': 4} 43
-150 316 {'ok': 147, 'too_short': 4} 64
-200 316 {'ok': 197, 'too_short': 4} 83
-250 316 {'ok': 247, 'too_short': 4} 103
-300 316 {'ok': 297, 'too_short': 4} 121
-{"ok": 312, "too_short": 4}
-H1_SCORE_DONE

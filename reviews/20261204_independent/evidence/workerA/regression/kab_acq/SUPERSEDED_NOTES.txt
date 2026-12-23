@@ -1,3 +1,0 @@
-run/kab1 is SUPERSEDED (2026-12-03): spec ħ|h fed only 2.3 h to the trainer, and its replay rows are the Tamil (ta2) rows with self-prompt defects.
-Use run/kab1b: spec ðˤ|ð, Kabyle rows unchanged, replay rows from run/ta3 (corrected prompt/target split). run/kab1b/superseded_v1 keeps the first kab1b plan (old replay).
-Probe configuration of record: probe_L12_neutral + kab_calibration_summary.json (label-independent timing); probe_L12 = label-timed, kept for comparison.

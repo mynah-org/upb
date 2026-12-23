@@ -1,3 +1,0 @@
-parity PASS {'pairs': 36, 'identical': 36}
-b30u2     FAIL         worst lower dd -0.053 gains {'kab|q|k': 0.68, 'ta|ɻ|r': 0.825} clip PENDING_LISTEN | ta|ɻ|r FAIL; ta|ʈ|t FAIL; ta|ɭ|l FAIL; kab|q|k FAIL; kab|ðˤ|ð FAIL; some cells not evaluable / inconclusive: kab|ħ|h,kab|zˤ|z; (dev) clip net harm kab upper 95 0.1806 > .05: not excluded, reported; (dev) clip net harm replay upper 95 0.0833 > .05: not excluded, reported; stress candidate-only severe signature (unconfirmed, needs blind listening): ['pl__3492_2857_000019|s12 item1_type continuation', 'pl__3492_2857_000012|s11 continuation', 'nl__123_2211_000030|s11 continuation', 'fr__11954_7727_000042|s11 continuation', 'it__12428_11418_000089|s12 continuation']
-STATUS FAIL selected None

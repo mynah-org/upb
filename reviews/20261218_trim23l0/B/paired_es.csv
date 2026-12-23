@@ -1,2 +1,0 @@
-pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
-ES_L0_vs_PROP25R,100,100,100,100,1.0,1.0,0.0892680482956486,0.09415071949151926,-0.00488267119587066,-0.012731176076761767,0.001988100582983672,38,42,20,1,0,1,0

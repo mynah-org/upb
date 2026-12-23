@@ -1,3 +1,0 @@
-b1a4fc17822e909cac4de69db257b101018e36578311f1a37dd79270341973a0  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_gen.py
-e600abc0997b4574deeeca97730aaffbbdf675bf2903093b90464749372964cd  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_B25.md
-f8459678ba4b50c3a9a442f20c2a07e92e3020f48dec1b6b54fdd0cdd17649d5  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b25_gen.sh

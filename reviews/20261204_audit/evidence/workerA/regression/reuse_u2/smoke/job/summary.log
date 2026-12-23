@@ -1,7 +1,0 @@
-# U2 prompt decomposition (0 complete pairs, 0 units, {}); host tag throughout
-  manipulation: M1/M2 coarse PASS; M3 FAIL {"kab+realign": {"scrambled_rate": null, "n": 0, "intact_rate_reference": null}, "base+upb": {"scrambled_rate": null, "n": 0, "intact_rate_reference": null}}
-
-readings:
-  INCONCLUSIVE: 0 complete pairs < 15; M3 failed: the generated voice does not follow the scrambled Kabyle prompt
-limits: Kabyle probes validated on Kabyle speech only (cross-language exploratory); timbre check is a log-mel proxy (no speaker-verification model); 40-80 ms segments keep segment-level accent cues; one seed; no listening
-U2_SUMMARY_DONE

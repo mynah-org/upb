@@ -56,3 +56,20 @@ reviews/20261222_neon_h8/agy.err
 reviews/20261223_neon_arch/agy.err
 reviews/20261222_overview_v3rev/*.pdf
 reviews/20261222_overview_v3rev/pages/
+# public-cleanup 2026-12-23: internal/historical categories removed from HEAD
+# (see reviews/20261223_night/REPO_CLEANUP_PLAN.md) must not return.
+# Top-level only (leading slash): nested worker/runtime dirs are unaffected.
+/artifacts/
+/integration/
+/legacy_vast_audits/
+/working/
+/overnight/
+/queues/
+/output/
+/runs/
+# generated PDF outputs (force-add deliberately if a report must be tracked)
+*.pdf
+# review evidence/output dumps (kept tracked files are unaffected by ignores)
+reviews/*/evidence/
+reviews/*/out/
+reviews/*/raw/

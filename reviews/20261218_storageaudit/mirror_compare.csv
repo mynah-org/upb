@@ -1,9 +1,0 @@
-class,files,bytes_mirror_dgx,bytes_original_dgx2,method,notes
-same_path_same_size_total,188687,354328782251,354328782251,"listing size+mtime compare Dec18","includes the 13 divergent WAVs below; 191 files mtime differs ~0.01s (transfer artefacts)"
-hash_equal_sampled_subset_of_above,17,10100696480,10100696480,"sha256 both sides Dec18: 17/17 EQUAL incl 2x3770029625B .pt and 2x1267501756B safetensors and 5 mtime-diff wavs","sample bytes = sum of sampled file sizes; NOT a full-tree hash today. Dec12 full-hash prior: 188682 equal"
-divergent_same_size_wav_header,13,4201532,4201532,"sha256 both sides Dec18: 13/13 DIFFER; Dec12 Op6 prior: only 5 WAV header length bytes differ, audio samples identical","dgx copies unfinalised headers; dgx2 complete. Subset of same_path_same_size_total"
-mirror_only_tmp_partials,8,8000640416,0,"listing only-mirror","all 8 have final sibling present in mirror (verified from listing); 2 hidden .tmp* + 6 checkpoint_*.pt.tmp"
-mirror_only_root_queue_tmp,1,478638,0,"ls mirror root vs dgx2 root Dec18","outside runs scope; root other files identical names/sizes"
-original_only,0,0,0,"listing",""
-divergent_size,0,0,0,"listing",""
-exact_duplicate_est_bytes_excl_13wav,188674,354324580719,354324580719,"same-size total minus 13 divergent","ESTIMATE class: hash equality for non-sampled files rests on Dec12 full hash + unchanged listing (sizes/mtimes/counts match Dec12)"

@@ -1,7 +1,0 @@
-6f7043cd61af0726c38fe509288cc162e9ad1e936881d292f468bd82bd86cbfa  /home/gabriele/fable-upb-staging/regression/kab_contrast/train_r1_twin.py
-b1a4fc17822e909cac4de69db257b101018e36578311f1a37dd79270341973a0  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_gen.py
-8ff7898c0c40f0a881ee8fcc307167c6f7cf5301079e9d105c2d3c29fa85b000  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_B30.md
-366bd557f5aebd4b813b80568f62afda70e97ad1ffd526840258ae92e3b437ab  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_B30M.md
-c7b77c155a8ad9735d6daf27691eec66f3ffa0ccd17335365c5a94b47f695181  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_B30U.md
-dd6900a3a387eb89ec61a63f77da2d38fe634c3d795e002cf16261ac39fc294b  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_B30US.md
-ac986e9ab226740fa15d4c6e870f1cd5a80f47925f32074259479719b03f9c33  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30us_train.sh

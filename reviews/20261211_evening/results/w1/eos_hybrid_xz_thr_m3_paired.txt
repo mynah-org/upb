@@ -1,2 +1,0 @@
-{'items': 188, 'served_capped': 51, 'candidate_capped': 16, 'served_capped_now_stops': 35, 'by_language': {'cs': {'items': 24, 'cut': 0, 'calibrated': True}, 'en': {'items': 24, 'cut': 0, 'calibrated': True}, 'hi': {'items': 24, 'cut': 0, 'calibrated': True}, 'it': {'items': 24, 'cut': 0, 'calibrated': True}, 'rw': {'items': 20, 'cut': 0, 'calibrated': True}, 'sw': {'items': 24, 'cut': 0, 'calibrated': True}, 'xh': {'items': 24, 'cut': 0, 'calibrated': True}, 'yo': {'items': 24, 'cut': 0, 'calibrated': True}}, 'mean_per_delta': -0.0011}
-cut items: 0 []

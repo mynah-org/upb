@@ -1,1 +1,0 @@
-{"diagnose_verdict": "EOS_PATHOLOGY", "exit_code": 4, "out_dir": "/home/gabriele/upb-runtime/staging-eospipe/pipeline", "stages": {"diagnose": "EOS_PATHOLOGY", "fit": "COMPLETE", "head": "COMPLETE", "label": "SKIPPED_ITEMS_GIVEN", "validate": "FAIL"}, "status": "FAILED"}

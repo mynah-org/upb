@@ -1,6 +1,0 @@
-{
- "label": "K1",
- "delta": "/home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors",
- "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-K1-eval-20261204T135812Z/gen",
- "scoring": "OK"
-}

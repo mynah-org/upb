@@ -1,8 +1,0 @@
-merged check True rows 28 missing 0 init arm contextual_factorized True init weights True
-PREFLIGHT_OK
-        "samples": 144
-      }
-    }
-  }
-}
-status COMPLETE elapsed_s 111.7753689289093 gpu_wall_s 438 holdout {'targets': ['rˤ', 'rˤː', 'sˤ', 'sˤː', 'tˤ', 'tˤː', 'zˤ', 'zˤː', 'ðˤ', 'ðˤː'], 'removed_train_rows': 0}

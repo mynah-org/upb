@@ -1,8 +1,0 @@
-Completed the independent review and weekend plan. The recorded preregistered verdicts stand.
-
-- [Overnight review](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/OVERNIGHT_REVIEW.md) covers every slot. A31 missed its seed-matched replication rule. B20A showed a large recovery in Tamil ɻ access, while non-inferiority to the table remains unresolved.
-- [A20 representation analysis](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/A20_REPRESENTATION.md) proposes a fixed-length modifier intervention to test whether the table signal comes from learned piece reuse.
-- [Failure audit](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/FAILURE_AUDIT.md) and [18 safeguards](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/SAFEGUARDS.tsv) cover the wrapper stall, partial readout, and two B40 host outputs that contained zero clips despite the wrapper’s `COMPLETE` status.
-- [Weekend plan](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/WEEKEND_PLAN.md) and [ordered queue](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/out/WEEKEND_QUEUE.tsv) prioritize alpha qualification and a controlled 12-language pilot. All four reservations fit the 585 GPU-minute block cap.
-
-I validated the file links, TSV schemas, and budget totals. The offline audit used archived records and code. Checkpoint bytes, acoustic judgments, and results whose raw tokens were absent remain unverified.

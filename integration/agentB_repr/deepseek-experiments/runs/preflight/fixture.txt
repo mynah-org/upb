@@ -1,5 +1,0 @@
-{
- "train": 12,
- "dev": 4,
- "out": "runs/preflight/fixture"
-}

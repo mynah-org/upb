@@ -1,1 +1,0 @@
-Preserved for independent review (owner directive 3): candidate repetition / loop detectors (UNCALIBRATED) and their calibration evidence, copied 2026-12-05. Not integrated into src/stit. Weekend use: per-clip triage signals only (wk_triage.py imports the original file from ~/stit-integration/examples/experimental).

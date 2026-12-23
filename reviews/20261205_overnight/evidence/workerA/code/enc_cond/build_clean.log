@@ -1,3 +1,0 @@
-train {"rows_orig": 8718, "split": 5602, "dropped_no_alignment": 584, "dropped_no_pause": 522, "kept_independent": 2010} 21.076 -> 14.105 h
-dev {"rows_orig": 541, "split": 331, "dropped_no_alignment": 41, "dropped_no_pause": 36, "kept_independent": 133} 1.326 -> 0.89 h
-test {"rows_orig": 666, "split": 395, "dropped_no_pause": 37, "dropped_no_alignment": 48, "kept_independent": 186} 1.622 -> 1.116 h

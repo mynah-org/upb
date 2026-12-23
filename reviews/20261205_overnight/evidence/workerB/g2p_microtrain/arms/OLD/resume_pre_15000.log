@@ -1,3 +1,0 @@
-RESUME_CHECK PASS parent: no EOS-head refit recorded
-RESUME_CHECK pre segment to 15000: resume checkpoint_00014250.pt step 14250 sha256 55a375b3eaf05d510fd332f7febbd777f108f9bfccf3605bd6978703e34689f6 | optimizer sidecar | EMA True (ema_decay 0.999) | lr 0.0002 constant | seed 42
-RESUME_CHECK pre PASS

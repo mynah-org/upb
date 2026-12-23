@@ -1,4 +1,0 @@
-GATE_V2 FAIL selected lora4000 flags []
-== lora4000: FAIL flags=[] blocking=['2_completeness']
-== lora4000eh: FAIL flags=[] blocking=['1_content', '2_completeness']
-GATE FAIL flags=[]

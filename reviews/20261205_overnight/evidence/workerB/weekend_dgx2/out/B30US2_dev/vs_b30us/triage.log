@@ -1,2 +1,0 @@
-b30us2 pairs 168 cand-only {'ending': 15, 'any': 20, 'duration': 4, 'repeat': 1} rate_any 0.119 net_harm {"all": {"n": 168, "units": 168, "net_harm": 0.0119, "ci95": [-0.0536, 0.0774], "cand_only": 20, "ref_only": 18}, "kab": {"n": 72, "units": 72, "net_harm": 0.0, "ci95": [-0.1111, 0.1111], "cand_only": 10, "ref_only": 10}, "replay": {"n": 48, "units": 48, "net_harm": 0.0208, "ci95": [-0.1042, 0.1458], "cand_only": 8, "ref_only": 7}, "ta": {"n": 48, "units": 48, "net_harm": 0.0208, "ci95": [-0.0417, 0.0833], "cand_only": 2, "ref_only": 1}}
-TRIAGE_DONE

@@ -1,5 +1,0 @@
-GATE_V2 INCONCLUSIVE selected lora4000 flags []
-== lora4000: INCONCLUSIVE flags=[] blocking=['2_completeness', '4_onset']
-== lora2500: INCONCLUSIVE flags=[] blocking=['2_completeness']
-== lora1500: INCONCLUSIVE flags=[] blocking=['2_completeness']
-GATE INCONCLUSIVE flags=[]

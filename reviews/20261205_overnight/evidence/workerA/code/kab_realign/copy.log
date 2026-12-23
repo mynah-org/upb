@@ -1,9 +1,0 @@
-lora run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-lora-20261204T002450Z
-ven 4 dic 2026, 02:57:35, CET
-skipping non-regular file "kab_eval.jsonl"
-skipping non-regular file "kab_train.jsonl"
-ven 4 dic 2026, 02:57:49, CET
-AUDIO
-rc 0
-ven 4 dic 2026, 02:58:32, CET
-COPY_DONE

@@ -1,7 +1,0 @@
-arm,dir,filename,seed,PER,edits,ref_len,hyp_len,frames,hit_max_frames,n_PER_gt_1_panel,n_hyp_gt_2x_ref_panel,n_catastrophic_Q3_panel,ref_ipa,hyp_ipa
-S3TRIM25PS47,SEQSTEP3TRIM25P-S47DE-EMA,de__5283_4428_000564,11,0.0714,1,14,14,24,False,0,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə
-TRIM47,SEQTRIM-S47DE-EMA,de__5283_4428_000564,11,0.2143,3,14,15,24,False,0,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i ː l t v a x ə
-DEACQ47,DEACQ-S47E500-EMA,de__5283_4428_000564,11,0.2857,4,14,14,25,False,0,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i ː l t v a x
-S3TRIM25PS11,SEQSTEP3TRIM25P-S11DE-EMA,de__5283_4428_000564,11,0.2143,3,14,15,28,False,0,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i ː l t v a x ə
-S3TRIM25PS23,SEQSTEP3TRIM25P-S23DE-EMA,de__5283_4428_000564,11,0.2143,3,14,12,25,False,0,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i l v a x
-S3TRIM2S11,SEQSTEP3TRIM2-S11DE-EMA,de__5283_4428_000564,11,3.1429,44,14,58,124,False,1,1,1,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə m a n h a t ɛ c d ə r i ː d n a b a ʊ f d ɛ ɾ ʃ ɪ l t v a x ə n e ː n ɜ a n k r a t s t

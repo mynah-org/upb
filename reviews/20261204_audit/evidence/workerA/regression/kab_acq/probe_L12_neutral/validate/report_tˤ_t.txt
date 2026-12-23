@@ -1,8 +1,0 @@
-stit contrast_validate :
-  context  status      auc    ci95          null_p99  unseen_word  unseen_group
-  *        rejected    0.998  [0.996, 1.0]  0.869     0.963        0.961       
-  final    not_tested  None   None          None      None         None        
-  initial  not_tested  None   None          None      None         None        
-  medial   not_tested  None   None          None      None         None        
-VERDICT: WARNING
-Next step: training may proceed; read the WARNING lines and their '->' actions, and record why they are acceptable.

@@ -1,3 +1,0 @@
-pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
-PT_SEQSTEP3_vs_PTACQ11,100,100,100,100,1.0,1.0,0.2415969217129283,0.2268394680997279,0.01475745361320037,0.0025291206788727906,0.026768041650195643,37,55,8,3,1,2,0
-PT_SEQSTEP3_vs_PTFS0,100,100,100,100,1.0,1.0,0.2415969217129283,0.36400924330137313,-0.1224123215884449,-0.14104740200115096,-0.10354587593915278,90,8,2,3,3,3,3

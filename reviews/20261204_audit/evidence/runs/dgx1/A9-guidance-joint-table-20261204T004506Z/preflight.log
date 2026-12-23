@@ -1,8 +1,0 @@
-{"plan": {"onset": {"items": 1, "units": 1, "generations": 14}, "short": {"items": 1, "units": 1, "generations": 14}}, "head": "refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt"}
-/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
-    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
-    Minimum and Maximum cuda capability supported by this version of PyTorch is
-    (8.0) - (12.0)
-    
-  queued_call()
-DONE 2 2

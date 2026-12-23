@@ -1,6 +1,0 @@
-{
- "label": "CC2",
- "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-CC2-train-20261204T204600Z/train/delta_001500.safetensors",
- "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-CC2-eval-20261204T211314Z/gen",
- "scoring": "OK"
-}

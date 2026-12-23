@@ -1,8 +1,0 @@
-SERVED                   kab       caps   8/200  classes {'COMPLETE_THEN_TAIL': 4, 'INCOMPLETE': 4}  eos max capped -1.422 stopped -0.319  near-end capped -4.562 stopped -0.912  by lang {'kab': 8}
-SERVED                   host      caps  34/168  classes {}  eos max capped -2.718 stopped 0.152  near-end capped None stopped None  by lang {'cs': 21, 'en': 4, 'it': 9}
-SERVED                   kabvoice  caps   0/ 89  classes {}  eos max capped None stopped -0.108  near-end capped None stopped None  by lang {}
-SERVED                   preserve  caps  51/188  classes {'NON_SPEECH_TAIL': 47, 'INCOMPLETE': 4}  eos max capped -2.612 stopped -0.057  near-end capped -4.368 stopped -0.998  by lang {'cs': 2, 'en': 7, 'hi': 6, 'it': 2, 'rw': 3, 'sw': 3, 'xh': 7, 'yo': 21}
-THR_M3                   kab       caps   2/200  classes {'INCOMPLETE': 2}  eos max capped -4.294 stopped -2.045  near-end capped -7.379 stopped -2.8  by lang {'kab': 2}
-THR_M3                   host      caps  12/168  classes {}  eos max capped -3.761 stopped -1.795  near-end capped None stopped None  by lang {'cs': 8, 'en': 4}
-THR_M3                   kabvoice  caps   0/ 89  classes {}  eos max capped None stopped -2.44  near-end capped None stopped None  by lang {}
-THR_M3                   preserve  caps  16/188  classes {'NON_SPEECH_TAIL': 13, 'INCOMPLETE': 3}  eos max capped -3.63 stopped -2.342  near-end capped -5.189 stopped -2.962  by lang {'cs': 1, 'en': 3, 'hi': 1, 'xh': 3, 'yo': 8}

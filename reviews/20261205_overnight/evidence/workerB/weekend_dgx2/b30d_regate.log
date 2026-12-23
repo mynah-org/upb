@@ -1,3 +1,0 @@
-real records 600
-{"teacher_rows": 508, "rows": 600, "keep_rate": 0.8467, "drop_reasons": {"gross_per_relative": 61, "duration_ratio": 43, "too_long_for_trainer": 1, "repetition": 2}, "target_frames_b30m_real": 36860, "target_frames_b30d": 24835, "replay_identical": true, "by_language_kept": {"ta": 298, "kab": 210}, "median_real_per": {"ta": 0.467, "kab": 0.5}, "median_teacher_per": {"ta": 0.466, "kab": 0.547}, "plan_sha256": "628dd30c075ba14b73d86e94e191bbc0465e53a3db1213fdc1b8496dca1e973a", "amendment": "PREREG_B30D_A1.md", "frames_rel_diff": 0.3262, "status": "BLOCKED"}
-BLOCKED: Amendment-1 gate: plan status BLOCKED

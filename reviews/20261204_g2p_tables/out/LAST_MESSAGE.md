@@ -1,5 +1,0 @@
-Completed the [G2P review](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_g2p_tables/out/G2P_REVIEW.md) and the [prioritized fixes TSV](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_g2p_tables/out/G2P_FIXES.tsv).
-
-The relabel improves Hausa `sh`, several Swahili syllabic-nasal readings, and Amharic `ህ`. It also preserves shared errors: Kinyarwanda `sh` still produces two phones, Yoruba loses or velarizes written `n` and mishandles marked nasal vowels, and Zulu assigns the wrong place to its lateral click. Feature v2 parses every retained new sample label, but some distinct phones still share feature vectors.
-
-I reproduced all 2,250 sampled relabels, verified 11 table hashes, checked both feature versions, and ran both experimental G2P self-tests. The TSV distinguishes projected word counts from broader exposure estimates. Acoustic realization and the reported 714 Tamil corrections remain unverified.

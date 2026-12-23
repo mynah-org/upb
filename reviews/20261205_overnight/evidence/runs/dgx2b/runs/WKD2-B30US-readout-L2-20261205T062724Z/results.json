@@ -1,9 +1,0 @@
-{
- "status": "COMPLETE",
- "label": "EXPLORATORY",
- "devx": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/DEVX_B30US/ESTIMATES.md",
- "dev": [
-  "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B30US_dev",
-  "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B30US2_dev"
- ]
-}

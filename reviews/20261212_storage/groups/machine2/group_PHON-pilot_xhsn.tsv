@@ -1,7 +1,0 @@
-class	allocated_gib	path	run_last_step
-optimizer_intermediate	2.355	~/frankenstein-lab/phon/pilot_xhsn/arms/N/milestones/optim_00013500.pt	14250
-optimizer_intermediate	2.355	~/frankenstein-lab/phon/pilot_xhsn/arms/N/milestones/optim_00013750.pt	14250
-optimizer_intermediate	2.355	~/frankenstein-lab/phon/pilot_xhsn/arms/N/milestones/optim_00014000.pt	14250
-optimizer_last	2.355	~/frankenstein-lab/phon/pilot_xhsn/e2/dryrun/T_A_010858/arms/A/run/optim_00013000.pt	13000
-optimizer_last	2.355	~/frankenstein-lab/phon/pilot_xhsn/e2/dryrun/T_Ap_010905/arms/Ap/run/optim_00013000.pt	13000
-optimizer_last	2.355	~/frankenstein-lab/phon/pilot_xhsn/e2/dryrun/T_N_010837/arms/N/run/optim_00013000.pt	13000

@@ -1,1 +1,0 @@
-ledger gate /home/user/upb-runtime/validation/m1c/gate_stage.20261212T120705Z.json: stage NC1, trainer revision r5 (13 files equal to /home/user/fable-upb-staging/regression/upb_native_r9/v5/SOURCES.sha256), ledger 629c3ad91e543f4a6aad5266dd4c98c0c8bb3eec84309b0a076c87d935b298bc, generated 2026-12-12T12:07:05Z

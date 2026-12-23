@@ -1,9 +1,0 @@
-{
- "status": "COMPLETE",
- "slot": "B30U",
- "arm": "b30u",
- "seed": 20261201,
- "init": "c1_75",
- "tie": "PASS",
- "label": "RESEARCH_ONLY_EOS_LIMITED"
-}

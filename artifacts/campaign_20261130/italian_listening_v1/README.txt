@@ -1,1 +1,0 @@
-Italian listening set v1\n\nPlay clips in blind_manifest.jsonl in listed order. Do not inspect filenames beyond clip_id and do not compare against the private mapping during scoring. Rate naturalness, intelligibility, voice consistency, and whether any clip sounds truncated or globally distorted. The private mapping is for coordinator unblinding only.\n

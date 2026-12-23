@@ -1,7 +1,0 @@
-0 8008 {'items': 1, 'tokens': 6}
-50 8008 {'items': 51, 'tokens': 229, 'abstained_unmapped': 2, 'flagged_not_scored': 1}
-100 8008 {'items': 101, 'tokens': 464, 'abstained_unmapped': 3, 'flagged_not_scored': 5}
-150 8008 {'items': 151, 'tokens': 714, 'abstained_unmapped': 5, 'flagged_not_scored': 9, 'unlocated': 1}
-200 8008 {'items': 201, 'tokens': 954, 'abstained_unmapped': 5, 'flagged_not_scored': 13, 'unlocated': 1}
-250 8008 {'items': 251, 'tokens': 1219, 'abstained_unmapped': 6, 'flagged_not_scored': 15, 'unlocated': 1}
-300 8008 {'items': 301, 'tokens': 1483, 'abstained_unmapped': 7, 'flagged_not_scored': 15, 'unlocated': 1}

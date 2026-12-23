@@ -1,6 +1,0 @@
-{
- "label": "FZ",
- "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ-train-20261204T151743Z/train/delta_004000.safetensors",
- "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ-eval-20261204T155524Z/gen",
- "scoring": "OK"
-}

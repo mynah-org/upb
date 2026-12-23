@@ -1,9 +1,0 @@
-{
- "status": "COMPLETE",
- "decision": "INCONCLUSIVE",
- "selected": null,
- "arms": {
-  "cmerge": "INCONCLUSIVE"
- },
- "out": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/SMOKE_cmerge"
-}

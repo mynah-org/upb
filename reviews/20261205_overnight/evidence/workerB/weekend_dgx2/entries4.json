@@ -1,6 +1,0 @@
-[{"id": "WKD2-G2PMT-READOUT-R", "status": "PENDING",
-  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh {run_dir}",
-  "depends": ["WKD2-G2PMT-READOUT"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED"],
-  "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 30000, "result_file": "{run_dir}/results.json",
-  "package": "fable-upb-staging/regression/g2p_microtrain",
-  "hypothesis": "G2PMT-READOUT rerun: the first WKD2-G2PMT-READOUT scored while G2PMT-E-BASE6-R was still generating (E-BASE6 HELD by the coordinator after the wrapper rc-suffix bug), so its BASE seed-6 cells were partial; outputs moved aside (eval/READOUT_v1_BASE6partial.json, eval/BASE_v1_partial). Waits for G2PMT-E-BASE6-R; E-OLD/E-NEW judged from their outputs (GEN_DONE, 1024 wavs), not from the wrapper status."}]

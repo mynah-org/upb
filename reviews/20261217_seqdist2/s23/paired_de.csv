@@ -1,2 +1,0 @@
-pair,n_paired_items,n_units,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
-DE_SEQDIST23_vs_DEACQ23_parent,100,100,0.10052190030969024,0.086588389637497,0.013933510672193242,0.005632706402456607,0.02211979014361795,31,58,11,7,3,4,0

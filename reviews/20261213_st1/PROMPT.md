@@ -1,9 +1,0 @@
-SCIENTIFIC PRE-REGISTRATION REVIEW (read-only; no tools; concrete and proportionate). A released-candidate TTS model stops late: after a normal stop 1.6 s of non-speech remain (real speech 0.65 s), the stop frame partly follows the noise seed, and offline replay shows that lowering the stop threshold trades never-stopping generations for early stops. Block ST1 below proposes: (A) calibrate the level-based end-of-speech estimate on edited real recordings, (B) an offline threshold screen on existing per-frame stop-logit traces, (C) a confirmation by regeneration. Review:
-1. Step A: are the controls (cut, silent tail, noise tail) and the USABLE criteria sound and sufficient? What failure of the estimator would they miss (for example a model that fades into babble, breath, or repeats)? Is editing REAL audio a valid proxy for model truncation? Name one cheap addition if needed.
-2. Step B: are the candidate criteria decidable and adequately conservative? Is "ambiguous items excluded" a bias? Is the choice of thresholds a forking path?
-3. Step C: is the pass rule sufficient to recommend a setting as a documented option? What about seeds: the stop frame follows the seed — should confirmation use NEW seeds?
-4. Is anything in the decision rules able to leak into the published preview's claims? Is the order A -> B -> C the cheapest route to a trustworthy answer, or should a patience rule be tested first?
-5. Given the raw / EMA findings (EMA stops better in the anchor, worse in 2,000-step continuations) and the seed-locked stop frames: what is the most informative NEXT experiment on stopping after ST1 — training-side or measurement-side — in one paragraph?
-Verdict per step: GO / GO WITH FIXES (list) / REDESIGN.
-
-(followed by section 14.2e as first committed and reviews/20261213_release/STOP_FRAMES.md)

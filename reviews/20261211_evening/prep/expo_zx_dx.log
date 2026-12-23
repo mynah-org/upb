@@ -1,3 +1,0 @@
-parent_training 11412 rows; {'zˤ': 0, 'ðˤ': 0} ; kinds {}
-acquisition_kept 6251 rows; {'zˤ': 2, 'ðˤ': 24} ; kinds {'zˤ spelled as the sequence zʕ': 2, 'ðˤ spelled as the sequence ðʕ': 24}
-INCOMPLETE: not audited ['base model pretraining data']

@@ -1,4 +1,0 @@
-seg_seq: {'symbols': 54, 'native': 52, 'invented': 2, 'native_share': 0.9629629629629629}, lengths p50=7.0, teacher p50=4
-.seg_comp: {'symbols': 60, 'native': 46, 'invented': 14, 'native_share': 0.7666666666666667}, lengths p50=6.0, teacher p50=4
-........
-9 passed in 9.08s

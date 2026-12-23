@@ -1,9 +1,0 @@
-# A31F readout - verdict FAIL
-donor (U7S2) d: d 0.462  b 0.523  all {"base": 0.133, "a": 0.52, "b": 0.523, "c": 0.547, "d": 0.462}
-host pooled d - b: {'delta_d': 0.005, 'ci95': [-0.034, 0.043], 'delta_fa': -0.014, 'delta_fa_ci95': [-0.048, 0.019]}
-preservation gate d: PASS
-host_s11: n_pairs 104 {"base": {"d": 0.058, "ci95": [0.01, 0.106], "hit": 0.077, "fa": 0.019}, "a": {"d": 0.038, "ci95": [0.0, 0.087], "hit": 0.048, "fa": 0.01}, "b": {"d": 0.0, "ci95": [-0.048, 0.048], "hit": 0.048, "fa": 0.048}, "c": {"d": 0.038, "ci95": [0.01, 0.077], "hit": 0.048, "fa": 0.01}, "d": {"d": 0.019, "ci95": [-0.029, 0.067], "hit": 0.048, "fa": 0.029}}
-host_s12: n_pairs 104 {"base": {"d": 0.01, "ci95": [-0.019, 0.048], "hit": 0.029, "fa": 0.019}, "a": {"d": 0.038, "ci95": [0.01, 0.077], "hit": 0.038, "fa": 0.0}, "b": {"d": 0.019, "ci95": [-0.029, 0.067], "hit": 0.048, "fa": 0.029}, "c": {"d": 0.038, "ci95": [0.01, 0.077], "hit": 0.048, "fa": 0.01}, "d": {"d": 0.01, "ci95": [-0.019, 0.048], "hit": 0.029, "fa": 0.019}}
-host_pooled: n_pairs 208 {"base": {"d": 0.034, "ci95": [0.0, 0.072], "hit": 0.053, "fa": 0.019}, "a": {"d": 0.038, "ci95": [0.01, 0.072], "hit": 0.043, "fa": 0.005}, "b": {"d": 0.01, "ci95": [-0.029, 0.048], "hit": 0.048, "fa": 0.038}, "c": {"d": 0.038, "ci95": [0.01, 0.072], "hit": 0.048, "fa": 0.01}, "d": {"d": 0.014, "ci95": [-0.019, 0.048], "hit": 0.038, "fa": 0.024}}
-donor or preservation degrades: donor d 0.462 vs neutral 0.523, gate PASS
-probe endpoint on host voices calibrated for false alarm only; one seed; the d arm is a mixed-donor prompt-dropout estimate (no single-donor pair, so no interaction estimate); matched neutral = the A10 b arm (same trainer path, row sampling identical by construction of train_vi.py).

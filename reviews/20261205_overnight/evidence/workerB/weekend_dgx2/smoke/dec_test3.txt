@@ -1,3 +1,0 @@
-parity PASS {'IDENTICAL': 23, 'WITHIN_TOLERANCE': 1, 'FAIL': 0, 'pairs': 24}
-cmerge    INCONCLUSIVE worst lower dd -0.097 gains {'kab|q|k': 0.655, 'ta|ɻ|r': 0.692} clip PASS | ta|ɻ|r: complete-case FAIL vs all-item PASS; some cells not evaluable / inconclusive: ta|ɻ|r; (dev) clip net harm kab upper 95 0.059 > .05: not excluded, reported
-STATUS INCONCLUSIVE selected None

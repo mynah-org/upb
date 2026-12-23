@@ -1,7 +1,0 @@
-0 460 {'ok': 1} 1
-100 460 {'ok': 101, 'flagged_or_no_flags': 2} 56
-200 460 {'ok': 201, 'flagged_or_no_flags': 2} 119
-300 460 {'ok': 301, 'flagged_or_no_flags': 4} 176
-400 460 {'ok': 401, 'flagged_or_no_flags': 4} 239
-{"ok": 460, "flagged_or_no_flags": 4}
-U7_INLANG_SCORE_DONE

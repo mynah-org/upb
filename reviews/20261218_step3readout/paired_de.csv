@@ -1,2 +1,0 @@
-pair,n_paired_items,n_units,n_candidate_items_scope,n_baseline_items_scope,coverage_vs_candidate,coverage_vs_baseline,mean_candidate,mean_baseline,delta_mean,ci95_lo,ci95_hi,units_better,units_worse,units_tied,caps_candidate_items,caps_baseline_items,caps_cand_only,caps_base_only
-DE_SEQSTEP3_vs_STEP2parent,100,100,100,100,1.0,1.0,0.08306530160408786,0.08540696643543491,-0.002341664831347069,-0.00794720591201021,0.003406059562099949,49,37,14,5,1,4,0

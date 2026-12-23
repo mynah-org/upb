@@ -1,6 +1,0 @@
-[{"id": "WKD2-B25-readout-L2", "status": "PENDING",
-  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B25-gen 7200 -- bash -c 'bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_readout.sh {run_dir} $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B25-gen-2* | sort | tail -1) /home/gabriele/fable-upb-staging/weekend/shared/dev.json sum11,c75_75,c1_75,conflict B25_dev'",
-  "depends": ["WKD2-G2PMT-READOUT-R"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED"],
-  "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 16000, "result_file": "{run_dir}/results.json",
-  "package": "fable-upb-staging/regression/weekend_dgx2",
-  "hypothesis": "Weekend DGX2 B25 readout moved to lane 2 (CPU; was WKD2-B25-readout on the main lane): waits for WKD2-B25-gen, then probes + frozen cmerge_readout per arm + triage + wk_decide -> out/B25_dev/DECISION. Keeps the GPU lane free (owner: no idle GPU)."}]

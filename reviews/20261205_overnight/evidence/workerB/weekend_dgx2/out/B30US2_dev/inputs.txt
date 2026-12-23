@@ -1,6 +1,0 @@
-split dev gen /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30US-s2-20261205T064508Z/dev
-c83f34ceb6afdf868649d1c9e51e9ad3249ca306aba9efd78210bbae06fd7aff  /home/gabriele/fable-upb-staging/weekend/shared/dev.json
-42bae71a45050e1096d3a64dd93a32f31d2ee9b9cf525740dfafd10ebb806e40  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30US-s2-20261205T064508Z/dev/results.json
-823ef0fca8d7e08c93e64f7b55517fea91077585e5741883d4cd577280d73357  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30US-s2-20261205T064508Z/dev/per.json
-8adfcc3fbfb72994b7e7c144caf0e1d377149acb4684ca5650b4623cb7f3075e  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_triage.py
-7f5ad97c881c3bfe6862e9b44e27834e7744fae7a4965a171d795383251b5963  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_decide.py

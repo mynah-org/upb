@@ -1,4 +1,0 @@
-models [('base', None, ('table', 'upb')), ('kab', PosixPath('/home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors'), ('table', 'upb'))] skipped {'base': [], 'kab': []} items 3
-base 0 3 25
-kab 0 3 83
-DONE 12 items 3 s 120

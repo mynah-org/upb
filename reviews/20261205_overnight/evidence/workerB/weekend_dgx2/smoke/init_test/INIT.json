@@ -1,8 +1,0 @@
-{
- "base": "Mixed23 hf_v3 08d0698a",
- "added": "/home/gabriele/fable-upb-staging/weekend/shared/b25_deltas/delta_c75_75.safetensors",
- "added_sha256": "e9f0875ef2fde89e5ceca6499a1e8ab0a83d7e69a145fb498d214be616ad5f62",
- "model_sha256": "2bd6e5c90c320cb31cec1cb6b9590d764df743ee59c702879c9369285833273b",
- "disposable": true,
- "never_production": true
-}

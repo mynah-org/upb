@@ -1,4 +1,0 @@
-ceiling {"rows": 2632, "seconds": 9687.5, "speakers": 143, "alias_rows": 538, "dh_tokens": 595, "prompt_alias_rows": 0, "tokens": {"q": 858, "ħ": 781, "ʕ": 700, "sˤ": 83, "tˤ": 320, "zˤ": 255, "ðˤ": 595, "k": 455, "h": 180, "s": 2275, "t": 429, "z": 455, "ð": 2568, "dˤ": 0, "χ": 467, "ʁ": 1454, "rˤ": 286, "lˤ": 0, "q@init": 87, "q@med": 658, "q@fin": 113, "k@init": 7, "k@med": 358, "k@fin": 90}}
-held {"rows": 2632, "seconds": 9644.0, "speakers": 143, "alias_rows": 0, "dh_tokens": 0, "prompt_alias_rows": 0, "tokens": {"q": 900, "ħ": 805, "ʕ": 715, "sˤ": 86, "tˤ": 314, "zˤ": 269, "ðˤ": 0, "k": 452, "h": 160, "s": 2325, "t": 461, "z": 462, "ð": 2992, "dˤ": 0, "χ": 573, "ʁ": 1454, "rˤ": 249, "lˤ": 0, "q@init": 95, "q@med": 694, "q@fin": 111, "k@init": 6, "k@med": 342, "k@fin": 104}}
-removed 538 same-speaker replacements 484 replay alias 0 replay prompt unresolved 1045
-A20_BUILD_DONE

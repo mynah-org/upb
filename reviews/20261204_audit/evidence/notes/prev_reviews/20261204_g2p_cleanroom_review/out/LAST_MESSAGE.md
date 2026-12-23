@@ -1,5 +1,0 @@
-Completed the [phonological review](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_g2p_cleanroom_review/out/PACK_REVIEW.md) and [fix list](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_g2p_cleanroom_review/out/PACK_FIXES.tsv). The TSV marks which issues block a matched run and which only block a specific contrast test.
-
-**Hold the five-pack run until the label preflight passes on the actual training slice.** Pin UPB v2 through segmentation and vectorization, then fix or explicitly exclude affected rows in every arm. The review documents reproducible errors in Zulu syllabicity, Yoruba tone and nasal handling, Hausa apostrophes, and Luganda word boundaries.
-
-All 218 supplied fixtures reproduced exactly in 441 offline checks. The supplied rule and fixture inventories had no unknowns or exact v2 vector collisions. Targeted probes still exposed lost information, including the bilabial closure of Kinyarwanda `p͡f`. Corpus coverage and native pronunciation remain unverified.

@@ -1,7 +1,0 @@
-arm,compare,n_seed11,n_other,set_equal,ordered_equal,missing_in_other,extra_in_other
-S11,seed29_vs_seed11,94,94,True,True,,
-S11,seed47_vs_seed11,94,94,True,True,,
-S11,valid_seed29_vs_seed11_and_seed47,60,60,True,,,
-S23,seed29_vs_seed11,94,94,True,True,,
-S23,seed47_vs_seed11,94,94,True,True,,
-S23,valid_seed29_vs_seed11_and_seed47,60,60,True,,,

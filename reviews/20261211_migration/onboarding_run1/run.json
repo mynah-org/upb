@@ -1,8 +1,0 @@
-{
- "schema": "upb-agent-run/1",
- "status": "COMPLETE",
- "provider": "codex",
- "mode": "read-only",
- "repository_commit": "fc630b41245451d69b75a9ec61aa9818eaaace92",
- "finished_utc": "2026-12-11T17:41:00Z"
-}

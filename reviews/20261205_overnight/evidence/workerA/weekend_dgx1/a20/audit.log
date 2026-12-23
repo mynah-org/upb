@@ -1,8 +1,0 @@
-{"status": "PASS", "backbone_realised_1500": {"held": {"fed_tokens": {"q": 2057, "ħ": 1864, "ʕ": 1601, "sˤ": 230, "tˤ": 682, "zˤ": 569, "ðˤ": 0, "k": 967, "h": 374, "s": 5266, "t": 1060, "z": 982, "ð": 6757, "dˤ": 0, "χ": 1278, "ʁ": 3318, "rˤ": 512, "lˤ": 0, "q@init": 216, "q@med": 1558, "q@fin": 283, "k@init": 6, "k@med": 735, "k@fin": 226}, "effective_speakers": 123.8, "fed_target_rows": 6000, "fed_seconds": {"kab": 21839}, "cache_counters": {"no_prompt_or_missing": 89}}, "ceiling": {"fed_tokens": {"q": 1973, "ħ": 1818, "ʕ": 1618, "sˤ": 203, "tˤ": 724, "zˤ": 582, "ðˤ": 1332, "k": 1020, "h": 388, "s": 5128, "t": 1000, "z": 1061, "ð": 5866, "dˤ": 0, "χ": 1053, "ʁ": 3401, "rˤ": 650, "lˤ": 0, "q@init": 204, "q@med": 1503, "q@fin": 266, "k@init": 15, "k@med": 796, "k@fin": 209}, "effective_speakers": 123.7, "fed_target_rows": 6000, "fed_seconds": {"kab": 22122}, "cache_counters": {"no_prompt_or_missing": 88}}}}
-weekend/compose/held/train.jsonl {'rows': 4039, 'alias_text_rows': 0, 'alias_prompt_rows': 0, 'prompt_unresolved': 1045}
-weekend/compose/ceiling/train.jsonl {'rows': 4039, 'alias_text_rows': 538, 'alias_prompt_rows': 0, 'prompt_unresolved': 1045}
-regression/holdout_u3/data/ho/train.jsonl {'rows': 4596, 'alias_text_rows': 0, 'alias_prompt_rows': 0, 'prompt_unresolved': 1938}
-regression/holdout_u3/data/ho/dev.jsonl {'rows': 524, 'alias_text_rows': 15, 'alias_prompt_rows': 0, 'prompt_unresolved': 331}
-data/kab_realign/train.jsonl {'rows': 4596, 'alias_text_rows': 662, 'alias_prompt_rows': 0, 'prompt_unresolved': 1938}
-data/kab_realign/dev.jsonl {'rows': 524, 'alias_text_rows': 15, 'alias_prompt_rows': 0, 'prompt_unresolved': 331}
-A20_AUDIT_DONE

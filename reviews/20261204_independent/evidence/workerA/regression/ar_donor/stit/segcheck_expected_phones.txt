@@ -1,9 +1,0 @@
-stit segmenter_check 0.1.0:
-stit.ctc_tail:expected_phones: 62 labelled phones, 0 collapsed segments
-  (no rows)
-  (no rows)
-INFO: no collapse
-Information (MEASURED):
-  [PASS] stit.ctc_tail:expected_phones: every labelled phone keeps its own segment
-VERDICT: PASS
-Next step: nothing blocks; INFO lines are for reading only.

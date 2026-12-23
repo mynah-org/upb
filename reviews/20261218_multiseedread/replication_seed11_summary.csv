@@ -1,5 +1,0 @@
-arm,replicate_source,n_items_common,n_valid_common,hyp_equal_all,hyp_equal_rate_all,hyp_equal_valid,hyp_equal_rate_valid,edits_equal_all,frames_equal_all,caps_baseline_valid,caps_replicate_valid,caps_baseline_all,caps_replicate_all,cap_disagreements_all,per_macro_valid_baseline_s11,per_macro_valid_replicate_s11,per_macro_diff_rep_minus_base,only_in_baseline,only_in_replicate
-S11,G11_seed11,94,60,94,1.0,60,1.0,94,94,0,0,0,0,0,0.2347536090540233,0.2347536090540233,0.0,,
-S11,G47_seed11,94,60,94,1.0,60,1.0,94,94,0,0,0,0,0,0.2347536090540233,0.2347536090540233,0.0,,
-S23,G11_seed11,94,60,94,1.0,60,1.0,94,94,0,0,1,1,0,0.2240674407290555,0.2240674407290555,0.0,,
-S23,G47_seed11,94,60,94,1.0,60,1.0,94,94,0,0,1,1,0,0.2240674407290555,0.2240674407290555,0.0,,

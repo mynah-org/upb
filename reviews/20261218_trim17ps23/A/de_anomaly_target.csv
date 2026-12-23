@@ -1,6 +1,0 @@
-arm,dir,filename,seed,PER,edits,ref_len,hyp_len,frames,hit_max_frames,n_PER_gt_1_panel,n_hyp_gt_2x_ref_panel,ref_ipa,hyp_ipa
-S3TRIM17P,SEQSTEP3TRIM17P-S23DE-EMA,de__5283_4428_000564,11,0.1429,2,14,14,28,False,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i l t v a x ə
-TRIM,SEQTRIM-S23DE-EMA,de__5283_4428_000564,11,0.2143,3,14,14,25,False,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i ː l v a x ə
-DEACQ,DEACQ-S23E500-EMA,de__5283_4428_000564,11,0.2143,3,14,15,25,False,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i ː l t v a x ə
-S3TRIM2S23,SEQSTEP3TRIM2-S23DE-EMA,de__5283_4428_000564,11,0.0,0,14,14,25,False,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə
-S3TRIM17PS11,SEQSTEP3TRIM17P-S11DE-EMA,de__5283_4428_000564,11,0.2143,3,14,13,25,False,0,0,a ʊ f d ɛ ɾ ʃ ɪ l d v a x ə,a ʊ f d ɛ ɾ ʃ i l d b a x

@@ -1,2 +1,0 @@
---system
-d=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31N-train-b-20261205T061846Z/train/delta_001500.safetensors
