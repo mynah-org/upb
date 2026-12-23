@@ -618,33 +618,28 @@ def main(argv: list[str]) -> int:
     def _save_attn_item(idx, calls):
         """Flush one item's captured calls to attn/item_{idx:05d}.npz.
 
-        Object-free stacked array: weights float32 [n_calls, batch,
-        heads, kv_max] zero-padded on kv, kv_len int64 [n_calls] (alias
-        lengths). Fails closed on inconsistent batch/head counts."""
+        Per-call arrays (w{00000}.., float32 [batch, heads, kv]) plus
+        call_shapes int64 [n_calls, 3] and kv_len alias. Heterogeneous
+        shapes are expected: prompt-encoding calls (batch=1, fewer
+        heads, long kv) interleave with generation calls (batch=2 CFG)
+        in the armed window; analysis filters by call shape. Fails
+        closed only on ndim != 3 captured tensors."""
         os.makedirs(attn_dir, exist_ok=True)
-        if calls:
-            arrays = []
-            for _t in calls:
-                arrays.append(_t.detach().cpu().numpy()
-                              if hasattr(_t, "detach") else np.asarray(_t))
-            batch = arrays[0].shape[-3] if arrays[0].ndim == 3 else None
-            heads = arrays[0].shape[-2] if arrays[0].ndim == 3 else None
-            weights = np.zeros((len(arrays), batch or 0, heads or 0,
-                                max(a.shape[-1] for a in arrays)),
-                               dtype=np.float32)
-            kv_len = np.zeros(len(arrays), dtype=np.int64)
-            for j, arr in enumerate(arrays):
-                if arr.ndim != 3 or arr.shape[0] != batch or arr.shape[1] != heads:
-                    raise RuntimeError(
-                        f"attn item {idx} call {j}: shape {tuple(arr.shape)} "
-                        f"!= [batch={batch}, heads={heads}, kv]")
-                weights[j, :, :, :arr.shape[2]] = arr.astype(np.float32, copy=False)
-                kv_len[j] = arr.shape[2]
-        else:
-            weights = np.empty((0, 0, 0, 0), dtype=np.float32)
-            kv_len = np.empty((0,), dtype=np.int64)
-        np.savez(os.path.join(attn_dir, f"item_{idx:05d}.npz"),
-                 weights=weights, kv_len=kv_len, lengths=kv_len)
+        arrays = []
+        for _t in calls or []:
+            arr = (_t.detach().cpu().numpy()
+                   if hasattr(_t, "detach") else np.asarray(_t))
+            if arr.ndim != 3:
+                raise RuntimeError(
+                    f"attn item {idx}: captured shape {tuple(arr.shape)} != [batch, heads, kv]")
+            arrays.append(arr.astype(np.float32, copy=False))
+        payload = {f"w{j:05d}": a for j, a in enumerate(arrays)}
+        payload["call_shapes"] = np.array(
+            [[a.shape[0], a.shape[1], a.shape[2]] for a in arrays],
+            dtype=np.int64).reshape(len(arrays), 3)
+        payload["kv_len"] = payload["call_shapes"][:, 2] if arrays else np.empty((0,), dtype=np.int64)
+        payload["lengths"] = payload["kv_len"]
+        np.savez(os.path.join(attn_dir, f"item_{idx:05d}.npz"), **payload)
 
     load = serving.PhonemeBatchTTS.load
 
