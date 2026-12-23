@@ -704,3 +704,49 @@ suffices); every statement resting on a logged loss of the revision-2 trainers (
 
 ## Open questions and what decides each
 `PLAN.md` (P1-P3) and `docs/objectives.md`.
+
+## Transfer from Pocket Duplex overnight session (2026-12-23, documentation only)
+
+Source: Pocket Duplex repo (Mac canonical), commits `b0ac6ed`/`006f905`
+(W244/W245 preparation) on top of `c61a34f` (W242 close). Full receipts in
+Pocket Duplex `experiments/results-wave2*.md`; ledger in
+`research/EVIDENCE_LEDGER.md`. No UPB code, trainers or checkpoints were
+modified; items below are candidate evidence for UPB's own adjudication.
+
+- **Representation > lookahead (W233, verified)**: matched causal lookahead
+  on Mimi lat32 does not close the Moonshine-emits gap (−.188 micro-WER);
+  even a bidirectional ceiling closes only 31%. Encoder-layer content, not
+  future context, differentiates. Relevant to any UPB frontend/backbone
+  choice that trades temporal resolution against encoder depth.
+- **Encoder-function distillation candidate (W245, DGX2, in progress at
+  writing)**: causal student (logmel conv frontend + GRU256) trained to
+  regress pooled emits trajectories, arms {supervised-only, pure-distill
+  0 ms, joint, pure-distill 480 ms} with pre-registered GO/PIVOT/NO-GO
+  gates (Neon W244 review in Pocket Duplex `experiments/agy-review-wave244-neon.txt`).
+  Verdict to be appended when probes complete; do not cite as result yet.
+- **Posterior-KL distillation closed for the tested pairing (W231/W239)**:
+  phoneme-posterior KL into a BPE student is null at α=0.1/0.5 and harmful
+  at α=1–2, joint and staged. Does not reject hidden-state/trajectory KD
+  (W245 tests trajectory form) or sequence-level supervision.
+- **Generative completion evidence (W236–W242, verified negatives)**:
+  external target-blind verifiers on generated latents verify wrong content
+  strong (AUROC .97) but cannot detect missing final units zero-shot
+  (TRUNC1 ≈ chance in lat32/emits/broad/self-gen regimes); supervised
+  coverage features recover TRUNC2 (.936) but not TRUNC1 (.738) or SWAP
+  (.800). Consistent with this repo's NeuTTS deepening: Mini's END is
+  content-blind (symbolic validity ≠ acoustic correctness). Pocket-side
+  conclusion: completion knowledge must be internal/supervised, not an
+  external zero-shot scorer; emergency interrupt must never be gated
+  (invariant in Pocket Duplex `results-wave236-neon-design.md`).
+- **NeuDecide empirical rates (W234/W246)**: released encoder final output
+  is 3.125 Hz by graph hop arithmetic (160×2×2×8), not the documented
+  12.5 Hz; the 12.5 Hz intermediate tap (conv1d_1) gives linear-probe
+  PER .583 vs lat32 .503 (matched 600/200 subset) — semantic-trained
+  encoder is phonetically weaker than codec latents. Flat tool schemas
+  required; wrapper format silently abstains.
+- **Evaluation-defect gates worth importing to STIT** (Pocket Duplex
+  `experiments/regression_gates.py`): future-context perturbation with
+  exact receptive-field accounting, edge-content preservation,
+  rate-alignment checks, collapsed-target gate (pooled posteriors),
+  zero-audio/metadata leakage lookup, panel-integrity scan (frame-0
+  label spikes), CTC feasibility accounting with dropped counts.
