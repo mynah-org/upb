@@ -78,6 +78,37 @@ training frozen backbone: ~15-45 min GPU; optional unfreeze:
 0.5-1.5 GPU-h. Battery scoring GPU variant: ~5-10 min. Total
 < 2 GPU-h training-side. Budget guard re-read before launch.
 
+## Corpus audit addendum (2026-12-23 night, dgx1 local assets)
+
+- **In-pool PT**: exhausted (196 battery rows only; see Phase-0).
+- **recipe_eu PT** (`frankenstein-lab/phon/recipe_eu/data/pt`):
+  933 train + 100 valid rows, 3.9 h, transcripts + upstream-aligned
+  IPA present, **single speaker** (audiobook-style). Fails the
+  >=20-speaker precondition for TRAIN_CTC; usable as an auxiliary
+  cross-speaker/cross-dialect validation slice (pt-PT, like the
+  battery) — PER of a FLEURS-trained head on held-out recipe_eu
+  utterances measures dialect transfer directly.
+- **FLEURS pt_br** (cached on dgx1: 714 MB extracted wavs +
+  HF snapshot metadata, CC-BY 4.0): multi-utterance Brazilian PT.
+  Dialect mismatch vs the pt-PT battery is a recorded confounder
+  (reduced-vowel finals differ); FLEURS exposes no speaker IDs, so
+  VAL_CTC can only be utterance-disjoint (limitation recorded).
+  Transcript join (parquet/tsv vs wav ids) is part of the work
+  package; the snapshot cache currently holds test metadata.
+- **Common Voice 17 on HF**: empty since Oct 2025 (moved to Mozilla
+  Data Collective, account-gated) — not a tonight path. A cached
+  mirror stub (4.8 MB) holds no audio.
+- **MLS-PT**: not yet examined (likely pt-BR LibriVox).
+
+Decision for the work package: TRAIN_CTC from FLEURS pt_br
+(utterance-disjoint VAL), recipe_eu pt-PT as transfer-validation
+slice, CALIB_BATTERY unchanged pt-PT. If the lock fails under
+criterion 2 (REAL recall < 0.85), dialect is the leading explanation
+and a pt-PT corpus (CV via Data Collective or equivalent) becomes
+the next acquisition — recorded now, not discovered later.
+Backbone: download XLS-R-300M or MMS-300M on LAN (not cached;
+XLSR-53 en/it/nl snapshots only), hash-pin in the dataset receipt.
+
 ## Confounders carried forward
 Splice-cut cues, aligner circularity (use independent aligner for
 boundary audit), coarticulation ghosting, seam artefacts, missing

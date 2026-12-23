@@ -30,14 +30,17 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   prefix-fit 28/185 item lunghi; pool PT = gli stessi 196 item (0.79 h):
   serve corpus esterno licence-clean → `D2B_DESIGN_NOTE.md` (design;
   D3 oracle NON parte: precondition LOCKED assente).
-- **D4** (`D4_DESIGN_NOTE.md`): `tf_attn` (capture attenzione SDPA) — identità
-  BASE verificata (3/3 item bit-identici a ptorig); celle ptslow/pttrunc
-  accodate su dgx1 (ptslow RUNNING, pttrunc PENDING al check ~23:00).
+- **D4** (`D4_RECEIPT.md`): `tf_attn` capture SDPA, 3 celle PASS
+  (ptbase/ptslow/pttrunc, delta stop +0/+1/+73 replicano §66; masse
+  attenzionali aggregate quasi identiche tra celle; segnali per-head
+  forti ma con confound di allineamento step — next: curve allineate).
+  Identità cross-strumento 97/100 (vedi receipt).
 - **Repo cleanup** (`REPO_CLEANUP_PLAN.md`): 15,351 file rimossi da HEAD e
   pushati (`0d70e839`); 3 branch remoti sicuri eliminati; branch con lavoro
   unico in attesa di decisione owner (lista nel piano). CI UPB VERDE
   sull'ultimo tip (run 51448079923 success, sha 597334f29).
-- **Budget** (guard dgx1, ~23:00): 207.994/380 GPU-h, residui 172.006.
+- **Budget** (guard dgx1, 23:38): 208.553/380 GPU-h, residui 171.447
+  (consumo notturno ~0.90 GPU-h: smoke D4 + 3 celle attn).
   dgx2: solo staging file, nessun worker UPB avviato, nessun carico.
 
 ## STIT main union + GitHub (2026-12-23, finestra Mac-only)
