@@ -1,0 +1,199 @@
+{
+ "tag": "st2",
+ "hypothesis": "REFUSED AS WRITTEN - DO NOT QUEUE (PLAN.md 6.9). Block ST2 (docs/SUPERVISED_TRACK.md section 19): the 2,000-step plain Kabyle recipe with trimmed training targets (UPB_TRIM_SILENCE=0.10,0.15), two seeds, against its untrimmed partners K0L / K0Lb.",
+ "entries": [
+  {
+   "id": "KT1-TRAIN",
+   "step": "train",
+   "args": [
+    "KT1",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261209",
+    "--steps",
+    "2000",
+    "--save-every",
+    "2000",
+    "--no-initial-save"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P",
+    "UPB_TRIM_SILENCE": "0.10,0.15"
+   },
+   "timeout_s": 7200
+  },
+  {
+   "id": "KT1-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "KT1-EMA",
+    "$HOME/upb-runtime/exp/nc1/KT1/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "KT1-TRAIN"
+   ]
+  },
+  {
+   "id": "KT1-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "KT1-EMA",
+    "$HOME/upb-runtime/exp/nc1/KT1/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "KT1-TRAIN"
+   ]
+  },
+  {
+   "id": "KT1-PV",
+   "step": "preserve",
+   "args": [
+    "KT1",
+    "$HOME/upb-runtime/exp/nc1/KT1/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "KT1-TRAIN"
+   ]
+  },
+  {
+   "id": "KT1-ZX",
+   "step": "gen",
+   "args": [
+    "KT1",
+    "$HOME/upb-runtime/exp/nc1/KT1/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "KT1-TRAIN"
+   ]
+  },
+  {
+   "id": "KT2-TRAIN",
+   "step": "train",
+   "args": [
+    "KT2",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261210",
+    "--steps",
+    "2000",
+    "--save-every",
+    "2000",
+    "--no-initial-save"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P",
+    "UPB_TRIM_SILENCE": "0.10,0.15"
+   },
+   "timeout_s": 7200,
+   "depends": [
+    "KT1-TRAIN"
+   ]
+  },
+  {
+   "id": "KT2-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "KT2-EMA",
+    "$HOME/upb-runtime/exp/nc1/KT2/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "KT2-TRAIN"
+   ]
+  },
+  {
+   "id": "KT2-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "KT2-EMA",
+    "$HOME/upb-runtime/exp/nc1/KT2/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "KT2-TRAIN"
+   ]
+  },
+  {
+   "id": "KT2-PV",
+   "step": "preserve",
+   "args": [
+    "KT2",
+    "$HOME/upb-runtime/exp/nc1/KT2/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "KT2-TRAIN"
+   ]
+  },
+  {
+   "id": "KT2-ZX",
+   "step": "gen",
+   "args": [
+    "KT2",
+    "$HOME/upb-runtime/exp/nc1/KT2/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "KT2-TRAIN"
+   ]
+  }
+ ]
+}

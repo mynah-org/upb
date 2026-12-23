@@ -1,0 +1,96 @@
+{
+ "tag": "par",
+ "hypothesis": "Blocks C1-F and C1-P2 (docs/NEXT_CYCLE.md): the two parents' own levels on the holdout panels (EMA weights, the weights the arms start from), needed by the parent-referenced gate BEFORE the arms' tables are opened. Evaluation only.",
+ "entries": [
+  {
+   "id": "FLATP-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "FLATP-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "FLATP-EMA-SX",
+   "step": "gen",
+   "args": [
+    "FLATP-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "FLATP-EMA-HX",
+   "step": "gen",
+   "args": [
+    "FLATP-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "HYBP2-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "HYBP2-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID-P2/checkpoint_008000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "HYBP2-EMA-SX",
+   "step": "gen",
+   "args": [
+    "HYBP2-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID-P2/checkpoint_008000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "HYBP2-EMA-HX",
+   "step": "gen",
+   "args": [
+    "HYBP2-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID-P2/checkpoint_008000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  }
+ ]
+}

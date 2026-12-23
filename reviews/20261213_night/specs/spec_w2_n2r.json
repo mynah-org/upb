@@ -1,0 +1,74 @@
+{
+ "tag": "n2r",
+ "hypothesis": "Section 14.2d (docs/SUPERVISED_TRACK.md): RAW panels of the plain Kabyle curve at 3,000 and 4,000 steps, seed 1, beside the EMA panels that exist.",
+ "entries": [
+  {
+   "id": "K0X4k-ZX",
+   "step": "gen",
+   "args": [
+    "K0X4k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_004000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0X4k-QX",
+   "step": "gen",
+   "args": [
+    "K0X4k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_004000.pt",
+    "qx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.25
+  },
+  {
+   "id": "K0X4k-PV",
+   "step": "preserve",
+   "args": [
+    "K0X4k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_004000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15
+  },
+  {
+   "id": "K0X3k-ZX",
+   "step": "gen",
+   "args": [
+    "K0X3k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_003000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0X3k-QX",
+   "step": "gen",
+   "args": [
+    "K0X3k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_003000.pt",
+    "qx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.25
+  },
+  {
+   "id": "K0X3k-PV",
+   "step": "preserve",
+   "args": [
+    "K0X3k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_003000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15
+  }
+ ]
+}

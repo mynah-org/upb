@@ -1,0 +1,721 @@
+{
+ "tag": "c1b",
+ "hypothesis": "Block C1, amendment of 13 December (docs/NEXT_CYCLE.md): third and fourth seed of the plain joint holdout, identical recipe, panels and sweep; queued before any C1 outcome is read.",
+ "entries": [
+  {
+   "id": "PXZS3-TRAIN",
+   "step": "train",
+   "args": [
+    "PXZS3",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261211",
+    "--steps",
+    "2000",
+    "--save-every",
+    "1000,2000",
+    "--no-initial-save",
+    "--exclude-donor-segments",
+    "zˤ,sˤ"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 7200
+  },
+  {
+   "id": "PXZS3-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-SX",
+   "step": "gen",
+   "args": [
+    "PXZS3",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-HX",
+   "step": "gen",
+   "args": [
+    "PXZS3",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.12,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M000-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS3-M000",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "22",
+    "0"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M000-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M000",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M000/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-M000-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M000-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS3-M000"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-M000-ZX"
+   ]
+  },
+  {
+   "id": "PXZS3-M150-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS3-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "22",
+    "1.5"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M150-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M150/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-M150-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M150-SX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M150/chimera.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS3-M150-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M150-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS3-M150"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-M150-ZX",
+    "PXZS3-M150-SX"
+   ]
+  },
+  {
+   "id": "PXZS3-M050-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS3-M050",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "22",
+    "0.5"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M050-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M050",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M050/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-M050-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M050-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS3-M050"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-M050-ZX"
+   ]
+  },
+  {
+   "id": "PXZS3-M125-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS3-M125",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "22",
+    "1.25"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M125-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M125",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M125/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-M125-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M125-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS3-M125"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-M125-ZX"
+   ]
+  },
+  {
+   "id": "PXZS3-M075-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS3-M075",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "22",
+    "0.75"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-M075-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-M075",
+    "$HOME/upb-runtime/exp/nc1/PXZS3-M075/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-M075-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS3-M075-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS3-M075"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS3-M075-ZX"
+   ]
+  },
+  {
+   "id": "PXZS3-1k-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-1k",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_001000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-1k-SX",
+   "step": "gen",
+   "args": [
+    "PXZS3-1k",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_001000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-PV",
+   "step": "preserve",
+   "args": [
+    "PXZS3",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS3-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS3-EMA",
+    "$HOME/upb-runtime/exp/nc1/PXZS3/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-TRAIN",
+   "step": "train",
+   "args": [
+    "PXZS4",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261212",
+    "--steps",
+    "2000",
+    "--save-every",
+    "1000,2000",
+    "--no-initial-save",
+    "--exclude-donor-segments",
+    "zˤ,sˤ"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 7200,
+   "depends": [
+    "PXZS3-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-SX",
+   "step": "gen",
+   "args": [
+    "PXZS4",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-HX",
+   "step": "gen",
+   "args": [
+    "PXZS4",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.12,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M000-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS4-M000",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "22",
+    "0"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M000-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M000",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M000/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-M000-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M000-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS4-M000"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-M000-ZX"
+   ]
+  },
+  {
+   "id": "PXZS4-M150-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS4-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "22",
+    "1.5"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M150-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M150/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-M150-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M150-SX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M150",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M150/chimera.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS4-M150-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M150-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS4-M150"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-M150-ZX",
+    "PXZS4-M150-SX"
+   ]
+  },
+  {
+   "id": "PXZS4-M050-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS4-M050",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "22",
+    "0.5"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M050-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M050",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M050/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-M050-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M050-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS4-M050"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-M050-ZX"
+   ]
+  },
+  {
+   "id": "PXZS4-M125-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS4-M125",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "22",
+    "1.25"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M125-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M125",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M125/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-M125-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M125-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS4-M125"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-M125-ZX"
+   ]
+  },
+  {
+   "id": "PXZS4-M075-DERIVE",
+   "step": "modscale",
+   "args": [
+    "PXZS4-M075",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "22",
+    "0.75"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-M075-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-M075",
+    "$HOME/upb-runtime/exp/nc1/PXZS4-M075/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-M075-DERIVE"
+   ]
+  },
+  {
+   "id": "PXZS4-M075-CLEANUP",
+   "step": "cleanup",
+   "args": [
+    "PXZS4-M075"
+   ],
+   "gpu_h": 0,
+   "depends": [
+    "PXZS4-M075-ZX"
+   ]
+  },
+  {
+   "id": "PXZS4-1k-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-1k",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_001000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-1k-SX",
+   "step": "gen",
+   "args": [
+    "PXZS4-1k",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_001000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-PV",
+   "step": "preserve",
+   "args": [
+    "PXZS4",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  },
+  {
+   "id": "PXZS4-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "PXZS4-EMA",
+    "$HOME/upb-runtime/exp/nc1/PXZS4/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "PXZS4-TRAIN"
+   ]
+  }
+ ]
+}

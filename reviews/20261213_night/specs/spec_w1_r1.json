@@ -1,0 +1,281 @@
+{
+ "tag": "r1",
+ "hypothesis": "Block R1 (docs/SUPERVISED_TRACK.md section 18): the plain Kabyle curve with the whole replay pool instead of 3,000 rows, two seeds.",
+ "entries": [
+  {
+   "id": "RM1-TRAIN",
+   "step": "train",
+   "args": [
+    "RM1",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "100000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261209",
+    "--steps",
+    "4000",
+    "--save-every",
+    "3000,4000",
+    "--no-initial-save"
+   ],
+   "gpu_h": 1.4,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 10800
+  },
+  {
+   "id": "RM14k-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "RM14k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_004000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM14k-EMA-QX",
+   "step": "gen",
+   "args": [
+    "RM14k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_004000.pt",
+    "qx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.25,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM14k-EMA-SX",
+   "step": "gen",
+   "args": [
+    "RM14k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_004000.pt",
+    "sx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM14k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "RM14k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_004000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM13k-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "RM13k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_003000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM13k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "RM13k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM1/train/checkpoint_003000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM2-TRAIN",
+   "step": "train",
+   "args": [
+    "RM2",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "100000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261210",
+    "--steps",
+    "4000",
+    "--save-every",
+    "3000,4000",
+    "--no-initial-save"
+   ],
+   "gpu_h": 1.4,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 10800,
+   "depends": [
+    "RM1-TRAIN"
+   ]
+  },
+  {
+   "id": "RM24k-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "RM24k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_004000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  },
+  {
+   "id": "RM24k-EMA-QX",
+   "step": "gen",
+   "args": [
+    "RM24k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_004000.pt",
+    "qx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.25,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  },
+  {
+   "id": "RM24k-EMA-SX",
+   "step": "gen",
+   "args": [
+    "RM24k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_004000.pt",
+    "sx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  },
+  {
+   "id": "RM24k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "RM24k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_004000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  },
+  {
+   "id": "RM23k-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "RM23k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_003000.pt",
+    "zx",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  },
+  {
+   "id": "RM23k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "RM23k-EMA",
+    "$HOME/upb-runtime/exp/nc1/RM2/train/checkpoint_003000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "RM2-TRAIN"
+   ]
+  }
+ ]
+}

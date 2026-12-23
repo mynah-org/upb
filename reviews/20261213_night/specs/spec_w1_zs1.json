@@ -1,0 +1,54 @@
+{
+ "tag": "zs1",
+ "hypothesis": "Probe ZS1 (docs/SUPERVISED_TRACK.md section 20): the three parents generate the 23-language development panel; generation only.",
+ "entries": [
+  {
+   "id": "ZS1H-EMA-GEN",
+   "step": "gen-lang",
+   "args": [
+    "ZS1H-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "zs1",
+    "$HOME/upb-runtime/exp/zs1/panel.jsonl",
+    "am,cs,de,en,es,et,fr,ha,hi,it,ko,lg,nl,pl,pt,ru,rw,sn,sw,tr,xh,yo,zu",
+    "c89b99e"
+   ],
+   "gpu_h": 0.3,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "ZS1H2-EMA-GEN",
+   "step": "gen-lang",
+   "args": [
+    "ZS1H2-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID-P2/train/checkpoint_008000.pt",
+    "zs1",
+    "$HOME/upb-runtime/exp/zs1/panel.jsonl",
+    "am,cs,de,en,es,et,fr,ha,hi,it,ko,lg,nl,pl,pt,ru,rw,sn,sw,tr,xh,yo,zu",
+    "c89b99e"
+   ],
+   "gpu_h": 0.3,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  },
+  {
+   "id": "ZS1F-EMA-GEN",
+   "step": "gen-lang",
+   "args": [
+    "ZS1F-EMA",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "zs1",
+    "$HOME/upb-runtime/exp/zs1/panel.jsonl",
+    "am,cs,de,en,es,et,fr,ha,hi,it,ko,lg,nl,pl,pt,ru,rw,sn,sw,tr,xh,yo,zu",
+    "c89b99e"
+   ],
+   "gpu_h": 0.3,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   }
+  }
+ ]
+}

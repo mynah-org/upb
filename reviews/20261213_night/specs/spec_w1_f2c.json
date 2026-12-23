@@ -1,0 +1,35 @@
+{
+ "tag": "f2c",
+ "hypothesis": "Block F2, reading addition of 13 December (docs/SUPERVISED_TRACK.md section 17): the saved step 3,000 is generated, because the Kabyle curve's admissible point is 3,000 steps and the block's table reads only 2,000 and 4,000.",
+ "entries": [
+  {
+   "id": "FX3-FR3000",
+   "step": "gen-lang",
+   "args": [
+    "FX3",
+    "$HOME/upb-runtime/exp/nc1/FX3/train/checkpoint_003000.pt",
+    "fr3000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "SA-f2r1-FX3-TRAIN"
+   ]
+  },
+  {
+   "id": "FX33k-PV",
+   "step": "preserve",
+   "args": [
+    "FX33k",
+    "$HOME/upb-runtime/exp/nc1/FX3/train/checkpoint_003000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "SA-f2r1-FX3-TRAIN"
+   ]
+  }
+ ]
+}
