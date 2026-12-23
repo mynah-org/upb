@@ -99,3 +99,19 @@ D0 complete: the bytes that ran §69 are identified (buggy consumer
 copies), the live seam is clean, fixed consumers are deployed and
 hash-verified on both workers, STIT pin and trees are span-equivalent
 on the oracle. Proceed to D1 (§69c fix-only sweep + enriched split).
+
+## F-4 rescoring (executed 2026-12-23 night)
+
+Stored `paired_recognition.main()` outputs on dgx1
+(`exp/nc1/tables/{ema,n2,f2}_paired_pv_20261213T*.json`, 19 pairs total,
+each file a multi-pair invocation of the pre-fix code) were recomputed
+from their own per-language entries: stored ALL_CALIBRATED items_paired
+vs the sum over that pair's languages with recogniser_calibrated=True.
+**19/19 match exactly (120 = 5 languages x 24).** The leak did not
+manifest: every readout in these invocations shares the identical
+uncalibrated set {hi, rw, yo}, so the accumulated global union equals
+each pair's own set. No stored denominator requires correction.
+Residual exposure: prosody diagnostic comparisons (eos_temporal_stress)
+ran pre-fix code paths without locked verdicts citing them; any future
+multi-pair invocation with differing calibration sets must use the
+fixed per-readout semantics (now deployed on both workers).
