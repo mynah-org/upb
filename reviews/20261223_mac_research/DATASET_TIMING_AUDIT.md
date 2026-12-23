@@ -94,3 +94,11 @@ receipts (no new rights assumed).
 - Omni boundary error magnitude on PT nasal vowels specifically
   (same blind-spot risk as lv60: measure word-boundary agreement
   Omni-vs-STT-bounds on real PT before trusting).
+
+## Corrigendum (2026-12-23, Neon #3)
+
+Option 1 jitter claim corrected: 1-3 frames boundary error is NOT small
+for short function words (3-7 frames at 20 ms in PT/EN/FR/ES = 30-100%
+of word duration). Word-level supervision must weight by word duration
+or restrict gates to longer words. Omni PT nasal accuracy remains
+NOT-VERIFIED (measure before trusting, P0-1 companion check).

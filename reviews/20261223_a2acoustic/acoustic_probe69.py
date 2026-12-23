@@ -53,7 +53,7 @@ def segment_features(hidden, path, n_phones):
     import numpy as np
     out = {}
     for j in range(n_phones):
-        frames = [t for t, s in enumerate(path) if s == 2 * j + 1]
+        frames = [t for t, s in enumerate(path) if s == j]
         if frames:
             out[j] = hidden[frames].mean(axis=0)
     return out

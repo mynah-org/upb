@@ -1477,3 +1477,17 @@ early=slow speech (duration prior); PT erosion diffuse vowel drift, doubled
 by boost, narrow replay contexts (196 rows/28 speakers). Track C pairing-map
 implementation done locally (PROVISIONAL; review+deploy owed). §61 prep
 designs in `reviews/20261220_s61prep/`. M1 labelling excluded as instructed.
+
+### 13.23 Mac-only research window: measurer bug, NeuTTS audit, progress roadmap (2026-12-23)
+
+Dossier: `reviews/20261223_mac_research/` (+ Neon #3 in
+`reviews/20261223_neon3/`). Critical finding: state-encoding bug in the
+sec.69-family measurers invalidates their stated failure reasons and
+the Part A trigger evaluation (ledger S69-04; verdicts stand as
+no-claims). NeuTTS Mini 1 FSM/event-token mechanism audited (ideas-only;
+licence-incompatible). Pocket Duplex cross-project: protocols importable,
+no tracker. Consensus next queue on DGX return (ROADMAP.md P0):
+D0 deployed-identity check, D1 bug-fixed sweep + enriched real-PT split,
+calibrated Part A autopsy + oracle EOS-suppression test, prefix-attention
+head scan. HOLD on verifiers/FSM/training arms until diagnostics decide
+H-rate vs H-omission vs H-garble for free-run stops.

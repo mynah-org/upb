@@ -108,6 +108,23 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   NON verificato: variabile interna del piano (serve intervento
   rappresentazionale), A/B umano §69 (labelling owner pendente),
   deploy tf_eos su dgx2 (allocazione Pocket Duplex; asimmetria aperta).
+- **Finestra Mac-only 2026-12-23 (owner fuori casa; zero SSH/DGX)**:
+  dossier `reviews/20261223_mac_research/` + Neon #3
+  (`reviews/20261223_neon3/`). Finding critico: **bug di encoding stati
+  Viterbi** nei consumatori §69-family (`s == 2j+1` vs convenzione
+  phone-index di STIT, pin 8b9631f verificato): fix locale + regression
+  test (12 passed), ledger S69-04 — verdetti §69/69b/69c restano
+  no-claim ma ragioni superseded; trigger Part A INVALID (rerun
+  calibrato dovuto); §68 intatto. NeuTTS Mini 1 auditato: FSM eventi
+  START/DUR/END con done-counter (piano simbolico mai verificato
+  acusticamente; licenza incompatibile — solo idee). Pocket Duplex
+  cross-project: nessun tracker importabile; importabili protocolli
+  di misura (masked scoring, K-surrender, eval contract). Roadmap
+  P0–P4 per il ritorno DGX: D0/D1 measurer recovery, autopsia Part A
+  calibrata + oracle EOS-suppression, head scan prefix-attention;
+  HOLD su nuovi meccanismi finché le diagnostiche non parlano.
+  NON verificato: identità deployed DGX del bug (D0 stasera), pack
+  A/B reale (wav su DGX), coverage words[] nei pool correnti.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 

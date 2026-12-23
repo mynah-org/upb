@@ -106,7 +106,7 @@ def main(argv):
                 lab = 0
             else:
                 continue
-            frames = [t for t, s in enumerate(path) if s == 2 * j + 1]
+            frames = [t for t, s in enumerate(path) if s == j]
             if not frames:
                 reasons["empty_span"] += 1
                 continue

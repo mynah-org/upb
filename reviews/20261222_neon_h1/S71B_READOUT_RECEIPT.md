@@ -67,7 +67,15 @@ probes. H8-lite stays excluded (sec.64c trigger unmet: closed-loop
 tracking was not falsified; DELETE_ABS incoherent, FREEZE50 exact).
 H1 not reopened. No promotion; research cells only.
 
-## Part A free-run decomposition — INCONCLUSIVE-measurer
+## Part A free-run decomposition — INCONCLUSIVE-measurer (trigger evaluation INVALID, see corrigendum)
+
+Corrigendum 2026-12-23 (ledger S69-04): the Part A alignment classifier
+contained the sec.69-family state-encoding bug (final-phone test
+`2*(L-1)+1` unsatisfiable under STIT's phone-index path convention),
+so `complete` was impossible by construction and any trigger fraction
+from `decomp_trigger.json` is vacuous. The trigger is NOT evaluated;
+it must be re-run after the fix (DGX, tonight). The TF-cell conclusions
+above do not use alignment spans and are unaffected.
 
 Run on EOSDUMP-S71 pv11 (202 wavs) + pt11 (100 wavs) via
 `freerun_decomp71b.py` (STIT speech_bounds + lv60 forced alignment of
@@ -94,3 +102,17 @@ First §71b dispatch attempt failed ×4 (staged tf_eos lacking sibling
 eos_replay import; artifacts moved aside to
 `TFEOS-S71B/D3A3000/*.failed-attempt1-stagingimport`, ~0.9 GPU-h spent),
 then redeployed (f817653e) + requeued: all 4 cells PASS on retry.
+
+## Corrigendum (2026-12-23, Neon consultation #3)
+
+Two sentences in the reading above are withdrawn as overclaimed:
+(1) Part A section: "the TF evidence above (content-plan tracking
+already present) removes the urgency in any case" — conflates TF
+capacity with free-run reliability; pt fr_offset -13.9 remains
+undiagnosed while Part A is INVALID. Urgency stands until the
+calibrated autopsy (ROADMAP P0-3).
+(2) Joint reading: "with no measurable pure elapsed-time component" —
+precise form: pure elapsed timer rejected and pure progressx-silence
+rejected, while consumed stream length still interacts with missing
+terminal content (FREEZE_TRUNC vs TRUNC_ONLY contrast). Measured
+values unchanged.

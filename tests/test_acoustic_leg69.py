@@ -88,6 +88,26 @@ def _c69c(**kw):
                         anchor_in_real_iqr=True)
 
 
+def test_viterbi_phone_index_convention_regression():
+    """Regression for the 2026-12-23 state-encoding bug: STIT
+    viterbi_states returns label positions (-1 blank, 0..L-1 phone
+    index); consumers must test s == j, not extended-state 2j+1."""
+    import numpy as np
+    lp = np.zeros((6, 4))  # T=6 frames, vocab 4 (blank=0)
+    lp[1, 2] = 1.0         # frame1: host phone id 2 strong
+    lp[2, 2] = 1.0
+    lp[4, 3] = 1.0         # frame4: mod phone id 3 strong
+    paths = [[-1, 0, 0, 1, 2, -1], [-1, 0, 0, 1, 2, -1]]
+    stit = {"viterbi_states": lambda lp_, ids, blank: paths.pop(0)}
+    out, why = al.measure_wav(lp, stit, [2, 1, 0], [3, 1, 0], 0, 0)
+    assert why is None
+    # hostspan for j=0: frames 1,2 -> mean(lp[t,mod=3]-lp[t,host=2]) = -1.0
+    assert out["M_hostspan"] == -1.0
+    # total-LL path score uses phone-index mapping (blank at -1)
+    manual = float(lp[0, 0] + lp[1, 2] + lp[2, 2] + lp[3, 1] + lp[4, 0] + lp[5, 0])
+    assert al._path_score(lp, [-1, 0, 0, 1, 2, -1], [2, 1, 0], 0) == manual
+
+
 def test_sec69c_all_gates_supported():
     r = _c69c()
     assert r["verdict"] == "SUPPORTED-acoustic"

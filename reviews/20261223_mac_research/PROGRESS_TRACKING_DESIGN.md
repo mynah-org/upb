@@ -161,3 +161,14 @@ P1-2 Latent phone classifier (D) on real pools; held-out speaker +
      anchor gates; monotonic tracker (C/F) prototype on dumps.
 P2-1 Retrofit guard (B/E) on frozen D3A3000 evaluated on free-run dumps.
 P3-1 Matched 3-arm progress-supervision training (only if P1/P2 justify).
+
+## Corrigenda (2026-12-23, Neon #3 adopted)
+
+- Family D: "80 ms adequate for progress" and "serves sec.69d" are both
+  UNVERIFIED hypotheses (tension noted by Neon). Feasibility check with
+  vowel-nucleus/word-granularity fallback is P1-2 before any commitment.
+- Family B as VERIFIER must be target-blind on generated latents only
+  (never z/hidden states, which contain the plan) — Neon Q3 structural
+  rule. z-based GRU remains a diagnostic probe (family A), not a gate.
+- NeuTTS FSM (family H/i route) ranked last: symbolic-only enforcement,
+  unverified plan risk, phone-rate unit mismatch (Neon Q2).

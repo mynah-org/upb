@@ -55,8 +55,11 @@ def pair_phones(stit, vocab, host_ipa, mod_ipa):
 
 
 def _path_score(lp, path, ids, blank):
-    ext = [blank if s % 2 == 0 else ids[s // 2] for s in range(2 * len(ids) + 1)]
-    return float(sum(float(lp[t, ext[s]]) for t, s in enumerate(path)))
+    # path convention (stit.ctc_tail.viterbi_states): label position per
+    # frame, -1 = blank, 0..L-1 = phone index. (Bug fixed 2026-12-23:
+    # consumers previously assumed extended-state indices 2j+1.)
+    return float(sum(float(lp[t, blank if s < 0 else ids[s]])
+                     for t, s in enumerate(path)))
 
 
 def measure_wav(lp, stit, ids_h, ids_m, blank, j):
@@ -79,7 +82,7 @@ def measure_wav(lp, stit, ids_h, ids_m, blank, j):
     out = {"M": (score_m - score_h) / T, "context": score_h / T}
     for label, path, ids, other in (("M_hostspan", path_h, ids_h, ids_m),
                                     ("M_modspan", path_m, ids_m, ids_h)):
-        frames = [t for t, s in enumerate(path) if s == 2 * j + 1]
+        frames = [t for t, s in enumerate(path) if s == j]
         if frames:
             v = float(np.mean([lp[t, other[j]] - lp[t, ids[j]] for t in frames]))
             out[label] = v if label == "M_hostspan" else -v

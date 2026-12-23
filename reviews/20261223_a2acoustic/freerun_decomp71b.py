@@ -68,7 +68,7 @@ def main(argv):
             return "abstain", None
         ids = [int(v) for v in mapped["ids"]]
         path = viterbi_states(lp, ids, blank)
-        last = [t for t, s in enumerate(path) if s == 2 * (len(ids) - 1) + 1]
+        last = [t for t, s in enumerate(path) if s == len(ids) - 1]
         if not last:
             return "omission", None
         # lv60 frame shift: 20 ms (320 samples @16k)
