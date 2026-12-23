@@ -7,6 +7,24 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## STIT main union + GitHub (2026-12-23, finestra Mac-only)
+
+- STIT `main` è ora l'unione pulita: pin lineage `8b9631f` (ancora il pin UPB,
+  invariato) + contract fixes fail-closed (`phone_frames`/`phone_spans`, PR
+  #1 MERGED) + `research/phonetic-backends` + `integration/2026-12`; tip
+  `67dfac4`, suite locale 597 passed/1 skipped, ruff clean. Branch remoti
+  mergiati eliminati; `integration/2026-12` resta locale (worktree
+  `mynah-stit-wt-integration`); `fix/phone-spans-contract` resta locale
+  superseded (non mergiato, non eliminato). CI su main: run 51405628062
+  (esito da registrare a completamento).
+- UPB `main` pushato (`f4dcdad4`): `.gitignore` per artefatti review locali
+  non tracciati + checklist DGX sotto. UPB non ha workflow CI su GitHub.
+- **Stasera in LAN (owner presente): aggiornare le DGX al codice fixed**
+  (vedi checklist D0 in ROADMAP §0): dgx1 tree aggiornato + hash verificati
+  + pure test; dgx2 solo se idle/sicuro per Pocket Duplex, altrimenti
+  rimanda e registra l'asimmetria. Pin STIT sui worker invariato
+  (`8b9631f...`): nessun bump senza GO owner + replay fixture byte-identical.
+
 ## NOTTE 2026-12-22→23 — finestra autonoma aperta (owner GO, fino ~08:00–09:00 CET 23/12)
 
 **Allocation vincolo (owner, 2026-12-22 sera; temporaneo, non modifica
