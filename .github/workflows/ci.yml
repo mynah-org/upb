@@ -58,7 +58,8 @@ jobs:
           tests/test_reuse_table.py tests/test_rev7_exclusion_evidence.py \
           tests/test_s60_seed_glob.py tests/test_schema_v3.py tests/test_serial_gate.py \
           tests/test_stage0_audio.py tests/test_standalone_guards.py tests/test_stit_contract.py \
-          tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py tests/test_tonight_entries.py \
+          tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py tests/test_timing_rejoin.py \
+          tests/test_tonight_entries.py \
           tests/test_trim_sb.py tests/test_unk_drift.py tests/test_unshared_modifier.py \
           tests/test_upb_tts_trim.py tests/test_validation_compare.py tests/test_voicing.py \
           tests/test_xz_table.py

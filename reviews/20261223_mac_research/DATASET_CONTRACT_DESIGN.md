@@ -56,11 +56,14 @@ Rules:
 
 ```
 for pool_row in pool:
-    cand = index_by_audio_sha[pool_row.audio_sha256]
+    cand = index_by_audio_sha[pool_row.audio_sha256]   # rows without a sha256 never join
     if none: timing_status = "no_source"
-    elif multiple distinct (text,ipa): "ambiguous"
+    elif multiple distinct (text,ipa,words): "ambiguous"
     elif sha(text)!=src or sha(ipa)!=src: "mismatch"
-    else: copy words[] verbatim; timing_status="joined"
+    elif source carries no words: "no_timings"          # never a silent empty join
+    elif duration map supplied and row absent from it:
+        "timing_invalid:duration_unknown"               # check must not be skipped silently
+    else: copy words[] verbatim; timing_status="joined" (or timing_invalid:<reason>)
 report: counts per status + invalid-timing rows (no silent drops)
 ```
 
@@ -81,3 +84,41 @@ coverage of current pools — ROADMAP P0-1b).
   at most, tagged derived.
 - Pauses/bounds: STIT bounds already in pools; pauses derived as
   bounds-minus-words gaps (labelled derived).
+
+## Harness verification (2026-12-23, filone timing)
+
+The committed harness originally covered 5 statuses. An extended probe
+(12 cases) against that implementation found **4 fail-open defects** —
+silent wrong output, not expected refusals — plus 7 correct behaviours
+and 1 correct join. All defects are fixed in `timing_rejoin.py` and pinned
+by `tests/test_timing_rejoin.py` (also in the UPB CI pure list):
+
+| Case | Original behaviour | Verdict |
+|---|---|---|
+| A identical duplicate sources | joined | correct |
+| B duplicates agree on text/ipa, disagree on words[] | joined (first source silently) | **defect -> ambiguous** |
+| C matched source, words absent | joined with `words=[]` | **defect -> no_timings** |
+| D matched source, `words=[]` | joined with `words=[]` | **defect -> no_timings** |
+| E IPA-only mismatch | mismatch | correct |
+| F word beyond supplied duration | timing_invalid | correct |
+| G duration map given, row absent from it | joined (check silently skipped) | **defect -> timing_invalid:duration_unknown** |
+| H overlapping words | timing_invalid | correct |
+| I both rows missing audio_sha256 | joined via the None key | **defect -> no_source** |
+| J source sha missing only | no_source | correct |
+| K NaN word start | timing_invalid | correct |
+| L adjacent words (start == previous end) | joined | correct |
+
+So the earlier "11/12" reading does not survive decomposition: the
+original 5-case suite was green, but the extended contract surface had
+5 wrong behaviours in 4 defect classes, all of the silent-valid-output
+kind this contract exists to prevent. No historical dataset is modified:
+the re-join is a read-only derivation producing new pool manifests, and
+rows that do not join keep their original fields with a visible status.
+
+Independent supervision value (usable regardless of the EOS solution):
+word-level progress targets for training (duration-weighted), pause
+structure from bounds-minus-words, cross-estimator agreement filtering
+(words[] span vs STIT bounds), and word-boundary voice-prompt cuts
+(legacy trainer use). Phone-level supervision remains blocked on a
+calibrated phone aligner; uniform in-word allocation stays
+`derived:uniform-in-word`, weak-loss only, never a gate.
