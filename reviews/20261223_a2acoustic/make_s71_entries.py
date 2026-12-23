@@ -20,9 +20,11 @@ COMMON = ("HF_HOME=$HOME/upb-runtime/hf-cache "
           "--pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts "
           "--phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote "
           "--cpe-root $HOME/upb/runtime/cpe ")
+# NOTE: braces doubled — queue_worker.interpolate() treats {...} as a
+# placeholder (KeyError: '"status"' otherwise; S66 entries use {{...}}).
 TAIL = (" > {run_dir}/gen.log 2>&1; rc=$?; "
         "python3 -c 'import json,sys; r=int(sys.argv[2]); "
-        "json.dump({\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]},"
+        "json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},"
         "open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc")
 
 PANELS = {
