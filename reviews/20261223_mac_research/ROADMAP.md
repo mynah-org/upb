@@ -5,6 +5,14 @@ Consensus after Neon #3 (`reviews/20261223_neon3/RECONCILIATION.md`):
 Order below is the DGX queue for tonight (LAN restored). Costs are
 marginal GPU-h estimates on dgx1; budget now 207.654/380.
 
+**Readiness verified 2026-12-23 (Mac-only): `DGX_READINESS.md` (same dir)**
+holds per-step script/hash/prereg/gate/cost status and the ordered
+sync→smoke→D0→D4 checklist. Summary: D0/D1/D2 ready; D3/D4 machinery
+exists but entry assembly + one-entry smoke still pending; §70 blocked
+on the §69c lock. No new Neon round this window: Neon #3/#5 already
+fixed the D2/D3 gating conditions, and the missing input is D2/D3
+evidence, not more opinion.
+
 ## P0 — indispensable diagnostics (tonight, in order)
 
 ### P0-1 D0: deployed-bug liveness check (CPU, minutes)

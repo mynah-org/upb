@@ -21,7 +21,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   3.9/3.10/3.11/3.12, macOS 3.12). Il run precedente 51405628062 sul tip
   `67dfac4` è superato (lint rosso per scope `ruff check .`).
 - UPB `main` pushato (`f4dcdad4`): `.gitignore` per artefatti review locali
-  non tracciati + checklist DGX sotto. UPB non ha workflow CI su GitHub.
+  non tracciati + checklist DGX sotto.
+- **Finestra Mac-only 2026-12-23 (filoni 1–4)**: (1) CI UPB CPU-only
+  introdotta (`.github/workflows/ci.yml`, `7a5d4ac5`): 84 file puri espliciti
+  + ledger consistency, verificati in simulazione no-torch (992 passed);
+  primo giro ha intercettato un test stale F-4 corretto. (2) STIT main tip
+  `113aab6`: test metamorfici (`tests/test_metamorphic.py`, 16 casi; suite
+  613 passed; CI run 51411323284 VERDE su tutti i job); pin UPB invariato.
+  (3) Timing re-join: probe estesa a 12 casi ha trovato 4 difetti fail-open
+  nel harness originale (join silenziosi), tutti corretti fail-closed e
+  pinnati da `tests/test_timing_rejoin.py` (`97215963`); tabella casi in
+  `DATASET_CONTRACT_DESIGN.md`. (4) Prontezza D0–D4 verificata:
+  `reviews/20261223_mac_research/DGX_READINESS.md` (D0/D1/D2 pronti;
+  D3/D4: machinery esiste, assemblaggio entry + smoke pending). Nessun
+  SSH, nessun deploy, nessun GPU-h in questa finestra.
 - **Stasera in LAN (owner presente): aggiornare le DGX al codice fixed**
   (vedi checklist D0 in ROADMAP §0): dgx1 tree aggiornato + hash verificati
   + pure test; dgx2 solo se idle/sicuro per Pocket Duplex, altrimenti
