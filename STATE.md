@@ -12,11 +12,14 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - STIT `main` è ora l'unione pulita: pin lineage `8b9631f` (ancora il pin UPB,
   invariato) + contract fixes fail-closed (`phone_frames`/`phone_spans`, PR
   #1 MERGED) + `research/phonetic-backends` + `integration/2026-12`; tip
-  `67dfac4`, suite locale 597 passed/1 skipped, ruff clean. Branch remoti
-  mergiati eliminati; `integration/2026-12` resta locale (worktree
+  `b171e21` (dopo il fix lint ZIPA runner), suite locale 597 passed/1
+  skipped, `ruff check .` clean. Branch remoti mergiati eliminati;
+  `integration/2026-12` resta locale (worktree
   `mynah-stit-wt-integration`); `fix/phone-spans-contract` resta locale
-  superseded (non mergiato, non eliminato). CI su main: run 51405628062
-  (esito da registrare a completamento).
+  superseded (non mergiato, non eliminato). CI su main VERDE: run
+  51406340553 success su tutti i job (lint, package, test Ubuntu
+  3.9/3.10/3.11/3.12, macOS 3.12). Il run precedente 51405628062 sul tip
+  `67dfac4` è superato (lint rosso per scope `ruff check .`).
 - UPB `main` pushato (`f4dcdad4`): `.gitignore` per artefatti review locali
   non tracciati + checklist DGX sotto. UPB non ha workflow CI su GitHub.
 - **Stasera in LAN (owner presente): aggiornare le DGX al codice fixed**
