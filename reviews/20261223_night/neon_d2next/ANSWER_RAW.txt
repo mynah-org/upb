@@ -1,0 +1,118 @@
+# Independent Scientific Review — UPB D2 Completeness-Verifier Lock
+
+## Scope & Epistemic Status
+
+This review is strictly read-only and based solely on the four sections provided in the prompt (no source code for `ctc_tail.verify`, battery-splicing scripts, or per-item v3 tables were attached). Accordingly:
+- **Measured facts** refer strictly to the numbers reported in *Context* and *Results (battery v3, tonight)*.
+- **Hypotheses / unverified inferences** (marked explicitly below) cover any mechanistic explanation of `ctc_tail.verify` internals, splice construction, or PT pool properties not present in the prompt.
+
+### Quantitative Diagnosis of Battery v3 (Measured Facts & Direct Arithmetic)
+
+Three structural facts fall straight out of the reported numbers:
+1. **Mapping abstentions already consume over half the recall error budget.** With 11/196 (`5.61%`) `abstain_mapping` counted as not-complete, reaching `recall >= 0.90` (`>= 177/196`) requires `>= 177/185 = 95.7%` recall on covered real utterances. Observed `REAL` recall at `tau = 0.0911` is `0.735` (~144/196, or `~77.8%` of covered items).
+2. **The tail itself caps at ~0.78–0.81, and full-utterance recall drops another ~7 points below `LAST2`.** `LAST1` (`0.776`) and `LAST2` (`0.806`) are *higher* than full `REAL` recall (`0.735`). *(Unverified: the exact construction of `LAST1/LAST2` controls is not specified in the prompt—whether audio+target are both sliced to the last 1–2 phones, or full target vs tail audio. Either way, ~14–17% of covered real PT tails fail even on the last 1–2 phones, and full-utterance scoring loses an additional ~7 percentage points relative to `LAST2`.)*
+3. **`DROP_LAST1` accounts for 73.8% of the pooled false-complete rate.** Notice that `(0.000 + 0.056 + 0.143 + 0.561) / 4 = 0.190` matches the reported pooled false-complete exactly. Even if `TRUNC_ONLY_30`, `WRONG_FINAL`, and `DROP_LAST2` were all `0.000`, `DROP_LAST1 = 0.561` alone produces pooled FC = `0.140 > 0.10`.
+4. **Why `p_complete` looks near-binary *(hypothesis)*:** The three medians (`REAL = 0.905 ≈ sigmoid(+2.25)`, `DROP_LAST1 = 0.333 ≈ sigmoid(-0.69)`, `TRUNC_ONLY_30 ≈ 1e-194 ≈ exp(-447)`) are consistent with a normalized softmax/posterior ratio over prefix lengths using uncalibrated frame-summed CTC log-likelihoods. On median, `lv60` separates `REAL` from `DROP_LAST1` by only ~2.9 nats—too narrow given PT phonetic mismatch and variance.
+
+---
+
+## 1. Ranking of Next Instrument Steps
+
+1. **#1 — Two-part primary path: (F-pre) 30-min CPU autopsy of v3 + PT pool audit, followed immediately by (A-modified) UPB-IPA-native PT CTC head on a *multilingual* frozen SSL backbone (e.g., XLS-R-300M / MMS-300M), evaluated inside the unchanged `ctc_tail.verify` + v3 lock.**
+   - *Why F-pre first:* Before spending GPU time, decomposing the existing v3 output (the 11 unmapped symbols, the ~41 covered `REAL` failures, the `REAL < LAST2` gap, and `DROP_LAST1` stratified by final phone class and excised duration) immediately distinguishes (i) scoring/prefix-drift bugs, (ii) G2P-to-eSpeak symbol mismatch, and (iii) genuine acoustic non-realizability of reduced PT final phones.
+   - *Why Option A with a **multilingual** backbone rather than frozen `lv60`:* `lv60` is English Libri-Light-60k pretrained. Freezing English `lv60` features and retraining only a linear CTC head risks retaining an acoustic bottleneck on PT-specific contrasts (nasal vowels/diphthongs like `ɐ̃w̃`, reduced `[ɨ]/[ɪ]/[ʊ]`, palatal/uvular consonants). Training a lightweight CTC head on a frozen multilingual SSL backbone (XLS-R / MMS-300M, with an optional top-2–4 layer unfreeze if needed) directly targeting **UPB's exact upstream PT IPA inventory** simultaneously eliminates the `5.6%` mapping abstention tax and aligns acoustic posteriors with UPB's G2P conventions. It also directly serves the offline-teacher role needed later to supervise a small causal/streaming Mimi-latent EOS head.
+2. **#2 — Option D (Drop-in pretrained multilingual/PT CTC recognizer) as a cheap (<1 h) control, not a standalone solution.**
+   - Testing a drop-in multilingual IPA CTC (e.g., XLSR-53 eSpeak-CV) quickly quantifies how much of the `0.735` recall ceiling comes from `lv60`'s English pretraining alone. However, any third-party eSpeak/phoneme CTC keeps the upstream-G2P-to-eSpeak inventory/allophony mismatch, and orthographic PT CTC (MMS-PT / XLSR-PT) cannot verify IPA-level `WRONG_FINAL`/`DROP_LAST1` directly. Treat D as a fast diagnostic benchmark, not the target lock candidate.
+3. **#3 — Option E (Unlocked descriptive diagnostic for Part A EOS autopsy) — acceptable *only* as a parallel coarse triage, not as a substitute for upgrading the instrument.**
+   - Because `TRUNC_ONLY_30` (`0.000`, median `1e-194`), `WRONG_FINAL` (`0.056`), and `DROP_LAST2` (`0.143`) already separate cleanly from `REAL` (`median 0.905`), v3 can safely flag **gross early-stop** outliers (e.g., `p_complete < 1e-10`) in a strictly labeled `PROVISIONAL / UNLOCKED` descriptive triage. It **cannot** provide calibrated rates (a `26.5%` false-alarm rate on real PT speech would swamp moderate TTS failure rates) and cannot serve as a gate.
+4. **#4 — Option C (Duration-augmented completeness).**
+   - Natural speaking-rate variance (±30–50% across speakers/utterances) dwarfs single-phone durations (`20–100 ms`), and PT final phones vary by ~10× in length. Adding duration heuristics on top of a miscalibrated `lv60` acoustic model risks overfitting the battery without fixing the `0.735` recall ceiling. Duration/trailing-speech energy belongs **after** acoustic alignment is fixed, and primarily to detect **post-completion babbling/over-generation** (missing from the current battery!), not `DROP_LAST1`.
+5. **#5 (Lowest) — Option B (Wildcard-tail / partial-order scoring on `lv60` posteriors).**
+   - Wrong direction of trade-off. Relaxing matching constraints on weak `lv60` posteriors may raise `REAL` recall slightly, but will push `DROP_LAST1` (already `0.561`) and `DROP_LAST2` (`0.143`) even higher. The only scoring-side check worth doing is diagnosing the `REAL (0.735) < LAST2 (0.806)` gap in Step F-pre.
+
+**Critical Scope Gap (Option F addition):** The stated EOS release blocker comprises **early stop, repetition, and babbling past completion**. The current battery tests *only* early stop and wrong ending. Even a locked completeness verifier (`P(content realised)`) is blind to post-completion babbling and tail repetition unless paired with a trailing-speech / post-alignment non-blank mass / repetition check. Plan that second leg explicitly before calling Part A autopsy complete.
+
+---
+
+## 2. Minimal Discriminating Experiment for Top Choice (F-pre + Option A)
+
+### Phase 0 (Tonight, ~30 min CPU — gating Phase 1)
+1. **Battery v3 error autopsy (no threshold retuning):**
+   - List the 11 `abstain_mapping` symbols.
+   - Stratify `REAL` false-negatives and `DROP_LAST1` false-completes by final phone class (unstressed vowel, nasal vowel/diphthong, coda `/r/ /l/ /s/`, obstruent) and by excised duration (ms).
+   - Compare `REAL` vs `LAST2` per item to identify whether `REAL < LAST2` is prefix-alignment drift in `ctc_tail.verify`.
+2. **PT pool audit (~3,021 rows):**
+   - Verify total speech hours, speaker count and speaker-utterance distribution, transcript/IPA integrity, audio QC (`stit.audio`), and **exact overlap (speaker ID, recording ID, audio hash, normalized text)** against the 196-item calibration battery and all TTS evaluation panels.
+
+### Phase 1 (Tonight/Tomorrow, 1 DGX GPU)
+- **Model:** Frozen multilingual SSL encoder (`wav2vec2-xls-r-300m` or `facebook/mms-300m`, 50 Hz; fallback/control: `lv60` only if testing head-only vs backbone) + small CTC head (LayerNorm + 2-layer MLP or linear + small conv, `<2M` params) predicting **UPB's exact upstream PT IPA phone set** + `<blank>`. Add SpecAugment and dropout; if frozen features plateau above 15–20% validation PER, run a single follow-up unfreezing the top 2–4 transformer blocks at 10× lower LR.
+- **Data needed:** The audited ~3,021 PT pool rows (expected ~3–6 h speech; *unverified*). **Pre-condition:** if the pool has `<10` distinct speakers or `<1.5` clean hours after removing overlap/bad rows, do not expect voice-independent calibration—supplement with a licence-clean multi-speaker PT corpus processed through UPB's exact upstream IPA G2P before treating the lock as generalizable.
+- **Speaker / item disjointness design (strict zero-leakage partition):**
+  - Partition strictly by **both speaker ID and normalized text** (and audio hash):
+    1. `TRAIN_CTC` (~80–85% of non-overlapping pool speakers): CTC head training only.
+    2. `VAL_CTC` (~15–20% of non-overlapping pool speakers): early stopping, LR/checkpoint selection by Phone Error Rate (PER) only. Never touch `CALIB_BATTERY` during training or model selection.
+    3. `CALIB_BATTERY` (the 196-item battery, ensuring **zero** speaker or text overlap with `TRAIN_CTC`/`VAL_CTC`; if any battery speaker exists in the 3,021 pool, exclude that speaker from `TRAIN_CTC`/`VAL_CTC`). Used solely for the unchanged `ctc_tail.verify` 912-point `tau` lock test.
+    4. `EVAL_AUTOPSY` (generated TTS outputs for Part A): strictly disjoint from all three sets above.
+- **Expected cost:**
+  - Feature caching / frozen-head CTC training on ~3,021 clips: **~15–45 min** on 1 DGX GPU (top-4 layer unfreeze: **~0.5–1.5 GPU-h**).
+  - Battery v3 scoring (196 × 7 variants ≈ 1,372 clips): **~5–10 min** on GPU.
+  - Total: **< 2 GPU-hours**.
+- **Specific pre-registered abandonment criteria:**
+  1. **Data/training failure:** Speaker-disjoint `VAL_CTC` PER > `25–30%` -> abandon tuning; the PT pool transcripts/G2P/speaker diversity are inadequate and must be fixed first.
+  2. **Acoustic ceiling persists:** Mapping abstentions drop to `<= 1%`, yet `REAL` recall stays `< 0.85` at pooled FC `<= 0.10` (or best-Youden `REAL` recall `< 0.82`) -> the bottleneck is not `lv60` mismatch; abandon further CTC backbone swaps and inspect `ctc_tail.verify` scoring / real-speech canonical-G2P mismatch.
+  3. **Scoring mechanism failure vs `DROP_LAST1` identifiability split:**
+     - If `REAL` recall >= `0.90` and `TRUNC_ONLY_30`, `WRONG_FINAL`, `DROP_LAST2` all fall `<= 0.05`, AND long/salient `DROP_LAST1` (`>= 80 ms` or obstruent/stressed) falls `<= 0.15`, while short/elided `DROP_LAST1` (`< 80 ms`) stays `>= 0.40`: **keep the acoustic model** (it succeeded) and retire the unstratified `DROP_LAST1` pooled contract via a new v4 contract (see Section 3).
+     - If even **salient** `DROP_LAST1` (`>= 80 ms` / obstruent) stays `> 0.30` false-complete despite `VAL_CTC` PER `< 15%`: abandon pure-CTC tail verification (`ctc_tail.verify`'s formulation) as insufficiently sensitive to single-phone omission.
+
+---
+
+## 3. Identifiability of `DROP_LAST1` at 0.90 / 0.10 & Replacement Quantity
+
+### Plain Answer on Identifiability
+- **At 12.5 fps (Mimi codec latents = 80 ms/frame) for any future serving-time verifier:** **No — physically non-identifiable for short final phones.** Portuguese unstressed utterance-final vowels (`[ɪ]`, `[ʊ]`, `[ɐ]`, `[ɨ]`), final flaps/deleted BP coda `/r/`, and diphthong offglides (`[w̃]`, `[j̃]`) routinely last **0–60 ms**—strictly shorter than a single 80 ms Mimi frame, and often devoiced or phonetically elided in real speech.
+- **At 50 fps (`lv60` / XLSR = 20 ms/frame) for the offline verifier:**
+  - Reaching `DROP_LAST1 <= 0.10` *individually* across all unstratified real PT utterances is **almost certainly unachievable**, because canonical G2P emits utterance-final phones that native PT speakers routinely reduce, devoice, or delete; when the acoustic cue is absent in `REAL`, no acoustic model can separate `REAL` from `DROP_LAST1` without sacrificing `REAL` recall.
+  - However, note an important arithmetic nuance: the current v3 lock uses **pooled** false-complete `<= 0.10` across 4 defects. If Option A drives `TRUNC_ONLY_30`, `WRONG_FINAL`, and `DROP_LAST2` down to `~0.00–0.02`, then pooled FC `<= 0.10` only requires `DROP_LAST1 <= ~0.34–0.38`. That threshold is **borderline / not yet falsified** because `lv60`'s domain mismatch and `5.6%` abstentions currently confound v3. Test Option A once against the unchanged v3 lock before concluding v3 is unattainable.
+
+### Decision-Relevant Replacement Quantity (New Versioned Contract v4 — Never Lowering v3 Retroactively)
+Preserve v3's `LOCK_FAILED` permanently on record. If Option A confirms that sub-frame/elided PT final phones cap `DROP_LAST1`, pre-register a **new, scientifically stricter v4 contract** aligned with actual EOS failure modes—eliminating the flaw of pooling heterogeneous defects (where trivial `TRUNC_ONLY_30 = 0.000` can mask failures elsewhere):
+1. **Per-tier worst-case gates (no pooling) on audible completeness defects:**
+   - `TRUNC_ONLY_30` (or `>= 200 ms` truncation), `DROP_LAST_SYLLABLE` / `DROP_LAST2`, and `WRONG_FINAL`: require `REAL recall >= 0.90` AND **each defect class individually** `false-complete <= 0.10` (stricter than a pooled average!).
+2. **Physically stratified `DROP_LAST1`:**
+   - `DROP_LAST1_SALIENT` (excised acoustic duration `>= 80 ms` — i.e., `>= 1` Mimi frame — or stressed nucleus / obstruent coda): gated or targeted separately as the identifiable single-phone boundary.
+   - `DROP_LAST1_WEAK` (`< 80 ms`, unstressed reduced final vowels, diphthong offglides): reported descriptively with a realizability audit, never allowed to sink or subsidize the audible EOS gate.
+3. **Paired Over-Generation / Repetition Gate (required for EOS autopsy):**
+   - `APPEND_BABBLE` (real speech + `0.5–2.0 s` speech/babble appended after true end) and `REPEAT_TAIL` (duplicated final word/syllable): require `false-clean <= 0.10` at the same operating point where clean `REAL` recall `>= 0.90`.
+
+---
+
+## 4. Battery Confounders Limiting Transfer from Spliced Real Speech to Generated Audio
+
+1. **Abrupt truncation & missing final prosody (optimistic bias on splices):** Excising the end of a real recording creates a sharp waveform/spectral cutoff, removes trailing silence/room tone, and strips phrase-final lengthening, pitch fall, and amplitude decay. A verifier can achieve high accuracy on spliced defects by exploiting abrupt cutoffs, yet fail on **graceful TTS early stops** where the model ends a word early with clean prosodic fall and normal silence.
+2. **Forced-alignment circularity & boundary leakage in `DROP_LAST1/2` *(hypothesis — splice aligner not specified)*:** With only 3/196 gold word timings, phone cuts likely rely on an automatic forced aligner. CTC spikes are peaky and offset from true acoustic boundaries: cutting at a CTC spike either leaves acoustic remnants of phone $N$ inside `DROP_LAST1` (inflating false-completes) or clips phone $N-1$ (artificially simplifying detection). Using the same aligner family for splicing and evaluation introduces circular bias.
+3. **Anticipatory coarticulation ghosting:** Even with exact acoustic boundaries, phone $N-1$ in real speech retains formant transitions and nasalization anticipating excised phone $N$. Those cues can still trigger a 1-frame CTC posterior for phone $N$ in `DROP_LAST1`, whereas a TTS model that truly drops phone $N$ may never generate that coarticulation.
+4. **Acoustic seam artefacts in `WRONG_FINAL`:** Replacing a final phone with spliced audio introduces timbre, pitch, reverberation, or coarticulation discontinuities at the boundary, which can disrupt SSL transformer context and artificially push `WRONG_FINAL` false-complete down (`0.056`) compared to smoothly synthesized wrong phones in TTS.
+5. **Real-speech to Mimi-TTS domain shift:** A threshold `tau` locked on real human PT speech (natural elisions, real microphones) does not guarantee calibration on 12.5 fps Mimi-vocoded TTS speech (vocoder buzz, smoother formants, speaker-cloning mismatch, or collapsed/slurred endings).
+6. **Construct validity gap (missing TTS failure modes):** The spliced battery does not test **post-completion babbling**, **tail repetition/looping**, or **mid-utterance word skips** (to which a tail-only verifier is blind).
+
+*Concrete mitigations (without changing v3):* Add cosine fade-out + matched noise-floor silence padding on a companion splice-control check; verify splice boundaries with an independent aligner; and run a small blind human-scored TTS audit (~50–100 generated utterances across `p_complete` strata, disjoint from calibration) before trusting any real-speech lock on generated-audio verdicts.
+
+---
+
+## 5. Verdict & Top-3 Risks
+
+**Verdict: `PROCEED-WITH-CHANGES`**
+
+Proceed with **Option A (UPB-IPA-aligned PT CTC head)** inside the unchanged `ctc_tail.verify` and v3 lock rule, with four required modifications:
+1. Run the **30-min CPU v3 error autopsy and PT pool speaker/transcript/overlap audit first**.
+2. Use a **multilingual frozen SSL backbone (XLS-R / MMS-300M)** rather than English-only `lv60` (keeping `lv60` only as an optional control), and optionally benchmark drop-in multilingual CTC (Option D) if already cached.
+3. **Preserve v3's lock unchanged** for the Option A test; only if Option A fixes `REAL` recall and multi-phone defects while confirming sub-frame `DROP_LAST1` non-identifiability, open a **separate pre-registered v4 contract** with per-tier non-pooled gates and a **paired babbling/repetition leg**.
+4. **Validate real-to-TTS transfer** with fade/silence-padded splice checks and a small blind human audit of generated TTS outputs before treating real-speech lock numbers as calibrated on synthetic audio.
+
+### Top-3 Risks
+1. **PT pool leakage or narrow speaker diversity:** Any speaker/text overlap between the ~3,021 PT pool and the 196-item battery would invalidate calibration; conversely, if the pool has few speakers or noisy transcripts, Option A will overfit and fail on diverse/cloned TTS voices.
+2. **Real-splice lock failing to transfer to real TTS EOS failures:** Splice-boundary cues, Mimi codec domain shift, and the absence of babbling/repetition/mid-skip defects in the battery risk producing a "locked" verifier that misclassifies actual Part A EOS failures.
+3. **Sunk-cost chasing unidentifiable sub-frame `DROP_LAST1` boundaries:** Iterating repeatedly to force naturally elided/devoiced `<80 ms` PT final phones under a pooled `0.10` threshold wastes GPU budget on a physically sub-frame phenomenon (at 12.5 fps) that is not the actual TTS EOS release blocker.
+
+---
+**Confirmation:** `END OF INPUT` — read 4 top-level `##` sections (*Context (measured facts)*, *Results (battery v3, tonight)*, *Constraints*, *Questions*).

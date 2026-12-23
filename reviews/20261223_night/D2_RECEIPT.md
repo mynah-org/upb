@@ -97,3 +97,67 @@ on the worker under v3 rules: **185/196 rows measurable (94.4%)**,
 11 abstained. v3 battery launched with gates/defects/denominators
 unchanged; verdict seals the D2 outcome (see v3 result appended
 when the run completes).
+
+## v3 result (2026-12-23 night): LOCK_FAILED — instrument ceiling
+
+Battery v3 complete (185/196 measured, 11 abstain_mapping; equiv rule
+works as designed). Lock: **LOCK_FAILED, reason `no_feasible_tau`**
+(0 of 912 candidate tau feasible). At the descriptive best-Youden
+tau = 0.0911: recall (COMPLETE_REAL) 0.735 (< 0.90 gate), pooled
+false-complete 0.190 (> 0.10 gate). Per defect at that tau:
+TRUNC_ONLY_30 0.000, WRONG_FINAL 0.056, DROP_LAST2 0.143,
+**DROP_LAST1 0.561** (median p_complete 0.333) — a single missing
+final phone is mostly invisible to the lv60 posterior. Controls
+LAST1/LAST2 complete rates 0.776/0.806 show the same ~0.73-0.81
+ceiling on real PT speech: the instrument, not the protocol, binds.
+This is the failure mode Neon Q4 predicted. v1/v2/v3 all stand as
+the LOCK_FAILED record; gates and denominators were never moved.
+
+Consequence: D3 oracle does NOT fire (its precondition is a LOCKED
+battery). Next instrument step per the design note: a PT-native
+pure-CTC recognizer inside the same verify machinery, or a
+wildcard-tail scoring variant — to be chosen with Neon. Pool
+transcript coverage for PT-native calibration is itself limited
+(words[] re-join covers 3/196 of the gold panel rows; see
+WORDS_COVERAGE_RECEIPT).
+
+## Phase-0 autopsy + pool audit (2026-12-23 night, Neon F-pre)
+
+Neon High review (`neon_d2next/`: PROMPT.md, ANSWER_RAW.txt,
+RECONCILIATION.md): PROCEED-WITH-CHANGES. Before any GPU: (0) autopsy
+v3 errors, (0b) audit the PT pool for the Option-A training corpus.
+Executed tonight on dgx1 CPU (`d2_autopsy2.py`, STIT pin tokenization
+via `stit.ctc_tail.expected_phones`):
+
+- **REAL false-negatives 41/185 (22.2%)** at the descriptive tau, by
+  last-phone class: nasal_vowel 6/7 (86%), nasal_glide 4/5, liquid_
+  rhotic 6/19, oral_vowel 20/113 (17.7%), obstruent 5/41 (12.2%).
+  Last-phone inventory is dominated by reduced vowels: ɐ 51, ʊ 39,
+  ɨ 17 (107/185), ʃ 41, ɹ 16, ʊ̃ 7.
+- **DROP_LAST1 false-completes 110/185 (59.5%)**: oral_vowel 75/113
+  (66%), obstruent 24/41 (58.5%), liquid_rhotic 9/19, nasal_vowel
+  1/7, nasal_glide 1/5. The reduced-vowel final class is both the
+  majority of lasts and the least identifiable — consistent with
+  Neon's sub-frame/elision analysis (PT final reduced vowels
+  0-60 ms vs 80 ms Mimi frames; canonical G2P emits phones speakers
+  routinely reduce/delete). Excised durations are not stored in the
+  v3 output, so duration stratification remains an open measurement.
+- **Prefix drift**: 28/185 items have REAL < tau <= LAST2 (median
+  133 phones): full-sequence fit fails where tail-only fit succeeds
+  on long items. The verify formulation itself loses recall on long
+  utterances independent of the recognizer.
+- **Pool audit (decisive)**: the replay pool's PT slice IS the battery
+  — 196 rows, 0.79 h, 28 speakers, no text field. Zero disjoint
+  training data exists in-pool. Neon preconditions for Option A
+  (>=1.5 h clean, speaker+text disjoint from the 196 battery items)
+  are NOT met in-pool; an external licence-clean PT corpus processed
+  through the UPB IPA frontend is required. Cached backbones on dgx1:
+  XLSR-53 per-language snapshots only (no PT, no MMS/XLS-R-300M) —
+  a multilingual backbone download is part of the work package.
+
+Agreed next instrument step (see D2B_DESIGN_NOTE.md): PT-native CTC
+head on a frozen multilingual SSL backbone, UPB-exact PT IPA
+inventory, strict speaker+text disjoint partitions, unchanged v3
+lock rule as the test. Abandonment criteria and the possible v4
+contract (per-tier gates, stratified DROP_LAST1, babble/repeat leg)
+are pre-registered in the design note, not retrofitted.

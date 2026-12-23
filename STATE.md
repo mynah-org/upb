@@ -7,6 +7,39 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra autonoma LAN 2026-12-23/24 (dgx1 UPB, dgx2 Pocket Duplex)
+
+- **Sync worker**: fix S69-04/F-4/contract deployati su dgx1 e staging dgx2
+  (hash-verified); smoke puro worker 19 passed su entrambe. Pin STIT UPB
+  invariato `8b9631f3…` (nessun bump: i consumer non richiedono gli helper
+  nuovi; la collisione ũ richiede receipt + GO owner dedicato).
+- **D0** (`reviews/20261223_night/D0_RECEIPT.md`): seam `kab_probe*` era già
+  corretto; oracle PASS su entrambi gli alberi STIT; collisione ũ NFC lv60
+  (id 191/374). **F-4 rescoring**: 19/19 denominatori puliti.
+- **D1** (`D1_RECEIPT.md`): sweep lock layer6/mean (AUC 0.926–0.960);
+  replica esatta same-pool attribuisce il bug; verdetto leg acustico
+  **INCONCLUSIVE-measurer-calibration** (G_ac +5.13 ma anchor IQR gate
+  fallisce; C1−C3 ≈ 0). LOVPO: fit-schwa→rest 0.83–0.89, reverse 0.54–0.69;
+  solo ɐ gated → §70 resta bloccato.
+- **D2** (`D2_RECEIPT.md`): batteria v1/v2 **LOCK_FAILED** (138/196 astensioni
+  da un solo phone non mappato U+028A U+0303; v2 si auto-asteneva via lista
+  `collapsed`). v3 (filtro solo equiv dichiarata, coverage 185/196):
+  **LOCK_FAILED no_feasible_tau** — DROP_LAST1 false-complete 0.561
+  (recall 0.735, pooled FC 0.190 a miglior tau). Autopsia Fase-0 (Neon):
+  vocali ridotte finali (ɐ/ʊ/ɨ) dominanti e meno identificabili; drift
+  prefix-fit 28/185 item lunghi; pool PT = gli stessi 196 item (0.79 h):
+  serve corpus esterno licence-clean → `D2B_DESIGN_NOTE.md` (design;
+  D3 oracle NON parte: precondition LOCKED assente).
+- **D4** (`D4_DESIGN_NOTE.md`): `tf_attn` (capture attenzione SDPA) — identità
+  BASE verificata (3/3 item bit-identici a ptorig); celle ptslow/pttrunc
+  accodate su dgx1 (ptslow RUNNING, pttrunc PENDING al check ~23:00).
+- **Repo cleanup** (`REPO_CLEANUP_PLAN.md`): 15,351 file rimossi da HEAD e
+  pushati (`0d70e839`); 3 branch remoti sicuri eliminati; branch con lavoro
+  unico in attesa di decisione owner (lista nel piano). CI UPB VERDE
+  sull'ultimo tip (run 51448079923 success, sha 597334f29).
+- **Budget** (guard dgx1, ~23:00): 207.994/380 GPU-h, residui 172.006.
+  dgx2: solo staging file, nessun worker UPB avviato, nessun carico.
+
 ## STIT main union + GitHub (2026-12-23, finestra Mac-only)
 
 - STIT `main` è ora l'unione pulita: pin lineage `8b9631f` (ancora il pin UPB,
