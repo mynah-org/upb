@@ -25,7 +25,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Finestra Mac-only 2026-12-23 (filoni 1–4)**: (1) CI UPB CPU-only
   introdotta (`.github/workflows/ci.yml`, `7a5d4ac5`): 84 file puri espliciti
   + ledger consistency, verificati in simulazione no-torch (992 passed);
-  primo giro ha intercettato un test stale F-4 corretto. (2) STIT main tip
+  primo giro ha intercettato un test stale F-4 corretto. CI UPB VERDE sul
+  tip `2a81eee4`: run 51412237803 success (pure 3.11 + 3.12); i run
+  precedenti sono superati (assunzioni ambientali: checkout shallow e
+  started_at fisso vs boot-time evidence, corrette senza indebolire). (2) STIT main tip
   `113aab6`: test metamorfici (`tests/test_metamorphic.py`, 16 casi; suite
   613 passed; CI run 51411323284 VERDE su tutti i job); pin UPB invariato.
   (3) Timing re-join: probe estesa a 12 casi ha trovato 4 difetti fail-open
