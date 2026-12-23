@@ -200,11 +200,11 @@ def parse_tf_stretch_flags(rest):
 
 
 class StretchTailRefusal(ValueError):
-    """freeze-trunc only: tail after the insert point is <= K frames, so
-    the matched-elapsed manipulation is undefined for this item. Unlike
-    other plan refusals this is an expected panel condition (short
-    items), handled by feeding the BASE stream and marking the item
-    unapplied (paired denominators already restrict to applied items)."""
+    """Tail-short refusal for freeze-trunc/delete-abs/trunc plans: the
+    manipulation is undefined for this (short) item. Unlike other plan
+    refusals this is an expected panel condition, handled by feeding
+    the BASE stream and marking the item unapplied (paired denominators
+    already restrict to applied items)."""
 
 
 def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
@@ -794,6 +794,7 @@ def main(argv: list[str]) -> int:
                           "ins": arm.get("ins"),
                           "insert_len": arm.get("insert_len", 0),
                           "delete_len": arm.get("delete_len", 0),
+                          "trunc_len": arm.get("trunc_len"),
                           "manip_tend": arm.get("manip_tend"),
                           "tend_eff": arm.get("tend_eff"),
                           "j_fire": ep.get("j_fire"),

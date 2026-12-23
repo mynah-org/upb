@@ -76,7 +76,7 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   simulate localmente, requeued sotto lock (`requeue_s71.py`):
   pvdeleteabs RUNNING 04:13Z. Review indipendente tf71: nessun difetto
   bloccante (2 mutant chiusi con test). §71b (TRUNC_ONLY + RATE_SLOW,
-  tf_eos staged dgx1 sha 0cea1c38, albero deployed intatto a chain in
+  tf_eos staged dgx1 sha f817653e, albero deployed intatto a chain in
   corso) accodato dietro la chain §71; review §71b in corso. Commit
   852e1ce0, e75562c0, bcd0b48a. dgx2 intatta (zero entry UPB attive).
   NON verificato: readout §71/§71b, esito sweep §69c, review §71b,

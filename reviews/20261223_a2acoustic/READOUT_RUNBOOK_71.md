@@ -16,13 +16,13 @@ at execution time; sec.66 usage was:
   Report matched common-sample BASE rates (Neon finding) — q2_readout
   paired stats already restrict to common items; state denominators.
 
-## §71b cells (staged tf_eos sha 0cea1c38…, ~/upb-runtime/staging/tf_eos_71b.py)
+## §71b cells (staged tf_eos sha f817653e…, ~/upb-runtime/staging/tf_eos_71b.py)
 - TFEOS-S71B/D3A3000/{pvtrunc,pttrunc,pvslow,ptslow}/tf
 - Decisions per sec.71b locked predictions (TRUNC_ONLY d_manip~0 vs >=+12;
   RATE_SLOW d_manip~0 vs <=-0.10*Tend). Joint pattern with §71 DELETE_ABS
   convergence decides timer-vs-progress reading; H8-lite only via sec.64c trigger.
 - After chain completes: deploy staged tf_eos to ~/upb/experiments/r9/next/
-  (idle worker), verify sha256 == 0cea1c38413c55c670f0be3d55190877826f0618a39238870cbcb1f72c4f615b,
+  (idle worker), verify sha256 == f817653e9832ea16e29200ed8e7af40621e13d8a9a74812a46675696d7caaded,
   record in STATE. Do NOT deploy to dgx2 (Pocket Duplex allocation).
 
 ## Part A free-run decomposition (CPU dgx1 via cpu.sh, after dumps PASS)
