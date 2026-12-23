@@ -120,9 +120,9 @@ def test_captured_weights_equal_hand_masked_softmax_newest_query():
     proxy.scaled_dot_product_attention(q, k, v, mask)
     got = cap[0]
     expected = _hand_weights(q_new, k_heads, mask_new)
-    assert got.shape == (2, 3)  # [heads, kv], full (not head-mean)
-    _assert_close(got.tolist(), expected)
-    assert got[0, 2].item() == 0.0  # masked position carries no weight
+    assert got.shape == (1, 2, 3)  # [batch, heads, kv], full (not head-mean)
+    _assert_close(got[0].tolist(), expected)
+    assert got[0, 0, 2].item() == 0.0  # masked position carries no weight
 
 
 def test_captured_weights_additive_float_mask():
@@ -137,7 +137,7 @@ def test_captured_weights_additive_float_mask():
     proxy = tf.make_attention_proxy(lambda: cap, FakeF())
     proxy.scaled_dot_product_attention(q, k, v, mask)
     expected = _hand_weights(q_new, k_heads, [[True, False]])
-    _assert_close(cap[0].tolist(), expected)
+    _assert_close(cap[0][0].tolist(), expected)
 
 
 def test_captured_weights_no_mask():
@@ -150,7 +150,25 @@ def test_captured_weights_no_mask():
     proxy.scaled_dot_product_attention(q, k, v)
     expected = _hand_weights([[1.0, 1.0]], [[[1.0, 0.0], [0.0, 1.0]]],
                              [[True, True]])
-    _assert_close(cap[0].tolist(), expected)
+    _assert_close(cap[0][0].tolist(), expected)
+
+
+def test_capture_batch2_cfg_rows_both_recorded():
+    # Production CFG calls arrive batch=2 (conditional + unconditional).
+    # Both rows must be captured independently, newest query per row.
+    k = torch.tensor([[[[1.0, 0.0], [0.0, 1.0]]],
+                      [[[1.0, 0.0], [0.0, 1.0]]]])            # [2,1,2,2]
+    v = _t((2, 1, 2, 2))
+    q = torch.zeros(2, 1, 3, 2)
+    q[0, 0, -1] = torch.tensor([1.0, 0.0])                    # row0 -> [e,1]/(e+1)
+    q[1, 0, -1] = torch.tensor([0.0, 1.0])                    # row1 -> [1,e]/(e+1)
+    cap = []
+    proxy = tf.make_attention_proxy(lambda: cap, FakeF())
+    proxy.scaled_dot_product_attention(q, k, v)
+    e = math.exp(1 / math.sqrt(2))  # scores are q.k/sqrt(d), d=2
+    assert cap[0].shape == (2, 1, 2)
+    _assert_close(cap[0][0].tolist(), [[e / (e + 1), 1 / (e + 1)]])
+    _assert_close(cap[0][1].tolist(), [[1 / (e + 1), e / (e + 1)]])
 
 
 # --- (c) disarmed capture -----------------------------------------------------

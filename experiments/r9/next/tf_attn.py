@@ -257,17 +257,19 @@ def make_attention_proxy(capture_list_getter, real_F):
     attribute forwards to `real_F`, and scaled_dot_product_attention
     forwards its inputs unchanged and returns the real result. When
     `capture_list_getter()` returns a list (armed), the FULL
-    newest-query softmax weights per head ([heads, kv]) are appended
-    to it first -- recomputed exactly as the factorial capture does
-    (scores q.K/sqrt(d), bool mask masked to -inf, additive float
-    mask added), minus its head mean. When the getter returns None
+    newest-query softmax weights per batch row and head
+    ([batch, heads, kv]; production CFG calls arrive batch=2 —
+    row 0 conditional, row 1 unconditional) are appended to it first
+    -- recomputed exactly as the factorial capture does (scores
+    q.K/sqrt(d), bool mask masked to -inf, additive float mask
+    added), minus its head mean. When the getter returns None
     (disarmed: parity probe / no item armed), nothing is recorded
     and the call is a pure forward. Torch is imported lazily only on
     the armed path (for no_grad), so importing this module and the
     disarmed forward needs no torch. Fail-closed: while armed, SDPA
-    tensors with ndim != 4 or batch != 1, or an attn_mask with ndim
-    outside {2, 3, 4}, raise RuntimeError (as eos_hook does) before
-    the real call.
+    tensors with ndim != 4, mismatched batch across q/k/v, or an
+    attn_mask with ndim outside {2, 3, 4}, raise RuntimeError (as
+    eos_hook does) before the real call.
     """
     class _Proxy:
         def __getattr__(self, name):
@@ -282,10 +284,10 @@ def make_attention_proxy(capture_list_getter, real_F):
                         raise RuntimeError(
                             f"unexpected SDPA {_name} shape: {tuple(_t.shape)} "
                             f"(expected ndim 4)")
-                if q.shape[0] != 1 or k.shape[0] != 1 or v.shape[0] != 1:
+                if not (q.shape[0] == k.shape[0] == v.shape[0]):
                     raise RuntimeError(
-                        f"unexpected SDPA batch: q{tuple(q.shape)} "
-                        f"k{tuple(k.shape)} v{tuple(v.shape)} (expected batch 1)")
+                        f"unexpected SDPA batch mismatch: q{tuple(q.shape)} "
+                        f"k{tuple(k.shape)} v{tuple(v.shape)}")
                 try:
                     import torch
                     _ctx = torch.no_grad()
@@ -293,13 +295,13 @@ def make_attention_proxy(capture_list_getter, real_F):
                     torch = None
                     _ctx = contextlib.nullcontext()
                 with _ctx:
-                    s = (q[0, :, -1:].float() @ k[0].float().transpose(-1, -2)) / (
+                    s = (q[:, :, -1:].float() @ k.float().transpose(-1, -2)) / (
                         q.shape[-1] ** 0.5)
                     if attn_mask is not None:
                         if attn_mask.ndim == 4:
-                            m = attn_mask[0, :, -1:]
+                            m = attn_mask[:, :, -1:]
                         elif attn_mask.ndim == 3:
-                            m = attn_mask[0, -1:]
+                            m = attn_mask[:, -1:]
                         elif attn_mask.ndim == 2:
                             m = attn_mask[-1:]
                         else:
@@ -313,7 +315,7 @@ def make_attention_proxy(capture_list_getter, real_F):
                             s = s.masked_fill(~m, float("-inf"))
                         else:
                             s = s + m.to(s.dtype)
-                    cap.append(s.softmax(-1)[:, 0, :].detach().cpu())
+                    cap.append(s.softmax(-1)[:, :, 0, :].detach().cpu())
             return real_F.scaled_dot_product_attention(q, k, v, attn_mask, **kw)
 
     return _Proxy()
@@ -616,29 +618,30 @@ def main(argv: list[str]) -> int:
     def _save_attn_item(idx, calls):
         """Flush one item's captured calls to attn/item_{idx:05d}.npz.
 
-        Object-free stacked array: weights float32 [n_calls, heads,
-        kv_max] zero-padded on kv, kv_len int64 [n_calls] (alias
-        lengths). Fails closed on inconsistent head counts."""
+        Object-free stacked array: weights float32 [n_calls, batch,
+        heads, kv_max] zero-padded on kv, kv_len int64 [n_calls] (alias
+        lengths). Fails closed on inconsistent batch/head counts."""
         os.makedirs(attn_dir, exist_ok=True)
         if calls:
             arrays = []
             for _t in calls:
                 arrays.append(_t.detach().cpu().numpy()
                               if hasattr(_t, "detach") else np.asarray(_t))
-            heads = arrays[0].shape[-2] if arrays[0].ndim == 2 else None
-            weights = np.zeros((len(arrays), heads or 0,
+            batch = arrays[0].shape[-3] if arrays[0].ndim == 3 else None
+            heads = arrays[0].shape[-2] if arrays[0].ndim == 3 else None
+            weights = np.zeros((len(arrays), batch or 0, heads or 0,
                                 max(a.shape[-1] for a in arrays)),
                                dtype=np.float32)
             kv_len = np.zeros(len(arrays), dtype=np.int64)
             for j, arr in enumerate(arrays):
-                if arr.ndim != 2 or arr.shape[0] != heads:
+                if arr.ndim != 3 or arr.shape[0] != batch or arr.shape[1] != heads:
                     raise RuntimeError(
                         f"attn item {idx} call {j}: shape {tuple(arr.shape)} "
-                        f"!= [heads={heads}, kv]")
-                weights[j, :, :arr.shape[1]] = arr.astype(np.float32, copy=False)
-                kv_len[j] = arr.shape[1]
+                        f"!= [batch={batch}, heads={heads}, kv]")
+                weights[j, :, :, :arr.shape[2]] = arr.astype(np.float32, copy=False)
+                kv_len[j] = arr.shape[2]
         else:
-            weights = np.empty((0, 0, 0), dtype=np.float32)
+            weights = np.empty((0, 0, 0, 0), dtype=np.float32)
             kv_len = np.empty((0,), dtype=np.int64)
         np.savez(os.path.join(attn_dir, f"item_{idx:05d}.npz"),
                  weights=weights, kv_len=kv_len, lengths=kv_len)
