@@ -83,6 +83,15 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   852e1ce0, e75562c0, bcd0b48a. dgx2 intatta (zero entry UPB attive).
   NON verificato: readout §71/§71b, esito sweep §69c, review §71b,
   budget aggiornato (rileggere guard a fine finestra).
+- **Aggiornamento 06:45Z**: §71 readout completo (receipt S71: FREEZE50
+  +50 esatto; DELETE_ABS non convergente, famiglia DELETE ritirata).
+  Dump pv11/pt11 PASS. Primo tentativo §71b FAILED x4: copia staged di
+  tf_eos senza `eos_replay.py` sibling (import crash pre-trace, ~0.9 GPU-h
+  spesi); artefatti spostati in `*.failed-attempt1-stagingimport`.
+  tf_eos f817653e deployato nel tree deployed (worker idle), entry
+  ripuntate e riaccodate: pvtrunc RUNNING 06:43Z. Part A in esecuzione
+  CPU (decomp pv→pt). NON verificato: readout §71b, trigger Part A,
+  budget finale.
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 

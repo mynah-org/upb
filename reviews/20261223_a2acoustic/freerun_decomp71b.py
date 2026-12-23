@@ -26,8 +26,10 @@ def main(argv):
         threads = int(argv[argv.index("--threads") + 1]
                       )
     sys.path.insert(0, os.path.abspath(stit_src))
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                    "..", "..", "experiments", "r9", "next"))
+    _next = os.environ.get("UPB_NEXT_DIR") or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..", "..", "experiments", "r9", "next")
+    sys.path.insert(0, os.path.abspath(_next))
     import eos_replay as er
     from stit.ctc_tail import expected_phones, map_phones, viterbi_states
     from stit.speech_bounds import measure_file
