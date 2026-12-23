@@ -112,3 +112,33 @@ in order: D1b LOVPO/per-pair audit (running), anchor domain-shift
 diagnostic, random control cell (GPU queue) only if calibration is
 repaired by a preregistered amendment — gates are not lowered
 post-hoc to convert this verdict.
+
+## D1b LOVPO / per-pair audit (Neon Q1 follow-up, same pool)
+
+Script `lovpo_audit.py` (independent re-extraction, fixed convention),
+output `d1_lovpo_out.json`. Findings:
+
+- Per-pair held AUCs: only the schwa pair has both classes held
+  (21 nasal / 150 oral; AUC 0.904 at L6 rising to 0.959 at L16 —
+  small extraction differences vs the sweep's 0.937 at L6 do not
+  affect any gate). u-tilde pair: 11 nasal / 0 oral held; o-tilde:
+  2/0; a/e/i pairs: 0 nasal held. No other pair is gated, confirmed
+  under independent extraction.
+- Pooled non-schwa AUC 0.90-0.94 is NOT within-pair evidence: the
+  "rest" pool mixes nasal tokens of orphan bases (u-tilde, o-tilde
+  precomposed glyphs do not base-match their oral counterparts under
+  combining-mark stripping) against all oral vowels.
+- LOVPO transfer is asymmetric: fit-schwa -> test-rest AUC 0.83-0.89
+  across layers; fit-rest -> test-schwa 0.54-0.69. A schwa-trained
+  direction transfers to unseen vowel pairs far better than the
+  reverse; the pooled direction is schwa-dominated.
+- Context stratification is vacuous on held-out data: zero held
+  segments have a nasalised preceding phone (ctx nasal-adjacent n=0),
+  so no context claim is licensed either way.
+
+Disposition: Neon Q1 scope restriction stands (lock = overall+schwa,
+~not~ calibrated for other pairs or sec.70). LOVPO schwa->rest transfer
+(0.83-0.89) is encouraging but confounded as noted; a clean cross-pair
+claim needs held nasals for >=2 more pairs (speaker-disjoint data
+with ã/ẽ/ĩ/ũ/õ nasals held out) — a data/cardinality problem, not a
+threshold problem.
