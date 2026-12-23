@@ -1491,3 +1491,12 @@ D0 deployed-identity check, D1 bug-fixed sweep + enriched real-PT split,
 calibrated Part A autopsy + oracle EOS-suppression test, prefix-attention
 head scan. HOLD on verifiers/FSM/training arms until diagnostics decide
 H-rate vs H-omission vs H-garble for free-run stops.
+
+### 13.24 Contract audit + AVP-FSM review (2026-12-23, Mac window 2)
+
+STIT-UPB contract audit complete (ledger S69-05): F-4 leak fixed;
+Part A slicing/None/offset fixed; STIT pin-lineage candidate branch
+0bc58f9 (phone_frames fail-closed, 558 tests) awaits explicit pin-bump
+decision. Neon #5: greedy AVP prototype abandoned as designed; soft-DP
++ broad-class scorer only after D2/D3 gates (calibrated autopsy +
+oracle EOS counterfactuals). Next DGX queue = ROADMAP D0-D5.

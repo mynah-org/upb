@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "0f87e1dc",
-  "repo_tree_digest": "f871b5cf6347a489e9a161ab44df33c33e9aefd1991278722ac37bcf83cc4495"
+  "repo_tree_digest": "5643880bddfd67f76dfad44defa16307417fac8d16568ee1fd6c9fd8f9f18ccf"
  },
  "revisions": {
   "r4": {
@@ -11763,6 +11763,28 @@
    ],
    "verification": "Dispositions: S69-01/S69-03 INCONCLUSIVE-measurer verdicts stand (no acoustic claim was made) but their stated reasons are SUPERSEDED — recogniser calibration for PT nasals was never tested with correct spans; sec.69c layer ranking void. S71-01 Part A trigger evaluation INVALID (decomp_trigger fired fraction was vacuous); trigger must be re-evaluated after a fixed rerun on DGX. Sec.68 A2 untouched (probe_frozen path, no viterbi spans). Sec.70 correctly remains blocked. Next: D0 deployed-hash/synthetic check, D1 fix-only sweep rerun discriminating bug vs CTC peakiness vs representation (MEASURER_RECOVERY sec.3).",
    "patch": "reviews/20261223_mac_research/MEASURER_RECOVERY.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S69-05",
+   "source": "STIT-UPB contract audit + consumer fixes; STIT pin-lineage helper branch 2026-12-23 (reviews/20261223_mac_research/CONTRACT_AUDIT.md)",
+   "source_ref": "measurement",
+   "severity": "LOW",
+   "class": "entries",
+   "description": "Systematic STIT-UPB contract audit (producer contracts at pin 8b9631f3...949442844ff vs all UPB consumers): no remaining 2j+1 consumer in scope besides fixed sec.69 family; STIT producer bugs F-13 (NFC inventory collision silent overwrite), F-14 (viterbi blank-in-targets producing wrong spans), F-15..F-17 (ragged verify keys, greedy split, divergent segmentations); UPB consumer bugs incl. F-4 paired_recognition UNCALIBRATED leak (fixed + regression tests), F-5 abstentions scored CER 1.0, F-6 frozen valid-language set, eos_label_dump per-item mapping switch, NEW-1 Part A measured full-cap head-silenced wav instead of stop-sliced audio (fixed), NEW-2 viterbi-None crashes (fixed). Neon #4: pin-bump+rerun plan insufficient as scoped; highest-risk unexamined seam = worker-only kab_probe/score_recognition.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Fixes landed locally: F-4 leak (per-readout set), None-guards + empty-span counters in probes, Part A stop-slicing/offset/None handling, blank-in-targets test fix (14 passed). STIT candidate branch upb-pin/8b9631f-contract-fixes (0bc58f9): owner-aware fail-closed phone_frames/phone_spans + viterbi blank/OOV validation + map_phones NFC refusal; full suite 558 passed on pin lineage; UPB pin UNCHANGED pending explicit owner decision + byte-identical fixture replay. Divergent research-branch helper superseded. Retrospective: F-4 leak affects multi-pair paired_recognition denominators (rescorable from stored artifacts on DGX); F-5/F-6 caveat independent/secondary readouts; sec.68/S71 TF conclusions unaffected (no span consumers). Roadmap D0-D5 encodes sequenced recovery.",
+   "patch": "reviews/20261223_mac_research/CONTRACT_AUDIT.md",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],

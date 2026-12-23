@@ -32,7 +32,7 @@ def main(argv):
     sys.path.insert(0, os.path.abspath(_next))
     import eos_replay as er
     from stit.ctc_tail import expected_phones, map_phones, viterbi_states
-    from stit.speech_bounds import measure_file
+    from stit.speech_bounds import measure
     import numpy as np
     import soundfile as sf
     import torch
@@ -54,20 +54,26 @@ def main(argv):
             if r.get("end_min") is not None:
                 tend[r["id"].split("|")[1]] = float(r["end_min"]) * FPS
 
-    def align_complete(ipa, wav_path, speech_end_s):
-        x, sr = sf.read(wav_path, dtype="float32", always_2d=True)
-        x = x.mean(axis=1)
-        x16 = x if sr == 16000 else resample_poly(x, 16000, sr).astype("float32")
+    def align_complete(ipa, x16, speech_end_s):
+        # x16: audio ALREADY SLICED at stop_s (head-silenced dumps
+        # continue past the free-run stop; measuring the full-cap wav
+        # would test the unstopped trajectory — contract-audit NEW-1).
         inp = fx(x16, sampling_rate=16000, return_tensors="pt")
         with torch.no_grad():
             out = model(**inp)
         lp = torch.log_softmax(out.logits[0].float(), dim=-1).numpy()
         flat = [p for w in ipa.split() for p in expected_phones(w)]
+        if not flat:
+            return "abstain", None
         mapped = map_phones(flat, vocab)
         if mapped["unmapped"] or mapped.get("dropped") or mapped.get("collapsed"):
             return "abstain", None
         ids = [int(v) for v in mapped["ids"]]
+        if not ids:
+            return "abstain", None
         path = viterbi_states(lp, ids, blank)
+        if path is None:
+            return "abstain", None
         last = [t for t, s in enumerate(path) if s == len(ids) - 1]
         if not last:
             return "omission", None
@@ -90,13 +96,21 @@ def main(argv):
             continue
         d = np.load(npz)
         frames, fired, _ = er.stop_frame([float(v) for v in d["logit"]], -1.0, countdown=1)
-        bounds = measure_file(wav)
+        # Slice the head-silenced trajectory at the free-run stop before
+        # ANY measurement (bounds + alignment): post-stop audio is what
+        # the unstopped model would have said, not what was delivered.
+        stop_s = frames / FPS
+        x, sr = sf.read(wav, dtype="float32", always_2d=True)
+        x = x.mean(axis=1)
+        x16 = x if sr == 16000 else resample_poly(x, 16000, sr).astype("float32")
+        x16 = x16[:int(round(stop_s * 16000))]
+        bounds = measure(x16, 16000)
         speech_end = bounds.get("speech_end_s_est")
         status, last_end = (("no_speech", None) if not bounds.get("speech_found")
-                            else align_complete(str(r.get("ipa") or ""), wav, speech_end))
+                            else align_complete(str(r.get("ipa") or ""), x16, speech_end))
         rows.append({
             "filename": fn, "tend_frames": tend[fn],
-            "fr_offset_frames": (frames - (tend[fn] + 1)) if fired else None,
+            "fr_offset_frames": (frames - tend[fn]) if fired else None,
             "speech_end_s": speech_end, "speech_start_s": bounds.get("speech_start_s_est"),
             "eff_speech_s": bounds.get("effective_speech_s_est"),
             "stop_s": frames / FPS,

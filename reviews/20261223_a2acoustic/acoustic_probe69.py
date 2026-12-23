@@ -103,6 +103,9 @@ def main(argv):
             return None, flat, None
         ids = [int(x) for x in mapped["ids"]]
         path = viterbi_states(lp, ids, blank)
+        if path is None:
+            reasons["align_infeasible"] += 1
+            continue
         return (ids, path), flat, mapped
 
     # --- real-pool segment corpus ---
@@ -133,6 +136,7 @@ def main(argv):
             if is_nasal(ph) or is_oral_vowel(ph):
                 vowel_inventory[ph] += 1
             if j not in feats:
+                reasons["train_empty_span"] += 1
                 continue
             if is_nasal(ph):
                 lab = 1

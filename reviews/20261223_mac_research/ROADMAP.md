@@ -124,3 +124,54 @@ location-relative attention 2020); guided attention (DC-TTS 2018;
 RAD-TTS 2022); CTC peakiness (Zeyer 2021); causal endpointing
 (joint endpointing/decoding 2019/2020); exposure-bias mitigation for
 continuous AR latent TTS (scheduled sampling / noisy-context).
+
+## Revision 2026-12-23 evening (Neon #4 contracts + Neon #5 AVP-FSM)
+
+Supersedes P-labels above with D-labels. Consumer fixes already landed
+locally (None-guards, empty-span counters, Part A stop-slicing + offset
+fix, F-4 leak fix + tests). STIT candidate branch
+`upb-pin/8b9631f-contract-fixes` (commit 0bc58f9) implements fail-closed
+owner-aware `phone_frames` on the pin lineage; divergent research-branch
+helper is superseded. Pin bump remains an explicit owner decision.
+
+- **D0 — deployed identity + worker-only seam audit (CPU, ~15 min).**
+  SHA-256 of deployed STIT/consumers vs tested revisions; lv60 vocab
+  checks (NFC collisions F-13, `<pad>`==0 F-14); grep+synthetic-oracle
+  probe of worker-only `kab_probe*`/`score_recognition.py`/
+  `eos_head_refit.py` (Neon #4 highest-risk seam); F-2 `phone_mapping`
+  split count in stored ITEMS.jsonl. Rescore audits F-4/F-5/F-6 from
+  stored artifacts (0 GPU-h) where denominators were affected.
+- **D1 — measurer recovery rerun (CPU ~1 h).** Bug-fixed sweep with
+  enriched real-PT split (n>=30 held nasals/pair), cache-once layers;
+  healthy-span gates; hierarchical lock (D2 arms only if D1 fails).
+  Deploy FIXED consumer scripts only (pin unchanged).
+- **D2 — Part A redesign + calibration (CPU).** Slice-at-stop fixed;
+  completeness via `stit.ctc_tail.verify` posterior/margin (NOT forced
+  Viterbi reachability) locked blind on COMPLETE_REAL /
+  TRUNC_ONLY_30 / LAST2 / LAST1 / WRONG_FINAL battery (recall>=.90,
+  false-complete<=.10; Neon #4). Only then autopsy EOSDUMP-S71 rows.
+- **D3 — oracle counterfactuals + Tier-0 guard.** Matched-seed oracle
+  EOS suppression (+5/+10/+20/+40) on truncated pt subset ->
+  R_oracle/H_oracle; oracle forced-EOS on pv late tails. Decision:
+  Type1>=50% recoverable or clean pv tails -> Tier-0 zero-param guard
+  (duration floor + EOS hysteresis/energy + latent loop backstop) as
+  mandatory control; Type2 (R_oracle<30%) -> exposure-bias route;
+  Type3 garble dominates -> stop AVP track; Type4 fast-speech -> stop
+  premature-stop track.
+- **D4 — head scan + causal localisation.** Prefix-attention head scan
+  under BASE/RATE_SLOW/TRUNC_ONLY; ABL-TERM/SHIFT-END masking tests
+  (Track C machinery) for distributed-vs-localised plan variable.
+- **D5 — Tier-1 soft-DP verifier / P3 training (gated).** Only if
+  D2/D3 pass: broad-class (10-16 universal classes) causal latent
+  scorer at 12.5-25 fps + soft forward DP + free-loop LLR (Neon #5),
+  or matched Arm0/Arm1 native supervision if Type2/3 dominates.
+  Greedy AVP-FSM prototype ABANDONED as designed (Neon #5).
+- **STIT pin bump (separate, owner GO):** candidate 0bc58f9 on pin
+  lineage; require byte-identical fixture replay + full-suite pass +
+  symmetric dual-worker deployment with rollback preserved.
+
+Ready-for-deploy (tonight, DGX): fixed consumer scripts (s==j, None
+guards, counters, Part A slicing), D0/D1/D2 scripts, listening-pack
+builder. Requires smoke: attention capture, oracle suppression cells.
+Design-only: Tier-1 soft-DP verifier, Tier-0 guard tuning, P3 arms,
+pin bump.

@@ -18,17 +18,20 @@ import os
 import sys
 
 
-UNCALIBRATED = set()             # languages a readout declared invalid for its recogniser (filled by items_of)
-
-
 def items_of(path, condition=None):
+    """Load one readout's items; sets `items_of.last_uncalibrated` to THIS
+    readout's invalid languages (per-readout, never cumulative across
+    calls — bug F-4/S69-04-family: a leaked module-global set poisoned
+    later pairs' ALL_CALIBRATED denominators)."""
     d = json.load(open(path, encoding="utf-8"))
+    uncalibrated = set()
     # PARTIAL = the recogniser fails its own real-speech floor on SOME languages (the parent-language panel always
     # holds such languages): the readout is usable, those languages are marked and kept out of "ALL_CALIBRATED".
     if d.get("status") == "PARTIAL" and isinstance(d.get("valid_languages"), dict) and d["valid_languages"]:
-        UNCALIBRATED.update(lang for lang, ok in d["valid_languages"].items() if not ok)
+        uncalibrated.update(lang for lang, ok in d["valid_languages"].items() if not ok)
     elif d.get("status") != "COMPLETE":
         raise SystemExit(f"{path}: status {d.get('status')!r}")
+    items_of.last_uncalibrated = uncalibrated
     conds = sorted({str(i.get("condition")) for i in d["items"]})
     if condition is None and len(conds) > 1:
         raise SystemExit(f"{path}: several conditions {conds}: name one with --condition (they must not be pooled into one sentence unit)")
@@ -59,7 +62,7 @@ def _one(cand, base, both, unit, compare, boot):
             "at_cap_candidate": sum(cand[k][1] for k in both), "at_cap_baseline": sum(base[k][1] for k in both), "at_cap": cap}
 
 
-def pair(cand, base, compare, boot):
+def pair(cand, base, compare, boot, uncalibrated=frozenset()):
     """Per language, and "ALL" = every language together (units = language + sentence)."""
     res = {}
     langs = sorted({k[0] for k in cand} | {k[0] for k in base})
@@ -69,13 +72,13 @@ def pair(cand, base, compare, boot):
         res[lang] = {**_one(cand, base, both, lambda k: k[1], compare, boot),
                      "only_candidate": sum(k not in base for k in keys), "only_baseline": sum(k not in cand for k in keys)}
     for lang in langs:
-        res[lang]["recogniser_calibrated"] = lang not in UNCALIBRATED
+        res[lang]["recogniser_calibrated"] = lang not in uncalibrated
     if len(langs) > 1:
         both = sorted(set(cand) & set(base))
         res["ALL"] = {**_one(cand, base, both, lambda k: (k[0], k[1]), compare, boot),
                       "only_candidate": len(set(cand) - set(base)), "only_baseline": len(set(base) - set(cand))}
-        ok = [k for k in both if k[0] not in UNCALIBRATED]
-        if UNCALIBRATED & set(langs) and ok:               # the same over the languages the recogniser can judge
+        ok = [k for k in both if k[0] not in uncalibrated]
+        if uncalibrated & set(langs) and ok:               # the same over the languages the recogniser can judge
             res["ALL_CALIBRATED"] = {**_one(cand, base, ok, lambda k: (k[0], k[1]), compare, boot), "only_candidate": 0, "only_baseline": 0,
                                      "languages": sorted({k[0] for k in ok})}
     return res
@@ -112,7 +115,11 @@ def main(argv):
         c, b = files.split(":", 1)
         if name in res["pairs"]:
             raise SystemExit(f"pair {name} given twice")
-        r = res["pairs"][name] = pair(items_of(c, condition), items_of(b, condition), compare, boot)
+        cand_items = items_of(c, condition)
+        u_cand = set(items_of.last_uncalibrated)
+        base_items = items_of(b, condition)
+        u_base = set(items_of.last_uncalibrated)
+        r = res["pairs"][name] = pair(cand_items, base_items, compare, boot, u_cand | u_base)
         for lang, v in r.items():
             p, k = v["per"], v["at_cap"]
             if not v["items_paired"]:

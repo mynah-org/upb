@@ -108,3 +108,33 @@ Real posteriors behaviour (all synthetic), phone classifier existence,
 boundary-lag parameters on real speech, interaction with batching,
 cost on CPU serving hardware (estimate only: linear/MLP over 32-dim
 at 12.5 fps is negligible vs the 100M-param backbone step).
+
+## Corrigendum (2026-12-23, Neon #5 adopted — prototype formulation ABANDONED as designed)
+
+1. The prototype is NOT a DP cursor: greedy irreversible pointer with
+   vacuous gates (llr_f == 0 identically for normalized posteriors;
+   cov==1 tautology; tau_term/allow_skip dead; post-terminal frames
+   ignored -> false COMPLETE on post-terminal garble). Retained as
+   logic smoke only.
+2. Deadlock modes on real posteriors: confirm_frames=2 starves short
+   phones (stops/flaps <1-2 frames at 12.5 fps); canonical-IPA exact
+   lookup deadlocks on allophonic reduction; blank-excluded rival
+   permits false advance on blank-dominated frames (no absolute
+   posterior check); frozen-reset lets intermittent garble/truncation
+   hang to CAP (no SUSPECT_OMISSION).
+3. Replacement formulation (if built): causal soft forward DP over
+   {emit_j, sil_j} + term-sil + post-extra states, penalized skip
+   transitions, parallel free-loop forward LLR; COMPLETE iff
+   P(term-sil) >= 1-delta AND speech-normalized LLR > tau AND expected
+   skip fraction <= eps. Compute ~10L FLOPs/frame — negligible.
+4. Granularity: phone-level NOT identifiable at 12.5 fps; nucleus/
+   word cursor at 12.5 fps, broad-class landmarks at 25 fps (2x causal
+   upsampling head), phones at 50 fps (4x head or ASR features).
+   Timings at 12.5 fps carry +-40 ms quantization + lag bias; phone
+   boundaries not claimable there.
+5. Order now: calibrated autopsy + oracle EOS counterfactuals FIRST
+   (R_oracle gates everything); Tier-0 zero-param guard (duration
+   floor + EOS hysteresis/energy + loop backstop) before any learned
+   scorer; Tier-1 = broad-class (10-16 universal classes) latent
+   scorer + soft DP. NeuTTS declared-DUR hybrid rejected for UPB
+   (KV-cache OOD on revision, timing exposure bias).

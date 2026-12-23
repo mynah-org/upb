@@ -1,19 +1,18 @@
 """Acoustic-Verified Progress (AVP) tracker prototype — synthetic CPU.
 
-Design per Neon #3 Q3 (adopted): the acoustic scorer is TARGET-BLIND
-and causal (here: synthetic log-posteriors per frame over phones +
-blank + silence). A monotonic DP cursor over the TARGET phone sequence
-advances only on evidence margin; silence/uncertainty freezes the
-cursor; stalls, skips and typed statuses are explicit. A symbolic FSM
-layer maps tracker state to named states (not-started / in-progress /
-pause-internal / suspect-omission / repeat-suspect / terminal-verified
-/ uncertain). COMPLETE requires terminal reach + coverage + contrastive
-win + clean termination (fail-closed).
-
-This prototype validates LOGIC AND CONTRACTS on synthetic posteriors
-only. It makes no claim about real-audio efficacy (that needs the
-latent phone classifier from milestone P1-2 and DGX calibration).
+SUPERSEDED FORMULATION (Neon #5, 2026-12-23): this is a greedy
+single-pointer hysteresis counter, NOT a DP. Its contrastive gate is
+vacuous (logsumexp of normalized logp == 0; cov==1 whenever j>=L),
+tau_term/allow_skip are dead config, post-terminal frames are ignored,
+and blank-dominated posteriors can false-advance (no absolute-evidence
+check). Retained ONLY as a logic smoke artifact. The recommended
+formulation is a causal soft forward DP (HMM filter over emit/sil
+states + post-extra state) with a true free-loop competing LLR and a
+thresholded Bayes completion decision; phone-level granularity at
+12.5 fps is not identifiable (nucleus/word cursor at 12.5 fps, broad
+classes at 25 fps, phones at 50 fps). See AVP_FSM_DESIGN.md corrigendum.
 """
+
 import math
 from dataclasses import dataclass, field
 

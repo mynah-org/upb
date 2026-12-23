@@ -1383,3 +1383,20 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
   3000-step dose decision; B3b EOS diagnose + 8-seed caps before any
   recipe claim; EOS mechanism track owns caps (parent-carried
   pathology 44–50% PV late-stop). M1 owner labelling still pending.
+- **Seconda finestra Mac-only (pomeriggio 23/12)**: audit contratti
+  STIT-UPB completo (`CONTRACT_AUDIT.md`, Neon #4): oltre S69-04,
+  trovati e in gran parte fixati localmente F-4 (leak UNCALIBRATED in
+  paired_recognition, fix+test), crash None da viterbi (guardie),
+  Part A su wav non troncata (slicing a stop_s ora fixato; trigger
+  resta INVALID fino a ricalibrazione D2). STIT: branch candidata
+  `upb-pin/8b9631f-contract-fixes` (0bc58f9) con phone_frames
+  owner-aware fail-closed sulla lineage del pin, suite 558 verdi;
+  pin UPB INVARIATO (bump = decisione owner con replay byte-identical).
+  AVP-FSM: prototipo greedy abbandonato come formulazione (Neon #5:
+  gate vacui, non è una DP); sostituzione = soft forward DP + scorer
+  broad-class, solo dopo autopsia calibrata + oracle EOS (D2/D3);
+  Tier-0 zero-param guard come controllo obbligato. NeuTTS
+  approfondito (DUR committata pre-audio, piano mai verificato;
+  Neudecide irrilevante). Duplex round-2: nessun tracker nuovo.
+  Roadmap D0-D5 in `reviews/20261223_mac_research/ROADMAP.md`.
+  NON verificato: seam worker-only (D0 stasera), pin bump, oracle.

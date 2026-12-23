@@ -75,7 +75,10 @@ def main(argv):
         if mapped["unmapped"] or mapped.get("dropped") or mapped.get("collapsed"):
             return None, flat
         ids = [int(x) for x in mapped["ids"]]
-        return (ids, viterbi_states(lp, ids, blank)), flat
+        path = viterbi_states(lp, ids, blank)
+        if path is None:
+            return None, flat
+        return (ids, path), flat
 
     rows = [json.loads(l) for l in open(pool_path) if l.strip()]
     rows = [r for r in rows if r.get("language") == "pt"]
