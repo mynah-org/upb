@@ -25,3 +25,20 @@ its output files.
   panel hash; rerun the same wrapper with the same checkpoint and panel into a NEW directory and compare with
   `experiments/r9/v3` readout checks. Ledger evidence records (`runs/AUDIT-EVIDENCE/`) bind tests to a source digest.
 - CPU tests passing says nothing about the GPU path; a green exit code is not a pass until the content was read.
+
+## GitHub CI (CPU-only, `.github/workflows/ci.yml`)
+
+On push to `main` and on pull requests, GitHub runs an Ubuntu matrix (Python 3.11/3.12) with only
+`pytest` + `numpy` installed — no torch, no soundfile, no GPU, no worker access. It runs the explicit
+pure-test file list in the workflow (84 files at introduction, 2026-12-23; locally verified in a
+simulated no-torch environment: 992 passed, 11 skipped) and then the ledger consistency check
+(`reviews/20261210_neon_r3_audit/build_ledger.py` must print "ledger consistent"; the rebuilt
+`repo_tree_digest` churn is expected and is not gated). The list is explicit, not discovered: `tests/`
+also holds torch/GPU suites that belong on the workers, and a bare `pytest` in CI would collect them.
+
+To extend the list: a file qualifies if it does not mention torch (directly, via `importorskip`, or via
+`upbn.encoder`/`acquire*` imports), does not import soundfile or the pinned `stit`, and passes locally
+in a no-torch simulation (shadow `torch`/`soundfile` with modules that raise `ImportError` on
+`PYTHONPATH`). Re-run the full list after any change. The first CI run caught a real stale test
+(`test_nc1_paired_recognition` still clearing the removed F-4 global), which is the point of the gate.
+CI green says nothing about the GPU path, per the rule above.

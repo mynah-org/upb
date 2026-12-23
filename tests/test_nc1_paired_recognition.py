@@ -106,7 +106,6 @@ def test_a_sentence_at_the_cap_in_one_seed_on_each_side_is_no_change(tmp_path):
 def test_a_partial_readout_is_read_and_its_uncalibrated_languages_are_marked(tmp_path):
     """The parent-language panel is always PARTIAL (the recogniser fails its floor on some languages): refusing it
     left block 14.1 without its parent-language table (13 December)."""
-    pr.UNCALIBRATED.clear()
     paths = []
     for name, shift in (("c.json", 1), ("b.json", 0)):
         items = [{"condition": "c", "filename": f"s{i}", "language": L, "seed": s, "edits": 2 + shift, "ref_len": 20, "hit_max_frames": False}
