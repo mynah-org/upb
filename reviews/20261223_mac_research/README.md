@@ -49,3 +49,19 @@ No SSH, no downloads of models/datasets, no DGX changes.
 4. **Roadmap consensus (Neon #3)**: D0/D1 measurer recovery, calibrated
    Part A autopsy + oracle EOS-suppression test, prefix-attention head
    scan — before ANY verifier/FSM/training investment.
+
+## Window-2 additions (afternoon 2026-12-23)
+
+- `CONTRACT_AUDIT.md` — STIT-UPB contract audit (F-0..F-38); Neon #4 in
+  `reviews/20261223_neon4/`; ledger S69-05. F-4 leak + Part A slicing
+  fixed locally; STIT candidate on pin lineage (`upb-pin/8b9631f-contract-fixes`
+  in mynah-stit, pushed; pin bump pending owner decision).
+- `NEUTTS_DEEPENING.md` — Mini 1 step-order/GAP/FSM failure analysis;
+  Neudecide irrelevant; n_ipa never consumed.
+- `DUPLEX_ROUND2.md` — post-W219 delta (no new tracker; KD falsifications).
+- `AVP_FSM_DESIGN.md` + `avp_tracker.py` — ABANDONED greedy formulation
+  per Neon #5 (`reviews/20261223_neon5/`); replacement = soft forward DP
+  gated behind D2/D3.
+- `DATASET_CONTRACT_DESIGN.md` + `timing_rejoin.py` — words[] re-join
+  contract + synthetic tests.
+- `ROADMAP.md` revision — D0-D5 sequence for DGX return.
