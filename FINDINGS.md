@@ -718,12 +718,17 @@ modified; items below are candidate evidence for UPB's own adjudication.
   even a bidirectional ceiling closes only 31%. Encoder-layer content, not
   future context, differentiates. Relevant to any UPB frontend/backbone
   choice that trades temporal resolution against encoder depth.
-- **Encoder-function distillation candidate (W245, DGX2, in progress at
-  writing)**: causal student (logmel conv frontend + GRU256) trained to
-  regress pooled emits trajectories, arms {supervised-only, pure-distill
-  0 ms, joint, pure-distill 480 ms} with pre-registered GO/PIVOT/NO-GO
-  gates (Neon W244 review in Pocket Duplex `experiments/agy-review-wave244-neon.txt`).
-  Verdict to be appended when probes complete; do not cite as result yet.
+- **Encoder-function distillation (W245, DGX2 on GB10 — verdict)**:
+  causal student (logmel conv frontend + GRU256, 1.12M) trained to regress
+  pooled Moonshine-emits trajectories at 1,482-item scale, arms
+  {supervised-only, pure-distill 0 ms, joint CTC, pure-distill 480 ms} with
+  pre-registered GO/PIVOT/NO-GO gates (Neon W244 review). Frozen-trunk
+  linear-probe PER: lat32 .502 / emits .356 / supervised-only .578 /
+  pure-distill .528 / joint .534 / 480 ms .653 (last with a recorded
+  readout-misalignment caveat). Pure distillation beats supervised-only
+  (−.050) but fails the ≥40%-gap-closure gate → NO-GO at this scale;
+  full-pool re-extraction not justified by this result. Receipts:
+  Pocket Duplex `results-wave245-distill.md`, `research/dgx2/MANIFEST_w245.json`.
 - **Posterior-KL distillation closed for the tested pairing (W231/W239)**:
   phoneme-posterior KL into a BPE student is null at α=0.1/0.5 and harmful
   at α=1–2, joint and staged. Does not reject hidden-state/trajectory KD
