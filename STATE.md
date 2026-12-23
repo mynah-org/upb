@@ -92,6 +92,22 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   ripuntate e riaccodate: pvtrunc RUNNING 06:43Z. Part A in esecuzione
   CPU (decomp pv→pt). NON verificato: readout §71b, trigger Part A,
   budget finale.
+- **Chiusura finestra 07:37Z**: §71b retry PASS ×4. RATE_SLOW: firing a
+  completamento warp (d_manip 0, entrambi i panel) → timer puro rigettato
+  senza confound da discontinuità. TRUNC_ONLY: soppressione oltre
+  Tend_orig (d_orig +61/+47, dk3 ≈ −10) → anche progress×silence puro
+  rigettato. Lettura congiunta: EOS = rilevatore di completamento del
+  piano di contenuto × fine acustica, con soppressione da contenuto
+  mancante; famiglia DELETE ritirata (derailment a ogni D); H8-lite resta
+  esclusa, H1 non riaperto. Part A: trigger architetturale NON valutabile
+  (allineatore lv60 certifica complete 0/23 stop on-time →
+  INCONCLUSIVE-measurer). Receipt `S71_READOUT_RECEIPT.md` +
+  `S71B_READOUT_RECEIPT.md`, ledger S71-01. Budget guard COMPLETE:
+  **207.654/380** (finestra +5.556 h, inclusi ~0.9 h del tentativo §71b
+  fallito). dgx2: zero entry UPB attive a fine finestra (solo letture).
+  NON verificato: variabile interna del piano (serve intervento
+  rappresentazionale), A/B umano §69 (labelling owner pendente),
+  deploy tf_eos su dgx2 (allocazione Pocket Duplex; asimmetria aperta).
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 

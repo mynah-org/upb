@@ -1,0 +1,63 @@
+{
+ "pt": {
+  "panel": "pt",
+  "n": 98,
+  "align_counts": {
+   "abstain": 64,
+   "omission": 34
+  },
+  "fr_offset_frames_median": -13.875,
+  "tail_lag_s_median": -7.319999999999999,
+  "eff_speech_s_median": 17.83,
+  "tend_s_median": 11.739999999999998,
+  "early_omission": {
+   "n_subset": 70,
+   "n_classified": 30,
+   "n_hit": 30,
+   "fraction": 1.0
+  },
+  "late_longtail_complete": {
+   "n_subset": 23,
+   "n_classified": 3,
+   "n_hit": 0,
+   "fraction": 0.0
+  }
+ },
+ "pv": {
+  "panel": "pv",
+  "n": 193,
+  "align_counts": {
+   "omission": 125,
+   "abstain": 68
+  },
+  "fr_offset_frames_median": 3.75,
+  "tail_lag_s_median": -0.040000000000000036,
+  "eff_speech_s_median": 7.06,
+  "tend_s_median": 4.16,
+  "early_omission": {
+   "n_subset": 69,
+   "n_classified": 38,
+   "n_hit": 38,
+   "fraction": 1.0
+  },
+  "late_longtail_complete": {
+   "n_subset": 106,
+   "n_classified": 72,
+   "n_hit": 0,
+   "fraction": 0.0
+  }
+ },
+ "trigger_fired": true,
+ "trigger_detail": [
+  [
+   "pt_early_omission>=0.50",
+   true,
+   1.0
+  ],
+  [
+   "pv_late_longtail>=0.50",
+   false,
+   0.0
+  ]
+ ]
+}

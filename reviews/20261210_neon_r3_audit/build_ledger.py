@@ -1827,6 +1827,12 @@ add("S69-03", "Sec.69c acoustic front-end sweep: no front-end calibrates 2026-12
     "CONFIRMED", [NC1],
     "No front-end locks; acoustic leg remains INCONCLUSIVE-measurer (S69-01 stands) and sec.70 stays blocked. Candidate measurer of record is now blind human A/B listening on the 15 pairs under its own preregistration (owner labelling pending); a peak-window front-end is recorded as a future §69d option. Hardened decide69c + acoustic_probe69c.py are implemented and unit-tested, ready for any calibrating measurer. Retrospective impact: none on sec.68 (representation leg) or sec.69/69b verdicts.",
     "reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md", [], [], [])
+add("S71-01", "Sec.71/71b EOS mechanism readout + Part A decomposition 2026-12-23 (reviews/20261222_neon_h1/S71_READOUT_RECEIPT.md, S71B_READOUT_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Sec.71 (DELETE_ABS D=25 fixed, FREEZE50, FREEZE_TRUNC50, pv+pt): FREEZE50 shifts firing exactly +50 (d_manip 0) both panels; DELETE_ABS no cross-panel convergence (pv d_manip +33.5 dk3 -5.54, pt +8.0 dk3 -6.18, windows 42/104 and 51/100 vs BASE 143/159 and 96/100); FREEZE_TRUNC50 depression monotone in K (pv -3.82 n=28, pt -2.77). Sec.71b (TRUNC_ONLY K=25 fed-silence-50, RATE_SLOW 1.25x warp): RATE_SLOW fires at warped completion (d_manip 0 both panels, BASE-like logits); TRUNC_ONLY suppresses firing far past manip end and Tend_orig (d_orig +61/+47, windows 17/159 and 22/100, dk3 -10.85/-9.07). Part A (pv11/pt11 dumps, STIT bounds + lv60 alignment): alignment classifier certifies complete 0/23 on-time stops -> trigger INCONCLUSIVE-measurer.",
+    "CONFIRMED", [NC1],
+    "Joint reading supersedes S69-02's open timer-vs-progress: pure elapsed timer rejected (RATE_SLOW exact content tracking, no discontinuity confound); pure progress-x-silence also rejected (TRUNC_ONLY suppression); EOS behaves as content-plan completion x acoustic-end with missing-content suppression. DELETE family retired as a probe (derailment at any D). H8-lite stays excluded (sec.64c trigger unmet); H1 not reopened; no promotion. Explicit-progress-readout architecture trigger NOT fired (Part A measurer-limited; TF evidence shows plan tracking already present). Ops: first sec.71b dispatch failed x4 on staged-import (moved aside, ~0.9 GPU-h), redeploy f817653e + retry PASS; sec.71 first dispatch WORKER_EXCEPTION braces (S69 record in STATE), zero GPU-h. Window budget 202.099 -> 207.654/380.",
+    "reviews/20261222_neon_h1/S71B_READOUT_RECEIPT.md", [], [], [])
 
 
 def _tool():

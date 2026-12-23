@@ -1,0 +1,107 @@
+{
+ "panel": "pv",
+ "receipts": {
+  "base": {
+   "status": "COMPLETE",
+   "tf_eos_sha256": "feb16eab1a27d7f11c5c3859e8891560d3265554506bdf6604091c1c4a86c363",
+   "n_items": 202,
+   "n_stretched": 0,
+   "n_stretch_clipped": 0,
+   "n_stretch_unapplied": 0
+  },
+  "trunc": {
+   "status": "COMPLETE",
+   "tf_eos_sha256": "f817653e9832ea16e29200ed8e7af40621e13d8a9a74812a46675696d7caaded",
+   "n_items": 202,
+   "n_stretched": 184,
+   "n_stretch_clipped": 0,
+   "n_stretch_unapplied": 18
+  },
+  "rate-slow": {
+   "status": "COMPLETE",
+   "tf_eos_sha256": "f817653e9832ea16e29200ed8e7af40621e13d8a9a74812a46675696d7caaded",
+   "n_items": 202,
+   "n_stretched": 200,
+   "n_stretch_clipped": 0,
+   "n_stretch_unapplied": 2
+  }
+ },
+ "cells": {
+  "base": {
+   "n_primary": 159,
+   "n_fired": 158,
+   "frac_fired": 0.9937106918238994,
+   "median_d_orig": null,
+   "median_d_manip": null,
+   "n_fire_during_insert": 0,
+   "n_insert_censored": 159,
+   "window_fired": 143,
+   "window_judged": 159,
+   "median_dlogit_vs_base": {
+    "logit_silence_k3": null,
+    "logit_silence_k6": null,
+    "logit_silence_k12": null
+   },
+   "cls_counts": {
+    "good": 140,
+    "late": 15,
+    "early": 3,
+    "never": 1
+   }
+  },
+  "trunc": {
+   "n_primary": 159,
+   "n_fired": 155,
+   "frac_fired": 0.9748427672955975,
+   "median_d_orig": 61,
+   "median_d_manip": 86,
+   "n_fire_during_insert": 0,
+   "n_insert_censored": 159,
+   "window_fired": 17,
+   "window_judged": 159,
+   "median_dlogit_vs_base": {
+    "logit_silence_k3": -10.852041006088257,
+    "logit_silence_k6": -5.605702877044678,
+    "logit_silence_k12": -2.9081172943115234
+   },
+   "cls_counts": {
+    "late": 138,
+    "never": 4,
+    "early": 17
+   }
+  },
+  "rate-slow": {
+   "n_primary": 159,
+   "n_fired": 159,
+   "frac_fired": 1.0,
+   "median_d_orig": 14,
+   "median_d_manip": 0,
+   "n_fire_during_insert": 0,
+   "n_insert_censored": 159,
+   "window_fired": 149,
+   "window_judged": 159,
+   "median_dlogit_vs_base": {
+    "logit_silence_k3": 0.15864276885986328,
+    "logit_silence_k6": 0.19050073623657227,
+    "logit_silence_k12": 0.015439510345458984
+   },
+   "cls_counts": {
+    "late": 144,
+    "good": 4,
+    "early": 11
+   }
+  }
+ },
+ "preinsert_identity": {
+  "trunc": {
+   "checked": 0,
+   "divergent": 0,
+   "divergent_examples": []
+  },
+  "rate-slow": {
+   "checked": 0,
+   "divergent": 0,
+   "divergent_examples": []
+  }
+ }
+}

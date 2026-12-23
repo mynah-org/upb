@@ -1,0 +1,4 @@
+# cell base: receipt {'status': 'COMPLETE', 'tf_eos_sha256': 'feb16eab1a27d7f11c5c3859e8891560d3265554506bdf6604091c1c4a86c363', 'n_items': 202, 'n_stretched': 0, 'n_stretch_clipped': 0, 'n_stretch_unapplied': 0}
+# cell trunc: receipt {'status': 'COMPLETE', 'tf_eos_sha256': 'f817653e9832ea16e29200ed8e7af40621e13d8a9a74812a46675696d7caaded', 'n_items': 202, 'n_stretched': 184, 'n_stretch_clipped': 0, 'n_stretch_unapplied': 18}
+# cell rate-slow: receipt {'status': 'COMPLETE', 'tf_eos_sha256': 'f817653e9832ea16e29200ed8e7af40621e13d8a9a74812a46675696d7caaded', 'n_items': 202, 'n_stretched': 200, 'n_stretch_clipped': 0, 'n_stretch_unapplied': 2}
+# wrote q2_pv.json
