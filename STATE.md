@@ -64,8 +64,10 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   **INCONCLUSIVE-measurer** sotto regola locked; §69b fallback eseguito:
   held-out real AUC **0.529**, coverage 4/15 → leg resta INCONCLUSIVE-
   measurer, §70 NON parte; receipt `ACOUSTIC_LEG_RECEIPT.md`, ledger
-  S69-01. §69c sweep front-end (layer×pooling, speech reale, cieco) in
-  esecuzione CPU dgx1 (PID 1289002). Consulto Neon #2 riconciliato:
+  S69-01. §69c sweep eseguito: nessun front-end calibra (AUC max 0.579;
+  collasso span CTC mediana 1 frame) → leg resta INCONCLUSIVE-measurer,
+  ledger S69-03; candidato successivo = A/B umano cieco (labelling owner
+  pendente). Consulto Neon #2 riconciliato:
   corrigendum §66 (ledger S69-02), regola NEGATIVE corretta, §70 su
   speech reale 3a lingua. §71 (DELETE_ABS D=25 fissa, FREEZE50/FTRUNC50,
   dump pv11 D3A3000) implementato in tf_eos (deploy dgx1 sha 9a722d1a3174c42c;

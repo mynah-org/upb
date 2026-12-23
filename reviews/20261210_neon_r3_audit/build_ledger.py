@@ -1821,6 +1821,12 @@ add("S69-02", "Corrigendum to S66-02: elapsed-time component not identified by F
     "CONFIRMED", [NC1],
     "Discriminating cells preregistered as sec.71b: TRUNC_ONLY (Tend_manip = Tend_orig - 25, fed silence >= 50) and RATE_SLOW (1.25x warp, full content), predictions locked in SUPERVISED_TRACK sec.71b. Also recorded: sec.66 pv FREEZE_TRUNC window rate compared 104 tail-sufficient items vs full-panel BASE without matched common-sample BASE (descriptive only; no verdict rested on it). H8-lite stays excluded pending sec.71/sec.71b joint pattern. Retrospective impact: S66-02 verdict narrowed, not reversed; TF v3 branch A1 unaffected.",
     "reviews/20261223_neon_arch/RECONCILIATION.md", [], [], [])
+add("S69-03", "Sec.69c acoustic front-end sweep: no front-end calibrates 2026-12-23 (reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Sec.69c sweep on real PT pool speech (speaker-disjoint, selection blind to steered cells): lv60 layers {6,8,10,12,16,20} x pooling {mean, centre3} LDA held-out AUCs 0.522-0.579, best per-pair 0.629 — none meets the locked gates (overall >= 0.80, per-pair >= 0.70). Diagnosed failure mode: lv60 CTC viterbi span collapse on real PT (median aligned vowel span 1 frame; mean == centre3 features identically), nasal segments 58/1805, empty-span abstentions 1816.",
+    "CONFIRMED", [NC1],
+    "No front-end locks; acoustic leg remains INCONCLUSIVE-measurer (S69-01 stands) and sec.70 stays blocked. Candidate measurer of record is now blind human A/B listening on the 15 pairs under its own preregistration (owner labelling pending); a peak-window front-end is recorded as a future §69d option. Hardened decide69c + acoustic_probe69c.py are implemented and unit-tested, ready for any calibrating measurer. Retrospective impact: none on sec.68 (representation leg) or sec.69/69b verdicts.",
+    "reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md", [], [], [])
 
 
 def _tool():

@@ -62,11 +62,35 @@ realisation rung (d) remains untested.
    sec.69c (>= 0.25 * G_ac floor, muffling + norm-matched random controls,
    non-target-vowel preservation, dual alignment).
 
+## §69c front-end sweep — no front-end locks (2026-12-23)
+
+Sweep on real PT pool speech only (selection blind to steered cells;
+`sweep69c.py`, output `sweep69c_out.json` in this directory): layers
+{6,8,10,12,16,20} x pooling {mean, centre3}, LDA shrinkage-auto,
+speaker-disjoint (md5 speaker hash %3). Locked rule: AUC >= 0.80 overall
+AND >= 0.70 per vowel pair (n >= 30 held).
+
+- AUCs: L6 0.579, L8 0.544, L10 0.554, L12 0.529, L16 0.545, L20 0.522
+  (mean == centre3 at every layer). Best per-pair AUC 0.629 (L6, pair ɐ).
+  **No front-end locks.** Leg remains INCONCLUSIVE-measurer; sec.70 stays
+  blocked.
+- Diagnosed failure mode: alignment span collapse. Median aligned vowel
+  span = 1 frame (p10 = 1), i.e. segment-mean features are single-frame
+  CTC-peak samples (mean == centre3 identically); nasal segments are
+  58/1805 (3.2%, strong class imbalance); empty-span abstentions 1816,
+  align abstentions 138. The bottleneck is the span extraction under
+  lv60 CTC peaks on real PT, upstream of pooling/layer choice.
+- Per the sec.69c preregistration, the candidate measurer of record is
+  now blind human A/B listening on the 15 pairs (separate
+  preregistration; execution needs human labelling, not queued tonight).
+  A future §69d measurer iteration (peak-window features around the CTC
+  peak instead of viterbi spans) is recorded as an option, not executed.
+
 ## Next
 
-Sec.69c measurer development on REAL speech only (-layer/pooling sweep,
-speaker-disjoint; selection blind to steered cells), preregistered in
-SUPERVISED_TRACK sec.69c. If no front-end calibrates, the leg stays
-INCONCLUSIVE-measurer and a human-listening measurer (blind A/B on the 15
-pairs) becomes the candidate of record. No promotion anywhere; research
-cells only.
+Sec.69c sweep executed (above): no front-end locked. Next measurer step
+is blind human A/B listening on the 15 pairs under its own
+preregistration (owner labelling pending), or a future §69d peak-window
+front-end. No promotion anywhere; research cells only. The hardened
+decide69c rule and scoring script (`acoustic_probe69c.py`) are ready for
+whichever measurer calibrates first.
