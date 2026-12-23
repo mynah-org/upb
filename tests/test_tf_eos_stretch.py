@@ -236,6 +236,41 @@ def test_freeze_trunc_tail_refusal_is_distinct_subclass():
     assert p["manip_tend"] == 61
 
 
+def test_sec71_delete_abs_and_dose50():
+    # delete-abs: fixed D=25 regardless of Tend (sec.71)
+    p = tf.stretch_plan("delete-abs", 0, 100, 100, 8.0, 8.0)
+    assert p["delete_len"] == 25 and p["manip_tend"] == 75 and p["ins"] == 50
+    p = tf.stretch_plan("delete-abs", 0, 200, 200, 16.0, 16.0)
+    assert p["delete_len"] == 25 and p["ins"] == 100
+    # short item: ins+25 >= tend -> StretchTailRefusal (unapplied downgrade)
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("delete-abs", 0, 40, 40, 3.2, 3.2)
+    # dose K=50 plans
+    p = tf.stretch_plan("freeze", 50, 80, 80, 6.4, 6.4)
+    assert p["insert_len"] == 50 and p["manip_tend"] == 130
+    p = tf.stretch_plan("freeze-trunc", 50, 160, 160, 12.8, 12.8)
+    assert p["manip_tend"] == 160
+    with pytest.raises(tf.StretchTailRefusal):
+        tf.stretch_plan("freeze-trunc", 50, 80, 80, 6.4, 6.4)  # tail 40 <= 50
+    # parse matrix
+    assert tf.parse_tf_stretch_flags(
+        ["--stretch-kind", "delete-abs"]) == ("delete-abs", 0)
+    assert tf.parse_tf_stretch_flags(
+        ["--stretch-kind", "freeze", "--stretch-frames", "50"]) == ("freeze", 50)
+    with pytest.raises(SystemExit):
+        tf.parse_tf_stretch_flags(
+            ["--stretch-kind", "freeze", "--stretch-frames", "30"])
+    with pytest.raises(SystemExit):
+        tf.parse_tf_stretch_flags(
+            ["--stretch-kind", "delete-abs", "--stretch-frames", "25"])
+    # stream assembly delete-abs == delete with D=25
+    import torch
+    gt = torch.arange(100, dtype=torch.float32).reshape(100, 1)
+    plan = tf.stretch_plan("delete-abs", 0, 100, 100, 8.0, 8.0)
+    st = tf.stretch_stream(gt, plan)
+    assert st.shape[0] == 75 and float(st[50, 0]) == 75.0
+
+
 def test_stretch_endpoint_censored_and_threshold():
     # never fires: j None, offsets None, window not fired
     ep = tf.stretch_endpoint([-5.0] * 120, 75, 50, 25, 25, 25)

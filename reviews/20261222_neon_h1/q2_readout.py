@@ -21,9 +21,19 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-CELLS = ["base", "freeze", "silence", "freeze-trunc", "delete"]
+CELLS = ["base", "freeze", "silence", "freeze-trunc", "delete",
+         "delete-abs", "freeze50", "freeze-trunc50"]
 KIND_TO_CELL = {"0": "base", "freeze": "freeze", "silence": "silence",
-                "freeze-trunc": "freeze-trunc", "delete": "delete"}
+                "freeze-trunc": "freeze-trunc", "delete": "delete",
+                "delete-abs": "delete-abs"}
+
+
+def cell_name(kind, frames):
+    """Cell key from receipt kind+frames (sec.71 dose cells: K=50 suffix)."""
+    base = KIND_TO_CELL.get(kind, kind)
+    if kind in ("freeze", "silence", "freeze-trunc") and frames not in (None, 0, 25):
+        return f"{base}{int(frames)}"
+    return base
 
 
 def load_cell(tf_dir):
@@ -36,8 +46,8 @@ def load_cell(tf_dir):
             traces[r["filename"]] = r
             order.append(r["filename"])
     kind = receipt.get("stretch_kind", "0")
-    return {"cell": KIND_TO_CELL.get(kind, kind), "receipt": receipt,
-            "traces": traces, "order": order}
+    return {"cell": cell_name(kind, receipt.get("stretch_frames")),
+            "receipt": receipt, "traces": traces, "order": order}
 
 
 def med(xs):

@@ -154,16 +154,17 @@ def silence_endpoint(logits, trim_len, silence_len=0,
     return out
 
 
-STRETCH_KINDS = ("freeze", "silence", "freeze-trunc", "delete")
+STRETCH_KINDS = ("freeze", "silence", "freeze-trunc", "delete", "delete-abs")
 
 
 def parse_tf_stretch_flags(rest):
     """(kind, frames) from own `--stretch-kind/--stretch-frames` (sec.66).
 
     Canonical spellings only; `=` forms refused; kind!=0 requires the
-    frames matrix (freeze/silence/freeze-trunc: exactly 25; delete:
-    exactly 0) and refuses combination with any v3 trim flag (a
-    stretch run implies its own Tend trim + trailing silence-25).
+    frames matrix (freeze/silence/freeze-trunc: 25 (sec.66) or 50
+    (sec.71 dose); delete/delete-abs: exactly 0) and refuses
+    combination with any v3 trim flag (a stretch run implies its own
+    Tend trim + trailing silence-25).
     Absent = ("0", 0), i.e. no stretch (v1/v3 behaviour unchanged).
     """
     for flag in ("--stretch-kind", "--stretch-frames"):
@@ -177,15 +178,15 @@ def parse_tf_stretch_flags(rest):
     frames = 0
     if "--stretch-frames" in rest:
         raw = _arg(rest, "--stretch-frames")
-        if raw not in ("0", "25"):
-            raise SystemExit(f"--stretch-frames must be exactly 0 or 25, got {raw!r}")
+        if raw not in ("0", "25", "50"):
+            raise SystemExit(f"--stretch-frames must be exactly 0, 25 or 50, got {raw!r}")
         frames = int(raw)
     if kind == "0" and frames != 0:
         raise SystemExit("--stretch-frames without a stretch kind is refused")
-    if kind in ("freeze", "silence", "freeze-trunc") and frames != 25:
-        raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 25")
-    if kind == "delete" and frames != 0:
-        raise SystemExit("--stretch-kind delete requires --stretch-frames 0")
+    if kind in ("freeze", "silence", "freeze-trunc") and frames not in (25, 50):
+        raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 25 or 50")
+    if kind in ("delete", "delete-abs") and frames != 0:
+        raise SystemExit(f"--stretch-kind {kind} requires --stretch-frames 0")
     if kind != "0":
         if "--trim-frac" in rest or "--silence-continue" in rest:
             raise SystemExit("--stretch-kind cannot combine with --trim-frac/--silence-continue")
@@ -211,13 +212,13 @@ def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
             raise ValueError("kind 0 requires frames 0")
         return {"kind": "0", "ins": None, "insert_len": 0, "delete_len": 0,
                 "tend_eff": None, "manip_tend": None}
-    if kind not in ("freeze", "silence", "freeze-trunc", "delete"):
+    if kind not in ("freeze", "silence", "freeze-trunc", "delete", "delete-abs"):
         raise ValueError(f"unknown stretch kind {kind!r}")
-    if kind == "delete":
+    if kind in ("delete", "delete-abs"):
         if int(frames) != 0:
-            raise ValueError("delete requires frames 0")
-    elif int(frames) != 25:
-        raise ValueError(f"{kind} requires frames 25")
+            raise ValueError(f"{kind} requires frames 0")
+    elif int(frames) not in (25, 50):
+        raise ValueError(f"{kind} requires frames 25 or 50")
     tend_eff = clip_trim(tend_requested, gt_len_full)
     ins = clip_trim(trim_length(0.5, end_min, end_max), tend_eff)
     if tend_eff <= 0 or ins <= 0 or ins >= tend_eff:
@@ -226,6 +227,14 @@ def stretch_plan(kind, frames, tend_requested, gt_len_full, end_min, end_max):
         d = int(round(0.25 * tend_eff))
         if d <= 0 or ins + d >= tend_eff:
             raise ValueError(f"delete plan degenerate: tend_eff={tend_eff} ins={ins} D={d}")
+        return {"kind": kind, "ins": ins, "insert_len": 0, "delete_len": d,
+                "tend_eff": tend_eff, "manip_tend": tend_eff - d}
+    if kind == "delete-abs":
+        # sec.71: fixed absolute deletion D=25 frames at the midpoint
+        d = 25
+        if ins + d >= tend_eff:
+            raise StretchTailRefusal(
+                f"delete-abs needs ins+25 < tend_eff: tend_eff={tend_eff} ins={ins}")
         return {"kind": kind, "ins": ins, "insert_len": 0, "delete_len": d,
                 "tend_eff": tend_eff, "manip_tend": tend_eff - d}
     k = int(frames)
@@ -258,7 +267,7 @@ def stretch_stream(gt, plan, silence_frames=None):
             block = gt[ins - 1:ins].repeat(k, 1)
         tail_end = tend_eff - k if kind == "freeze-trunc" else tend_eff
         return torch.cat([gt[:ins], block, gt[ins:tail_end]], 0)
-    if kind == "delete":
+    if kind in ("delete", "delete-abs"):
         d = plan["delete_len"]
         return torch.cat([gt[:ins], gt[ins + d:tend_eff]], 0)
     raise ValueError(f"unknown stretch kind {kind!r}")
