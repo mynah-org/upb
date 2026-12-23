@@ -93,8 +93,9 @@ training frozen backbone: ~15-45 min GPU; optional unfreeze:
   Dialect mismatch vs the pt-PT battery is a recorded confounder
   (reduced-vowel finals differ); FLEURS exposes no speaker IDs, so
   VAL_CTC can only be utterance-disjoint (limitation recorded).
-  Transcript join (parquet/tsv vs wav ids) is part of the work
-  package; the snapshot cache currently holds test metadata.
+  Transcript join verified 2026-12-23 night: cached set is the
+  919-utterance test split, wav<->tsv join exact (919/919).
+  Train-split download is work-package step 1.
 - **Common Voice 17 on HF**: empty since Oct 2025 (moved to Mozilla
   Data Collective, account-gated) — not a tonight path. A cached
   mirror stub (4.8 MB) holds no audio.

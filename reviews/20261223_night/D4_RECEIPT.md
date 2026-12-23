@@ -61,6 +61,30 @@ a BASE-at-0.8xgt_len control and aligned-step curves for candidate
 heads (L1H9, L23H3, L0H5, L1H13, L21H13) are the required next
 analysis. Analyzer: `d4_perhead.py` (deployed worker copy identical).
 
+## Aligned-step curves (confound resolution, descriptive)
+
+`d4_aligned.py`: term10 mass for candidate heads vs trajectory
+fraction (step/stop_frame) and, for SLOW, vs content fraction
+(step/(1.25*gt_len)). Findings:
+
+- BASE: L0H5/L1H13/L21H13/L0H6/L11H13 hold term10 ~0.35-0.48 through
+  fraction 0.9 then collapse at firing (0.99 bin: 0.15/0.06/0.04/0.29/
+  0.24). L1H9 does the opposite (0.16 -> 0.37 at firing).
+- SLOW (content-aligned): the same heads collapse at stretched
+  content completion (0.9 content bin: L0H5 0.03, L21H13 0.00,
+  L1H13 0.06; L1H9 rises to 0.58). The nominal-step confound of the
+  previous readout is resolved in favour of content alignment: the
+  pattern tracks content completion, not trajectory fraction.
+- TRUNC: the heads decay after content end (from ~0.4 trajectory
+  fraction, content having ended near ~0.65 of the late trajectory)
+  with partial end recovery; L1H9 rises mid-trajectory.
+
+Descriptive synthesis: a head set behaves as if gated by remaining
+content (high terminal-prefix attention while content remains,
+collapse at completion; L1H9 complementary). Correlational only —
+causal ABL-TERM / SHIFT-END interventions remain the test. Curves
+data: worker stdout of this run; analyzer `d4_aligned.py`.
+
 ## Costs / storage
 3 cells x 100 items, ~41 GB attn npz per cell (123 GB total;
 360 GB free on dgx1 after capture, guard >= 100 GB OK). GPU time
