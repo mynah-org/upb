@@ -1400,3 +1400,23 @@ Last edited 22:23 UTC, 13 December (times in this list are commit times). Each l
   Neudecide irrilevante). Duplex round-2: nessun tracker nuovo.
   Roadmap D0-D5 in `reviews/20261223_mac_research/ROADMAP.md`.
   NON verificato: seam worker-only (D0 stasera), pin bump, oracle.
+
+## Pending DGX update — tonight on LAN (owner request 2026-12-23)
+
+On return to LAN, BEFORE any new experiment dispatch:
+1. dgx1: sync deployed tree ~/upb to UPB main (14319ad9+): pull/rsync;
+   verify sha256 of experiments/nc1/paired_recognition.py,
+   experiments/r9/next/tf_eos.py (expect f817653e...), reviews/20261223_a2acoustic/*
+   fixed scripts; run worker pure tests (test_acoustic_leg69,
+   test_paired_recognition_leak, tf_eos stretch suites) via cpu.sh.
+2. dgx2: same UPB code sync ONLY if (a) no UPB entry RUNNING from that
+   tree (idle check), (b) Pocket Duplex allocation respected — code
+   sync of the UPB tree does not touch Duplex repo/processes; if any
+   doubt, defer dgx2 and record asymmetry. NEVER update while active.
+3. STIT pin on workers STAYS 8b9631f tonight (deploy candidate branch
+   nowhere until pin-bump GO + byte-identical fixture replay; PR
+   mynah-org/mynah-stit#1 carries the candidate).
+4. Re-verify keeper/budget/disk on dgx1; then roadmap D0.
+GitHub: UPB main pushed (14319ad9 lineage); UPB has NO CI workflows
+configured (verified gh workflow list empty) — local suites are the
+evidence. STIT PR #1 CI: check result recorded at window close.
