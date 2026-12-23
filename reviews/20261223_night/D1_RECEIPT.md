@@ -74,10 +74,41 @@ span is still 1 frame because lv60 CTC is peaky.)
    (n<30 held), so the lock does not depend on resolving it; the locked
    scorer must still report ũ-pair behaviour explicitly.
 
-## Next
+## Locked steered-cell scoring — verdict INCONCLUSIVE-measurer-calibration
 
-Locked scoring of steered cells with `acoustic_probe69c.py` at
-(layer 6, mean): decide69c gates (G_ac sign/consistency, anchor
-distribution overlap, dM(C1-C9) >= 0.25*G_ac, muffled control,
-non-target preservation; random control NOT RUN without a GPU cell —
-reported as weakening SUPPORTED to descriptive if absent).
+`acoustic_probe69c.py` at (layer 6, mean), panel `pt_nasal_pairs.jsonl`,
+output `d1_probe69c_out.json`. Preregistered `decide69c` verdict:
+
+- Coverage 8/15 anchors and all-sources (7 pairs `unmapped_or_dropped`:
+  PT nasal phones absent from the lv60 vocab — the same 7 as §69).
+  Coverage gate passes (8/15 >= 50%).
+- Calibration: G_ac = +5.13 (median clean_mod − clean_host), sign
+  positive 6/8 (gate >= 75% met exactly), **anchor_in_real_iqr = False**
+  → calibration gate fails → verdict **INCONCLUSIVE-measurer-calibration**.
+  Per the locked rule the steered contrasts are NOT judged.
+
+Descriptive only (recorded for diagnosis, NOT evidence, gates not run):
+C9 median equals clean_host median (−7.47; identity sanity holds);
+C1−C9 median +6.59 (6/8 positive, descriptively ≈1.28×G_ac);
+C1−C3 median −0.07 (4/8 — descriptively no C1-over-C3 separation, a
+specificity concern if calibration is ever repaired); C2−C9 median
+−0.61 (4/8); non-target dM median −0.02; muffled control median −1.03;
+random control NOT RUN (needs a GPU cell; absence alone would cap any
+SUPPORTED at descriptive).
+
+Diagnosis hypotheses for the IQR failure (unverified): synthetic anchor
+scores are domain-shifted vs held-out real-speech scores (clean_host
+median −7.47, clean_mod +2.90 on the LDA scale), so the 1.5×IQR overlap
+gate fails even though within-synthetic contrasts are large and
+sign-consistent. Discriminating this needs the held-out real score
+percentiles alongside anchor medians (not saved by probe69c; a
+training-only diagnostic rerun is a defined follow-up, CPU ~9 min).
+
+Consequences: the acoustic leg remains **not SUPPORTED**; §70 stays
+blocked (also per Neon Q1 scope: cross-vowel calibration unproven).
+Neither is this a NEGATIVE-acoustic result — the equivalence-bound
+path was not reached because calibration failed first. Next evidence
+in order: D1b LOVPO/per-pair audit (running), anchor domain-shift
+diagnostic, random control cell (GPU queue) only if calibration is
+repaired by a preregistered amendment — gates are not lowered
+post-hoc to convert this verdict.
