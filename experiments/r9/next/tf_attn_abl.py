@@ -1028,6 +1028,10 @@ def main(argv: list[str]) -> int:
         receipt["attn_out"] = attn_out
         receipt["attn_calls_total"] = int(sum(state["attn_counts"]))
         receipt["tf_attn_sha256"] = sha256_file(os.path.realpath(__file__))
+    if ablate is not None:
+        receipt["ablate"] = {
+            "spec": sorted(f"{l}:{h}" for l in ablate_spec for h in ablate_spec[l]),
+            "width": ablate_width, "mode": "terminal_prefix_mask"}
     ok = (rc == 0 and crash is None and not attn_flush_failed
           and not state["refusals"]
           and os.path.exists(os.path.join(ev_out, "eos_traces.jsonl"))
