@@ -62,18 +62,14 @@ span is still 1 frame because lv60 CTC is peaky.)
 
 ## Caveats (load-bearing)
 
-1. **Per-pair coverage is thin** (see lock section): only ɐ qualifies
-   for the per-pair gate. The lock is for the overall front-end plus
-   the ɐ pair; §70's cleaner-anchor calibration in B must not read
-   other pairs as calibrated.
-2. **Per-pair coverage is thin**: only ɐ clears n>=30 held. The lock is
+1. **Per-pair coverage is thin**: only ɐ clears n>=30 held. The lock is
    a lock for the overall front-end plus the ɐ pair; §70's cleaner-
    anchor calibration in B must not read other pairs as calibrated.
-3. **1-frame spans**: features are CTC-peak single-frame samples.
+2. **1-frame spans**: features are CTC-peak single-frame samples.
    Calibration succeeds, but the measurer reads peak-frame identity,
    not segment-average acoustics; windowing (§69d peak-window) remains
    an alternative front-end, not a correction.
-4. **ũ collision** (D0): lv60 vocab has both `ũ` (191) and `ũ` (374).
+3. **ũ collision** (D0): lv60 vocab has both `ũ` (191) and `ũ` (374).
    The sweep's nasal counts for the u pair are not separately gated
    (n<30 held), so the lock does not depend on resolving it; the locked
    scorer must still report ũ-pair behaviour explicitly.
