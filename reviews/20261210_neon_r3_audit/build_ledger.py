@@ -1809,6 +1809,18 @@ add("S68-01", "Track C A2 segment-final steering readout 2026-12-22 (reviews/202
     "CONFIRMED", [NC1],
     "Verdict SUPPORTED-directional under the locked sec.68 rule (primary + specificity + dose; C1 CI95 lower bound 0.798 sits just below the floor, recorded). Scope: probe_frozen leg on 15 PT pairs — directional causal control at the differing segment, not compositional generalisation or acoustic realisation. Retrospective impact: A3 INCONCLUSIVE verdict unchanged (same measurement chain; the site, not the machinery, was dose-limiting).",
     "reviews/20261222_neon_h1/A2_READOUT_RECEIPT.md", [], [], [])
+add("S69-01", "Track C A2 acoustic-realisation leg measurer failure 2026-12-23 (reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Sec.69 lv60 CTC contrastive measurer: coverage 8/15 (6 pairs abstain on unmapped PT nasal phones), clean-anchor calibration FAILED (clean_mod median M < 0 on total-LL and both span variants, 0/8 positive). Sec.69b fallback (LDA on frozen lv60 L12 segment-mean features, trained on real PT pool speech, speaker-disjoint): held-out real AUC 0.529 (gate >= 0.80), train 1296 / held 509 segments, generated-wav coverage 4/15 (empty spans + unmapped) -> decision INCONCLUSIVE-coverage. PT grapheme xlsr-53 snapshot rejected (orthographic vocab).",
+    "CONFIRMED", [NC1],
+    "Leg verdict INCONCLUSIVE-measurer under the locked sec.69 rule: no acoustic claim either way; sec.70 held-out composition NOT started (condition unmet). Sec.68 SUPPORTED-directional stands at the representation leg only (rung c); acoustic realisation (rung d) remains untested. Descriptive uncalibrated values (C1>C9 in 3/4 scored pairs) recorded in the receipt for measurer diagnostics, explicitly not evidence. Sec.69 NEGATIVE-rule defect (CI containing 0 read as negative) corrected in sec.69c to an equivalence bound; SUPPORTED hardened with a >=0.25*G_ac floor and degradation/random controls. Retrospective impact: none on sec.68 numbers; sec.69c front-end sweep on real speech only replaces sec.69b.",
+    "reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md", [], [], [])
+add("S69-02", "Corrigendum to S66-02: elapsed-time component not identified by FREEZE_TRUNC 2026-12-23 (reviews/20261223_neon_arch/RECONCILIATION.md)",
+    "measurement", "LOW", "entries",
+    "Neon consultation #2 identified, and re-reading Q2_FINAL_RECEIPT confirms: in sec.66 FREEZE_TRUNC, Tend_manip == Tend_orig by construction (insert K + truncate K), so firing at d_orig ~= 0 with depressed logits (delta-k3 approx -2.0) is equally predicted by a pure progress x acoustic-silence detector with no timer. The S66-02 reading 'mixed mechanism — elapsed-time component + content-progress gating' is therefore corrected: pure open-loop TIMER remains rejected (FREEZE/SILENCE shift firing +K exactly, both panels); timer-vs-pure-progress is OPEN; FREEZE_TRUNC logit depression evidences incomplete-progress modulation only. Measured sec.66 values unchanged.",
+    "CONFIRMED", [NC1],
+    "Discriminating cells preregistered as sec.71b: TRUNC_ONLY (Tend_manip = Tend_orig - 25, fed silence >= 50) and RATE_SLOW (1.25x warp, full content), predictions locked in SUPERVISED_TRACK sec.71b. Also recorded: sec.66 pv FREEZE_TRUNC window rate compared 104 tail-sufficient items vs full-panel BASE without matched common-sample BASE (descriptive only; no verdict rested on it). H8-lite stays excluded pending sec.71/sec.71b joint pattern. Retrospective impact: S66-02 verdict narrowed, not reversed; TF v3 branch A1 unaffected.",
+    "reviews/20261223_neon_arch/RECONCILIATION.md", [], [], [])
 
 
 def _tool():
