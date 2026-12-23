@@ -189,6 +189,93 @@ def decide(records):
     return rep
 
 
+def decide69c(records, controls=None, nontarget_dM=None, anchor_in_real_iqr=None):
+    """Sec.69c hardened locked decision (Neon consultation #2 adopted).
+
+    records: {pair: {source: {"M": float} or None}} with M = locked
+    acoustic-probe score. controls: {"muffled_median": float|None,
+    "random_median": float|None} — median paired score shifts of the
+    negative controls vs clean_host / C9 respectively.
+    nontarget_dM: {pair: float} non-target oral-vowel score shift C1-C9.
+    anchor_in_real_iqr: bool from the scoring script (synthetic anchor
+    medians inside held-out real distribution, 1.5x IQR extension).
+    Pure (no IO) for unit tests.
+    """
+    controls = controls or {}
+    pairs = sorted(records)
+    n_total = len(pairs)
+
+    def have(pair, src):
+        r = records[pair].get(src)
+        return r if isinstance(r, dict) and r.get("M") is not None else None
+
+    def paired(a, b):
+        return [(p, have(p, a)["M"] - have(p, b)["M"]) for p in pairs
+                if have(p, a) is not None and have(p, b) is not None]
+
+    rep = {"n_pairs_total": n_total, "coverage": {}, "calibration": {},
+           "gates": {}, "paired": {}, "verdict": "INCONCLUSIVE", "reasons": []}
+    scored = [p for p in pairs if have(p, "clean_host") and have(p, "clean_mod")]
+    full = [p for p in pairs if all(have(p, s) for s in SOURCES)]
+    rep["coverage"] = {"anchors": f"{len(scored)}/{n_total}",
+                       "all_sources": f"{len(full)}/{n_total}"}
+    if n_total == 0 or len(scored) < 0.5 * n_total or len(full) < 0.5 * n_total:
+        rep["reasons"].append("INCONCLUSIVE-coverage")
+        return rep
+    g_diffs = paired("clean_mod", "clean_host")
+    g_ac = _median([v for _, v in g_diffs])
+    g_sign = sum(1 for _, v in g_diffs if v > 0)
+    rep["calibration"] = {"n": len(scored), "G_ac": g_ac,
+                          "G_sign_positive": g_sign,
+                          "anchor_in_real_iqr": anchor_in_real_iqr}
+    cal_ok = (g_ac is not None and g_ac > 0 and len(scored) >= 6
+              and g_sign >= 0.75 * len(g_diffs)
+              and anchor_in_real_iqr is True)
+    rep["gates"]["anchor_calibration"] = bool(cal_ok)
+    if not cal_ok:
+        rep["reasons"].append("INCONCLUSIVE-measurer-calibration")
+        return rep
+    a = paired("C1", "C9")
+    b = paired("C1", "C3")
+    a_med, a_ci = _median([v for _, v in a]), _bootstrap_ci([v for _, v in a])
+    b_med, b_ci = _median([v for _, v in b]), _bootstrap_ci([v for _, v in b])
+    a_sign = sum(1 for _, v in a if v > 0)
+    rep["paired"]["C1_minus_C9"] = {"n": len(a), "median": a_med, "ci95": a_ci,
+                                    "sign_positive": a_sign}
+    rep["paired"]["C1_minus_C3"] = {"n": len(b), "median": b_med, "ci95": b_ci}
+    nt = [abs(v) for v in (nontarget_dM or {}).values() if v is not None]
+    nt_med = _median(nt)
+    rep["paired"]["nontarget_abs_median"] = nt_med
+    muff = controls.get("muffled_median")
+    rand = controls.get("random_median")
+    gates = {
+        "effect_floor_0.25G": bool(a_med is not None and a_med >= 0.25 * g_ac),
+        "ci_excludes_0": bool(a_ci is not None and a_ci[0] > 0),
+        "sign_75pct": bool(len(a) > 0 and a_sign >= 0.75 * len(a)),
+        "specificity_C3": bool(b_med is not None and b_med > 0
+                               and b_ci is not None and b_ci[0] > 0),
+        "muffled_control": (None if muff is None else bool(muff < 0.15 * g_ac)),
+        "random_control": (None if rand is None else bool(rand < 0.15 * g_ac)),
+        "nontarget_preserved": (None if nt_med is None else bool(nt_med < 0.15 * g_ac)),
+    }
+    rep["gates"].update(gates)
+    if all(v is True for v in gates.values()):
+        rep["verdict"] = "SUPPORTED-acoustic"
+        rep["reasons"].append("sec69c_all_gates_pass")
+        return rep
+    if a_ci is not None and a_ci[1] < 0.20 * g_ac:
+        rep["verdict"] = "NEGATIVE-acoustic"
+        rep["reasons"].append("equivalence_bound_0.20G")
+        return rep
+    if (gates["effect_floor_0.25G"] and gates["ci_excludes_0"]
+            and gates["sign_75pct"] and gates["specificity_C3"]
+            and gates["random_control"] is None):
+        rep["reasons"].append("descriptive_pass_random_control_not_run")
+    elif not all(v is True for v in gates.values()):
+        rep["reasons"].append("sec69c_gates_not_met")
+    return rep
+
+
 def main(argv):
     (panel_path, anchor_dir, c9_dir, c2_dir, c1_dir, c3_dir,
      model_dir, stit_src, out_path) = argv[1:10]

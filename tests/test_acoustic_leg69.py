@@ -79,3 +79,55 @@ def test_pair_phones_single_substitution_and_refusals():
     assert got is None and why == "unmapped_phones"
     got, why = al.pair_phones(stit, voc, "ab", "ba")
     assert got is None and why == "diff_count_2"
+
+
+def _c69c(**kw):
+    ctl = {"muffled_median": 0.0, "random_median": 0.0}
+    nt = {f"p{i}": 0.0 for i in range(15)}
+    return al.decide69c(_records(**kw), controls=ctl, nontarget_dM=nt,
+                        anchor_in_real_iqr=True)
+
+
+def test_sec69c_all_gates_supported():
+    r = _c69c()
+    assert r["verdict"] == "SUPPORTED-acoustic"
+    assert r["calibration"]["G_ac"] == 2.0
+
+
+def test_sec69c_random_notrun_descriptive_only():
+    nt = {f"p{i}": 0.0 for i in range(15)}
+    r = al.decide69c(_records(), controls={"muffled_median": 0.0,
+                                           "random_median": None},
+                     nontarget_dM=nt, anchor_in_real_iqr=True)
+    assert r["verdict"] == "INCONCLUSIVE"
+    assert "descriptive_pass_random_control_not_run" in r["reasons"]
+
+
+def test_sec69c_negative_by_equivalence_bound():
+    r = _c69c(c1=-1.0)
+    assert r["verdict"] == "NEGATIVE-acoustic"
+    assert "equivalence_bound_0.20G" in r["reasons"]
+
+
+def test_sec69c_ci_including_zero_is_not_negative():
+    recs = _records()
+    for i, p in enumerate(sorted(recs)):
+        recs[p]["C1"] = _rec(1.0 if i % 2 == 0 else -3.0)
+    r = al.decide69c(recs, controls={"muffled_median": 0.0, "random_median": 0.0},
+                     nontarget_dM={f"p{i}": 0.0 for i in range(15)},
+                     anchor_in_real_iqr=True)
+    assert r["verdict"] == "INCONCLUSIVE"
+
+
+def test_sec69c_anchor_iqr_gate_and_muffled_control():
+    nt = {f"p{i}": 0.0 for i in range(15)}
+    r = al.decide69c(_records(), controls={"muffled_median": 0.0,
+                                           "random_median": 0.0},
+                     nontarget_dM=nt, anchor_in_real_iqr=False)
+    assert r["verdict"] == "INCONCLUSIVE"
+    assert "INCONCLUSIVE-measurer-calibration" in r["reasons"]
+    r = al.decide69c(_records(), controls={"muffled_median": 1.0,
+                                           "random_median": 0.0},
+                     nontarget_dM=nt, anchor_in_real_iqr=True)
+    assert r["verdict"] == "INCONCLUSIVE"
+    assert r["gates"]["muffled_control"] is False
