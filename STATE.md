@@ -58,6 +58,23 @@ prima di questa finestra. Budget iniziale finestra: **202.099/380**
   per Pocket Duplex. NON verificato: retention duals e AR/q recall
   H1 (non dovuti: gate EOS non positivo), propagazione acustica A2,
   generalizzazione composizionale.
+- **Continuazione autonomia 2026-12-23 (~04:10Z, owner GO §66–68 ripresa)**:
+  keeper dgx1 rinnovato 04:11Z (8 h). §69 acoustic leg (lv60 CTC contrastivo):
+  coverage 8/15, calibrazione anchor FAILED (0/8 positive) → leg
+  **INCONCLUSIVE-measurer** sotto regola locked; §69b fallback preregistrato
+  (LDA probe su feature lv60 L12 congelate, train su speech PT reale):
+  probe in esecuzione CPU dgx1 (PID 1160702, via cpu.sh), output atteso
+  `/tmp/acoustic_probe_out.json`. Entro §70 (held-out modifier×host) SOLO se
+  §69b SUPPORTED-acoustic. §71 (DELETE_ABS D=25 fissa, FREEZE50/FTRUNC50,
+  dump pv11 D3A3000) implementato in tf_eos (deploy dgx1 sha 9a722d1a3174c42c;
+  dgx2 NON aggiornata per allocazione), test 108 passed, review indipendente
+  in corso (risultati PROVISIONAL fino a esito). Primo dispatch §71:
+  WORKER_EXCEPTION su tutte e 7 le entry (graffe singole vs interpolate del
+  worker), zero GPU-h spesi; entry rigenerate con graffe raddoppiate,
+  simulate localmente, requeued sotto lock (`requeue_s71.py`):
+  pvdeleteabs RUNNING 04:13Z. Commit 852e1ce0, e75562c0. dgx2 intatta
+  (zero entry UPB attive). NON verificato: esito §69b, readout §71,
+  review tf71, budget aggiornato (rileggere guard a fine finestra).
 
 ## NOTTE 2026-12-22 (finestra autonoma Muse Code; EOS TF §64 + Track C A3)
 
