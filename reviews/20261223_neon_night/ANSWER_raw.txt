@@ -1,0 +1,114 @@
+Confirmed `END OF INPUT` marker: `END-OF-INPUT-NEON-NIGHT-20261223`; files inlined: `0` (self-contained prompt; source code, tests, and raw logs were not inlined and are therefore not code-verified by this review).
+
+---
+
+### Evidence Classification
+
+**Measured facts (reported from tonight's `dgx1` logs; accepted conditionally pending log/code inspection):**
+- **Consumer bug & fix:** Replicating the buggy Viterbi indexing (`2j+1` extended CTC state assumption instead of phone indices) on the same pool reproduces the original buggy sweep dict-exactly (`AUC 0.522–0.579`, `1816` empty-span abstentions, `1805` segments). The fixed consumer on the same pool yields `AUC 0.926–0.960` across layers `6..20`, `0` empty spans, and `3621` segments.
+- **CTC peakiness:** Median aligned span length is `1` frame in both buggy and fixed runs; consequently `mean` and `centre3` pooling are identically equal on these segments (single-frame peak samples).
+- **Sec. 69c lock outcome:** Under the preregistered rule (`overall AUC >= 0.80` AND per-vowel-pair `AUC >= 0.70` for pairs with `>=30` held segments covering both classes; lowest passing layer, `mean` preferred), only the schwa pair qualifies (`171` held segments, `AUC 0.937` at layer `6`). The other `6` vowel pairs fall below `30` held segments or have a single held class after alignment survival (`106` pooled nasals across `7` pairs). Selected lock: layer `6`, `mean`.
+- **Gate status:** `decide69c` is running, but the preregistered random-vector control cell has not been generated yet (GPU required), which per preregistration weakens any passing outcome from `SUPPORTED-acoustic` to descriptive.
+- **Vocabulary NFC collision:** `lv60` vocab contains one NFC collision: `u` + combining tilde (`id 191`) vs precomposed `ũ` (`id 374`). Pin-lineage `map_phones` permits it; STIT main candidate fails closed. The `u` pair is not separately gated (`n < 30` held).
+
+**Hypotheses & unverified assumptions:**
+- **H1 (Cross-vowel / cross-lingual generalization):** That a layer-6 single-frame nasalisation probe/direction calibrated primarily on PT schwa captures vowel-invariant acoustic nasality and generalizes to the other 6 PT vowel pairs, steered synthetic speech, and a third language (sec. 70).
+- **H2 (Acoustic specificity):** That high layer-6 AUC reflects velopharyngeal nasalisation rather than vowel-quality shift (`F1/F2`), adjacent nasal consonant coarticulation at a 1-frame CTC spike, or alignment-survival selection bias.
+- **H3 (D2 battery completeness):** That excluding `LAST1`/`LAST2` from the defect set still leaves `TRUNC_ONLY_30` + `WRONG_FINAL` sufficient to calibrate `p_complete` for realistic premature-EOS failures.
+- **H4 (D3 replay fidelity):** That CPU `flow_net` replay with resampled noise approximates the realized CUDA counterfactual closely enough to separate Tier-0 guard failures from exposure bias without major selection-bias or CPU/CUDA numerical drift.
+- **Unverified by this review:** Implementation correctness of the Viterbi fix, `decide69c`, `stit.ctc_tail.verify`, and `flow_net` replay (no source files inlined).
+
+---
+
+### Q1 — Lock Validity (Layer 6 Locked on Overall AUC + 1 Qualifying Pair)
+
+**Procedural vs. scientific validity:**
+- **Procedurally**, locking `(layer 6, mean)` satisfies the *literal text* of the sec. 69c rule because the rule excluded pairs with `<30` held segments. You should **not** retroactively rewrite sec. 69c to chase a better layer on the same data.
+- **Scientifically**, however, treating layer 6 as a *general nasalisation measurer*—and especially exporting it downstream to **sec. 70 (cleaner-anchor calibration in a third language)**—is **not defensible**. The rule was effectively under-identified by the data:
+  1. **Single-pair dominance & vowel-quality confounding:** With `171` held segments in the schwa pair and only `106` pooled nasals across all `7` pairs, both overall AUC and the sole per-pair gate are dominated by schwa. In Portuguese, the central/schwa nasal contrast (`/ɐ̃/` vs `/ɐ/` or `/a/`) strongly co-varies with oral vowel quality (`F1/F2` raising/centralization), stress, and nasal-coda context. A probe can exceed `0.93` on schwa using vowel-quality or coarticulatory features that fail—or invert—on high vowels (`/ĩ, ũ/`), where nasal pole-zero acoustics interact very differently with low `F1`.
+  2. **"Lowest passing layer" bias under sparse gating:** All layers `6..20` score `0.926–0.960`. Choosing the lowest layer (`6`) when only one pair is gated biases selection toward earlier spectral/formant-entangled representations rather than mid-to-upper phonetic layers where `[+nasal]` may be more linearly invariant across vowel heights.
+  3. **Collapsed pooling check & CTC spike shift:** Because span median is `1` frame, `mean == centre3` is a degenerate tie, so temporal pooling robustness was never actually tested. Moreover, 1-frame CTC spikes frequently fire near phone boundaries/transitions, risking readout of adjacent nasal consonant transitions rather than steady-state vowel nasality.
+  4. **Alignment-survival selection bias & NFC split:** The 6 non-qualifying pairs lost coverage *after alignment survival*—precisely where weak/ambiguous nasalisation or the `u`/`ũ` NFC collision (`id 191` vs `374`) can silently censor hard cases and inflate apparent AUC.
+
+**Minimal additional evidence required before treating the measurer as calibrated beyond schwa (and before sec. 70):**
+1. **Disaggregated non-schwa readout (CPU, existing data):** Report per-pair AUC, effect sign, and exact/bootstrap 95% CIs for all 7 pairs, plus **pooled non-schwa within-pair AUC** (excluding schwa entirely, and stratified within-pair so between-vowel shifts cannot inflate AUC). Require consistent positive direction across vowel heights (high, mid, low/central).
+2. **Leave-One-Vowel-Pair-Out (LOVPO) layer sweep (CPU, layers `6..20`):** Fit on schwa and evaluate on pooled non-schwa (and vice versa: fit on non-schwa, evaluate on schwa). If layer 6 degrades sharply under LOVPO while a higher layer transfers cleanly across vowel heights, keep layer 6 strictly scoped to sec. 69c's locked readout and pre-register a LOVPO-gated lock for sec. 70.
+3. **Coarticulation & peak-window check (CPU):** Stratify held-out AUC by oral-only context (`C_oral V C_oral`) vs adjacent nasal consonant context, and evaluate a fixed audio-frame window around the CTC spike (`[t-1, t, t+1]` or forced-aligned vowel midpoint) rather than `centre3` of a 1-frame span.
+4. **Coverage & NFC remediation before sec. 70:** Fail-closed / resolve the `lv60` `id 191` vs `374` collision (verify which token `lv60` actually emits on real `/ũ/` audio) and secure `>=30` held segments per class in at least **two non-schwa vowel-height buckets** (e.g., high + mid) before declaring cross-vowel calibration.
+
+---
+
+### Q2 — D2 Battery Design (`LAST1`/`LAST2` as Controls vs. Defects)
+
+**Defense of your immediate fix (against pooling them as `p_complete` defects):**
+- Your mathematical diagnosis of `p_complete` is **correct**. Because `stit.ctc_tail.verify` scores the posterior over end position $k \le L'$ (where $L'$ is the reference length), shortening the reference to $L' = L - 1$ or $L - 2$ while keeping the full $L$-phone audio makes $k = L'$ the closest prefix in $\{0, \dots, L'\}$ by construction. Even if full-audio CTC penalizes the unaligned final 1–2 phones, that penalty hits *all* prefixes $k \le L'$ at least as hard as $k = L'$, so $\Pr(k = L' \mid k \le L')$ stays high. Pooling reference-shortened `LAST1`/`LAST2` as negative/defect examples under `p_complete` would indeed render any threshold lock mathematically unsatisfiable.
+
+**Attack on the resulting D2 design (critical blind spot):**
+- Demoting reference-shortened `LAST1`/`LAST2` to controls fixes the contradiction, **but creates a major calibration hole for an EOS autopsy**. The most realistic and dangerous premature-EOS failure is stopping **1–2 phones early**, not losing 30% of the utterance (`TRUNC_ONLY_30`) or substituting a wrong final phone (`WRONG_FINAL`). With only `TRUNC_ONLY_30` and `WRONG_FINAL` as defects, a threshold lock can pass D2 while remaining blind to subtle 1–2 phone premature stops.
+- Reference-shortened `LAST1`/`LAST2` test the **opposite failure mode** (*over-generation / trailing extra speech* after the reference ends), not *under-generation / premature EOS*.
+
+**Proposed correction (two-sided battery & statistic):**
+1. **To make 1–2 phone premature EOS an informative defect for `p_complete`:** Invert the perturbation direction—create **`DROP_LAST1` and `DROP_LAST2`** by trimming the **audio** (using forced alignment) just before the last 1 or 2 phones while keeping the **full reference** $L$ (plus an optional `EXTEND_1`/`EXTEND_2` reference-extended twin, noting its coarticulation caveat). **Critical anti-shortcut detail:** pad trimmed audio with natural low-level trailing silence + brief (~10–20 ms) fade-out so the verifier cannot cheat on abrupt waveform cuts (which real soft-EOS failures lack).
+2. **To make reference-shortened `LAST1`/`LAST2` informative defects (for trailing/over-generated speech):** Pair `p_complete` with an orthogonal **unexplained-tail statistic**, because no normalization strictly inside $k \le L'$ can see speech past $L'$. Specifically, either:
+   - Add an explicit **extra-speech / free-tail state** $k > L'$ to the tail posterior (so $p_{\text{over}} = \Pr(k > L')$ competes directly with $k = L'$), **or**
+   - Compute the **post-alignment non-blank CTC mass / log-likelihood gap**:
+     $$s_{\text{tail}} = \sum_{t > \hat{t}_{\text{end}}(L')} \bigl(1 - P_{\text{CTC}}(\text{blank} \mid x_t)\bigr) \quad \text{or} \quad \Delta_{\text{tail}} = \log P_{\text{unconstrained}}(X) - \log P_{\text{CTC}}(y_{1:L'} \mid X)$$
+   - Lock a **two-sided rule**: complete iff `p_complete >= tau_comp` (calibrated on `COMPLETE_REAL` vs `TRUNC_ONLY_30`, `DROP_LAST1/2`, `WRONG_FINAL`) **AND** `s_tail <= tau_tail` (calibrated on `COMPLETE_REAL` vs reference-shortened `LAST1/2`). Keep reference-shortened `LAST1/2` as specificity controls for `p_complete` alone only if you explicitly scope D2 to under-generation and add `DROP_LAST1/2`.
+
+---
+
+### Q3 — D3 Offline Oracle Caveat (`flow_net` CPU Replay with Resampled Noise)
+
+**What `R_oracle` measures and how to interpret it for Tier-0 guard vs. exposure bias:**
+- Assuming open-loop slice replay from dumped head-input conditions $c_{1:T}$, `R_oracle` estimates the **marginal conditional acoustic realizability** $\mathbb{E}_{\tilde{\epsilon}}[\text{Complete}(\text{Dec}(\text{Flow}(c_{1:T}, \tilde{\epsilon})))]$, **not** the realized CUDA trajectory and **not** a closed-loop counterfactual where resampled latents feed back into subsequent $c_{t+1}$.
+- Crucially, the bias is **asymmetric** between the two decisions:
+  - **Low `R_oracle` is strong evidence AGAINST a pure Tier-0 guard** (and points toward conditioning/backbone collapse or exposure bias already baked into $c_{1:T}$)—*conditional on verifying zero CPU/CUDA numerical drift*. If fresh noise draws from $c_{1:T}$ still fail to decode complete speech, simply overriding the EOS trigger will not recover clean audio.
+  - **High `R_oracle` is necessary for a Tier-0 guard, NOT sufficient to rule out noise-mediated exposure bias.** Two confounders bias `R_oracle` upward:
+    1. **Conditioning-on-failure (winner's curse):** Premature-EOS utterances are selected *because* EOS fired early. If an extreme realized CUDA noise draw $\epsilon_t$ produced a degraded Mimi latent $z_t$ that perturbed the backbone into early EOS, fresh unconditional CPU draws $\tilde{\epsilon}_t$ regress to the mean and mask the realized defect.
+    2. **Open-loop blind spot:** Replaying frozen $c_{1:T}$ does not test whether resampled latents fed back closed-loop would keep the backbone stable past $T_{\text{EOS}}$.
+- Therefore, treat `R_oracle` as a **one-sided screening diagnostic**: low `R_oracle` falsifies a pure Tier-0 fix (once CPU/CUDA parity is checked); high `R_oracle` licenses a cheap closed-loop Tier-0 guard test rather than proving it directly.
+
+**Cheap controls to bound the resampling (and CPU/CUDA) effect size:**
+1. **Zero-GPU multi-seed replay envelope ($K = 5\text{–}8$ seeds per utterance on the same dumped $c_{1:T}$):** On a stratified sample (~50–100 utterances across clear-pass, borderline, and clear-fail cases), measure the within-utterance completion **flip rate** $\Pr(\text{complete}_{k_1} \neq \text{complete}_{k_2})$, median/IQR of `p_complete`, and `[worst-of-K, median-of-K, best-of-K]` `R_oracle` bounds. If the flip rate is small (e.g., `<3%`) and the `[min, max]` interval stays strictly on one side of the decision threshold, resampling variance is bounded and non-decisive.
+2. **Zero-GPU matched-prefix parity control (realized CUDA WAV vs. $K$ CPU replays on $c_{1:T_{\text{EOS}}}$):** On ~30–50 utterances where the realized CUDA WAV is already saved, compare `p_complete` (and frame-level acoustic/CTC agreement) between the realized CUDA WAV and the $K$ CPU replays of the exact same pre-EOS conditions $c_{1:T_{\text{EOS}}}$. Any systematic offset bounds **CUDA-vs-CPU numerical/dtype/solver drift + conditioning-on-failure selection shift** simultaneously.
+3. *(For future dumps, negligible cost)* Save realized Mimi latents $z_{1:T}$ or use a deterministic, device-independent noise stream so exact counterfactual replay is possible without guesswork.
+
+---
+
+### Q4 — Two Most Informative Next Experiments (GPU-Cheap) & Missing Confounders
+
+#### Experiment 1 — Unblock `(a)` Acoustic Realisation of Steering (Minimal GPU + CPU LOVPO)
+- **Design:**
+  1. *(Tiny GPU)* Generate the missing **random-vector control cell** (matched prompt, panel, seed, steering norm/scale) to complete the preregistered `decide69c` gate.
+  2. *(Zero GPU, in parallel)* Run **LOVPO cross-vowel transfer across layers `6..20`** + **oral-only vs. nasal-adjacent context stratification** + **alignment-survival / paired common-sample audit** across all steering cells (`C1`, `C3`, `C9`, muffled, random).
+- **What it discriminates:**
+  - Separates genuine directional nasalisation from generic perturbation (`random`) and spectral damping (`muffled`), turning `decide69c` from descriptive into a valid preregistered verdict.
+  - Immediately determines whether layer-6 steering effects reflect **true vowel-invariant nasalisation** (safe to advance toward sec. 70) or a **schwa-specific vowel-quality / boundary-coarticulation artifact** (requires LOVPO-recalibrated layer before sec. 70).
+
+#### Experiment 2 — Discriminate `(b)` EOS Premature-Stop Mechanism (CPU Recalibration + Tiny-GPU 2×2 Causal Intervention)
+- **Design:**
+  1. *(Zero GPU prerequisite)* Run the Q3 **$K$-seed CPU replay + matched-prefix CUDA-vs-CPU parity control**, and add silence-padded **`DROP_LAST1`/`DROP_LAST2`** to D2 so `p_complete` is actually calibrated for 1–2 phone omissions.
+  2. *(Tiny GPU, ~50–100 premature-EOS failure utterances only)* Run two matched closed-loop interventions on the exact same failed utterances:
+     - **Arm A (EOS-override / Tier-0 guard):** Suppress EOS trigger (e.g., min-length/hysteresis guard) while keeping normal autoregressive self-fed latents.
+     - **Arm B (Teacher-forced latent prefix $\to$ free-run tail):** Feed ground-truth/reference Mimi latents up to $T_{\text{EOS}} - \Delta$ (e.g. ~0.3–0.5 s before realized EOS), then switch to normal free-run with the *original unmasked* EOS head.
+- **What it discriminates cleanly:**
+  - **Arm A completes cleanly** $\implies$ **Tier-0 EOS trigger/threshold miscalibration** (backbone state is healthy; inference-time guard is justified).
+  - **Arm A collapses/garbles, Arm B stops prematurely much less often & completes** $\implies$ **Exposure bias / latent-feedback drift** (guard alone cannot rescue collapsed state; requires training/sampling-side fix).
+  - **Both Arm A and Arm B fail** $\implies$ **Conditioning / alignment / text-frontend / attention-termination defect** (neither EOS threshold nor latent exposure bias explains the stop).
+
+#### Confounders You May Be Missing
+1. **Differential alignment survival across steering cells:** If steering alters vowel duration, loudness, or clarity, `lv60` CTC peak survival can differ across `C1`, `C3`, `C9`, muffled, and random—producing survivorship bias unless paired common-sample results and missing-sample bounds are enforced across all cells.
+2. **Single-frame CTC spike temporal shift:** Steering or nasalisation may shift *where* the 1-frame CTC spike lands inside the phone (e.g., closer to an adjacent consonant), making a single-frame readout confound timing shift with spectral nasality.
+3. **Voice-prompt duration / speaking-rate / trailing-silence prior in EOS:** Premature EOS may be strongly modulated by voice-prompt length, trailing silence in the prompt, or prompt-vs-target speaking rate rather than autoregressive exposure bias; stratify EOS autopsies by prompt properties.
+4. **Abrupt-cut acoustic artifacts in D2 (`TRUNC_ONLY_30` / future `DROP_LAST1/2`):** Hard waveform truncation without natural decay/silence creates click/energy cues absent in real TTS premature EOS, inflating apparent D2 calibration.
+5. **CPU vs. CUDA precision/solver drift in D3:** Autocast (`bf16`/`fp16` on CUDA vs `fp32` on CPU), ODE solver numerical differences, or Mimi decoder padding can create systematic `R_oracle` shifts indistinguishable from noise resampling unless checked by the matched-prefix control.
+6. **Pin-lineage vs. STIT-main NFC divergence (`id 191` vs `374`):** Silently tolerating the collision in pin-lineage while STIT main fails closed risks silent segment loss or train/eval tokenizer mismatch as soon as `/ũ/` or a third language enters sec. 70.
+
+---
+
+### Verdicts
+
+- **Q1 (Lock validity):** **HOLD / CONDITIONALLY SCOPED ONLY.** Procedurally compliant with sec. 69c as written (acceptable solely as a scoped sec. 69c schwa/overall readout once `decide69c` finishes with the random control), but **REJECTED as calibrated for non-schwa pairs or downstream sec. 70** until non-schwa disaggregated AUCs, LOVPO transfer across layers `6..20`, context/window checks, and NFC resolution are measured.
+- **Q2 (D2 battery design):** **PARTIALLY DEFENDED, REQUIRES EXTENSION.** Defended in refusing to pool reference-shortened `LAST1`/`LAST2` as `p_complete` defects (mathematically unsatisfiable under $k \le L'$). **Rejected as a complete EOS-autopsy battery** without adding audio-trimmed (silence-padded) `DROP_LAST1`/`DROP_LAST2` defects for `p_complete`, and—if over-generation is in scope—adding an explicit extra-tail statistic ($p_{\text{over}}$ or post-alignment non-blank mass) so reference-shortened `LAST1`/`LAST2` become true over-generation defects.
+- **Q3 (D3 offline oracle caveat):** **SCREENING-ONLY (ASYMMETRIC INTERPRETATION), BOUND BEFORE DECIDING.** Low `R_oracle` argues against a pure Tier-0 guard (after checking CPU/CUDA parity); high `R_oracle` does *not* prove Tier-0 sufficiency because of conditioning-on-failure resampling bias and lack of closed-loop feedback. Run the zero-GPU $K$-seed replay envelope + matched-prefix CUDA-vs-CPU parity control before drawing a decision boundary.
+- **Q4 (Next experiments):** **PRIORITIZE TWO GPU-CHEAP DISCRIMINATORS:** (1) Generate the missing random-vector control cell + run zero-GPU LOVPO/context/survival audit across layers `6..20`; (2) Run the zero-GPU D3 parity/multi-seed control + `DROP_LAST1/2` D2 fix, followed by a ~50–100 utterance closed-loop 2×2 GPU intervention (`EOS-override` vs `teacher-forced latent prefix -> free-run`).

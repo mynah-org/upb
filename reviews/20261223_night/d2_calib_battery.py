@@ -9,9 +9,19 @@ unsatisfiable under the phone-index path convention, ledger S69-04).
 Battery (built per REAL pool row, blind to EOSDUMP rows):
 - COMPLETE_REAL : full pool audio vs full IPA          (positive)
 - TRUNC_ONLY_30 : audio cut at 70% of speech end vs full IPA (defect)
+- DROP_LAST1    : audio cut before the final phone vs full IPA (defect)
+- DROP_LAST2    : audio cut before the final 2 phones vs full IPA (defect)
 - WRONG_FINAL   : full audio vs IPA with final phone substituted (defect)
 - LAST1         : full audio vs IPA minus last phone    (control)
 - LAST2         : full audio vs IPA minus last 2 phones (control)
+
+DROP_LASTk (added 2026-12-23 night per Neon consultation): the realistic
+premature-EOS failure is stopping 1-2 phones early, which reference-
+shortened LASTk cannot express under verify (k <= L' space). DROP cuts
+the AUDIO at the forced-align boundary before the last k phones and
+keeps the full reference; cuts are 20 ms-faded and silence-padded so
+the verifier cannot shortcut on abrupt waveform edges. TRUNC_ONLY_30
+gets the same fade+pad treatment.
 
 Controls are NOT defects: verify's hypothesis space is k <= L, so a
 reference shortened by construction is complete for that reference;
@@ -41,8 +51,9 @@ import statistics
 import sys
 from collections import Counter
 
-LABELS = ("COMPLETE_REAL", "TRUNC_ONLY_30", "WRONG_FINAL", "LAST1", "LAST2")
-DEFECT_LABELS = ("TRUNC_ONLY_30", "WRONG_FINAL")
+LABELS = ("COMPLETE_REAL", "TRUNC_ONLY_30", "DROP_LAST1", "DROP_LAST2",
+          "WRONG_FINAL", "LAST1", "LAST2")
+DEFECT_LABELS = ("TRUNC_ONLY_30", "DROP_LAST1", "DROP_LAST2", "WRONG_FINAL")
 CONTROL_LABELS = ("LAST1", "LAST2")
 RECALL_MIN = 0.90
 FALSE_COMPLETE_MAX = 0.10
@@ -58,6 +69,17 @@ def truncate_sample(speech_end_s, sr=SR16K, fraction=TRUNC_FRACTION):
     if speech_end_s is None:
         return None
     return int(round(float(fraction) * float(speech_end_s) * int(sr)))
+
+
+def pad_fade(x, sr=SR16K, fade_s=0.02, pad_s=0.30):
+    """20 ms linear fade-out + 0.30 s trailing silence (pure): a cut that
+    decays like natural speech end instead of an abrupt waveform edge."""
+    import numpy as np
+    x = np.asarray(x, dtype=np.float32).copy()
+    n_fade = min(int(round(fade_s * sr)), len(x) // 2)
+    if n_fade > 0:
+        x[-n_fade:] *= np.linspace(1.0, 0.0, n_fade).astype(np.float32)
+    return np.concatenate([x, np.zeros(int(round(pad_s * sr)), dtype=np.float32)])
 
 
 def drop_last_phone_ids(ids, owner, n_phones, k):
@@ -260,7 +282,7 @@ def main(argv):
 
     # ---- heavy imports inside main (module stays torch-free) ----
     sys.path.insert(0, os.path.abspath(stit_src))
-    from stit.ctc_tail import expected_phones, map_phones, verify
+    from stit.ctc_tail import expected_phones, map_phones, verify, viterbi_states
     from stit.speech_bounds import measure
     import soundfile as sf
     import torch
@@ -381,10 +403,32 @@ def main(argv):
             emit(row, "TRUNC_ONLY_30", None, {}, "bad_trunc_point",
                  cut_s=(cut / SR16K if cut else None), **base)
         else:
-            lp_tr = logp_of(x16[:cut])
+            lp_tr = logp_of(pad_fade(x16[:cut]))
             s, ev, why = score_variant(lp_tr, ids, n_phones)
             emit(row, "TRUNC_ONLY_30", s, ev, why,
                  cut_s=cut / SR16K, **base)
+        # DROP_LAST1/2: audio cut at the forced-align start of the last
+        # k phones (owner-aware spans), fade+pad, full reference kept.
+        path_full = viterbi_states(lp_full, ids, blank)
+        for k, label in ((1, "DROP_LAST1"), (2, "DROP_LAST2")):
+            j0 = n_phones - k
+            if path_full is None or j0 < 0:
+                emit(row, label, None, {}, "drop_no_path", dropped_phones=k, **base)
+                continue
+            toks = {t for t, o in enumerate(owner) if o == j0}
+            starts = [t for t, s in enumerate(path_full) if s in toks]
+            if not starts:
+                emit(row, label, None, {}, "drop_no_span", dropped_phones=k, **base)
+                continue
+            cut_samp = starts[0] * int(round(0.02 * SR16K))
+            if cut_samp < 1 or cut_samp >= len(x16):
+                emit(row, label, None, {}, "drop_bad_cut", dropped_phones=k,
+                     cut_s=cut_samp / SR16K, **base)
+                continue
+            lp_dr = logp_of(pad_fade(x16[:cut_samp]))
+            s, ev, why = score_variant(lp_dr, ids, n_phones)
+            emit(row, label, s, ev, why, dropped_phones=k,
+                 cut_s=cut_samp / SR16K, **base)
 
     # ---- lock (battery classes only; EOSDUMP rows never enter) ----
     def scores_of(labels):
@@ -419,6 +463,8 @@ def main(argv):
         "recall_at_tau": rate(pos_scores, audit_tau),
         "false_complete_at_tau": rate(lock_defect, audit_tau),
         "false_complete_trunc_wrong_at_tau": rate(defect_scores, audit_tau),
+        "false_complete_drop_last_at_tau": rate(
+            flat(("DROP_LAST1", "DROP_LAST2")), audit_tau),
         "false_complete_incl_controls_at_tau": rate(
             defect_scores + control_scores, audit_tau),
         "control_complete_rate_at_tau": rate(control_scores, audit_tau),
