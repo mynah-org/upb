@@ -77,6 +77,22 @@ span-equivalent on this oracle; no pin bump is needed for correctness.
   (silent wrong-id -> explicit abstention), and that change deserves its
   own fixture-replay receipt + owner GO rather than a night-time drive-by.
 
+## F-4 blast radius (scoped 2026-12-23 night)
+
+`paired_recognition.py` is imported by path in
+`experiments/prosody/eos_temporal_stress.py` (items_of/pair) and mentioned
+by acquisition_cost/retention_curves/artifact_index tooling. The §66 Q2
+readout (`q2_readout.py`) computes its own denominators from TF traces and
+does not use it; the §68 A2 readout (`A2_READOUT.json`) contains no
+ALL_CALIBRATED fields. So no locked verdict from §66–§71b is known to
+depend on the leaking global. Potentially affected: multi-pair
+`paired_recognition.main()` invocations and prosody stress comparisons
+run in a single process where an earlier readout declared uncalibrated
+languages. Rescore procedure (0 GPU-h): rerun those comparisons from the
+stored recognition JSONs on the worker with the fixed code and diff the
+ALL_CALIBRATED denominators; scheduled with D2 bookkeeping. The TF-logit
+EOS readouts (the §66–§71b evidence chain) are unaffected.
+
 ## Verdict
 
 D0 complete: the bytes that ran §69 are identified (buggy consumer
