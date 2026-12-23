@@ -83,3 +83,17 @@ permanent LOCK_FAILED record; v2 reruns the unchanged lock rule.
 If v2 also fails, the next instrument step per Neon Q4 is a PT-native
 pure-CTC model inside the same verify machinery (transcript targets;
 pool transcript coverage is itself limited — see WORDS_COVERAGE).
+
+## v2/v3 (2026-12-23 night): equiv rewrite was self-abstaining
+
+v2 output reproduced v1 exactly (58 measured): pin `map_phones`
+records equiv rewrites in its `collapsed` audit list, and v2 abstained
+on any collapsed entry — the declared fix abstained on itself.
+Census with equiv active: collapsed rows = the same 138; entries are
+273x [U+028A U+0303 -> U+028A, 'equiv'] plus 12x 'unlength' rewrites.
+v3 abstains only on collapsed entries that are not the declared
+equiv rewrite (dedupe/unlength still abstain). Mapping-only census
+on the worker under v3 rules: **185/196 rows measurable (94.4%)**,
+11 abstained. v3 battery launched with gates/defects/denominators
+unchanged; verdict seals the D2 outcome (see v3 result appended
+when the run completes).
