@@ -1,5 +1,12 @@
 # §69/§69b acoustic-realisation leg — receipt (2026-12-23)
 
+CORRIGENDUM 2026-12-23 (ledger S69-04): the CTC/LDA failures recorded
+below were caused by a consumer-side viterbi state-encoding bug
+(extended-state assumption vs STIT phone-index return), not by
+recogniser calibration. Verdicts (INCONCLUSIVE-measurer, no acoustic
+claim, sec.70 blocked) stand; stated reasons are SUPERSEDED. Fixed
+locally with regression test; rerun = roadmap D0/D1 (DGX tonight).
+
 Question (sec.68 follow-up): does A2 steering, SUPPORTED-directional at the
 representation leg (probe_frozen), propagate to the waveform as realised
 nasalisation? Locked rule (sec.69): the leg reads only if the measurer

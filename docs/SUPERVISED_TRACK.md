@@ -3260,7 +3260,11 @@ FREEZE50 jointly falsify closed-loop tracking (sec.64c trigger).
 
 Outcome of sec.69/69b (`reviews/20261223_a2acoustic/ACOUSTIC_LEG_RECEIPT.md`):
 leg INCONCLUSIVE-measurer (CTC anchor calibration failed; LDA probe
-held-out real AUC 0.529). Sec.70 remains blocked. This section develops a
+held-out real AUC 0.529). Sec.70 remains blocked.
+CORRIGENDUM 2026-12-23 (ledger S69-04): both failures traced to a
+consumer-side viterbi state-encoding bug (2j+1 vs phone-index); the
+recorded reasons above are SUPERSEDED, verdicts stand as no-claims.
+Fix landed locally; rerun = roadmap D1. This section develops a
 calibrated measurer on REAL speech only; steered wavs are not scored until
 the front-end is locked by calibration gates.
 
