@@ -21,6 +21,8 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # test_pinned_tools resolves historical commits (git show <rev>:path)
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

@@ -344,7 +344,11 @@ def test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_
     """Finding 4 and 6: a worker that died after marking an entry RUNNING leaves a lease; the next worker must not run
     later entries past it. The attempt id and resolved result path are in the queue from the moment of dispatch."""
     d = lane(tmp_path, "a"); log = tmp_path / "log.txt"
-    (d / "queue.json").write_text(json.dumps([{**timed("LEASE", log, 1), "status": "RUNNING", "started_at": "2026-12-10T00:00:00+00:00"}, timed("LATER", log, 1)]))
+    # started_at must be after this machine's boot: qrecover's boot-time death evidence compares it to the
+    # boot time, so a fixed past date silently becomes "evidence" on any machine booted later (CI runners).
+    import datetime as _dt
+    now = _dt.datetime.now(_dt.timezone.utc).isoformat()
+    (d / "queue.json").write_text(json.dumps([{**timed("LEASE", log, 1), "status": "RUNNING", "started_at": now}, timed("LATER", log, 1)]))
     worker(d, 3)
     assert statuses(d) == {"LEASE": "RUNNING", "LATER": "PENDING"} and not log.exists()
     assert "unrecovered RUNNING entries ['LEASE']" in json.loads((d / "runtime" / "heartbeat.json").read_text())["waiting"]
@@ -357,7 +361,7 @@ def test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_
     assert e["run_id"].startswith("LATER-") and e["result_file_resolved"] == str(d.resolve() / "runtime" / "runs" / e["run_id"] / "result.json") and Path(e["result_file_resolved"]).exists()
     # a worker that died before creating the attempt directory left positive evidence: the lease is recovered without a statement
     q = json.loads((d / "queue.json").read_text())
-    q.append({**timed("NEVER-STARTED", log, 1), "status": "RUNNING", "run_id": "NEVER-STARTED-x", "started_at": "2026-12-10T00:00:00+00:00"})
+    q.append({**timed("NEVER-STARTED", log, 1), "status": "RUNNING", "run_id": "NEVER-STARTED-x", "started_at": now})
     (d / "queue.json").write_text(json.dumps(q))
     r = subprocess.run(rec, capture_output=True, text=True)
     assert r.returncode == 0 and statuses(d)["NEVER-STARTED"] == "PENDING", r.stdout + r.stderr
