@@ -269,6 +269,13 @@ adopting anything; record confirmed/conflicting/unverifiable verdicts under
 verified on UPB artifacts.
 
 ## Working
+- **Listening galleries use the canonical generator (permanent rule, owner 2026-12-24):** every UPB
+  listening gallery must be built with the repository's canonical generator
+  (`experiments/prosody/listening_gallery.py`) — shared template, manifest schema, QC gate and tests.
+  Never create ad-hoc HTML builders per release or experiment; new functionality improves the canonical
+  generator. Specialized scientific galleries and blind listening tests may use dedicated modes but must
+  reuse the common components when compatible. Every gallery change is verified as a real user experience
+  (rendered page inspected, players actually load/play), not only as manifest validity.
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
   touching checkpoints on a worker (`docs/testing.md`).
 - **Documentation ships with the feature:** every significant new or changed functionality (tool, CLI, evaluator,
