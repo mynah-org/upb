@@ -902,3 +902,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Raw-z boundary readout: z-only = clock+energy+z (0.879 LOTO, ECE .045);
   redundant proxies identified and removable.
 - Word-boundary aux: decodable (0.853) but no multitask benefit (null).
+
+## Pocket Duplex W326 transfer (2026-12-24)
+
+- Raw-z boundary head: noise-robust, alignment-sensitive +-2f, triggers
+  anticipatorily (92% hit, >=320ms early median, window-censored).
