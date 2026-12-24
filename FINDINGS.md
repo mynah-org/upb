@@ -889,3 +889,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Delay decoding cannot fix prefix instability (hold-back collapses,
   lookahead vacuous under causal GRU); trained streaming objectives only.
 - Raw-z boundary head generalizes to new texts (AUROC 0.83).
+
+## Pocket Duplex W322-W323 transfer (2026-12-24)
+
+- Boundary readout on generative z scales: LOTO AUROC 0.879 @40 utts,
+  linear in PCA space (MLP no gain).
+- Objective discrimination (CTC vs hard-CE) underpowered at fine-tune
+  scale; converged runs queued.
