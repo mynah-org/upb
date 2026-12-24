@@ -93,6 +93,19 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (D2 receipt). Review Neon D2-next: PROCEED-WITH-CHANGES,
   ranking F-pre→A adottato ed eseguito
   (`neon_d2next/RECONCILIATION.md`); v3 LOCK_FAILED permanente.
+- **Follow-up 2026-12-24 (dependency restructure)**:
+  `reviews/20261224_followup/` — Neon deps review
+  (RESTRUCTURE-DEPENDENCIES; B+D merged, B0/A0 split, C decoupled;
+  `neon_deps/RECONCILIATION.md`), P0 receipt: scan384 (segnale
+  distribuito, top16=16%), census lv60 (ES 99.2% / DE 97.9% / EN
+  84.6% / IT 30.1% geminate), prefix-drift = calibrazione non ranking
+  (AUC stabile per lunghezza), EOSDUMP invalid per prevalence
+  (cap forzato) → eval free-running SA-E1-DGX-A0PREV2 in corso,
+  words[] bloccato su reperimento artefatti Omni, listening pack
+  A2 costruito e consegnato (rating owner pending), keeper flake =
+  TEST-RACE fixato e verificato 5/5 su worker. V4 battery design
+  draft in `V4_BATTERY_DESIGN.md` (pre-registrazione prima
+  dell'esecuzione). PLAN §13.25.
 
 ## STIT main union + GitHub (2026-12-23, finestra Mac-only)
 

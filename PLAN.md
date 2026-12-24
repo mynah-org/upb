@@ -1500,3 +1500,26 @@ Part A slicing/None/offset fixed; STIT pin-lineage candidate branch
 decision. Neon #5: greedy AVP prototype abandoned as designed; soft-DP
 + broad-class scorer only after D2/D3 gates (calibrated autopsy +
 oracle EOS counterfactuals). Next DGX queue = ROADMAP D0-D5.
+
+### 13.25 Dependency restructure after D2B (2026-12-24; Neon deps review)
+
+PT completeness LOCK_FAILED (lv60 v3 + D2B) blocks only PT-measurer-
+dependent claims (Part A autopsy, D3-on-PT). It does not block:
+non-PT completeness battery + D3 (own v4 pre-registration), TF
+progress probing, distributed EOS interventions, or the Track C
+acoustic leg via listening/DSP/SSL measurers. Neon verdict
+RESTRUCTURE-DEPENDENCIES / PROCEED-WITH-CHANGES
+(`reviews/20261224_followup/neon_deps/`): merge B+D (mechanistic
+progress/patching), split B0 (words[] audit) and A0 (scorer/language
+admissibility) as 0-GPU-h prerequisites, decouple C.
+P0 executed (`reviews/20261224_followup/P0_RECEIPT.md`): 384-head scan
+(broadly distributed signal; layer-band route), lv60 census per
+language (ES 99.2% cleanest; IT 30.1% needs geminate equiv decision;
+EN 84.6%), prefix-drift = calibration drift not ranking loss
+(length-stratified tau in v4), EOSDUMP prevalence invalid by design
+(forced cap) -> free-running prevalence eval queued, words[]
+regeneration blocked on artifact location, Track C blind listening
+pack built (owner rating pending). P1 next: DSP nasal calibration +
+frozen-SSL probe (C), v4 battery + D3 on the admissible language (A),
+TF capture + probes vs clock/VAD baselines + layer-band value-zeroing
+(B+D). PT gates unchanged; budget 214.4/380 GPU-h.

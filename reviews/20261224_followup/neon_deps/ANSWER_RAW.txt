@@ -1,0 +1,233 @@
+END OF INPUT confirmed; 8 files read (`PROMPT.md` + 7 context files: `D2_RECEIPT.md`, `D2B_RECEIPT.md`, `D4_RECEIPT.md`, `RECONCILIATION.md`, `DATASET_TIMING_AUDIT.md`, `PROGRESS_TRACKING_DESIGN.md`, `ROADMAP.md`).
+
+---
+
+## Measured Facts vs. Hypotheses & Bundle Gaps
+
+### MEASURED (from the 8 provided files)
+- **PT completeness lock failed twice under unchanged v3 gates (recall ≥ 0.90, pooled FC ≤ 0.10):**
+  - `lv60` v3 (185/196 measured after equiv fix): `LOCK_FAILED` (`0/912` feasible τ); best-Youden recall 0.735, pooled FC 0.190 (`DROP_LAST1` FC 0.561; `TRUNC_ONLY_30` 0.000, `WRONG_FINAL` 0.056, `DROP_LAST2` 0.143).
+  - Phase-0 autopsy (`d2_autopsy2.py`): final phones are 58% reduced vowels (`ɐ` 51, `ʊ` 39, `ɨ` 17 = 107/185); `REAL` FN concentrates in nasals (6/7 nasal vowels, 4/5 nasal glides); `DROP_LAST1` FC concentrates in oral vowels (75/113 = 66%) and obstruents (24/41 = 58.5%).
+  - **Prefix drift (language-agnostic scoring defect):** 28/185 (15.1%) items have `REAL < τ <= LAST2` (median 133 phones), proving full-sequence scoring loses recall on long items independent of the recognizer.
+  - PT-native CTC head on frozen XLS-R-300M (`HEAD3`, trained on FLEURS `pt_br`, 11.39 h): VAL PER 0.367 (missed 0.25–0.30 gate); top-4 encoder unfreezing failed/diverged; battery `d2b-1` `LOCK_FAILED` (pooled 0/4493 feasible with 2090 cross-language mapping abstentions; PT slice 196/196 measured, recall 0.913 at pooled τ but `DROP_LAST1` FC 0.827 and `WRONG_FINAL` FC 0.816; PT-only best Youden 0.668 @ FC 0.230). FLEURS has no `pt_pt`.
+- **D4 attention & causal ablation (D3A3000, PT 100 items, teacher-forced):**
+  - TF EOS replicates §66 (`ptbase` stop−gt median 0, `ptslow` 1.25× median +1, `pttrunc` −25f median +73).
+  - Aggregate attention mass is invariant across cells (~0.03 spread), while individual heads show content-aligned collapse (`L0H5, L1H13, L21H13, L0H6, L11H13`) or rise (`L1H9`) across `BASE` and content-aligned `SLOW`.
+  - Masking `term10` on those 6/384 heads (`ablcollapse`, `ablrise`, `ablall`) yields median stop-frame shift 0 with bidirectional movement on 8–15/100 items (`-21..+49`), vs `0/100` exact identity on `ablbase` and `ablctrl` (`L5H0`).
+  - `ptbase` vs `ptorig` diverges on 3/100 items (`max |dlogit| 14.2`, capture-vs-nocapture effect). 123 GB of attention `.npz` already reside on `dgx1` (360 GB free).
+- **Data/timing & budget:**
+  - `replay_pvdeespt_trim` PT slice = exactly the 196 battery rows (0.79 h, 28 speakers, no text field); `words[]` re-join covers only **3/196** of the gold panel rows.
+  - Budget: 214.417 / 380 GPU-h recorded (corrected ~212.0 GPU-h), ~165.6 GPU-h remaining; `dgx1` active, `dgx2` read-only. Worker `budget_guard.py` and `tests/` have deploy skew vs local main.
+  - Track C A2 representational causal control is positive; acoustic leg is `INCONCLUSIVE` (measurer calibration).
+
+### HYPOTHESES & UNVERIFIED / MISSING FROM BUNDLE
+- **Missing from bundle:** No D0/D1 receipt (§69c `2j+1` bug-fix rerun) and no listening-pack execution receipt appear in these 8 files; whether D1 locked or failed on the enriched real-PT split is unverified from this bundle.
+- **Unverified hypotheses:** (i) whether EN/IT/DE actually exhibit free-running EOS failures on `D3A3000` large enough to power D3; (ii) whether EN/IT/DE completeness locks once prefix drift and `DROP_LAST1` sub-frame pooling are handled; (iii) `words[]` re-join coverage on non-PT pools and Omni CTC boundary error on short words and PT nasals; (iv) whether the backbone's content-progress representation is nonlinear/multi-layer/distributed across >6 heads or partly carried by acoustic KV history; (v) whether Mimi 80 ms latents preserve PT vowel nasality (`A1-P0` / spectral features).
+
+---
+
+## 1. Critique of the Dependency Graph: Real vs. Artificial Blockers
+
+The owner's core instinct is scientifically right: **PT completeness lock failure is currently acting as an artificial chokepoint over three largely orthogonal programs.** However, simply declaring (A)–(D) "independent" misses two subtle *real* dependencies (prefix drift and cross-language D3 transfer) and misses a major synergy between (B) and (D).
+
+### Real Dependencies (MUST-BLOCK)
+1. **Language-$L$ calibrated completeness measurer $\to$ automated Part A autopsy & automated D3 oracle scoring *on language $L$*.**
+   - You cannot compute valid automated omission rates or $R_{\text{oracle}}$/$H_{\text{oracle}}$ on PT without a locked PT measurer.
+2. **Scoring-formulation fix (`stit.ctc_tail.verify` prefix drift) $\to$ ANY new completeness battery (Direction A).**
+   - *Hidden real blocker*: D2 Phase-0 proved 28/185 long items failed full-sequence scoring where `LAST2` succeeded. Exporting the same scorer unmodified to EN/IT/DE risks inheriting the exact same length-driven recall ceiling.
+3. **D3 oracle recovery ($R_{\text{oracle}}$) $\to$ P2 retrofit guard AND the P3 training-branch choice (EOS-decoupling vs exposure bias).**
+   - If suppressing premature EOS yields garble/silence rather than missing phones, a serving-side verifier/guard has no headroom.
+   - *Cross-language caveat*: $R_{\text{oracle}} \ge 0.50$ on IT/EN proves the *backbone architecture* can recover phones when EOS is suppressed in that language, **not** that PT premature stops are Type 1 rather than PT-specific acoustic derailment.
+4. **Content-vs-clock probe identifiability (B) $\to$ P3 native progress-supervision training.**
+   - Modifying the backbone loss requires knowing whether progress is already computed internally (and lost free-running) vs absent.
+5. **Omni `words[]` error bounding $\to$ using `words[]` as P3 training supervision or Family D weak labels.**
+6. **Calibrated PT nasalization instrument (or locked blind listening pack) $\to$ authoritative Track C A2 acoustic claim & §70 promotion.**
+
+### Artificial Dependencies (MUST-NOT-BLOCK)
+1. **PT completeness lock $\not\to$ Direction A (EN/IT/DE completeness battery + D3 oracle).** PT failed due to PT-specific reduced-vowel finals + `pt-BR`/`pt-PT` dialect mismatch (plus fixable prefix drift).
+2. **PT completeness lock $\not\to$ Direction B (TF progress probe).** TF probing operates on ground-truth audio and known manipulations (`BASE`, `RATE_SLOW`, `PAUSE_INSERT`, `TRUNC_ONLY`, `MISMATCH`); it never calls an ASR completeness scorer.
+3. **PT completeness lock $\not\to$ Direction D (causal interventions on TF EOS).** D4 measures `stop_frame` deltas directly under TF without any ASR measurer.
+4. **PT completeness lock $\not\to$ Direction C (Track C PT nasalization acoustic leg).** Utterance-level tail completeness is a completely different measurement problem from local, position-controlled oral-vs-nasal vowel contrast. Waiting for a full `pt-PT` CTC recognizer to judge 15 minimal pairs is severe over-coupling.
+
+### Recommended Merges and Splits
+- **MERGE (B) + (D) into one "Mechanistic Progress & EOS Circuit" track:** They share the exact same checkpoint (`D3A3000`), the exact same TF manipulation battery, and the already-captured 123 GB attention dump. More importantly, (B)'s validated progress probe supplies the **low-rank distributed subspace** needed for (D)'s causal steering, eliminating blind combinatorial head search.
+- **SPLIT (B0) `words[]` coverage & boundary error audit OUT of (B):** Because PT `words[]` re-join was only 3/196, do not couple the TF progress probe to `words[]` availability. TF progress probes can start immediately using speech bounds + uniform rate-warp/truncation/pause manipulations while `words[]` coverage is audited on CPU in parallel.
+- **SPLIT (A) into (A0) Scorer/Battery Contract Fix + Language Admissibility Screen and (A1) Non-PT Battery + D3 Oracle:** Do not run a non-PT battery until prefix drift is checked and the target language is verified to have actual free-running EOS failures.
+- **DECOUPLE (C) completely** and execute its 0-GPU-h blind listening pack + CPU DSP calibration immediately.
+
+---
+
+## 2. Direction (A): Non-PT Completeness Battery & D3 Oracle Protocol
+
+### Evidence Required Per Language BEFORE Running a Battery
+1. **Free-running EOS failure prevalence (scientific motivation gate):** Measure free-running `EOSDUMP` anomalies on EN, IT, and DE (ratio of generated speech duration to expected phone-rate duration; silent-tail fraction via STIT `speech_bounds`; rough spot-check). **Do not calibrate a battery for a language where `D3A3000` already stops on-time 98% of the time** — D3 would be underpowered ($n < 20$ failing items).
+2. **Mapping & dialect census (CPU, minutes):** `map_phones` coverage $\ge 95\%$ without lossy collapses; explicit audit of equiv rules, NFC collisions, `<pad>==0`, and dialect alignment between recognizer and pool.
+3. **Recognizer baseline competence on real held-out speech:** Standalone PER $\le 0.25$ (or tail-phone posterior sanity check) using already-cached models (`lv60` or `XLSR-53 en/it` already on `dgx1`).
+4. **Pool scale & diversity:** $\ge 150\text{--}200$ items across $\ge 15\text{--}20$ speakers per language. (Note: the v3 minimum of $n=20$ per class is statistically too loose for a 10% FC gate—2/20 has a 95% Wilson CI of `[0.03, 0.30]`.)
+5. **Final-phone salience profile:** Tabulate utterance-final phone classes and estimated durations.
+   - *HYPOTHESIS (phonological prior, verify in pool data):* **Italian (IT)** is the cleanest lock candidate (full unreduced word-final vowels `/a, e, i, o, u/`, cached `XLSR-53 it` snapshot on `dgx1`), *provided* IT shows free-running EOS failures. **English (EN)** has the strongest acoustic models (`lv60` / `XLSR-53 en`), but unreleased final stops (`/p̚, t̚, k̚/`) and final consonant clusters can create a milder `DROP_LAST1` ceiling. **German (DE)** has frequent final schwa `/ə/` and vocalized `-er` (`/ɐ/`), risking partial recurrence of PT's reduced-vowel issue.
+
+### PT Failure Modes: Generalizable vs. PT-Specific
+- **Generalize to EN/IT/DE (MUST fix in v4 contract):**
+  1. **Prefix drift on long utterances** (`REAL < τ <= LAST2`, 28/185 items in D2): full-sequence alignment degrades with utterance length in *any* language. Must test tail-windowed / length-normalized verification and report recall stratified by length ($\le 80$ vs $> 100$ phones).
+  2. **Sub-frame `DROP_LAST1` pooling trap:** Any phone shorter than ~40–60 ms (sub-Mimi-frame, unreleased stop, schwa) is physically near-invisible at 20 ms CTC / 80 ms Mimi resolution. Pooling sub-frame single-phone drops into a single $\le 0.10$ FC denominator causes guaranteed lock failures.
+  3. **Pooled cross-language denominator bug (D2B):** Evaluating a single-language recognizer over pooled multi-language positives injected 2090 abstentions. Batteries must be strictly per-language.
+  4. **Real-wav $\to$ Mimi-TTS domain gap & splice artefacts:** Abrupt cuts leak click cues (optimistic FC); real wavs lack Mimi's 80 ms codec smoothing; synthetic cuts omit free-running TTS defects (`APPEND_BABBLE`, `REPEAT_TAIL`, `MID_SKIP`, `SILENT_TAIL`).
+  5. **Aligner circularity:** Using the scoring recognizer to pick `DROP` cut points correlates cut and score errors.
+- **PT-specific:** `U+028A U+0303` missing from `lv60`; extreme 58% reduced-vowel final density; FLEURS `pt_br` vs `pt-PT` mismatch.
+
+### Minimal Discriminating Battery (v4 Pre-Registered Contract) + Oracle Protocol
+*(Keep PT v1–v3 and D2B `LOCK_FAILED` records untouched; v4 is a new pre-registration for non-PT languages.)*
+
+1. **Mimi-roundtrip bridge (mandatory):** Score BOTH raw real speech and **Mimi-roundtripped real speech** (`wav → Mimi encode → Mimi decode → wav`). Require recall/FC shift $\le 0.03$ (or lock τ directly on Mimi-roundtripped battery items so the operating point matches generated audio).
+2. **Splice hygiene:** Apply 15–25 ms cosine fade + room-noise/silence pad matched to the utterance's own noise floor on every cut; log **excised duration (ms)** on every `DROP` item; prefer an independent boundary source (e.g. Omni/energy/MFA) over the scoring recognizer.
+3. **Non-pooled per-tier gates ($n \ge 80$ per tier, speaker-balanced; every required tier passes independently):**
+   - `COMPLETE_REAL` & `COMPLETE_MIMI_RT`: Recall $\ge 0.90$ overall AND $\ge 0.85$ on long utterances ($>100$ phones, prefix-drift guard).
+   - `TRUNC_30` ($\ge 25$ Mimi frames / 30% cut): FC $\le 0.05$.
+   - `DROP_LAST_SALIENT` (last word or last $\ge 2$ phones with excised duration $\ge 160\text{ ms}$, i.e., $\ge 2$ Mimi frames): FC $\le 0.10$.
+   - `WRONG_FINAL` (cross-faded mismatched final word/2+ phones): FC $\le 0.10$.
+   - `APPEND_BABBLE / REPEAT_TAIL` (append 0.5–1.5 s trailing speech or repeated tail word): False-clean $\le 0.10$ (combined tail-residual / STIT `speech_bounds` leg).
+   - `DROP_LAST1` **stratified (not pooled with above)**: report separately for **salient** ($\ge 80\text{ ms}$, target FC $\le 0.25$ or diagnostic) vs **sub-frame** ($< 80\text{ ms}$, reported explicitly as physical resolution floor).
+   - `LAST2_SELF` control (shortened audio scored against shortened IPA): Recall $\ge 0.85$ (rules out length-rejection shortcut).
+4. **Minimal D3 Oracle Protocol (unlocked only on locked language $L$):**
+   - Select early-stop `EOSDUMP` items ($n \ge 30$ if available; else all failing items $\ge 20$) and late-stop items (`COMPLETE` + $>400\text{ ms}$ trailing silence/babble).
+   - **Matched-seed counterfactuals:** From the exact pre-EOS KV/latent prefix, force `eos_logit = -inf` for $K \in \{+5, +10, +20, +40\}$ frames (0.4–3.2 s) with identical RNG seed.
+   - Measure **$R_{\text{oracle}}(K)$** (incomplete $\to$ complete without triggering babble/repeat/acoustic collapse) and **$H_{\text{oracle}}(K)$** (silence/loop/garble). Pair with a **mandatory 15–20 item blind human spot-listen** to verify recovered tails are intelligible speech.
+   - **Decision rule:** $R_{\text{oracle}} \ge 0.50$ (intelligible) $\to$ Type 1 (P2 Tier-0/Tier-1 guard alive); $R_{\text{oracle}} < 0.30$ $\to$ Type 2/3 (exposure bias; abandon retrofit guard).
+   - *Optional low-cost PT bridge (~0.2 GPU-h, descriptive triage only, NOT an automated gate):* Run the same $+5/+10/+20/+40$ suppression on 20 premature-stop PT items and evaluate by **blind human spot-listen** alone. This directly tests whether PT premature stops behave like Type 1 or Type 2/3 without waiting for a PT recognizer.
+
+---
+
+## 3. Direction (B): Content-vs-Clock Identifiability & Omni `words[]` Error Bounding
+
+### Is a Teacher-Forced Progress Probe Identifiable Separately from a Clock?
+**Yes—if and only if trained exclusively on `BASE` (speaker-disjoint) and evaluated zero-shot on counterfactual manipulations that break time–content collinearity.**
+
+On unmanipulated `BASE` trajectories, $p(t)$ is nearly collinear with elapsed time $t$ and phone count $N$ (consistent with E6's linear $\Delta R^2 \le 0$ on `z_pre_eos`). Crucially, there are **two** non-content shortcuts a TF probe can exploit, not one:
+1. **Pure clock + length:** $f(t, N)$.
+2. **Acoustic VAD / speech-frame integrator (subtle confound!):** Under TF, the backbone sees ground-truth audio frames, so a probe can simply count non-silent frames divided by expected duration from $N$—passing `PAUSE_INSERT` *without ever aligning audio to the phonetic prefix!*
+
+### Required Baselines, Feature Separation & Control Battery
+- **Feature tiers (strictly separate per Neon #3 structural rule):**
+  - *Diagnostic backbone probes (NOT verifier-eligible)*: `z_pre_eos`, multi-layer residual states (e.g., layers `{0, 6, 12, 18, 23}`), and **prefix-attention summary features** (per-head center-of-mass, entropy, quartile/terminal mass). Test both linear and small regularized 2-layer MLP probes (resolves whether E6's null was linear-only or layer-specific).
+  - *Verifier-eligible probes*: target-blind features on frozen Mimi latents only (no hidden state `z`).
+- **Mandatory Baselines (same probe capacity):** Fit (a) pure clock `(t, N, t/N)` and (b) **VAD-clock** `(t_speech, N, t_speech/N)` using STIT `speech_bounds` energy activity. Every neural probe must beat BOTH.
+- **Zero-Shot Counterfactual Controls (probe trained ONLY on `BASE`, speaker-held-out):**
+  1. **`RATE_SLOW` (1.25×–1.5×) & `RATE_FAST` (0.75×–0.8×):** Tests scaling of progress slope with content rate rather than wall clock.
+  2. **`PAUSE_INSERT` (+0.5 s / +1.0 s / +2.0 s natural room silence at a mid-utterance word boundary):** Separates pure clock from speech-gated progress. A content tracker must **plateau** during silence ($\text{slope} \approx 0$) and resume cleanly.
+  3. **`TARGET_MISMATCH` (length-matched wrong IPA) & `SUFFIX_SWAP` (first 70% matches, last 30% replaced with length-matched wrong IPA):** **THE decisive test separating true phonetic alignment from a VAD speech-frame integrator.** On `SUFFIX_SWAP`, a VAD counter still climbs smoothly to 1.0; a true content tracker must follow to ~0.70 and then **stall** (failing to reach terminal completion).
+  4. **`TRUNC_ONLY` (cut last 25–30%, pad with room silence):** Probe must plateau near 0.70–0.75 and never cross terminal completion during trailing silence.
+  5. **Free-running diagnostic transfer (read-only):** Apply the TF-trained probe to `EOSDUMP` free-running trajectories to measure whether the internal progress signal degrades off-policy.
+
+### Explicit Falsification Criteria (for "Representation $R$ Tracks Content Progress")
+Content tracking in representation $R$ is **FALSIFIED** if ANY of the following occurs:
+- **F1 (Clock dominance on warp):** On `RATE_SLOW` (1.25×), predicted progress at $T_{\text{orig}}$ is closer to 1.0 than to 0.80 ($|\hat{p}(T_{\text{orig}}) - 1.0| < |\hat{p}(T_{\text{orig}}) - 0.80|$), or content-aligned MAE fails to beat clock-aligned MAE (paired bootstrap $p > 0.05$).
+- **F2 (Pause drift):** On `PAUSE_INSERT` (+1.0 s), $\hat{p}$ drifts upward during silence by $> 50\%$ of the nominal clock rate ($\Delta\hat{p}_{\text{pause}} > 0.5 \cdot \Delta t_{\text{pause}}/T_{\text{orig}}$).
+- **F3 (VAD-integrator shortcut):** On `SUFFIX_SWAP` or `TARGET_MISMATCH` (length-matched), terminal-completion AUC (`BASE_end` vs `SUFFIX_SWAP_end`) $< 0.75$ or terminal completion still fires within 20 percentage points of `BASE`.
+- **F4 (Truncation false-complete):** On `TRUNC_ONLY`, terminal completion triggers during trailing silence at $> 15\%$ rate.
+
+### Bounding Omni `words[]` Boundary Error Before Trusting Supervision
+Given that `words[]` re-join covered only 3/196 of the PT gold panel and 1–3 Omni frames (20–60 ms) equals 30–100% of short function words:
+1. **Coverage & degenerate-span census (CPU, all pools):** Measure exact re-join coverage per pool (EN/IT/DE/PT/PV). Compute fraction of words with span $\le 40\text{ ms}$ ($\le 2$ Omni frames) or speaking rate $> 50\text{ phones/s}$, stratified by **short words ($\le 3$ phones)** vs **content words ($\ge 4$ phones)** and **PT nasal vs oral words**.
+2. **Cross-estimator macro-bounds (CPU, all rows):** Compare `words[0].start` and `words[-1].end` against independent STIT `speech_bounds` onset/offset, plus check whether STIT internal energy troughs ($>150\text{ ms}$) coincide with Omni word boundaries rather than landing mid-word.
+3. **Perturbation stability check (light GPU, 30 items):** Run Omni on `PAUSE_INSERT` (+0.5 s) and `TRUNC_ONLY`; verify pre-pause boundaries shift $\le 40\text{ ms}$ and post-pause boundaries shift by $+0.5\text{ s} \pm 40\text{ ms}$ (detects global CTC alignment drift).
+4. **Stratified gold spot-audit (1–2 hours human Praat on 20–30 utterances, ~200–300 boundaries):** Stratify across languages, short function words, and PT nasal words to obtain true median and P90 absolute boundary error (ms).
+5. **Pre-registered trust thresholds & structural mitigation:**
+   - Accept as **weak training supervision only** if content-word median error $\le 60\text{ ms}$ ($\le 0.75$ Mimi frame), P90 $\le 160\text{ ms}$ ($\le 2$ Mimi frames), onset/offset median error vs `speech_bounds` $\le 80\text{ ms}$ ($<5\%$ catastrophic $>300\text{ ms}$), and PT nasal-vs-oral median error gap $\le 40\text{ ms}$.
+   - **Mitigation:** Mask out/down-weight short function words ($\le 3$ phones or $<160\text{ ms}$), apply $\pm 1$ Mimi-frame boundary-transition ignore zones or Huber loss on cumulative duration-weighted progress, drop rows where `words[]` disagrees with `speech_bounds` by $>250\text{ ms}$, and **never** use raw `words[]` as an evaluation gate.
+
+---
+
+## 4. Direction (C): Track C PT Nasalization Acoustic Leg
+
+*(Note: Verify D0/D1 status first at 0 GPU-h since no D1 receipt is in this bundle.)*
+
+### Ranking by Evidentiary Value per GPU-Hour
+| Rank | Alternative | Est. Cost | Evidentiary Value / GPU-h & Scientific Role |
+|---|---|---|---|
+| **1** | **Blind human listening pack** (`build_listening_pack.py`, 90 files, 15 pairs + clean anchors, already smoke-tested) | **0 GPU-h** (~15m CPU + ~30m blind rating) | **Highest.** Measurer of record (ROADMAP P0-6). Immune to CTC peakiness, `lv60` missing `U+028A U+0303`, dialect mismatch, and Mimi-to-ASR domain shift. Add 20% duplicate pairs for intra-rater reliability and require $\ge 90\%$ clean-anchor accuracy for session validity. |
+| **2** | **Direct acoustic / DSP measures in peak vowel-nucleus window** (STIT `dsp_features`: `A1-P0`, `A1-P1`, `B1`, nasal-band energy ratio, speaker/vowel-normalized) | **~0 GPU-h** (CPU minutes) | **Very high if calibrated (below).** Zero vocabulary/dialect bias; directly measures physical nasal-tract coupling. Fast enough to score sweeps once calibrated against Rank 1 + negative controls. |
+| **3** | **Frozen SSL / latent linear or contrastive probe on peak vowel nuclei** (cached `XLS-R-300M` layers `{8,10,12,16}` or Mimi latents; speaker-disjoint, flanking-masked) | **~0.1–0.3 GPU-h** (single forward pass, disk-streamed) | **High.** Bypasses CTC peakiness and missing IPA tokens while exploiting pretrained multilingual acoustic representations already on `dgx1`. Must pass flanking-masking gate. |
+| **4** | **Alternative pretrained multilingual phonetic recognizer swap** (F-D: e.g., Allosaurus / Wav2Vec2-Phoneme) | **~0.2–0.4 GPU-h** | **Moderate.** Risk of repeating CTC peakiness and `pt-BR`/`pt-PT` bias; screen only if Ranks 1–3 disagree or leave an open gap. |
+| **5** | **Training a new `pt-PT` CTC recognizer** (CV bulk download + training) | **3–10+ GPU-h** | **Lowest (DO NOT DO FOR TRACK C).** Massive engineering/compute cost for an utterance-level ASR system when Track C only needs a local, position-controlled oral-vs-nasal contrast measurer. |
+
+### Calibration That Makes a Direct Acoustic Measure a Valid Gate Instrument (Not Just Descriptive)
+A raw shift in `A1-P0` or nasal-band energy is only descriptive because **muffling, low-pass filtering, noise, pitch drop, or vowel-height shifts can mimic nasality.** To promote a direct acoustic measure to a **valid gate**, require ALL 7 pre-registered criteria (locked blind to A2 steered outputs):
+1. **Frozen mechanical windowing:** Center on peak vocalic energy ($\pm 20\text{ ms}$) or middle 50% of voiced nucleus, excluding $\pm 25\text{ ms}$ transition edges to prevent nasal-consonant coarticulation leakage. Record unvoiced/short abstentions with missing-item bounds.
+2. **Per-vowel-quality speaker-disjoint discrimination on real PT:** Because high vowels (`/i, u/`) naturally have low $F_1$ near $P_0$, compute discrimination **per vowel quality** ($n \ge 30$ oral and $n \ge 30$ nasal per quality, speaker-disjoint), normalized against each speaker's oral-vowel baseline. Require per-vowel AUC $\ge 0.85$ (or recall $\ge 0.80$ at twin FA $\le 0.15$).
+3. **Mimi-codec roundtrip invariance:** Evaluate the exact DSP pipeline on `Real → Mimi encode/decode → Real`. Require AUC $\ge 0.80$ and rank correlation $r \ge 0.85$ vs raw real audio. If Mimi erases `A1-P0` / `B1` separation, disqualify the feature for Mimi-generated TTS.
+4. **Muffling & acoustic-degradation immunity (anti-confuser gate — mandatory):** Apply non-nasal degradations to clean **oral** vowels: low-pass filter (1.5 / 2.5 kHz), additive noise (10 / 15 dB SNR), gain ($\pm 6\text{ dB}$), pitch shift ($\pm 2$ st), plus `random` and `notarget` steering cells. False-nasal rate must stay $\le 0.10\text{--}0.15$ at the locked threshold—or pair the nasal score with a **spectral-clarity/HNR/F2–F3 preservation guard** that rejects degraded/muffled audio before scoring nasality.
+5. **Context-isolation control:** Verify separation holds in purely oral flanking contexts (`C_oral Ṽ C_oral` vs `C_oral V C_oral`), not just next to nasal consonants.
+6. **Clean TTS anchor calibration:** On unsteered `clean_host` vs `clean_mod` TTS generations, require paired sign consistency $\ge 85\%$ and AUC $\ge 0.85$.
+7. **Cross-instrument concordance with blind human listening:** Verify directional agreement with Rank 1's 15-pair blind ratings; human ears override DSP if they conflict.
+
+---
+
+## 5. Direction (D): Distributed Causal Interventions Without Search-Space Explosion
+
+### Diagnosis of D4's Single-Head / 6-Head Null
+- **MEASURED:** Masking `term10` on 6/384 heads (1.56% of heads) produced 8–15/100 bidirectional shifts vs `0/100` on `L5H0`.
+- **HYPOTHESES for why median shift was 0:**
+  1. **Head redundancy:** 378 untouched heads still read the prefix.
+  2. **Softmax renormalization confound:** Setting `term10` attention logits to $-\infty$ dumps probability mass onto *arbitrary earlier prefix or acoustic keys*, generating bidirectional noise rather than clean "terminal unseen" semantics.
+  3. **Wrong span or wrong stream:** Progress may be tracked via a moving cursor across the *full* prefix, or under TF `BASE` the ground-truth acoustic end in the forced audio stream already anchors EOS at `gt_len` even when 6 heads are perturbed.
+
+### Coarse-to-Fine 4-Step Causal Ladder (~1.5–3 GPU-h total, avoiding $\binom{384}{k}$ search)
+- **Step 0 (0 GPU-h — mine the existing 123 GB `.npz` on `dgx1` FIRST):** Score all **384 heads** on the existing `ptbase`/`ptslow`/`pttrunc` dumps for content-aligned center-of-mass tracking and `BASE`-vs-`TRUNC_ONLY` divergence. Plot the cumulative importance curve across heads to see immediately whether the circuit is sparse (~15–30 heads) or broadly distributed (>100 heads).
+- **Step 1 — Layer-Band Value-Zeroing Knockout (~7 runs, NOT 384):**
+  - Replace bare softmax masking with **value-output zeroing** (or mean-ablation of the attention contribution from the masked keys) to eliminate softmax renormalization noise.
+  - Knock out `ABL-TERM` (last $k$ phonetic tokens, explicitly excluding prompt/special tokens) across **all 16 heads** in 4 layer bands (`L0–5`, `L6–11`, `L12–17`, `L18–23`) + `ALL_LAYERS` (5 runs), plus matched-width `ABL-EARLY` and `ABL-MID` controls on `ALL_LAYERS` (2 runs).
+  - *Discriminating outcome:* If `ALL_LAYERS ABL-TERM` causes large positive (delayed) EOS shifts while `ABL-EARLY` $\approx 0$, attention causality is proved and localized to specific layer bands. If even `ALL_LAYERS ABL-TERM` is inert, terminal-prefix attention is NOT the causal bottleneck—pivot immediately to residual-stream / acoustic-KV patching.
+- **Step 2 — Cross-Condition Activation Patching (Interchange Intervention, ~8 runs):**
+  - Stays on-manifold and tests distributed representations across all heads simultaneously without guessing which heads matter.
+  - **Same utterance, same acoustic prefix up to step $t^*$:**
+    - *Delay test:* Patch residual-stream (or attention-block output) from `RATE_SLOW` or `TRUNC_ONLY` (uncompleted state) into `BASE` near `gt_len` across the 4 layer bands.
+    - *Trigger test:* Patch residual-stream from `BASE`-near-end into `TRUNC_ONLY` (or `BASE` at $0.75 T$).
+  - *Specificity controls:* Cross-utterance patch at matched progress fraction (tests general progress variable vs utterance memorization) vs early-progress patch (`0.3 T`, must not trigger EOS).
+- **Step 3 — Probe-Guided Low-Rank Subspace Steering (bridges B $\to$ D, ~5 runs):**
+  - Using Direction B's control-validated progress probe in the layer band localized by Step 2, extract the low-rank progress subspace (rank 1–8) spanning all heads.
+  - Steer $h_l' = h_l + \alpha \Delta_{\text{progress}}$ ($\alpha \in \{-2, -1, 0, +1, +2\}$) vs a **norm-matched orthogonal random direction** in the same layer. Monotonic bidirectional EOS control (negative $\alpha$ delays, positive $\alpha$ advances, orthogonal control $\approx 0$) proves a distributed causal progress variable in 5 runs.
+- **Step 4 (conditional):** Only if Step 1/0 shows sharp head sparsity, test cumulative top-$K$ heads ($K \in \{16, 32, 64\}$) ranked by Step 0 against random-$K$ controls.
+
+---
+
+## 6. Confounders, "Do Not Do" List & Prioritized Roadmap (P0–P3)
+
+### Top Confounders & Leakage Risks
+1. **Prefix drift in `stit.ctc_tail.verify` (MEASURED):** Silently caps recall on long utterances across *all* languages unless fixed/stratified.
+2. **Mimi-codec roundtrip gap:** Calibrating completeness (A) or nasalization DSP/SSL (C) on raw real audio without verifying Mimi-roundtrip invariance hides codec-induced failure.
+3. **VAD speech-integrator masquerading as content tracking (B):** Passes `BASE` and `PAUSE_INSERT`; only caught by length-matched `TARGET_MISMATCH` / `SUFFIX_SWAP`.
+4. **Plan leakage in verifiers (B/P2):** Never use hidden states `z` (which encode the model's own hallucinated plan) as a serving verifier; keep diagnostic probes (`z`/attention) separate from target-blind acoustic/latent verifiers.
+5. **Muffling/degradation & flanking-nasal leakage (C):** Degraded oral audio shifts `A1-P0`; bidirectional SSL leaks adjacent `/m, n, ɲ/`.
+6. **Softmax renormalization noise in attention ablation (D):** Masking logits redistributes mass unpredictably; use value-zeroing or activation patching.
+7. **Infrastructure & measurement hygiene (MEASURED):** `ptbase` vs `ptorig` capture discrepancy (3/100 items); worker `budget_guard.py` and `tests/` deploy skew; unified-memory OOM risk on `dgx1` (always disk-stream extractions, CPU jobs via `$STAGE/cpu.sh`); 123 GB attention `.npz` footprint against the 100 GB free-disk guard.
+
+### "Do Not Do" List
+- **DO NOT** weaken PT v3/D2B lock gates or pool out-of-inventory languages to manufacture a pass.
+- **DO NOT** fine-tune XLS-R further on FLEURS `pt_br` or unverified mirrors (`remynd/common_voice_pt_pt`).
+- **DO NOT** launch Mozilla CV `pt-PT` bulk procurement/training now to unblock Track C or EOS research.
+- **DO NOT** run further small-subset/single-head softmax-masking ablations on `BASE` without first mining the existing 123 GB dump and moving to layer-band value-zeroing / activation patching.
+- **DO NOT** build P2 retrofit guards or P3 native progress-supervision training before D3 oracle ($R_{\text{oracle}}$) and Direction B falsification controls settle their respective forks.
+- **DO NOT** use raw `words[]` as an evaluation gate or supervise short function words ($\le 3$ phones) without error bounds and duration weighting.
+- **DO NOT** accept a direct DSP nasal metric as a Track C gate without Mimi-roundtrip invariance, per-vowel stratification, and muffling negative controls.
+- **DO NOT** save additional multi-tens-of-GB raw attention `.npz` dumps; compute compact per-head/per-band summaries on the fly and prune superseded scratch dumps after archiving summaries.
+
+### Prioritized Roadmap P0–P3
+*(Budget envelope: 214.4 / 380 GPU-h used; ~165.6 GPU-h remaining on `dgx1`. Total P0–P2 diagnostic spend below is **~6–11 GPU-h**, <7% of remaining budget, resolving every major fork before any P3 training.)*
+
+| Priority | Work Package | Rough GPU-h (`dgx1`) | Exit / Branch Criterion |
+|---|---|---:|---|
+| **P0 (Immediate, ~0 GPU-h)** | **P0.1 Hygiene:** Verify D0/D1 (§69c) status; reconcile worker `budget_guard.py` + `tests/` hashes; plan disk retention for 123 GB D4 `.npz`.<br>**P0.2 Track C Rank 1:** Package & blind-rate the **90-file listening pack** (`build_listening_pack.py`, clean anchors + repeats).<br>**P0.3 Dir D Step 0:** CPU 384-head content-tracking scan on existing 123 GB `ptbase`/`ptslow`/`pttrunc` dump.<br>**P0.4 Dir A0+B0 CPU screens:** (i) Measure free-running `EOSDUMP` stop-failure rates on EN/IT/DE/PV/PT; (ii) `map_phones` + final-phone salience census on EN/IT/DE; (iii) diagnose `stit.ctc_tail.verify` prefix drift on CPU; (iv) measure `words[]` re-join coverage & `speech_bounds` agreement across all pools. | **0.0 – 0.3** | Authoritative human verdict on Track C A2; head-sparsity curve for D; admissible non-PT language selected for A1; prefix-drift fix defined; `words[]` coverage known. |
+| **P1 (Discriminating Fork Resolution)** | **P1.1 Track C Rank 2+3:** CPU DSP nasalization calibration (7-point gate incl. Mimi-RT & muffling controls); if needed or as cross-check, disk-streamed frozen `XLS-R-300M` layer `{8,10,12,16}` linear/contrastive probe with flanking-masking, cross-checked against P0.2.<br>**P1.2 Dir A1 (Non-PT Battery v4 + D3 Oracle):** Pre-registered v4 non-pooled battery (Mimi-RT, fade+pad splices, excised-duration log, babble/repeat leg, prefix-drift fix) on top admissible language from P0.4; if `LOCKED`, run D3 matched-seed EOS suppression (`+5/+10/+20/+40`) + 20-item blind spot-listen. *(Optional +0.2 GPU-h: 20-item PT D3 suppression judged by blind human spot-listen as descriptive transfer check.)*<br>**P1.3 Dir B+D Merged:** Compact activation capture (`z_pre_eos`, 4–6 residual layers, compact attention summaries) on `BASE` / `RATE_SLOW` / `PAUSE_INSERT` / `TRUNC_ONLY` / `TARGET_MISMATCH` / `SUFFIX_SWAP` $\to$ CPU probes vs Clock+VAD baselines; Step 1 layer-band value-zeroing `ABL-TERM` vs `ABL-EARLY` (7 runs) + Step 2 cross-condition residual patching (8 runs). | **2.5 – 4.5**<br>*(C: 0.2–0.5; A1+D3: 1.0–1.5; B+D: 1.3–2.5)* | Track C calibrated automated measurer (or listening pack stands as primary); $R_{\text{oracle}}$ settles Type 1 vs Type 2/3; B falsifies or validates content tracking; D localizes causal layer band / mechanism. |
+| **P2 (Gated Follow-Through)** | **P2.1 Dir D Step 3 (if P1.3 probe passes controls):** Probe-guided low-rank subspace steering ($\alpha \in \{-2..+2\}$ vs orthogonal random control) in localized band.<br>**P2.2 EOS Mitigation Branch (gated on P1.2 $R_{\text{oracle}}$):** *Type 1 ($\ge 50\%$)* $\to$ Tier-0 zero-param guard first, then target-blind Tier-1 latent soft-DP verifier (Neon #3 Q3 battery); *Type 2/3 ($<30\%$)* $\to$ skip guard, design rollout/exposure-bias mitigation.<br>**P2.3 (Optional, only if PT automated completeness still required):** Mozilla CV `pt-PT` bulk dump (accent-filtered, CC0 receipt) + v4 battery. | **3.0 – 6.0**<br>*(+3–5 if P2.3 triggered)* | Causal proof of distributed progress control (D); validated serving-side headroom or clear go-signal for training-side exposure-bias work. |
+| **P3 (Training-Side, Separate Pre-Reg & Owner GO)** | Matched Track S 3-arm training (baseline vs audited/duration-weighted `words[]` auxiliary alignment loss vs aux + zero-init EOS gate, OR noisy-context/scheduled-sampling rollout arm if Type 2/3 dominated), gated on multi-language retention & locked v4 completeness. | **15 – 30** | Matched gain on free-running EOS without phonetic/retention regression. |
+
+---
+
+## Verdict
+
+**RESTRUCTURE-DEPENDENCIES / PROCEED-WITH-CHANGES**
+
+1. **Accept the owner's decoupling directive**, with two structural refinements: **(i) merge (B) and (D)** into a single mechanistic progress/patching track (starting with a 0-GPU-h 384-head scan of the existing 123 GB dump), and **(ii) isolate `words[]` auditing (B0) and scorer prefix-drift fixing (A0)** as 0-GPU-h CPU prerequisites before launching any new completeness battery or supervision design.
+2. **Do not treat PT completeness failure as a blocker on Track C A2, TF progress probing, distributed patching, or non-PT completeness/D3**—and conversely, **do not bypass** the real blockers: (a) fixing prefix drift and confirming non-PT free-running EOS failures before running Direction A; (b) enforcing `SUFFIX_SWAP`/`TARGET_MISMATCH` and VAD-clock baselines in Direction B; (c) executing the 0-GPU-h blind listening pack and the 7-point calibration (especially Mimi-roundtrip and muffling negative controls) before promoting any DSP nasal metric in Direction C; and (d) replacing small-subset softmax masking with layer-band value-zeroing and cross-condition activation patching in Direction D.
+3. **Scientific discipline remains intact:** PT v1–v3 and D2B `LOCK_FAILED` records stay permanently sealed; any non-PT v4 battery is a new pre-registration; and all P0–P2 diagnostic forks can be resolved within **~6–11 GPU-h** (~4–7% of the remaining 165.6 GPU-h budget) before committing to P3 training. *(This is an independent scientific review, not an implementation test, release gate, or owner GO.)*
