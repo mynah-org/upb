@@ -705,31 +705,33 @@ def main(argv: list[str]) -> int:
     def _save_probe_item(idx, per_layer, zlist):
         """Flush one item's residual capture to probe/item_{idx:05d}.npz:
         L{L} float16 [steps, batch, d] per captured layer + z_pre_eos
-        float16 [steps, d]. Fail-closed on per-layer step-count mismatch
-        or z/layer step mismatch (alignment must be exact)."""
+        float16 [steps, d], each with its il_hook step tags (L{L}_steps,
+        z_steps). Step-tagged (smoke: z had one extra call vs layers);
+        analysis intersects on tags. Fail-closed only on 0 steps."""
         os.makedirs(probe_dir, exist_ok=True)
         payload = {}
-        steps_ref = None
+        n0 = None
         for L in probe_layers:
-            arrs = per_layer.get(L, [])
-            if not arrs:
+            tagged = per_layer.get(L, [])
+            if not tagged:
                 raise RuntimeError(f"probe item {idx}: layer {L} captured 0 steps")
-            a = np.stack([t.detach().cpu().numpy() for t in arrs]).astype(np.float16)
-            if steps_ref is None:
-                steps_ref = a.shape[0]
-            elif a.shape[0] != steps_ref:
-                raise RuntimeError(
-                    f"probe item {idx}: layer {L} steps {a.shape[0]} != {steps_ref}")
+            tagged = sorted(tagged, key=lambda kv: kv[0])
+            a = np.stack([t.detach().cpu().numpy() for _s, t in tagged]).astype(np.float16)
             payload[f"L{L}"] = a
-        z = np.asarray(zlist, dtype=np.float32).astype(np.float16) \
-            if zlist else np.zeros((0, 0), dtype=np.float16)
-        if steps_ref is not None and z.shape[0] != steps_ref:
-            raise RuntimeError(
-                f"probe item {idx}: z_pre_eos steps {z.shape[0]} != layer steps {steps_ref}")
-        payload["z_pre_eos"] = z
+            payload[f"L{L}_steps"] = np.array([s for s, _t in tagged], dtype=np.int64)
+            n0 = a.shape[0] if n0 is None else n0
+        zt = sorted(zlist or [], key=lambda kv: kv[0])
+        if zt:
+            payload["z_pre_eos"] = np.stack(
+                [t.detach().cpu().numpy() if hasattr(t, "detach") else np.asarray(t)
+                 for _s, t in zt]).astype(np.float16)
+            payload["z_steps"] = np.array([s for s, _t in zt], dtype=np.int64)
+        else:
+            payload["z_pre_eos"] = np.zeros((0, 0), dtype=np.float16)
+            payload["z_steps"] = np.zeros((0,), dtype=np.int64)
         payload["layers"] = np.array(probe_layers, dtype=np.int64)
         np.savez(os.path.join(probe_dir, f"item_{idx:05d}.npz"), **payload)
-        return int(steps_ref or 0)
+        return int(n0 or 0)
 
     load = serving.PhonemeBatchTTS.load
 
@@ -744,7 +746,7 @@ def main(argv: list[str]) -> int:
             state["logits"].append(float(output.detach().float().reshape(-1)[0]))
             if probe_enabled and state["armed"] is not None \
                     and state["probe_z"] is not None:
-                state["probe_z"].append(z[0])
+                state["probe_z"].append((state["step"] - 1, z[0]))
 
         fl.out_eos.register_forward_hook(eos_hook)
 
@@ -772,7 +774,8 @@ def main(argv: list[str]) -> int:
                         x = out.detach()
                         if x.ndim != 3 or x.shape[1] != 1:
                             return None  # generation steps only (seq==1)
-                        state["probe_current"][L].append(x[:, 0, :].float().cpu())
+                        state["probe_current"][L].append(
+                            (state["step"] - 1, x[:, 0, :].float().cpu()))
                         return None
                     return _hook
                 _layers[_L].register_forward_hook(_mk(_L))

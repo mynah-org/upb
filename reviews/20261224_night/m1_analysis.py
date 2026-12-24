@@ -103,13 +103,35 @@ def cell_arrays(root, cell, manifest_by_file):
         data = it["data"]
         z = data.get("z_pre_eos")
         if z is None or len(z) == 0: continue
-        layers = sorted(int(k[1:]) for k in data if k.startswith("L") and k[1:].isdigit())
-        feats = {"z": z.astype(np.float64)}
-        for L in layers:
-            a = data[f"L{L}"].astype(np.float64)
-            feats[f"L{L}"] = a[:, 0, :] if a.ndim == 3 else a
-        n = len(z)
-        t = np.arange(n)
+        layers = sorted(int(k[1:]) for k in data if k.startswith("L") and k[1:].isdigit()
+                        and f"L{k[1:]}_steps" in data)
+        # step-tagged alignment: intersect z steps with every layer's steps
+        zsteps = data.get("z_steps")
+        if zsteps is not None and layers:
+            common = set(int(x) for x in zsteps)
+            for L in layers:
+                common &= set(int(x) for x in data[f"L{L}_steps"])
+            common = sorted(common)
+            if not common:
+                continue
+            def _take(arr, steps_arr):
+                pos = {int(s): i for i, s in enumerate(steps_arr)}
+                idx = [pos[s] for s in common]
+                return arr[idx]
+            feats = {"z": _take(z.astype(np.float64), zsteps)}
+            for L in layers:
+                a = data[f"L{L}"].astype(np.float64)
+                a = a[:, 0, :] if a.ndim == 3 else a
+                feats[f"L{L}"] = _take(a, data[f"L{L}_steps"])
+            t_ofs = np.array(common, dtype=np.float64)
+        else:
+            feats = {"z": z.astype(np.float64)}
+            for L in layers:
+                a = data[f"L{L}"].astype(np.float64)
+                feats[f"L{L}"] = a[:, 0, :] if a.ndim == 3 else a
+            t_ofs = np.arange(len(z), dtype=np.float64)
+        n = len(t_ofs)
+        t = t_ofs
         if kind == "slow":
             p = np.array([manip_progress("slow", int(x), T) for x in t])
             speech_end_manip = T + T // 4
