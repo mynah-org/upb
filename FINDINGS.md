@@ -832,3 +832,17 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   EN-only teacher must not scale multilingual; native teachers required.
 - **z-advisory LOUO (W295):** production protocol honest AUROC .894 vs
   clock .838 on held-out texts; shipped in-sample .913.
+
+## Pocket Duplex W300–W302 transfer (2026-12-24, PD HEAD 4352a8f)
+
+- W300: Pocket internal z state predicts realized word boundaries in
+  generated speech (AUROC 0.750 vs elapsed-clock 0.276); realized WER 1.073
+  scopes the claim to realized-not-intended content. Candidate mechanism for
+  UPB generation-progress diagnostics.
+- W301: causal streaming smoke cost: Mimi encoder 6.88 ms/frame + adapter
+  0.88 ms/frame on CPU (80 ms budget); Mimi streaming state 134 MB dominant.
+- W302: NeuDecide abstained on all 240 prefix decisions of non-command
+  speech (no early-call hallucination); command dynamics untested.
+- Multilingual multi-teacher design (PD experiments/): teacher-reliability
+  weighting, UPB phonetic auxiliary head, staged training; Kroko-IT encoder
+  trajectory extraction blocked by sherpa streaming graph.
