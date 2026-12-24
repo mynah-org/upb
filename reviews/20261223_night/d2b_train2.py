@@ -159,7 +159,10 @@ def save_checkpoint_atomic(model, fx, vocab, out_dir):
     json.dump(vocab, open(os.path.join(tmp, "vocab.json"), "w"), ensure_ascii=False)
     assert os.path.exists(os.path.join(tmp, "preprocessor_config.json"))
     if os.path.exists(out_dir):
-        os.rename(out_dir, out_dir + f".old{os.getpid()}")
+        old = out_dir + f".old{os.getpid()}.{int(time.time())}"
+        if os.path.exists(old):
+            shutil.rmtree(old)
+        os.rename(out_dir, old)
     os.rename(tmp, out_dir)
 
 

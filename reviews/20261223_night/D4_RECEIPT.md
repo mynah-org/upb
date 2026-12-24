@@ -94,6 +94,18 @@ D2B training: ablcollapse (L0H5,L1H13,L21H13,L0H6,L11H13), ablrise
 Worker tests caught two kv0 shape bugs in the new mask helper
 before any GPU run (tests/test_tf_attn_abl.py, 5/5 pass after fix).
 
+Readout (paired stop deltas vs ptbase, 100 items each): ablcollapse
+median 0 (92 exact, range -18..+49), ablrise median 0 (90 exact,
+-21..+15), ablall median 0 (85 exact, -21..+11); fired 100/100 in
+all cells. No systematic firing shift from terminal-prefix ablation
+of the candidate heads; non-zero deltas are bidirectional. Controls
+ablbase (fork, no flags) and ablctrl (non-candidate L5H0) queued to
+bound fork/trim background. First TFABL attempt failed at evaluator
+argparse (--ablate leaked into ev_rest); fixed via tested
+strip_own_flags and rerun as TFABL2 (above numbers). Receipt
+"ablate" field landed in the end-receipt dict after ablcollapse/
+ablrise had already spawned (their spec is in queue provenance).
+
 Pre-existing finding (untouched tf_attn.py, sha 249827c1…):
 5 tests in tests/test_tf_attn_capture.py fail on dgx1
 (test_captured_weights_* shape expectations: got [B,H,KV] nested,
