@@ -58,6 +58,8 @@ def time_mask_flags(T, rng, prob=0.05, span=10):
 
 
 def load_rows(rows, vocab, stit_src):
+    """Metadata only (path + ids): raw audio is streamed during extraction
+    (kernel OOM twice with all audio + features resident)."""
     sys.path.insert(0, stit_src)
     from stit.ctc_tail import expected_phones
     out = []
@@ -69,48 +71,75 @@ def load_rows(rows, vocab, stit_src):
         except KeyError as exc:
             oov.append((r["filename"], str(exc)))
             continue
-        x, sr = sf.read(r["audio"], dtype="float32", always_2d=True)
-        assert sr == 16000, (r["audio"], sr)
-        out.append({"filename": r["filename"], "x": x.mean(axis=1), "ids": ids})
+        out.append({"filename": r["filename"], "audio": r["audio"], "ids": ids})
     return out, oov
 
 
+def read_x(path):
+    x, sr = sf.read(path, dtype="float32", always_2d=True)
+    assert sr == 16000, (path, sr)
+    return x.mean(axis=1)
+
+
 @torch.no_grad()
-def extract_features(model, fx, items, device, batch=32):
-    """Projected (pre-encoder) features per row: [T_i, D] float16 arrays.
+def _extract_batch_arrays(model, fx, xs, device):
+    """Projected (pre-encoder) features for one batch of raw arrays.
 
     Manual feature_extractor + feature_projection under no_grad/eval --
     exactly the tensor Wav2Vec2Model feeds its encoder (masking is a
     train-mode-only step we replace with our own time-mask)."""
     model.eval()
     w2v = model.wav2vec2
-    feats = [None] * len(items)
-    order = sorted(range(len(items)), key=lambda i: len(items[i]["x"]))
-    for s0 in range(0, len(order), batch):
-        idxs = order[s0:s0 + batch]
-        maxlen = max(len(items[i]["x"]) for i in idxs)
-        iv = torch.zeros(len(idxs), maxlen)
-        am = torch.zeros(len(idxs), maxlen, dtype=torch.long)
-        for j, i in enumerate(idxs):
-            x = items[i]["x"]
-            inp = fx(x, sampling_rate=16000, return_tensors="pt").input_values[0]
-            clean = torch.zeros(maxlen)
-            clean[:len(inp)] = inp
-            iv[j] = clean
-            am[j, :len(inp)] = 1
-        ext = w2v.feature_extractor(iv.to(device))
-        proj = w2v.feature_projection(ext.transpose(1, 2))
-        if isinstance(proj, tuple):  # transformers 4.56 returns (hidden, ...)
-            proj = proj[0]
-        lens = model._get_feat_extract_output_lengths(am.sum(dim=1).cpu()).tolist()
-        h = proj.cpu()
-        for j, i in enumerate(idxs):
-            feats[i] = h[j, :int(lens[j])].half().numpy()
-    return feats
+    maxlen = max(len(x) for x in xs)
+    iv = torch.zeros(len(xs), maxlen)
+    am = torch.zeros(len(xs), maxlen, dtype=torch.long)
+    for j, x in enumerate(xs):
+        inp = fx(x, sampling_rate=16000, return_tensors="pt").input_values[0]
+        clean = torch.zeros(maxlen)
+        clean[:len(inp)] = inp
+        iv[j] = clean
+        am[j, :len(inp)] = 1
+    ext = w2v.feature_extractor(iv.to(device))
+    proj = w2v.feature_projection(ext.transpose(1, 2))
+    if isinstance(proj, tuple):  # transformers 4.56 returns (hidden, ...)
+        proj = proj[0]
+    lens = model._get_feat_extract_output_lengths(am.sum(dim=1).cpu()).tolist()
+    h = proj.cpu()
+    # float32 cache: float16 rounding amplified by trained-head weights
+    # broke equivalence (rel 1.53 with init head vs 5e-3 random head).
+    return [h[j, :int(lens[j])].numpy() for j in range(len(xs))]
+
+
+@torch.no_grad()
+def extract_to_disk(model, fx, items, device, cache_dir, batch=1):
+    """Streamed per-row extraction (batch=1) to .npy files, bounded RAM.
+
+    Batch=1 is deliberate (equivalence finding): padded-batch extraction
+    lets conv/pos-conv edge effects from projection-of-zero pad frames
+    leak into valid-edge features -- invisible with a random head
+    (rel 5e-3) but rel 1.53 with a trained head. Single-row extraction
+    matches single-stream serving exactly at both edges."""
+    os.makedirs(cache_dir, exist_ok=True)
+    paths = [None] * len(items)
+    for i, it in enumerate(items):
+        if i and i % 200 == 0:
+            print(f"  extract {i}/{len(items)}", flush=True)
+            torch.cuda.empty_cache()
+        arr = _extract_batch_arrays(model, fx, [read_x(it["audio"])], device)[0]
+        p = os.path.join(cache_dir, f"feat_{i:05d}.npy")
+        np.save(p, arr)
+        paths[i] = p
+    torch.cuda.empty_cache()
+    return paths
+
+
+def load_feats(paths, idxs):
+    return [np.load(paths[i]) for i in idxs]
 
 
 def collate_feats(feats, ids_list, idxs, rng=None, augment=False):
-    rows = [feats[i] for i in idxs]
+    rows = load_feats(feats, idxs) if isinstance(feats[idxs[0]], str) \
+        else [feats[i] for i in idxs]
     maxlen = max(r.shape[0] for r in rows)
     D = rows[0].shape[1]
     x = torch.zeros(len(rows), maxlen, D)
@@ -203,50 +232,51 @@ def build_model(backbone_dir, vocab, device):
 
 
 def equivalence_selftest(model, fx, items, device):
-    """Native CTC loss (eval mode, no augmentation) vs cached-feature head
-    loss on the same batch must agree (review gate for v2)."""
+    """Per-row batch=1: native CTC loss (eval, no augmentation) vs manual
+    encoder-path loss on single-row-extracted features must agree.
+    (Padded-batch extraction diverges at conv edges with trained heads;
+    per-row is the serving-aligned comparison.)"""
     model.eval()
     sub = items[:4]
-    # native path
-    maxlen = max(len(r["x"]) for r in sub)
-    iv = torch.zeros(len(sub), maxlen)
-    am = torch.zeros(len(sub), maxlen, dtype=torch.long)
-    for j, r in enumerate(sub):
-        inp = fx(r["x"], sampling_rate=16000, return_tensors="pt").input_values[0]
-        clean = torch.zeros(maxlen)
-        clean[:len(inp)] = inp
-        iv[j] = clean
-        am[j, :len(inp)] = 1
-    labels = torch.full((len(sub), max(len(r["ids"]) for r in sub)), -100, dtype=torch.long)
-    for j, r in enumerate(sub):
-        labels[j, :len(r["ids"])] = torch.tensor(r["ids"])
-    with torch.no_grad():
-        native = float(model(input_values=iv.to(device), attention_mask=am.to(device),
-                             labels=labels.to(device)).loss)
-        feats = extract_features(model, fx, sub, device, batch=4)
-        x, lens, targets, tlens = collate_feats(feats, [r["ids"] for r in sub],
-                                                list(range(len(sub))))
-        cached = float(head_loss(model, x, lens, targets, tlens, device))
-    rel = abs(native - cached) / max(abs(native), 1e-9)
-    print(f"EQUIV native={native:.4f} cached={cached:.4f} rel={rel:.2e}", flush=True)
-    # Native loss is the per-row nll SUM over the batch (transformers CTC
-    # reduction), cached path returns sum/batch: compare sum-to-sum.
-    rel_sum = abs(native - cached * len(sub)) / max(abs(native), 1e-9)
-    print(f"EQUIV-SUM rel={rel_sum:.2e}", flush=True)
-    # Tolerance covers float16 feature caching; wiring bugs diverge by >>1%
-    assert rel_sum < 1e-2, "cached-feature loss diverges from native CTC loss"
-    return {"native": native, "cached": cached, "rel": rel}
+    rels = []
+    nat_sum = cad_sum = 0.0
+    for r in sub:
+        x = read_x(r["audio"])
+        inp = fx(x, sampling_rate=16000, return_tensors="pt").input_values[0]
+        iv = inp.unsqueeze(0)
+        am = torch.ones(1, len(inp), dtype=torch.long)
+        labels = torch.tensor([r["ids"]], dtype=torch.long)
+        with torch.no_grad():
+            native = float(model(input_values=iv.to(device),
+                                 attention_mask=am.to(device),
+                                 labels=labels.to(device)).loss)
+            feats = _extract_batch_arrays(model, fx, [x], device)
+            xc, lens, targets, tlens = collate_feats(feats, [r["ids"]], [0])
+            cached = float(head_loss(model, xc, lens, targets, tlens, device))
+        rel = abs(native - cached) / max(abs(native), 1e-9)
+        rels.append(rel)
+        nat_sum += native
+        cad_sum += cached
+        print(f"EQUIV-ROW native={native:.4f} cached={cached:.4f} rel={rel:.2e}", flush=True)
+    max_rel = max(rels) if rels else float("inf")
+    print(f"EQUIV-SUM native={nat_sum:.4f} cached={cad_sum:.4f} max_rel={max_rel:.2e}", flush=True)
+    assert max_rel < 1e-3, "per-row cached-feature loss diverges from native CTC loss"
+    return {"native": nat_sum, "cached": cad_sum, "rel": max_rel}
 
 
 def main():
     manifest_path, inv_path, backbone_dir, out_dir, stit_src = sys.argv[1:6]
     args = sys.argv[6:]
     opt = {"epochs": 30, "lr": 3e-3, "batch": 32, "seed": 11, "max_rows": 0,
-           "val_n": 0, "selftest": 0, "train_topk": 4}
+           "val_n": 0, "selftest": 0, "train_topk": 4, "init_head_from": ""}
     for i, a in enumerate(args):
         if a.startswith("--"):
             v = args[i + 1]
-            opt[a[2:].replace("-", "_")] = int(v) if v.lstrip("-").isdigit() else float(v)
+            key = a[2:].replace("-", "_")
+            if key == "init_head_from":
+                opt[key] = v
+            else:
+                opt[key] = int(v) if v.lstrip("-").isdigit() else float(v)
     torch.manual_seed(opt["seed"])
     random.seed(opt["seed"])
     np.random.seed(opt["seed"])
@@ -263,6 +293,15 @@ def main():
     inventory = json.load(open(inv_path))["phones"]
     vocab = build_vocab(inventory)
     model, fx = build_model(backbone_dir, vocab, device)
+    if opt["init_head_from"]:
+        from safetensors.torch import load_file
+        sd_path = os.path.join(opt["init_head_from"], "model.safetensors")
+        sd = load_file(sd_path)
+        assert "lm_head.weight" in sd and "lm_head.bias" in sd, list(sd)[:5]
+        with torch.no_grad():
+            model.lm_head.weight.copy_(sd["lm_head.weight"].to(device))
+            model.lm_head.bias.copy_(sd["lm_head.bias"].to(device))
+        print(f"init head from {sd_path} sha256={sha256_file(sd_path)[:16]}", flush=True)
     print(f"vocab={len(vocab)} train_rows={len(train_rows)} val_rows={len(val_rows)}", flush=True)
 
     train_items, oov_tr = load_rows(train_rows, vocab, stit_src)
@@ -281,16 +320,17 @@ def main():
         return
 
     t0 = time.time()
-    print("extracting train features...", flush=True)
-    train_feats = extract_features(model, fx, train_items, device)
+    eq = equivalence_selftest(model, fx, train_items[:8], device)
+    print("EQUIV_OK", json.dumps(eq), flush=True)
+    print("extracting train features (disk-streamed)...", flush=True)
+    train_feats = extract_to_disk(model, fx, train_items, device,
+                                  out_dir.rstrip("/") + "_feats_train")
     print(f"train feats done t={time.time()-t0:.0f}s; extracting val...", flush=True)
-    val_feats = extract_features(model, fx, val_items, device)
+    val_feats = extract_to_disk(model, fx, val_items, device,
+                                out_dir.rstrip("/") + "_feats_val")
     train_ids = [r["ids"] for r in train_items]
     val_ids = [r["ids"] for r in val_items]
     print(f"features done t={time.time()-t0:.0f}s", flush=True)
-
-    eq = equivalence_selftest(model, fx, train_items[:8], device)
-    print("EQUIV_OK", json.dumps(eq), flush=True)
 
     # Unfreeze top-K encoder layers at 0.1x lr (Neon follow-up arm);
     # build_model froze the whole backbone.
@@ -358,6 +398,7 @@ def main():
     receipt = {
         "trainer": "d2b_train3 cached-projection + encoder-topk v3",
         "train_topk": topk,
+        "init_head_from": opt["init_head_from"] or None,
         "cache_point": "feature_projection output (pre-encoder)",
         "manifest_sha256": sha256_file(manifest_path),
         "inventory_sha256": sha256_file(inv_path),
