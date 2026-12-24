@@ -881,3 +881,11 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Shipped adapter prefix stability WER 0.51 @50%; latency-vs-Viterbi is
   an alignment artifact, stability curves are the operative metric.
 - Raw-z boundary readout integrated causally in generation loop.
+
+## Pocket Duplex W319-W321 transfer (2026-12-24)
+
+- @12.5 Hz granularity ladder: BPE feasible, bytes/phonemes ~40%
+  infeasible (IT). Supervision target choice is rate-constrained.
+- Delay decoding cannot fix prefix instability (hold-back collapses,
+  lookahead vacuous under causal GRU); trained streaming objectives only.
+- Raw-z boundary head generalizes to new texts (AUROC 0.83).
