@@ -1,0 +1,428 @@
+{
+ "fps": 12.5,
+ "files": {
+  "/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_audit/evidence/workerA/regression/enc_cond/words_mls23.jsonl": {
+   "n": 9925,
+   "dup_path": 0,
+   "dup_all": 0,
+   "infeasible": 617,
+   "margin_med": 28.0,
+   "margin_p5": -2.25,
+   "quant_err_ms_med": 20.0,
+   "quant_err_ms_p90": 40.0,
+   "gap_med_s": 0.09999999999999964,
+   "gap_ge200ms_frac": 0.155905457313908,
+   "gap_ge400ms_frac": 0.07809807246426964,
+   "by_lang": {
+    "?": {
+     "n": 1779,
+     "infeasible": 104,
+     "infeasible_frac": 0.05845980888139404,
+     "margin_med": 34.625
+    },
+    "am": {
+     "n": 454,
+     "infeasible": 88,
+     "infeasible_frac": 0.19383259911894274,
+     "margin_med": 16.0
+    },
+    "cs": {
+     "n": 145,
+     "infeasible": 5,
+     "infeasible_frac": 0.034482758620689655,
+     "margin_med": 25.5
+    },
+    "cs.cv": {
+     "n": 309,
+     "infeasible": 7,
+     "infeasible_frac": 0.022653721682847898,
+     "margin_med": 16.25
+    },
+    "en": {
+     "n": 454,
+     "infeasible": 8,
+     "infeasible_frac": 0.01762114537444934,
+     "margin_med": 23.250000000000014
+    },
+    "et": {
+     "n": 138,
+     "infeasible": 14,
+     "infeasible_frac": 0.10144927536231885,
+     "margin_med": 21.0
+    },
+    "et.cv": {
+     "n": 316,
+     "infeasible": 114,
+     "infeasible_frac": 0.36075949367088606,
+     "margin_med": 5.699999999999996
+    },
+    "ha": {
+     "n": 454,
+     "infeasible": 2,
+     "infeasible_frac": 0.004405286343612335,
+     "margin_med": 34.5
+    },
+    "hi": {
+     "n": 454,
+     "infeasible": 29,
+     "infeasible_frac": 0.06387665198237885,
+     "margin_med": 29.125
+    },
+    "ko": {
+     "n": 454,
+     "infeasible": 24,
+     "infeasible_frac": 0.05286343612334802,
+     "margin_med": 35.0
+    },
+    "lg": {
+     "n": 454,
+     "infeasible": 2,
+     "infeasible_frac": 0.004405286343612335,
+     "margin_med": 27.674999999999997
+    },
+    "nl": {
+     "n": 277,
+     "infeasible": 15,
+     "infeasible_frac": 0.05415162454873646,
+     "margin_med": 33.875
+    },
+    "nl.fleurs": {
+     "n": 175,
+     "infeasible": 68,
+     "infeasible_frac": 0.38857142857142857,
+     "margin_med": 4.0
+    },
+    "pl": {
+     "n": 103,
+     "infeasible": 7,
+     "infeasible_frac": 0.06796116504854369,
+     "margin_med": 25.25
+    },
+    "pl.fleurs": {
+     "n": 351,
+     "infeasible": 25,
+     "infeasible_frac": 0.07122507122507123,
+     "margin_med": 27.0
+    },
+    "pt": {
+     "n": 170,
+     "infeasible": 10,
+     "infeasible_frac": 0.058823529411764705,
+     "margin_med": 26.5625
+    },
+    "ru": {
+     "n": 97,
+     "infeasible": 14,
+     "infeasible_frac": 0.14432989690721648,
+     "margin_med": 12.0
+    },
+    "ru.cv": {
+     "n": 357,
+     "infeasible": 45,
+     "infeasible_frac": 0.12605042016806722,
+     "margin_med": 14.0
+    },
+    "rw": {
+     "n": 454,
+     "infeasible": 3,
+     "infeasible_frac": 0.006607929515418502,
+     "margin_med": 25.1
+    },
+    "sn": {
+     "n": 454,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 41.25
+    },
+    "sw": {
+     "n": 31,
+     "infeasible": 1,
+     "infeasible_frac": 0.03225806451612903,
+     "margin_med": 43.0
+    },
+    "sw.cv": {
+     "n": 423,
+     "infeasible": 9,
+     "infeasible_frac": 0.02127659574468085,
+     "margin_med": 21.85000000000001
+    },
+    "tr": {
+     "n": 125,
+     "infeasible": 14,
+     "infeasible_frac": 0.112,
+     "margin_med": 19.5
+    },
+    "tr.cv": {
+     "n": 329,
+     "infeasible": 9,
+     "infeasible_frac": 0.02735562310030395,
+     "margin_med": 21.6
+    },
+    "xh": {
+     "n": 454,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 36.12500000000001
+    },
+    "yo": {
+     "n": 454,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 64.5
+    },
+    "zu": {
+     "n": 260,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 62.25
+    }
+   },
+   "phone_inventory_n": 223,
+   "top_phones": [
+    [
+     "a",
+     72321
+    ],
+    [
+     "n",
+     47790
+    ],
+    [
+     "i",
+     46138
+    ],
+    [
+     "e",
+     38660
+    ],
+    [
+     "t",
+     33497
+    ],
+    [
+     "s",
+     31020
+    ],
+    [
+     "k",
+     30882
+    ],
+    [
+     "o",
+     29618
+    ]
+   ],
+   "nuclei_gt_frames": 0,
+   "nuclei_ctc1_infeasible": 138
+  },
+  "/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261205_overnight/evidence/workerB/g2p_microtrain/data_NEW/valid_ipa.jsonl": {
+   "n": 192,
+   "dup_path": 0,
+   "dup_all": 0,
+   "infeasible": 12,
+   "margin_med": 36.75,
+   "margin_p5": -3.0,
+   "quant_err_ms_med": 20.0,
+   "quant_err_ms_p90": 39.99999999999943,
+   "gap_med_s": 0.09999999999999964,
+   "gap_ge200ms_frac": 0.19368761801996223,
+   "gap_ge400ms_frac": 0.10682492581602374,
+   "by_lang": {
+    "?": {
+     "n": 34,
+     "infeasible": 1,
+     "infeasible_frac": 0.029411764705882353,
+     "margin_med": 43.31250000000001
+    },
+    "am": {
+     "n": 9,
+     "infeasible": 1,
+     "infeasible_frac": 0.1111111111111111,
+     "margin_med": 27.25
+    },
+    "cs": {
+     "n": 5,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 34.25
+    },
+    "cs.cv": {
+     "n": 4,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 24.400000000000002
+    },
+    "en": {
+     "n": 9,
+     "infeasible": 2,
+     "infeasible_frac": 0.2222222222222222,
+     "margin_med": 36.75
+    },
+    "et": {
+     "n": 5,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 44.75
+    },
+    "et.cv": {
+     "n": 4,
+     "infeasible": 2,
+     "infeasible_frac": 0.5,
+     "margin_med": 1.3000000000000114
+    },
+    "ha": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 60.25
+    },
+    "hi": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 31.25
+    },
+    "it.fleurs": {
+     "n": 5,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 50.0
+    },
+    "ko": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 58.0
+    },
+    "lg": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 32.199999999999996
+    },
+    "nl": {
+     "n": 4,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 77.9375
+    },
+    "nl.fleurs": {
+     "n": 5,
+     "infeasible": 4,
+     "infeasible_frac": 0.8,
+     "margin_med": -3.0
+    },
+    "pl": {
+     "n": 8,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 45.375
+    },
+    "pl.fleurs": {
+     "n": 1,
+     "infeasible": 1,
+     "infeasible_frac": 1.0,
+     "margin_med": -7.5
+    },
+    "pt": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 28.5
+    },
+    "ru": {
+     "n": 3,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 21.75
+    },
+    "ru.cv": {
+     "n": 6,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 20.699999999999996
+    },
+    "rw": {
+     "n": 9,
+     "infeasible": 1,
+     "infeasible_frac": 0.1111111111111111,
+     "margin_med": 19.85
+    },
+    "sw": {
+     "n": 4,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 59.375
+    },
+    "sw.cv": {
+     "n": 5,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 27.6
+    },
+    "tr": {
+     "n": 6,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 42.375
+    },
+    "tr.cv": {
+     "n": 3,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 25.800000000000004
+    },
+    "yo": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 87.75
+    },
+    "zu": {
+     "n": 9,
+     "infeasible": 0,
+     "infeasible_frac": 0.0,
+     "margin_med": 49.0
+    }
+   },
+   "phone_inventory_n": 162,
+   "top_phones": [
+    [
+     "a",
+     1599
+    ],
+    [
+     "i",
+     1136
+    ],
+    [
+     "n",
+     1076
+    ],
+    [
+     "e",
+     927
+    ],
+    [
+     "t",
+     902
+    ],
+    [
+     "s",
+     857
+    ],
+    [
+     "l",
+     726
+    ],
+    [
+     "o",
+     721
+    ]
+   ],
+   "nuclei_gt_frames": 0,
+   "nuclei_ctc1_infeasible": 3
+  }
+ },
+ "rows_total": 10117
+}

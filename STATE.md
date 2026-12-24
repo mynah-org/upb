@@ -76,6 +76,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   esposti e vanno rifatti sulla v2. Fix fork/builder deploy su worker
   pendente di finestra LAN (zero SSH rispettato). Pack A2 verificato
   cieco nei nomi. Budget invariato 214.676/380 (zero GPU stanotte).
+- **Identification vs induction (§13.28)**: Neon IND riconciliato
+  (`neon_ind/`): M1-M4 possono falsificare solo il cursore implicito in
+  D3A3000 congelato (I-a/I-b/I-c), mai la sua apprendibilità (II) né M3.
+  BD_PREREG ora ha lo split M1-DECONFOUNDED obbligatorio (BASE-only è
+  collinearità clock/progresso) + PRE-0 CPU su cache M0. Draft
+  condizionale `INDUCTION_PREREG.md`: (a) head congelata 2-canale
+  (progresso, on-track) con gate TEXT_* zero-splice, pause room-tone
+  naturali, controllo SHUFFLED_TARGET; (b) adattamento minimo gated;
+  (c) Track S differita. Accounting 12.5 fps corretto (bug Neon:
+  nuclei vs frames veri → 0 violazioni raw; CTC phoneme 6.22% ma
+  36-39% in subset et.cv/nl.fleurs: nessun filtro infeasibility,
+  target nucleus-weighted word-interval). Zero SSH/GPU rispettati.
 - **Budget (formale)**: guard standalone COMPLETE 08:54Z =
   **214.676/380 GPU-h**, residui 165.324. Include la carica
   conservativa dell'interruption TRAINB (01:02→03:34Z = 2.53 h;

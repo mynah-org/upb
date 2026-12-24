@@ -1561,3 +1561,30 @@ hard-asserts countdown==1; worker deploy of fixes pending LAN window
 (`oracle_review/RECONCILIATION.md`). Next LAN window order: deploy
 fixes -> M0 nulls -> ES logp cache + DEV screen (STIT) -> M1 capture
 -> owner ratings (A2 + oracle packs) -> D3 human-oracle readout.
+
+### 13.28 Identification vs induction + 12.5 fps accounting (2026-12-24)
+
+Neon IND (`reviews/20261224_mac2/neon_ind/`): four levels — I-a explicit
+BASE-fit cursor, I-b causal participation (M2), I-c implicit
+information extractable by a head trained on FROZEN h_t (DPI: induces
+the readout, not the representation), II backbone adaptation under
+temporal supervision. M1-M4 failure falsifies at most I-a/I-b/I-c on
+frozen D3A3000; it never falsifies learnability (II), M3, or §66 TF
+content-coupling. BASE-only probe failure cannot even falsify I-c
+(clock/progress collinearity, Duplex W214b/W247): BD_PREREG now carries
+the mandatory M1-DECONFOUNDED split + PRE-0 CPU pretest + never-conclude
+list. Conditional induction preregistration drafted
+(`INDUCTION_PREREG.md`): (a) frozen 2-channel (progress, on-track) head
+first (~0.5-1.5 GPU-h) with zero-splice TEXT_* killer gates, natural
+room-tone pauses, SHUFFLED_TARGET negative; (b) minimal adaptation
+gated on L*>=12 + H-PARALLEL + R_oracle>=0.50, flow co-training, aux
+grad cap 5-10%; (c) short Track S continuation deferred (owner GO).
+12.5 fps accounting corrected after Neon caught the nuclei-frame
+comparison bug (margin+n_phones instead of frames): rerun gives
+nuclei > frames = 0/9925 and 0/192; single-token nucleus CTC
+infeasible 1.39%/1.56%; phoneme-CTC infeasible 6.22% overall (617/9925)
+but 36-39% in et.cv/nl.fleurs subsets — no infeasibility filtering;
+targets are syllable-nucleus-weighted word-intervals (Huber, +-1 frame
+tolerance). LAN order now: deploy fixes -> M0+PRE-0 -> words[] anchor
+QA -> M1 (with deconfounded split) -> M4 -> variant (a) only if branch
+conditions hold. Budget unchanged 214.676/380; zero GPU this window.

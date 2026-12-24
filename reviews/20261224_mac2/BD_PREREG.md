@@ -36,6 +36,28 @@ F1 RATE_SLOW at T_orig closer to 1.0 than 0.80 or not beating Clock.
 F2 PAUSE_INSERT drift > 50% of clock drift.
 F3 SUFFIX_SWAP/TARGET_MISMATCH terminal AUC < 0.75 or <= VAD-Clock.
 F4 TRUNC_ONLY false-complete > 15% at BASE-calibrated threshold.
+M1-DECONFOUNDED split (mandatory, Neon IND review 2026-12-24): a second
+probe trained on BASE + RATE_WARP + PAUSE_INSERT (held-out warp factors
+and pause durations at test) must be run before any "representation
+absent" conclusion. On uniform-rate BASE, clock and progress are
+collinear (Duplex W214b/W247: Clock beats generative state under
+uniform rate, loses when rate varies), so a BASE-only linear failure
+cannot distinguish absent from clock-masked. The deconfounded probe is
+tested zero-shot on SUFFIX_SWAP / TARGET_MISMATCH / TRUNC_ONLY.
+PRE-0 (0 GPU-h, piggyback on M0): fit ridge/MLP progress heads on the
+M0 384-head attention-summary cache (BASE/RATE_SLOW/TRUNC_ONLY) on CPU.
+Limits: no PAUSE_INSERT/SUFFIX_SWAP cells and no residual states in
+that dump — passing cannot clear the VAD shortcut, failing does not
+rule out residual-stream representations. Sharpens priors only.
+What M1 failure NEVER means (Neon IND): (1) never "a progress cursor
+cannot be learned" — M1 probes frozen D3A3000 only; learnability is
+Level II (see INDUCTION_PREREG.md); (2) never "progress information is
+absent from h_t" from a BASE-only probe (see M1-DECONFOUNDED);
+(3) never "TF EOS is a clock" — §66/D4 falsified that; M1 failure with
+TF EOS still passing RATE_SLOW/TRUNC_ONLY points instead to a local
+terminal-match + acoustic-end detector, not a global cursor;
+(4) never "M3 target-blind verification cannot work" — M3 reads Mimi
+latents, independent of backbone states.
 Transfer: winning probe applied read-only to existing EOSDUMP
 trajectories is NOT possible (dumps lack hidden states) — transfer
 test = apply probe during M1's own free-running spot cells (20 items,

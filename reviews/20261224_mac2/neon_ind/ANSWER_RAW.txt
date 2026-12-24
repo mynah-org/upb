@@ -1,0 +1,191 @@
+END OF INPUT confirmed; 5 files read (`reviews/20261224_mac2/neon_ind/PROMPT.md`, `reviews/20261224_mac2/BD_PREREG.md`, `reviews/20261224_mac2/fps_accounting.py`, `reviews/20261224_mac2/neon_prog/ANSWER_RAW.txt`, `reviews/20261224_mac2/duplex/REPORT.md`).
+
+---
+
+## Measured Facts vs. Hypotheses
+
+### MEASURED (from the 5 provided files)
+- **Backbone & TF EOS behavior:** Pocket-TTS is a single causal stream (phonetic prefix + 12.5 fps / 80 ms Mimi continuous latents, 24 layers / 384 heads, EOS head on `z_pre_eos`). Under teacher forcing (TF), EOS tracks content completion (`BASE` stop−gt median 0; `RATE_SLOW` 1.25× stretches stop, `d_manip = 0` / D4 median +1; insertions tracked; `TRUNC_ONLY` suppresses EOS, `dk3 ~ -10` / D4 median +73; `DELETE` derails at any $D$). Pure wall-clock timing is rejected.
+- **Unisolated, distributed internal signal:** E6 linear remaining-content probe on `z_pre_eos` gave partial $\Delta R^2 \le 0$ beyond `(elapsed, length)`. D4 (PT 100 items) showed invariant aggregate prefix-attention mass (~0.03 spread), 6-head `term10` masking median stop shift 0, and a broadly distributed 384-head scan (top-16 heads = 16% of total score).
+- **12.5 fps (80 ms) granularity accounting:**
+  - UPB local `words[]` pilot subset (9,925 rows, AF/HI, structurally valid): **6.2%** of rows are phoneme-CTC infeasible (`len(phones) + repeat_blanks > duration × 12.5`), **worst language 19%**; boundary quantization error median **20 ms**, p90 **40 ms** (at the physical 80 ms grid limit); **15.6%** of inter-word gaps $\ge 200$ ms; syllable nuclei are reported always feasible. *(Code audit note on `fps_accounting.py`: `nuclei_gt_frames` compares `nuclei` against `margin + n_phones = frames - phone_repeats` rather than `frames`, and does not test repeat-blank CTC feasibility `2·nuclei − 1` for a single nucleus class.)*
+  - Pocket Duplex W303 confirms the same 12.5 Hz ceiling on BPE: **6.9%** FLEURS-IT utterances infeasible (`T < L + repeats`, median $T/L = 2.03$, p5 = 0.92); W163 EN-BPE 0% at 12.5 Hz vs 6.57% at 6.25 Hz.
+- **Pocket Duplex transfer measurements (scoped):**
+  - Generative state `z` beats Clock on word/remaining-content progress **only when speaking rate varies** (W247 LOTO $R^2$ 0.786 vs Clock 0.251; W295 LOUO 0.894 vs Clock 0.838; W300 realised word boundaries AUROC 0.750 vs 0.276), whereas **Clock beats `z` under uniform rate** (W214b masked remaining-phones $R^2$ 0.719 vs 0.526; dead-tail masking removes ~2× inflation).
+  - External zero-shot CTC verifiers on generated latents fail −1-word truncation (W237/W238/W241 TRUNC1 AUROC 0.52–0.55); supervised 6-feature coverage/end-state auditor partially recovers (W242 TRUNC1 0.738, TRUNC2 0.936, $n=49$).
+  - Monotone/multi-horizon hazard heads lose to single-head baselines at panel scale (W181/W184); generative-state pause-boundary probes add nothing beyond raw `eos_logit` (W190); Pocket-TTS decoder energy floor is ~peak−31 dB (0/524 frames below peak−35 dB, W179); Mimi offline≡streaming latents on $n=1$ item (W304, offset-0 cosine 1.0000).
+- **Supervision & budget constraints:** `words[]` covers only 3/196 rows of the PT gold panel; anchor-pool coverage on DGX and boundary accuracy vs an independent phonetic reference are unmeasured. Budget remaining: ~165.3 / 380 GPU-h.
+
+### HYPOTHESES / UNVERIFIED
+- Whether the 384-head D4 scan has split-half reliability ($\rho \ge 0.5$) or layer-band localization (M0 pending).
+- Whether frozen `D3A3000` contains a continuous content-progress representation in intermediate residual layers or distributed attention summaries (M1), and whether any such subspace is causally upstream of EOS (`H-SAME`) vs a parallel readout (`H-PARALLEL`) (M2).
+- Whether free-running premature EOS on `D3A3000` is predominantly Type 1 (recoverable via EOS suppression, $R_{\text{oracle}} \ge 0.50$) or Type 2/3 (derailment/cursor hallucination, $R_{\text{oracle}} < 0.30$) (M4 pending).
+- Whether a frozen-backbone head or adapted backbone trained with temporal supervision can satisfy content-tracking invariances and generalize to free-running generation without retention or coupling regressions.
+- Whether 80 ms Mimi latents support $\ge 0.80$ speaker-disjoint broad-class emission AUC and $\le 0.05$ real-vs-generated calibration gap (M3).
+
+---
+
+## 1. Formalizing Identification (I) vs. Induction (II)
+
+Let the frozen backbone map phonetic prefix $X$ and causal acoustic history $Y_{\le t}$ to internal states $h_t = f_{\theta_0}(X, Y_{\le t})$ (layer residuals $h^{(l)}_t$, KV cache, attention summaries $a_t$) and native EOS logit $e_t = g_{\phi_0}(h^{(L)}_t)$. Conflating "absent," "implicit," and "induced" produces standard probing fallacies. Separate **four distinct levels**:
+
+1. **Level I-a — Explicit Representation (Identification of an existing cursor):** A low-capacity readout $r_\psi(h_t)$ (linear/ridge or tiny MLP) fit on **natural `BASE` trajectories** (speaker-disjoint) decodes true content progress $p_t \in [0,1]$ and **zero-shot passes** counterfactual controls F1–F4 (`RATE_SLOW/FAST`, `PAUSE_INSERT`, `SUFFIX_SWAP`, `TARGET_MISMATCH`, `TRUNC_ONLY`) while beating Clock and VAD-Clock.
+2. **Level I-b — Causal Circuit Participation (Mechanistic Identification):** The subspace $U_P$ from I-a causally drives $e_t$ under interchange patching and nullspace erasure (M2: `H-SAME` vs `H-PARALLEL`).
+3. **Level I-c — Implicit / Encoded Information (Readout Induction on Frozen Backbone):** By the Data Processing Inequality, any head $q_\psi(h_t)$ trained on **frozen** $\theta_0$ **cannot create information absent from $h_t$**:
+   $$I(q_\psi(h_t); p_t \mid \text{Clock}, \text{VAD}) \le I(h_t; p_t \mid \text{Clock}, \text{VAD}).$$
+   **Agree with the prompt's framing, with one precision:** a trained readout on a frozen backbone **induces the readout (the extraction function), not the backbone representation**. If a `BASE`-only linear probe fails, yet a nonlinear/temporal head trained with counterfactual augmentations on frozen $h_t$ passes F1–F4, that proves **alignment/progress information was implicitly encoded in $h_t$ (I-c)**—neither an explicit pre-existing scalar cursor (I-a) nor newly induced backbone features (II). Conversely, if even a deconfounded nonlinear/temporal readout on frozen $h_t$ fails F3/F4, the information is absent or irreversibly washed out at that tap.
+4. **Level II — Representation Induction (Backbone Adaptation):** Updating $\theta_0 \to \theta$ under temporal supervision $\mathcal{L}_{\text{prog}}$ creates or reorganizes internal progress features $U_P(\theta)$ that were absent or non-robust under $\theta_0$, and optionally couples them to EOS ($g_\phi$) and generation.
+
+### Separating "Representation Absent" from "Probe / Target / Granularity / Training-Distribution Wrong"
+
+| M1 / Diagnostic Pattern | Interpretation | What Is Falsified vs. Open |
+|---|---|---|
+| `z_pre_eos` fails F1–F4, intermediate $h^{(l)}$ or 384-head summaries pass | **Tap wrong; representation present** (`z_pre_eos` collapsed progress into binary done-yet) | E6-style `z_pre_eos`-only probing closed; M2 opens at $L^*$ |
+| Linear fails F1–F4; 1-hidden-layer MLP (or small causal GRU on $h_{\le t}$) passes zero-shot | **Probe family wrong; representation present** (nonlinear or trajectory-encoded) | Linear cursor falsified; nonlinear readout I-c confirmed |
+| Phone-fractional target noisy/weak; syllable-nucleus or word-interval target passes F1–F4 | **Target/granularity wrong; representation present** at coarse articulatory scale | Phone-resolution cursor falsified at 80 ms |
+| **`BASE`-only probe fails F1/F2, BUT a probe trained on `BASE + RATE_WARP + PAUSE_INSERT` passes held-out warps AND unseen `SUFFIX_SWAP` / `TARGET_MISMATCH` / `TRUNC_ONLY`** | **Collinear-clock selection bias in `BASE` (critical!)** — representation *was* present in frozen $h_t$, masked because Clock and progress are collinear on uniform-rate `BASE` (exact Duplex W214b vs W247 effect!) | Pure `BASE`-only probing cannot distinguish "absent" from "sub-dominant to RoPE/clock"; M1 **must** include this deconfounded probe split before declaring $h_t$ empty |
+| All layers, attention summaries, linear + MLP/GRU, nucleus targets, AND deconfounded probes fail F3 (`SUFFIX_SWAP`/`TARGET_MISMATCH`) and F4 (`TRUNC_ONLY`), while TF `eos_logit` still passes `RATE_SLOW`/`TRUNC_ONLY` on those exact items | **Continuous global cursor genuinely absent** in frozen $h_t$ (TF EOS likely operates via a local terminal-match + acoustic-end detector, consistent with D4 `DELETE` derailment) | Explicit & implicit global cursor on frozen `D3A3000` falsified; Level II (backbone induction) or M3 (target-blind DP) still fully open |
+
+---
+
+## 2. Identifiability of Induction: Eliminating Clock, VAD, and Splice Shortcuts
+
+A progress head $q_\psi(h_t)$ will take the lowest-variance shortcut available in the training distribution. Making **cross-modal content tracking** the unique low-loss solution requires closing **four** shortcut channels simultaneously:
+
+1. **Wall-Clock / Positional Shortcut ($t / \hat{T}(N)$):**
+   - *Counter-supervision:* **Uniform rate warps** ($\alpha \in [0.75, 1.40]$) AND **piecewise non-uniform rate warps** (slow first half / fast second half and reverse — breaks linear-slope scaling) with warped target $p(\tau^{-1}(t))$; plus variable-length mid-utterance **`PAUSE_INSERT`** ($+0.4$ to $+2.0$ s) with **strictly flat target** $p_t = p_{t_0}$.
+   - *Audio realism guard (Duplex W179):* Because Pocket-TTS decoder energy floor is ~peak−31 dB, digital zeros are OOD and trivially detectable. Insert **natural low-energy room-tone / Mimi-encoded ambient silence**, not zero tensors.
+2. **VAD / Speech-Frame Integrator Shortcut ($\sum_{s \le t} \text{VAD}_s / \hat{D}(N)$):**
+   - *Counter-supervision:* **`SUFFIX_SWAP`**, **`INFIX_INSERT`** (foreign speech mid-utterance with flat target), and **`TARGET_MISMATCH`** (100% wrong speech of matched duration/VAD).
+3. **Splice-Seam Shortcut (frequently missed trap!):**
+   - If `SUFFIX_SWAP` / `INFIX_INSERT` are built solely by splicing audio, a head can freeze $\hat{p}_t$ by detecting a spectral/F0/Mimi-latent discontinuity at the cut point without ever reading the text prefix!
+   - *Counter-supervision (zero-splice text-side perturbations):* Keep real audio **100% untouched** and perturb the **phonetic prefix** instead:
+     - **`TEXT_SUFFIX_SWAP`**: keep first $f \in [0.4, 0.8]$ of text, replace remainder with different IPA of matched syllable/phone length $\implies$ target advances to $f$ then freezes.
+     - **`TEXT_MISMATCH`**: completely different IPA of matched length $\implies$ target stays at 0 (or off-track).
+     - **`TEXT_EXTEND`**: append extra IPA words to the prefix so untouched audio ends at $f < 1$ (clean, cut-free analogue of `TRUNC_ONLY`).
+     - Whenever audio-side splicing *is* used, include **matched benign audio splices** (re-encoded / cross-faded at natural word gaps without content change) with normal advancing target.
+4. **Metadata / Marginal-Prior Leakage:**
+   - *Mandatory negative control:* **`SHUFFLED_TARGET`** (utterance-level mismatched text prefixes, or time-permuted progress curves preserving marginals). An identical head trained on `SHUFFLED_TARGET` must fail to generalize ($R^2 \approx 0$ beyond unconditioned mean), verifying zero length/speaker/prosody leakage.
+
+### Recommended Output Parameterization
+Avoid forcing a single monotonic scalar $\hat{p}_t \in [0, 1]$ to output 0 on `TARGET_MISMATCH` (conflicting gradients with advancing trajectories). Use a **2-channel causal head**: $(\hat{p}_t \in [0,1],\; \hat{m}_t \in [0,1])$, where $\hat{p}_t$ tracks aligned progress (flat/frozen during pauses and post-divergence) and $\hat{m}_t$ predicts on-track alignment validity ($1$ on matched speech/pauses, $0$ on `TEXT_MISMATCH` and post-divergence `TEXT_SUFFIX_SWAP`).
+
+### Required Invariances to Claim Content Tracking
+All evaluated on **unseen speakers**, **held-out warp factors/pause lengths**, **masked strictly inside active speech** (Duplex W214b dead-tail discipline), with Clock and VAD-Clock reported alongside:
+- **Pause-flatness tolerance:** During unseen $+1.0\text{--}2.0$ s natural silence insertion, total drift $|\hat{p}(t_0+\Delta) - \hat{p}(t_0)| \le 0.03$ (or $\le 15\%$ of clock drift $\Delta/T$ — stricter than M1's 50% screening bar).
+- **Warp equivariance:** Under unseen uniform ($\alpha \in \{0.7, 1.4\}$) and piecewise rate warps, active-speech MAE $\le 0.06$ (and $\le 0.5\times$ Clock MAE), with warp-slope ratio within $\pm 0.10$ of $1/\alpha$.
+- **Content specificity (zero-splice killer gate):**
+  - `TEXT_SUFFIX_SWAP` (diverged at $f \approx 0.7$): post-divergence advance $\hat{p}(T) - \hat{p}(t_{\text{div}}) \le 0.08$; terminal complete-vs-swapped AUC $\ge 0.85$ and $\ge \text{VAD-Clock} + 0.25$.
+  - `TEXT_MISMATCH`: $\hat{m}_t$ separation AUC $\ge 0.90$ and $\max_t \hat{p}_t \le 0.20$.
+  - `TRUNC_ONLY` / `TEXT_EXTEND`: false-complete rate $\le 5\%$ at the BASE-calibrated 95%-recall threshold; $\text{MAE}(\hat{p}(T_{\text{end}}), f) \le 0.08$.
+- **Post-terminal stability (`APPEND_BABBLE`):** $\hat{p}_t$ stays near 1.0 without collapsing, while $\hat{m}_t$ drops on appended unprompted speech (no post-terminal blindness).
+
+---
+
+## 3. Frozen Head vs. Minimal Adaptation: The Coupling Problem & Ranking
+
+### What a Frozen-Backbone Head Gains — and Cannot Gain — for Generation
+If a frozen-backbone head $q_\psi(h_t)$ passes every invariance above under TF, **the backbone's own generation and native EOS head $g_{\phi_0}(z_{\text{pre\_eos}})$ are untouched**. Using $q_\psi(h_t)$ to improve generation faces the **coupling problem** in two ways:
+1. **Plan Leakage (non-independence):** Because $h_t$ is the backbone's internal state, if free-running rollout derails (Type 2/3 exposure bias where the backbone's own internal cursor skips ahead), $q_\psi(h_t)$ will typically agree with the hallucination. It is an **internal belief monitor**, never a target-blind acoustic verifier (that role belongs strictly to M3 on Mimi latents).
+2. **Intervention Headroom:** Externally suppressing native EOS when $q_\psi(h_t) < \tau$ only rescues audio if the frozen backbone can actually resume the missing words when forced to continue (Type 1, $R_{\text{oracle}} \ge 0.50$). Under Type 2/3 ($R_{\text{oracle}} < 0.30$), blocking EOS forces OOD babble.
+
+### Comparison & Ranking by Information per GPU-Hour (First Induction Experiment)
+
+| Rank | Variant | Generation Gain & Coupling | Retention Risk | Rough Cost | Information / GPU-h Verdict |
+|---:|---|---|---|---|---|
+| **1 (First)** | **(a) Frozen-backbone deconfounded head** (linear/MLP + tiny causal GRU64 on $h^{(L^*)}$ + attn summaries) | Zero native EOS change; advisory telemetry or (only if Type 1 + decoupled cursor) bounded grace-window guard | **Zero** (weights frozen) | **~0.5–1.5 GPU-h** | **Winner as first induction test.** Cleanly settles Level I-c (is alignment extractable from frozen $h_t$ once clock/VAD shortcuts are broken?) AND measures free-running cursor-vs-EOS decoupling before touching backbone weights. |
+| **2 (Second, gated)** | **(b) Minimal / limited adaptation** (upper layers $L^*..23$ or LoRA + EOS head, co-trained with **flow-matching + EOS + replay** + aux progress loss; optional zero-init progress$\to$EOS gate) | Directly tests whether light weight updates couple progress into native EOS | **Low–Moderate** *(WARNING: adapting upper layers without flow-matching loss will misalign them with a frozen flow head!)* | **~4–8 GPU-h** | High ROI **only if** M1/M2 shows signal starts in $L^* \ge 12$ and free-running failures are EOS-coupling (Type 1 / `H-PARALLEL`). Skip if early/mid layers lack alignment or Type 2/3 dominates. |
+| **3 (Deferred)** | **(c) Short Track S continuation** (full backbone + balanced replay + aux progress loss + retention gates; 3-arm matched control) | Full native representation induction + EOS/flow co-adaptation; zero extra serving modules if aux head dropped (Arm 1) | **Highest** (requires full Track S + phonetic contrast + listening gates) | **~15–25 GPU-h** *(needs owner GO)* | Required if frozen $h_t$ lacks signal across all layers (true Level II induction) or if Type 2/3 exposure bias requires full-backbone history-noise + progress training. |
+
+### Minimal Discriminating Design for First Induction Experiment (Rank 1: Variant (a))
+- **Dataset:** ~300–500 utterances across $\ge 2$ languages (e.g., PT + DE, or languages with verified `words[]` coverage after the DGX audit), strictly speaker-disjoint train/val/test, with Q2 augmentations (`BASE`, `PAUSE_INSERT`, uniform + piecewise `RATE_WARP`, `TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, `TEXT_EXTEND`).
+- **Arms (all on frozen `D3A3000`):**
+  - `A0`: Clock and VAD-Clock baselines.
+  - `A1`: Linear + 1-hidden-layer MLP on localized layer $L^*$ (and multi-layer concat).
+  - `A2`: Tiny causal GRU (`hid=64`, Duplex W194 sweet spot) over $h^{(L^*)}_{\le t}$ + compact 384-head attention summaries.
+  - `A_neg`: `A2` architecture trained on `SHUFFLED_TARGET` (negative control).
+- **Evaluation:** Held-out speakers, unseen warp factors (0.7×, 1.4×, piecewise), unseen pause duration (1.5 s), `TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, `TEXT_EXTEND`, `APPEND_BABBLE`, PLUS **read-only rollout on 30–40 free-running generations** (normal + human-verified premature/late stops).
+- **Falsifiers & Stop Criteria:**
+  - **STOP frozen-head line** if `A1` and `A2` fail Q2 invariances (`TEXT_SUFFIX_SWAP` AUC $< 0.80$ or $\le$ VAD-Clock + 0.15; pause drift $> 0.05$; unseen warp fails Clock MAE) or if `A_neg` achieves $R^2 > 0.25$ (pipeline leakage). Proceed to (c) or M3.
+  - **BLOCK serving-guard use** (keep diagnostic-only) if free-running premature stops show $\hat{p}_t > 0.85$ at the premature stop (cursor hallucinated alongside EOS) OR if M4 gives $R_{\text{oracle}} < 0.30$.
+
+---
+
+## 4. Granularity Under 12.5 fps (80 ms) Accounting
+
+At 12.5 fps (80 ms/frame, Nyquist 6.25 Hz, theoretical boundary quantization floor 20 ms median / 36–40 ms p90 matching the measured 20 / 40 ms):
+
+1. **Phoneme-fractional / phoneme-CTC targets — NOT identifiable at 80 ms:**
+   - 6.2% overall / **19% worst-language** CTC infeasibility is a hard physical violation; stops/flaps/reduced vowels (20–60 ms) alias below one frame. Moreover, UPB has no phone-level ground-truth timings—linearly interpolating phones inside `words[]` fabricates sub-word dynamics that disagree with real vowel/consonant duration ratios.
+2. **Raw word-count step/interval targets — linguistically uneven:**
+   - Avoids fabricating intra-word timings and captures real inter-word gaps (15.6% $\ge 200$ ms), **but** treats a 1-syllable function word (<80 ms, where $\pm 40$ ms quantization is 50–100% error) identically to a 5-syllable compound, violating UPB's cross-lingual phonetic universality and creating large velocity jumps that degrade rate-equivariance.
+3. **Recommended Target: Syllable-Nucleus-Weighted Word-Interval Progress (soft, pause-preserving):**
+   - Anchor real acoustic timing on `words[]` spans `[start_k, end_k]` (so real inter-word pauses $\ge 160\text{--}200$ ms remain **explicit flat plateaus** instead of being smoothed over).
+   - Weight each word $w_k$ by its deterministic IPA syllable-nucleus count $n_k = \max(1, \text{nuclei}(w_k))$ from `stit.nuclei.vowel_indices` (total $N_{\text{nuc}} = \sum_k n_k$).
+   - Interpolate linearly across word $w_k$'s nucleus share inside `[start_k, end_k]`, hold flat in inter-word gaps, and train with **Huber loss + $\pm 1$-frame ($\pm 80$ ms) boundary tolerance** (or $\pm 40$ ms deadzone) while down-weighting words with duration $< 80$ ms.
+   - *Why it is uniquely learnable and identifiable at 80 ms:* (i) ~2–4 frames per syllable (always feasible across languages; zero 19% worst-language collapse), (ii) language-universal velocity across isolating and agglutinative languages, (iii) never invents intra-word phone timings, (iv) matches M3's broad-class/syllable-nucleus ontology.
+   - *Prerequisite QA:* Because `words[]` boundary accuracy vs an independent reference is unmeasured, audit `words[]` onset/offset vs `stit.speech_bounds` (reject rows with $>250$ ms mismatch) and spot-check ~30 items across languages before using it for training supervision.
+   - *Minor bug note on `fps_accounting.py`:* `nuclei_gt_frames` checks `nuclei > (margin + n_phones) = frames - phone_repeats` rather than `frames` (overly conservative for raw count, while still not checking `2·nuclei − 1` if a single undifferentiated nucleus token were used in CTC). For continuous nucleus-weighted regression, neither CTC repeat constraint applies; for M3 broad-class DP, multi-class vowel/consonant alternation avoids consecutive identical-symbol blank bottlenecks.
+
+### Bias From Filtering Phoneme-CTC-Infeasible Rows
+**Do not filter training/eval rows by phoneme-CTC infeasibility.** The 6.2% overall / 19% worst-language infeasible rows are **not missing at random**: they are systematically the **fastest speakers**, **most reduced/coarticulated natural speech**, and **cluster-/geminate-rich languages** (mirroring Duplex W303 Italian geminates). Filtering them out:
+1. Truncates the fast-rate tail (breaking `RATE_FAST` generalization and hiding premature-EOS edge cases),
+2. Silently distorts multilingual balance by dropping up to ~1/5 of specific languages,
+3. Inflates offline metrics on artificially slow, clean speech.
+
+Moving to **syllable-nucleus-weighted word-interval targets** eliminates infeasibility filtering completely; only genuinely corrupted rows (missing/non-monotonic `words[]`, $>250$ ms `speech_bounds` discrepancy) should be excluded, with exact per-language drop counts reported.
+
+---
+
+## 5. Branch Logic With M1–M4 & Cheap Inducibility Pre-Tests
+
+### What Must NEVER Be Concluded From M1 Failure
+1. **Never conclude "a progress cursor cannot be learned/induced"** — M1 only probes frozen `D3A3000`, never Level II adaptation.
+2. **Never conclude "progress information is absent from frozen $h_t$" from a `BASE`-only linear probe failure** — clock/progress collinearity on uniform-rate `BASE` (Duplex W214b/W247) can mask a genuine linear cursor unless a rate/pause-deconfounded probe is also checked.
+3. **Never conclude "TF EOS is a clock"** — §66/D4 already falsified that; M1 failure would instead point to a local terminal-match detector rather than a global continuous cursor.
+4. **Never conclude "M3 target-blind verification won't work"** — M3 reads Mimi latents directly, completely independent of backbone hidden states.
+
+### Branch Decision Matrix
+
+| M1 + M4 + M2 Outcome | Branch Green-Lit | Branch Closed Permanently (on current backbone) |
+|---|---|---|
+| **M1 PASS** (linear/MLP passes F1–F4) $\to$ **M2 `H-SAME`** + **free-run decoupled** ($\hat{p}_t \ll 1$ at premature EOS) + **M4 $R_{\text{oracle}} \ge 0.50$** | **(a)** as diagnostic/advisory monitor (with M3 for leak-safe serving verification); if training needed later, **(b) targeted EOS-coupling** | — |
+| **M1 PASS** $\to$ **M2 `H-PARALLEL`** (cursor exists in $L^*$, EOS ignores it) + **M4 $R_{\text{oracle}} \ge 0.50$** | **(b) targeted upper-layer / zero-init EOS-coupling adaptation** (highest ROI training branch) | Serving-time single-head steering |
+| **M1 PASS**, **BUT** free-run cursor jumps to ~1.0 at premature EOS **OR** **M4 $R_{\text{oracle}} < 0.30$** | **M3 as offline/retry auditor only**; **(c) continuation with noisy-history / exposure-bias + aux progress** (if warranted, after GO) | **All serving-time EOS-blocking guards** (both (a) and M3 as blockers) |
+| **M1 `BASE`-only FAIL**, **BUT** deconfounded **(a)** passes Q2 on frozen $h_t$ | Skip M2 rank-$r$ linear subspace patching; evaluate free-run decoupling + M4; if needed, **(b)** (if $L^*$ is upper) or **(c)** | Linear subspace steering on frozen `D3A3000` |
+| **M1 FAIL** AND deconfounded **(a) FAIL** across all taps/summaries | **M3** (target-blind Mimi-latent DP); **(c) full-backbone Level II induction** (only if M4 + error analysis prove global progress is needed, after GO) | **M2 subspace patching**, **(a) frozen-backbone progress heads**, and **narrow last-layer-only (b)** (signal absent across depth) |
+
+### Cheap Pre-Tests of Inducibility Without Full M1 Capture
+1. **CPU Pre-test on Existing TFATTN-S71B Dump (0 GPU-h, piggybacked on M0):** Once M0 streams the 123 GB dump into compact per-item caches (384 heads × `{term10, COM, entropy}` on `BASE`, `RATE_SLOW`, `TRUNC_ONLY`), fit a speaker/item-disjoint Ridge + tiny MLP/GRU progress head on CPU in minutes.
+   - *Value:* Immediately tests whether distributed 384-head attention summaries are warp-equivariant (`RATE_SLOW`) and truncation-sensitive (`TRUNC_ONLY`).
+   - *Strict limit:* TFATTN-S71B lacks `PAUSE_INSERT`, `SUFFIX_SWAP`, `TARGET_MISMATCH`, and residual states—so passing cannot clear the VAD shortcut, and failing does not rule out residual-stream representations. It sharpens M1 priors; it does not replace M1.
+2. **Clarification on Mimi-Latent-Only Pre-Test (do NOT conflate with progress inducibility):** A head reading **Mimi latents alone without the text prefix** is target-blind and **cannot** predict fractional content progress (it does not know how much text remains); it can only learn a **VAD/speaking-rate prior**—useful as M1's **VAD-Clock negative baseline**, not as an inducibility pre-test. What a tiny (~0.3–0.5 GPU-h) Mimi-latent pre-test *does* measure is **80 ms broad-class/nucleus emission separability** (M3's prerequisite gate), which is orthogonal to backbone progress inducibility.
+
+---
+
+## 6. Risks and Mitigations
+
+1. **Retention, Phonetic-Contrast, and Prosodic-Flatness Damage in (b)/(c):**
+   - *Risk:* Auxiliary progress gradients can overwrite fine phonetic contrasts (Track C) or induce **isochronous/robotic prosody** (the backbone learns uniform speaking tempo because it makes $\mathcal{L}_{\text{prog}}$ trivial to minimize!). In (b), adapting upper layers without flow-matching loss misaligns them with a frozen flow head.
+   - *Mitigations:* Always co-train mutable layers with **flow-matching + EOS + balanced Track S replay**; attach aux head to localized intermediate layer $L^*$; **cap auxiliary gradient norm** ($\le 5\text{--}10\%$ of flow-matching grad norm); gate promotion on full Track S retention, phonetic contrast (recall + twin false alarm), **natural speaking-rate variance** (verify no tempo flattening), and blind listening.
+2. **Shortcut Head Rewarded by Eval:**
+   - *Risk:* Uniform-rate TF `BASE` rewards Clock/VAD ($R^2 > 0.90$), unmasked dead tails inflate AUROC ~2× (Duplex W214b), and audio-spliced negatives reward splice-seam detection.
+   - *Mitigations:* Mandatory active-speech masking + within-utterance metrics; mandatory Clock and VAD-Clock baselines on every table; **text-side zero-splice perturbations** (`TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, `TEXT_EXTEND`) + `SHUFFLED_TARGET` negative control; promotion gated exclusively on **free-running** completeness/EOS metrics, never TF $R^2$.
+3. **Split-Brain / Two-EOS Disagreement:**
+   - *Risk:* An independent progress head disagreeing with native `eos_logit` causes either **deadlock $\to$ OOD babble** (head blocks valid EOS) or **mid-phoneme acoustic clipping** (head forces stop while native EOS is negative).
+   - *Mitigations:* Never allow an external progress head to *force-cut* mid-speech; keep **one authoritative stopping circuit**. For training, test **Arm 1 (aux loss during training only; drop head at export $\to$ single native EOS head)** before **Arm 2 (zero-init residual gate into `eos_logit`, end-to-end calibrated)**. For any external guard (strictly if $R_{\text{oracle}} \ge 0.50$), enforce a short **progress-conditioned grace window** ($10\text{--}20$ frames, immediately releasing native EOS if $\Delta\hat{p}_t \le 0$ for 3–5 frames or off-track/silence rises), and log the 4-quadrant disagreement matrix.
+4. **Deployment Coupling & UPB Objective Drift:**
+   - *Risk:* External stateful trackers, language-specific aligners, or extra serving modules violate UPB's single-compact-backbone objective and break Track C unseen-phoneme generalization.
+   - *Mitigations:* Arm 1 has **zero deployment coupling** (aux head discarded at export, bit-compatible inference). Any future Arm 2 gate must be a tiny, fixed-shape, language-agnostic backbone parameter with stepped-vs-batch parity ($\le 3\times 10^{-5}$, Duplex W126) and multi-item offline-vs-streaming Mimi parity (extending Duplex W304 beyond $n=1$). Keep M3 strictly in STIT / offline or retry auditing, using universal broad classes/syllable nuclei so unseen phonemes never trigger language-specific deadlocks.
+
+---
+
+## Verdict
+
+**KEEP PROBE-FIRST (M1 + M4) WITH A MANDATORY DECONFOUNDED PROBE SPLIT; RANK FROZEN DECONFOUNDED HEAD (a) AS FIRST INDUCTION STEP; HOLD (b)/(c) BACKBONE ADAPTATION UNTIL M1+M4 RESOLVE.**
+
+1. **Preserve the I vs. II boundary operationally:** Add a rate/pause-deconfounded probe split (with held-out `TEXT_SUFFIX_SWAP` / `TEXT_MISMATCH` / `TEXT_EXTEND`) inside or immediately following M1 so clock collinearity on `BASE` (Duplex W214b/W247) is never misread as "representation absent."
+2. **Switch all continuous progress targets to syllable-nucleus-weighted word-interval progress** (pause-preserving, $\pm 1$-frame boundary tolerance, no phoneme-CTC infeasibility filtering) after auditing `words[]` coverage and `speech_bounds` agreement on DGX.
+3. **Run (a) frozen-backbone deconfounded head (~0.5–1.5 GPU-h) as the first induction experiment** (optionally preceded by a 0 GPU-h CPU pre-test on M0's 384-head attention cache), and gate any backbone modification **(b)/(c)** on the joint M1 + M2 + M4 branch table and explicit owner GO.
+
+*(Independent scientific review only — read-only, no approvals granted, no file edits proposed.)*
