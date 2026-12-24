@@ -72,12 +72,22 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (albero per-file, non sync completo di main).
   **04:36 update**: guard e test capture sincronizzati su dgx1
   (hash = main; capture 24/24 verdi). Col guard di main la lettura
-  è **FAILED** (used_h identico 214.417): l'hardening rifiuta
+  era **FAILED** (used_h identico 214.417): l'hardening rifiuta
   l'entry peer `SA-D1-CODEC-KAB-ROUNDTRIP-R1` (dgx2, 2026-12-16:
   PASS con finished_at e senza started_at → tempo non conteggiabile).
   I launcher dgx1 si rifiuteranno finché l'owner coordina la
   riparazione della coda legacy su dgx2 (fuori scope stanotte:
   dgx2 riservata a Pocket Duplex). Nessuna eccezione silenziosa.
+  **Recovery eseguito 07:26 (GO owner)**: verificata indipendenza
+  da Pocket Duplex (nessun worker UPB su dgx2, coda standalone UPB
+  separata, entry unica anomala). `started_at` recuperato verbatim
+  dalla provenance originale del run (`...T083808Z/provenance.json`:
+  2026-12-16T07:38:08.488721Z; finished_at identico in coda e
+  provenance; birth del run dir coerente al microsecondo). Patch
+  sotto flock con backup `.bak-…-kabfix` e nota
+  `accounting_recovery` nella entry; durata 20.06 s ora conteggiata.
+  **Entrambi i guard COMPLETE: 214.423/380, residui 165.577;
+  launcher dgx1 sbloccati.**
 - **Part A**: il precedente 0/23 è INVALID (bug span, §69); senza
   strumento lockato nessuna autopsia Part A è valutabile stanotte
   (D2 receipt). Review Neon D2-next: PROCEED-WITH-CHANGES,
