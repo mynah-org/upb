@@ -866,3 +866,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   streaming objectives required. Mac-scale training comparisons are
   systematically under-converged — reserve discrimination for GPU scale.
 - NeuDecide 3.125 Hz embeds BPE-infeasible (2/119); 12.5 Hz tap only.
+
+## Pocket Duplex W314-W315 transfer (2026-12-24)
+
+- Supervised raw-z boundary head: text-held-out AUROC 0.842 (vs 0.750
+  clock+energy) — generative-state progress readout generalizes.
+- Hard-alignment CE streaming objective: no collapse, parity with CTC
+  control at Mac scale; truncation-based streaming training rejected.
