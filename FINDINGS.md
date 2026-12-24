@@ -873,3 +873,11 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   clock+energy) — generative-state progress readout generalizes.
 - Hard-alignment CE streaming objective: no collapse, parity with CTC
   control at Mac scale; truncation-based streaming training rejected.
+
+## Pocket Duplex W316-W318 transfer (2026-12-24)
+
+- 12.5 Hz phoneme-CTC infeasible 38.9% on FLEURS-IT (BPE 0%): rate
+  granularity determines which supervision targets are even representable.
+- Shipped adapter prefix stability WER 0.51 @50%; latency-vs-Viterbi is
+  an alignment artifact, stability curves are the operative metric.
+- Raw-z boundary readout integrated causally in generation loop.
