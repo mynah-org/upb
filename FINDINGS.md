@@ -857,3 +857,12 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   0% bundle-internal (6.9% figure void, mispaired keys).
 - NeuDecide conv1d_1 tap quasi-causal (cos>=0.97 truncation); mean-pooled
   probes inconclusive, sequence-aware probes needed.
+
+## Pocket Duplex W311-W313 transfer (2026-12-24)
+
+- Raw generative z: boundary info beyond clock (AUROC +0.067 LOUO),
+  no remaining-content gain; readout head must match target.
+- Truncation-based streaming training falsified (2 variants); native
+  streaming objectives required. Mac-scale training comparisons are
+  systematically under-converged — reserve discrimination for GPU scale.
+- NeuDecide 3.125 Hz embeds BPE-infeasible (2/119); 12.5 Hz tap only.
