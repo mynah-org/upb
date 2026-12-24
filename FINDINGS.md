@@ -912,3 +912,13 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 
 - Jitter augmentation trades -0.005 clean for +0.02 shift robustness.
 - Cross-modal boundary fusion null (corr 0.77); heads are slot-complementary.
+
+## Pocket Duplex W329-W330 review transfer (2026-12-24)
+
+- Boundary head event quality weak (P0.43/R0.52 @+-1f): advisory only,
+  promotion gates defined. Frame AUROC != event detection.
+- Adopted UPB event-contract design: gen/playout clock map, advisory
+  p_bnd + OOD abstain, PREMATURE_TERM_SUSPECT diagnostics, pause-state
+  split. Progress anchored to playout commit, not raw z.
+- Regression fixtures + asset manifest committed in Pocket repo
+  (derived_assets/ASSET_MANIFEST.sha256).
