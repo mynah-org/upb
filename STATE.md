@@ -56,12 +56,25 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   pushati (`0d70e839`); 3 branch remoti sicuri eliminati; branch con lavoro
   unico in attesa di decisione owner (lista nel piano). CI UPB VERDE
   sull'ultimo tip (run 51448079923 success, sha 597334f29).
-- **Budget**: guard dgx1 23:38 = 208.553/380; stanotte (durate queue
-  finished−started, entry GPU finite dopo le 23:38) ≈ +2.65 GPU-h →
-  cumulativo ≈211.2/380, residui ≈168.8 (merge guard da rifare per
-  il valore formale). dgx2: solo letture/staging file; nessun worker
-  UPB, nessun carico; al check 04:11 era attiva con Pocket Duplex
-  (load ~9, GPU 0%), intatta.
+- **Budget (formale)**: guard standalone COMPLETE 04:34Z =
+  **214.417/380 GPU-h**, residui 165.583. Include la carica
+  conservativa dell'interruption TRAINB (01:02→03:34Z = 2.53 h;
+  tentativo reale ~0.14 h, morto OOM 02:10) → valore corretto
+  ≈212.0. TRAINB risolta via qrecover+qhold (HELD, path trainer v3
+  abbandonato), worker riavviato e heartbeat verificata 04:34.
+- **Deploy verificato 04:34**: dgx1 — STIT current = pin `8b9631f3`
+  esatto; file stanotte hash-match locale (d2b_train, prep_ptpt,
+  tf_attn_abl); `budget_guard.py` worker (b2579191…) differisce da
+  main locale (a596a07b…): sync del guard pendente, lettura formale
+  prodotta dalla copia worker. dgx2 (sola lettura): staging UPB
+  `ef1cb714`, STIT = pin `8b9631f3`, nessun tf_attn_abl, load ~7–9
+  (Pocket Duplex attivo), intatta. Checkout dgx1 HEAD `3068d540`
+  (albero per-file, non sync completo di main).
+- **Part A**: il precedente 0/23 è INVALID (bug span, §69); senza
+  strumento lockato nessuna autopsia Part A è valutabile stanotte
+  (D2 receipt). Review Neon D2-next: PROCEED-WITH-CHANGES,
+  ranking F-pre→A adottato ed eseguito
+  (`neon_d2next/RECONCILIATION.md`); v3 LOCK_FAILED permanente.
 
 ## STIT main union + GitHub (2026-12-23, finestra Mac-only)
 

@@ -75,5 +75,15 @@ sha256 cf0f6ec7…2e1, battery_version d2b-1, unchanged v3 lock rule
 ## Budget (this D2B arm)
 GPU entries finished after the 23:38 guard merge: D2B2/D2B3
 selftests+trains (incl. HEAD3-producing TRAINC), FTNATIVE,
-FTNATIVE2, PTPT-failed ≈ 2.65 GPU-h wall (queue finished-started);
-cumulative ≈211.2/380 by that method (guard merge to formalize).
+FTNATIVE2, PTPT-failed ≈ 2.65 GPU-h wall (queue finished-started).
+Formalised 04:34Z via standalone/budget.py (guard COMPLETE):
+**used_h 214.417/380, remaining 165.583** — includes the TRAINB
+interruption charge 01:02→03:34Z (2.53 h) for an attempt that
+actually ran ~0.14 h (OOM-killed 02:10 local); corrected value
+≈212.0. TRAINB stale RUNNING resolved by qrecover (--assume-dead,
+verified no process) + qhold (HELD); worker restarted, heartbeat
+verified. Deployed-file hashes verified on dgx1 04:34 (d2b_train,
+prep_ptpt, tf_attn_abl match local; worker budget_guard.py
+differs from local main — sync pending, formal reading used the
+worker copy). dgx2 read-only: staging UPB ef1cb714, STIT pin
+8b9631f3, untouched.
