@@ -100,7 +100,13 @@ median 0 (92 exact, range -18..+49), ablrise median 0 (90 exact,
 all cells. No systematic firing shift from terminal-prefix ablation
 of the candidate heads; non-zero deltas are bidirectional. Controls
 ablbase (fork, no flags) and ablctrl (non-candidate L5H0) queued to
-bound fork/trim background. First TFABL attempt failed at evaluator
+bound fork/trim background. Controls now read: ablbase 100/100 exact
+(fork identity perfect vs ptbase — so ptbase-vs-ptorig 97/100 is a
+capture-vs-nocapture effect, not fork noise) and ablctrl (non-candidate
+L5H0) 100/100 exact. Candidate-head masking therefore has a REAL
+perturbation effect (8-15 items move, bidirectionally) that a random
+head does not — the heads are functionally coupled to the trajectory —
+but with no directional firing-time control. First TFABL attempt failed at evaluator
 argparse (--ablate leaked into ev_rest); fixed via tested
 strip_own_flags and rerun as TFABL2 (above numbers). Receipt
 "ablate" field landed in the end-receipt dict after ablcollapse/
