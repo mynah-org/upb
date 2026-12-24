@@ -988,11 +988,12 @@ def main(argv: list[str]) -> int:
         if skip:
             skip = False
             continue
-        if a == "--attn":
+        if a in ("--attn", "--probe", "--suffix-swap", "--target-mismatch"):
             continue
         if a in ("--tf-out", "--items", "--trim-content-end",
                  "--trim-frac", "--silence-continue",
-                 "--stretch-kind", "--stretch-frames", "--attn-out"):
+                 "--stretch-kind", "--stretch-frames", "--attn-out",
+                 "--probe-layers"):
             skip = True
             continue
         ev_rest.append(a)
