@@ -846,3 +846,14 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Multilingual multi-teacher design (PD experiments/): teacher-reliability
   weighting, UPB phonetic auxiliary head, staged training; Kroko-IT encoder
   trajectory extraction blocked by sherpa streaming graph.
+
+## Pocket Duplex W305-W310 transfer (2026-12-24, PD HEAD 5eafccb)
+
+- Corrections: W300 z-advantage retracted under matched controls
+  (z ~ energy ~ -time; remaining-content MAE clock 3.00 vs z 4.32).
+- Proportional prefix training falsified (prefix50 0.847 = control);
+  train-in-deployment-regime principle reinforced for staged components.
+- IT gold-CTC Mac-scale WER 0.897 (scale-confounded); BPE feasibility
+  0% bundle-internal (6.9% figure void, mispaired keys).
+- NeuDecide conv1d_1 tap quasi-causal (cos>=0.97 truncation); mean-pooled
+  probes inconclusive, sequence-aware probes needed.
