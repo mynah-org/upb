@@ -31,10 +31,36 @@ overlap vs battery, G2P fail rate 0 (espeak-ng 1.51 route measured).
   killed the queue worker and the detached battery; worker recovered
   via keeper procedure (heartbeat moved aside, start_worker.sh).
   Disk-streamed extraction fixed the OOM in v3 anyway.
-- Fallback (running): v1 native forward + init-head-from HEAD3 +
-  unfreeze-topk 4 @ 0.1x lr, 12 epochs (entry SA-E1-DGX-D2B-FTNATIVE).
-  Native path needs no equivalence proof (it is the reference).
+- Fallback: v1 native forward + init-head-from HEAD3.
+  FTNATIVE (head + top-4 joint, topk lr 3e-4): epoch 0 PER 0.713,
+  epoch 1 0.685 — joint training destroyed the converged head init;
+  killed by coordinator (exact PID) at ~epoch 1.
+  FTNATIVE2 (head frozen, top-4 @ lr 1e-3): diverged at epoch 0
+  (loss 14977, VAL PER 1.000) — encoder features destroyed under a
+  frozen head; killed by coordinator. FT arm abandoned: the binding
+  constraint is not encoder adaptation but dialect (below).
+
+## pt-PT data path (checked 04:11, rejected)
+- FLEURS has no pt_pt config (google/fleurs at pinned rev and at
+  main: only pt_br) — European Portuguese awaited data does not
+  exist in FLEURS.
+- remynd/common_voice_pt_pt mirror (2093 train + 524 test rows,
+  ~1.9 h): declared accents include Brazilian ones ("Nordestino");
+  dialect provenance unverified and size small. Not used.
+- Consequence: HEAD3 is a pt-BR recognizer scored on a pt-PT
+  battery; its lock result characterizes the dialect confound, it
+  cannot certify a PT-native instrument. A verified pt-PT corpus
+  (Common Voice pt-PT locale with speaker/accent metadata, under
+  its CC0 terms from the canonical source) is required next.
 
 ## Lock test status
-Pending: battery(HEAD3) result + battery(FT) result under the
-unchanged v3 lock rule (d2b battery variant, mapping recorded).
+Pending (appended at battery completion): battery(HEAD3) result
+under the unchanged v3 lock rule (d2b battery variant, mapping
+recorded). No FT battery (arm abandoned above). D3 oracle remains
+gated OFF (no LOCKED battery).
+
+## Budget (this D2B arm)
+GPU entries finished after the 23:38 guard merge: D2B2/D2B3
+selftests+trains (incl. HEAD3-producing TRAINC), FTNATIVE,
+FTNATIVE2, PTPT-failed ≈ 2.65 GPU-h wall (queue finished-started);
+cumulative ≈211.2/380 by that method (guard merge to formalize).

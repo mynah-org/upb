@@ -30,18 +30,35 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   prefix-fit 28/185 item lunghi; pool PT = gli stessi 196 item (0.79 h):
   serve corpus esterno licence-clean → `D2B_DESIGN_NOTE.md` (design;
   D3 oracle NON parte: precondition LOCKED assente).
+- **D2B** (`D2B_RECEIPT.md`): recognizer PT-nativo su XLS-R-300M
+  congelato, capocchia CTC allenata su FLEURS pt_br (11.39 h train /
+  3.19 h val, 75 phone, zero overlap batteria): **miglior VAL PER
+  0.367 @epoch54** (gate Neon ≤0.25–0.30 mancato) → braccio FT
+  scatenato e fallito due volte (joint distrugge l'init: PER 0.713;
+  frozen-head diverge: PER 1.0) → abbandonato. Path pt-PT chiuso:
+  FLEURS non ha pt_pt; mirror CV pt_pt con accenti BR dichiarati,
+  non usato. HEAD3 resta un recognizer pt-BR misurato su batteria
+  pt-PT (confound dialettale dichiarato): batteria-lock sotto la
+  regola v3 invariata in esecuzione al 04:15; D3 resta OFF.
 - **D4** (`D4_RECEIPT.md`): `tf_attn` capture SDPA, 3 celle PASS
   (ptbase/ptslow/pttrunc, delta stop +0/+1/+73 replicano §66; masse
   attenzionali aggregate quasi identiche tra celle; segnali per-head
   forti ma con confound di allineamento step — next: curve allineate).
   Identità cross-strumento 97/100 (vedi receipt).
+  Ablazione causale (L5H0/L6H3/L6H4 candidate): controlli esatti
+  100/100 (BASE e ctrl L5H0), ma mediane di firing shift 0 su tutte
+  le ablazioni (85–92 esatti) — perturbazione reale, nessun controllo
+  direzionale isolato; nessun claim di meccanismo EOS da D4.
 - **Repo cleanup** (`REPO_CLEANUP_PLAN.md`): 15,351 file rimossi da HEAD e
   pushati (`0d70e839`); 3 branch remoti sicuri eliminati; branch con lavoro
   unico in attesa di decisione owner (lista nel piano). CI UPB VERDE
   sull'ultimo tip (run 51448079923 success, sha 597334f29).
-- **Budget** (guard dgx1, 23:38): 208.553/380 GPU-h, residui 171.447
-  (consumo notturno ~0.90 GPU-h: smoke D4 + 3 celle attn).
-  dgx2: solo staging file, nessun worker UPB avviato, nessun carico.
+- **Budget**: guard dgx1 23:38 = 208.553/380; stanotte (durate queue
+  finished−started, entry GPU finite dopo le 23:38) ≈ +2.65 GPU-h →
+  cumulativo ≈211.2/380, residui ≈168.8 (merge guard da rifare per
+  il valore formale). dgx2: solo letture/staging file; nessun worker
+  UPB, nessun carico; al check 04:11 era attiva con Pocket Duplex
+  (load ~9, GPU 0%), intatta.
 
 ## STIT main union + GitHub (2026-12-23, finestra Mac-only)
 
