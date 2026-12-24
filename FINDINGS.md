@@ -907,3 +907,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 
 - Raw-z boundary head: noise-robust, alignment-sensitive +-2f, triggers
   anticipatorily (92% hit, >=320ms early median, window-censored).
+
+## Pocket Duplex W327-W328 transfer (2026-12-24)
+
+- Jitter augmentation trades -0.005 clean for +0.02 shift robustness.
+- Cross-modal boundary fusion null (corr 0.77); heads are slot-complementary.
