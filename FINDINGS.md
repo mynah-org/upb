@@ -896,3 +896,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   linear in PCA space (MLP no gain).
 - Objective discrimination (CTC vs hard-CE) underpowered at fine-tune
   scale; converged runs queued.
+
+## Pocket Duplex W324-W325 transfer (2026-12-24)
+
+- Raw-z boundary readout: z-only = clock+energy+z (0.879 LOTO, ECE .045);
+  redundant proxies identified and removable.
+- Word-boundary aux: decodable (0.853) but no multitask benefit (null).
