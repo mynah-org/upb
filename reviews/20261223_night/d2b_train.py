@@ -124,10 +124,14 @@ def main():
     manifest_path, inv_path, backbone_dir, out_dir, stit_src = sys.argv[1:6]
     args = sys.argv[6:]
     opt = {"epochs": 20, "lr": 1e-3, "batch": 16, "max_rows": 0,
-           "unfreeze_topk": 0, "seed": 11, "val_n": 0}
+           "unfreeze_topk": 0, "seed": 11, "val_n": 0, "init_head_from": ""}
     for i, a in enumerate(args):
         if a.startswith("--"):
-            opt[a[2:].replace("-", "_")] = int(args[i + 1]) if args[i + 1].lstrip("-").isdigit() else float(args[i + 1])
+            key = a[2:].replace("-", "_")
+            if key == "init_head_from":
+                opt[key] = args[i + 1]
+            else:
+                opt[key] = int(args[i + 1]) if args[i + 1].lstrip("-").isdigit() else float(args[i + 1])
     torch.manual_seed(opt["seed"])
     random.seed(opt["seed"])
     np.random.seed(opt["seed"])
@@ -156,6 +160,15 @@ def main():
     assert model.config.vocab_size == len(vocab), model.config.vocab_size
     assert model.config.pad_token_id == 0, model.config.pad_token_id
     assert model.lm_head.out_features == len(vocab), model.lm_head.out_features
+    if opt["init_head_from"]:
+        from safetensors.torch import load_file
+        sd_path = os.path.join(opt["init_head_from"], "model.safetensors")
+        sd = load_file(sd_path)
+        assert "lm_head.weight" in sd and "lm_head.bias" in sd, list(sd)[:5]
+        with torch.no_grad():
+            model.lm_head.weight.copy_(sd["lm_head.weight"].to(device))
+            model.lm_head.bias.copy_(sd["lm_head.bias"].to(device))
+        print(f"init head from {sd_path} sha256={sha256_file(sd_path)[:16]}", flush=True)
     model.config.mask_time_prob = 0.05
     # freeze backbone
     for p in model.wav2vec2.parameters():
@@ -255,6 +268,7 @@ def main():
         "transformers_version": _tf.__version__,
         "reload_smoke": {"pad_token_id": 0, "vocab_size": len(vocab), "vocab_roundtrip": True},
         "epochs_run": opt["epochs"], "best_epoch": best_ep, "best_val_per": best_per,
+        "init_head_from": opt["init_head_from"] or None,
         "train_rows": len(train_ds), "val_rows": len(val_ds), "val_n_opt": opt["val_n"],
         "unfreeze_topk": k, "seed": opt["seed"], "lr": opt["lr"], "batch": opt["batch"],
         "wall_s": round(time.time() - t0, 1)}
