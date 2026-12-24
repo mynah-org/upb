@@ -124,7 +124,8 @@ def main():
     manifest_path, inv_path, backbone_dir, out_dir, stit_src = sys.argv[1:6]
     args = sys.argv[6:]
     opt = {"epochs": 20, "lr": 1e-3, "batch": 16, "max_rows": 0,
-           "unfreeze_topk": 0, "seed": 11, "val_n": 0, "init_head_from": ""}
+           "unfreeze_topk": 0, "seed": 11, "val_n": 0, "init_head_from": "",
+           "freeze_head": 0}
     for i, a in enumerate(args):
         if a.startswith("--"):
             key = a[2:].replace("-", "_")
@@ -174,6 +175,11 @@ def main():
     for p in model.wav2vec2.parameters():
         p.requires_grad = False
     head_params = [p for p in model.lm_head.parameters()]
+    if opt["freeze_head"]:
+        assert opt["init_head_from"], "freeze_head requires init_head_from"
+        assert opt["unfreeze_topk"] > 0, "freeze_head requires unfreeze_topk > 0"
+        for p in head_params:
+            p.requires_grad = False
     extra = []
     k = opt["unfreeze_topk"]
     if k > 0:
@@ -198,9 +204,13 @@ def main():
     train_dl = DataLoader(train_ds, batch_size=opt["batch"], shuffle=True, collate_fn=collate)
     val_dl = DataLoader(val_ds, batch_size=opt["batch"], shuffle=False, collate_fn=collate)
 
-    groups = [{"params": head_params, "lr": opt["lr"]}]
+    groups = []
+    if not opt["freeze_head"]:
+        groups.append({"params": head_params, "lr": opt["lr"]})
     if extra:
-        groups.append({"params": extra, "lr": opt["lr"] * 0.1})
+        # frozen-head arm: --lr addresses the topk group directly
+        groups.append({"params": extra,
+                       "lr": opt["lr"] if opt["freeze_head"] else opt["lr"] * 0.1})
     optim = torch.optim.AdamW(groups, weight_decay=0.01)
 
     best_per, best_ep = float("inf"), -1
@@ -269,6 +279,7 @@ def main():
         "reload_smoke": {"pad_token_id": 0, "vocab_size": len(vocab), "vocab_roundtrip": True},
         "epochs_run": opt["epochs"], "best_epoch": best_ep, "best_val_per": best_per,
         "init_head_from": opt["init_head_from"] or None,
+        "freeze_head": bool(opt["freeze_head"]),
         "train_rows": len(train_ds), "val_rows": len(val_ds), "val_n_opt": opt["val_n"],
         "unfreeze_topk": k, "seed": opt["seed"], "lr": opt["lr"], "batch": opt["batch"],
         "wall_s": round(time.time() - t0, 1)}
