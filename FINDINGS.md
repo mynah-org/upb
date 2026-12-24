@@ -705,6 +705,25 @@ suffices); every statement resting on a logged loss of the revision-2 trainers (
 ## Open questions and what decides each
 `PLAN.md` (P1-P3) and `docs/objectives.md`.
 
+## MEASURED / NEGATIVE — PT recognizer instrument and D4 causal ablation (2026-12-24 night)
+
+- **PT-native CTC head on frozen XLS-R-300M is insufficient as a
+  lock instrument (measured, scoped)**: head trained on FLEURS
+  pt_br (11.39 h) reaches VAL PER 0.367 (best @epoch 54), above the
+  pre-registered 0.25–0.30 gate; battery under the unchanged v3 lock
+  rule is LOCK_FAILED (no feasible tau). PT-only descriptive slice:
+  COMPLETE recall 0.913 with DROP_LAST1 false-complete 0.827 — the
+  final, usually reduced, phone is not certifiable by this head.
+  Encoder fine-tune arms failed (joint: PER 0.713; frozen-head:
+  diverged, PER 1.0). FLEURS has no pt_pt config. Receipt:
+  `reviews/20261223_night/D2B_RECEIPT.md`.
+- **Candidate-head ablation gives no directional EOS control
+  (NEGATIVE for the tested heads L5H0/L6H3/L6H4 only)**: ablation
+  perturbs trajectories (controls exact 100/100) but median firing
+  shift is 0 in all ablation cells; attention-mass aggregates are
+  near-identical across BASE/RATE_SLOW/TRUNC_ONLY despite stop
+  deltas +0/+1/+73 replicating §66. Receipt: `D4_RECEIPT.md`.
+
 ## Transfer from Pocket Duplex overnight session (2026-12-23, documentation only)
 
 Source: Pocket Duplex repo (Mac canonical), commits `b0ac6ed`/`006f905`

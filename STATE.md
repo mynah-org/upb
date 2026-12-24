@@ -38,8 +38,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   frozen-head diverge: PER 1.0) → abbandonato. Path pt-PT chiuso:
   FLEURS non ha pt_pt; mirror CV pt_pt con accenti BR dichiarati,
   non usato. HEAD3 resta un recognizer pt-BR misurato su batteria
-  pt-PT (confound dialettale dichiarato): batteria-lock sotto la
-  regola v3 invariata in esecuzione al 04:15; D3 resta OFF.
+  pt-PT (confound dialettale dichiarato): **batteria-lock
+  LOCK_FAILED no_feasible_tau** sotto la regola v3 invariata
+  (PT-only descrittivo: recall 0.913 ma DROP_LAST1 FC 0.827 — il
+  finale ridotto non è certificabile). Strumento non lockato; D3
+  resta OFF finché non esiste un corpus pt-PT verificato.
 - **D4** (`D4_RECEIPT.md`): `tf_attn` capture SDPA, 3 celle PASS
   (ptbase/ptslow/pttrunc, delta stop +0/+1/+73 replicano §66; masse
   attenzionali aggregate quasi identiche tra celle; segnali per-head

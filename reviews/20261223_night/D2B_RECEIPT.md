@@ -53,11 +53,24 @@ overlap vs battery, G2P fail rate 0 (espeak-ng 1.51 route measured).
   (Common Voice pt-PT locale with speaker/accent metadata, under
   its CC0 terms from the canonical source) is required next.
 
-## Lock test status
-Pending (appended at battery completion): battery(HEAD3) result
-under the unchanged v3 lock rule (d2b battery variant, mapping
-recorded). No FT battery (arm abandoned above). D3 oracle remains
-gated OFF (no LOCKED battery).
+## Lock test status — battery(HEAD3): LOCK_FAILED (2026-12-24 04:26)
+Full output: worker `~/upb-runtime/d2b_battery_out.json`,
+sha256 cf0f6ec7…2e1, battery_version d2b-1, unchanged v3 lock rule
+(recall ≥0.9, false-complete ≤0.1, pooled over languages).
+- Pooled: LOCK_FAILED no_feasible_tau (0 feasible tau / 4493
+  candidates); best Youden recall 0.175 @ false-complete 0.073.
+  Pooled positives include languages outside the recognizer
+  inventory (2090 mapping abstentions per label).
+- PT slice (post-hoc descriptive, NOT a lock): 196/196 measured, 0
+  abstentions (census held). At pooled tau: COMPLETE recall 0.913
+  but DROP_LAST1 false-complete 0.827, WRONG_FINAL 0.816 — the
+  pt-BR head cannot certify the final (usually reduced) PT phone.
+  PT-only best Youden: recall 0.668 @ FC 0.230 (tau 0.112).
+- Verdict: PT-native instrument NOT locked. D3 oracle stays gated
+  OFF. Next instrument step requires a verified pt-PT corpus
+  (canonical Common Voice pt-PT locale, CC0, with accent/speaker
+  metadata) or a recognizer whose inventory/training matches the
+  battery dialect; gates unchanged.
 
 ## Budget (this D2B arm)
 GPU entries finished after the 23:38 guard merge: D2B2/D2B3
