@@ -24,16 +24,30 @@ Full output: worker `~/upb-runtime/d4_scan384_out.json`
 
 ## P0.4 A0 screens
 
-### (i) EOS prevalence — EOSDUMP invalid by design; eval queued
+### (i) EOS prevalence — EOSDUMP invalid by design; free-running eval done
 
 EOSDUMP dumps force generation to the 240-frame cap (100/100 DE items
 at cap): they are logit-trace instruments, NOT free-running stopping
-measurements. Prevalence therefore measured with the pinned
-free-running evaluator (normal stopping, D3A3000, cfg2 seed11):
-entry SA-E1-DGX-A0PREV2 (v1 failed pre-flight on inline quoting,
-0 GPU-h; v2 running at receipt time). Manifests: DE 100 (de11),
-EN 30 / IT 28 (pv11 by language), ES 80 (replay pool). Readout
-(gen duration vs target duration per item) appended when complete.
+measurements. Prevalence measured with the pinned free-running
+evaluator (normal stopping, D3A3000, cfg2 seed11), entry
+SA-E1-DGX-A0PREV2 (v1 failed pre-flight on inline quoting, 0 GPU-h;
+v2 completed, artifacts under `exp/nc1/A0PREV/{de,en,it,es}/`).
+duration_ratio = generated/target duration from evaluator records
+(screen only: ratio<1 can be fast rate, not proven missing content):
+
+| lang | n | cap | median ratio | <0.8 | <0.7 | >1.25 |
+|---|---|---|---|---|---|---|
+| DE | 100 | 1 | 0.841 | 42% | 15% | 10% |
+| IT | 28 | 0 | 0.827 | 39% | 11% | 0% |
+| ES | 76 | 0 | 0.844 | 32% | 8% | 0% |
+| EN | 30 | 0 | 0.976 | 10% | 3% | 20% |
+
+Reading: early-stop failures are prevalent on DE/IT/ES (D3 early-stop
+oracle powered); EN is a late-stop scope (20% >1.25, only 3/30 early).
+ES combines the cleanest census with powered prevalence -> lead v4
+candidate pending PER-floor re-measure (n>=100). DE backup (strongest
+prevalence, reduced-final risk). IT needs the geminate equiv decision
+and a larger panel first.
 
 ### (ii) Mapping census + final-phone profile (lv60, strict v3 rules)
 
@@ -107,7 +121,8 @@ encoder path (d2b_train3) remains abandoned.
 
 ## Not verified
 
-- Prevalence readout (entry running at receipt time).
+- Content-level confirmation of early stops (ratio screen only; v4
+  battery measurer required — prevalence != omission proof).
 - Split-half null for scan384 score levels.
 - ES PER floor re-measure; EN/IT recognizer training-overlap audit.
 - Omni weights location; words[] regeneration cost on current pools.

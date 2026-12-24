@@ -100,8 +100,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   distribuito, top16=16%), census lv60 (ES 99.2% / DE 97.9% / EN
   84.6% / IT 30.1% geminate), prefix-drift = calibrazione non ranking
   (AUC stabile per lunghezza), EOSDUMP invalid per prevalence
-  (cap forzato) → eval free-running SA-E1-DGX-A0PREV2 in corso,
-  words[] bloccato su reperimento artefatti Omni, listening pack
+  (cap forzato) → eval free-running: DE 42% early / IT 39% / ES 32%
+  (ratio<0.8) powered per D3; EN 10% early ma 20% late → scope
+  late-stop. ES candidato guida v4 (census 99.2% + prevalenza),
+  in attesa di PER-floor n>=100. words[] bloccato su reperimento
+  artefatti Omni, listening pack
   A2 costruito e consegnato (rating owner pending), keeper flake =
   TEST-RACE fixato e verificato 5/5 su worker. V4 battery design
   draft in `V4_BATTERY_DESIGN.md` (pre-registrazione prima
