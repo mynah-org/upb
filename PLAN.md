@@ -1523,3 +1523,17 @@ pack built (owner rating pending). P1 next: DSP nasal calibration +
 frozen-SSL probe (C), v4 battery + D3 on the admissible language (A),
 TF capture + probes vs clock/VAD baselines + layer-band value-zeroing
 (B+D). PT gates unchanged; budget 214.4/380 GPU-h.
+
+### 13.26 ES V4 battery + human D3 oracle (2026-12-24)
+
+ES PER floor (lv60, real pool): 0.122 micro (239 measured) — instrument
+competent. ES battery v4 (per-language, length-stratified tau, tiered
+gates, Mimi-RT leg): **LOCK_FAILED all bins** — p_complete is blind to
+internal omissions (FC 0.90-0.98) and appended content (0.91-0.96) by
+construction and weak on DROP_LAST>=160ms (0.24-0.50); recall/control
+tiers pass. Automated D3 therefore stays off; R_oracle on ES is being
+measured with the owner as blind measurer (fork-eval K-suppression
+generation + blind A/B pack vs K40, duplicates included; rating
+pending). Next scorer step: tail-residual/internal-fit sensitivity
+(STI-side, own pre-registration). Receipt:
+`reviews/20261224_followup/ES_V4_RECEIPT.md`. Budget 214.676/380.

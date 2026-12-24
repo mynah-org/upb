@@ -56,8 +56,16 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   pushati (`0d70e839`); 3 branch remoti sicuri eliminati; branch con lavoro
   unico in attesa di decisione owner (lista nel piano). CI UPB VERDE
   sull'ultimo tip (run 51448079923 success, sha 597334f29).
-- **Budget (formale)**: guard standalone COMPLETE 04:34Z =
-  **214.417/380 GPU-h**, residui 165.583. Include la carica
+- **ES V4 (2026-12-24, `reviews/20261224_followup/ES_V4_RECEIPT.md`)**:
+  PER floor ES 0.122 (239 righe reali). Batteria v4 ES **LOCK_FAILED**
+  su tutti i bin: recall/controlli/trunc/wrong/zero passano, ma
+  INTERNAL_OMIT FC 0.90-0.98 e APPEND+REPEAT 0.91-0.96 (cecità
+  strutturale di p_complete), DROP160 0.24-0.50. D3 automatico resta
+  OFF; oracolo ES a giudizio umano cieco in preparazione/consegnato
+  (`~/Downloads/upb_es_oracle_listening/`, rating owner pending;
+  fork-eval K-suppression con parity probe verde in smoke).
+- **Budget (formale)**: guard standalone COMPLETE 08:54Z =
+  **214.676/380 GPU-h**, residui 165.324. Include la carica
   conservativa dell'interruption TRAINB (01:02→03:34Z = 2.53 h;
   tentativo reale ~0.14 h, morto OOM 02:10) → valore corretto
   ≈212.0. TRAINB risolta via qrecover+qhold (HELD, path trainer v3
