@@ -802,3 +802,33 @@ Verified findings relevant to UPB adjudication:
 - **Provenance mechanics:** immutable commit-addressed DGX2 snapshots +
   guarded receipts + no-remote-hot-patch rule prevented code divergence
   across ~30 GPU runs; resumable npz checkpointing for CPU encodes.
+
+## Pocket Duplex transfer — continuation Waves 280–298 (2026-12-24, documentation only)
+
+Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
+
+- **Multi-corpus mixing (W280):** adding 491 speaker-clean FLEURS-train
+  utterances to LibriSpeech training improved FLEURS transfer .950→.911
+  (teacher pathway .728). Corpus diversity helps directionally; scale
+  of real diverse data is the lever. Official FLEURS splits overlap
+  speakers (193/288) — filter before mixing.
+- **Failure isolation (W281/W286/W289):** adapter errors are
+  substitution-dominated on clean held-out speakers; blank-collapse
+  (84%) is adapter-specific off-manifold failure — the emits teacher
+  blanks normally (.471) on the same audio. Blank-penalty decoding
+  rejected (W283): blank lean is functional timing.
+- **Trunk enrichment (W284/W290):** LS-trained adapter trunk improves
+  phonetic PER .488→.385 and BPE token error .767→.516 cross-corpus
+  (DailyTalk gold), closing ~64–70% of the lat32→emits gap. Candidate
+  shared phonetic/linguistic state for perception-generation coupling.
+- **Speaker coding (W285/W297/W298):** speaker linearly decodable ~99%
+  (2-spk) / 89.9% (34-spk) in lat32, emits, and trunk alike. Multi-speaker
+  training generalizes via diversity, not erasure; speaker-adversarial
+  GRL monotonically harmed held-out WER (rejected).
+- **tapB null (W287):** 512d pre-downsample Mimi input = lat32 student
+  (−.002). Bottleneck is pretraining objective, not dimensionality.
+- **Multilingual gate (W292):** Italian speaker-disjoint: supervised
+  .865, EN-emits distill .837, EN-emits-input .742, Kroko-IT ASR .082.
+  EN-only teacher must not scale multilingual; native teachers required.
+- **z-advisory LOUO (W295):** production protocol honest AUROC .894 vs
+  clock .838 on held-out texts; shipped in-sample .913.
