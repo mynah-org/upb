@@ -1,0 +1,24 @@
+{
+ "n_items": 100,
+ "split_half_spearman_all384": 0.9703769794174494,
+ "split_half_spearman_top64union": 0.7934690855238798,
+ "collapse_signflip_p_top16median": 0.0,
+ "diverge_swap_perm_p_top16": 0.0,
+ "chance_overlap_K16": 0.041666666666666664,
+ "topk_overlap": {
+  "K16": 0.875,
+  "K32": 0.90625,
+  "K64": 0.84375
+ },
+ "obs_top16_mean_score": 0.43165162205696106,
+ "null_top16_mean": 0.18526999466121197,
+ "null_top16_p95": 0.20640302896499635,
+ "perm_p_top16": 0.0,
+ "band_shares": {
+  "L0-5": 0.2383470982313156,
+  "L6-11": 0.22927285730838776,
+  "L12-17": 0.24906396865844727,
+  "L18-23": 0.283316045999527
+ },
+ "cum_top16_share": 0.16461876034736633
+}
