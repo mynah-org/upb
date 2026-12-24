@@ -25,6 +25,14 @@ even falsify I-c: clock and progress are collinear at uniform rate
 (Duplex W214b/W247), so the deconfounded split in BD_PREREG is
 mandatory before any absence claim.
 
+Granularity distinction (binding): the phonetic granularity of the
+content representation (IPA/phonetic identity, the UPB universal
+mission) is separate from the temporal granularity of the progress
+controller. The controller may operate syllabically or lexically
+(word-interval targets below) without coarsening the phonetic
+representation; a coarse timing target implies nothing about phonetic
+resolution.
+
 ## Target (all induction variants)
 
 Syllable-nucleus-weighted word-interval progress: anchor on words[]
@@ -50,6 +58,17 @@ Backbone frozen; 2-channel causal head (p_hat progress, m_hat on-track)
 on h^(L*) (+ attention summaries in later arm). Arms: A0 Clock +
 VAD-Clock; A1 linear/MLP; A2 tiny causal GRU-64; A_neg = A2 on
 SHUFFLED_TARGET (must fail, R^2 ~ 0 beyond mean; leakage check).
+Source comparison (capacity-matched, same head budget/parameter count
+reported per arm): H = backbone hidden states only; Z = acoustic
+latents only (teacher-fed latents in TF cells; generated latents in
+free-running cells — the two regimes evaluated and reported SEPARATELY);
+H+Z = concatenation. Reading: H-only success = information on the
+internal plan; Z-only success = information on the acoustic
+realization; H+Z > max(H, Z) = complementary information. Z is NOT an
+independent verifier: in free-running it is produced by the same
+backbone whose plan it would be checking (plan leakage applies to Z
+exactly as to H); Z-only results support a realization monitor, never
+a target-blind or independent verification claim (that remains M3).
 Data: ~300-500 utterances, >=2 languages with QA-passed words[],
 speaker-disjoint train/val/test. Augmentations: uniform warps
 0.75-1.40 + piecewise warps (warped targets); PAUSE_INSERT +0.4..2.0 s
