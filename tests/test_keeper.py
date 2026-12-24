@@ -472,7 +472,7 @@ def test_linux_normal_expiry_then_restart_runs_each_entry_once(tmp_path):
     assert real(a, worker_cmd(a, 1)).startswith("start:")                   # this worker's runtime ends during e1
     assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is True, 20)
     assert real(a, worker_cmd(a, 1)).startswith("healthy:")                 # and it is left alone while it lives
-    assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is False and status(a)["e1"] not in ("PENDING", "RUNNING"))
+    assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is False and K.lock_held(str(rt / "worker.lock")) is False and status(a)["e1"] not in ("PENDING", "RUNNING"))
     assert status(a)["e2"] == "PENDING"
     assert real(a, worker_cmd(a, 30)).startswith("start:")                  # normal expiry with pending work: restarted
     assert wait_for(lambda: status(a)["e2"] not in ("PENDING", "RUNNING"))
@@ -489,8 +489,18 @@ def test_linux_a_killed_worker_with_a_living_job_is_never_restarted_beside_it(tm
     assert wait_for(lambda: status(a)["e1"] == "RUNNING" and (rt / "heartbeat.json").exists() and json.loads((rt / "heartbeat.json").read_text()).get("child_pid"), 30)
     hb = json.loads((rt / "heartbeat.json").read_text())
     os.kill(hb["worker_pid"], 9)
+    def _worker_gone(pid):
+        try:
+            os.kill(pid, 0)
+        except OSError:
+            return True
+        return False
     try:
-        assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is False, 20)
+        # the keeper consults BOTH singleton locks (keeper.py decide): wait for both
+        # to read free AND the pid to be gone, or its fail-safe 'healthy:' wins the race
+        assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is False
+                                  and K.lock_held(str(rt / "worker.lock")) is False
+                                  and _worker_gone(hb["worker_pid"]), 20)
         out = real(a, worker_cmd(a, 600))
         assert out.startswith("attention:"), out                             # the entry is RUNNING and its job lives
         q = json.loads(Path(qf).read_text()); q[0]["status"] = "PENDING"; Path(qf).write_text(json.dumps(q))
