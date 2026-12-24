@@ -922,3 +922,13 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   split. Progress anchored to playout commit, not raw z.
 - Regression fixtures + asset manifest committed in Pocket repo
   (derived_assets/ASSET_MANIFEST.sha256).
+
+## Pocket Duplex W279/W299/W332/W333/W335 transfer (2026-12-24, PD 75cf3fd)
+
+- LS100: speaker scale does not fix FLEURS channel fragility (.452 LS vs
+  .905 FLEURS); traj+KD distill both help at converged scale.
+- Mixed corpus +5.8%: FLEURS -.036, LS unchanged.
+- Event-head family closed (GRU/hard-neg nulls): z signal diffuse,
+  advisory only. UPB EOS refit protocol = template for future heads.
+- Closed-loop replay: acoustic-dip > current z-advisory policy; oracle
+  retention .93. Transducer RNNT training launched (DGX2).
