@@ -774,3 +774,31 @@ modified; items below are candidate evidence for UPB's own adjudication.
   rate-alignment checks, collapsed-target gate (pooled posteriors),
   zero-audio/metadata leakage lookup, panel-integrity scan (frame-0
   label spikes), CTC feasibility accounting with dropped counts.
+
+## Pocket Duplex overnight transfer — Waves 263–278 (2026-12-24, documentation only)
+
+Source: pocket-duplex HEAD 33d7367, OVERNIGHT_REPORT_2026-12-24.md.
+Verified findings relevant to UPB adjudication:
+
+- **Speaker-memorization validity gate (W269):** DailyTalk pool turned out
+  to contain only 2 speakers (parquet-verified); adapter micro-WER .408
+  same-speaker collapsed to .979 on unseen-speaker FLEURS-en. Any
+  representation claim evaluated on few speakers must carry an
+  unseen-speaker reality check before hyperparameter conclusions.
+- **Matched-capacity decomposition (W267/W268):** trajectory-distill lift
+  -.049 real; causality cost -.050; lat32 input bottleneck +.085 beyond
+  causality (bidirectional ceiling .358 vs emits .273). Lagged-target and
+  MLP-predictor variants falsified.
+- **Same-space logit KD (W273)** helps on 2-speaker data (.391) but is null
+  at multi-speaker scale (W274, +.004) — distillation gains must be
+  re-validated after speaker-diversity corrections.
+- **Corpus/channel fragility (W276):** clean-trained students blank
+  (84% blank argmax) on crowdsourced speech at normal feature magnitudes;
+  level-shift rejected. Latent-noise (W277) and waveform white-noise
+  (W278) augmentation both falsified; real corpus diversity is the lever.
+- **FLEURS official splits are NOT speaker-disjoint** (193/288 test
+  speakers also in train, verified from TSVs) — relevant to any UPB
+  evaluation using FLEURS splits.
+- **Provenance mechanics:** immutable commit-addressed DGX2 snapshots +
+  guarded receipts + no-remote-hot-patch rule prevented code divergence
+  across ~30 GPU runs; resumable npz checkpointing for CPU encodes.
