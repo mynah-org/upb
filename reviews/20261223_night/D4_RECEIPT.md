@@ -118,6 +118,15 @@ Pre-existing finding (untouched tf_attn.py, sha 249827c1…):
 expected [H,KV]). Not caused by the abl fork (file unchanged);
 recorded here for the ledger/backlog, not fixed tonight.
 
+**Resolved 04:35 (receipt amendment)**: re-run on dgx1 gives
+3 failed / 20 passed with the deployed test, but the deployed
+test file (sha 016d0132…) is an older revision than local main
+(2aabc3d3…); the local test against the identical impl
+(249827c1… both) passes **24/24** on the worker. Root cause is
+deploy skew of tests/ on dgx1, not a capture defect: capture
+values and the [B,H,KV] contract are correct in the current
+pair. No code change; worker tests/ sync remains pending.
+
 ## Costs / storage
 3 cells x 100 items, ~41 GB attn npz per cell (123 GB total;
 360 GB free on dgx1 after capture, guard >= 100 GB OK). GPU time
