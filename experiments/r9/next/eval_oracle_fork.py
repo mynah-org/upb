@@ -6,7 +6,9 @@ runs the identical generation loop with EOS firing suppressed; the baseline
 record/wav stop at the first EOS crossing (bit-identical kept latents to a
 normal run), and each K decodes the same trajectory truncated K frames
 later. Same seed/noise draw per step in both. All other behaviour unchanged.
-Parity probe always runs with oracle off.
+Parity probe always runs with oracle off. Requires --eos-countdown 1 (the
+baseline-identity scope). Note: with oracle on, emitted EOS traces contain
+the full forced trajectory (to max_frames), not the stopped trace.
 
 Replaces the two historical runners (`run_upb_native_freerun.sh`, CPE-only overlay on the
 English parent; `run_upb_native_joint_freerun.sh`, runtime-patched evaluator without a
@@ -313,6 +315,13 @@ def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos
 def main() -> int:
     args = parse_args()
     oracle_ks = tuple(int(x) for x in str(args.oracle_ks).split(",") if x.strip()) if args.oracle_ks else ()
+    if oracle_ks:
+        # Baseline==normal-run identity holds only for countdown==1 (independent
+        # review 2026-12-24); K values must be unique and nonnegative.
+        if args.eos_countdown != 1:
+            raise SystemExit("oracle mode requires --eos-countdown 1 (baseline identity scope)")
+        if len(set(oracle_ks)) != len(oracle_ks) or any(k < 0 for k in oracle_ks):
+            raise SystemExit("oracle Ks must be unique and nonnegative")
     cfgs = args.cfg or [1.0, 2.0]
     seeds = args.seed or [11, 29]
     lang_modes = args.lang_mode or ["true"]

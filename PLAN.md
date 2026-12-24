@@ -1537,3 +1537,27 @@ generation + blind A/B pack vs K40, duplicates included; rating
 pending). Next scorer step: tail-residual/internal-fit sensitivity
 (STI-side, own pre-registration). Receipt:
 `reviews/20261224_followup/ES_V4_RECEIPT.md`. Budget 214.676/380.
+
+### 13.27 Mac-only window: STIT completeness module + B+D prep (2026-12-24)
+
+STIT branch `exp/ctc-completeness` @18cb172 (from pin 8b9631f, UPB pin
+unchanged): experimental `stit.ctc_completeness/0` — terminal margin,
+internal deletion LLR (pin `deletion_scores`), penalized free-tail +
+insertion LLRs; conjunctive verdict, measures separate; 18 synthetic
+tests (brute-force/Bk-identity verified free-tail DP), full suite 573
+passed. Neon STIT verdict REDIRECT adopted; our occupancy prototype
+superseded with documented flaws (`reviews/20261224_mac2/stit2/`).
+B+D: preregistration draft (`BD_PREREG.md`, Neon PROBE-FIRST/HOLD-
+TRAINING: M0 nulls -> M1 TF probe screen F1-F4 vs Clock/VAD-Clock ->
+M2 layer-band patching -> M3 soft-DP feasibility) + `d4_null.py`
+tested synthetic. words[] B0: local subset screen clean (9,925 rows,
+structural validity; AF/HI pilot subset, not anchor pools) + DGX
+recovery checklist (`timing_artifacts/REPORT.md` §6). Duplex audit:
+W303/W304 deltas, TRUNC1 blindness confirmed independently, monotone
+heads stay falsified (`duplex/REPORT.md`). Oracle fork review:
+UNSAFE-TO-USE on blinding (filenames leaked condition) — pack
+re-blinded locally same day (audio unchanged, KEY moved out); fork
+hard-asserts countdown==1; worker deploy of fixes pending LAN window
+(`oracle_review/RECONCILIATION.md`). Next LAN window order: deploy
+fixes -> M0 nulls -> ES logp cache + DEV screen (STIT) -> M1 capture
+-> owner ratings (A2 + oracle packs) -> D3 human-oracle readout.

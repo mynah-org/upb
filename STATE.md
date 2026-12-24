@@ -64,6 +64,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   OFF; oracolo ES a giudizio umano cieco in preparazione/consegnato
   (`~/Downloads/upb_es_oracle_listening/`, rating owner pending;
   fork-eval K-suppression con parity probe verde in smoke).
+- **Finestra Mac-only 2026-12-24** (`reviews/20261224_mac2/`): STIT
+  branch `exp/ctc-completeness` @18cb172 pushato (modulo sperimentale
+  multi-leg, suite 573 verdi, pin UPB invariato); Neon x2 riconciliati
+  (REDIRECT scorer / PROBE-FIRST+HOLD-TRAINING); B+D prereg + null
+  script pronti per LAN; words[] subset locale screen pulito (9.925
+  righe, subset AF/HI — copertura anchor pools ancora da DGX);
+  **pack oracolo ES v1 NON cieco** (nomi file con condizione, review
+  indipendente UNSAFE-TO-USE) → ri-blinded in locale (audio invariato,
+  KEY fuori cartella): se hai già votato la v1, quei voti sono
+  esposti e vanno rifatti sulla v2. Fix fork/builder deploy su worker
+  pendente di finestra LAN (zero SSH rispettato). Pack A2 verificato
+  cieco nei nomi. Budget invariato 214.676/380 (zero GPU stanotte).
 - **Budget (formale)**: guard standalone COMPLETE 08:54Z =
   **214.676/380 GPU-h**, residui 165.324. Include la carica
   conservativa dell'interruption TRAINB (01:02→03:34Z = 2.53 h;

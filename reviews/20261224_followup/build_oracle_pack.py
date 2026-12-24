@@ -9,6 +9,7 @@ reliability). Files copied under opaque IDs; KEY.json kept from raters.
 usage: build_oracle_pack.py OUT_DIR ORACLE_RESULTS_JSON PREVALENCE_RESULTS_JSON WAV_DIR
 """
 import hashlib
+import html as html_mod
 import json
 import os
 import random
@@ -22,14 +23,21 @@ if "--seed" in sys.argv:
 rng = random.Random(seed)
 
 prev = json.load(open(prev_results))
-early = {r["filename"]: r for r in prev["records"]
-         if (r.get("duration_ratio") or 1.0) < 0.8}
+early = {}
+for r in prev["records"]:
+    if (r.get("duration_ratio") or 1.0) < 0.8:
+        assert r["filename"] not in early, f"duplicate prevalence record {r['filename']}"
+        early[r["filename"]] = r
 ora = json.load(open(oracle_results))
-recs = {r["filename"]: r for r in ora["records"] if r["filename"] in early}
+recs = {}
+for r in ora["records"]:
+    if r["filename"] in early:
+        assert r["filename"] not in recs, f"duplicate oracle record {r['filename']}"
+        recs[r["filename"]] = r
 
 wav_out = os.path.join(out_dir, "wav")
 os.makedirs(wav_out, exist_ok=True)
-key, items, missing = {}, [], []
+key, items, missing, skipped = {}, [], [], []
 counter = [0]
 
 
@@ -38,27 +46,34 @@ def emit_pair(filename, tag):
     if r is None or "40" not in (r.get("oracle_outputs") or {}):
         missing.append(filename)
         return
+    fc = r.get("oracle_first_cross")
+    k40_frames = r["oracle_outputs"]["40"]["frames"]
+    if fc is None or k40_frames <= fc:
+        skipped.append({"filename": filename, "tag": tag,
+                        "reason": "no_crossing_or_k40_not_longer"})
+        return
     base_rel = r["wav_file"]
     k40_rel = r["oracle_outputs"]["40"]["wav_file"]
     sides = [("base", base_rel), ("k40", k40_rel)]
     rng.shuffle(sides)
     entry = {}
-    pair_id = f"pair{counter[0]:03d}_{tag}"
+    pair_id = f"pair{counter[0]:03d}"
     counter[0] += 1
-    for side_name, rel in sides:
-        oid = f"{pair_id}_{side_name}"
+    for pos_name, (cond_name, rel) in zip(("left", "right"), sides):
         src = os.path.join(wav_dir, rel)
         if not os.path.exists(src):
             missing.append(src)
             return
-        dst_name = f"{oid}.wav"
+        digest = hashlib.sha256(f"{seed}:{pair_id}:{pos_name}".encode()).hexdigest()[:10]
+        dst_name = f"{pair_id}_{pos_name}_{digest}.wav"
         shutil.copy2(src, os.path.join(wav_out, dst_name))
-        entry[side_name] = dst_name
+        entry[pos_name] = dst_name
+        entry[f"cond_{pos_name}"] = cond_name
     key[pair_id] = {"filename": filename, "tag": tag,
                     "duration_ratio": early[filename].get("duration_ratio"),
-                    "first_cross": r.get("oracle_first_cross"), **entry}
-    items.append({"pair_id": pair_id, "tag": tag, "ipa": r.get("ipa"),
-                  "left": entry[sides[0][0]], "right": entry[sides[1][0]]})
+                    "first_cross": fc, **entry}
+    items.append({"pair_id": pair_id, "ipa": r.get("ipa"),
+                  "left": entry["left"], "right": entry["right"]})
 
 
 names = sorted(early)
@@ -67,18 +82,25 @@ for fn in names:
     emit_pair(fn, "main")
     if fn in dup:
         emit_pair(fn, "dup")
-
+if missing:
+    print(json.dumps({"error": "missing inputs, pack incomplete", "missing": missing}))
+    sys.exit(2)
+rng.shuffle(items)  # duplicates not adjacent to their main pair by construction order
 html = ["<!doctype html><meta charset=utf-8><title>ES oracle blind A/B</title>",
         "<h1>ES EOS-oracle: baseline stop vs +40-frame suppression</h1>",
         "<p>Per pair: which side completes the IPA text intelligibly? "
         "(left / right / neither). IPA shown; duplicates included blindly.</p>"]
 for it in items:
-    html.append(f"<h3>{it['pair_id']}</h3><p>IPA: {it['ipa']}</p>")
+    html.append(f"<h3>{it['pair_id']}</h3><p>IPA: {html_mod.escape(str(it['ipa']))}</p>")
     for side in ("left", "right"):
         html.append(f"<p>{side}: <audio controls src='wav/{it[side]}'></audio></p>")
 html.append("<p>Score with KEY.json after rating all pairs.</p>")
 open(os.path.join(out_dir, "index.html"), "w").write("\n".join(html))
-json.dump(key, open(os.path.join(out_dir, "KEY.json"), "w"), indent=1)
-json.dump({"pairs": len(names), "comparisons": len(items), "missing": missing,
-           "seed": seed}, open(os.path.join(out_dir, "pack_info.json"), "w"), indent=1)
-print(json.dumps({"pairs": len(names), "comparisons": len(items), "missing": missing}))
+key_out = os.path.join(os.path.dirname(os.path.abspath(out_dir)),
+                        "KEY_" + os.path.basename(os.path.abspath(out_dir)) + ".json")
+json.dump(key, open(key_out, "w"), indent=1)
+json.dump({"pairs": len(names), "comparisons": len(items), "skipped": skipped,
+           "seed": seed, "key_out": key_out},
+          open(os.path.join(out_dir, "pack_info.json"), "w"), indent=1)
+print(json.dumps({"pairs": len(names), "comparisons": len(items),
+                  "skipped": skipped, "key_out": key_out}))

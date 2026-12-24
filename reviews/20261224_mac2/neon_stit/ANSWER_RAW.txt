@@ -1,0 +1,218 @@
+Confirmed: `END OF INPUT` marker received; 5 files read (`reviews/20261224_mac2/neon_stit/PROMPT.md`, `reviews/20261224_followup/ES_V4_RECEIPT.md`, `reviews/20261224_mac2/stit2/coverage_scores.py`, `reviews/20261224_mac2/stit2/test_coverage_scores.py`, `/tmp/stit_ctc_tail_pin.py`).
+
+---
+
+## 0. Separation of MEASURED Facts vs HYPOTHESES (and Code/Test Findings)
+
+### MEASURED facts (from the supplied files)
+1. **ES recognizer competence (`ES_V4_RECEIPT.md`)**: `lv60` on ES replay pool rows achieved micro PER `0.122` (median-row `0.113`; `n_selected = 241`, `n_measured = 239`, 2 mapping abstentions). Floor rows overlap battery rows; speaker-disjointness is unverified.
+2. **ES V4 battery failure (`ES_V4_RECEIPT.md`)**: `stit.ctc_tail.verify` (`p_complete`) **LOCK_FAILED** in all 3 frozen phone-length bins (`[0-130]`, `[131-164]`, `[165+]`; `n = 154–162` per tier). At descriptive best-Youden audit thresholds (`0.872 / 0.769 / 0.229`, showing severe length-dependent drift):
+   - Passing: `REAL+RT` recall (`0.920 / 0.944 / 0.955`), `TRUNC_ONLY_30` (`0.049 / 0.000 / 0.000`), `WRONG_FINAL` (`0.000 / 0.000 / 0.013`), `ZERO_AUDIO` (`0.000`), `PAUSE` (`0.926–0.974`), `RATE_SLOW` (`0.877–0.935`), `LAST2` (`0.914–0.961`).
+   - Failing: `INTERNAL_OMIT` (`0.901 / 0.975 / 0.974` vs `<= 0.10`), `APPEND+REPEAT` (`0.914 / 0.957 / 0.948` vs `<= 0.10`), `DROP160 >=160ms` (`0.238 / 0.242 / 0.500` vs `<= 0.10`), diagnostic `DROP_LAST1 >=80ms` (`0.600 / 0.683 / 0.889` vs `0.25`).
+   - Historical note in receipt: global `fit_full` AUC was `~0.49` on PT.
+   - Saved artifacts: prior batteries saved scalar scores, **not** `logp` matrices.
+3. **Existing STIT pin capabilities (`/tmp/stit_ctc_tail_pin.py`)**: `ctc_tail.py` **already contains** an exact `forward_backward`, `deletion_scores(fb, targets, n)` (plus `spans` for word/span deletions), `wildcard_scores(fb, logp, targets, blank, mode="substitute"|"insert", n)`, `edit_scan`, and `verify_head` (lines 242–377). `coverage_scores.py` reimplements `forward_backward`/`viterbi` and does not use or compare against these existing primitives.
+4. **Verified mathematical/code defects in `coverage_scores.py` and `test_coverage_scores.py`**:
+   - **Broken blindness test (`test_coverage_scores.py`, `prefix_posterior_last`)**: Computes `sum(exp(gamma[-1, -2:]))` from full-sequence `forward_backward`. Because `beta[-1, s] = -inf` for all `s < S - 2` and `loglik = lse(alpha[-1, S-1], alpha[-1, S-2])`, this expression is **mathematically identically `1.0`** for every feasible `(logp, targets)` — including truncated or wrong-final clips. The tests do **not** replicate `p_complete` blindness.
+   - **Mathematical lower bound & blank-absorption flaw in `token_occupancy` (`coverage_scores.py:88–95`)**:
+     - Because `gamma` is conditioned on emitting the *entire* target sequence, every valid path visits every label state `2j + 1` at least once, so expected label occupancy is strictly `>= 1.0` even for a completely omitted phone.
+     - Summing `cols = [2*j + 1, 2*j + 2]` adds the following blank state `2j + 2`. For the last token (`j = L - 1`), state `2L` is the **trailing blank**, which absorbs all trailing silence (masking `DROP_LAST`/`TRUNC`). For internal tokens, `2j + 2` absorbs inter-word pauses (masking omissions next to pauses).
+   - **Inverted semantics & edge-case bug in `terminal_mass` (`coverage_scores.py:98–108`)**:
+     - Under `DROP_LAST` with short/zero trailing silence, forced alignment places the missing final token near the end of the clip, giving `terminal_mass ≈ 1.0` (false complete). Under an intact clip with trailing silence `> W` frames, `terminal_mass` collapses to `0.0` (false defect). No test in `test_coverage_scores.py` asserts on `term_mass` (even `test_drop_last_terminal_mass` asserts on `occ[-1]` instead).
+     - When `n_targets == 0`, `s_last = -1`, silently indexing column `-1` (blank) rather than returning `0.0`.
+   - **Viterbi `t_end` discontinuity in `tail_residual` (`coverage_scores.py:139–155`)**: On suffix `REPEAT` (or `APPEND` containing `targets[-1]`), Viterbi can place `targets[-1]` on the *second* (appended) occurrence, pushing `t_end` to the end of the file and collapsing `tail_residual` to `~0` (already implicitly visible in `test_repeat_tail_deficit_or_residual` needing `or m["win_deficit"] > 8.0`).
+   - **Unrealistic synthetic generator (`test_coverage_scores.py:30–37`)**: `build_logp` ignores its `blank_frames` argument (always emits 1 blank) and gives every intact phone `frames_per = 3` flat non-blank frames (`peak = 0.92`). This creates an artificial `1/4` occupancy ratio on omissions that vanishes under realistic 1-frame spiky CTC posteriors.
+   - **Boundary crashes**: `coverage_scores.forward_backward` crashes (`IndexError`) on `T = 0` and does not reject `blank in targets`; `window_deficit` crashes (`ValueError`) on empty `path = []`.
+
+### HYPOTHESES (unverified on real audio — require real `logp` evidence)
+- **H1**: Exact CTC **deletion LLRs** (`ctc_tail.deletion_scores` over multi-phone spans / word spans) will separate `INTERNAL_OMIT` from `REAL+RT` on real ES audio (`PER = 0.122`), whereas frame-count `token_occupancy` will fail due to CTC peakiness and pause absorption.
+- **H2**: An exact **penalized free-tail DP LLR** (plus localized insertion/deficit for internal repeats) will close `APPEND+REPEAT` without failing trailing-silence or trailing-breath controls.
+- **H3**: Part of ES V4's `DROP160` failure (`0.24–0.50`) is caused by either (a) cutting raw clip end (eating trailing silence or leaving a partial final-phone stub invisible to CTC), (b) `p_complete` bin-2 calibration collapse (`tau = 0.229`), or (c) the `PER = 0.122` final-phone lenition/miss floor. Only real-audio error decomposition can apportion these three causes.
+- **H4**: Thresholds calibrated on waveform-spliced defects may lose precision/recall on real TTS defects (smooth coarticulated omissions, soft codec babble tails).
+
+---
+
+## Answers to Questions 1–7
+
+### 1. Sufficiency in principle & exact identifiability limits
+
+**Are the prototype measures in `coverage_scores.py` sufficient in principle?**
+**No — not in their current form.** Specifically:
+- `token_occupancy` (with blank) and `terminal_mass` are structurally flawed even in principle on realistic spiky CTC posteriors with natural pauses/trailing silence.
+- `tail_residual` (Viterbi `t_end`) has a structural blind spot on suffix repeats and linear noise accumulation on trailing silence.
+- `window_deficit` (fixed `win`) has length-dependent extreme-value drift and conflates insertions with local recognizer substitution clusters.
+
+**Can *other* functions of `(logp, targets)` alone close the 3 failure modes in principle?**
+- **`INTERNAL_OMIT` (multi-phone / word omissions)**: **Yes, in principle**, via exact **CTC deletion LLR** (`deletion_scores(fb, targets, n) - full`, already in `ctc_tail.py`), especially over word spans and `n = 2..4`. Omitting `n` phones forces the unedited path to pay `n` low-emission penalties; deleting them removes those penalties without losing acoustic evidence, giving a large positive LLR. Single-phone internal omissions remain bounded by recognizer PER.
+- **`APPEND+REPEAT`**: **Yes, in principle**, via an exact **penalized free-tail LLR** (comparing `targets` + blank-only tail vs `targets` + penalized free `(blank | non-blank)` loop) paired with an internal insertion LLR / penalized max-subarray deficit for internal repeats. Unlike Viterbi `tail_residual`, the penalized free-tail DP pulls the completion boundary back to the *first* (true) end on suffix repeats because paying the small tail-loop penalty strictly beats paying blank-mismatch penalties on the first copy.
+- **`DROP160` / `DROP_LAST1` (salient final drop)**: **Only partially identifiable** from `(logp, targets)` alone. By Neyman–Pearson under the CTC likelihood model, `pre[L] - pre[L - k]` (already computed via `prefix_forward` / `deletion_scores` at the right edge) is the exact likelihood ratio for dropping the last `k` phones. Where `DROP160` removes `>= 1` full phone that the recognizer reliably detects, raw terminal margin (`pre[L] - max_{k<L} pre[k]`) without `p_complete`'s softmax/length-bin distortion should improve over bin-2 `p_complete`, **but it cannot beat the Bayes error floor** set by the recognizer's own final-phone miss rate (~10%+ in Spanish dialects with weak/lenited final `/s/`, `/d/`, `/ɾ/`).
+
+**Failure modes structurally INVISIBLE to ANY function of `(logp, targets)` without a duration model, waveform/acoustic cue, or LM:**
+1. **Partial / mid-phone truncation** (e.g., chopping 160 ms off a 240 ms final vowel, or chopping 100 ms trailing silence + 60 ms of a final vowel): CTC is label-collapse invariant (`a a a a -> a`). Two clean frames of a chopped `/a/` and twelve frames of an intact `/a/` yield identical CTC likelihood ratios (`pre[L] >> pre[L-1]`). Detecting a mid-phone chop requires waveform/energy abruptness or duration cues outside `logp`.
+2. **Immediate single-phone self-repetition / prolongation** (repeating the final phone continuously without a blank or intervening phone): invisible by CTC collapse invariance.
+3. **Omissions of phones below the recognizer's detection floor or collapsed by `map_phones`**: If the recognizer misses a phone on clean speech at rate $p_{\text{miss}}$, no function of `(logp, targets)` can distinguish "speaker omitted it" from "recognizer missed it" beyond the ROC bound induced by $p_{\text{miss}}$ (e.g. if $p_{\text{miss}} = 0.12$ on final phones and recall $\ge 0.90$ is required, single-phone `DROP_LAST1` false-complete cannot simultaneously be $\le 0.10$). Contrasts collapsed in `map_phones` (`unlength`, `equiv`, `split`) are likewise unidentifiable.
+4. **Insertion/omission inside identical consecutive targets (`a a`) when blank dips are noisy**: A single vowel with an accidental 1-frame blank dip satisfies `a blank a`; an intact `a a` without a blank dip looks like a deletion.
+5. **Duration-only pathologies**: Unnaturally long internal silences (if `p(blank) ≈ 1`) or monotonic speech-rate distortion carry zero CTC likelihood penalty.
+6. **Acoustic/codec defects mapped to `blank` or to the intended phone**: Clicks, hum, pitch collapse, clipping, or whisper that either emit `blank` or still activate the target phone token are invisible to `logp`.
+7. **Contextually implausible weak acoustics**: Disambiguating a faint real final consonant from noise using lexical expectations requires a LM, which is intentionally excluded.
+
+---
+
+### 2. Occupancy-based omission detection: confounders and normalization
+
+**Core diagnosis**: Frame-count `token_occupancy` is the **wrong primitive** for CTC omission detection.
+
+**Confounders (all active on real wav2vec2/lv60 CTC audio):**
+1. **Forced-alignment floor (`>= 1.0`) + CTC peakiness**: Real CTC phone models emit sharp **1–2 frame spikes** for intact short phones (Spanish `/ɾ/`, `/d/`, `/t/`, `/p/`, `/k/` at 50 Hz = 20 ms/frame), putting the remaining acoustic duration into `blank`. Meanwhile, forced `forward_backward` guarantees expected label occupancy `>= 1.0` for every *omitted* phone. Thus label occupancy collapses toward `~1.0` for *both* intact spiky phones and omitted phones.
+2. **Blank-state absorption (`cols = [2j+1, 2j+2]`)**: Assigning the following blank `2j + 2` to token `j` confounds phone presence with:
+   - trailing silence (`j = L - 1` absorbs all post-speech silence, blinding `occ[-1]` to `DROP_LAST`),
+   - inter-word pauses (`PAUSE ctrl` and omitted phones adjacent to pauses absorb blank frames and look healthy),
+   - speech rate / coarticulation (fast speech compresses inter-spike blanks to 0, causing false omissions on intact speech).
+3. **Skip-transition asymmetry**: When adjacent targets differ (`ext[s] != ext[s-2]`), CTC can skip the intervening blank `2j+2`; when adjacent targets are identical (`a, a`), CTC *forbids* skipping `2j+2`. Thus blank occupancy depends on local phone repetition structure, not acoustic presence.
+4. **Posterior spread vs confidence**: A weakly ambiguous phone spread across 4 frames at `p = 0.25` has the same occupancy (`1.0`) as a razor-sharp intact phone (`p = 0.99` for 1 frame) or a completely missing phone forced into 1 frame (`p = 1e-4`).
+
+**Should occupancy be normalized with a per-token expected duration prior?**
+**No.** That smuggles a language-, speaker-, dialect-, and speaking-rate-dependent duration model into a model-agnostic scorer, *and* still fails because CTC spike width does not track true acoustic phone duration linearly (the acoustic duration sits in `blank`).
+
+**What to use instead (already built into `ctc_tail.py`):**
+- **Exact deletion LLR (`ctc_tail.deletion_scores(fb, targets, n) - full`)** over `n = 1..max_n` and **word spans** (from `expected_phones` word boundaries). This measures the *emission log-likelihood cost* of forcing the omitted phone(s), not their frame count. An intact 1-frame spiky phone (`logp ≈ -0.05`) strongly resists deletion (`LLR_del << 0`); an omitted phone forced onto a blank/wrong frame (`logp ≈ -10`) strongly favors deletion (`LLR_del >> 0`), regardless of adjacent pauses, trailing silence, or CTC peakiness.
+- Optionally, as a pure per-token diagnostic (not occupancy), **posterior-expected label emission log-prob** strictly on the label state `2j + 1` (excluding blank `2j + 2`): $\bar{\ell}_j = \frac{\sum_t \gamma_{t, 2j+1} (\log p_{t, y_j} - \max_v \log p_{t, v})}{\sum_t \gamma_{t, 2j+1}}$, which is bounded `<= 0` and directly measures forced-emission mismatch without duration priors. Still, `deletion_scores` is strictly more principled because it accounts for optimal re-alignment of neighboring tokens when a span is deleted.
+
+---
+
+### 3. Tail residual: false-positive sources and abstention calibration
+
+**False-positive sources on real speech and TTS:**
+1. **Trailing breath, sighs, lip smacks, room/mic noise**: Phone CTC models without a dedicated breath/noise class routinely fire brief fricative (`/h/`, `/f/`, `/s/`, `/x/`) or stop spikes after speech ends.
+2. **Neural codec / TTS vocoder tails**: Low-energy metallic ringing, breathy decay, or periodic hum after EOS can yield non-zero non-blank posteriors.
+3. **Blank-posterior miscalibration & unbounded summation**: Summing `max_v logp - logp[blank]` over all `t > t_end` accumulates small positive blips linearly with trailing silence length (a 2-second silence with 5% noisy frames produces a large tail residual).
+4. **Viterbi `t_end` misplacement**: If the final phone is weak or repeated earlier, Viterbi can anchor `t_end` prematurely, causing legitimate final-word frames to spill into `tail_residual` (false positive), OR jump `t_end` onto a repeated suffix (false negative).
+5. **Corpus boundary bleed**: Human reference clips sometimes contain a faint syllable of the next utterance at the clip edge.
+
+**How to harden the tail score:**
+1. **Use exact penalized free-tail DP (replacing Viterbi `t_end`)**:
+   Define a per-frame non-blank excess score with a dead-zone margin $\lambda > 0$:
+   $$e(t; \lambda) = \max\Big(0,\; \max_{v \neq \text{blank}} \log p(v \mid t) - \log p(\text{blank} \mid t) - \lambda\Big)$$
+   (or a smooth 2-state `(blank, non-blank)` tail automaton with a per-frame/per-onset penalty $\lambda$).
+   Using `alpha` from `forward_backward`, compute the exact LLR between terminating `targets` at frame $t$ followed by the penalized free tail vs blank-only tail:
+   $$\text{LLR}_{\text{tail}}(\lambda) = \operatorname{lse}_{t}\Big(\alpha_{\text{end}}(t) + \sum_{\tau = t+1}^{T-1}\big(\log p(\text{blank}\mid\tau) + e(\tau; \lambda)\big)\Big) - \text{full}$$
+   - $\lambda \approx 1.0\text{–}2.5$ nats zeros out low-confidence breath/codec ripples completely (restoring trailing-silence invariance).
+   - Joint optimization over $t$ fixes suffix `REPEAT` (pulling $t$ back to the first completion).
+   - Notice: `ctc_tail.wildcard_scores(mode="insert", q=L)` uses `log(1 - p_blank)` which sums over all $V-1$ tokens (inflating diffuse noise) and only allows $n$ blank-separated islands; the penalized `max_{v != blank}` free-tail DP avoids both flaws.
+2. **Reuse existing STIT acoustic instruments for low-energy noise rejection**: Mask or gate tail frames whose frame RMS is far below active speech level (e.g. via `stit.speech_bounds` / `stit.audio` level, say `> 25–30 dB` below utterance active RMS) so `-45 dBFS` trailing breath/codec floor cannot masquerade as appended speech. (Keep this flag explicit in the output record so quiet whispered babble remains auditable.)
+
+**How to calibrate abstention:**
+- **Do NOT use `end_entropy` as an abstention gate.** High `end_entropy` occurs right on genuine `DROP_LAST1`/`DROP160` cases (posterior split between `k = L` and `k = L - 1`); abstaining there hides failures and inflates accuracy artificially.
+- Restrict `ABSTAINED` strictly to **instrument-inability conditions**:
+  1. Structural infeasibility: `L == 0`, `T < min_frames(targets)`, unmapped phones, `NaN`/non-finite `logp`.
+  2. Global reference/audio mismatch: `fit < fit_floor` or `prefix_rate < min_rate` (already in `ctc_tail.verify`, calibrated on `WRONG_REF` + corrupted audio, *never* on completeness defects).
+  3. Degenerate recognizer posteriors: `speech_frames == 0` (`ZERO_AUDIO`) or near-uniform frame entropy across the clip.
+- **Gate the abstention rate itself** on every battery tier (e.g. `<= 2%` on `REAL+RT` and controls; `<= 5%` on defect tiers except `ZERO_AUDIO`/`WRONG_REF`).
+
+---
+
+### 4. Aggregation discipline & skeptic-proof battery design
+
+**Recommended aggregation rule: minimal 3-leg conjunctive gate (NOT logistic regression)**
+Completeness is logically a conjunction: *nothing missing at the end* **AND** *nothing missing internally* **AND** *nothing extra appended/inserted*.
+- A logistic model allows a very clean middle to numerically compensate for an appended tail, couples all legs during calibration, and makes individual mechanisms harder to falsify.
+- Instead, emit **3 orthogonal, separately thresholded scalar legs** (plus `status` / abstention):
+  1. **Terminal leg (`tail_margin`)**: `pre[L] - max_{k < L} pre[k]` (or split into `margin_ge2` for `k <= L - 2` and `margin_1` for `k = L - 1` so `TRUNC`/`WRONG_FINAL` stay separated from the `DROP_LAST1` Bayes floor). Using log-odds margin directly avoids `p_complete`'s softmax saturation and length-bin denominator dilution.
+  2. **Internal omission leg (`internal_del_llr`)**: `max` over internal multi-phone spans (`q > 0, q + n < L`, using word spans from IPA word boundaries plus sliding `n = 2, 3`) of `deletion_scores(fb, targets, n)[q] - full`.
+     - *Length-drift control*: Taking a `max` over $O(L)$ positions shifts the null upward by $O(\log L)$. Test explicitly whether `internal_del_llr - c * log(L)` (with $c$ checked on `DEV`) removes bin drift across `[0-130]`, `[131-164]`, `[165+]`; do **not** tune per-bin thresholds unless bin-invariant normalization demonstrably fails.
+  3. **Extra-speech leg (`extra_llr`)**: `max(penalized_tail_llr(lambda), internal_ins_llr(lambda))`, where `penalized_tail_llr` is the exact free-tail DP above and `internal_ins_llr` is a penalized max-subarray (Kadane) sum of `deficit[t] - lambda_ins` (or penalized internal insertion loop) to catch internal repeats/insertions without a fixed `win = 25` hyperparameter.
+- **Verdict**: `COMPLETE` iff `status == MEASURED` and `(tail_margin >= tau_term) AND (internal_del_llr <= tau_omit) AND (extra_llr <= tau_extra)`.
+- Every observation logs the 3 continuous scores and 3 booleans so any failure is immediately attributable to a specific mechanism and span/frame.
+
+**Skeptic-proof battery design & calibration discipline:**
+1. **Strict 3-way speaker-disjoint split (`DEV` / `CAL` / `LOCK`)**:
+   - `DEV`: design features, check bin drift, choose $\lambda$, inspect error modes.
+   - `CAL`: fit the 3 thresholds `(tau_term, tau_omit, tau_extra)` **only**, then freeze them with a SHA-256 config receipt.
+   - `LOCK`: unseen speakers and unseen utterances, run **once** for the lock verdict (no post-hoc threshold adjustment).
+   - Separate the PER floor check (or verify speaker-disjointness explicitly).
+2. **Required battery tiers (closing gaps in ES V4)**:
+   - *Positives & invariance controls*: `REAL`, `RT`, `PAUSE`, `RATE_SLOW`, **`RATE_FAST`** (tests coarticulation/spiky false omissions), **`TRAILING_SILENCE`** (+0.5 s / +1.5 s silence — kills blank-absorbing bugs), **`TRAILING_BREATH_NOISE`** (real low-level room/breath tail — tests tail-residual false positives), `LAST2`.
+   - *Defects (1:1 mapped to legs)*: `TRUNC_30`, **`DROP160_SPEECH`** (verify `>= 160 ms` excised *inside active speech* after stripping trailing silence, NOT from raw clip end!), `DROP_LAST1` (diagnostic), `WRONG_FINAL`, **`OMIT_WORD`** (3–6 phones), **`OMIT_1_2PH`** (diagnostic resolution probe), **`OMIT_WITH_PAUSE`** (omitted word replaced by silence — directly falsifies occupancy-with-blank), **`APPEND_SPEECH`** (disjoint speech), **`REPEAT_SUFFIX`** (last 1–2 words repeated — directly falsifies Viterbi `t_end`), **`REPEAT_INTERNAL`** (internal word duplicated).
+   - *Abstention controls*: `ZERO_AUDIO`, `WRONG_REF` (mismatched transcript).
+3. **Out-of-construction check (critical for skeptics)**:
+   - Waveform splices can be artificially easier than real TTS errors. Evaluate the *already-locked* thresholds on the owner-rated blind ES oracle / real TTS clips (early EOS, skipped words, babble tails) as a separate transfer audit.
+4. **Sample sizes per tier (for `LOCK`)**:
+   - For a `<= 0.10` false-complete gate: `n = 150` gives a 95% Clopper–Pearson CI of `[0.057, 0.160]` at `0.10` (and `[0.021, 0.098]` at `0.05`). Recommend **`n >= 200` per tier** on `LOCK` (and `>= 250–300` for `<= 0.05` gates like `TRUNC_30`), across **`>= 25–30` distinct speakers**, reporting speaker-cluster bootstrap 95% CIs alongside point estimates.
+   - `DEV`: `n >= 80` per tier; `CAL`: `n >= 120` per tier.
+   - If length-invariant scoring eliminates bin drift, pooling `LOCK` across length bins (while checking per-bin parity as a guard) reaches `n >= 300–450` per tier without needing 3× more speakers.
+
+---
+
+### 5. API placement & required STIT invariants/tests
+
+**API placement:**
+- **Do NOT modify `ctc_tail.verify` or `ctc_tail.observe` (`VERSION = "0"`)** — existing receipts, pinned evaluator hashes, and `stit.observation/0` consumers depend on v0 semantics.
+- **Do NOT duplicate `forward_backward`, `deletion_scores`, or `map_phones` in a parallel file.** Keep `ctc_tail.py` as the single source of truth for exact CTC DP primitives (optionally adding only the clean, general `penalized_tail_llr` primitive next to `deletion_scores`/`wildcard_scores` once proven, without changing any existing function signature or behavior).
+- **Place the multi-leg completeness verifier in a new experimental STIT module** (e.g., `stit.ctc_completeness`, `NAME = "ctc_completeness", VERSION = "0"`, clearly marked experimental until locked on `>= 2` languages), importing `ctc_tail`'s DP and IPA mapping primitives and emitting its own `stit.observation/0` measures (`completeness_verdict`, `tail_margin`, `internal_del_llr`, `extra_llr`).
+
+**Required invariants and tests:**
+- **Exact invariants (machine precision `<= 1e-11`):**
+  1. `forward_backward` vs independent brute-force probability-domain enumeration (including repeated targets `[1, 1]`, `L = 1`, `T = min_frames`, `sum_s exp(gamma[t, s]) == 1`).
+  2. `deletion_scores(fb, targets, n)[q]` == direct `prefix_forward(logp, targets[:q] + targets[q+n:])["full"]` for all `q, n` (including `q = 0`, `q + n = L`, and deletions that create or destroy adjacent identical targets like `[1, 2, 1] -> [1, 1]`).
+  3. Penalized free-tail DP == brute-force enumeration over all completion frames `t_end` (and equals `0.0` identically when `logp[:, blank] == 0.0` on all trailing frames).
+  4. Non-blank label permutation invariance (permuting token IDs leaves every score bitwise/machine-precision identical).
+  5. Time-reversal symmetry between head and tail deletion/margin scores.
+  6. Edge-case fail-closed tests (`T = 0`, `L = 0`, `T < min_frames`, `blank in targets`, `NaN`/`-inf` rows -> clean `ABSTAINED`, never negative-index wraparound or unhandled `IndexError`/`ValueError`).
+- **Directional & tolerance-based metamorphic tests (MUST use realistic spiky `frames_per = 1` + noisy emissions, not only `frames_per = 3`):**
+  1. **Trailing silence invariance**: appending 30–100 high-blank frames changes `tail_margin`, `internal_del_llr`, and `extra_llr` by `<= 1e-3` (kills `occ[-1]` and `terminal_mass`).
+  2. **Leading silence & internal pause invariance**: inserting blank frames at start or between words leaves `internal_del_llr` and `extra_llr` invariant within tight tolerance.
+  3. **Spiky-CTC omission falsifier**: with `frames_per = 1, blank_frames = 3`, removing 2–3 internal tokens makes `internal_del_llr` strongly positive while real `ctc_tail.verify(...)[p_complete]` remains high (`> 0.8`).
+  4. **Omission-with-pause falsifier**: replacing omitted tokens with blank frames still triggers `internal_del_llr` (kills blank-absorbing occupancy).
+  5. **Suffix-repeat falsifier**: appending `TARGETS[-2:]` triggers `penalized_tail_llr` strictly (kills Viterbi `t_end`-jump `tail_residual`).
+  6. **Time-stretch stability (2× frame repeat)**: intact sequence stays below defect thresholds (note: raw log-likelihood ratios scale roughly linearly with active frame count on speech frames, so test *decision/ordering stability*, not exact numerical equality).
+  7. **Mutation tests**: inject known bugs (broken `skip` on repeated tokens, off-by-one in `beta`, Viterbi `t_end` jump, missing `L == 0` guard) and verify every mutation fails the test suite.
+
+---
+
+### 6. What NOT to build & family-level failure modes
+
+**What NOT to build:**
+1. **Do not build or calibrate `token_occupancy` (especially with blank `2j + 2`) or `terminal_mass`** as primary completeness signals — both have structural failure modes on real spiky CTC + pauses/silence.
+2. **Do not reimplement CTC forward-backward / Viterbi** when `ctc_tail.py` already has exact, tested `forward_backward`, `deletion_scores`, `wildcard_scores`, and `edit_scan`.
+3. **Do not add per-phone duration priors** inside STIT's CTC scorer.
+4. **Do not train a multi-feature black-box classifier (MLP/GBDT/dense logistic)** over correlated CTC heuristics on synthetic splices — it will overfit splice boundaries and obscure per-leg failures.
+5. **Simpler alternative being bypassed**: You haven't yet tested the **existing `ctc_tail.edit_scan` (`deletion_scores` + `margin_raw`)** plus a **~20-line penalized free-tail DP** and STIT's existing acoustic `speech_bounds`/energy checks on real ES `logp`! Test that minimal exact-LLR baseline before inventing any new heuristic.
+
+**Failure modes of the entire `(logp, targets)` family:**
+1. **Recognizer PER ceiling**: At `PER = 0.122`, single-phone defects (`DROP_LAST1`, 1-phone internal omission) hit a hard Bayes error floor; on languages with `PER > 0.20–0.25`, even multi-phone deletion LLR degrades sharply.
+2. **Dialect / allophone / mapping mismatch**: Systematic lenition (e.g., final `/s/` aspiration in ES) or `map_phones` collapses cause false alarms on natural speech or blind spots on collapsed contrasts.
+3. **Partial-phone truncation & prolongation**: Mid-phone cuts (part of `DROP160` if cutting into a sustained vowel) and single-phone stutters are structurally invisible without acoustic/duration cues.
+4. **Non-phonetic audio corruption**: Clicks, vocoder buzz, pitch crashes, or level drops mapped to `blank` (or still recognized phonetically) pass CTC completeness cleanly.
+5. **Splice-to-TTS transfer gap**: Synthetic splices are sharper than coarticulated neural TTS failures; lock on splices alone does not guarantee real-TTS calibration without oracle cross-check.
+
+---
+
+### 7. Prioritized roadmap and costs
+
+Because existing batteries did not save `logp`, **cache `logp` once and move all scorer R&D to CPU**:
+
+1. **Step 1 — Audit ES V4 `DROP160` & fix prototype on CPU (Mac, 0 GPU-h, ~0.5 day)**:
+   - Inspect ES V4's `DROP160` construction: verify whether `>= 160 ms` was cut from *active speech* (after trimming trailing silence) or from raw file end. (If raw end, quantify how many `DROP160` clips left a stub of the final phone or mostly trimmed silence.)
+   - Drop `token_occupancy` and `terminal_mass`; fix the tautological `prefix_posterior_last` test.
+   - Prototype the 3-leg exact scorer (`tail_margin`, `deletion_scores` word/span `internal_del_llr`, penalized free-tail DP + internal Kadane `extra_llr`) directly on `ctc_tail.py` primitives, with the spiky/silence/repeat/mutation test suite.
+2. **Step 2 — One-time `logp` cache build on DGX (~0.1–0.2 GPU-h total, ~1–3 GB disk)**:
+   - Construct speaker-disjoint ES `DEV` / `CAL` / `LOCK` panels (including the missing `TRAILING_SILENCE`, `TRAILING_BREATH_NOISE`, `RATE_FAST`, `OMIT_WORD`, `OMIT_WITH_PAUSE`, `REPEAT_SUFFIX`, `REPEAT_INTERNAL`, `WRONG_REF` legs) plus the real ES oracle clips.
+   - Run `lv60` **once** and save `float16` `logp` matrices (or blank + top-K + target-vocab slices to keep disk tiny), IPA word spans, and STIT `speech_bounds` / frame RMS metadata.
+3. **Step 3 — Real-audio per-leg screen on `DEV` (DGX CPU via `$STAGE/cpu.sh`, 0 GPU-h, ~0.5 day)**:
+   - Measure each leg *individually* (AUROC, FPR at 90%/95% recall, length-bin drift across `[0-130]`, `[131-164]`, `[165+]`).
+   - Run an explicit error decomposition on `DROP160` failures (partial-phone cut vs weak final phone vs recognizer miss) to decide whether `DROP160` requires pairing CTC with an existing STIT acoustic end-boundary cue (`stit.speech_bounds` / `stit.eos_margin`) or whether the `<= 0.10` gate is achievable from `logp` alone.
+   - **Go/No-Go screen**: Do not proceed to `CAL`/`LOCK` if any leg fails to clear `<= 0.12–0.15` false-complete at `>= 0.90` recall on `DEV` without a clear, documented physical cause.
+4. **Step 4 — Frozen calibration (`CAL`), single-shot `LOCK`, and real-TTS oracle cross-check (CPU, 0 GPU-h; +~0.1–0.2 GPU-h for PT replication)**:
+   - Fit `(tau_term, tau_omit, tau_extra)` and $\lambda$ on `CAL`; lock once on `LOCK` with speaker-cluster CIs and gated abstention rates.
+   - Cross-check locked thresholds against owner-rated blind ES oracle clips to verify splice-to-real-TTS transfer.
+   - Replicate on PT before promoting out of experimental status or re-enabling automated D3.
+
+**Total estimated compute cost to reach an ES lock verdict**: **~0.1–0.2 GPU-h** (one-time `logp` extraction), plus **~0.1–0.2 GPU-h** for second-language (PT) verification; all iteration, ablation, and calibration run at **0 GPU-h** on CPU.
+
+---
+
+## VERDICT
+
+**DO NOT ADVANCE `coverage_scores.py` TO REAL-AUDIO CALIBRATION AS DESIGNED — REDIRECT TO EXACT CTC EDIT-LLR + PENALIZED FREE-TAIL DP BUILT ON EXISTING `ctc_tail.py` PRIMITIVES.**
+
+The diagnosis of `p_complete` from ES V4 is sound, and caching `logp` for a multi-measure redesign is the right direction. However, the current `coverage_scores.py` prototype duplicates `ctc_tail.py` while bypassing its exact `deletion_scores`/`wildcard_scores` primitives, relies on two structurally flawed heuristics (`token_occupancy` with blank absorption and inverted `terminal_mass`) plus a repeat-vulnerable Viterbi `tail_residual`, and rests on a synthetic test suite containing a tautological `prefix_posterior_last == 1.0` bug and an unrealistically flat 3-frame emitter. Replace the heuristic occupancy/terminal-mass measures with a minimal 3-leg conjunctive verifier (`tail_margin`, word/span `deletion_scores` LLR, and an exact penalized free-tail + internal insertion LLR), verify it under spiky/silence/repeat/mutation tests, cache `logp` once on speaker-disjoint `DEV`/`CAL`/`LOCK` panels, and run a per-leg real-audio screen before locking any gate.
