@@ -70,6 +70,14 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   `ef1cb714`, STIT = pin `8b9631f3`, nessun tf_attn_abl, load ~7–9
   (Pocket Duplex attivo), intatta. Checkout dgx1 HEAD `3068d540`
   (albero per-file, non sync completo di main).
+  **04:36 update**: guard e test capture sincronizzati su dgx1
+  (hash = main; capture 24/24 verdi). Col guard di main la lettura
+  è **FAILED** (used_h identico 214.417): l'hardening rifiuta
+  l'entry peer `SA-D1-CODEC-KAB-ROUNDTRIP-R1` (dgx2, 2026-12-16:
+  PASS con finished_at e senza started_at → tempo non conteggiabile).
+  I launcher dgx1 si rifiuteranno finché l'owner coordina la
+  riparazione della coda legacy su dgx2 (fuori scope stanotte:
+  dgx2 riservata a Pocket Duplex). Nessuna eccezione silenziosa.
 - **Part A**: il precedente 0/23 è INVALID (bug span, §69); senza
   strumento lockato nessuna autopsia Part A è valutabile stanotte
   (D2 receipt). Review Neon D2-next: PROCEED-WITH-CHANGES,

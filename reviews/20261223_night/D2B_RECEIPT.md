@@ -52,6 +52,14 @@ overlap vs battery, G2P fail rate 0 (espeak-ng 1.51 route measured).
   cannot certify a PT-native instrument. A verified pt-PT corpus
   (Common Voice pt-PT locale with speaker/accent metadata, under
   its CC0 terms from the canonical source) is required next.
+- Procurement probe 04:36: HF canonical CV17 (mozilla-foundation/
+  common_voice_17_0) exists but exposes no parquet conversion
+  (endpoint 404) and no licence in card metadata; CV18 is gated
+  (401). Pseudo-labelled mirrors rejected (ASR-generated labels).
+  Scoped next step: Mozilla bulk dump for the pt locale, filter
+  validated.tsv by accent metadata to the Portugal subset, record
+  CC0 terms from the canonical source at download, then the same
+  prep/train/battery chain with unchanged gates.
 
 ## Lock test status — battery(HEAD3): LOCK_FAILED (2026-12-24 04:26)
 Full output: worker `~/upb-runtime/d2b_battery_out.json`,
