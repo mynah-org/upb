@@ -1014,3 +1014,11 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   0.808. Word-level labels cap achievable AUC, so phone-granularity
   separability is neither proven nor killed; burden unmet. No serving use.
   Receipt: reviews/20261225_eosinv/M3_FEASIBILITY.md (ledger S72-05).
+- Pocket Duplex W355 correction (2026-12-26, PD 639136b): the W349-W354
+  semantic AUROCs in the entry above used a duration-bucket split, not
+  speaker-disjoint (bundle `conv` = waveform length; 25.9% exact
+  transcript leakage). Corrected transcript-grouped values: NeuDecide
+  emb 0.721 (not 0.834), lat32 0.572, conv tap 0.513, shuffled 0.511.
+  Ranking survives, magnitudes do not. W348 "small shift" retracted:
+  joint domain shift is large (0.985 separability) though affine
+  alignment (renorm/CORAL) still fails to recover WER.
