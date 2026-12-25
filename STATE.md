@@ -75,7 +75,7 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   m_hat 0.95-0.99 su mismatch pieno, p_hat gate FAIL). DEV screen STIT:
   tail legs 0.989/0.926, internal_del near-chance anche con word-span.
   words[] anchor join 100% (7 lingue), anomalia offset EN registrata.
-  Disco dgx1: keeper guard ripristinato (363G liberi). dgx2 intatta
+  Disco dgx1: keeper guard ripristinato a 363G, poi 344G dopo le catture M1 — sotto la linea 350: prima di nuovi start GPU serve reclaim (candidati: dir ev TFPROBE, cache conservate). dgx2 intatta
   (solo copia checkpoint D3bR1 + staging sync hash-verificato).
   Prossimo: ratings owner A2/oracle-ES v2 -> M4 R_oracle -> M3 -> (a)
   free-running read-only -> prereg Level-II (c) gated GO owner. PLAN 13.29.
