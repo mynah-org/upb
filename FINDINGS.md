@@ -951,3 +951,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Next per Neon: M3 soft-DP feasibility; Level-II (c) design-only
   pending R_oracle (owner listening packs A2 + ES oracle v2).
   Receipt: reviews/20261224_night/M1_RECEIPT.md (ledger S72-01).
+
+## Pocket Duplex overnight final (W341, 2026-12-25)
+
+- Warm-started RNNT confirmed best LS100 student (0.421, 2 seeds).
+- IT gates: data scale binds (gold=pseudo=0.86, joint 0.91).
+- Speaker scale != corpus robustness (.452 LS vs .905 FLEURS).
+- Tap50 phonetic probe inconclusive at 800 utts.
