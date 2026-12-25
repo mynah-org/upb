@@ -1,0 +1,23 @@
+{
+ "items_used": 158,
+ "dropped_window": 0,
+ "frame_counts": {
+  "SIL": 19855,
+  "ORAL": 8434,
+  "NASAL": 492
+ },
+ "n_speakers": 28,
+ "heldout": {
+  "NASAL_vs_ORAL": 0.6813331247066187,
+  "SIL_vs_ORAL": 0.8247007696905175,
+  "SIL_vs_NASAL": 0.8079901170083159,
+  "ORAL_vs_NASAL": 0.5723921357432145
+ },
+ "gate_AUC_ge_0.80_NASAL_vs_ORAL": false,
+ "freecap_generated_posterior_means": {
+  "SIL": 0.6627378603084911,
+  "ORAL": 0.3215695629378542,
+  "NASAL": 0.015692576753652567
+ },
+ "freecap_n": 100
+}

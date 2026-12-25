@@ -1871,6 +1871,13 @@ add("S72-04", "EOS-invariance proxy scan existing artifacts 2026-12-25/26 (revie
     "CONFIRMED", [NC1],
     "Permanent versioned EOS battery (reviews/20261225_eosinv/PROTOCOL.md) on matched panels per acquisition remains required; tonight is its P0 rescoring layer.",
     "reviews/20261225_eosinv/SCAN_ANALYSIS.md", [], [], [])
+add("S72-05", "M3 emission step-2 feasibility screen word-granular 2026-12-25/26 (reviews/20261225_eosinv/M3_FEASIBILITY.md)",
+    "measurement", "LOW", "entries",
+    "REAL_MIMI_RT captures: pt100 (SA-E1-DGX-REALRT-PT6, 100/100, 0 failures) and pt196 anchor-pool items (SA-E1-DGX-REALRT-PT196, 196/196) encoded through Mimi into normalized (raw-mean)/std latent space identical to tf GT path and FREECAP Z space; item-aligned by evaluator trace order. Emission screen (m3_emission.py): 158 valid-words pt items, 28 speakers, speaker-disjoint even-split; features [z(t-1),z(t),z(t+1)] 96-d; word-granular labels SIL 19855 / ORAL 8434 / NASAL 492 frames (orthographic nasal regex, edges eroded 1 frame); one-vs-rest closed-form ridge. Held-out AUC: NASAL-vs-ORAL 0.681 (gate >=0.80 NOT MET), SIL-vs-ORAL 0.825, SIL-vs-NASAL 0.808, ORAL-vs-NASAL 0.572. Word-level training labels cap achievable AUC (NASAL words include oral phones), so phone-granularity separability is INCONCLUSIVE (neither proven nor killed); burden unmet. FREECAP generated-Z posterior sanity means SIL 0.66/ORAL 0.32/NASAL 0.016 (no eval100 labels, no gap claim).",
+    "CONFIRMED", [NC1],
+    "Next if pursued: phone-level emission labels from fixed-span recognizer alignment (training only) or nucleus anchors, then REAL_MIMI_RT vs FREE_RUN_GEN gap test; soft-DP only after emission gate passes at phone granularity.",
+    "reviews/20261225_eosinv/M3_FEASIBILITY.md", [], [], [])
+
 
 
 

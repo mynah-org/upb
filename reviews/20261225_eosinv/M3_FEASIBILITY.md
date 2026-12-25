@@ -65,3 +65,31 @@ pt_mismatch capture completes.
 
 NOT verified tonight: emission-head AUC, DP LLR behaviour, REAL_MIMI_RT gap.
 M3 remains a labelled feasibility programme, not a validated mechanism.
+
+## Step-2 screen result (2026-12-25 night, CPU, 0 GPU-h beyond captures)
+
+REAL_RT captures completed: pt100 eval items (REALRT-PT6, 100/100, 0 failures)
+and pt196 anchor items (REALRT-PT196, 196/196) in normalized latent space,
+item-aligned by trace order.
+
+Emission screen (`m3_emission.py`, receipt `m3_emission_v1.json`): 158
+valid-words pt items, 28 speakers, speaker-disjoint split; frame features
+[z(t-1),z(t),z(t+1)] 96-d; word-granular labels (SIL 19,855 / ORAL 8,434 /
+NASAL 492 frames). Held-out AUCs: NASAL-vs-ORAL 0.681, SIL-vs-ORAL 0.825,
+SIL-vs-NASAL 0.808. Gate (BD_PREREG M3, AUC >= 0.80 on the phonetic
+contrast): NOT MET for NASAL-vs-ORAL.
+
+Interpretation, both directions stated: (1) word-level labels cap the
+achievable AUC (whole word labelled NASAL including its oral phones), so
+0.681 does not prove Mimi latents lack nasal information at phone
+granularity; (2) equally, nothing tonight shows phone-granular separability
+>= 0.80 — the burden remains unmet. SIL contrasts pass 0.80, consistent with
+latents encoding speech activity strongly. Next honest step if M3 is
+pursued: phone-level labels from the FIXED-span recognizer alignment
+(post S69-04 contract) used for emission training only, or nucleus-anchored
+labels; plus the REAL_MIMI_RT vs FREE_RUN_GEN gap test (head applied to
+FREECAP Z gave posterior means SIL 0.66 / ORAL 0.32 / NASAL 0.016 — sanity
+only, no labels on eval100, no gap claim).
+
+M3 status: feasibility screen NEGATIVE at word granularity; premise neither
+proven nor killed at phone granularity. No serving use.

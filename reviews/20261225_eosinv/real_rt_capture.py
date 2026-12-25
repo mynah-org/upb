@@ -49,9 +49,12 @@ def main():
     traces = [json.loads(l) for l in open(traces_p) if l.strip()]
 
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
-    ms = ck.get("ema") or ck.get("model") or ck
-    flow_state = {k.removeprefix("flow_lm."): v for k, v in ms.items()
-                  if k.startswith("flow_lm.")}
+    ms = ck.get("model") or ck.get("ema") or ck
+    flow_state = {}
+    for k, v in ms.items():
+        kk = k.removeprefix("model.")
+        if kk.startswith("flow_lm."):
+            flow_state[kk.removeprefix("flow_lm.")] = v
     n_bins = int(flow_state["conditioner.embed.weight"].shape[0]) - 1
     tts = serving.PhonemeBatchTTS.load(
         model_dir, device=device,

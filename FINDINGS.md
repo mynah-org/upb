@@ -1007,3 +1007,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
     Multi-rate split confirmed functionally: slow semantic clock vs fast
     phonetic clock. Candidate teacher for a compact native semantic head;
     pragmatic-intent reliability still untested.
+- M3 emission feasibility (step 2, word-granular): REAL_MIMI_RT captures
+  done (pt100 + pt196 anchor, 0 failures). Linear 96-d frame probe on
+  normalized Mimi latents, speaker-disjoint (28 speakers, 158 items):
+  NASAL-vs-ORAL AUC 0.681 (< 0.80 gate), SIL-vs-ORAL 0.825, SIL-vs-NASAL
+  0.808. Word-level labels cap achievable AUC, so phone-granularity
+  separability is neither proven nor killed; burden unmet. No serving use.
+  Receipt: reviews/20261225_eosinv/M3_FEASIBILITY.md (ledger S72-05).
