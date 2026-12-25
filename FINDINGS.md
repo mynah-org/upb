@@ -986,3 +986,24 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   premature-proxy 18% [.117–.267], cap 0/100 (upper 3.7% > 2% gate at this n).
   Proxies only; permanent matched battery per PROTOCOL.md remains required.
   Receipt: reviews/20261225_eosinv/SCAN_ANALYSIS.md (ledger S72-04).
+
+- Pocket Duplex W346-W351 transfer (2026-12-26, PD commits 2fa703d/3175aa8/
+  d5994fc; receipt experiments/results-wave346-351.md):
+  - RNNT padding-leak class: custom transducer DP allowed emissions on
+    padded frames (t>=len), biasing loss low for short items. Fixed with
+    per-item time mask; fwd+gradients verified vs torchaudio and an
+    independent brute-force DP. Reusable preflight contract (tiny-subset
+    overfit, tokenizer hash identity, denominator guard) available for
+    shared experimental infrastructure.
+  - Cross-corpus localization: FLEURS fragility of a converged LS student
+    is NOT global normalization (own-stats renorm 0.867 vs 0.853 WER;
+    per-item centering 0.877). Latent shift small (z-std 0.92), decoder
+    margin intact -> representation-level off-manifold phonetic failure.
+    Implication for UPB perception diagnostics: check renorm first (cheap
+    falsifier) before concluding channel shift.
+  - Functional semantics (W349/W351): NeuDecide final 3.125 Hz embeddings
+    carry strong lexical-intent AUROC 0.834 (usable at 50% prefix: 0.732);
+    its 12.5 Hz conv tap is at chance (0.541) and Mimi lat32 weak (0.582).
+    Multi-rate split confirmed functionally: slow semantic clock vs fast
+    phonetic clock. Candidate teacher for a compact native semantic head;
+    pragmatic-intent reliability still untested.
