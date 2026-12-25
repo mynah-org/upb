@@ -1,0 +1,75 @@
+{
+ "schema": "upb-eosinv-scan/1",
+ "artifacts": [
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/TFPROBE-M1/FREECAP/pt/ev",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 3000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 100,
+    "median_ratio": 0.8873835732430144,
+    "premature_lt0.8": [
+     18,
+     [
+      0.117,
+      0.2667
+     ]
+    ],
+    "late_gt1.25": [
+     2,
+     [
+      0.0055,
+      0.07
+     ]
+    ],
+    "gross_short_lt0.5": 1,
+    "gross_long_gt1.6": 2,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.037
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "pt": {
+     "n": 100,
+     "median_ratio": 0.8873835732430144,
+     "premature_lt0.8": [
+      18,
+      [
+       0.117,
+       0.2667
+      ]
+     ],
+     "late_gt1.25": [
+      2,
+      [
+       0.0055,
+       0.07
+      ]
+     ],
+     "gross_short_lt0.5": 1,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.037
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  }
+ ]
+}

@@ -958,3 +958,31 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - IT gates: data scale binds (gold=pseudo=0.86, joint 0.91).
 - Speaker scale != corpus robustness (.452 LS vs .905 FLEURS).
 - Tap50 phonetic probe inconclusive at 800 utts.
+
+## Night 2026-12-25/26: ka floor STOP, variant-(a) free-running, EOS-invariance scan
+
+- Georgian ejective screen STOP (prereg §9.1, recorded, no gate weakened):
+  pinned recognizer vocab (2c733782da) has no ejective tokens —
+  representable() FAILS all six ejectives, strict PER measurable 0/100 rows;
+  collapse-PER (ejectives→plain twins, labelled diagnostic) 0.583 on eval100.
+  Recognizer inadequacy, NOT falsification of ejective learnability (H1/H2/H3
+  untested). Neon High HOLD concurs; Amharic-vs-Georgian re-ranking required
+  before any recognizer-independent screen. Receipts:
+  reviews/20261225_phonetic/{floor_v1.json,receipt_v1.json,NEON_RECONCILIATION.md}
+  (ledger S72-02).
+- Variant-(a) free-running: TF-trained heads transfer to correct generations
+  (terminal p̂ 0.88–0.90); deranged-prefix mismatch is a measured null
+  (AUC 0.499/0.503 TF-transfer; free-trained all arms 0.41–0.52 incl. Z) —
+  faithful generation of a wrong plan has no internal mismatch to detect.
+  On NATURAL premature-proxy stops (FREECAP/pt, n=18 vs 80): terminal p̂
+  directionally lower (AUC 0.72 z+L12+L20; medians 0.841 vs 0.885 — no jump
+  to 1.0 at EOS, no fall to realized fraction); m̂ null (AUC 0.38–0.42).
+  Advisory/diagnostic only; serving gates unmet. Receipt:
+  reviews/20261225_eosinv/VARIANT_A_FREERUNNING_NOTE.md (ledger S72-03).
+- EOS-invariance proxy scan (existing artifacts, 0 GPU-h): on the one matched
+  panel (G1-EMA vs A0-EMA, n=127 seed 11) DE→ES→PT cumulative steps leave EOS
+  proxy bands indistinguishable (premature 18 vs 21, late 26 vs 26, cap 3 vs 1;
+  medians 0.978/0.976). RAW→EMA reduces caps (23→3). D3A3000 PT100 cell:
+  premature-proxy 18% [.117–.267], cap 0/100 (upper 3.7% > 2% gate at this n).
+  Proxies only; permanent matched battery per PROTOCOL.md remains required.
+  Receipt: reviews/20261225_eosinv/SCAN_ANALYSIS.md (ledger S72-04).

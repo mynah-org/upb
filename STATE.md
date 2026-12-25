@@ -7,6 +7,37 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra autonoma LAN 2026-12-25/26 (dgx1 UPB, dgx2 Pocket Duplex)
+
+- **Budget**: formal COMPLETE ~217.53/380 (spend finestra ~0.13 GPU-h:
+  soli smoke + FREECAP-PT/PTMISMATCH2 rate; tutto il resto CPU).
+- **dgx1 disco**: reclaim rigenerabili (ev/wav TFPROBE, cache ES logp
+  duplicata hash-verified, intermedi FX3; finali/tracce conservati)
+  344G -> 361 GiB liberi (>linea keeper 350 GiB, margine ~11 GiB: watch
+  prima di capture grandi). Keeper attivo, queue standalone drenata.
+- **Track A**: atlas+selezione in `reviews/20261225_phonetic/`. Screen
+  georgiano eiettive: census PASS (16.519 token, slice 1.500 righe
+  receipted) ma STOP §9.1 registrato — recognizer pinned senza token
+  eiettive (strict PER 0/100; collapse-PER 0.583). Neon High HOLD
+  concorde; nessuna training accodata, nessun gate indebolito. Decisione
+  aperta: re-rank Amharic vs Georgiano per screen recognizer-independent,
+  o repair recognizer. IPA route receipted ancora bloccante (§9.3).
+- **Track C**: `tf_freecap.py` deployato (bd80e136); FREECAP-PT +
+  PTMISMATCH COMPLETE (100+100, allineamento npz/trace verificato).
+  Heads (a) TF->free-running: specificità ok su testo corretto
+  (p̂ terminale 0.88–0.90); mismatch da prefix derangiato = nullo misurato
+  (AUC ~0.50, atteso per costruzione); stop prematuri naturali: p̂ AUC
+  0.72 (mediane 0.841 vs 0.885), m̂ nullo. Solo diagnostico. M3: manca
+  capture REAL_MIMI_RT (prerequisito bloccante, v. M3_FEASIBILITY.md).
+- **Track B**: scan proxy EOS su 15 artefatti esistenti (0 GPU-h):
+  pannello matched G1-EMA vs A0-EMA indistinguibile su DE/ES/PT;
+  RAW→EMA cap 23→3. Batteria matched permanente da PROTOCOL.md resta
+  il passo successivo per-acquisizione.
+- **dgx2**: intatta (unico accesso: qstat read-only; carico Duplex loro).
+- **Ledger**: S72-02/S72-03/S72-04 aggiunti, rebuild "ledger consistent"
+  453 findings. **Pending owner**: rating ciechi A2 + ES oracle v2
+  (M4 R_oracle), decisione re-rank Amharic/Georgiano.
+
 ## Finestra autonoma LAN 2026-12-23/24 (dgx1 UPB, dgx2 Pocket Duplex)
 
 - **Sync worker**: fix S69-04/F-4/contract deployati su dgx1 e staging dgx2

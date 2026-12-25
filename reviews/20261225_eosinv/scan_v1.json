@@ -1,0 +1,2034 @@
+{
+ "schema": "upb-eosinv-scan/1",
+ "artifacts": [
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/prosody/G1-original-raw-matched-r2-20261214",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 8000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent",
+    "self_split"
+   ],
+   "all": {
+    "n": 127,
+    "median_ratio": 1.0675752413401476,
+    "premature_lt0.8": [
+     14,
+     [
+      0.0668,
+      0.1765
+     ]
+    ],
+    "late_gt1.25": [
+     41,
+     [
+      0.2478,
+      0.4083
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 33,
+    "cap": [
+     23,
+     [
+      0.1238,
+      0.2571
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 11,
+     "median_ratio": 2.696629213483146,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "late_gt1.25": [
+      7,
+      [
+       0.3538,
+       0.8483
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 6,
+     "cap": [
+      6,
+      [
+       0.2801,
+       0.7873
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 20,
+     "median_ratio": 1.2284550297712316,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "late_gt1.25": [
+      8,
+      [
+       0.2188,
+       0.6134
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 7,
+     "cap": [
+      4,
+      [
+       0.0807,
+       0.416
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 20,
+     "median_ratio": 1.0229007633587786,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.0807,
+       0.416
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 20,
+     "median_ratio": 0.8449744463373083,
+     "premature_lt0.8": [
+      8,
+      [
+       0.2188,
+       0.6134
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 16,
+     "median_ratio": 1.1603053435114503,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0111,
+       0.2833
+      ]
+     ],
+     "late_gt1.25": [
+      7,
+      [
+       0.231,
+       0.6682
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 7,
+     "cap": [
+      4,
+      [
+       0.1018,
+       0.495
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 20,
+     "median_ratio": 1.0185185185185186,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "late_gt1.25": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      2,
+      [
+       0.0279,
+       0.301
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 20,
+     "median_ratio": 1.6533333333333333,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "late_gt1.25": [
+      12,
+      [
+       0.3866,
+       0.7812
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 10,
+     "cap": [
+      7,
+      [
+       0.1812,
+       0.5671
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/prosody/G1-original-ema-matched-20261214",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 8000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent",
+    "self_split"
+   ],
+   "all": {
+    "n": 127,
+    "median_ratio": 0.9781021897810219,
+    "premature_lt0.8": [
+     18,
+     [
+      0.0916,
+      0.2129
+     ]
+    ],
+    "late_gt1.25": [
+     26,
+     [
+      0.1437,
+      0.2831
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 11,
+    "cap": [
+     3,
+     [
+      0.0081,
+      0.0672
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 11,
+     "median_ratio": 1.1230388109000826,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.1517,
+       0.6462
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      1,
+      [
+       0.0162,
+       0.3774
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 20,
+     "median_ratio": 0.9885419006964729,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "late_gt1.25": [
+      2,
+      [
+       0.0279,
+       0.301
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 1,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 20,
+     "median_ratio": 1.0278637770897832,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 20,
+     "median_ratio": 0.8330464716006885,
+     "premature_lt0.8": [
+      7,
+      [
+       0.1812,
+       0.5671
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 16,
+     "median_ratio": 0.9929078014184399,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0659,
+       0.4301
+      ]
+     ],
+     "late_gt1.25": [
+      3,
+      [
+       0.0659,
+       0.4301
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1936
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 20,
+     "median_ratio": 0.9571428571428573,
+     "premature_lt0.8": [
+      4,
+      [
+       0.0807,
+       0.416
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.0807,
+       0.416
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 1,
+     "cap": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 20,
+     "median_ratio": 1.3299748110831233,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "late_gt1.25": [
+      10,
+      [
+       0.2993,
+       0.7007
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 4,
+     "cap": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/prosody/A0-full-readout-506c7da",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 8000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "self_split",
+    "speaker_mate"
+   ],
+   "all": {
+    "n": 127,
+    "median_ratio": 1.1282051282051284,
+    "premature_lt0.8": [
+     12,
+     [
+      0.0549,
+      0.1579
+     ]
+    ],
+    "late_gt1.25": [
+     47,
+     [
+      0.2911,
+      0.4567
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 27,
+    "cap": [
+     3,
+     [
+      0.0081,
+      0.0672
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 11,
+     "median_ratio": 1.3956941351150705,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "late_gt1.25": [
+      7,
+      [
+       0.3538,
+       0.8483
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 20,
+     "median_ratio": 1.1120866256950541,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "late_gt1.25": [
+      5,
+      [
+       0.1119,
+       0.4687
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 20,
+     "median_ratio": 1.2761904761904763,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      11,
+      [
+       0.3421,
+       0.7418
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 6,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 20,
+     "median_ratio": 0.8191387559808614,
+     "premature_lt0.8": [
+      8,
+      [
+       0.2188,
+       0.6134
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 16,
+     "median_ratio": 1.0652920962199313,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0659,
+       0.4301
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.1018,
+       0.495
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 4,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1936
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 20,
+     "median_ratio": 1.1282051282051284,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      6,
+      [
+       0.1455,
+       0.519
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 20,
+     "median_ratio": 1.562130177514793,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      14,
+      [
+       0.481,
+       0.8545
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 9,
+     "cap": [
+      2,
+      [
+       0.0279,
+       0.301
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/prosody/A0-ema-matched-20261214",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 8000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "self_split",
+    "speaker_mate"
+   ],
+   "all": {
+    "n": 127,
+    "median_ratio": 0.9764705882352941,
+    "premature_lt0.8": [
+     21,
+     [
+      0.1108,
+      0.2396
+     ]
+    ],
+    "late_gt1.25": [
+     26,
+     [
+      0.1437,
+      0.2831
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 14,
+    "cap": [
+     1,
+     [
+      0.0014,
+      0.0433
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 11,
+     "median_ratio": 1.1890999174236168,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.1517,
+       0.6462
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.2588
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 20,
+     "median_ratio": 1.090289608177172,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.0807,
+       0.416
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 20,
+     "median_ratio": 1.0992366412213739,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      2,
+      [
+       0.0279,
+       0.301
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 20,
+     "median_ratio": 0.8315171835708298,
+     "premature_lt0.8": [
+      8,
+      [
+       0.2188,
+       0.6134
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 16,
+     "median_ratio": 0.9621993127147768,
+     "premature_lt0.8": [
+      5,
+      [
+       0.1416,
+       0.556
+      ]
+     ],
+     "late_gt1.25": [
+      3,
+      [
+       0.0659,
+       0.4301
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1936
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 20,
+     "median_ratio": 0.8767123287671234,
+     "premature_lt0.8": [
+      5,
+      [
+       0.1119,
+       0.4687
+      ]
+     ],
+     "late_gt1.25": [
+      3,
+      [
+       0.0524,
+       0.3604
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 20,
+     "median_ratio": 1.3299748110831233,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      10,
+      [
+       0.2993,
+       0.7007
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 6,
+     "cap": [
+      1,
+      [
+       0.0089,
+       0.2361
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/prosody/A1-ema-seeds-20261214-w1-r1",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 8000,
+   "seeds": [
+    11,
+    29,
+    47
+   ],
+   "prompt_policies": [
+    "explicit_independent",
+    "self_split"
+   ],
+   "all": {
+    "n": 381,
+    "median_ratio": 0.9980153104621491,
+    "premature_lt0.8": [
+     54,
+     [
+      0.1103,
+      0.1803
+     ]
+    ],
+    "late_gt1.25": [
+     81,
+     [
+      0.1745,
+      0.2564
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 57,
+    "cap": [
+     18,
+     [
+      0.0301,
+      0.0734
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 33,
+     "median_ratio": 1.1760154738878144,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1043
+      ]
+     ],
+     "late_gt1.25": [
+      12,
+      [
+       0.2219,
+       0.5338
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 8,
+     "cap": [
+      2,
+      [
+       0.0168,
+       0.1961
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 60,
+     "median_ratio": 1.0320385596824497,
+     "premature_lt0.8": [
+      9,
+      [
+       0.081,
+       0.2611
+      ]
+     ],
+     "late_gt1.25": [
+      10,
+      [
+       0.0931,
+       0.2803
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 5,
+     "cap": [
+      1,
+      [
+       0.0029,
+       0.0886
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 60,
+     "median_ratio": 1.023890784982935,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.0602
+      ]
+     ],
+     "late_gt1.25": [
+      7,
+      [
+       0.0577,
+       0.2218
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0602
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 60,
+     "median_ratio": 0.8382229673093043,
+     "premature_lt0.8": [
+      19,
+      [
+       0.2131,
+       0.4423
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.0602
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0602
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 48,
+     "median_ratio": 0.9770992366412213,
+     "premature_lt0.8": [
+      11,
+      [
+       0.1331,
+       0.3654
+      ]
+     ],
+     "late_gt1.25": [
+      12,
+      [
+       0.1492,
+       0.3878
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 12,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0741
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 60,
+     "median_ratio": 0.9126213592233009,
+     "premature_lt0.8": [
+      12,
+      [
+       0.1183,
+       0.3178
+      ]
+     ],
+     "late_gt1.25": [
+      9,
+      [
+       0.081,
+       0.2611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 4,
+     "cap": [
+      4,
+      [
+       0.0262,
+       0.1593
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 60,
+     "median_ratio": 1.3563218390804597,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0171,
+       0.137
+      ]
+     ],
+     "late_gt1.25": [
+      31,
+      [
+       0.3931,
+       0.6382
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 25,
+     "cap": [
+      11,
+      [
+       0.1056,
+       0.2992
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/A0PREV/it",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 3000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 28,
+    "median_ratio": 0.8311688311688311,
+    "premature_lt0.8": [
+     11,
+     [
+      0.2357,
+      0.5759
+     ]
+    ],
+    "late_gt1.25": [
+     0,
+     [
+      0.0,
+      0.1206
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 0,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.1206
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "it": {
+     "n": 28,
+     "median_ratio": 0.8311688311688311,
+     "premature_lt0.8": [
+      11,
+      [
+       0.2357,
+       0.5759
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1206
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1206
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/A0PREV/es",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 3000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "speaker_mate"
+   ],
+   "all": {
+    "n": 76,
+    "median_ratio": 0.845037724898433,
+    "premature_lt0.8": [
+     24,
+     [
+      0.2223,
+      0.427
+     ]
+    ],
+    "late_gt1.25": [
+     0,
+     [
+      0.0,
+      0.0481
+     ]
+    ],
+    "gross_short_lt0.5": 1,
+    "gross_long_gt1.6": 0,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.0481
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "es": {
+     "n": 76,
+     "median_ratio": 0.845037724898433,
+     "premature_lt0.8": [
+      24,
+      [
+       0.2223,
+       0.427
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.0481
+      ]
+     ],
+     "gross_short_lt0.5": 1,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0481
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/A0PREV/de",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 3000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 100,
+    "median_ratio": 0.8459434822242479,
+    "premature_lt0.8": [
+     42,
+     [
+      0.328,
+      0.5179
+     ]
+    ],
+    "late_gt1.25": [
+     10,
+     [
+      0.0552,
+      0.1744
+     ]
+    ],
+    "gross_short_lt0.5": 2,
+    "gross_long_gt1.6": 8,
+    "cap": [
+     1,
+     [
+      0.0018,
+      0.0545
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "de": {
+     "n": 100,
+     "median_ratio": 0.8459434822242479,
+     "premature_lt0.8": [
+      42,
+      [
+       0.328,
+       0.5179
+      ]
+     ],
+     "late_gt1.25": [
+      10,
+      [
+       0.0552,
+       0.1744
+      ]
+     ],
+     "gross_short_lt0.5": 2,
+     "gross_long_gt1.6": 8,
+     "cap": [
+      1,
+      [
+       0.0018,
+       0.0545
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/A0PREV/en",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 3000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "self_split"
+   ],
+   "all": {
+    "n": 30,
+    "median_ratio": 0.978441127694859,
+    "premature_lt0.8": [
+     3,
+     [
+      0.0346,
+      0.2562
+     ]
+    ],
+    "late_gt1.25": [
+     6,
+     [
+      0.0951,
+      0.3731
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 3,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.1135
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "en": {
+     "n": 30,
+     "median_ratio": 0.978441127694859,
+     "premature_lt0.8": [
+      3,
+      [
+       0.0346,
+       0.2562
+      ]
+     ],
+     "late_gt1.25": [
+      6,
+      [
+       0.0951,
+       0.3731
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 3,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1135
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/AB6n/gen_zx",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 1000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 146,
+    "median_ratio": 0.8187134502923977,
+    "premature_lt0.8": [
+     66,
+     [
+      0.3736,
+      0.533
+     ]
+    ],
+    "late_gt1.25": [
+     5,
+     [
+      0.0147,
+      0.0777
+     ]
+    ],
+    "gross_short_lt0.5": 4,
+    "gross_long_gt1.6": 0,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.0256
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "kab": {
+     "n": 146,
+     "median_ratio": 0.8187134502923977,
+     "premature_lt0.8": [
+      66,
+      [
+       0.3736,
+       0.533
+      ]
+     ],
+     "late_gt1.25": [
+      5,
+      [
+       0.0147,
+       0.0777
+      ]
+     ],
+     "gross_short_lt0.5": 4,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0256
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/AB6n/gen_pv",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 1000,
+   "seeds": [
+    11,
+    29
+   ],
+   "prompt_policies": [
+    "self_split",
+    "speaker_mate"
+   ],
+   "all": {
+    "n": 188,
+    "median_ratio": 0.9536423841059603,
+    "premature_lt0.8": [
+     41,
+     [
+      0.165,
+      0.2824
+     ]
+    ],
+    "late_gt1.25": [
+     26,
+     [
+      0.0962,
+      0.1949
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 13,
+    "cap": [
+     8,
+     [
+      0.0217,
+      0.0817
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "cs": {
+     "n": 24,
+     "median_ratio": 0.9829867674858223,
+     "premature_lt0.8": [
+      6,
+      [
+       0.12,
+       0.449
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "en": {
+     "n": 24,
+     "median_ratio": 0.9302325581395349,
+     "premature_lt0.8": [
+      4,
+      [
+       0.0668,
+       0.3585
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.0668,
+       0.3585
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "hi": {
+     "n": 24,
+     "median_ratio": 0.9590643274853801,
+     "premature_lt0.8": [
+      7,
+      [
+       0.1491,
+       0.4917
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "it": {
+     "n": 24,
+     "median_ratio": 0.8109589041095892,
+     "premature_lt0.8": [
+      10,
+      [
+       0.2447,
+       0.6117
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "rw": {
+     "n": 20,
+     "median_ratio": 1.038961038961039,
+     "premature_lt0.8": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "late_gt1.25": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.1611
+      ]
+     ],
+     "empty": 0
+    },
+    "sw": {
+     "n": 24,
+     "median_ratio": 0.9334889148191365,
+     "premature_lt0.8": [
+      7,
+      [
+       0.1491,
+       0.4917
+      ]
+     ],
+     "late_gt1.25": [
+      4,
+      [
+       0.0668,
+       0.3585
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "xh": {
+     "n": 24,
+     "median_ratio": 0.9423076923076923,
+     "premature_lt0.8": [
+      6,
+      [
+       0.12,
+       0.449
+      ]
+     ],
+     "late_gt1.25": [
+      5,
+      [
+       0.0924,
+       0.4047
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.138
+      ]
+     ],
+     "empty": 0
+    },
+    "yo": {
+     "n": 24,
+     "median_ratio": 1.335203366058906,
+     "premature_lt0.8": [
+      1,
+      [
+       0.0074,
+       0.2024
+      ]
+     ],
+     "late_gt1.25": [
+      13,
+      [
+       0.3507,
+       0.7211
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 9,
+     "cap": [
+      8,
+      [
+       0.1797,
+       0.5329
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/AB6n/gen_sx",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 1000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 58,
+    "median_ratio": 0.8800880088008801,
+    "premature_lt0.8": [
+     20,
+     [
+      0.2356,
+      0.4733
+     ]
+    ],
+    "late_gt1.25": [
+     1,
+     [
+      0.0031,
+      0.0914
+     ]
+    ],
+    "gross_short_lt0.5": 0,
+    "gross_long_gt1.6": 0,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.0621
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "kab": {
+     "n": 58,
+     "median_ratio": 0.8800880088008801,
+     "premature_lt0.8": [
+      20,
+      [
+       0.2356,
+       0.4733
+      ]
+     ],
+     "late_gt1.25": [
+      1,
+      [
+       0.0031,
+       0.0914
+      ]
+     ],
+     "gross_short_lt0.5": 0,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0621
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/AB6n/gen_qx",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 1000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 407,
+    "median_ratio": 0.8045977011494254,
+    "premature_lt0.8": [
+     194,
+     [
+      0.4286,
+      0.5252
+     ]
+    ],
+    "late_gt1.25": [
+     8,
+     [
+      0.01,
+      0.0383
+     ]
+    ],
+    "gross_short_lt0.5": 16,
+    "gross_long_gt1.6": 2,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.0094
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "kab": {
+     "n": 407,
+     "median_ratio": 0.8045977011494254,
+     "premature_lt0.8": [
+      194,
+      [
+       0.4286,
+       0.5252
+      ]
+     ],
+     "late_gt1.25": [
+      8,
+      [
+       0.01,
+       0.0383
+      ]
+     ],
+     "gross_short_lt0.5": 16,
+     "gross_long_gt1.6": 2,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.0094
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/AB6n/gen_hx",
+   "experiment": "upb_native_full_checkpoint_free_running",
+   "arm": "hybrid_v3",
+   "checkpoint_step": 1000,
+   "seeds": [
+    11
+   ],
+   "prompt_policies": [
+    "explicit_independent"
+   ],
+   "all": {
+    "n": 100,
+    "median_ratio": 0.8101851851851851,
+    "premature_lt0.8": [
+     45,
+     [
+      0.3561,
+      0.5476
+     ]
+    ],
+    "late_gt1.25": [
+     2,
+     [
+      0.0055,
+      0.07
+     ]
+    ],
+    "gross_short_lt0.5": 3,
+    "gross_long_gt1.6": 0,
+    "cap": [
+     0,
+     [
+      0.0,
+      0.037
+     ]
+    ],
+    "empty": 0
+   },
+   "by_language": {
+    "kab": {
+     "n": 100,
+     "median_ratio": 0.8101851851851851,
+     "premature_lt0.8": [
+      45,
+      [
+       0.3561,
+       0.5476
+      ]
+     ],
+     "late_gt1.25": [
+      2,
+      [
+       0.0055,
+       0.07
+      ]
+     ],
+     "gross_short_lt0.5": 3,
+     "gross_long_gt1.6": 0,
+     "cap": [
+      0,
+      [
+       0.0,
+       0.037
+      ]
+     ],
+     "empty": 0
+    }
+   }
+  },
+  {
+   "dir": "/home/gabriele/upb-runtime/exp/nc1/TFPROBE-M1/FREECAP/pt",
+   "status": "NO_RESULTS"
+  }
+ ]
+}

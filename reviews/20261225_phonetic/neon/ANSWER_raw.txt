@@ -1,0 +1,197 @@
+END OF INPUT CONFIRMED 3 files.
+
+## Evidence Classification Ledger (Bundle + Prompt)
+
+- **`[MEASURED]` (in bundle / coordinator-verified in prompt)**:
+  - FLEURS `ka_ge` rev `70bb2e84...` downloaded; deterministic Mkhedruli letter-route census finds 16,519 ejective tokens across 2,879 rows (`tʼ` 5,753; `kʼ` 2,842; `pʼ` 2,652; `tsʼ` 2,645; `qʼ` 2,253; `tʃʼ` 374), with 2,718 ejective-bearing rows in the 1–20 s window.
+  - A 1,500-row / 16,784 s (~4.66 h, mean ~11.19 s/row) donor slice was built deterministically with `id`-hash holdout; FLEURS metadata exposes no `speaker_id`.
+  - Pinned recognizer `facebook/wav2vec2-xlsr-53-espeak-cv-ft` (`2c733782da...`) has 392 vocabulary tokens containing zero ejective (`ʼ`) tokens, and `NEUTRAL` has no ejective mappings; therefore `representable()` FAILS and strict PER on ejective-bearing rows is unmeasurable.
+  - Existing lineage/baselines (`ATLAS.md`): `D3a@3000` (`SEQSTEP5D3AAR-S23`, sha `cdcf1bf1...`) achieves AR `q|k` enlarged `.446` (D3b `.502`), `ʕ|ħ` `.938–.969`, AR PER `.259–.280`, with inherited EOS pathology (PV late `.42–.47`, PT premature `.24–.32`, caps8 `2.26%` FAIL); `G1` anchor hull has 73 ejective tokens on affricates (`t͡s`, `t͡ʃ`) only and 0 stop ejectives; codec runs at 12.5 fps (80 ms/frame); budget is `217.396/380` GPU-h COMPLETE; Amharic floor `.483` INVALID and Tamil floor `.479` INVALID (with validated Tamil marking probes `.938–.999` still held under Neon #5 reopen gate).
+- **`[HYPOTHESIS]`**:
+  - Preliminary `ka` collapse-PER rows suggest `~0.5` (not yet finalized across eval100), which—if confirmed—may reflect recognizer inadequacy on Georgian, systematic mismatch between the Mkhedruli letter route and eSpeak CV phonetic conventions, or both.
+  - Hidden-state probes on `ka` real speech (plus codec round-trip tier) may provide a calibrated contrast measurer despite `representable()` FAIL.
+  - Plain supervised flow-matching at 100–1,000 steps (up to 2,000 on extension) can teach fast glottalic stop contrasts (H1) while preserving DE/ES/PT/AR/PV (H2) and transferring to held-out `kʼ` (H3).
+  - Embedding clustering + gender can approximate speaker disjointness and per-speaker caps on FLEURS.
+- **`[UNVERIFIED]`**:
+  - Finalized `ka` collapse-PER on exact `eval100` and its confusion-matrix breakdown.
+  - Exact Mkhedruli letter-to-IPA mapping table (specifically: whether Georgian voiceless aspirated stops `ფ თ ქ` are mapped to `pʰ tʰ kʰ` or plain `p t k`, how `qʼ` and `tsʼ/tʃʼ` are encoded in `hybrid_v3`, and how collapse-PER maps `qʼ`). **IPA provenance caveat preserved verbatim**: the current route is an unreceipted deterministic Mkhedruli letter route, NOT MIT-frontend output; `PREREG_DRAFT.md` §9 item 3 remains unresolved and blocking.
+  - Actual speaker overlap between donor and eval under FLEURS `ka_ge` `id`-hash holdout, and whether FLEURS official `train` vs `validation`/`test` splits are speaker-disjoint on `ka_ge`.
+  - Exact training batch size / draws-per-step (contradictory across `PREREG_DRAFT.md` §2, `SELECTION.md` §4, and `ATLAS.md` §1), exact numeric retention CI bounds (currently `TODO` in §4), `D3a@3000` `s23`/`s11` `.521/.547` panel identity, and whether `wav2vec2-xlsr-53` pretraining included Georgian.
+
+---
+
+## Independent Scientific Judgement (Q1–Q6)
+
+### Q1. Viability of §9.2 Hidden-Probe Path, Choice of Representation, and Minimal Pre-Training Validation Protocol
+
+**Verdict on §9.2 path:** `[HYPOTHESIS]` A hidden-probe on `ka` real speech remains a **conditionally viable path to a marking-level contrast measurer**, **not** a full joint segment-identity or utterance-intelligibility measurer (`[MEASURED]` precedent: `ATLAS.md` §2/§4 NDR-02 and PT nasal, where high marking AUC coexisted with collapsed segment identity). However, two blocking threats must be solved before any probe is trustworthy:
+
+1. **The Georgian Aspiration-Absence Shortcut (`[HYPOTHESIS]` grounded in standard Georgian phonology, `[UNVERIFIED]` in the current letter route):** Georgian's three-way stop contrast is **voiced (`b d ɡ`) / voiceless aspirated (`pʰ tʰ kʰ`) / ejective (`pʼ tʼ kʼ`)**, NOT "voiceless unaspirated" as misstated in `SELECTION.md` §1. A binary probe trained only on Georgian `tʼ` vs Georgian `t` (`[tʰ]`) can achieve AUC > 0.95 simply by detecting **`-aspirated`** rather than **`+ejective`**. A TTS model could then ace the probe by generating an **unaspirated voiceless stop `[t]`** (already in the G1 hull from `it`/`cs`/`es`) without ever learning glottalic ejection.
+2. **Alignment Circularity under High Collapse-PER:** `[HYPOTHESIS]` Hidden-state probing requires stop timestamps. If `wav2vec2-xlsr-53-espeak-cv-ft` has ~0.50 collapse-PER on `ka`, its CTC forced alignment on Georgian stops (especially in Georgian heavy consonant clusters) may suffer low coverage or systematic boundary drift, biasing the probe toward adjacent vowels or dropping hard clusters.
+
+**Choice of representation (recognizer hidden states vs codec latents vs both tiers):**
+- **Do NOT use codec latents alone as the primary measurer.** `[MEASURED]` Pocket TTS's codec runs at 12.5 fps (80 ms/frame), so a stop closure + burst + glottal hold spans 1–2 frames (`ATLAS.md` Lineage). `[HYPOTHESIS]` Probing directly on codec latents suffers from (a) severe 80 ms frame-phase aliasing, and (b) **generator-space circularity** (the flow-matching model optimizes these exact latents, risking off-manifold activations that pass a latent probe without decoding to audible ejectives—cf. PT nasal patching in `ATLAS.md` §4).
+- **Recommended two-tier architecture:**
+  1. **Primary measurer (decoded-audio tier):** A low-capacity linear/LDA/L2-logistic probe on **mid-layer frozen SSL speech representations** (50 Hz / 20 ms stride, e.g., middle transformer layers of `wav2vec2-xlsr-53`—NOT the final CTC-collapsed layers—or an independent frozen SSL model) **evaluated on BOTH real Georgian audio AND codec round-trip Georgian audio** (real audio → 12.5 fps codec encode/decode → probe).
+     - The **codec round-trip tier is a blocking pre-training ceiling test**: if encoding/decoding real Georgian speech through the 12.5 fps codec collapses ejective separation, the contrast cannot be represented in target latent space and GPU training must NOT run.
+  2. **Optional secondary diagnostic (codec-latent tier):** A matched probe directly on 3-frame (`t-1, t, t+1`) codec latents is useful *only* to diagnose whether a post-training failure is a backbone generation gap vs a codec-decoder bottleneck—never as a standalone PASS gate.
+
+**Minimal pre-training validation protocol (0 GPU-h, CPU, fail-closed):**
+1. **Alignment audit (blocking):** Measure alignment coverage on ejective vs plain stops (singleton intervocalic vs clusters separately) and verify burst-window accuracy (e.g., manual/acoustic-burst check on ≥50 tokens) independent of CTC errors. If CTC alignment fails or drops >15% of stops, replace the aligner before fitting any probe.
+2. **Leakage-proof splits:** Pseudo-speaker-disjoint (see Q4) AND sentence-`id`-disjoint train / dev / test splits, with `≥20` pseudo-speakers and `≥20` tokens/class/half (`[MEASURED]` `ATLAS.md` `identity_calib.py` contract), stratified by intervocalic singleton vs cluster context.
+3. **Mandatory hard-negative controls (to kill shortcuts):**
+   - Georgian plain aspirated twins (`pʰ tʰ kʰ`), matched by place, position, and following vowel.
+   - Georgian voiced stops (`b d ɡ`)—blocks a pure `-aspiration` detector.
+   - **Hull-language unaspirated voiceless stops** (real + codec round-trip `p t k` from `it`/`cs`/`es`)—**blocking falsifier**: if the Georgian `tʼ|t` probe fires on Italian/Czech/Spanish unaspirated `[t]` (FA > 0.10), the probe is detecting `-aspiration` and is INVALID.
+   - Affricates (`tsʼ tʃʼ`, plain `ts tʃ`) and `qʼ`—tests worst-neighbour discrimination (`PREREG_DRAFT.md` §5).
+   - **Place-identity classifier** (`pʼ` vs `tʼ` vs `kʼ` vs `qʼ` vs `tsʼ` vs `tʃʼ`)—blocks debuccalization (`pʼ/tʼ/kʼ → ʔ`).
+4. **Calibration gates (restore `identity_calib.py` rigor, do NOT use weakened §9.2 bar):**
+   - **Real-audio tier:** AUC-lo ≥ 0.85 (point ≥ 0.90), BA ≥ 0.85, FA ≤ 0.05 on plain twins AND ≤ 0.10 on hull unaspirated `[t/p/k]`, permutation-null AUC ≈ 0.50 (95% CI spanning 0.50).
+   - **Codec round-trip tier (blocking):** Must retain strong separation (e.g., AUC-lo ≥ 0.80, BA ≥ 0.75, FA ≤ 0.15 on plain + unaspirated controls). If codec round-trip collapses, STOP and report a codec structural ceiling.
+   - **Cross-place probe sanity check (required before H3):** Train the ejective probe on `pʼ|p` + `tʼ|t` real speech and evaluate zero-shot on held-out real `kʼ|k`. If the probe itself cannot generalize to real `kʼ`, it cannot adjudicate H3 transfer.
+
+---
+
+### Q2. Collapse-PER > 0.40: STOP vs Recognizer-Only Evidence
+
+**Scientific distinction (essential):**
+- `[HYPOTHESIS]` A high real-speech collapse-PER (> 0.40) on Georgian is **strictly a measurement about the recognizer + Mkhedruli IPA mapping on real Georgian speech**; it is **NOT** falsification of H1/H2/H3 (it says nothing about the UPB backbone's capacity to learn ejectives).
+- Before declaring the recognizer deaf to Georgian, run a 0 GPU-h CPU confusion-matrix audit on real `ka` speech: check whether the ~0.50 collapse-PER is inflated by Mkhedruli-to-IPA mapping mismatches (`qʼ` collapse target, `tsʼ/tʃʼ` tie-bar formatting, `pʰ/tʰ/kʰ`, `ɣ`/`ʁ`, trill/tap, cluster insertions) rather than acoustic blindness.
+
+**Operational & governance verdict if collapse-PER remains > 0.40:**
+- **Under `PREREG_DRAFT.md` as written: HARD STOP (§9.1).** `[MEASURED]` `PREREG_DRAFT.md` §9.1 explicitly sets `ka PER floor > .40` as a DO-NOT-QUEUE gate, consistent with UPB's fail-closed rule and the binding precedents in `SELECTION.md` §3.1–3.2 (Amharic `.483` DEFERRED; Tamil `.479` TRAINING OFF despite validated marking probes `.938–.999`).
+- **Why waiving §9.1 for a probe-only screen is problematic:**
+  1. **Loss of utterance-level intelligibility control:** Without a valid Georgian PER leg (even collapsed), a trained model can game a local stop probe while degrading Georgian vowel/cluster intelligibility or hallucinating.
+  2. **Alignment risk:** A recognizer with ~0.50 collapse-PER cannot be trusted to provide clean CTC timestamps for hidden-state probing without an independent alignment audit.
+  3. **The Amharic Ranking Inversion (`[MEASURED]` vs `[HYPOTHESIS]`):** Look at `SELECTION.md` §1 vs §3.1. Amharic (`snapwre/amharic-speech`, CC BY 4.0) has **51.55 h, 493 verified speaker-disjoint speakers, and prompt-disjointness**, and tests the exact same ejective-stop axis. Georgian beat Amharic *only* because Amharic's floor was known to be `.483` while Georgian's floor was `UNKNOWN`. If Georgian's `representable()` FAILS **and** collapse-PER is `~0.50` **and** FLEURS lacks speaker IDs **and** Georgian lacks a receipted IPA route, **running a probe-only screen on Georgian instead of Amharic (or instead of fixing the recognizer first) contradicts the selection logic in `SELECTION.md`**.
+- **Legitimate paths if collapse-PER > 0.40:**
+  - Record the §9.1 STOP honestly (never weaken the gate post-hoc).
+  - Either (a) **upgrade/validate a Georgian-capable (or ejective-capable) recognizer on CPU** to reopen the full screen, OR (b) **re-preregister a strictly downgraded, recognizer-independent, local-contrast-only diagnostic screen** (explicitly labelled: zero utterance-level PER claims, independent aligner + decoded-audio probe + acoustic corroboration + listening intelligibility check), and **re-rank Amharic vs Georgian** for that recognizer-free screen—where Amharic's 493 verified speaker-disjoint speakers likely dominate FLEURS Georgian!
+
+---
+
+### Q3. Parent Choice, Dose/Stop Rules, and Missed Confounders
+
+#### 1. Parent choice (`D3a@3000` s23 vs `D3b@3000-R1` vs `G1.1/A0b@2000`)
+- **`D3a@3000` s23 over `D3b@3000-R1`**: `[MEASURED]` Sound. Rejecting `D3b` because non-blind listening preference is not evidence and the context effect `+.056 [-.004, +.120]` is INCONCLUSIVE follows UPB discipline.
+- **`D3a@3000` s23 vs `G1.1/A0b@2000`**: `[HYPOTHESIS]` **Defensible only with caveats—carries substantial confound risk.**
+  - `D3a@3000` already exhibits severe `[MEASURED]` EOS pathology (PV late `.42–.47`, PT premature `.24–.32`, caps8 `2.26%` FAIL). Stacking a step-5 acquisition on top risks triggering `STOP-harm` (EOS guardrail or PT retention erosion) at 500 steps *before* fast stop ejectives finish acquiring—rendering H1 INCONCLUSIVE after spending ~3.5–4.5 charged GPU-h.
+  - Worse, `D3a@3000` just acquired Arabic uvular `q` (3,000 steps), while the Georgian donor contains **2,253 tokens of uvular ejective `qʼ`** (`[MEASURED]`). This directly couples the new ejective screen to AR `q` retention and confounds H3 (`kʼ` transfer).
+  - Because this screen is **explicitly diagnostic** ("can plain supervision teach stop ejectives at all?", not a promotion run), weigh whether `D3a@3000` (testing cumulative step-5 survival + ejectives simultaneously) is worth the EOS-abort risk vs testing cleanly on `G1.1/A0b@2000` first (or at least explicitly quarantining `qʼ` in H3 and monitoring AR `q` ejective-FA on `D3a`).
+
+#### 2. Dose and stop rules
+- **Critical pass-count / batch-size discrepancy (`[MEASURED]` contradiction):** `PREREG_DRAFT.md` §2 assumes ~500 rows and ~1,000 donor draws @ 1,000 steps (~2 passes @ 1,000, ~1 @ 500 → implies batch 4); `SELECTION.md` §4 assumes 400–600 rows and ~4 passes @ 500 steps (implies batch 16); `ATLAS.md` §1 G1 implies batch 8 (64k/8k); meanwhile the **actual built slice is 1,500 rows / 16,784 s**. At 1,500 rows and 1,000–2,000 donor draws @ 1,000 steps, the model sees only **~0.67–1.33 passes** (and ~0.33–0.67 passes at 500 steps)—far below the draft's assumed exposure! Reconcile slice size (either sub-select the preregistered ~500 contrast-dense rows OR adjust pass accounting), verify exact batch size from the trainer config, and freeze expected exposures per ejective type before queueing.
+- **FS0-analog control is unmatched at 1,000 steps (`[MEASURED]` in §2):** `PREREG_DRAFT.md` §2 caps the replay-only `--donor-share 0` control at **500 steps**, while the donor run goes to **1,000 steps** (and 2,000 on extension). Since PT premature-stop emerged at step 1,000 in `D3` (`ATLAS.md` §3), stopping FS0-analog at 500 leaves the 1,000-step checkpoint without a matched continuation-drift control. Run FS0-analog to **1,000 steps** (same saves 100/250/500/1000).
+- **EXTEND rule ambiguity (§3 vs §8):** §3 specifies EXTEND to 2,000 steps as a `"new run"` while §8 budgets `+1.8 h` (consistent with a 1,000-step continuation, not a fresh 2,000-step run). With `lr_min_ratio = 1.0`, specify whether EXTEND resumes from `@1000` or restarts from scratch and match the budget estimate.
+- **Holm family size unspecified (§5):** Define the exact multiplicity $m$ (e.g., 3 places × 4 checkpoints = 12, or primary checkpoint only) prior to queueing.
+
+#### 3. Confounders missed by the draft's falsifiers
+1. **Plain-stop aspiration shortcut (`pʰ tʰ kʰ` vs `pʼ tʼ kʼ`):** Already detailed in Q1. Also creates a **reverse retention risk** (`[HYPOTHESIS]`): if the Mkhedruli route labels aspirated Georgian stops as plain `p t k`, training could shift unaspirated plain `p t k` in hull/replay languages (`it`/`cs`/`es`) toward aspirated realizations.
+2. **Uvular ejective `qʼ` (2,253 tokens) omitted from prereg & H3 holdout:**
+   - In the main screen: unmonitored risk that Georgian `qʼ` turns Arabic plain `q` ejective (check AR `q` FA on the ejective probe!).
+   - In H3 (held-out `kʼ` transfer): §6 excludes only `kʼ` rows. Leaving 2,253 dorsal (uvular) `qʼ` tokens in the donor leaks dorsal-place ejection right next to velar `kʼ`! H3 MUST exclude **both `kʼ` and `qʼ`** (or explicitly stratify/audit `qʼ`) to claim genuine held-out dorsal-place composition.
+3. **Debuccalization (`pʼ/tʼ/kʼ → ʔ`) and voicing (`tʼ → d`) substitutions:** §5 checks affrication (`tsʼ/tʃʼ`) as worst-neighbour (good), but does not require a **place-identity leg** (`pʼ` vs `tʼ` vs `kʼ`) or voiced-twin (`b/d/ɡ`) and unaspirated-stop (`[p t k]`) falsifiers.
+4. **FLEURS utterance-length & read-speech domain shift:** `[MEASURED]` The built 1,500-row slice averages **11.19 s/utterance** (1–20 s window). Because Pocket TTS stopping couples strongly to utterance duration (`ATLAS.md` §7: `stop ~ 0.2·Tend + 0.5·Lsym`), mixing 25% ~11 s read-speech Wikipedia sentences into training can directly worsen `D3a`'s already-high PV late-stop rate (`0.42–.47`)! Stratify/match duration distribution (or cap at ≤10–12 s) and compare against the 1,000-step FS0-analog.
+5. **Broken prompt-policy contract on FLEURS (`[MEASURED]` contradiction):** `PREREG_DRAFT.md` §4 requires `"≥5 s same-speaker prompt from another utterance"` with self-prompting excluded, yet FLEURS has **no `speaker_id`**. Until audited pseudo-speaker clusters exist, the trainer either silently self-prompts (leaking speaker/recording/ejective context!) or cross-speaker prompts (corrupting conditioning).
+6. **Voice-prompt ejective leakage at eval time:** `[HYPOTHESIS]` Conditioning on Georgian prompts (which contain ejectives and Georgian voice quality) could induce global creak/glottalization rather than phonetic token control. Add a cross-lingual prompt check (evaluating Georgian ejective/plain minimal pairs with non-ejective hull prompts, e.g., `it`/`en`/`de`) alongside Georgian prompts to test voice-independence (UPB Rule 3).
+7. **Unfrozen replay pool (`PREREG_DRAFT.md` §4):** `"TRIM25P-style 25% proportional ... OR full trimmed union"` must be frozen to one choice (prefer matched `TRIM25P` to stay matched to `D3a`) before queueing.
+
+---
+
+### Q4. Concrete Speaker-Disjointness Audit for FLEURS `ka_ge` & Claim Ceiling
+
+**Why `id`-hash holdout is insufficient:** `[MEASURED]` FLEURS exposes no `speaker_id`, and the 1,500-row slice used `id`-hash holdout. `[HYPOTHESIS / UNVERIFIED on ka_ge]` In FLEURS, `id` indexes the parallel sentence, not the speaker; hashing `id` separates sentences, NOT speakers, so the same reader can appear in both donor and eval unless separated by verified speaker identity.
+
+**Concrete CPU Audit Protocol (0 GPU-h, receipted before training):**
+1. **Respect official HF split boundaries first:** Draw donor rows strictly from `train`, and reserve `validation` + `test` for probe calibration and eval (never hash-split inside `train` for eval).
+2. **Extract pinned speaker-verification (SV) embeddings** (e.g., frozen ECAPA-TDNN or WavLM-SV, revision/sha pinned) for all 2,879 `ka_ge` rows across `train`/`validation`/`test`, and compute the full pairwise cosine-similarity matrix $S_{ij}$.
+3. **Calibrate dual thresholds empirically:**
+   - Use FLEURS `gender` metadata to obtain the empirical cross-gender **impostor distribution** (e.g., 99.9th percentile $\tau_{\text{imp}}$) and inspect the within-gender bimodal histogram, cross-referenced against a known-speaker corpus (`kab` or `ar` CV17) using the exact same SV model to establish:
+     - $\tau_{\text{loose}}$ (high recall for same-speaker detection, e.g., FRR < 1%),
+     - $\tau_{\text{EER}}$ (balanced clustering threshold for speaker counting/capping),
+     - $\tau_{\text{strict}}$ (high precision for same-speaker pairing, e.g., FAR < 0.1%, same gender).
+4. **Apply asymmetric conservative filtering:**
+   - **Donor–Eval Disjointness (zero-leak bias):** Quarantine/drop from eval any utterance with $\max_{j \in \text{donor}} S_{ij} \ge \tau_{\text{loose}}$. Report the exact distribution of $\max_{j \in \text{donor}} S_{ij}$ for final eval rows vs the impostor distribution, and verify zero sentence-`id` overlap.
+   - **Training Same-Speaker Prompting (zero-noise bias):** Pair each donor utterance $i$ with a `≥5 s` prompt utterance $j \ne i$ (different sentence `id`) ONLY if $S_{ij} \ge \tau_{\text{strict}}$ and same `gender`. Drop and count donor rows without a valid high-confidence partner (never silently self-prompt).
+   - **Per-Speaker Cap & Power Check:** Cluster donor and eval separately at $\tau_{\text{EER}}$; cap donor to ≤8 rows/cluster (`SELECTION.md` §4) and assert eval has `≥20` clusters and `≥100` target tokens (`PREREG_DRAFT.md` §9.4).
+5. **Audit verification:** Manually spot-check ~10 borderline pairs near $\tau_{\text{loose}}$ and $\tau_{\text{strict}}$; store SV model hash, thresholds, histograms, cluster counts, and quarantine counts in the slice receipt.
+
+**Claim ceiling:**
+- **Before this audit passes:** `PREREG_DRAFT.md` §9.4 triggers **DO NOT QUEUE**. Any result obtained without it is capped at **PROVISIONAL / SPEAKER-LEAKAGE-UNAUDITED DIAGNOSTIC** (cannot claim rung (d) speaker-disjoint calibration, cannot claim speaker-generalized acquisition, and speaker-cluster bootstrap CIs are undefined).
+- **After this audit passes (with clean separation between $\max S_{\text{donor,eval}}$ and the same-speaker mode):** Claim ceiling upgrades to **embedding-audited speaker-disjoint Track-S screen** (acceptable for diagnostic acquisition/transfer claims, with proxy speaker IDs explicitly noted as a residual limitation relative to ground-truth speaker-ID corpora like Amharic `snapwre`).
+
+---
+
+### Q5. Recognizer-Free Ejective Measurers — Ranked by Calibration Burden
+
+Note that **every** local stop measurer still requires stop timestamps (via a non-broken aligner such as MFA or acoustic burst-onset detection). Ranked from **lowest to highest calibration burden** (separating *calibration burden* from *sufficiency as a sole primary gate*):
+
+1. **Rank 1 — Direct Acoustic Feature Battery (LOWEST calibration burden; mandatory corroboration, NOT sole primary gate):**
+   - *Features:* Pre-burst closure voicing ratio, burst peak amplitude & high-frequency spectral tilt, silent glottal hold vs turbulent aspiration noise energy (0–60 ms post-burst), and vowel-onset creak/F0 perturbation (`H1–H2`, jitter, CPP).
+   - *Why lowest burden:* Few physical parameters, transparent thresholds, zero neural overfitting risk, and directly separates **ejective (`+burst, +silent glottal hold/creak, -aspiration noise`)** from BOTH **aspirated (`+aspiration noise`)** AND **unaspirated (`-glottal hold, -creak`)** stops.
+   - *Why insufficient alone:* `[MEASURED]` precedent (`SELECTION.md` §1 / PLAN §13.10): high cross-speaker, cross-place, and mic-channel variance, plus high sensitivity to ±5–10 ms burst-localization error. Best used as a **physical corroboration layer** proving that any neural probe tracks real laryngeal acoustics rather than shortcuts.
+
+2. **Rank 2 — Peak-Window Scoring (MODERATE-TO-HIGH calibration burden; weak specificity):**
+   - *Mechanism:* Slide a frame-level acoustic or SSL detector across a coarse word/utterance window and take the max score, bypassing fine forced alignment.
+   - *Why higher burden:* Max-pooling introduces severe **window-length false-alarm inflation** (longer utterances or natural creaky voice/glottal stops trigger spurious peaks), requiring strict length-matched plain-twin controls and false-alarm calibration. Crucially, it **cannot verify segment position or oral place** (e.g., ejecting the wrong consonant still scores high). Only viable as an alignment-robust auxiliary check.
+
+3. **Rank 3 — Small Contrastive Classifier on Codec Latents (HIGHEST scientific calibration burden; secondary diagnostic only):**
+   - *Why highest calibration burden despite cheap training:*
+     1. **80 ms (12.5 fps) temporal aliasing:** Requires multi-frame windows (`t-1, t, t+1`) and sub-frame phase-shift calibration because stop bursts are shorter than one frame.
+     2. **Generator-space circularity:** Optimizing flow-matching on the same latents creates off-manifold / non-audible shortcut risk (`[MEASURED]` precedent: PT nasal hidden LDA ≥ 0.968 with 0/88 twin separation, `ATLAS.md` §4).
+     3. **Must still be calibrated against decoded audio anyway:** To prove a codec-latent score corresponds to audible ejectives, you still must validate against decoded-audio controls (real vs codec round-trip, hull unaspirated stops, cross-place generalization, and acoustic/listening spot-checks).
+   - *Best role:* Strictly as a **secondary diagnostic** comparing latent-space separation against decoded-audio separation to localize generation-gap vs vocoder failures.
+
+*(Recommended composite alternative outside the three alone: **frozen 50 Hz mid-layer SSL decoded-audio linear probe** [real + codec round-trip tiers + hull unaspirated controls] **paired with Rank 1 direct acoustic corroboration** and an alignment audit. This avoids both CTC vocabulary blindness and codec-latent circularity at lower total calibration risk than Rank 3.)*
+
+---
+
+### Q6. Overstatements, Understatements, Contradictions, and Evidence Mislabels (by Exact Section)
+
+1. **`SELECTION.md` §1 ("What's new") — Factual phonetic error & missing segment:**
+   - Mislabels Georgian's plain voiceless stops as `"voiceless unaspirated"` (Georgian is voiced / **voiceless aspirated** / ejective), masking the `-aspiration` probe shortcut. Also omits uvular ejective **`qʼ`** (`[MEASURED]` 2,253 tokens in FLEURS census).
+2. **`PREREG_DRAFT.md` §5 & §6 — Unaccounted `qʼ` (2,253 tokens) & H3 transfer leak:**
+   - Neither primary cells (§5) nor the H3 held-out `kʼ` exclusion (§6: `"with kʼ rows excluded"`) account for `qʼ`. Leaving dorsal `qʼ` in the H3 donor confounds held-out velar `kʼ` transfer and threatens AR `q|k` retention on `D3a@3000`.
+3. **`PREREG_DRAFT.md` §9.2 & `SELECTION.md` §1 vs `ATLAS.md` ("How to read" rung (d)) — Silent weakening of measurer calibration gate:**
+   - `ATLAS.md` rung (d) specifies `identity_calib.py` real-speech calibration at **`AUC ≥ 0.90, BA ≥ 0.85`**. `PREREG_DRAFT.md` §9.2 lowers the hidden-probe pass gate to **`AUC-lo ≥ 0.75 / BA ≥ 0.70`**. A 0.70 BA probe is too noisy to support a downstream FA ≤ 0.15 / CI-up ≤ 0.25 gate; restore `identity_calib.py` bars (or explicitly downgrade the claim ceiling).
+4. **`PREREG_DRAFT.md` §2 vs `SELECTION.md` §4 vs New MEASURED slice — Contradictory slice size, hours, and pass counts:**
+   - `PREREG_DRAFT.md` §2 assumes ~500 rows and ~1,000 draws @ 1,000 steps (~2 passes @ 1,000, ~1 @ 500 → batch 4); `SELECTION.md` §4 assumes 400–600 rows (0.8–1.2 h) and ~4 passes @ 500 steps (→ batch 16); `ATLAS.md` §1 implies batch 8; actual built slice is **1,500 rows / 16,784 s (~4.66 h)**. Must be reconciled and frozen.
+5. **`PREREG_DRAFT.md` §4 vs New MEASURED fact — Unexecutable prompt policy on FLEURS:**
+   - §4 requires `"≥5 s same-speaker prompt from another utterance"` with self-prompting excluded, which cannot be asserted from FLEURS metadata (no `speaker_id`) without an audited SV-clustering pipeline.
+6. **`PREREG_DRAFT.md` §2 — Unmatched FS0-analog control:**
+   - Claims `"same parent/steps/seeds"` while running FS0-analog for only **500 steps** against a **1,000-step** (up to 2,000-step) donor run.
+7. **`PREREG_DRAFT.md` §3 vs §8 — EXTEND run-type vs cost contradiction:**
+   - §3 calls EXTEND to 2,000 steps a `"new run"` while §8 budgets `+1.8 h` charged (which matches a 1,000-step continuation, not a 2,000-step fresh run).
+8. **`PREREG_DRAFT.md` §4 & §5 — Unfrozen parameters in preregistration:**
+   - §4 leaves replay pool choice open (`TRIM25P` vs `full trimmed union`) and leaves exact numeric retention CI bounds as `TODO` placeholders; §5 leaves Holm multiplicity $m$ unspecified. None of these may remain open at GO.
+9. **`PREREG_DRAFT.md` §9.1 & §9.6 vs `SELECTION.md` §2 & §3.1 — Asymmetric floor-gate enforcement:**
+   - `PREREG_DRAFT.md` §9.6 exempts the Kabyle fallback from gate 1 (floor > 0.40 STOP) while enforcing gate 1 on Amharic (`.483`), Tamil (`.479`), and Georgian. Now that Georgian fails `representable()` and may fail collapse-PER > 0.40, `SELECTION.md`'s ranking of Georgian (#1) above Amharic (#3, 51.5 h / 493 verified speaker-disjoint speakers) is no longer supported without explicit re-evaluation.
+10. **`PREREG_DRAFT.md` §1 — Unverified panel label for `D3a@3000` `s11` replica:**
+    - Cites `"s23 + s11 replica PASS (.521/.547)"`, whereas `ATLAS.md` §3 reports enlarged-panel `D3a .446 / D3b .502`. Specify which exact panel `.521/.547` comes from.
+11. **`ATLAS.md` §1, §2 — Minor internal grading inconsistencies:**
+    - `ATLAS.md` §1 grades Xhosa-only `ejective ʼ` (73 tokens) as `(c) YES` while grading Xhosa-only `click_nasal` (109 tokens, larger count!) as `(c) UNKNOWN*` ("effective draws in G1 runs not receipted per-checkpoint")—grade consistently.
+    - `ATLAS.md` §2 grades `zˤ|z` as full `(d) YES` despite noting `"codec condition absent in original receipt"` (should be qualified `(d) YES (real-tier only; codec unverified)` to match `PREREG_DRAFT.md` §5).
+    - `ATLAS.md` §2 grades `q|k` as `(g) NO` (inline text properly notes `1 parent/1 seed, twin term; plain test absent`; tighten the summary grade to `NO (twin-term form; plain UNKNOWN)` per UPB Rule 1).
+    - `ATLAS.md` §1 infers `(b) NO` for `ʲ`/`ʷ` from absence in `"tool's 12-name list"`—verify whether that list is exhaustive or a fixed allowlist.
+12. **IPA Provenance (`PREREG_DRAFT.md` §9.3, `SELECTION.md` §1/§6):**
+    - Correctly flagged as unresolved; the deterministic Mkhedruli letter route is NOT MIT-frontend output, lacks row-level provenance/table hashes, and has unverified handling of aspiration (`ʰ`) and `qʼ`. Remains a hard blocker.
+
+---
+
+## Verdict
+
+**VERDICT: HOLD — DO NOT QUEUE TRAINING (FAIL-CLOSED UNDER `PREREG_DRAFT.md` §9.1–§9.4).**
+
+The preregistration is **scientifically well-motivated** in its trait-first framing and anti-ratchet/EOS/retention discipline, **but multiple measured blockers and design defects currently invalidate queueing**:
+1. `[MEASURED]` Recognizer `representable()` FAILS on ejectives (strict PER unmeasurable), and preliminary collapse-PER (`~0.5`) threatens a hard §9.1 STOP.
+2. `[MEASURED]` No validated contrast measurer exists yet (§9.2), and the draft's §9.2 calibration bar (`BA ≥ 0.70`) is silently weakened relative to `ATLAS.md` (`BA ≥ 0.85`) and lacks the mandatory **unaspirated-stop hard-negative control** needed to defeat Georgian's `tʰ` vs `tʼ` aspiration shortcut.
+3. `[MEASURED]` IPA route is an unreceipted Mkhedruli letter route, NOT MIT-frontend output (§9.3 unresolved).
+4. `[MEASURED]` Speaker disjointness is unasserted on FLEURS (`id`-hash holdout splits sentences, not speakers; §9.4 blocked) and contradicts §4's same-speaker prompt requirement.
+5. `[MEASURED]` Unaccounted `qʼ` (2,253 tokens) contaminates H3 held-out `kʼ` transfer and interacts with `D3a@3000`'s Arabic `q`; donor slice size (1,500 rows / 11.2 s mean) contradicts §2/§4 pass-count math; FS0-analog is unmatched at 1,000 steps; replay pool and exact retention bounds are unfrozen.
+
+**Required CPU-only sequence (0 GPU-h) before re-submitting for review and GO:**
+1. Finalize `ka` collapse-PER on `eval100` + inspect confusion matrix & Mkhedruli mapping (`pʰ/tʰ/kʰ`, `qʼ`, affricates).
+2. If collapse-PER > 0.40 after verifying symbol mapping, **record the §9.1 STOP** and explicitly decide between: (a) validating a Georgian/ejective-capable recognizer on CPU, OR (b) re-preregistering a downgraded, recognizer-independent local-contrast screen—**re-ranking Amharic `snapwre` (493 verified speakers) against FLEURS Georgian** before committing GPU-h.
+3. If proceeding on Georgian: execute the SV-embedding speaker-disjointness & prompt-pairing audit (Q4), receipt the IPA route per AGENTS.md (§9.3), validate the two-tier (real + 12.5 fps codec round-trip) decoded-audio probe with hull unaspirated-stop + voiced + affricate + place-identity controls and acoustic corroboration (Q1/Q5), reconcile slice size / batch draws / `qʼ` handling / 1,000-step FS0-analog / frozen numeric retention bounds, and return the revised preregistration + calibration receipts for a clean independent review.
+
+END OF REVIEW

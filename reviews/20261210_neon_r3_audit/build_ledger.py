@@ -1853,6 +1853,25 @@ add("S72-01", "M1 progress-probe screen + Rank-0 forensics + variant-(a) frozen 
     "CONFIRMED", [NC1],
     "Neon branch review (reviews/20261224_night/neon_branch/): FALSIFY I-a / HOLD I-c closure for forensics / M3 next (1.0-1.5 GPU-h) / Level-II (c) design-only HOLD launch pending R_oracle + owner GO. M2 patching and narrow (b) closed; (a) survives only as m-channel refinement + free-running read-only test. Never-conclude list intact: learnability, M3, TF EOS coupling untouched. Budget 214.676 -> 217.396/380 this window.",
     "reviews/20261224_night/M1_RECEIPT.md", [], [], [])
+add("S72-02", "Georgian ejective screen CPU gates + Neon HOLD 2026-12-25/26 (reviews/20261225_phonetic/NEON_RECONCILIATION.md)",
+    "measurement", "LOW", "entries",
+    "FLEURS ka_ge pinned rev 70bb2e84 census: 16519 ejective tokens/2879 rows (tʼ 5753, kʼ 2842, pʼ 2652, tsʼ 2645, qʼ 2253, tʃʼ 374), donor slice 1500 rows/16784 s id-hash holdout (speaker-disjointness NOT assertable, no speaker_id). Pinned recognizer wav2vec2-xlsr-53-espeak-cv-ft@2c733782da: vocab has zero ejective tokens, NEUTRAL none; representable() FAIL all six ejectives; strict PER measurable 0/100 eval rows; collapse-PER (ejectives mapped to plain twins, labelled diagnostic not floor) 0.583 (6273 err/10764 ref). Prereg section 9.1 STOP recorded (>0.40), no training queued, no gate weakened. Neon High (marker-confirmed): HOLD; aspiration-shortcut control mandatory (Georgian plain series is aspirated, SELECTION S1 corrected); qʼ 2253 tokens leak H3 kʼ holdout + AR q coupling; slice/pass math contradicted (1500 vs ~500 assumed); FS0-analog unmatched at 1000; S9.2 bar BA>=0.70 weaker than ATLAS 0.85; speaker audit protocol specified (official splits + SV clustering tau_loose quarantine). Recognizer inadequacy, NOT H1/H2/H3 falsification.",
+    "CONFIRMED", [NC1],
+    "Next: owner-visible re-rank Amharic snapwre (493 verified speakers, PER floor .483 INVALID) vs Georgian for a recognizer-independent downgraded screen, or recognizer repair; receipted MIT IPA route still blocking (letter route not MIT output); SV speaker audit + codec round-trip probe tier required before any queueing.",
+    "reviews/20261225_phonetic/NEON_RECONCILIATION.md", [], [], [])
+add("S72-03", "Variant-(a) heads free-running evaluation 2026-12-25/26 (reviews/20261225_eosinv/VARIANT_A_FREERUNNING_NOTE.md)",
+    "measurement", "LOW", "entries",
+    "tf_freecap captures FREECAP/pt (D3A3000, 100 items, natural EOS -1.0) + FREECAP/pt_mismatch (100, deterministic IPA derangement 0 fixed points); step-tagged H (L4-L23 + z_pre_eos) + generated Z aligned 100/100 vs evaluator traces. TF-trained heads (screen_a recipe retrained closed-form) on correct free-running text: terminal p_hat mean 0.900 (z) / 0.881 (z+L12+L20), clock MAE 0.121/0.077 — specificity holds. Deranged-prefix mismatch: TF-transfer terminal AUC 0.499/0.503; free-trained speaker-disjoint all arms (z/Z/z+Z/zL12L20/ZL12L20/all) AUC 0.41-0.52 — measured null by construction (faithful generation of wrong plan has no internal mismatch). Natural premature-proxy stops (ratio<0.8, n=18 vs 80 in-band): terminal p_hat AUC premature-lower 0.615 (z) / 0.724 (z+L12+L20), medians 0.841 vs 0.885 — no jump to 1.0 at EOS, no fall to realized fraction; m_hat frame-max AUC 0.42/0.38 (null/wrong direction). Advisory/diagnostic only; INDUCTION serving gates unmet; Level-II gates (L*>=12, H-PARALLEL, R_oracle>=0.50) still unmet, no training launched.",
+    "CONFIRMED", [NC1],
+    "Future divergence tests must use natural defects vs own plan or audio-side manipulations; wrong-prefix generation cannot test m_hat. M3 latent tests pending REAL_MIMI_RT capture (M3_FEASIBILITY.md).",
+    "reviews/20261225_eosinv/VARIANT_A_FREERUNNING_NOTE.md", [], [], [])
+add("S72-04", "EOS-invariance proxy scan existing artifacts 2026-12-25/26 (reviews/20261225_eosinv/SCAN_ANALYSIS.md)",
+    "measurement", "LOW", "entries",
+    "Duration-ratio proxy scan (eosinv_scan.py, 0 GPU-h) over 15 existing evaluator artifacts. Matched panel G1-EMA vs A0-EMA (n=127, seed 11): premature<0.8 18 vs 21 (Wilson [.092-.213]/[.111-.240]), late>1.25 26 vs 26, cap 3 vs 1, median ratio 0.978/0.976 — DE/ES/PT cumulative steps leave EOS proxy bands indistinguishable. RAW vs EMA same panel: cap 23 vs 3, late 41 vs 26 (EMA materially reduces caps). FREECAP/pt D3A3000 n=100: premature 18 [.117-.267], late 2, cap 0/100 (upper 3.7% exceeds 2% caps gate at this n). Unmatched panels recorded without delta claims (A0PREV per-lang; AB6n cells incl. gen_qx premature 194/407). Proxies only (denominators include reference silence), not content verdicts.",
+    "CONFIRMED", [NC1],
+    "Permanent versioned EOS battery (reviews/20261225_eosinv/PROTOCOL.md) on matched panels per acquisition remains required; tonight is its P0 rescoring layer.",
+    "reviews/20261225_eosinv/SCAN_ANALYSIS.md", [], [], [])
+
 
 
 def _tool():

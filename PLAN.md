@@ -1619,3 +1619,45 @@ test -> Level-II (c) preregistration draft (piecewise warps, text-side
 perturbations, natural pauses, 3-arm matched) gated on owner GO.
 dgx2 untouched except read-only checkpoint copy + UPB staging sync
 (fork/d4_null hash-verified); QUEUE: only HELD TRAINB pending.
+
+### 13.30 Night 2026-12-25/26: ka STOP, variant-(a) free-running, EOS-invariance scan
+
+Budget formal 217.396 -> ~217.53/380 COMPLETE (window spend ~0.13 GPU-h:
+FREECAP smokes + FREECAP-PT + PTMISMATCH2; all other work CPU). dgx1 disk
+reclaim (regenerable TFPROBE ev/wavs, duplicate ES logp cache
+hash-verified, FX3 intermediates; finals/traces kept) 344G -> 361 GiB free
+(>350 GiB keeper line, ~11 GiB headroom — watch before large captures).
+dgx2 untouched (one read-only qstat; Duplex active, load from their work).
+
+Track A (phonetic expansion): capability atlas + selection delivered
+(reviews/20261225_phonetic/). Georgian ejective trait-first screen
+preregistered as DRAFT, then CPU-gated to a recorded STOP: census passed
+(16,519 ejective tokens, 1,500-row slice receipted) but pinned recognizer
+has no ejective tokens (representable FAIL, strict PER 0/100 measurable,
+collapse-PER 0.583 > .40 §9.1). Neon High HOLD concurs and adds: aspiration
+shortcut (plain series is aspirated [pʰ tʰ kʰ] — SELECTION §1 corrected),
+qʼ holdout leak, slice/pass contradiction, FS0 unmatched, speaker-audit
+protocol. NO training queued; no gate weakened; H1 untested not falsified.
+Open decision: re-rank Amharic (493 verified speakers) vs Georgian for a
+recognizer-independent downgraded screen, or repair recognizer first.
+
+Track C: tf_freecap built/deployed (hash bd80e136); FREECAP-PT +
+PTMISMATCH captures COMPLETE (100+100). TF-trained (a) heads transfer to
+correct free-running generations (terminal p̂ 0.88–0.90); deranged-prefix
+mismatch measured null (AUC ~0.50 all arms incl. free-trained Z) — faithful
+wrong-plan generation has no internal mismatch (design correction recorded).
+Natural premature-proxy stops: terminal p̂ AUC 0.72 (z+L12+L20), medians
+0.841 vs 0.885 (no EOS jump-to-1, no realized-fraction fall); m̂ null.
+Advisory only. M3 feasibility written: FREE_RUN_GEN ready, REAL_MIMI_RT
+capture is the blocking prerequisite (M3_FEASIBILITY.md).
+
+Track B: EOS-invariance proxy scan over 15 existing artifacts (0 GPU-h,
+scan_v1.json): matched G1-EMA vs A0-EMA panel indistinguishable across
+DE/ES/PT (premature 18 vs 21, late 26 vs 26); RAW→EMA caps 23→3. Permanent
+matched battery (PROTOCOL.md) still required per acquisition.
+
+Ledger S72-02 (ka STOP), S72-03 (variant-a free-running), S72-04 (EOS scan).
+Next window order: owner ratings (A2 + ES oracle v2) -> M4 R_oracle ->
+REAL_MIMI_RT capture + M3 emission-head screen -> Amharic/Georgian re-rank
+decision -> Level-II preregistration only if gates met. words[] EN anomaly
+closed as QA-script clipping bug (offset v3: en 217/327 valid).
