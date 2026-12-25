@@ -1588,3 +1588,34 @@ targets are syllable-nucleus-weighted word-intervals (Huber, +-1 frame
 tolerance). LAN order now: deploy fixes -> M0+PRE-0 -> words[] anchor
 QA -> M1 (with deconfounded split) -> M4 -> variant (a) only if branch
 conditions hold. Budget unchanged 214.676/380; zero GPU this window.
+
+### 13.29 LAN night: gallery rebuilt, M1 screen, DEV screen (2026-12-24/25)
+
+Gallery deliverable A done: canonical generator improved (owner sketch
+UX, capability sections, Advanced mode); new ZIP
+`~/Downloads/UPB_listening_latest.zip` (sha256 661b4a30…) + extracted
+folder in Downloads — 42 demos, 9 languages, 78 generated renders from
+D3b@3000-R1 (research candidate, EOS limits named on-page), 198
+players incl. licensed human references (CC0/CC BY 4.0 per-row) and
+voice prompts; browser-verified desktop+mobile. AGENTS.md permanent
+canonical-generator rule added. Model matrix + HF readiness in
+`reviews/20261224_night/` (no stable release ready; promotion AR line
+HALTED on EOS gates; nothing published).
+
+Research deliverable B: budget 214.676 -> 217.396/380 formal COMPLETE.
+M0/PRE-0 (scan384 reliable Spearman 0.970, distributed; PRE-0
+inconclusive-weak). M1 captures PT+DE+text-side (17 cells PASS,
+2.7 GPU-h): I-a falsified (terminal AUC 0.29-0.52 all taps, linear+MLP,
+deconfounded too); Rank-0 forensics keep I-c open (direct classifier
+TEXT_MISMATCH 0.845 vs length 0.509; variant-(a) m channel terminal
+AUC 0.95-0.99 on full mismatch, p channel gates fail). STIT DEV
+screen: tail legs strong (0.989/0.926), internal_del near chance incl.
+word-span re-screen; only tau_term feasible. words[] anchor join 100%
+identity (7 langs), de/es/pt offset-0 consistent, en offset anomaly
+recorded. Disk keeper guard restored by intermediate reclaim (finals
+kept). Next window order: owner ratings (A2 + ES oracle v2 packs) ->
+M4 R_oracle -> M3 soft-DP feasibility -> (a) free-running read-only
+test -> Level-II (c) preregistration draft (piecewise warps, text-side
+perturbations, natural pauses, 3-arm matched) gated on owner GO.
+dgx2 untouched except read-only checkpoint copy + UPB staging sync
+(fork/d4_null hash-verified); QUEUE: only HELD TRAINB pending.

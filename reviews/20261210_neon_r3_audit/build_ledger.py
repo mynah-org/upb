@@ -1847,6 +1847,14 @@ add("S69-05", "STIT-UPB contract audit + consumer fixes; STIT pin-lineage helper
     "reviews/20261223_mac_research/CONTRACT_AUDIT.md", [], [], [])
 
 
+add("S72-01", "M1 progress-probe screen + Rank-0 forensics + variant-(a) frozen screen 2026-12-24/25 (reviews/20261224_night/M1_RECEIPT.md)",
+    "measurement", "LOW", "entries",
+    "Frozen D3A3000 TF captures (ptbase/slow/fast/pause/trunc/suffix/mismatch + text-side suffix/mismatch/extend, DE mirrors; step-tagged residual L4-L23 + z_pre_eos). BASE-only and deconfounded linear probes and MLP probes all fail terminal discrimination on audio-side AND text-side divergence cells (AUC 0.29-0.52 PT+DE, FC 0.89-1.00): Level I-a (explicit cursor) FALSIFIED. Rank-0 forensics: direct counterfactual classifier on terminal h_t separates TEXT_MISMATCH AUC 0.845 vs length baseline 0.509 and TARGET_MISMATCH 0.879 vs 0.453 (speaker-disjoint) — divergence information IS present in frozen h_t (Level I-c NOT closed); paired rel. distance L12 base-vs-textmismatch median 0.61; eos_head terminal logits do not false-fire on text mismatch (paired diff +0.05) and keep TRUNC suppression (-0.32), consistent with S71-01. Variant-(a) 2-channel frozen screen: m_hat terminal AUC 0.95-0.99 on full mismatch passes, but p_hat gates fail (text-suffix advance 0.22-0.26 > 0.08; text-mismatch max p_hat ~1.08 > 0.20) and suffix m AUC only 0.71-0.72 — partial, no serving use. STIT ctc_completeness DEV screen (ES cache 241 items): tail_margin AUC 0.989/0.982, extra_tail 0.926/0.918, internal_del 0.550/0.582 (word-span re-screen 0.552/0.585 — floor, not spans); tau_term feasible, omit/tail/insert taus infeasible on DEV-A.",
+    "CONFIRMED", [NC1],
+    "Neon branch review (reviews/20261224_night/neon_branch/): FALSIFY I-a / HOLD I-c closure for forensics / M3 next (1.0-1.5 GPU-h) / Level-II (c) design-only HOLD launch pending R_oracle + owner GO. M2 patching and narrow (b) closed; (a) survives only as m-channel refinement + free-running read-only test. Never-conclude list intact: learnability, M3, TF EOS coupling untouched. Budget 214.676 -> 217.396/380 this window.",
+    "reviews/20261224_night/M1_RECEIPT.md", [], [], [])
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)

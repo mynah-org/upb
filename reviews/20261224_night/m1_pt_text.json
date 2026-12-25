@@ -1,0 +1,368 @@
+{
+ "cells": [
+  "ptbase",
+  "pttextsuffix",
+  "pttextmismatch",
+  "pttextextend"
+ ],
+ "lam": 10.0,
+ "probes": {
+  "z": {
+   "ptbase": {
+    "mae": 0.13124883977847046,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.13170231150634473,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.46899049343594384,
+    "false_complete_at_base95": 1.0
+   },
+   "pttextmismatch": {
+    "mae": 0.5209332740984132,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.41874151199637843,
+    "false_complete_at_base95": 0.9787234042553191
+   },
+   "pttextextend": {
+    "mae": 0.12330106197491333,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.13124883977847046,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.13170231150634473,
+     "n": 47,
+     "terminal_auc_vs_base": 0.46899049343594384
+    },
+    "pttextmismatch": {
+     "mae": 0.5209332740984132,
+     "n": 47,
+     "terminal_auc_vs_base": 0.41874151199637843
+    },
+    "pttextextend": {
+     "mae": 0.12330106197491333,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.7774132034818624
+  },
+  "L12": {
+   "ptbase": {
+    "mae": 0.07054464190235982,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.09104579529893712,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.4798551380715256,
+    "false_complete_at_base95": 0.9361702127659575
+   },
+   "pttextmismatch": {
+    "mae": 0.5092638576991901,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.48845631507469445,
+    "false_complete_at_base95": 0.9574468085106383
+   },
+   "pttextextend": {
+    "mae": 0.0742456085132329,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.07054464190235982,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.09104579529893712,
+     "n": 47,
+     "terminal_auc_vs_base": 0.4798551380715256
+    },
+    "pttextmismatch": {
+     "mae": 0.5092638576991901,
+     "n": 47,
+     "terminal_auc_vs_base": 0.48845631507469445
+    },
+    "pttextextend": {
+     "mae": 0.0742456085132329,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.8637111397286902
+  },
+  "L16": {
+   "ptbase": {
+    "mae": 0.07418880623814432,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.09724868005938568,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.4368492530556813,
+    "false_complete_at_base95": 0.9361702127659575
+   },
+   "pttextmismatch": {
+    "mae": 0.481832149613468,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.31507469443186964,
+    "false_complete_at_base95": 1.0
+   },
+   "pttextextend": {
+    "mae": 0.07432912347827222,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.07418880623814432,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.09724868005938568,
+     "n": 47,
+     "terminal_auc_vs_base": 0.4368492530556813
+    },
+    "pttextmismatch": {
+     "mae": 0.481832149613468,
+     "n": 47,
+     "terminal_auc_vs_base": 0.31507469443186964
+    },
+    "pttextextend": {
+     "mae": 0.07432912347827222,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.9046651976514097
+  },
+  "L20": {
+   "ptbase": {
+    "mae": 0.09003455831479557,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.10166663517288893,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.4463558171118153,
+    "false_complete_at_base95": 0.9787234042553191
+   },
+   "pttextmismatch": {
+    "mae": 0.477594510770942,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.3060208239022182,
+    "false_complete_at_base95": 1.0
+   },
+   "pttextextend": {
+    "mae": 0.08395509149727509,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.09003455831479557,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.10166663517288893,
+     "n": 47,
+     "terminal_auc_vs_base": 0.4463558171118153
+    },
+    "pttextmismatch": {
+     "mae": 0.477594510770942,
+     "n": 47,
+     "terminal_auc_vs_base": 0.3060208239022182
+    },
+    "pttextextend": {
+     "mae": 0.08395509149727509,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.8770974826926932
+  },
+  "L23": {
+   "ptbase": {
+    "mae": 0.12790151741524425,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.11727627182007093,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.45224083295608875,
+    "false_complete_at_base95": 0.9574468085106383
+   },
+   "pttextmismatch": {
+    "mae": 0.4906553133722755,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.37935717519239476,
+    "false_complete_at_base95": 0.9787234042553191
+   },
+   "pttextextend": {
+    "mae": 0.11632956402184716,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.12790151741524425,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.11727627182007093,
+     "n": 47,
+     "terminal_auc_vs_base": 0.45224083295608875
+    },
+    "pttextmismatch": {
+     "mae": 0.4906553133722755,
+     "n": 47,
+     "terminal_auc_vs_base": 0.37935717519239476
+    },
+    "pttextextend": {
+     "mae": 0.11632956402184716,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.849839501676818
+  },
+  "L4": {
+   "ptbase": {
+    "mae": 0.06798260290132976,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.10666969984158002,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.4178361249434133,
+    "false_complete_at_base95": 0.9787234042553191
+   },
+   "pttextmismatch": {
+    "mae": 0.5441278275262469,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.28791308284291534,
+    "false_complete_at_base95": 1.0
+   },
+   "pttextextend": {
+    "mae": 0.07446230561387934,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.06798260290132976,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.10666969984158002,
+     "n": 47,
+     "terminal_auc_vs_base": 0.4178361249434133
+    },
+    "pttextmismatch": {
+     "mae": 0.5441278275262469,
+     "n": 47,
+     "terminal_auc_vs_base": 0.28791308284291534
+    },
+    "pttextextend": {
+     "mae": 0.07446230561387934,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.8692640352343499
+  },
+  "L8": {
+   "ptbase": {
+    "mae": 0.07610941101574195,
+    "mae_clock": 0.0,
+    "mae_vad": 0.0,
+    "n": 47
+   },
+   "pttextsuffix": {
+    "mae": 0.09725805893692877,
+    "mae_clock": 0.04515804875105325,
+    "mae_vad": 0.04515804875105325,
+    "n": 47,
+    "terminal_auc_vs_base": 0.4558623811679493,
+    "false_complete_at_base95": 0.9361702127659575
+   },
+   "pttextmismatch": {
+    "mae": 0.5146008238715489,
+    "mae_clock": 0.5,
+    "mae_vad": 0.5,
+    "n": 47,
+    "terminal_auc_vs_base": 0.36487098234495247,
+    "false_complete_at_base95": 1.0
+   },
+   "pttextextend": {
+    "mae": 0.08744125659809907,
+    "mae_clock": 0.12406015037593994,
+    "mae_vad": 0.12406015037593994,
+    "n": 47
+   },
+   "_deconfounded": {
+    "ptbase": {
+     "mae": 0.07610941101574195,
+     "n": 47
+    },
+    "pttextsuffix": {
+     "mae": 0.09725805893692877,
+     "n": 47,
+     "terminal_auc_vs_base": 0.4558623811679493
+    },
+    "pttextmismatch": {
+     "mae": 0.5146008238715489,
+     "n": 47,
+     "terminal_auc_vs_base": 0.36487098234495247
+    },
+    "pttextextend": {
+     "mae": 0.08744125659809907,
+     "n": 47
+    }
+   },
+   "_thr_base95_terminal": 0.8592370556508108
+  }
+ }
+}

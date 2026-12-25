@@ -1,0 +1,30 @@
+{
+ "taus_DEV_A": {
+  "tau_term": 1.6949510233157241,
+  "tau_omit": null,
+  "tau_tail": null,
+  "tau_insert": null
+ },
+ "leg_auc": {
+  "A": {
+   "tail_margin": 0.9887245044527435,
+   "internal_del_llr": 0.5523125538638323,
+   "extra_tail_llr": 0.9259623671358805,
+   "extra_insert_llr": 0.5895504165469693,
+   "p_complete_vs_TRUNC": 0.9988509049123815
+  },
+  "B": {
+   "tail_margin": 0.9821323680076498,
+   "internal_del_llr": 0.584905402636432,
+   "extra_tail_llr": 0.9182126813209424,
+   "extra_insert_llr": 0.5686842015020062,
+   "p_complete_vs_TRUNC": 0.9821187077385425
+  }
+ },
+ "tiers_DEV_B": {},
+ "n_items_ok": 239,
+ "n_devA": 118,
+ "n_devB": 121,
+ "n_recs": 2867,
+ "errors": []
+}

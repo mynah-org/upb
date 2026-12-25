@@ -932,3 +932,22 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   advisory only. UPB EOS refit protocol = template for future heads.
 - Closed-loop replay: acoustic-dip > current z-advisory policy; oracle
   retention .93. Transducer RNNT training launched (DGX2).
+
+## M1 progress probe + forensics + STIT DEV screen (2026-12-25)
+
+- Frozen D3A3000 progress readout: explicit cursor (I-a) falsified —
+  linear+MLP probes fail terminal discrimination on audio-side and
+  text-side divergence cells in PT and DE (AUC 0.29–0.52, FC ≥0.89).
+- Divergence information IS present in frozen h_t: direct
+  counterfactual classifier TEXT_MISMATCH AUC 0.845 vs length 0.509;
+  variant-(a) m_hat terminal AUC 0.95–0.99 on full mismatch, but
+  p_hat gates fail (advance 0.22–0.26; max p̂ ~1.08). No serving use.
+- eos_head does not false-fire on text mismatch (paired diff +0.05);
+  TRUNC suppression preserved (−0.32): no contradiction with §66.
+- STIT ctc_completeness DEV (ES cache): tail_margin AUC 0.989/0.982,
+  extra_tail 0.926/0.918; internal_del near chance (0.55–0.59,
+  word spans do not rescue); only tau_term feasible. Conjunctive
+  verdict does not lock.
+- Next per Neon: M3 soft-DP feasibility; Level-II (c) design-only
+  pending R_oracle (owner listening packs A2 + ES oracle v2).
+  Receipt: reviews/20261224_night/M1_RECEIPT.md (ledger S72-01).

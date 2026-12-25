@@ -1,0 +1,201 @@
+Confirmed `END OF INPUT` marker and **5 input files** received:
+1. `reviews/20261224_night/neon_branch/PROMPT.md`
+2. `reviews/20261224_night/M1_RECEIPT.md`
+3. `reviews/20261224_mac2/INDUCTION_PREREG.md`
+4. `reviews/20261224_night/dev_screen_out.json`
+5. `reviews/20261224_mac2/BD_PREREG.md`
+
+*(Read-only scientific review; no files read outside bundle, no edits, no commands, no GO granted.)*
+
+---
+
+## 0. Evidence Classification: Measured Facts vs Hypotheses / Unverified
+
+### MEASURED FACTS (from the bundle)
+- **M1 audio-side linear & MLP probes on frozen D3A3000 (`z_pre_eos`, `L4..L23`, speaker-disjoint, PT 100 + DE 100, TF):**
+  - BASE linear MAE: `0.068–0.131` (PT), `0.068–0.146` (DE, L4 best).
+  - Warp/pause/trunc linear MAE (PT): slow `0.105–0.128`, fast `0.074–0.145`, pause `0.078–0.134` (vs Clock `0.037`), trunc `0.066–0.123` (vs Clock `0.086`). Clock MAE on slow/fast `≈ 0.002` by target construction.
+  - Terminal discrimination BASE vs audio-side `SUFFIX_SWAP` / `TARGET_MISMATCH`:
+    - PT linear BASE-only: suffix AUC `0.32–0.50` (FC `0.92–1.00`), mismatch AUC `0.32–0.48` (FC `0.96–1.00`).
+    - PT linear deconfounded (`BASE+SLOW+PAUSE`): suffix AUC `0.35–0.48`, mismatch AUC `0.35–0.48`.
+    - PT MLP (`1×128`): suffix AUC `≤ 0.628` (`z`), `≤ 0.576` (`L20`); mismatch AUC `≤ 0.586`; FC `≥ 0.89`.
+    - DE linear BASE-only: suffix AUC `0.32–0.50`, mismatch AUC `0.29–0.52`, FC `0.89–1.00`; deconfounded AUC `0.33–0.51`.
+- **M1 text-side linear probes on frozen D3A3000 (PT 100, acoustics = own GT fixed, BASE-only linear probe):**
+  - `pttextsuffix` / `pttextmismatch` / `pttextextend` terminal AUC vs BASE `0.29–0.49` across all taps (suffix `0.42–0.48`, mismatch `0.29–0.49`), FC `0.94–1.00`.
+- **Capture anomaly (measured on smoke item 0):** `375` `z_pre_eos` steps vs `374` layer steps; analysis intersects on step tags.
+- **M0 (384-head attention scan on TFATTN BASE/SLOW/TRUNC):** split-half Spearman `0.970`, top-16 overlap `0.875` (chance `0.042`), permutation `p = 0.0`, layer-band shares near-uniform `0.23–0.28`.
+- **Free-running baseline defect:** `24–32%` premature-stop prevalence on PT panel for this checkpoint class.
+- **STIT `ctc_completeness/0` DEV screen (ES cache, `n_items_ok=239`, DEV-A `118` / DEV-B `121`, `2867` recs, `0` errors):**
+  - AUCs (DEV-A / DEV-B): `tail_margin` `0.989 / 0.982`, `p_complete_vs_TRUNC` `0.999 / 0.982`, `extra_tail_llr` `0.926 / 0.918`, `internal_del_llr` `0.550 / 0.582`, `extra_insert_llr` `0.590 / 0.569`.
+  - `tau_term = 1.695` nats feasible on DEV-A; `tau_omit`, `tau_tail`, `tau_insert` all `null` (infeasible under recall `≥ 0.90` + tier gates). Recogniser PER `0.122`.
+
+### HYPOTHESES / UNVERIFIED / MISSING FROM BUNDLE
+- **Unverified in M1:**
+  - Actual `eos_logit = eos_head(z_pre_eos)` on the M1 audio-side and text-side mismatch cells (not reported).
+  - F4 (`TRUNC_ONLY` and `TEXT_EXTEND` false-complete rates) and raw `p_hat(T_end)` distributions (not reported).
+  - Whether a **directly supervised counterfactual classifier** (trained to separate `BASE` vs `TEXT_MISMATCH`/`TEXT_SUFFIX_SWAP`, length-matched) or an **attention-summary / causal-GRU head** can read divergence from frozen `h_t` or prefix attention (never run).
+  - Whether `AUC = 0.29` on fixed-acoustics `TEXT_MISMATCH` reflects prefix-length sensitivity, inverted-sign mismatch signal, or capture/indexing bias.
+  - Exact cause of the `375 vs 374` step-tag mismatch and verification that batch 0 under `CFG=2` is indeed the conditional row.
+- **Pending / unmeasured:** Human-oracle `R_oracle` (M4); STIT word-span re-screen; M3 soft-DP feasibility; Level-II learnability (all untested hypotheses).
+- **Hypothesis (NOT yet established fact):** That *"hidden states track fed acoustics, not text-plan alignment"* literally implies `h_t` is invariant to text — in fact, `AUC = 0.29` on fixed-acoustics `TEXT_MISMATCH` is prima facie evidence *against* invariance (see Q1).
+
+---
+
+## Q1. Is the Frozen-Backbone Readout Branch (I-a / I-c) Falsified, or Do Confounders Invalidate That Reading?
+
+**Short answer: Split the verdict.**
+- **Level I-a (explicit global progress cursor in frozen `h_t` fit on BASE or BASE+SLOW+PAUSE) is FALSIFIED** (pending a 0-GPU-h sanity verification of CFG row identity and step-tag alignment).
+- **Level I-c (implicit text-alignment / divergence information anywhere in frozen `h_t` or prefix attention, i.e., Variant (a) with counterfactual supervision) is NOT YET FALSIFIED** — due to **two major methodological gaps** and **one glaring numerical clue (`AUC = 0.29`)** in the M1 results.
+
+### A. Why I-c is NOT yet falsified (two genuine methodological issues)
+
+1. **The "deconfounded" split (`BASE+SLOW+PAUSE`) did NOT actually deconfound content-progress from acoustic/VAD-Clock.**
+   - Look at `M1_RECEIPT.md`: under uniform-rate targets, `Clock` gets MAE `≈ 0.002` on `SLOW`/`FAST` and `0.037` on `PAUSE` (beating every probe's `0.078–0.134`). A `VAD-Clock` (active speech fraction) achieves near-zero error across **all three** training cells (`BASE`, `SLOW`, `PAUSE`), because every training example is 100% on-track and uniform-rate.
+   - Consequently, neither ridge regression nor an MSE MLP trained on `BASE+SLOW+PAUSE` had **any gradient pressure** to prefer text-alignment features over acoustic/VAD-clock or prosodic-finality features. Passing those probes zero-shot onto `SUFFIX_SWAP` / `MISMATCH` falsifies **I-a** (dominant explicit cursor), **not I-c** (whether a latent divergence subspace exists in frozen `h_t` that requires counterfactual supervision to extract).
+   - Moreover, for the **text-side cells**, the receipt reports **only BASE-only linear probes** — no counterfactual training (`m_hat`), no MLP, no causal GRU-64, and no M0/M1 prefix-attention summaries (`term10/COM/entropy`, which had `0.970` split-half reliability!).
+
+2. **The `AUC = 0.29` anomaly on fixed-acoustics `TEXT_MISMATCH` contradicts pure acoustic tracking.**
+   - On `pttextmismatch`, fed acoustics are **own GT fixed**; only the text prefix changes.
+   - If `h_t` depended solely on fed acoustics, `h_t(TEXT_MISMATCH) == h_t(BASE)` identically, forcing `AUC = 0.500`.
+   - Instead, `pttextmismatch` yields `AUC = 0.29–0.49` across taps (with `n=100` paired items, `0.29` is ~5+ SE below `0.50`, meaning `1 - AUC = 0.71` in the *inverted* direction: `p_hat(T_end)` is systematically **higher** under wrong text than under right text!).
+   - Either:
+     - **(i)** `TEXT_MISMATCH` is not prefix-length-matched to `BASE` and the probe is sensitive to prefix length / positional encoding; OR
+     - **(ii)** `h_t` **genuinely shifts** when text and acoustics diverge (e.g., attention collapses to end-of-prefix/sink or OOD residual norm grows along the probe's `w` vector), pushing the BASE regression score upward.
+   - Either way, **this must be inspected on disk at 0 GPU-h** before claiming `h_t` carries no text-alignment signal.
+
+### B. Audit of the 6 Candidate Confounders
+
+| Candidate confounder | Verdict on I-a | Verdict on I-c | Assessment & required check |
+|---|---|---|---|
+| **1. Uniform-rate fractional targets** | **Does NOT rescue I-a** (F3 on full `TARGET_MISMATCH`/`TEXT_MISMATCH` cannot be caused by sub-word timing noise) | **CRITICAL confounder** | Made `BASE+SLOW+PAUSE` collinear with `Clock`/`VAD-Clock` (`0.002`/`0.037`), invalidating the deconfounding claim for I-c. |
+| **2. Step-tag alignment (`375` z-steps vs `374` layer-steps)** | **Low risk for global cursor, moderate risk for terminal step** | **Must audit** | Could be benign (BOS/init frame) or could drop the exact final EOS step `T_end`. Cannot explain `TARGET_MISMATCH` failure across interior frames, but **must be verified** before citing terminal-step AUCs. |
+| **3. Conditional-row (batch 0) under `CFG=2`** | **Checkable (likely ok, must prove)** | **Checkable** | If batch 0 were accidentally unconditional, `TEXT_MISMATCH` would give `AUC = 0.500`, not `0.29`. Still, verify `||h(BASE) - h(TEXT_MISMATCH)|| > 0` and verify exact `CFG=2` row ordering in `tf_probe.py` (2 min check). |
+| **4. TF-only evaluation** | **Not a confounder** (TF is the *easiest* regime for an internal cursor) | **Not a confounder** | Failure under clean TF strictly strengthens falsification of I-a. (Conversely, passing TF never proves free-running safety.) |
+| **5. Suffix donor (same-speaker mate, 70% word splice)** | **Explanatory, does NOT rescue I-a** | **Important mechanism** | Because `SUFFIX_SWAP`, `TARGET_MISMATCH`, and all `TEXT_*` cells end with a **real natural utterance ending** (phrase-final lengthening, pitch fall, energy drop), a probe relying on acoustic finality fires (`FC 0.92–1.00`) on all of them — while missing F4 on `TRUNC_ONLY` (the only cell *without* natural finality, where linear MAE `0.066` actually beat Clock `0.086`!). Does not rescue I-a (a text-anchored cursor must reject wrong words despite natural prosody), but explains the failure mode. |
+| **6. Terminal-score definition** | **Valid for I-a** | **CRITICAL confounder for I-c** | Evaluating `AUC` of a scalar `p_hat(T_end)` from a *global `[0,1]` regressor* only tests whether the 1D BASE-regression vector `w_BASE` separates complete from mismatch (and even misses inverted-sign separation like `AUC = 0.29`!). It does **not** test whether any direction in `h_t` separates them. |
+
+---
+
+## Q2. Branch Choice — Ranked by Information per GPU-Hour
+
+With `165.324 GPU-h` remaining, do **NOT** jump straight into a 15–25 GPU-h Level-II training run before closing the 0-GPU-h forensic checks and receiving `R_oracle`.
+
+### Rank 0 (0.0 GPU-h — DO FIRST; highest info/GPU-h): Forensic Audit on Existing M1 Tensors + M0 Cache
+All required `z_pre_eos` and `L4..L23` captures for PT (7 audio + 3 text cells) and DE (7 audio cells) are **already on disk**. Before spending a single GPU-minute, run four CPU analyses:
+1. **Frozen `eos_head(z_pre_eos)` check** across `BASE`, `TRUNC_ONLY`, `RATE_SLOW`, `SUFFIX_SWAP`, `TARGET_MISMATCH`, `TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, `TEXT_EXTEND` (resolves Q5 directly!).
+2. **Direct frozen I-c upper bound (length-controlled):** Train a regularized linear + MLP binary classifier (speaker-disjoint) **directly** on `BASE` vs `TEXT_MISMATCH` / `TEXT_SUFFIX_SWAP` / `TARGET_MISMATCH` at `T_end` (and last-K pooled frames), alongside a **prefix-length + duration-only baseline**.
+   - *Decision rule:* If direct counterfactual classification on `h_t` (and on M0/M1 attention summaries if captured) fails to beat the length baseline by `≥ +0.15` AUC (or stays `< 0.75`), **Level I-c on frozen D3A3000 is rigorously CLOSED** — kill Variant (a) permanently and save `0.5–1.5 GPU-h`.
+   - Only if direct counterfactual classification succeeds cleanly (`≥ 0.80` beating length baseline) is Variant (a) (`0.5–1.5 GPU-h`) still justified.
+3. **Forensics on `AUC = 0.29`, missing F4 (`TRUNC_ONLY` & `TEXT_EXTEND` FC), `375 vs 374` step-tag mismatch, and `CFG=2` batch-0 identity.**
+4. **Collect STIT word-span re-screen** (already running) and **await M4 `R_oracle`** (owner listening).
+
+### Rank 1 (~1.0–1.5 GPU-h — BEST GPU MOVE NOW): M3 Target-Blind Mimi-Latent Soft-DP Feasibility
+- **Why #1 GPU task:**
+  - **10–20× cheaper** than Level-II (c), pre-registered in `BD_PREREG.md`, requires no backbone training GO, and is completely orthogonal to frozen `h_t` results.
+  - Directly tests whether **Mimi latents** support universal broad-class alignment (`10–14` classes + silence, speaker-disjoint AUC `≥ 0.80`, `REAL_MIMI_RT` vs `FREE_RUN_GEN` gap `≤ 0.05`).
+  - **Role clarity (UPB objective compliance):** Frame M3 strictly as an **offline / evaluation / retry auditor** (and cross-lingual diagnostic where no calibrated CTC ASR exists — especially vital if STIT's Spanish CTC recogniser doesn't generalize across UPB languages), **NOT** as a permanent inference-time add-on to the universal backbone. It also complements `R_oracle` by measuring whether free-running premature stops show acoustic-trajectory collapse prior to EOS.
+
+### Rank 2 (0 GPU-h design now; launch ONLY after Rank 0 + M4 `R_oracle` + owner GO): Level-II Induction (c) (~15–25 GPU-h, pilot-gated)
+- **Design and pre-register now** (using the criteria in Q3) while M3 runs and `R_oracle` returns, **but HOLD GPU launch** until:
+  1. Rank 0 confirms frozen I-c is genuinely closed (and clarifies whether `eos_head` itself fails `TEXT_MISMATCH`).
+  2. M4 `R_oracle` arrives — **this determines the recipe**:
+     - `R_oracle ≥ 0.50` (clean audio up to sudden premature EOS): test counterfactual progress induction (Q3) without confounding it with noisy-history perturbations.
+     - `R_oracle < 0.30` (acoustic/alignment collapse *precedes* EOS): naive TF progress supervision will miss exposure bias; Level-II (c) must prioritize **noisy-history / scheduled-sampling / alignment-stability** training rather than pure TF progress regression.
+  3. Anchor-pool `words[]` QA (`stit.speech_bounds` `≤ 250 ms` check + cross-lingual spot check) passes.
+  4. Owner grants explicit GO for the backbone training change.
+
+### Branches to CLOSE Now (assuming Rank 0 confirms no hidden `h_t` signal)
+- **M2 causal patching:** CLOSE. No localized cursor subspace to patch, and M0 already showed uniform `0.23–0.28` band distribution across all 24 layers.
+- **Narrow last-layer Variant (b):** CLOSE (violates its own `L* ≥ 12` localization gate unless Rank 0's `eos_head` check reveals an unexpected high-layer terminal signal + `R_oracle ≥ 0.50`).
+- **Frozen-backbone serving EOS guards / linear subspace steering:** CLOSE.
+- **Variant (a) frozen head:** HOLD pending Rank 0; CLOSE if Rank 0 direct length-controlled classifier fails.
+
+---
+
+## Q3. Level-II Induction (c): Identifiability Requirements & Most Informative Matched-Control Design
+
+### What Level-II (c) MUST Include to Be Identifiable
+
+To prevent the backbone from simply learning a better **VAD-Clock + acoustic-finality** shortcut (the exact failure mode exposed by M1), five elements are mandatory:
+
+1. **Piecewise (non-uniform) rate warps — mandatory to break `Clock` AND `VAD-Clock`:**
+   - Uniform rate warps (`0.8x`, `1.25x`) remain collinear with normalized `Clock` and `VAD-Clock`.
+   - Use **2–3 segment piecewise warps** (e.g., slow first half `1.35x` + fast second half `0.75x`, and vice versa) with correspondingly warped word-interval targets. `VAD-Clock` fails systematically mid-utterance under piecewise warps; only genuine text-audio tracking fits them.
+2. **Natural room-tone / Mimi-encoded silence pauses (`+0.4..2.0 s`, flat target `dp/dt = 0`):**
+   - Never digital zeros (avoids the Duplex W179 acoustic-floor shortcut). Breaks elapsed-time clock.
+3. **Length-matched, zero-splice text-side perturbations on untouched real audio — mandatory to break acoustic-splice & prosodic-finality shortcuts:**
+   - Audio-side splices (`SUFFIX_SWAP`) risk splice artifacts; untouched audio with perturbed text has **zero acoustic artifacts** and retains **natural prosodic finality** at `T_end`, directly forcing the backbone to read text-audio alignment:
+     - `TEXT_MISMATCH` (unrelated text, **matched in phone/nucleus length** to BASE): `m_hat = 0`, `p_hat` gated/frozen.
+     - `TEXT_SUFFIX_SWAP` (first 50–70% matches, tail swapped with **length-matched** different text): `m_hat = 1 → 0` at divergence point; `p_hat` must stall at `p_div` despite natural finality at `T_end`.
+     - `TEXT_EXTEND` (real audio matches prefix of a longer text): `m_hat = 1` throughout, `p_hat(T_end) = f < 1.0`.
+   - **Critical training-loss hygiene (do NOT skip):** On ALL warped, paused, and text-perturbed counterfactual passes, **set `L_flow = 0` (and `L_eos = 0` except where explicitly justified)** — backpropagate ONLY the auxiliary `(p_hat, m_hat)` loss, with aux gradient norm capped at `5–10%` of the clean flow-matching gradient norm. Never train the flow-matching head on warped speech, inserted 2-s pauses, or mismatched text-audio pairs, or you will corrupt prosody and phonetic fidelity.
+4. **QA-verified syllable-nucleus-weighted word-interval targets (`INDUCTION_PREREG.md`):**
+   - Complete the `stit.speech_bounds` (`≤ 250 ms`) QA and anchor-pool coverage audit first; Huber loss with `±1 frame (80 ms)` boundary tolerance; do not filter phoneme-CTC-infeasible fast speech.
+   - **Zero inference-time overhead:** Attach the 2-channel `(p_hat, m_hat)` head during training and **drop it at export** so the universal backbone remains module-free.
+5. **Conditional noisy-history augmentation (gated on `R_oracle`):**
+   - Add mild history-latent noise / short roll-in perturbation ONLY if `R_oracle` indicates free-running acoustic drift precedes premature EOS (otherwise keep it out of the first comparison to avoid confounding two mechanisms).
+
+### Single Most Informative Matched-Control Design (3-Arm, Pilot-Gated)
+
+Same parent (`D3A3000`), same seed, same total optimizer steps, same Track S balanced replay stream, same evaluation panel:
+
+- **Arm 0 — Plain Track S Replay Control:** Flow-matching + EOS loss only. *(Controls for extra steps, replay balance, and LR schedule.)*
+- **Arm 1 — Clean-Only Progress Aux Control:** Arm 0 + `(p_hat, m_hat)` head trained **only** on clean unperturbed replay utterances (aux grad capped `5–10%`). *(Tests whether ordinary temporal supervision induces true alignment or merely a sharper VAD-Clock/finality shortcut.)*
+- **Arm 2 — Identifiable Counterfactual Progress Induction:** Arm 0 + `(p_hat, m_hat)` head trained on clean replay **plus** piecewise warps, natural room-tone pauses, and length-matched text-side counterfactuals (`TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, `TEXT_EXTEND`) with `L_flow = 0` on counterfactual passes and aux grad capped `5–10%`; head dropped at export.
+
+**Diagnostic payoff:**
+- `Arm 2 > Arm 1 ≈ Arm 0` on held-out counterfactuals **AND** free-running premature-stop rate (STIT `tail_margin` + blind listening, with Track S retention, phonetic recall + twin FA, and speaking-rate variance preserved) → **proves Level-II identifiable induction causally reduces premature stops with zero inference modules.**
+- `Arm 2 > Arm 1` on counterfactuals, **but** `Arm 2 ≈ Arm 0` on free-running premature stops → **proves representation was induced in `h_t` without coupling to EOS** → motivates targeted EOS-coupling follow-up on Arm 2.
+- `Arm 2 ≈ Arm 1 ≈ Arm 0` on counterfactuals or severe Track S / prosody regression → **falsifies this auxiliary-loss family early.**
+
+*Budget discipline:* Run a **short matched pilot** (Arm 0 vs Arm 2, ~300–500 steps, ~3–5 GPU-h) checking counterfactual probe gates, flow loss, and speaking-rate variance before authorizing the full 3-arm 15–25 GPU-h continuation.
+
+---
+
+## Q4. STIT `ctc_completeness` DEV Screen: Does `internal_del` Kill the Deletion Leg?
+
+**No — it does NOT kill the deletion-leg approach generally; it strongly indicates a span-length vs recogniser-noise floor collision.**
+
+### Reading of `dev_screen_out.json`
+1. **Terminal & tail legs are already strong:**
+   - `tail_margin` (`0.989 / 0.982`, `tau_term = 1.695` nats feasible) and `p_complete_vs_TRUNC` (`0.999 / 0.982`) cleanly detect premature truncation — which is the primary failure mode of the 24–32% PT premature stops!
+   - `extra_tail_llr` (`0.926 / 0.918`) is also strongly informative; `tau_tail: null` indicates the operating point missed the strict `recall ≥ 0.90` + simultaneous tier-gate corner, not lack of signal.
+2. **Why `internal_del_llr` (`0.550 / 0.582`) and `extra_insert_llr` (`0.590 / 0.569`) are near chance:**
+   - At `PER = 0.122` (~1 phone error per 8 phones), a normal 40–60 phone Spanish utterance already contains ~5–7 spontaneous CTC errors/reductions (vowel elision, cluster simplification, lenition). A 2–3 phone synthetic excision (`n = 2, 3`) sits **at or below the recogniser's irreducible per-utterance noise floor** (only a few acoustic frames of LLR difference against natural utterance-wide variance).
+3. **Operational recommendation (do not weaken gates):**
+   - **Decouple the instrument by failure mode** rather than locking everything behind one conjunctive verdict across disparate regimes: `tail_margin` is already a calibrated **terminal-completeness (truncation) instrument** on ES; keep `internal_del` and `extra_insert` explicitly marked `UNVALIDATED / BELOW_FLOOR` at 2–3 phone spans.
+
+### What Outcome on the Pending Word-Span Re-Screen Changes the Assessment?
+Stratify DEV-B results by excised span length (e.g., short function word `3–4` phones, content word `5–7` phones, multi-word `≥ 8` phones):
+- **Revive deletion leg (as a word/content-span detector):** DEV-B `internal_del_llr` reaches **AUC `≥ 0.85`** on content-word excisions (`≥ 5` phones / `≥ 200 ms`) and **AUC `≥ 0.90`** on multi-word skips (`≥ 8` phones), with a DEV-A calibrated threshold that meets the locked precision/FPR tier on DEV-B at useful recall (e.g., `≥ 0.80`). Declare the validated minimum detectable omission span honestly (`≥ 1 content word`) and keep `2–3` phone drops labeled `BELOW_INSTRUMENT_FLOOR`.
+- **Kill CTC-LLR for internal omissions on this recogniser:** Even **content-word / `≥ 5–6` phone** excisions remain at **DEV-B AUC `< 0.75`** (or show unacceptably high FPR on clean speech). That would prove the issue is structural to CTC-LLR blank/loop absorption or recogniser calibration rather than just span length, warranting abandoning `internal_del_llr` in favor of word-level ASR / Viterbi alignment scoring.
+
+---
+
+## Q5. Does Anything Contradict the §66 TF EOS Content-Coupling Evidence?
+
+**No logical contradiction — but M1 raises a sharp, immediately testable question about what §66 actually measured.**
+
+There are **two distinct hypotheses** that both fit §66 (`eos_logit` tracks `RATE_SLOW` and `TRUNC_ONLY`) AND M1 (global `[0,1]` probes fail `SUFFIX_SWAP` / `TARGET_MISMATCH` / `TEXT_MISMATCH`):
+
+1. **Hypothesis H-LOCAL-TERM (consistent with §66 content-coupling):**
+   - The backbone does **not** maintain a smooth 0→1 global progress cursor across all frames, so global regression probes fit on `BASE` / `BASE+SLOW+PAUSE` lock onto acoustic/VAD-clock. Instead, `z_pre_eos` carries a **sharp, local terminal-match signal** near the final words of the prefix that `eos_head` reads at the end.
+2. **Hypothesis H-ACOUSTIC-END (confounder risk in §66!):**
+   - Look closely at the two counterfactuals in §66: in **both** `TRUNC_ONLY` and `RATE_SLOW` (evaluated at `T_orig`), **natural acoustic prosodic finality is absent** (the audio is still mid-utterance!). Neither cell tested **natural acoustic finality paired with wrong/incomplete text** (`TEXT_MISMATCH`, `TEXT_SUFFIX_SWAP`, `TEXT_EXTEND`, `TARGET_MISMATCH`).
+   - If `eos_head` was responding primarily to **acoustic prosodic finality** (plus weak/local prefix cues), it would pass `RATE_SLOW` and `TRUNC_ONLY` while STILL firing false-EOS on `TEXT_MISMATCH` and `TEXT_EXTEND`!
+
+**How to resolve H-LOCAL-TERM vs H-ACOUSTIC-END in 5 minutes at 0 GPU-h:**
+Run the frozen model's own linear `eos_head` on the **already-captured M1 `z_pre_eos` tensors** across `BASE`, `TRUNC_ONLY`, `RATE_SLOW`, `SUFFIX_SWAP`, `TARGET_MISMATCH`, `TEXT_SUFFIX_SWAP`, `TEXT_MISMATCH`, and `TEXT_EXTEND`:
+- If `eos_head(z_pre_eos)` cleanly separates `BASE` from `TEXT_MISMATCH` / `TEXT_EXTEND` / `SUFFIX_SWAP` (high AUC, low false-EOS): **§66 content-coupling is confirmed AND `H-LOCAL-TERM` wins** (showing terminal-alignment signal *does* exist in `z_pre_eos`, missed by M1's global regressor).
+- If `eos_head(z_pre_eos)` fires false-EOS on `TEXT_MISMATCH` / `TEXT_EXTEND` / `TARGET_MISMATCH` while rejecting `TRUNC_ONLY`: **§66 was largely acoustic-finality coupling**, proving the frozen backbone's own EOS head lacks robust text-plan verification — which becomes the cleanest possible motivation for M3 + Level-II induction (c).
+
+---
+
+## Verdict
+
+**VERDICT: `FALSIFY I-a / HOLD I-c CLOSURE FOR 0-GPU-h FORENSICS / PROCEED TO M3 NEXT / DESIGN-ONLY (HOLD LAUNCH) FOR LEVEL-II (c)`**
+
+1. **Close immediately:** Level I-a (explicit global progress cursor on frozen D3A3000), M2 causal patching, narrow last-layer Variant (b) (unless Rank-0 `eos_head` unexpectedly contradicts this), and any frozen-backbone serving EOS guard.
+2. **Run first (0 GPU-h, on existing M1 captures):** (a) frozen `eos_head(z_pre_eos)` across all M1 audio + text cells (resolves §66 / Q5); (b) length-controlled direct counterfactual binary classifier on frozen `h_t` (definitively closes or rescues Level I-c / Variant (a)); (c) audit `AUC = 0.29` sign-inversion, missing F4 (`TRUNC_ONLY`/`TEXT_EXTEND` FC), `375 vs 374` step tags, and `CFG=2` batch-0 identity.
+3. **Next GPU spend (~1.0–1.5 GPU-h):** Launch **M3 target-blind Mimi-latent soft-DP feasibility** (highest information per GPU-hour, orthogonal to frozen backbone states, serves as cross-lingual offline/retry auditor).
+4. **Parallel CPU/design:** Finish STIT word-span re-screen (keep `tail_margin` decoupled as a validated truncation detector; apply the `AUC ≥ 0.85` content-word gate to `internal_del_llr`) and draft the pilot-gated 3-arm Level-II (c) preregistration — **holding GPU execution of Level-II (c)** until Rank-0 forensics, `R_oracle` (M4), `words[]` QA, and explicit owner GO are in hand.

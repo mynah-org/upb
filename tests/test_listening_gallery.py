@@ -156,7 +156,9 @@ def test_reference_qc_fail_goes_diagnostic_not_main(tmp_path):
     assert disp["badref"] == "diagnostic"
     assert disp["good"] == "main"
     html_text = (out / "index.html").read_text()
-    assert "Diagnostic (reference problems)" in html_text
+    # Diagnostics now live behind the collapsed Research / Advanced toggle.
+    assert "Research / Advanced — checkpoint comparisons and diagnostics" in html_text
+    assert 'id="advanced-section"' in html_text
 
 
 def test_generated_clipped_or_capped_listed_in_challenge(tmp_path):
@@ -165,7 +167,11 @@ def test_generated_clipped_or_capped_listed_in_challenge(tmp_path):
     out, _ = _run(tmp_path, [row])
     disp, _ = _dispositions(out)
     assert disp["cap1"] == "challenge"
-    assert "Challenge and failures" in (out / "index.html").read_text()
+    # Current challenge rows render as current limitations, plainly worded.
+    html_text = (out / "index.html").read_text()
+    assert "6 · Current limitations" in html_text
+    assert "Ran to the frame cap" in html_text
+    assert "EOS solved" not in html_text
 
 
 def test_zero_duration_generated_has_no_player(tmp_path):
@@ -394,3 +400,148 @@ def test_prompt_nc_licence_blocks_player_despite_rights_flag(tmp_path):
     _, doc = _dispositions(out)
     r = [x for x in doc["rows"] if x["id"] == "pnc"][0]
     assert r["prompt"]["player_included"] is False
+
+
+# ------------------------------------------------------------ display UX
+
+
+def _grouped_pair(tmp_path, prefix="g"):
+    a = _row(tmp_path, f"{prefix}1")
+    b = _row(tmp_path, f"{prefix}2")
+    for r, voice in ((a, "Voice A"), (b, "Voice B")):
+        r["demo_group"] = "demo1"
+        r["demo_title"] = "Same text, different voices"
+        r["voice_label"] = voice
+        r["capability"] = "cloning"
+        r["text"] = "Bonjour le monde."
+        r["target_text"] = "Bonjour le monde."
+    return a, b
+
+
+def test_grouped_demo_is_one_card_with_two_voices_and_waveform(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert html_text.count('class="demo-card"') == 1
+    assert "Same text, different voices" in html_text
+    assert "Bonjour le monde." in html_text
+    assert "Human recording" in html_text
+    assert "Voice A" in html_text and "Voice B" in html_text
+    assert "2 · Voice cloning" in html_text
+    assert '<svg class="wave"' in html_text
+    assert "Pronunciation · not measured" in html_text  # uncalibrated: never a silent pass
+    assert "Offline audio demo" in html_text
+    assert 'id="f_ck"' not in html_text  # no checkpoint dropdown by default
+    assert lg.verify_pack(out) == []
+
+
+def test_group_selection_counts_groups_not_rows(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    other = _row(tmp_path, "solo")
+    other["text"] = "Autre phrase."
+    out, _ = _run(tmp_path, [a, b, other], per_lang=1)
+    disp, _ = _dispositions(out)
+    # Quota 1 selects one whole demo group (both voices), not one row.
+    mains = sorted(k for k, v in disp.items() if v == "main")
+    assert mains == ["g1", "g2"] or mains == ["solo"]
+
+
+def test_historical_twin_hidden_behind_advanced_block(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    b["generation_era"] = "historical"
+    b["capability"] = "research_advanced"
+    b["voice_label"] = "Older checkpoint"
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert "adv-block" in html_text
+    assert "Older checkpoint" in html_text
+    # The current card itself stays in the capability section.
+    assert 'data-cap="cloning"' in html_text
+    assert lg.verify_pack(out) == []
+
+
+def test_standalone_historical_group_lands_in_advanced_section(tmp_path):
+    row = _row(tmp_path, "old1")
+    row["capability"] = "research_advanced"
+    row["generation_era"] = "historical"
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert 'id="advanced-section"' in html_text
+    assert 'data-cap="research_advanced"' in html_text
+
+
+def test_missing_reference_stays_diagnostic_but_renders_labelled(tmp_path):
+    row = _row(tmp_path, "noref")
+    row.pop("reference_wav")
+    row.pop("reference_source")
+    out, _ = _run(tmp_path, [row])
+    disp, _ = _dispositions(out)
+    assert disp["noref"] == "diagnostic"  # gate unchanged in the manifest
+    html_text = (out / "index.html").read_text()
+    assert "No human reference is recorded for this sentence" in html_text
+    assert 'data-cap="research_advanced"' not in html_text
+
+
+def test_capability_derivation_from_category(tmp_path):
+    row = _row(tmp_path, "ph1", category="phonetic_contrast")
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert "4 · Phonetic control and learned contrasts" in html_text
+    assert 'data-cap="phonetic_control"' in html_text
+
+
+def test_invalid_capability_fails_closed(tmp_path):
+    row = _row(tmp_path, "badcap")
+    row["capability"] = "checkpoint_duel"
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text(json.dumps(row) + "\n")
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    with pytest.raises(ValueError, match="capability"):
+        lg.build(manifest, identity, tmp_path / "pack")
+    assert not (tmp_path / "pack").exists()
+
+
+def test_conflicting_group_capabilities_fail_closed(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    b["capability"] = "multilingual"
+    manifest = tmp_path / "pool.jsonl"
+    manifest.write_text("".join(json.dumps(r) + "\n" for r in [a, b]))
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(_identity()))
+    with pytest.raises(ValueError, match="conflicting capabilities"):
+        lg.build(manifest, identity, tmp_path / "pack")
+    assert not (tmp_path / "pack").exists()
+
+
+def test_missing_text_shows_explicit_na_not_invented(tmp_path):
+    row = _row(tmp_path, "notext2")
+    row.pop("text")
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert "Requested text: not available (N/A)" in html_text
+    _, doc = _dispositions(out)
+    r = [x for x in doc["rows"] if x["id"] == "notext2"][0]
+    assert r["capability"] == "multilingual"
+
+
+def test_reference_source_without_embedded_audio_shows_licence_banner(tmp_path):
+    row = _row(tmp_path, "refsrc")
+    row.pop("reference_wav")  # source recorded, audio not embedded (licence/QC)
+    out, _ = _run(tmp_path, [row])
+    disp, _ = _dispositions(out)
+    assert disp["refsrc"] == "diagnostic"
+    html_text = (out / "index.html").read_text()
+    assert "exists in the source pool but is not embedded in this pack" in html_text
+    assert "Human recording" in html_text
+
+
+def test_frame_cap_tags_never_claim_eos_solved(tmp_path):
+    row = _row(tmp_path, "cap2")
+    row["hit_cap"] = True
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert "Completeness · cut off at cap" in html_text
+    assert "EOS · hit frame cap" in html_text
+    assert "measured complete" not in html_text
+    assert "EOS solved" not in html_text

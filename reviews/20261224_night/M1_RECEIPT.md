@@ -74,10 +74,46 @@ audio; internal-omission leg at phone n=2,3 spans is near chance
 Word-span re-screen (caller spans from IPA words) running on the
 same cache — pending at receipt time.
 
-Scope of the falsification (exact): on frozen D3A3000, audio-side
-content-divergence specificity is absent from linear and MLP readouts
-of z_pre_eos and residual layers L4–L23 (Level I-a and I-c for the
-audio-side formulation), replicated PT+DE. NOT concluded (binding
-never-conclude list): learnability (Level II untouched); text-side
-specificity (acoustics fixed, prefix perturbed — cells running
-tonight, manifest-level); M3; TF EOS content-coupling (§66/D4).
+## Rank-0 forensics (0 GPU-h, Neon branch review)
+
+- Direct counterfactual classifier (terminal h_t, speaker-disjoint):
+  TEXT_MISMATCH AUC 0.845 vs length-only 0.509; TARGET_MISMATCH
+  0.879 vs 0.453; TEXT_SUFFIX 0.628 vs 0.509; SUFFIX 0.693 vs 0.500.
+  Per the Neon decision rule (≥0.80 and +0.15 over length), full-
+  mismatch divergence information IS present in frozen h_t:
+  Level I-c is NOT closed by the BASE-trained probe failures.
+- Paired relative L12 distance base-vs-textmismatch: median 0.61
+  (n=100); prefix wordcount diff median −0.5 (no length artifact).
+  Step tags benign (z 0..374, layers 1..374; intersection retains
+  terminal step). The AUC≈0.29 inversion is an OOD-shift effect.
+- Frozen eos_head terminal logits (paired vs base): TRUNC −0.32
+  (suppression preserved, §66-consistent), TEXT_MISMATCH +0.05,
+  RATE_SLOW +0.40, suffix cells +0.43…+0.61. No false firing on
+  text mismatch; no contradiction with §66 content-coupling.
+
+## Variant-(a) frozen screen (CPU, existing captures)
+
+2-channel head (p_hat ridge on on-track cells; m_hat logistic/MLP
+frame-level with counterfactual training), held-out speakers:
+- m_hat terminal AUC: TEXT_MISMATCH 0.955–0.987, TARGET_MISMATCH
+  0.947–0.981 (pass ≥0.90); TEXT_SUFFIX 0.71–0.72, frame AUC
+  0.58–0.66 (weak).
+- p_hat gates FAIL: TEXT_SUFFIX post-divergence advance 0.22–0.26
+  (gate ≤0.08); TEXT_MISMATCH max p_hat median ~1.08 (gate ≤0.20).
+Verdict: PARTIAL — divergence channel works terminally on full
+mismatch; progress channel remains acoustics-bound. No serving use
+(preregistered BLOCK conditions apply); free-running read-only
+evaluation is the next (a) step, not deployment.
+
+Scope (exact, after forensics): Level I-a (explicit cursor readable
+without counterfactual training) is FALSIFIED on frozen D3A3000 for
+linear and MLP readouts, audio-side and text-side, PT+DE. Level I-c
+is NOT closed: direct counterfactual classification shows full-
+mismatch divergence information in terminal h_t (AUC 0.845/0.879 vs
+length ≈0.5), and the variant-(a) m channel passes terminal gates
+on full mismatch while its p channel fails its gates. NOT concluded
+(binding never-conclude list): learnability (Level II untouched);
+M3; TF EOS content-coupling (§66/D4, forensics-consistent).
+Next per Neon branch review: M3 soft-DP feasibility (~1–1.5 GPU-h);
+Level-II (c) design-only pending R_oracle + owner GO; M2 patching
+and narrow (b) closed.

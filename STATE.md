@@ -64,6 +64,21 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   OFF; oracolo ES a giudizio umano cieco in preparazione/consegnato
   (`~/Downloads/upb_es_oracle_listening/`, rating owner pending;
   fork-eval K-suppression con parity probe verde in smoke).
+- **Finestra LAN notturna 2026-12-24/25** (`reviews/20261224_night/`): gallery
+  finale `UPB_listening_latest.zip` (661b4a30) in Downloads — generatore
+  canonico rifatto (Sketch UX), D3b@3000-R1 research candidate, 42 demo/9
+  lingue/198 player con reference CC0/CC-BY verificate; regola AGENTS
+  canonica aggiunta. Budget formale 217.396/380 COMPLETE (+2.72 GPU-h).
+  M0/PRE-0 + M1 PT/DE/text-side (17 celle PASS): I-a falsificato
+  (AUC terminali 0.29-0.52 ovunque), forensics Rank-0 tengono I-c aperto
+  (classifier diretto TEXT_MISMATCH 0.845 vs length 0.509; screen (a)
+  m_hat 0.95-0.99 su mismatch pieno, p_hat gate FAIL). DEV screen STIT:
+  tail legs 0.989/0.926, internal_del near-chance anche con word-span.
+  words[] anchor join 100% (7 lingue), anomalia offset EN registrata.
+  Disco dgx1: keeper guard ripristinato (363G liberi). dgx2 intatta
+  (solo copia checkpoint D3bR1 + staging sync hash-verificato).
+  Prossimo: ratings owner A2/oracle-ES v2 -> M4 R_oracle -> M3 -> (a)
+  free-running read-only -> prereg Level-II (c) gated GO owner. PLAN 13.29.
 - **Finestra Mac-only 2026-12-24** (`reviews/20261224_mac2/`): STIT
   branch `exp/ctc-completeness` @18cb172 pushato (modulo sperimentale
   multi-leg, suite 573 verdi, pin UPB invariato); Neon x2 riconciliati

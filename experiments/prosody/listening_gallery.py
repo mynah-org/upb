@@ -66,6 +66,26 @@ are recorded in the manifest. No silent trimming or denoising.
 Outputs in the pack dir: ``index.html``, ``audio/``,
 ``manifest.json``, ``QC_REPORT.json``, ``ATTRIBUTION.md``, ``SHA256SUMS``
 and a self-contained ZIP (``--zip``, default ``<out>.zip``).
+
+Display UX (user-demo mode by default; this section is presentation only
+and never changes a verdict above): rows may carry ``demo_group`` /
+``demo_title`` / ``voice_label`` / ``variant_label`` / ``checkpoint_label``
+to group several generated renders of one requested text into a single
+demo card (human recording, then one compact waveform player per voice),
+an allowlisted ``capability`` (multilingual / cloning / generalization /
+phonetic_control / prosody_completion / limitations /
+research_advanced; derived from category/held-out/disposition when
+absent), ``generation_era`` (current / historical), ``asr_transcript``
+and ``source_failure_reasons``. The page is ordered by capability, not by
+experiment or checkpoint; checkpoint comparisons and diagnostics live
+behind a collapsed Research/Advanced toggle; provenance, hashes, seeds
+and raw verdicts sit in per-card Technical details. Missing
+text/IPA/transcripts are shown as explicit N/A, never invented, and
+expected vs sent (used) vs recognised IPA stay distinct. Per-copy play
+states are plain language derived from the recorded verdicts; an
+uncalibrated recogniser record is "not measured", frame-cap rows are
+never presented as EOS-solved, and omission is never certified without
+a calibrated recogniser record.
 """
 from __future__ import annotations
 
@@ -110,6 +130,38 @@ GATE = {
 CATEGORY_ORDER = ("isolated_word", "short_sentence", "natural_sentence",
                   "phonetic_contrast", "prosody", "other")
 CHALLENGE_CATEGORIES = ("challenge", "failure")
+
+# Display capabilities (presentation routing only; dispositions and QC
+# verdicts above are unchanged). Order is the page order.
+CAPABILITY_ORDER = ("multilingual", "cloning", "generalization",
+                    "phonetic_control", "prosody_completion", "limitations")
+ADVANCED_CAPABILITY = "research_advanced"
+ALL_CAPABILITIES = CAPABILITY_ORDER + (ADVANCED_CAPABILITY,)
+CAPABILITY_TITLES = {
+    "multilingual": "1 · Multilingual synthesis",
+    "cloning": "2 · Voice cloning — same text, different voices",
+    "generalization": "3 · New sentences — generalization",
+    "phonetic_control": "4 · Phonetic control and learned contrasts",
+    "prosody_completion": "5 · Prosody, pauses and completion",
+    "limitations": "6 · Current limitations",
+    ADVANCED_CAPABILITY: "Research / Advanced — checkpoint comparisons and diagnostics",
+}
+CAPABILITY_BLURBS = {
+    "multilingual": "One model speaking many languages. Pick a language above; the requested text (or an explicit N/A) sits above the play button.",
+    "cloning": "The same sentence in the original human voice and in cloned voices. Compare timbre and pronunciation side by side.",
+    "generalization": "Sentences written for the demo, not recordings copied from a corpus — there is often no human version to compare with.",
+    "phonetic_control": "Word pairs that differ by one sound. Listen for whether the contrast survives in the generated voice.",
+    "prosody_completion": "Pauses and phrasing: what the sent IPA asks for, and how the ending actually lands.",
+    "limitations": "Known problems in current renders, shown plainly and without trimming. If a defect was fixed in an older comparison it lives under Research / Advanced instead.",
+    ADVANCED_CAPABILITY: "Older checkpoints, route comparisons, reference problems and rows outside the demo selection. Off by default so everyday listening stays clean.",
+}
+GENERATION_ERAS = ("current", "historical")
+LANG_NAMES = {
+    "ar": "Arabic", "cs": "Czech", "de": "German", "en": "English",
+    "es": "Spanish", "fr": "French", "ha": "Hausa", "hi": "Hindi",
+    "it": "Italian", "pt": "Portuguese", "sw": "Swahili", "ta": "Tamil",
+    "tr": "Turkish", "xh": "Xhosa", "yo": "Yoruba",
+}
 
 
 def sha256(path: Path) -> str:
@@ -461,35 +513,97 @@ def _hash_key(seed: int, row_id: str) -> str:
     return hashlib.sha256(f"{seed}\x00{row_id}".encode()).hexdigest()
 
 
+def _group_id(row: dict[str, Any]) -> str:
+    """Demo-group identity: explicit ``demo_group`` or the row itself."""
+    return str(row.get("demo_group") or row.get("id"))
+
+
+def _explicit_capability(row: dict[str, Any]) -> str | None:
+    cap = row.get("capability")
+    if cap is None:
+        return None
+    if str(cap) not in ALL_CAPABILITIES:
+        raise ValueError(
+            f"row {row.get('id')}: capability {cap!r} not in allowlist {ALL_CAPABILITIES} (fail closed)")
+    return str(cap)
+
+
+def _era_of(row: dict[str, Any]) -> str:
+    era = row.get("generation_era")
+    if era is None:
+        return "current"
+    if str(era) not in GENERATION_ERAS:
+        raise ValueError(
+            f"row {row.get('id')}: generation_era {era!r} not in {GENERATION_ERAS} (fail closed)")
+    return str(era)
+
+
+def _capability_of(row: dict[str, Any], disposition: str | None = None) -> str:
+    """Display capability: explicit allowlisted value, else derivation.
+
+    Derivation mirrors the old categories so pools without the new field
+    keep a sensible order: phonetic contrasts and prosody keep their
+    sections, held-out rows demonstrate generalization, challenge rows
+    demonstrate current limitations, everything else is multilingual
+    synthesis. Presentation only — never feeds a QC verdict.
+    """
+    explicit = _explicit_capability(row)
+    if explicit:
+        return explicit
+    cat = str(row.get("category") or "other")
+    if cat == "phonetic_contrast":
+        return "phonetic_control"
+    if cat == "prosody":
+        return "prosody_completion"
+    if row.get("held_out"):
+        return "generalization"
+    if disposition == "challenge":
+        return "limitations"
+    return "multilingual"
+
+
 def select_rows(rows: list[dict[str, Any]], *, per_lang: int, seed: int) -> dict[str, list[dict[str, Any]]]:
     """Deterministic demonstration selection (recorded, not a benchmark).
 
     Main pool excludes challenge/failure categories and reference/QC
     failures (caller marks ``_disposition_hint`` beforehand). Held-out rows
-    first, then category round-robin, hash order within a category.
+    first, then category round-robin, hash order within a category. The
+    per-language quota counts demo groups (``demo_group`` or the row
+    itself), so voices of one requested text are selected together or
+    not at all; pools without groups behave exactly as before.
     """
-    by_lang: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_lang: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
     for r in rows:
         if r.get("_disposition_hint") == "main":
-            by_lang[str(r.get("language"))].append(r)
+            by_lang[str(r.get("language"))][_group_id(r)].append(r)
     selected: list[dict[str, Any]] = []
     for lang in sorted(by_lang):
-        pool = sorted(by_lang[lang],
-                      key=lambda r: (0 if r.get("held_out") else 1, _hash_key(seed, str(r["id"]))))
-        picked: list[dict[str, Any]] = []
+        groups = by_lang[lang]
+
+        def gkey(gid: str) -> tuple[int, str]:
+            held = any(r.get("held_out") for r in groups[gid])
+            return (0 if held else 1, _hash_key(seed, gid))
+
         # Round-robin over categories to keep the panel stratified.
-        cats: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for r in pool:
-            cats[str(r.get("category") or "other")].append(r)
+        cats: dict[str, list[str]] = defaultdict(list)
+        for gid, grows in groups.items():
+            first = sorted(grows, key=lambda r: str(r.get("id")))[0]
+            cats[str(first.get("category") or "other")].append(gid)
         order = [c for c in CATEGORY_ORDER if c in cats] + sorted(c for c in cats if c not in CATEGORY_ORDER)
-        while len(picked) < per_lang and any(cats[c] for c in order):
+        for c in order:
+            cats[c].sort(key=gkey)
+        picked_gids: list[str] = []
+        while len(picked_gids) < per_lang and any(cats[c] for c in order):
             for c in order:
-                if cats[c] and len(picked) < per_lang:
-                    picked.append(cats[c].pop(0))
-        for r in picked:
-            r["_selected_reason"] = ("held_out_preferred" if r.get("held_out")
-                                     else "category_round_robin_hash_order")
-        selected.extend(picked)
+                if cats[c] and len(picked_gids) < per_lang:
+                    picked_gids.append(cats[c].pop(0))
+        for gid in picked_gids:
+            multi = len(groups[gid]) > 1
+            for r in groups[gid]:
+                r["_selected_reason"] = ("held_out_preferred" if r.get("held_out")
+                                         else "demo_group_selected" if multi
+                                         else "category_round_robin_hash_order")
+                selected.append(r)
     return {"main": selected}
 
 
@@ -573,6 +687,9 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
         raise ValueError("every manifest row needs a non-empty id")
     if len(set(ids)) != len(ids):
         raise ValueError(f"duplicate row ids in manifest: {[i for i in ids if ids.count(i) > 1]}")
+    for row in rows:  # display-field allowlists fail closed at load
+        _explicit_capability(row)
+        _era_of(row)
     stit = load_stit(stit_src or os.environ.get("STIT_SRC"))
     if require_stit and not stit["available"]:
         raise ValueError("--require-stit set but STIT (stit.audio) is not importable; refusing (fail closed)")
@@ -645,6 +762,18 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
             row["_qc_reasons"] = reasons
             if gen_fail and gen_qc is not None and "generated_qc_fail" not in reasons:
                 row["_qc_reasons"].append("generated_qc_fail")
+        # ---- display routing (capability/era/group; presentation only)
+        for row in rows:
+            row["_capability"] = _capability_of(row, row.get("_disposition"))
+            row["_era"] = _era_of(row)
+        _groups_now: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for row in rows:
+            if row["_era"] == "current":
+                _groups_now[(str(row.get("language")), _group_id(row))].add(row["_capability"])
+        for _gk, _caps in _groups_now.items():
+            if len(_caps) > 1:
+                raise ValueError(
+                    f"demo_group {_gk}: conflicting capabilities among current rows {_caps} (fail closed)")
         picked = select_rows(rows, per_lang=per_lang, seed=seed)["main"]
         picked_ids = {str(r["id"]) for r in picked}
         for row in rows:
@@ -676,8 +805,19 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                 "reference_source": row.get("reference_source"),
                 "prompt_rights": row.get("prompt_rights"),
                 "prompt_text": row.get("prompt_text"), "prompt_ipa": row.get("prompt_ipa"),
+                "prompt_speaker": row.get("prompt_speaker"), "prompt_policy": row.get("prompt_policy"),
                 "measures": row.get("measures"),
                 "selection_note": row.get("selection_note"),
+                # Display routing passthrough (presentation only).
+                "capability": row.get("_capability"),
+                "generation_era": row.get("_era"),
+                "demo_group": row.get("demo_group"),
+                "demo_title": row.get("demo_title"),
+                "voice_label": row.get("voice_label"),
+                "variant_label": row.get("variant_label"),
+                "checkpoint_label": row.get("checkpoint_label"),
+                "asr_transcript": row.get("asr_transcript") or row.get("recognised_reference_text"),
+                "source_failure_reasons": row.get("source_failure_reasons") or row.get("failure_reasons") or [],
             }
             if disp in ("main", "challenge", "diagnostic"):
                 stem_base = f"{_slug(str(row.get('language')))}__{_slug(rid)}"
@@ -753,7 +893,7 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
         (staging / "QC_REPORT.json").write_text(
             json.dumps(qc_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         (staging / "ATTRIBUTION.md").write_text(_attribution(identity, manifest_rows), encoding="utf-8")
-        (staging / "index.html").write_text(_render_html(identity, manifest_rows), encoding="utf-8")
+        (staging / "index.html").write_text(_render_html(identity, manifest_rows, staging), encoding="utf-8")
         # ---- verify before accepting (fail closed)
         errors = verify_pack(staging)
         if errors:
@@ -834,149 +974,508 @@ def _attribution(identity: dict[str, Any], rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-def _player_cell(label: str, role_entry: dict[str, Any] | None, *, empty_note: str) -> str:
-    if role_entry and role_entry.get("audio"):
-        a = role_entry["audio"]
-        norm = " (loudness-normalised playback copy; raw retained)" if a.get("normalised") else ""
-        return (f'<div class="who"><h4>{esc(label)}{norm}</h4>'
-                f'<audio controls preload="none" src="{esc(a["player"])}"></audio></div>')
-    return f'<div class="who"><h4>{esc(label)}</h4><p class="muted">{esc(empty_note)}</p></div>'
+def _lang_name(code: Any) -> str:
+    c = str(code or "")
+    name = LANG_NAMES.get(c)
+    return f"{name} ({c})" if name else c
 
 
-def _qc_badge(role_entry: dict[str, Any] | None) -> str:
-    qc = (role_entry or {}).get("qc") or {}
-    v = qc.get("verdict") or "MISSING"
-    return f'<span class="badge {esc(v)}">{esc(v)}</span>'
+def _display_text(r: dict[str, Any]) -> str | None:
+    for k in ("target_text", "text"):
+        if r.get(k):
+            return str(r[k])
+    return None
 
 
-def _vbadge(label: str, verdict: str) -> str:
-    return f'<span class="badge {esc(verdict)}">{esc(label)}: {esc(verdict)}</span>'
+def _missing_ref_only(r: dict[str, Any]) -> bool:
+    return (r.get("disposition") == "diagnostic"
+            and list(r.get("disposition_reasons") or []) == ["missing_reference_marked_not_substituted"])
 
 
-def _row_html(r: dict[str, Any]) -> str:
-    search = " ".join(str(r.get(k) or "") for k in
-                      ("text", "target_text", "reference_transcript", "expected_ipa", "used_ipa",
-                       "recognised_ipa", "contrast_pair", "category", "id")).lower()
-    route = " · ".join(str(x) for x in (r.get("ipa_route"), r.get("ipa_route_status")) if x) or "route not recorded"
-    frontend = r.get("frontend_id") or "frontend not recorded"
-    cap = ' <span class="badge FAIL">frame cap</span>' if r.get("hit_cap") else ""
-    held = ' <span class="badge WARN">held-out</span>' if r.get("held_out") else ""
+def _is_advanced_row(r: dict[str, Any]) -> bool:
+    """Historical / comparison / diagnostic rows hide behind Advanced.
+
+    A row whose only diagnostic reason is a missing human reference
+    still renders in its capability section (labelled generated-only):
+    its disposition and QC verdicts are unchanged in the manifest.
+    """
+    if r.get("generation_era") == "historical" or r.get("capability") == ADVANCED_CAPABILITY:
+        return True
+    if r.get("disposition") == "excluded_not_selected":
+        return True
+    if r.get("disposition") == "diagnostic" and not _missing_ref_only(r):
+        return True
+    return False
+
+
+def _group_key(r: dict[str, Any]) -> tuple[str, str]:
+    return (str(r.get("language")), str(r.get("demo_group") or r.get("id")))
+
+
+def _verdict(r: dict[str, Any], name: str) -> dict[str, Any]:
+    return ((r.get("content_verdicts") or {}).get(name) or {})
+
+
+def _plain_notes(r: dict[str, Any]) -> list[str]:
+    """Plain-language listening notes derived only from recorded evidence."""
+    notes: list[str] = []
     v = r.get("content_verdicts") or {}
-    badges = "".join(_vbadge(name.upper(), (v.get(name) or {}).get("verdict") or "INCONCLUSIVE")
-                     for name in ("audio_qc", "content_match", "prompt_qc", "tts_completion"))
-    # Prompt provenance is always shown when prompt material exists; the
-    # player itself appears only where redistribution rights allow it.
-    prompt_line = ""
-    prompt_entry = r.get("prompt") or {}
-    if prompt_entry.get("audio") or r.get("prompt_text") or r.get("prompt_ipa") or r.get("speaker"):
-        mode = "player included" if prompt_entry.get("audio") else "metadata only (no redistributable prompt audio)"
-        prompt_line = (f'<p class="muted">voice prompt [{esc(mode)}]: '
-                       f'speaker {esc(r.get("speaker") or "—")}, '
-                       f'rights {esc(r.get("prompt_rights") or "not recorded")}'
-                       + (f'<br>prompt text: {esc(r["prompt_text"])}' if r.get("prompt_text") else "")
-                       + (f'<br>prompt IPA: <code>{esc(r["prompt_ipa"])}</code>' if r.get("prompt_ipa") else "")
-                       + '</p>')
-    crop_note = ""
-    ref_audio = (r.get("reference") or {}).get("audio") or {}
-    if ref_audio.get("crop"):
-        c = ref_audio["crop"]
-        crop_note = (f'<br><span class="muted">reference playback cropped {esc(c["start_s"])}–{esc(c["end_s"])}s '
-                     f'({esc(c["reason"])}; evidence: {esc(c["alignment_evidence"])}); raw full retained</span>')
-    reasons = "; ".join(r.get("disposition_reasons") or [])
-    rec_line = (f'<br><span class="muted">recognised IPA</span> <code>{esc(r["recognised_ipa"])}</code>'
-                if r.get("recognised_ipa") else "")
-    return (
-        f'<tr class="row" data-lang="{esc(r.get("language"))}" data-cat="{esc(r.get("category") or "other")}" '
-        f'data-search="{esc(search)}">'
-        f'<td><b>{esc(r.get("language"))}</b><br><span class="muted">{esc(r.get("category") or "other")}</span>{held}{cap}'
-        f'<br><code>{esc(r["id"])}</code><br>{badges}</td>'
-        f'<td><span class="muted">reference transcript</span> {esc(r.get("reference_transcript") or "(not recovered)")}'
-        f'<br><span class="muted">target text</span> {esc(r.get("target_text") or r.get("text") or "(not recovered)")}'
-        f'<br><span class="muted">expected IPA</span> <code>{esc(r.get("expected_ipa") or "—")}</code>'
-        f'<br><span class="muted">used IPA</span> <code>{esc(r.get("used_ipa") or "—")}</code>{rec_line}'
-        f'<br><span class="muted">{esc(route)} · {esc(frontend)}</span>'
-        + (f'<br><span class="muted">contrast: {esc(r["contrast_pair"])}</span>' if r.get("contrast_pair") else "")
-        + (f'<br><span class="muted">{esc(reasons)}</span>' if reasons else "")
-        + crop_note
-        + f'</td>'
-        f'<td>{_player_cell("Human reference", r.get("reference"), empty_note="no playable verified reference")}'
-        f'{_qc_badge(r.get("reference"))}</td>'
-        f'<td>{_player_cell("Generated (TTS)", r.get("generated"), empty_note="no playable generated audio (see failures)")}'
-        f'{_qc_badge(r.get("generated"))}{prompt_line}</td>'
-        f'</tr>')
+    tts = _verdict(r, "tts_completion")
+    gen_reasons = (((r.get("generated") or {}).get("qc") or {}).get("reasons") or [])
+    tts_reasons = list(tts.get("reasons") or [])
+    for src in r.get("source_failure_reasons") or []:
+        s = str(src)
+        if s.startswith("frame_cap"):
+            notes.append("Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time.")
+        elif s.startswith("premature-stop"):
+            notes.append("May have stopped early — the recorded length is much shorter than the human recording (a candidate, not proof).")
+        elif s.startswith("recognised_per"):
+            notes.append("The recognised speech differs a lot from what was sent (high error rate in the source record) — pronunciation needs a careful listen.")
+        elif s.startswith("documented limitation"):
+            notes.append("Documented limitation: " + s.split(":", 1)[-1].strip())
+        elif s.startswith("generated_qc_fail"):
+            notes.append("The generated audio itself failed the source quality check (see Technical details).")
+        else:
+            notes.append(s)
+    if r.get("hit_cap") and "frame_cap" in tts_reasons:
+        cap_note = "Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time."
+        if cap_note not in notes:
+            notes.append(cap_note)
+    if "long_trailing_silence_warn" in gen_reasons:
+        notes.append("Long silent tail after the speech — listen for dead air at the end.")
+    if "long_leading_silence_warn" in gen_reasons:
+        notes.append("Long pause before the speech starts.")
+    measures = r.get("measures") or {}
+    ratio = measures.get("duration_ratio") if isinstance(measures, dict) else None
+    if isinstance(ratio, (int, float)) and float(ratio) < 0.55:
+        notes.append(f"Much shorter than the reference (recorded length ratio {float(ratio):.2f}) — may have stopped early; listen for missing words.")
+    if isinstance(ratio, (int, float)) and float(ratio) > 1.5:
+        notes.append(f"Much longer than the human recording (recorded length ratio {float(ratio):.2f}) — listen for a long silent tail, repetition, or extra content.")
+    if tts.get("verdict") == "FAIL" and "frame_cap" not in tts_reasons:
+        notes.append("Completion check failed — recognised speech does not match what was sent.")
+    elif tts.get("verdict") == "WARN":
+        notes.append("Pronunciation differs somewhere — recognised IPA does not fully match the sent IPA. Listen to this one.")
+    out: list[str] = []
+    for n in notes:
+        if n not in out:
+            out.append(n)
+    return out
 
 
-def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]]) -> str:
-    label = identity.get("label") or ""
-    langs = sorted({str(r.get("language")) for r in rows if r.get("language")})
-    nav = "".join(f'<a href="#lang-{esc(x)}">{esc(x)}</a> ' for x in langs)
-    cats = sorted({str(r.get("category") or "other") for r in rows})
-    cat_opts = '<option value="">all categories</option>' + "".join(
-        f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
-    lang_opts = '<option value="">all languages</option>' + "".join(
-        f'<option value="{esc(x)}">{esc(x)}</option>' for x in langs)
+def _tags(r: dict[str, Any]) -> tuple[str, str, str]:
+    """(Pronunciation, Completeness, EOS) chips — never over-claims.
 
-    def section(title: str, subset: list[dict[str, Any]], note: str) -> str:
-        if not subset:
+    Completeness/EOS "measured" wording requires a calibrated exact
+    recogniser PASS; an uncalibrated record reads "not measured".
+    """
+    tts = _verdict(r, "tts_completion")
+    tv = tts.get("verdict") or "INCONCLUSIVE"
+    if tv == "PASS":
+        pron = "Pronunciation · matches sent IPA"
+        comp = "Completeness · measured complete"
+        eos = "EOS · ended (measured)"
+    elif tv == "WARN":
+        pron, comp, eos = "Pronunciation · check by ear", "Completeness · not measured", "EOS · not measured"
+    elif tv == "FAIL":
+        pron = "Pronunciation · differs"
+        comp = "Completeness · cut off at cap" if r.get("hit_cap") else "Completeness · check failed"
+        eos = "EOS · hit frame cap" if r.get("hit_cap") else "EOS · check failed"
+    else:
+        pron = "Pronunciation · not measured"
+        comp = "Completeness · not measured — listen for missing words"
+        eos = "EOS · not measured"
+    if not r.get("hit_cap"):
+        gen_reasons = (((r.get("generated") or {}).get("qc") or {}).get("reasons") or [])
+        if "long_trailing_silence_warn" in gen_reasons:
+            eos = "EOS · long silent tail"
+    return pron, comp, eos
+
+
+def _waveform_svg(base: Path | None, rel: str, bars: int = 96) -> str:
+    """Static peak waveform (inline SVG, no runtime decoding, no refs)."""
+    if base is None:
+        return ""
+    try:
+        import numpy as np
+        import soundfile as sf
+        x, sr = sf.read(str(base / rel), dtype="float32", always_2d=True)
+        if not len(x) or not sr:
             return ""
-        body = "".join(_row_html(r) for r in subset)
-        return (f'<section><h2>{esc(title)}</h2><p class="muted">{esc(note)}</p>'
-                f'<table><thead><tr><th>language / row</th><th>text &amp; IPA</th>'
-                f'<th>reference</th><th>generated</th></tr></thead><tbody>{body}</tbody></table></section>')
+        mono = np.abs(x.mean(axis=1)) if x.ndim > 1 else np.abs(x)
+        edges = np.linspace(0, len(mono), bars + 1).astype(int)
+        peaks = np.array([float(mono[edges[i]:edges[i + 1]].max()) if edges[i + 1] > edges[i] else 0.0
+                          for i in range(bars)])
+        top = float(peaks.max()) if len(peaks) else 0.0
+        if top <= 0:
+            return ""
+        rects = []
+        for i, p in enumerate(peaks):
+            h = max(1.0, round(float(p) / top * 32.0, 1))
+            y = round((36.0 - h) / 2.0, 1)
+            fill = "#7dd3fc" if p > 0 else "#475569"
+            rects.append(f'<rect x="{i * 3.33:.1f}" y="{y}" width="2.2" height="{h}" fill="{fill}"/>')
+        return ('<svg class="wave" viewBox="0 0 320 36" preserveAspectRatio="none" '
+                f'role="img" aria-label="waveform">{"".join(rects)}</svg>')
+    except Exception:
+        return ""
 
-    main_rows = [r for r in rows if r["disposition"] == "main"]
-    by_lang_sections = ""
-    for lang in langs:
-        sub = [r for r in main_rows if str(r.get("language")) == lang]
-        if sub:
-            body = "".join(_row_html(r) for r in sub)
-            by_lang_sections += (
-                f'<section id="lang-{esc(lang)}"><h2>{esc(lang)}</h2>'
-                f'<table><thead><tr><th>language / row</th><th>text &amp; IPA</th>'
-                f'<th>reference</th><th>generated</th></tr></thead><tbody>{body}</tbody></table></section>')
-    challenge = [r for r in rows if r["disposition"] == "challenge"]
-    diagnostic = [r for r in rows if r["disposition"] == "diagnostic"]
-    excluded = [r for r in rows if r["disposition"] == "excluded_not_selected"]
+
+def _voice_label(r: dict[str, Any]) -> str:
+    for k in ("voice_label", "variant_label"):
+        if r.get(k):
+            return str(r[k])
+    ck = r.get("checkpoint_label")
+    return f"UPB cloned voice ({ck})" if ck else "UPB cloned voice"
+
+
+def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
+                 empty_note: str, waveform: bool = True) -> str:
+    audio = (role_entry or {}).get("audio")
+    if audio:
+        wave = _waveform_svg(staging, audio["player"]) if waveform else ""
+        crop = ""
+        if audio.get("crop"):
+            c = audio["crop"]
+            crop = (f'<span class="muted"> reference playback cropped {esc(c["start_s"])}–{esc(c["end_s"])}s'
+                    f' ({esc(c["reason"])}; evidence: {esc(c["alignment_evidence"])}); raw full retained</span>')
+        norm = ""
+        if audio.get("normalised"):
+            norm = (f'<span class="muted"> loudness-normalised playback copy '
+                    f'(gain {esc(audio["normalised"].get("gain_db"))} dB; raw retained)</span>')
+        return (f'<audio controls preload="none" src="{esc(audio["player"])}"></audio>{wave}'
+                f'<p class="srcnote">{esc(audio["player"])}{norm}{crop}</p>')
+    return f'<p class="muted">{esc(empty_note)}</p>'
+
+
+def _voice_row_html(r: dict[str, Any], staging: Path | None, *, human: bool = False,
+                    ref_row: dict[str, Any] | None = None) -> str:
+    if human:
+        src = ref_row or r
+        note = ""
+        if not ((src.get("reference") or {}).get("audio")):
+            note = '<p class="muted">Human recording exists in the source pool but is not embedded here (licence record or audio QC — see Technical details).</p>'
+            player = ""
+        else:
+            player = _player_html(staging, src.get("reference"), empty_note="")
+        return (f'<div class="voice human"><div class="vlabel">Human recording</div>'
+                f'{player}{note}</div>')
+    label = _voice_label(r)
+    ckpt_sub = ""
+    if r.get("checkpoint_label") and str(r["checkpoint_label"]) != label:
+        ck = str(r["checkpoint_label"])
+        ck_short = ck if len(ck) <= 60 else ck[:57] + "…"
+        ckpt_sub = f' <span class="muted">· {esc(ck_short)}</span>'
+    tags = "".join(f'<span class="chip">{esc(t)}</span>' for t in _tags(r))
+    notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
+    prompt_html = ""
+    prompt_entry = r.get("prompt") or {}
+    if prompt_entry.get("audio"):
+        prompt_html = ('<div class="prompt"><span class="vlabel small">Voice prompt</span>'
+                       + _player_html(staging, prompt_entry, empty_note="", waveform=False)
+                       + '</div>')
+    return (f'<div class="voice"><div class="vlabel">{esc(label)}{ckpt_sub}</div>'
+            f'{_player_html(staging, r.get("generated"), empty_note="No playable generated audio for this row (see Technical details).")}'
+            f'<div class="tags">{tags}</div>{notes}{prompt_html}</div>')
+
+
+def _details_html(group_rows: list[dict[str, Any]], identity: dict[str, Any]) -> str:
     gen_cfg = identity.get("generation_config") or {}
     cfg_line = ", ".join(f"{k}={v}" for k, v in sorted(gen_cfg.items())) or "not recorded"
+    blocks = []
+    for r in group_rows:
+        v = r.get("content_verdicts") or {}
+        tts_m = (_verdict(r, "tts_completion").get("metrics") or {})
+        route = " · ".join(str(x) for x in (r.get("ipa_route"), r.get("ipa_route_status")) if x) or "route not recorded"
+        lines = [
+            ("row id", r.get("id")),
+            ("variant / checkpoint", r.get("variant_label") or r.get("checkpoint_label")),
+            ("capability / era", " · ".join(str(x) for x in (r.get("capability"), r.get("generation_era")) if x)),
+            ("demo group", r.get("demo_group")),
+            ("category", r.get("category")),
+            ("held-out", r.get("held_out")),
+            ("seed / speaker", " / ".join(str(x) for x in (r.get("seed"), r.get("speaker")) if x is not None)),
+            ("contrast", r.get("contrast_pair")),
+            ("frontend / route", " · ".join(str(x) for x in (r.get("frontend_id") or "frontend not recorded", route) if x)),
+            ("reference transcript", r.get("reference_transcript") or "N/A — not recorded"),
+            ("target text (IPA source)", r.get("target_text") or r.get("text") or "N/A — not recorded"),
+            ("expected IPA", r.get("expected_ipa") or "N/A — not recorded"),
+            ("sent IPA (used)", r.get("used_ipa") or "N/A — not recorded"),
+            ("recognised IPA", r.get("recognised_ipa") or "N/A — not recorded"),
+            ("recognised PER", (f"{r.get('recognised_per')} (source: {r.get('recognised_source') or 'not recorded'}; "
+                                  f"calibrated: {tts_m.get('calibrated')})" if r.get("recognised_per") is not None else "N/A — not recorded")),
+            ("ASR transcript", r.get("asr_transcript") or "N/A — not recorded"),
+            ("verdicts (audio / content / prompt / completion)",
+             " / ".join(str((v.get(n) or {}).get("verdict") or "INCONCLUSIVE")
+                        for n in ("audio_qc", "content_match", "prompt_qc", "tts_completion"))),
+            ("disposition", f"{r.get('disposition')}" + (f" — {'; '.join(r.get('disposition_reasons') or [])}" if r.get("disposition_reasons") else "")),
+            ("selected reason", r.get("selected_reason")),
+            ("hit frame cap", r.get("hit_cap")),
+            ("reference licence", " · ".join(str(x) for x in (((r.get("reference_source") or {}).get("dataset")),
+                                                              ((r.get("reference_source") or {}).get("license")),
+                                                              ((r.get("reference_source") or {}).get("attribution"))) if x) or "not recorded"),
+            ("prompt",
+             ("player included" if (r.get("prompt") or {}).get("audio") else "metadata only (no redistributable prompt audio)")
+             + f"; rights {r.get('prompt_rights') or 'not recorded'}"
+             + (f"; prompt text: {r['prompt_text']}" if r.get("prompt_text") else "")
+             + (f"; prompt IPA: {r['prompt_ipa']}" if r.get("prompt_ipa") else "")),
+        ]
+        if r.get("prompt_speaker") or r.get("prompt_policy"):
+            lines.append(("prompt speaker / policy",
+                          " / ".join(str(x) for x in (r.get("prompt_speaker"), r.get("prompt_policy")) if x)))
+        for role in ("reference", "generated", "prompt"):
+            entry = r.get(role) or {}
+            qc = entry.get("qc") or {}
+            audio = entry.get("audio") or {}
+            bits = []
+            if qc:
+                bits.append(f"QC {qc.get('verdict') or '—'}" + (f" ({'; '.join(qc.get('reasons') or [])})" if qc.get("reasons") else ""))
+            if audio:
+                bits.append(f"player {audio.get('player')}")
+                if audio.get("normalised"):
+                    bits.append(f"normalised copy gain {audio['normalised'].get('gain_db')} dB (raw retained)")
+                if audio.get("crop"):
+                    bits.append(f"crop {audio['crop'].get('start_s')}–{audio['crop'].get('end_s')}s (raw retained)")
+            if bits:
+                lines.append((role, "; ".join(bits)))
+        measures = r.get("measures")
+        if measures:
+            try:
+                mtxt = json.dumps(measures, ensure_ascii=False, sort_keys=True)
+            except Exception:
+                mtxt = str(measures)
+            lines.append(("measures (source record)", mtxt[:600] + (" … (full record in manifest.json)" if len(mtxt) > 600 else "")))
+        if r.get("source_failure_reasons"):
+            lines.append(("source failure reasons", "; ".join(str(x) for x in r["source_failure_reasons"])))
+        dl = "".join(f'<dt>{esc(k)}</dt><dd>{esc(v if v is not None else "—")}</dd>' for k, v in lines)
+        blocks.append(f'<div class="techrow"><h5>{esc(label_or_id(r))}</h5><dl>{dl}</dl></div>')
+    return ('<details class="tech"><summary>Technical details</summary>'
+            f'<p class="muted">Pack identity: {esc(identity.get("name"))}'
+            f' · checkpoint SHA-256 <code>{esc(identity.get("checkpoint_sha256") or identity.get("export_sha256") or "—")}</code>'
+            f' · weights {esc(identity.get("weights") or "—")} · step {esc(identity.get("step") or "—")}'
+            f' · generation: {esc(cfg_line)}</p>'
+            + "".join(blocks) + '</details>')
+
+
+def label_or_id(r: dict[str, Any]) -> str:
+    return str(r.get("variant_label") or r.get("checkpoint_label") or r.get("id"))
+
+
+def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
+                    identity: dict[str, Any], staging: Path | None) -> str:
+    lang = str(group_rows[0].get("language"))
+    current = [r for r in group_rows if not _is_advanced_row(r)]
+    advanced = [r for r in group_rows if _is_advanced_row(r)]
+    shown = current or group_rows
+    title = ""
+    for r in shown + advanced:
+        if r.get("demo_title"):
+            title = str(r["demo_title"])
+            break
+    if not title:
+        title = {
+            "cloning": "Same text, different voices",
+            "generalization": "New sentence",
+            "phonetic_control": "Phonetic contrast",
+            "prosody_completion": "Prosody, pauses and completion",
+            "limitations": "Current limitation",
+            ADVANCED_CAPABILITY: "Research comparison",
+        }.get(section_cap, "Multilingual synthesis")
+    text = None
+    for r in shown:
+        text = _display_text(r)
+        if text:
+            break
+    if not text:
+        for r in group_rows:
+            text = _display_text(r)
+            if text:
+                break
+    # Consultable IPA line: sent IPA from the first shown row that has
+    # one; recognised IPA / ASR only when actually recorded.
+    ipa_bits = []
+    rep = next((r for r in shown if r.get("used_ipa") or r.get("expected_ipa")), None)
+    if rep is not None:
+        if rep.get("used_ipa"):
+            ipa_bits.append(f'<span>Sent IPA <code>{esc(rep["used_ipa"])}</code></span>')
+        elif rep.get("expected_ipa"):
+            ipa_bits.append(f'<span>Expected IPA <code>{esc(rep["expected_ipa"])}</code></span>')
+        if rep.get("recognised_ipa"):
+            per = f' (PER {esc(rep["recognised_per"])})' if rep.get("recognised_per") is not None else ""
+            ipa_bits.append(f'<span>Recognised IPA <code>{esc(rep["recognised_ipa"])}</code>{per}</span>')
+        if rep.get("asr_transcript"):
+            ipa_bits.append(f'<span>Heard (ASR) {esc(rep["asr_transcript"])}</span>')
+    ipa_line = f'<p class="ipa-line">{" · ".join(ipa_bits)}</p>' if ipa_bits else ""
+    banners = ""
+    has_reference = any((r.get("reference") or {}).get("qc") is not None for r in group_rows)
+    ref_source_present = any(r.get("reference_source") for r in group_rows)
+    if current and not has_reference:
+        if ref_source_present:
+            banners += ('<p class="banner">A human reference recording exists in the source pool but is '
+                        'not embedded in this pack (licence record or audio QC — see Technical details). '
+                        'Generated speech only here; judge by ear.</p>')
+        else:
+            banners += ('<p class="banner">No human reference is recorded for this sentence — generated '
+                        'speech only, so there is nothing to compare against. Judge by ear.</p>')
+    content_fail = [str(r.get("id")) for r in shown if _verdict(r, "content_match").get("verdict") == "FAIL"]
+    if content_fail:
+        banners += ('<p class="banner">Reference mismatch — the human recording does not say exactly '
+                    'the requested text for row(s) ' + esc(", ".join(content_fail)) +
+                    ', so that comparison is inconclusive. Details below.</p>')
+    ref_row = next((r for r in shown if ((r.get("reference") or {}).get("audio"))), None)
+    if ref_row is None:
+        ref_row = next((r for r in group_rows if ((r.get("reference") or {}).get("audio"))), None)
+    human_html = ""
+    if ref_row is not None:
+        human_html = _voice_row_html(ref_row, staging, human=True, ref_row=ref_row)
+    elif has_reference or ref_source_present:
+        human_html = _voice_row_html(shown[0], staging, human=True, ref_row=shown[0])
+    voice_html = "".join(_voice_row_html(r, staging) for r in shown)
+    adv_html = ""
+    if advanced:
+        adv_html = ('<div class="adv-block"><p class="adv-title">Research comparison — '
+                    'older or other checkpoints (shown with Research / Advanced)</p>'
+                    + "".join(_voice_row_html(r, staging) for r in advanced) + '</div>')
+    inconclusive = ""
+    if shown and all(_verdict(r, "tts_completion").get("verdict") in (None, "INCONCLUSIVE") for r in shown):
+        inconclusive = ('<p class="muted">Automatic pronunciation and completion checks were '
+                        'not calibrated for these examples — the tags say “not measured”; please judge by ear.</p>')
+    req = (f'<p class="req">“{esc(text)}”</p>' if text else
+           '<p class="req na">Requested text: not available (N/A) for this example — see sent IPA / Technical details.</p>')
+    return (f'<article class="demo-card" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
+            f'<p class="eyebrow">{esc(_lang_name(lang))} · {esc(CAPABILITY_TITLES.get(section_cap, section_cap))}</p>'
+            f'<h3>{esc(title)}</h3>{req}{ipa_line}{banners}'
+            f'{human_html}{voice_html}{inconclusive}{adv_html}'
+            f'{_details_html(group_rows, identity)}</article>')
+
+
+def _group_section(group_rows: list[dict[str, Any]]) -> str:
+    current = [r for r in group_rows if not _is_advanced_row(r)]
+    if not current:
+        return ADVANCED_CAPABILITY
+    if all(r.get("disposition") == "challenge" for r in current):
+        return "limitations"
+    cap = str(current[0].get("capability") or "multilingual")
+    return cap if cap in ALL_CAPABILITIES else "multilingual"
+
+
+def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
+                 staging: Path | None = None) -> str:
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        groups.setdefault(_group_key(r), []).append(r)
+    by_cap: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
+    cap_of_group: dict[tuple[str, str], str] = {}
+    for key, grows in groups.items():
+        cap = _group_section(grows)
+        cap_of_group[key] = cap
+        by_cap[cap].append(grows)
+    langs = sorted({str(r.get("language")) for r in rows if r.get("language")})
+    lang_opts = '<option value="">All languages</option>' + "".join(
+        f'<option value="{esc(x)}">{esc(_lang_name(x))}</option>' for x in langs)
+    present_caps = [c for c in CAPABILITY_ORDER if by_cap.get(c)]
+    demo_opts = '<option value="">All demo types</option>' + "".join(
+        f'<option value="{esc(c)}">{esc(CAPABILITY_TITLES[c])}</option>' for c in present_caps)
+    sections_html = ""
+    for cap in CAPABILITY_ORDER + (ADVANCED_CAPABILITY,):
+        grows_list = by_cap.get(cap) or []
+        if not grows_list:
+            continue
+        cards = "".join(_demo_card_html(g, cap, identity, staging) for g in grows_list)
+        sec_id = ' id="advanced-section"' if cap == ADVANCED_CAPABILITY else ""
+        sections_html += (f'<section{sec_id} data-section="{esc(cap)}"><h2>{esc(CAPABILITY_TITLES[cap])}</h2>'
+                          f'<p class="blurb">{esc(CAPABILITY_BLURBS[cap])}</p>{cards}</section>')
+    status = identity.get("status_label") or identity.get("label") or identity.get("name") or "Research candidate"
+    subtitle = identity.get("subtitle") or (
+        "One shared phonetic backbone — the same model speaks many languages and voices. "
+        "Everything plays offline from this folder; no server or internet needed.")
+    n_players = 0
+    for r in rows:
+        for role in ("reference", "generated", "prompt"):
+            if ((r.get(role) or {}).get("audio")):
+                n_players += 1
+    gen_cfg = identity.get("generation_config") or {}
+    cfg_line = ", ".join(f"{k}={v}" for k, v in sorted(gen_cfg.items())) or "not recorded"
+    about = (
+        '<details class="about"><summary>About this pack</summary><dl>'
+        f'<dt>Demonstration model</dt><dd>{esc(identity.get("name"))}</dd>'
+        f'<dt>Status</dt><dd>{esc(status)}</dd>'
+        f'<dt>Checkpoint SHA-256</dt><dd><code>{esc(identity.get("checkpoint_sha256") or identity.get("export_sha256") or "—")}</code></dd>'
+        f'<dt>Weights / step</dt><dd>{esc(identity.get("weights") or "—")} / {esc(identity.get("step") or "—")}</dd>'
+        f'<dt>Generation</dt><dd>{esc(cfg_line)}</dd>'
+        f'<dt>Frontend</dt><dd>{esc(identity.get("frontend_id") or "see per-row Technical details")}</dd>'
+        f'<dt>Contents</dt><dd>{len(groups)} demos · {len(langs)} languages ({esc(", ".join(langs))}) · {n_players} audio players</dd>'
+        '<dt>Selection</dt><dd>Deterministic demonstration panel recorded in manifest.json — not a benchmark. '
+        'Players are loudness-normalised playback copies where labelled; raw copies are retained '
+        'in audio/raw__* and raw measures in QC_REPORT.json. Licences per recording: ATTRIBUTION.md.</dd>'
+        '</dl></details>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(identity.get("name"))} — listening gallery</title>
+<title>UPB — Universal Phonetic Backbone · listening gallery</title>
 <style>
-body{{font-family:system-ui,-apple-system,sans-serif;max-width:1240px;margin:1.2rem auto;padding:0 1rem;background:#0b1220;color:#e5e7eb;line-height:1.4}}
-h1{{font-size:1.5rem}}h2{{margin-top:1.6rem;font-size:1.15rem}}table{{width:100%;border-collapse:collapse}}
-th,td{{border-bottom:1px solid #334155;padding:.45rem .5rem;text-align:left;vertical-align:top;font-size:.92rem}}
-td code{{color:#bfdbfe;word-break:break-word}}audio{{width:180px;max-width:100%}}.muted{{color:#94a3b8;font-size:.85rem}}
-.badge{{display:inline-block;border-radius:4px;padding:0 .4rem;font-size:.72rem;color:#fff;background:#64748b;margin-left:.3rem}}
-.badge.PASS{{background:#15803d}}.badge.WARN{{background:#b45309}}.badge.FAIL{{background:#b91c1c}}
-.who h4{{margin:.1rem 0 .3rem;font-size:.85rem;color:#cbd5e1}}nav a{{color:#93c5fd;margin-right:.6rem}}
-.filters{{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1rem 0}}select,input{{font-size:1rem;padding:.3rem}}
-.exp{{background:#3f1d1d;border-left:4px solid #f87171;padding:.7rem 1rem}}
+body{{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:0 auto;padding:1rem;background:#0b1220;color:#e5e7eb;line-height:1.45}}
+h1{{font-size:1.55rem;margin:.2rem 0 .3rem}}h2{{margin-top:1.8rem;font-size:1.15rem}}h3{{font-size:1.02rem;margin:.15rem 0 .35rem}}
+.subtitle{{color:#cbd5e1;margin:.2rem 0 .6rem;max-width:46rem}}
+.badges{{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}}
+.badge{{display:inline-block;border-radius:999px;padding:.18rem .7rem;font-size:.8rem;background:#1e3a8a;color:#dbeafe}}
+.badge.offline{{background:#134e4a;color:#ccfbf1}}
+.model-line{{color:#94a3b8;font-size:.88rem;margin:.35rem 0}}
+.muted{{color:#94a3b8;font-size:.86rem}}code{{color:#bfdbfe;word-break:break-word}}
+.blurb{{color:#94a3b8;font-size:.9rem;margin:.15rem 0 .5rem;max-width:46rem}}
+.controls{{position:sticky;top:0;background:#0b1220;padding:.6rem 0;z-index:3;display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;border-bottom:1px solid #1e293b}}
+.controls label{{display:flex;flex-direction:column;font-size:.82rem;color:#94a3b8;gap:.15rem;flex:1 1 150px;min-width:0}}
+select,button{{font-size:1rem;padding:.45rem .6rem;border-radius:8px;border:1px solid #334155;background:#111c30;color:#e5e7eb;min-height:44px;min-width:0;max-width:100%}}
+.demo-card,.voice{{min-width:0}}
+.srcnote,.ipa-line,dd,code,.vlabel,.req,.banner,.note,h3{{overflow-wrap:anywhere}}
+button[aria-pressed="true"]{{background:#1e3a8a;border-color:#3b82f6}}
+.demo-card{{border:1px solid #334155;border-radius:12px;padding:.85rem .95rem;margin:.7rem 0;background:#111c30}}
+.eyebrow{{color:#93c5fd;font-size:.78rem;margin:0 0 .1rem;text-transform:uppercase;letter-spacing:.04em}}
+.req{{font-size:1.16rem;line-height:1.35;margin:.25rem 0 .4rem}}
+.req.na{{color:#fbbf24;font-size:.98rem}}
+.ipa-line{{color:#cbd5e1;font-size:.86rem;margin:.25rem 0 .5rem}}
+.banner{{background:#2b2110;border-left:4px solid #f59e0b;padding:.5rem .7rem;font-size:.9rem;margin:.5rem 0}}
+.voice{{border-top:1px solid #1e293b;padding:.55rem 0 .35rem;margin-top:.45rem}}
+.voice.human{{border-top:none}}
+.vlabel{{font-weight:600;font-size:.92rem;color:#e2e8f0;margin-bottom:.3rem}}
+.vlabel.small{{font-size:.82rem;color:#94a3b8}}
+audio{{width:100%;height:42px;display:block}}
+.wave{{width:100%;height:34px;display:block;margin-top:.15rem}}
+.srcnote{{color:#64748b;font-size:.72rem;margin:.15rem 0 0;word-break:break-all}}
+.tags{{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0 .1rem}}
+.chip{{display:inline-block;border-radius:999px;padding:.1rem .55rem;font-size:.74rem;background:#1e293b;color:#cbd5e1;border:1px solid #334155}}
+.note{{color:#fca5a5;font-size:.87rem;margin:.3rem 0}}
+.prompt{{margin-top:.4rem}}
+.adv-block{{border-top:1px dashed #475569;margin-top:.6rem;padding-top:.3rem}}
+.adv-title{{color:#94a3b8;font-size:.84rem;margin:.3rem 0}}
+body:not(.advanced) .adv-block{{display:none}}
+body:not(.advanced) #advanced-section{{display:none}}
+details.tech,details.about{{margin-top:.6rem}}
+details summary{{cursor:pointer;color:#93c5fd;font-size:.9rem;padding:.3rem 0}}
+dl{{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.15rem .8rem;font-size:.84rem;margin:.4rem 0}}
+dt{{color:#94a3b8}}dd{{margin:0;word-break:break-word}}
+.techrow h5{{margin:.7rem 0 .2rem;font-size:.9rem}}
+@media (max-width:640px){{body{{padding:.7rem}}h1{{font-size:1.3rem}}.req{{font-size:1.08rem}}dl{{grid-template-columns:1fr}}dt{{margin-top:.35rem}}select{{max-width:52vw}}}}
 </style></head><body>
-<h1>Listening gallery — {esc(identity.get("name"))}</h1>
-{('<p class="exp"><b>EXPERIMENTAL</b> — ' + esc(label) + '</p>') if label else ''}
-<p class="muted">Checkpoint SHA-256 <code>{esc(identity.get("checkpoint_sha256") or identity.get("export_sha256") or "—")}</code>;
-weights {esc(identity.get("weights") or "—")}; step {esc(identity.get("step") or "—")};
-generation: {esc(cfg_line)}; frontend: {esc(identity.get("frontend_id") or "see manifest rows")}.</p>
-<p class="muted">Demonstration panel selected by the recorded criterion in <code>manifest.json</code> — not a benchmark, no cherry-picking claim.
-Players use loudness-normalised playback copies where applied; raw copies are retained in <code>audio/raw__*</code> and raw measures in <code>QC_REPORT.json</code>.</p>
-<nav>{nav}</nav>
-<div class="filters">
+<h1>UPB — Universal Phonetic Backbone</h1>
+<p class="subtitle">{esc(subtitle)}</p>
+<div class="badges"><span class="badge">{esc(status)}</span><span class="badge offline">Offline audio demo</span></div>
+<p class="model-line">Demonstration model: <b>{esc(identity.get("name"))}</b>{(' — ' + esc(identity.get("label"))) if identity.get("label") else ''}</p>
+<div class="controls">
 <label>Language <select id="f_lang">{lang_opts}</select></label>
-<label>Category <select id="f_cat">{cat_opts}</select></label>
-<label>Search text/IPA/contrast <input id="f_q" type="search" placeholder="filter rows"></label>
+<label>Demo type <select id="f_demo">{demo_opts}</select></label>
+<button id="f_adv" type="button" aria-pressed="false">Research / Advanced</button>
 <span id="count" class="muted"></span></div>
-{by_lang_sections}
-{section("Challenge and failures", challenge, "TTS QC failures, frame caps and challenge rows — listed, never hidden.")}
-{section("Diagnostic (reference problems)", diagnostic, "Rows whose human reference failed QC or whose licence is unverifiable; reasons recorded per row.")}
-{section("Not selected", excluded, "Candidates outside the per-language demonstration quota (see manifest.json for the full pool).")}
+{sections_html}
+{about}
 <script>
-function upd(){{var l=document.getElementById('f_lang').value,c=document.getElementById('f_cat').value,q=document.getElementById('f_q').value.toLowerCase();var n=0;
-document.querySelectorAll('tr.row').forEach(function(r){{var ok=(!l||r.dataset.lang==l)&&(!c||r.dataset.cat==c)&&(!q||r.dataset.search.indexOf(q)>=0);r.style.display=ok?'':'none';if(ok)n++;}});
-document.getElementById('count').textContent=n+' rows shown';}}
+function upd(){{var l=document.getElementById('f_lang').value,c=document.getElementById('f_demo').value,adv=document.body.classList.contains('advanced'),n=0;
+document.querySelectorAll('.demo-card').forEach(function(card){{var ok=(!l||card.dataset.lang==l)&&(!c||card.dataset.cap==c);card.style.display=ok?'':'none';
+if(ok&&!(card.closest('#advanced-section')&&!adv))n++;}});
+document.querySelectorAll('section[data-section]').forEach(function(s){{var vis=false;s.querySelectorAll('.demo-card').forEach(function(card){{if(card.style.display!='none')vis=true;}});s.style.display=vis?'':'none';}});
+document.getElementById('count').textContent=n+' demos shown';}}
 document.getElementById('f_lang').addEventListener('change',upd);
-document.getElementById('f_cat').addEventListener('change',upd);
-document.getElementById('f_q').addEventListener('input',upd);upd();
+document.getElementById('f_demo').addEventListener('change',upd);
+document.getElementById('f_adv').addEventListener('click',function(){{var on=document.body.classList.toggle('advanced');this.setAttribute('aria-pressed',on?'true':'false');upd();}});
+upd();
 </script>
 </body></html>
 """
