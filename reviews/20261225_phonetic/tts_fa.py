@@ -45,7 +45,7 @@ def main():
     import numpy as np
     import soundfile as sf
     import torch
-    from kab_probe import to_ids
+    from kab_probe import NEUTRAL, to_ids
     from scipy.signal import resample_poly
     from stit.ctc_tail import expected_phones, viterbi_states
     from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
@@ -106,6 +106,7 @@ def main():
 
     VOW = {"ɑ", "ɛ", "i", "ɔ", "u", "ɐ", "ə", "ɨ", "ɯ", "ʊ", "ɪ", "ʌ", "æ", "ɒ", "a", "e", "o"}
     scores = {"lab": [], "cor": [], "vel": []}
+    TOKENS = []
     n_items = 0
     for tr in traces:
         fn = tr.get("filename")
@@ -120,11 +121,14 @@ def main():
                 wavp = cand
                 break
         if wavp is None:
-            g = glob.glob(os.path.join(EV_DIR, "wav", stem + "*"))
+            g = glob.glob(os.path.join(EV_DIR, "wav", "*" + stem + "*"))
             wavp = g[0] if g else None
         if wavp is None:
             continue
         toks = [p for w in (row.get("ipa") or "").split() for p in expected_phones(w)]
+        # alignment-only: strip combining tilde, drop phones absent from vocab
+        toks = [t.replace("̃", "") for t in toks]
+        toks = [t for t in toks if t in voc or t.replace("ː", "") in NEUTRAL]
         ids, _, _ = to_ids(toks, voc, neutral=True)
         if ids is None or len(ids) < 3:
             continue
@@ -156,6 +160,8 @@ def main():
             m, thr = models[place]
             s = float(ridge_pred(m, feat[None].astype(np.float64))[0])
             scores[place].append(s)
+            TOKENS.append({"filename": fn, "tok": tok, "place": place,
+                           "ctx": ctx, "h16": feat.astype(np.float32).tolist()})
         if n_items % 25 == 0:
             print("items", n_items, {k: len(v) for k, v in scores.items()}, flush=True)
     res = {"n_items": n_items, "devices": dev}
@@ -167,6 +173,11 @@ def main():
                       "score_median": float(np.median(arr)) if len(arr) else None}
     with open(OUT, "w") as fh:
         json.dump(res, fh, indent=1)
+    tok_out = OUT.replace("tts_fa_v1.json", "tts_tokens_pt_v1.jsonl")
+    with open(tok_out, "w") as fh:
+        for t in TOKENS:
+            fh.write(json.dumps(t) + "\n")
+    print("tokens written", len(TOKENS), tok_out)
     print(json.dumps(res, indent=1))
 
 
