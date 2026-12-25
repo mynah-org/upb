@@ -47,6 +47,17 @@ All 7 DE cells PASS (debase…demismatch). Linear probes: suffix AUC
 0.89–1.00; deconfounded AUCs 0.33–0.51. Base MAE 0.068–0.146 by tap
 (L4 best). The PT F3 falsification replicates independently in DE.
 
+## Text-side cells (MEASURED, PT)
+
+Manifest-level perturbations (acoustics = own GT fixed; text prefix
+perturbed): pttextsuffix / pttextmismatch / pttextextend all PASS
+(100 items each). BASE-only linear probes: terminal AUC vs BASE
+0.29–0.49 at every tap (suffix 0.42–0.48, mismatch 0.29–0.49);
+false-complete 0.94–1.00. With acoustics fixed, hidden states still
+do not register text-plan divergence — the probe reads the fed
+acoustics. Text-side specificity (the induction-(a) killer gates)
+also fails on the frozen backbone.
+
 ## DEV screen (stit.ctc_completeness/0 on ES cache, MEASURED)
 
 Cache: 241 ES items × battery-v4 variants (worker CPU recogniser
