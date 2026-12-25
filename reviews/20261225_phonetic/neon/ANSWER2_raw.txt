@@ -1,0 +1,159 @@
+END OF INPUT CONFIRMED 1 files
+
+*(Inlined: `probe_multiclass_v3.json`. Missing/unavailable: `reviews/20261225_phonetic/probe_codec_v1.json`; no extraction, splitting, acoustic-feature, codec-eval, or training scripts were inlined.)*
+
+---
+
+## Classification of Material Statements
+
+### MEASURED (directly verifiable from `probe_multiclass_v3.json`)
+- **Per-place multiclass `h16` on real audio (test split as constructed)**:
+  - `lab`: `n_pos_te=105`, `recall_ej=0.943` (99/105), `FA_ASP=0.021` (2/96), `FA_VOI=0.034` (23/680), `FA_HULL=0.143` (1/7), `auc_pooled=0.988`, `ba_pooled=0.955`.
+  - `cor`: `n_pos_te=196`, `recall_ej=0.781` (153/196), `FA_ASP=0.077` (13/169), `FA_VOI=0.078` (37/475), `FA_HULL=0.182` (2/11), `auc_pooled=0.924`, `ba_pooled=0.851`.
+  - `vel`: `n_pos_te=27`, `recall_ej=0.963` (26/27), `FA_ASP=0.012` (2/171), `FA_VOI=0.026` (5/196), `FA_HULL=0.125` (1/8), `auc_pooled=0.997`, `ba_pooled=0.971`.
+- **DEV-calibrated threshold failure on real test set**: On `h16`, `FA_HULL` exceeds the `0.10` target in **all three places** (`0.143`, `0.182`, `0.125`), and `cor` `FA_ASP` (`0.077`) also exceeds `0.05`.
+- **Extreme `HULL` test-set under-sampling**: Only `7 + 11 + 8 = 26` `HULL` test tokens appear in `probe_multiclass_v3.json` (0.9%–2.1% of test negatives per place), while `VOI` comprises **86.8%** (`lab`), **72.5%** (`cor`), and **52.3%** (`vel`) of test negatives. By direct calculation, `ba_pooled` is the unweighted mean of `recall_ej` and *count-pooled* negative specificity, so it is dominated by `VOI`.
+- **`acoustic` arm failure (omitted from prompt prose)**: Pure acoustic features perform at chance on `lab` (`auc_pooled=0.511`, `recall_ej=0.019`) and `cor` (`auc_pooled=0.537`, `recall_ej=0.046`), and yield `recall_ej=0.000` on `vel` (`auc_pooled=0.723`, `ba_pooled=0.499`). Adding acoustic features to `h16` (`h16_acoustic`) changes pooled AUC by `<0.001`.
+- **`h16` outperforms `h20` on recall/BA** at calibrated thresholds across all three places (`lab` BA `.955` vs `.908`; `cor` `.851` vs `.808`; `vel` `.971` vs `.959`), though `h20` has lower `cor` `FA_ASP` (`.036`) and `FA_HULL` (`0/11`).
+
+### UNVERIFIED (claimed in prompt prose, not auditable from this bundle)
+- **All Mimi codec round-trip numbers** (`lab RT AUC .889–.911`, `lo>=.83`, `BA .82–.83`, `FA_ASP .107`; `vel RT AUC .979–.981`, `lo>=.96`, `BA .93–.96`, `FA_ASP .014–.125`; `cor RT AUC .810–.818`, `lo .754`, `BA .66–.70`), because `probe_codec_v1.json` is missing. Codec-tier `FA_HULL`, `n`, threshold provenance, and bootstrap unit are unknown.
+- **Total extracted token counts** (`EJ 2684`, `ASP 3398`, `VOI 7800`, `HULL 9496`), binary shortcut numbers (`hull FA 0.86–0.93`, `cross-place AUC 0.065`), sentence-disjoint split implementation, and CTC Viterbi alignment coverage/drop rates.
+- **Encoder representation of `ʼ`** (whether `pʼ/tʼ/kʼ` share a compositional modifier or are atomic tokens) and Georgian letter-route IPA alignment cleanliness.
+- **Mechanism context numbers** (Variant-(a) deranged-prefix `AUC ~0.50`, natural premature-stop `AUC .72` with medians `.841` vs `.885`, M3 word-granular emission `AUC .681`).
+
+### HYPOTHESIS (causal interpretations requiring verification)
+- That `h16` detects local glottalic/ejective articulation rather than exploiting **speaker leakage** (FLEURS lacks `speaker_id`), **corpus/channel/language shortcuts** (`FLEURS ka` vs `it/es/cs` anchor `HULL`), or **wide-context lexical/coarticulatory cues** (strongly suspected because the local `acoustic` arm is at chance).
+- That `lab+vel` codec performance transfers to **synthesized TTS outputs** (where the Georgian-vs-anchor channel cue disappears and `FA_HULL` could spike).
+- That `qʼ` exclusion + self-split prompts yield clean IPA-controlled acquisition without speaker/prompt-copying shortcuts or EOS degradation.
+
+---
+
+## Q1. Does the current measurer justify queueing a small Georgian acquisition screen now?
+
+**No — HOLD GPU queueing pending a short, bounded CPU diagnostic and repair pass.**
+
+Even under a downgraded claim ceiling (marking-level, sentence-disjoint, provisional speaker status, non-MIT letter-route IPA), **five concrete defects in `probe_multiclass_v3.json` and the missing codec artifact would render any GPU acquisition screen INCONCLUSIVE**:
+
+1. **Missing codec evidence + `FA_ASP` gate failure on Mimi RT**: `probe_codec_v1.json` is absent. Even taking the prompt's numbers at face value, `lab` RT `FA_ASP = 0.107` and `vel` RT `FA_ASP` up to `0.125` **exceed the `<= 0.05` calibration criterion by 2–2.5×** (a 5–10× inflation from real audio), and codec-tier `FA_HULL` is unreported.
+2. **Catastrophic `HULL` test-size bug (`26` test tokens out of `9,496` extracted = `0.27%`)**: With `n = 7/11/8`, exact 95% Clopper-Pearson upper bounds on `FA_HULL` exceed **50%** in all three places (`lab` `[0.004, 0.579]`, `cor` `[0.023, 0.518]`, `vel` `[0.003, 0.527]`). Because plain unaspirated `[p t k]` is the primary failure mode of a TTS model attempting ejectives, an unverified `FA_HULL` destroys the ability to distinguish real ejective acquisition from plain voiceless stops.
+3. **Underpowered `vel` test set (`n_pos_te = 27`)**: One token is `3.7 pp` of recall (`26/27` -> 95% CI `[0.810, 0.999]`), and `27` vs `105` (`lab`) / `196` (`cor`) is suspiciously small given Georgian phoneme frequencies and `2684` total EJ tokens.
+4. **Unexplained `acoustic` arm collapse (`AUC 0.51–0.54` on `lab/cor`, `recall 0–4.6%`)**: Real ejectives have clear burst/silent-gap/VOT/glottalization acoustics. Chance-level acoustic performance strongly suggests either **(a)** CTC span localization is temporally shifted off the stop release (meaning `h16` is succeeding via wide-context transformer attention over surrounding vowels/words/speakers rather than the stop burst!), or **(b)** the acoustic extractor is broken. If (a) is true, `h16` is not a valid local phonetic measurer for TTS evaluation.
+5. **No pseudo-speaker audit and no TTS-domain baseline FA check**: Without speaker clustering on FLEURS `ka`, sentence-disjoint splits leak speakers; without checking `D3a@3000` baseline TTS outputs on plain `[p t k]` and `[pʰ tʰ kʰ]`, you do not know whether the probe already fires spuriously on Mimi-synthesized speech.
+
+### Minimal CPU Work Required Before Queueing
+1. **Fix the `HULL` split bug and audit `vel` counts**: Restore `HULL` test `n >= 200` per place (from the 9,496 tokens) and log exact extraction/filtering/alignment-drop tables per place × class (including why `vel` shrank to `27`).
+2. **Diagnose the `acoustic` arm (`AUC 0.51`)**: Inspect CTC-localized span timestamps against waveforms/spectrograms on 15–20 random tokens (`EJ/ASP/HULL`), verify alignment coverage per class, and test whether `h16` retains accuracy when restricted to a tight local window (or when utterance context outside ±100 ms is masked/replaced) to rule out wide-context/lexical shortcuts.
+3. **Pseudo-speaker-disjoint evaluation (CPU)**: Embed FLEURS `ka` utterances with a frozen SV model (e.g., ECAPA/WavLM-SV), cluster conservatively so same-speaker utterances stay in one fold, and re-score `h16` on pseudo-speaker-disjoint splits. Report **worst-class** metrics (`min AUC`, `max FA`, especially `FA_ASP` and `FA_HULL`) alongside `ba_pooled`, with **cluster-bootstrap (pseudo-speaker/utterance)** 95% CIs.
+4. **Produce and verify `probe_codec_v1.json`**: Include `FA_HULL`, `FA_ASP`, `FA_VOI`, `recall_ej`, and `n` on Mimi round-trip. Test whether training the probe on **real + Mimi RT** data fixes the 5–10× `FA_ASP` jump (and possibly lifts `cor` above the codec gate!). Also run the probe on existing **baseline `D3a@3000` TTS outputs** (plain `ES/PT` `[p t k]` and `DE` `[pʰ tʰ kʰ]`) to verify low baseline FA in the actual TTS domain (0 GPU-h if outputs exist; tiny inference otherwise).
+
+---
+
+## Q2. Screen Design Critique & Missed Confounders
+
+Evaluating the proposed screen (`D3a@3000`, doses `100/250/500/1000` + `FS0` replay-only to `1000`, FLEURS `ka` ejective rows with `qʼ` excluded, self-split prompts `>=5s`, `DE+ES+PT+AR+PV` replay, EOS hooks):
+
+### 1. The H3 Tension (`lab+vel` trained -> `cor` `tʼ` held out)
+- **Do NOT use `cor` (`tʼ`) as a confirmatory H3 cell while its measurer fails the codec gate.** Under UPB Rule 5, an unvalidated cell is automatically **INCONCLUSIVE** — and excluding all Georgian utterances containing `tʼ` (plus all containing `qʼ`) will severely shrink the FLEURS `ka` train set for zero confirmatory payoff.
+- **Two cleaner alternatives**:
+  - **If H3 is required in this screen**: **Hold out `lab` (`pʼ`)** and train on `cor + vel` (`tʼ, kʼ`, still excluding `qʼ` utterances). `lab` has a 4× larger test set than `vel` (`105` vs `27`), a stronger codec measurer than `cor`, and keeping `tʼ` preserves far more Georgian training utterances (Georgian `ტ` is much more frequent than `პ`). First verify `pʼ/tʼ/kʼ` share a **factored ejective modifier** in `upbn` — if they are atomic embeddings, H3 is mechanically impossible!
+  - **If the primary goal is an acquisition screen**: Separate **H1/H2 (in-place acquisition + IPA controllability + host-voice reuse)** from **H3 (zero-shot place transfer)**. Train on all non-`qʼ` places (`lab+cor+vel`), read out `lab` and `vel` as primary and `cor` as exploratory, and run H3 only once the held-out place's measurer passes codec gates.
+
+### 2. Confounders Missed by the Current Design
+1. **Self-split within utterance (`first >=5s` prompt, remainder target)**:
+   - **Prompt-language / acoustic copying shortcut**: Same utterance means same speaker, channel, prosody, and often **other ejectives already present in the first 5 s**. During training, the model can learn "emit ejectives when the voice prompt is Georgian/ejective-bearing" rather than conditioning on the IPA `ʼ` token. During eval, same-utterance prompts inflate recall via in-context copying.
+   - **Duration & mid-sentence truncation bias**: Filtering for utterances long enough to split at `>=5s` biases training toward long clips and creates **unnatural mid-sentence target starts**, directly perturbing sentence-onset prosody and EOS statistics.
+   - **Required controls**: Cut strictly at silence/VAD boundaries (never mid-word); at eval, **mandatory split between (a) cross-utterance Georgian prompts and (b) non-Georgian host prompts (`DE/ES/PT/AR/PV`)**, plus a **minimal-pair IPA toggle test** (identical prompt + identical Georgian frame, flipping `pʼ <-> pʰ` and `kʼ <-> kʰ` in input IPA) to prove IPA control rather than prompt copying.
+2. **Donor filtering to "ejective rows" without Georgian negative contrasts**:
+   - If the donor over-samples ejectives relative to Georgian aspirated (`pʰ tʰ kʰ`) and voiced (`b d g`) stops, the model can adopt a blanket "Georgian -> ejective" bias that raises `EJ` recall while blowing up `FA_ASP`. Check the exact `EJ:ASP:VOI` ratio in the surviving donor pool and evaluate paired `recall_EJ` + `FA_ASP` on the **same Georgian speakers/minimal pairs**.
+3. **Retroactive interference on replay plain stops (`ES/PT` `[p t k]`, `DE` `[pʰ tʰ kʰ]`)**:
+   - Acquiring `pʼ/kʼ` can corrupt plain voiceless stops in `ES/PT` (the exact `HULL` class!) or aspirated stops in `DE`. Add a mandatory **replay-stop FA readout** on synthesized `ES/PT` `[p t k]` and `DE` `[pʰ tʰ kʰ]` at every dose.
+4. **Utterance-level vs token-level `qʼ` exclusion & surviving donor size**:
+   - Confirm `qʼ` exclusion drops **whole utterances** (never strips `qʼ` from transcripts), and pre-register the exact surviving utterance/token count and **donor:replay mixing ratio** so 1000 steps does not silently mean 100+ epochs over 50 Georgian clips (memorization + EOS drift).
+5. **Matched step controls & LR trajectory**:
+   - Save and evaluate **`FS0` replay-only at all four doses (`100/250/500/1000`)**, not just `1000`, so every dose has a step-matched control. Note explicitly that `100/250/500` inside a 1000-step cosine decay schedule are not LR-equivalent to standalone short runs (or use constant LR + warmup for a clean dose-response).
+6. **Letter-route IPA edge cases**:
+   - Enforce fail-closed filtering on numbers, Latin loanwords, punctuation/unmapped characters, and report consonant-cluster vs singleton ejective performance separately.
+
+---
+
+## Q3. EOS-Suppression Oracle (`PT100`, EOS silenced, cap 375) vs Natural Stops
+
+### Discriminating Analysis ("Content Delivered if EOS Delayed" vs "Babble After Completion")
+Perform a **paired, time-resolved comparison** on the identical-prefix captures, stratified into **(i) premature natural stops** (missing trailing target words $W_{\text{miss}}$) and **(ii) already-complete natural stops** (essential negative control defining the model's normal post-completion silence/babble signature!):
+
+1. **Ordered Tail Recovery Rate (TRR) vs Post-Recovery Excess**:
+   - Align ASR transcripts (pinned `stit.asrtext` / CTC) of the natural clip $[0, t_{\text{nat}}]$ and progressive prefixes of the suppressed clip $[0, t_{\text{nat}} + \Delta]$ monotonically against the reference text.
+   - Measure:
+     - **Ordered TRR**: fraction of $W_{\text{miss}}$ recovered in order before acoustic/ASR breakdown, and **Exact-Tail Completion Rate** (fraction of premature utterances reaching the final target word cleanly).
+     - **Windowed WER / Insertion / Repetition rate** in two distinct intervals: the **recovery window** $[t_{\text{nat}}, t^*]$ (up to last matched target word $t^*$) vs the **post-completion tail** $[t^*, 375]$.
+     - **Boundary continuity at $t_{\text{nat}}$**: speech-energy / VAD gap duration immediately around $t_{\text{nat}}$, ASR posterior confidence, and whether an interrupted word resumes smoothly vs restarts/stutters/repeats an earlier phrase.
+2. **Paired Internal `p_eos(t)` Trajectory Analysis** (evaluated passively on the suppressed rollouts):
+   - Compare $p_{\text{eos}}(t_{\text{nat}})$ against $\min_{t \in (t_{\text{nat}}, t^*)} p_{\text{eos}}(t)$ and $p_{\text{eos}}(t^*)$:
+     - **Transient false spike**: $p_{\text{eos}}$ dips back down after $t_{\text{nat}}$ while $W_{\text{miss}}$ is spoken, then rises cleanly at $t^*$.
+     - **Saturated/flat plateau**: $p_{\text{eos}}$ remains high ($\ge 0.85$) across $t_{\text{nat}} \dots t^*$, showing no separation between premature and true completion.
+   - Stratify results by **pause presence at $t_{\text{nat}}$**, **elapsed frame $t_{\text{nat}}$**, and **number of missing words $|W_{\text{miss}}|$**.
+
+### Diagnostic Mapping to Remediation Choice
+- **Pattern 1 — High ordered TRR + clean $[t_{\text{nat}}, t^*]$ audio + transient $p_{\text{eos}}$ spike (clear margin between $t_{\text{nat}}$ and $t^*$):**
+  - *Conclusion*: Backbone trajectory is intact; defect is a local EOS-triggering / pause-sensitivity error.
+  - *Remediation*: **Threshold / hysteresis / persistence controller** (validated on the already-complete control subset so it does not leak post-$t^*$ babble) or lightweight EOS-head recalibration. No backbone trajectory training needed.
+- **Pattern 2 — High ordered TRR + clean $[t_{\text{nat}}, t^*]$ audio + flat/high $p_{\text{eos}}$ across $t_{\text{nat}} \dots t^*$ (matching the reported `.841` vs `.885` overlap):**
+  - *Conclusion*: Backbone knows how to finish the content, **but the EOS readout representation lacks a completion/progress margin** — static threshold/persistence tuning will fail the precision-recall trade-off (either still stopping early or babbling past $t^*$).
+  - *Remediation*: **Temporal-progress supervision of EOS head / minimal backbone adaptation (Q4)**, NOT a heuristic threshold hack.
+- **Pattern 3 — Low TRR ($\approx 0$) + immediate silence, repetition loops, or unintelligible babble right after $t_{\text{nat}}$:**
+  - *Conclusion*: **Backbone trajectory / text-alignment itself collapsed before or at $t_{\text{nat}}$**; EOS fired as a downstream symptom.
+  - *Remediation*: **No EOS threshold, controller, or frozen-head fix can recover lost content.** Requires **backbone trajectory/duration/alignment training** (and inspecting training-length distribution / exposure bias).
+- **Pattern 4 — Mixed**: Quantify the **recoverable fraction** (Pattern 1+2 share); that fraction is the strict ceiling on any EOS-side fix.
+
+---
+
+## Q4. Smallest Discriminating Level-II Feasibility Screen (<3 GPU-h, No Human Ratings)
+
+**Objective**: Discriminate whether weak temporal/EOS signals (Variant-(a) `AUC .72`, M3 `AUC .681`) reflect **(H_readout)** a nonlinearly accessible signal already inside the frozen backbone, or **(H_repr)** a missing temporal/lexical-progress representation requiring minimal backbone adaptation — **without claiming EOS efficacy**.
+
+### Deconfounded Supervision & Evaluation (from QA'd anchor `words[]`)
+Train and evaluate on **speaker/utterance-disjoint** QA'd anchor splits (STIT QC + high-confidence forced alignment) using two text-grounded targets per frame $t$:
+1. **Word-emission event** $y_{\text{emit}}(t)$ (directly comparable to M3's `.681`).
+2. **Remaining-word state** $y_{\text{rem}}(t) \in \{0, 1, 2, 3+\}$ words remaining (specifically scoring binary `0 words left` vs `>=2 words left`).
+
+**Critical Deconfounder (Elapsed-Time-Matched Pairs)**: Evaluate `0 left` vs `>=2 left` on **pairs of utterances matched at the exact same elapsed frame $t$** (different total utterance lengths). A pure elapsed-time/positional shortcut gets **AUC = 0.50** here; also compute an explicit CPU **`f(t)` elapsed-time-only baseline** on all metrics.
+
+### Minimal 4-Arm Matrix (~1.8–2.5 GPU-h total, 1 seed, same parent/split/steps e.g. 500–1000 steps)
+1. **`L0-lin` (~0.15 GPU-h)**: Frozen backbone + linear head on the EOS/M3 tap (exact M3 baseline).
+2. **`L1-mlp` (~0.20 GPU-h)**: Frozen backbone + small 2-layer MLP (or multi-layer frozen tap) on the same frozen states. Tests **H_readout**.
+3. **`L2-adapt` (~0.80 GPU-h)**: Minimal surgical adaptation — e.g., **LoRA ($r=8$) on the last 2–4 transformer blocks** + linear head — trained with **joint objective $\mathcal{L}_{\text{FM}} + \lambda \mathcal{L}_{\text{temp}}$** (keeping $\mathcal{L}_{\text{FM}}$ active so temporal supervision cannot destroy synthesis!).
+4. **`L2-ctrl` (~0.70 GPU-h, mandatory matched control)**: Exact same trainable LoRA parameters, data, steps, LR, and seed as `L2-adapt`, but **$\lambda = 0$ (FM-only)**, followed by fitting the same frozen linear probe on top. Separates temporal-supervision gain from extra FM fine-tuning on the anchor pool.
+5. **Free-running transfer eval (~0.40 GPU-h)**: Generate ~100 held-out anchor utterances free-running from `L0/L1/L2-adapt/L2-ctrl`, align realized words via ASR/CTC, and evaluate the same temporal probes + ASR WER + held-out FM loss (testing whether teacher-forced gains survive exposure bias!).
+
+### Human-Rating-Free, Fail-Closed Decision Gates
+- **G1 (Deconfounded Progress)**: Elapsed-time-matched `0 vs >=2 words left` AUC `>= 0.80` (utterance-bootstrap 95% lower bound `>= 0.75`) and beating the CPU `f(t)` baseline by `>= +0.25`.
+- **G2 (Word-Emission & Exposure-Bias Retention)**: Held-out teacher-forced word-emission AUC `>= 0.80` (clearing M3's gate from `.681`), AND free-running AUC `>= 0.75`.
+- **G3 (FM / Acoustic Non-Regression for `L2-adapt`)**: Held-out FM loss and free-running ASR WER of `L2-adapt` do not regress vs `L2-ctrl` (e.g., $\Delta\text{WER} \le +0.5\text{ pp}$ and no STIT QC degradation).
+- **Discriminating Readout**:
+  - `L1-mlp` passes G1–G2 and within `0.03` AUC of `L2-adapt` -> **H_readout** (upgrade head/tap only; keep backbone frozen).
+  - `L0-lin` & `L1-mlp` fail G1–G2, while `L2-adapt` passes G1–G3 and beats `L2-ctrl` by `>= +0.08` AUC -> **H_repr** (minimal joint temporal supervision works without harming FM; ready for EOS testing once `R_oracle` arrives).
+  - Otherwise -> **NEGATIVE** for this supervision/scope.
+- **Claim ceiling**: Representation learnability & FM non-regression ONLY; **zero EOS efficacy claim** until `R_oracle` unblocks `(c)`.
+
+---
+
+## Q5. Overstatements and Exact Numbers to Distrust
+
+1. **`"lab+vel codec-tier pass"` (OVERSTATEMENT + UNVERIFIED)**: `probe_codec_v1.json` is missing. Even using the prompt's numbers, `lab RT FA_ASP = .107` and `vel RT FA_ASP` up to `.125` **fail `FA_ASP <= .05` by 2–2.5×**, and `FA_HULL` on Mimi RT is omitted entirely.
+2. **All `FA_HULL` numbers (`.125–.182` on `h16`, `0.0` on `h20 cor`) — DISTRUST**: Evaluated on `n = 7, 11, 8` tokens (`0.27%` of the claimed `9,496` HULL tokens!). All `h16` estimates fail `<= 0.10`, and 95% CIs exceed `0.50`.
+3. **All `vel` test numbers (`AUC .997`, `BA .971`, `recall .963`) — DISTRUST**: Based on `n_pos_te = 27` (`26/27`, 95% CI `[0.810, 0.999]`).
+4. **Headline `ba_pooled` (`.955 / .851 / .971`) and `auc_pooled` — MISLEADING**: Diluted by `52%–87%` easy `VOI` negatives, masking `FA_HULL` (`12.5%–18.2%`) and `FA_ASP` inflation.
+5. **Omission of `acoustic` arm collapse (`AUC .511 / .537`, `recall .000–.046`)**: Serious unreported anomaly pointing to CTC span misalignment or broken acoustic features, calling `h16`'s locality into question.
+6. **`"recognizer-independent"` measurer (OVERSTATEMENT)**: Still relies on the pinned CTC recognizer for span localization (which can introduce class-dependent offsets and alignment-drop bias on TTS outputs) and uses an SSL encoder vulnerable to corpus/channel/speaker shortcuts. Call it a **"CTC-localized SSL probe"**.
+7. **Unverified prose metrics**: Binary shortcut (`hull FA 0.86–0.93`, `AUC 0.065`), Variant-(a) (`AUC ~0.50`, `AUC .72`, `.841 vs .885`), and M3 (`AUC .681`) lack inlined artifacts in this bundle.
+
+---
+
+## Verdict
+
+- **Georgian ejective acquisition screen (Q1–Q2): HOLD.** Do not enqueue GPU training until the minimal CPU pass fixes the `26/9,496` `HULL` split bug, explains `vel n=27` and `acoustic AUC=0.51`, runs pseudo-speaker-disjoint + Mimi-RT `FA_HULL`/`FA_ASP` verification (`probe_codec_v1.json` present and audited), and revises the screen design to eliminate the self-split prompt shortcut, add minimal-pair IPA + replay-stop FA controls, and resolve the `cor` H3 tension (either hold out `lab` if factored, or defer H3).
+- **EOS-suppression oracle analysis (Q3): PROCEED (CPU analysis).** Stratify premature vs already-complete controls using ordered tail recovery, post-$t^*$ excess, and passive $p_{\text{eos}}(t)$ trajectories before choosing between a controller, head/representation training, or backbone trajectory training.
+- **Level-II temporal-supervision feasibility screen (Q4): READY TO PREREGISTER** (independent of `R_oracle`, `<3 GPU-h`) once the elapsed-time-matched evaluation, `L2-ctrl` ($\lambda=0$) arm, free-running transfer check, and strict non-EOS claim ceiling are locked in.
+
+END OF REVIEW
