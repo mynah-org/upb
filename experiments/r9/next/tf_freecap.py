@@ -555,7 +555,7 @@ def main(argv: list[str]) -> int:
         return 4
     attn_dir = os.path.join(out, attn_out)
     probe_dir = os.path.join(out, "probe")
-    if float(_arg(rest, "--eos-threshold")) < SILENCED:
+    if not free_capture and float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
     if any(a.startswith(("--cfg=", "--seed=", "--lang-mode=")) for a in rest) \
@@ -1024,7 +1024,7 @@ def main(argv: list[str]) -> int:
         if skip:
             skip = False
             continue
-        if a in ("--attn", "--probe", "--suffix-swap", "--target-mismatch"):
+        if a in ("--attn", "--probe", "--suffix-swap", "--target-mismatch", "--free-capture"):
             continue
         if a in ("--tf-out", "--items", "--trim-content-end",
                  "--trim-frac", "--silence-continue",
@@ -1093,7 +1093,15 @@ def main(argv: list[str]) -> int:
     if ok:
         traces = [json.loads(l) for l in open(os.path.join(ev_out, "eos_traces.jsonl"))]
         arms = state["arms"]
-        if len(arms) != len(traces):
+        if free_capture:
+            if len(state["probe_counts"]) != len(traces):
+                receipt["error"] = (f"free probe items {len(state['probe_counts'])} "
+                                    f"!= traces {len(traces)}")
+                ok = False
+            else:
+                receipt["n_free_items"] = len(traces)
+                receipt["free_steps_total"] = int(sum(state["probe_counts"]))
+        elif len(arms) != len(traces):
             receipt["error"] = f"arms {len(arms)} != traces {len(traces)}"
             ok = False
     if ok:
@@ -1133,7 +1141,7 @@ def main(argv: list[str]) -> int:
         if stretch_kind != "0" and receipt["n_stretched"] == 0:
             receipt["error"] = "stretch run manipulated no item (no judged items?)"
             ok = False
-    if ok:
+    if ok and not free_capture:
         import eos_replay as er
         if er.FPS != FPS:
             receipt["error"] = f"eos_replay FPS {er.FPS} != tf_eos FPS {FPS}"
