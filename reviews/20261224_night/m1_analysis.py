@@ -85,7 +85,9 @@ def auc(pos, neg):
 KIND = {"ptbase": "base", "ptslow": "slow", "ptfast": "fast", "ptpause": "pause",
         "pttrunc": "trunc", "ptsuffix": "suffix", "ptmismatch": "mismatch",
         "debase": "base", "deslow": "slow", "defast": "fast", "depause": "pause",
-        "detrunc": "trunc", "desuffix": "suffix", "demismatch": "mismatch"}
+        "detrunc": "trunc", "desuffix": "suffix", "demismatch": "mismatch",
+        "pttextsuffix": "suffix", "pttextmismatch": "mismatch",
+        "pttextextend": "textextend"}
 
 def cell_arrays(root, cell, manifest_by_file):
     traces, items = load_cell(root, cell)
@@ -152,6 +154,11 @@ def cell_arrays(root, cell, manifest_by_file):
             speech_end_manip = T
         elif kind == "mismatch":
             p = np.zeros(n)
+            speech_end_manip = T
+        elif kind == "textextend":
+            # extended text ~+33% words (manifest construction); plan target
+            # advances over the extended denominator, acoustics end at T.
+            p = np.minimum(t, T) / (T * 1.33)
             speech_end_manip = T
         else:
             p = np.minimum(t, T) / T

@@ -1,0 +1,112 @@
+{
+ "feats": {
+  "z": {
+   "ptbase": {
+    "mae": 0.1341973097369271
+   },
+   "ptslow": {
+    "mae": 0.1298877922472126
+   },
+   "ptfast": {
+    "mae": 0.1374908027963028
+   },
+   "ptpause": {
+    "mae": 0.14744701839708946
+   },
+   "pttrunc": {
+    "mae": 0.12658803483141687
+   },
+   "ptsuffix": {
+    "mae": 0.11893136146922051,
+    "terminal_auc_vs_base": 0.6283386147578089,
+    "false_complete_at_base95": 0.8936170212765957
+   },
+   "ptmismatch": {
+    "mae": 0.518206012649478,
+    "terminal_auc_vs_base": 0.5857854232684473,
+    "false_complete_at_base95": 0.9574468085106383
+   }
+  },
+  "L4": {
+   "ptbase": {
+    "mae": 0.07685079345181516
+   },
+   "ptslow": {
+    "mae": 0.0907771894013561
+   },
+   "ptfast": {
+    "mae": 0.11236526125660047
+   },
+   "ptpause": {
+    "mae": 0.1021458808489296
+   },
+   "pttrunc": {
+    "mae": 0.07175658933314373
+   },
+   "ptsuffix": {
+    "mae": 0.08159571349900453,
+    "terminal_auc_vs_base": 0.4273426889995473,
+    "false_complete_at_base95": 0.9574468085106383
+   },
+   "ptmismatch": {
+    "mae": 0.44472827139562826,
+    "terminal_auc_vs_base": 0.3775464010864645,
+    "false_complete_at_base95": 0.9787234042553191
+   }
+  },
+  "L12": {
+   "ptbase": {
+    "mae": 0.09632799630882952
+   },
+   "ptslow": {
+    "mae": 0.09134598200804672
+   },
+   "ptfast": {
+    "mae": 0.12946990922634932
+   },
+   "ptpause": {
+    "mae": 0.11344831768810765
+   },
+   "pttrunc": {
+    "mae": 0.08646567407919986
+   },
+   "ptsuffix": {
+    "mae": 0.0839999030594931,
+    "terminal_auc_vs_base": 0.5033952014486193,
+    "false_complete_at_base95": 0.9574468085106383
+   },
+   "ptmismatch": {
+    "mae": 0.4083596218667423,
+    "terminal_auc_vs_base": 0.4400181077410593,
+    "false_complete_at_base95": 0.9361702127659575
+   }
+  },
+  "L20": {
+   "ptbase": {
+    "mae": 0.10019489454135369
+   },
+   "ptslow": {
+    "mae": 0.10435510913232231
+   },
+   "ptfast": {
+    "mae": 0.09514629665815404
+   },
+   "ptpause": {
+    "mae": 0.10749729275613557
+   },
+   "pttrunc": {
+    "mae": 0.09318752393295558
+   },
+   "ptsuffix": {
+    "mae": 0.09255375519116013,
+    "terminal_auc_vs_base": 0.5758261656858307,
+    "false_complete_at_base95": 0.9361702127659575
+   },
+   "ptmismatch": {
+    "mae": 0.4328989345637774,
+    "terminal_auc_vs_base": 0.526935264825713,
+    "false_complete_at_base95": 0.9574468085106383
+   }
+  }
+ }
+}

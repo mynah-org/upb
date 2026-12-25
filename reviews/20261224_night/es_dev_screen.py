@@ -17,9 +17,17 @@ import sys
 import numpy as np
 
 CACHE, STIT_SRC, OUT = sys.argv[1:4]
+POOL = sys.argv[5] if len(sys.argv) > 5 and sys.argv[4] == "--pool" else None
 sys.path.insert(0, os.path.abspath(STIT_SRC))
 from stit.ctc_completeness import completeness_scores, completeness_verdict  # noqa: E402
-from stit.ctc_tail import verify  # noqa: E402
+from stit.ctc_tail import verify, expected_phones  # noqa: E402
+POOL_IPA = {}
+if POOL:
+    for _l in open(POOL):
+        if _l.strip():
+            _r = json.loads(_l)
+            if _r.get("filename"):
+                POOL_IPA[_r["filename"]] = str(_r.get("ipa") or "")
 
 SEED = 20261224
 POS = ("COMPLETE_REAL", "COMPLETE_MIMI_RT")
@@ -83,8 +91,20 @@ def main():
             if lk not in arrays or ik not in m:
                 continue
             ids = m[ik]; nph = m[nk]
+            wspans = None
+            if POOL and m.get("owner"):
+                _ipa = POOL_IPA.get(m.get("filename"), "")
+                _owner = m["owner"]
+                _q = 0
+                wspans = []
+                for _w in _ipa.split():
+                    _nw = len(expected_phones(_w))
+                    _toks = [t for t, o in enumerate(_owner) if _q <= o < _q + _nw]
+                    if _toks:
+                        wspans.append((_toks[0], _toks[-1] - _toks[0] + 1))
+                    _q += _nw
             try:
-                sc = completeness_scores(arrays[lk], ids, m["blank"])
+                sc = completeness_scores(arrays[lk], ids, m["blank"], word_spans=wspans)
             except Exception as exc:
                 recs.append({"idx": m["idx"], "bin": m["bin"], "label": label,
                              "error": type(exc).__name__})
