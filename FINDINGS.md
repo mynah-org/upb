@@ -1258,3 +1258,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   gains replicate in direction on disjoint item halves (magnitude
   unstable); R2 readout selection transfers across halves, with
   margin-source choice the fragile step at small pure n.
+- Pocket Duplex W460/W461 (2026-12-26): disagreement selective
+  gains are split-robust in direction (12/12 cells) with variable
+  magnitude; R2 readout selection is fold-seed stable (same margin
+  sources, localization near oracle).
