@@ -1022,3 +1022,17 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   Ranking survives, magnitudes do not. W348 "small shift" retracted:
   joint domain shift is large (0.985 separability) though affine
   alignment (renorm/CORAL) still fails to recover WER.
+- Pocket Duplex W360-W381 transfer (2026-12-26, PD edde8cc/c21a04d):
+  split clocks at genuine 50 Hz (Mimi encoder taps): phoneme PER 0.271
+  native-50 vs 0.476 pooled; BPE best pooled (0.736) vs native-50
+  (0.818), lat32 control 0.783 — phonetics wants the fast clock,
+  lexicon wants pooling. Phonetic-stage-for-BPE closed for tested
+  recipes: frozen cascade 0.7495 (W379) and joint multitask 0.7437
+  (W380) both lose to direct pooled taps 0.7359 (same-session).
+  UPB segment transfer EN->IT through shared union inventory (105
+  segments): IT PER 0.4257 scratch -> 0.3987 EN-pretrained (W373,
+  seed7; seed123 replication in flight at recording). Generative
+  progress advisory-only: W378 frame MAE favors lat+z over causal
+  clock, but W381 event crossing times favor the clock (10.9f vs
+  12.0f @0.5, n=12) — internal progress is not yet an event
+  controller and must never gate emergency interruption.
