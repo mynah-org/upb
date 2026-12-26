@@ -100,17 +100,19 @@ def segment_ipa_token(tok):
     return [unicodedata.normalize("NFC", s) for s in out]
 
 
-def expand_ipa(ipa_str):
+def expand_ipa(ipa_str, seg_fn=None):
     """Manifest ipa (space-joined tokens) -> flat segment list."""
+    seg_fn = seg_fn or segment_ipa_token
     segs = []
     for tok in (ipa_str or "").split():
-        segs.extend(segment_ipa_token(tok))
+        segs.extend(seg_fn(tok))
     return segs
 
 
-def load_word_segments(row, to_ipa_fn=None):
+def load_word_segments(row, to_ipa_fn=None, seg_fn=None):
     """Segments with '|' word separators when the letter route is available
     (ka parity); else the flat manifest stream. Returns (segs, mode)."""
+    seg_fn = seg_fn or segment_ipa_token
     if to_ipa_fn is not None and (row.get("text") or "").strip():
         segs = []
         for wi, word in enumerate(row["text"].split()):
@@ -118,10 +120,10 @@ def load_word_segments(row, to_ipa_fn=None):
                 segs.append("|")
             toks, _unm, _prov = to_ipa_fn(word)
             for t in toks:
-                segs.extend(segment_ipa_token(t))
+                segs.extend(seg_fn(t))
         if segs:
             return segs, "per_word_letter_route"
-    return expand_ipa(row.get("ipa") or ""), "flat_manifest_ipa"
+    return expand_ipa(row.get("ipa") or "", seg_fn), "flat_manifest_ipa"
 
 
 def base_of(seg):
@@ -455,7 +457,7 @@ def main():
     rec["limitations"] = [
         "stop_voiced (retroflex voiced vs d) has no letter-route source; tokens appear only if a future manifest emits them (plan S4-B2).",
         "speaker = gender+split tag from ta_donor_prep (PROVISIONAL pseudo-speaker; FLEURS ta_in has no speaker_id).",
-        "IPA = letter_route_tamil_v1_NOT_MIT (ta_donor_prep); diphthong tokens segment a+IX / a+UX under phonetics_v2 (no diphthong BASE).",
+        "IPA = letter_route_tamil_v1_NOT_MIT (ta_donor_prep); diphthong tokens segment into their two vowel halves under phonetics_v2 (no diphthong BASE).",
         "prov=true tokens (n/r twins from colliding letters) are kept and flagged; the probe handles their cells per plan S1.",
         "geminate tokens carry ctx=geminate and their collapsed twin span; they never enter intervocalic/initial/final cells.",
     ]
