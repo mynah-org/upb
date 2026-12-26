@@ -1210,3 +1210,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   rate/compression attribution is void. AUROC arithmetic verified
   exact. Do not cite the 0.836/0.789 latent-bc numbers as intent
   evidence; LAN label fix + deep-tap probe queued first.
+- Pocket Duplex W437 (2026-12-26): on the corrected bc label the
+  latent advantage collapses to +0.018 over duration alone (0.765
+  vs 0.747 LOMO; featD+dur 0.630) — confirms W436: most of the
+  original margin was label artifact + duration.
