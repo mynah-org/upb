@@ -7,36 +7,35 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
-## Finestra autonoma LAN 2026-12-25/26 (dgx1 UPB, dgx2 Pocket Duplex)
+## Finestra autonoma LAN 2026-12-26 continuazione (dgx1 UPB, dgx2 Pocket Duplex)
 
-- **Budget**: formal COMPLETE ~217.53/380 (spend finestra ~0.13 GPU-h:
-  soli smoke + FREECAP-PT/PTMISMATCH2 rate; tutto il resto CPU).
-- **dgx1 disco**: reclaim rigenerabili (ev/wav TFPROBE, cache ES logp
-  duplicata hash-verified, intermedi FX3; finali/tracce conservati)
-  344G -> 361 GiB liberi (>linea keeper 350 GiB, margine ~11 GiB: watch
-  prima di capture grandi). Keeper attivo, queue standalone drenata.
-- **Track A**: atlas+selezione in `reviews/20261225_phonetic/`. Screen
-  georgiano eiettive: census PASS (16.519 token, slice 1.500 righe
-  receipted) ma STOP §9.1 registrato — recognizer pinned senza token
-  eiettive (strict PER 0/100; collapse-PER 0.583). Neon High HOLD
-  concorde; nessuna training accodata, nessun gate indebolito. Decisione
-  aperta: re-rank Amharic vs Georgiano per screen recognizer-independent,
-  o repair recognizer. IPA route receipted ancora bloccante (§9.3).
-- **Track C**: `tf_freecap.py` deployato (bd80e136); FREECAP-PT +
-  PTMISMATCH COMPLETE (100+100, allineamento npz/trace verificato).
-  Heads (a) TF->free-running: specificità ok su testo corretto
-  (p̂ terminale 0.88–0.90); mismatch da prefix derangiato = nullo misurato
-  (AUC ~0.50, atteso per costruzione); stop prematuri naturali: p̂ AUC
-  0.72 (mediane 0.841 vs 0.885), m̂ nullo. Solo diagnostico. M3: manca
-  capture REAL_MIMI_RT (prerequisito bloccante, v. M3_FEASIBILITY.md).
-- **Track B**: scan proxy EOS su 15 artefatti esistenti (0 GPU-h):
-  pannello matched G1-EMA vs A0-EMA indistinguibile su DE/ES/PT;
-  RAW→EMA cap 23→3. Batteria matched permanente da PROTOCOL.md resta
-  il passo successivo per-acquisizione.
-- **dgx2**: intatta (unico accesso: qstat read-only; carico Duplex loro).
-- **Ledger**: S72-02/S72-03/S72-04 aggiunti, rebuild "ledger consistent"
-  453 findings. **Pending owner**: rating ciechi A2 + ES oracle v2
-  (M4 R_oracle), decisione re-rank Amharic/Georgiano.
+- **Budget**: formale COMPLETE 224.022/380 (snapshot pre-ka 218.02; carica
+  finestra ~6.0 GPU-h incl. TRAIN2/FS02/KAEG/FS0R/KARET/ARORACLE; guard
+  `budget_close_ka.json`). Residuo 155.97 GPU-h.
+- **dgx1 disco**: 371 GiB liberi (>linea keeper 350 GiB, margine ~21 GiB;
+  KAEG generazioni accumulate — watch prima di capture grandi). Keeper
+  attivo; coda standalone drenata a fine finestra (ultime entry KARET-AR
+  dosi PASS). dgx2 intatta (allocazione Pocket Duplex rispettata).
+- **Track A — screen georgiano eseguito** (prereg v2, probe recognizer-
+  independent congelate): dose readout paired — lab EJ recall parent .062
+  -> D1000 .625, vel .143 -> .500 (gate punto H1 met a D1000); FS0 delta
+  punti +.437/+.429 (CI-lo bootstrap NON stabilito, n=14-16); vel ASP-FA
+  .508 -> .016 donor-specifico. Retention diagnostica 100-item: PT/DE/ES
+  intatte a D1000, AR degrada monotono con la dose (mediana dPER D250
+  +.022 / D500 +.042 / D1000 +.062; FS0 0.000). Replay-FA: nessun aumento
+  donor-driven. H2 forma registrata §62 NON TESTATA; seed-2 NON autorizzata.
+  Recovery coda receipted (expect snapshot, panel prompt==target, graffe
+  worker format): artefatti training completi, nessun retrain.
+- **Track C/M3**: premise fonetico su REAL_RT positivo (.89-.94); transfer
+  REAL->GEN collassa sotto chance (domain shift); head GEN-trained
+  recuperano .84-.91 speaker-disjoint. DP: TRUNC25 a chance (.52) —
+  funzionali alignment non verificano completezza terminale.
+- **Track B**: oracle EOS replicato su AR — item premature-proxy completi
+  a stop naturale (coverage 1.0, gain 0/30), come PT. Nessuna headroom
+  threshold-delay su entrambi i pannelli.
+- **Ledger**: S72-06..S72-09 aggiunti (458 findings consistent, test verdi).
+  **Pending owner**: rating ciechi A2 + ES oracle v2 (R_oracle); decisione
+  H2-form vs mitigazione interferenza AR prima di qualsiasi seed-2 ka.
 
 ## Finestra autonoma LAN 2026-12-23/24 (dgx1 UPB, dgx2 Pocket Duplex)
 

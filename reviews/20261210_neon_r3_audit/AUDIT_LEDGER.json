@@ -11903,6 +11903,94 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "S72-06",
+   "source": "Georgian ejective downgraded screen dose readout 2026-12-26 (reviews/20261225_phonetic/KA_DOSE_READOUT_V1.md)",
+   "source_ref": "measurement",
+   "severity": "LOW",
+   "class": "entries",
+   "description": "Recognizer-independent per-place domain probes (frozen before readout; lab/cor RT-positives, vel real+RT; negatives RT ASP/VOI + TTS-PT plain) scored letter-route ka generations (ka_panel, prompt!=target, single pseudo-speaker, coverage 57/100 items aligned at every dose). EJ recall primary contexts: parent lab .062/vel .143; D100 .125/.286; D250 .375/.071; D500 .375/.286; D1000 .625/.500 (lab n=16, vel n=14 tokens). FS0 continuation control at D1000: lab .188, vel .071 (delta points +.437/+.429; preregistered paired-bootstrap CI-lo >= +.20 NOT established at this n). Velar ASP false-alarm in generations: parent .508 -> D1000 .016, FS0 .429 (donor suppresses aspiration shortcut; continuation does not). H1 recall point gates (>=.40) met at D1000 for lab+vel; STOP-flat not triggered. Screen promotes nothing; second seed requires H2 PASS (untested in form).",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Paired sentence-cluster bootstrap for delta legs and larger token counts required before any confirmatory claim; Manski bounds over 43% unaligned items outstanding.",
+   "patch": "reviews/20261225_phonetic/KA_DOSE_READOUT_V1.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S72-07",
+   "source": "Georgian screen retention diagnostics AR dose interference 2026-12-26 (reviews/20261225_phonetic/KA_DOSE_READOUT_V1.md)",
+   "source_ref": "measurement",
+   "severity": "MEDIUM",
+   "class": "entries",
+   "description": "Paired collapse-PER retention diagnostics (100-item panels, pinned recognizer, parent vs donor D1000 vs FS0): PT .3004->.3034 (median delta 0), DE .1412->.1372 (0), ES .0905->.0900 (0), AR .3132->.3905 (+306 err/3956 ref, median +.062) with FS0 AR .3076 = parent. AR interference is donor-specific and monotone in dose (paired median dPER D250 +.022, D500 +.042, D1000 +.062). Replay plain-stop FA (frozen probes): PT D1000 lab .017/cor .005/vel .004, DE cor .143 (parent .184), ES D1000 <= parent per place — no donor-driven FA increase. EOS caps 0-.01 all arms. Preregistered section-62 dual-bulk H2 form (500-item panels DE/ES/PT/AR/PV conjunctive, AR q|k + pharyngeal legs, frozen anchors) NOT TESTED; PV outstanding.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "AR-specific retroactive interference at >=250 donor steps is the blocking retention question for any ka-line promotion design; resolve via H2-form panels or dose/replay redesign before seed 2.",
+   "patch": "reviews/20261225_phonetic/KA_DOSE_READOUT_V1.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S72-08",
+   "source": "M3 phone-granularity emission, REAL-to-GEN gap, GEN-trained recovery, DP truncation blindness 2026-12-26 (reviews/20261225_eosinv/M3_GAP_SOFTDP_NOTE.md)",
+   "source_ref": "measurement",
+   "severity": "LOW",
+   "class": "entries",
+   "description": "Phone-granularity emission premise POSITIVE on REAL_RT latents (speaker-disjoint, pt196, 35611 frames): VOWNAS-vs-VOW .877, STOP-vs-FRIC .942, VOW-vs-STOP .890, NAS-vs-VOW .932 (deterministic rerun reproduced digits; sidecar with item boundaries exported). REAL-trained heads on FREECAP generated latents collapse (STOP-vs-FRIC .429, VOW-vs-STOP .357, NAS-vs-VOW .392 — below chance; domain shift, not information absence). GEN-trained heads (speaker/voice-disjoint, oracle-span labels on generated audio) recover AUC .835-.907. Viterbi DP on RT posteriors: WRONG_TARGET .787 / REVERSED .798 / SUFFIX_SWAP .672 but TRUNC25 .522 (chance); per-token functional .433, tail-residual .616 — alignment-likelihood functionals cannot verify terminal completeness at broad-class/12.5fps granularity. Negative for tested forms only.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Any completeness verifier needs GEN-domain discriminative training (induced representation) with its own preregistration; do not deploy RT-trained or DP-likelihood verifiers.",
+   "patch": "reviews/20261225_eosinv/M3_GAP_SOFTDP_NOTE.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S72-09",
+   "source": "EOS-suppression oracle Arabic replication 2026-12-26 (reviews/20261225_eosinv/EOS_ORACLE_NOTE.md addendum)",
+   "source_ref": "measurement",
+   "severity": "LOW",
+   "class": "entries",
+   "description": "ARORACLE-NAT/SIL (100 AR items, seed 11): duration-premature band (ratio<0.8) n=30 has natural-stop coverage median 1.0 and gains 0.0 from EOS suppression (0/30 gained >0.05), replicating PT/D3a exactly; complete band also 1.0/1.0. EOS logit at natural stop: premature median +3.83 vs complete +3.38; max pre-stop ~-5.9/-5.4 (no early spikes). Duration-ratio premature labels do not identify missing content on either panel; threshold-delay/suppression interventions have no measured headroom. Receipt oracle_ar_v1.json.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "EOS track: future interventions must first demonstrate content-labelled defects (alignment coverage), not duration proxies; permanent battery needs content leg primary (PROTOCOL.md).",
+   "patch": "reviews/20261225_eosinv/EOS_ORACLE_NOTE.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }

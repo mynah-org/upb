@@ -1014,6 +1014,29 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   0.808. Word-level labels cap achievable AUC, so phone-granularity
   separability is neither proven nor killed; burden unmet. No serving use.
   Receipt: reviews/20261225_eosinv/M3_FEASIBILITY.md (ledger S72-05).
+- Georgian ejective screen executed (2026-12-26, prereg v2): per-place
+  domain probes frozen before readout; paired dose curve on 57 aligned
+  panel items: lab EJ recall .062 (parent) -> .625 (D1000), vel .143 ->
+  .500; FS0 continuation stays near parent (delta points +.44/+.43, CI-lo
+  bootstrap unestablished at n=14-16). Velar aspiration false alarms in
+  generations collapse .508 -> .016 with donor training only. H1 recall
+  point gates met at D1000; screen promotes nothing.
+  Receipt: reviews/20261225_phonetic/KA_DOSE_READOUT_V1.md (ledger S72-06).
+- Retention diagnostics at D1000 (100-item paired panels): PT/DE/ES
+  PER unchanged (median delta 0); AR degrades monotone in donor dose
+  (median dPER +.022/+.042/+.062 at 250/500/1000; FS0 0.000) —
+  donor-specific retroactive interference localised to Arabic. Replay
+  plain-stop FA shows no donor-driven increase. Registered section-62
+  dual-bulk H2 form NOT TESTED (PV outstanding). (ledger S72-07).
+- M3 phone-granularity: emission premise positive on REAL_RT latents
+  (AUC .89-.94 speaker-disjoint); REAL->GEN transfer collapses below
+  chance (.36-.43, domain shift); GEN-trained heads recover .84-.91.
+  Soft-DP at chance for terminal truncation (.52) — alignment
+  likelihood cannot verify completeness. (ledger S72-08).
+- EOS oracle on Arabic panel replicates PT: duration-premature items
+  are content-complete at natural stop (coverage median 1.0, suppression
+  gain 0/30). No threshold-delay headroom on either panel.
+  Receipt: reviews/20261225_eosinv/oracle_ar_v1.json (ledger S72-09).
 - Pocket Duplex W355 correction (2026-12-26, PD 639136b): the W349-W354
   semantic AUROCs in the entry above used a duration-bucket split, not
   speaker-disjoint (bundle `conv` = waveform length; 25.9% exact

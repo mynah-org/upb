@@ -1661,3 +1661,57 @@ Next window order: owner ratings (A2 + ES oracle v2) -> M4 R_oracle ->
 REAL_MIMI_RT capture + M3 emission-head screen -> Amharic/Georgian re-rank
 decision -> Level-II preregistration only if gates met. words[] EN anomaly
 closed as QA-script clipping bug (offset v3: en 217/327 valid).
+
+### 13.31 Continuation 2026-12-26: ka screen executed, AR interference, M3 gap/DP, EOS AR oracle
+
+Budget formal 218.02 (pre-ka snapshot 2026-12-25T23:46Z) -> 224.022/380
+COMPLETE at close (remaining 155.97; tonight charged ~6.0 GPU-h incl.
+TRAIN2 completion, FS02, KAEG/FS0R generations, KARET retention gens,
+ARORACLE; guard re-run budget_close_ka.json). dgx1 disk 371 GiB free
+(>350 GiB keeper line; KAEG generations accumulated — watch before
+large captures; TFATTN dump still held). dgx2 untouched (read-only
+checks only; Pocket Duplex allocation intact).
+
+Track A executed (prereg v2 downgraded screen, recognizer-independent
+per-place probes frozen before readout): queue chain required three
+receipted recoveries — stale expect snapshots made TRAIN2/FS02 verdicts
+INCONCLUSIVE despite COMPLETE artifacts (recovery via verify-only
+entries + qretry/qredepend; deterministic retrain into finished run
+dirs is refused by run.sh and was not attempted); ka_dev panel had
+prompt==target on all rows (rebuilt ka_panel.jsonl, rotation offset 37,
+single pseudo-speaker limitation recorded); verify-entry commands
+needed doubled braces for worker str.format. Dose readout (paired,
+coverage 57/100): lab EJ recall parent .062 -> D1000 .625; vel .143 ->
+.500 (H1 recall point gates met at D1000 lab+vel); FS0 delta points
++.437/+.429 (paired-bootstrap CI-lo leg NOT established, n=14-16);
+velar aspiration FA parent .508 -> D1000 .016 (donor-specific; FS0
+.429). Retention diagnostics (100-item paired panels, NOT the section-62
+dual-bulk H2 form): PT/DE/ES intact at D1000 (median dPER 0), AR
+degrades donor-specifically and monotone in dose (D250 +.022, D500
++.042, D1000 +.062 median dPER; FS0 0.000). Replay plain-stop FA: no
+donor-driven increase on PT/DE/ES. EOS caps 0-.01 all arms. H2 verdict:
+NOT TESTED in registered form; seed-2 design NOT authorized (needs
+H1+H2); AR interference is the blocking retention question.
+
+Track C/M3: phone-granularity emission premise POSITIVE on REAL_RT
+(AUC .89-.94 speaker-disjoint); REAL->GEN transfer collapses below
+chance (.36-.43) = domain shift; GEN-trained heads recover .84-.91
+(speaker-disjoint). Soft-DP discriminates wrong/reversed targets
+(.79-.80) but is at chance for terminal truncation (.52; per-token
+.43, tail .62) — alignment-likelihood functionals cannot verify
+completeness. Negative for tested forms only; any verifier needs
+GEN-domain discriminative training under its own preregistration.
+
+Track B: EOS-suppression oracle replicated on AR panel: premature-proxy
+items are content-complete at natural stop (coverage 1.0, gain 0/30),
+same as PT. No threshold-delay headroom on either panel; duration
+proxies demoted to screening signals permanently.
+
+Ledger S72-06 (ka dose), S72-07 (retention/AR interference), S72-08
+(M3 gap/DP), S72-09 (EOS AR oracle); rebuild 458 findings consistent.
+Next: (1) H2-form panels or AR-mitigation redesign (dose/replay) before
+any ka seed-2; paired bootstrap for delta legs; (2) Amharic measurer
+validation mirroring ka pipeline before any training queueing;
+(3) M3 completeness-head preregistration only if pursued — GEN-domain
+discriminative, never RT-trained/DP-likelihood deployment; (4) owner
+ratings A2 + ES oracle v2 still pending (R_oracle).
