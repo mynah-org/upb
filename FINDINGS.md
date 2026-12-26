@@ -1128,3 +1128,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   on staged phonetic states is sufficient — the staged trunk is a
   reusable encoder for transducer training. Single seed; W404
   tests cross-corpus retention.
+- Pocket Duplex W401 2-seed means (2026-12-26, PD ffac9e3): R_hier
+  0.5963, R_hier_frz 0.6023, R_warm 0.6318, D_ctc 0.6557,
+  R_scratch 0.6831. Staged-encoder RNNT composition replicates
+  across seeds; frozen encoder within +0.006. Scaling test at
+  N=2360 (W406) running.
