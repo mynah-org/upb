@@ -1247,3 +1247,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   coverage vs full .71); seed-ensemble disagreement fails;
   confidence adds nothing on top. Architectural-diversity
   disagreement is a usable selective signal for semantic heads.
+- Pocket Duplex W454/W455 (2026-12-26): pooling-disagreement
+  selective gains are broad-based across semantic families;
+  GRU-vs-pooled disagreement does not reproduce them — the signal
+  is pooling-localization specific, not generic ensemble diversity.
