@@ -1190,3 +1190,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   pooling should be prefix-adaptive (mean early, mean+std late);
   margin-gated switch readouts trade localization rate for
   false-switch control with no dominant threshold.
+- Pocket Duplex W431 (2026-12-26): naive pooled fusion of fast
+  representations with the slow semantic state adds no FAMS signal
+  (0.66-0.69 vs emb 0.70) — slow-state content subsumes pooled fast
+  content at this scale; fusion needs gating, not concatenation.
