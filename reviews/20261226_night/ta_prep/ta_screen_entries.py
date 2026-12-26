@@ -35,7 +35,6 @@ def fresh(tmpl, new_id):
     e["status"] = "PENDING"
     for f in STATE:
         e.pop(f, None)
-    e.pop("expect", None)
     return e
 
 
@@ -45,7 +44,11 @@ def main():
     by_id = {e["id"]: e for e in q}
     tmpl_donor = by_id["SA-E1-DGX-KAEJ1-TRAIN2"]
     tmpl_fs0 = by_id["SA-E1-DGX-KAEJ1FS02-TRAIN"]
-    tmpl_gen = by_id["SA-E1-DGX-KABIG-PARENT"]
+    # run.sh gen route (contract-checked pinned bundle), NOT the KABIG
+    # direct-eval shape: Tamil checkpoints train under current sources, so
+    # the eval bundle revision must equal the training-time revision.
+    tmpl_gen = by_id["SA-E1-DGX-PLAST-L4-S11-E500-GEN"]
+    assert "e58f996" not in tmpl_gen["command"], "GEN template rev not retargeted"
 
     if not os.path.exists(os.path.join(ta_dir, "ta_donor.receipt.json")):
         print("ABORT: ta_donor.receipt.json missing in", ta_dir); return 2
@@ -74,33 +77,39 @@ def main():
         c = c.replace("--steps 1000", "--steps 500")
         c = c.replace("--save-every 100,250,500,1000", "--save-every 100,250,500")
         e["command"] = c
+        e.pop("expect", None)  # ka-era expect paths must not carry over
         e["depends"] = []
         e["timeout_s"] = 14400
         return e
 
     def gen_entry(arm_tag, run_name, save):
+        # run.sh gen <name> <ckpt> <PN> <manifest> <rev>; gen dir = gen_<PN>
         e = fresh(tmpl_gen, "SA-E1-DGX-%s-E%d-GEN" % (arm_tag, save))
+        gen_name = "%sE%d-EMA" % (run_name, save)
         c = e["command"]
-        ck = "$HOME/upb-runtime/exp/nc1/%s/train/checkpoint_%06d.pt" % (run_name, save)
-        import re
-        c = re.sub(r"--checkpoint \S+", "--checkpoint " + ck, c)
-        c = re.sub(r"--manifest \S+", "--manifest " + panel_p, c)
-        out = "$HOME/upb-runtime/exp/nc1/%s/gen_%d" % (run_name, save)
-        c = re.sub(r"--out \S+", "--out " + out, c)
-        c = c.replace("--per-language 389", "--per-language %d" % len(panel))
-        c = c.replace("--languages ka", "--languages ta")
+        c = c.replace("PLAST-L4-S11E500-EMA", gen_name)
+        c = c.replace(
+            "exp/nc1/PLAST-L4-S11/train/checkpoint_000500.pt",
+            "exp/nc1/%s/train/checkpoint_%06d.pt" % (run_name, save))
+        c = c.replace("UPB_GENERATE_LANGUAGES=es", "UPB_GENERATE_LANGUAGES=ta")
+        c = c.replace(" es500 ", " ta%d " % save)
+        c = c.replace("/home/gabriele/upb-runtime/exp/s1/es_dose/eval_manifest.jsonl", panel_p)
+        assert "e58f996" not in c and "PLAST" not in c and "es500" not in c, c[:300]
         e["command"] = c
+        if e.get("expect"):
+            e["expect"] = json.loads(
+                json.dumps(e["expect"]).replace("PLAST-L4-S11E500-EMA", gen_name)
+                .replace("gen_es500", "gen_ta%d" % save)
+                .replace('"count": 100', '"count": %d' % len(panel)))
         e["depends"] = ["SA-E1-DGX-%s-TRAIN" % arm_tag]
         e["timeout_s"] = 7200
         e["gpu_h"] = 0.3
-        e.pop("pass_statuses", None)
-        e["pass_statuses"] = ["COMPLETE"]
         return e
 
     def score_entry(arm_tag, run_name, save, gen_id):
         cmd = (
             "$HOME/upb-env/bin/python $HOME/fable-upb-staging/ta_prep/ta_gen_manifest.py "
-            "$HOME/upb-runtime/exp/nc1/{rn}/gen_{s} {panel} {ta}/ta_gen_{tag}{s}.jsonl "
+            "$HOME/upb-runtime/exp/nc1/{rn}E{s}-EMA/gen_ta{s} {panel} {ta}/ta_gen_{tag}{s}.jsonl "
             "&& $HOME/fable-upb-staging/cpu.sh $HOME/fable-upb-staging/ta_prep/ta_probe_extract.py "
             "{ta}/ta_gen_{tag}{s}.jsonl {ta}/empty.jsonl {ta}/hull_manifest.jsonl "
             "{ta}/ta_tokens_gen_{tag}{s}.jsonl --device cpu "
