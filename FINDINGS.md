@@ -1224,3 +1224,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   switch readouts; cross-fit Platt calibration needs a positive-
   slope guard (unguarded flips weak labels silently while improving
   ECE) — pair ECE gates with AUROC invariance.
+- Pocket Duplex W442-W444 (2026-12-26): temperature fallback cannot
+  rescue flipped calibration labels (raw fallback stands); swap-pair
+  hub screening gives small consistent gains; mean+max pooling gives
+  no macro gain over mean pooling for semantic probes.
