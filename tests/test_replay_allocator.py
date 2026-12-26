@@ -366,6 +366,50 @@ def test_missing_language_rows_dropped(tmp_path):
         "duration_quantiles", "eos_bearing_rows"]
 
 
+def test_speaker_repair_not_masked_by_context_shortfall():
+    # Regression (real-manifest audit 2026-12-26): Phase B speaker repair
+    # must run even when a context-class shortfall remains unsatisfiable.
+    # Cap x exists in one context class only; de enters the pool via x.
+    rows = [
+        {"language": "de", "speaker": "s1"},
+        {"language": "de", "speaker": "s2"},
+        {"language": "de", "speaker": "s3"},
+        {"language": "de", "speaker": "s4"},
+        {"language": "en", "speaker": "e1"},
+        {"language": "en", "speaker": "e2"},
+    ]
+    hits = [{"x": 1}, {}, {}, {}, {"y": 1}, {"y": 1}]
+    ctx = [{"x": frozenset({"only"})}, {}, {}, {},
+           {"y": frozenset({"a"})}, {"y": frozenset({"b"})}]
+    vuln = {"x": {"vuln": 1.0, "min_draws": 10, "min_hits": None, "source": "regression fixture"},
+            "y": {"vuln": 1.0, "min_draws": 10, "min_hits": None, "source": "regression fixture"}}
+    er = ra.load_exposure_replay()
+    out = ra.allocate(rows, hits, ctx, vuln, 6000, 4, 2, 100, er)
+    defs = " | ".join(out["deficits"])
+    assert out["feasible"] is False
+    assert "de: 1 distinct speakers" not in defs  # de repaired to 4 speakers
+    assert "x: context classes" in defs          # x ctx unsatisfiable: named
+    assert "en:" in defs and "speakers" in defs  # en has only 2 rows: named
+
+
+def test_per_capability_context_override():
+    # Per-capability context_classes_min override wins over the global
+    # constraint (real-manifest audit: click holders exist in one class only).
+    rows = [{"language": "xh", "speaker": f"s{i}"} for i in range(4)]
+    hits = [{"ǃ": 1}] * 4
+    ctx = [{"ǃ": frozenset({"word_medial"})}] * 4
+    er = ra.load_exposure_replay()
+    base = {"ǃ": {"vuln": 1.0, "min_draws": 10, "min_hits": None,
+                  "source": "override fixture"}}
+    out = ra.allocate(rows, hits, ctx, base, 6000, 4, 2, 100, er)
+    assert out["feasible"] is False  # global ctx_min=2 unsatisfiable
+    ov = {"ǃ": dict(base["ǃ"], context_classes_min=1)}
+    out2 = ra.allocate(rows, hits, ctx, ov, 6000, 4, 2, 100, er)
+    assert out2["feasible"] is True
+    cap = out2["evaluation"]["per_capability"][0]
+    assert cap["context_classes_required"] == 1 and cap["context_satisfied"] is True
+
+
 def test_empty_candidates_infeasible(tmp_path):
     code, rep, pool, pool_path, _ = _run(
         tmp_path, [], {"a": {"vuln": 1.0, "min_draws": 10, "source": "fixture"}},

@@ -223,8 +223,15 @@ def load_vulnerability(path):
         min_hits = _num(min_hits) if min_hits is not None else None
         if min_hits is not None and min_hits < 0:
             raise ValueError(f"vulnerability {cap!r}: 'min_hits' must be >= 0")
+        ctx_override = ent.get("context_classes_min")
+        if ctx_override is not None:
+            ctx_override = _int_or_none(ctx_override)
+            if ctx_override is None or ctx_override < 0:
+                raise ValueError(f"vulnerability {cap!r}: 'context_classes_min' "
+                                 f"must be an int >= 0, got {ent.get('context_classes_min')!r}")
         out[cap] = {"vuln": float(vuln), "min_draws": float(min_draws),
-                    "min_hits": min_hits, "source": source.strip()}
+                    "min_hits": min_hits, "source": source.strip(),
+                    "context_classes_min": ctx_override}
     return out
 
 
@@ -404,7 +411,7 @@ def evaluate_pool(selected, rows, hits_list, ctx_list, vulnerability, draws,
         active = md > 0 or (mh is not None and mh > 0)
         draws_ok = ed >= md - 1e-9
         hits_ok = True if mh is None else eh >= mh - 1e-9
-        ctx_needed = context_min if active else 0
+        ctx_needed = _ctx_needed(ent, active, context_min)
         ctx_ok = len(ctxs[c]) >= ctx_needed
         satisfied = draws_ok and hits_ok and ctx_ok
         if not draws_ok:
@@ -448,6 +455,14 @@ def evaluate_pool(selected, rows, hits_list, ctx_list, vulnerability, draws,
 
 # --------------------------------------------------------------------------- greedy allocation
 
+def _ctx_needed(ent, active, context_min):
+    """Per-capability context override wins over the global constraint."""
+    ov = ent.get("context_classes_min")
+    if ov is not None:
+        return int(ov)
+    return context_min if active else 0
+
+
 def _cap_shortfall(c, n_, holders_, hits_, ctx_set, vulnerability, draws, context_min):
     ent = vulnerability[c]
     total = 0.0
@@ -459,8 +474,9 @@ def _cap_shortfall(c, n_, holders_, hits_, ctx_set, vulnerability, draws, contex
     if mh:
         eh = (draws * hits_ / n_) if n_ else 0.0
         total += ent["vuln"] * max(0.0, mh - eh) / mh
-    if context_min > 0 and (md > 0 or mh):
-        total += max(0, context_min - len(ctx_set)) / context_min
+    needed = _ctx_needed(ent, bool(md > 0 or mh), context_min)
+    if needed > 0:
+        total += max(0, needed - len(ctx_set)) / needed
     return total
 
 
@@ -610,8 +626,10 @@ def allocate(rows, hits_list, ctx_list, vulnerability, draws, speaker_min,
                     trace[-1]["forced_dilution_step"] = True
                     continue
                 _apply(best_idx, best_gain)
-            if _shortfall_a() > 1e-12:
-                break
+            # Phase B runs even if A shortfall remains (e.g. an unsatisfiable
+            # context class): speaker repair must not be masked by it, or a
+            # single impossible context class strands every entered language
+            # below speaker_min (real-manifest audit finding, 2026-12-26).
             b_added = False                     # phase B: speaker repair
             while len(selected) < cap_max and not _speakers_ok():
                 caches = _caches()

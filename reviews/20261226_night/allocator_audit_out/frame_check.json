@@ -1,0 +1,522 @@
+{
+ "draws_D": 6000,
+ "note": "EXPECTED row-uniform law; frame share uses manifest duration verbatim (post-crop durations unknown).",
+ "pools": {
+  "pool_allocator.jsonl": {
+   "draws_D": 6000,
+   "duration_field_missing_fraction": 0.0,
+   "duration_ok": true,
+   "duration_quantiles": {
+    "p10": 4.14,
+    "p50": 7.64,
+    "p90": 16.95
+   },
+   "languages_present": [
+    "ar",
+    "de",
+    "hi",
+    "pt",
+    "xh"
+   ],
+   "max_abs_divergence_capability": 0.15323357705605622,
+   "path": "/home/gabriele/upb/reviews/20261226_night/allocator_audit_out/pool_allocator.jsonl",
+   "per_capability": {
+    "a": {
+     "divergence_frame_minus_row": -2.220446049250313e-16,
+     "frame_share": 0.9999999999999998,
+     "holders": 22,
+     "row_share": 1.0
+    },
+    "dˤ": {
+     "divergence_frame_minus_row": -0.04057751464655054,
+     "frame_share": 0.050331576262540374,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    },
+    "i": {
+     "divergence_frame_minus_row": 0.032229281421595535,
+     "frame_share": 0.9867747359670501,
+     "holders": 21,
+     "row_share": 0.9545454545454546
+    },
+    "kʰ": {
+     "divergence_frame_minus_row": -0.054761180930199826,
+     "frame_share": 0.127057000887982,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "q": {
+     "divergence_frame_minus_row": -0.061546428405806056,
+     "frame_share": 0.0748172079578303,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "sˤ": {
+     "divergence_frame_minus_row": -0.054404785828013155,
+     "frame_share": 0.0819588505356232,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "tʰ": {
+     "divergence_frame_minus_row": -0.04172484924057787,
+     "frame_share": 0.14009333257760395,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "tˤ": {
+     "divergence_frame_minus_row": -0.061546428405806056,
+     "frame_share": 0.0748172079578303,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "u": {
+     "divergence_frame_minus_row": 0.04471685053218821,
+     "frame_share": 0.8174441232594609,
+     "holders": 17,
+     "row_share": 0.7727272727272727
+    },
+    "w": {
+     "divergence_frame_minus_row": -0.023411293688457402,
+     "frame_share": 0.43113416085699713,
+     "holders": 10,
+     "row_share": 0.45454545454545453
+    },
+    "ç": {
+     "divergence_frame_minus_row": 0.12869212444114675,
+     "frame_share": 0.3105103062593286,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "ð": {
+     "divergence_frame_minus_row": -0.037400874928506286,
+     "frame_share": 0.09896276143513007,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "ðˤ": {
+     "divergence_frame_minus_row": -0.037400874928506286,
+     "frame_share": 0.09896276143513007,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "ħ": {
+     "divergence_frame_minus_row": -0.037400874928506286,
+     "frame_share": 0.09896276143513007,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "ũ": {
+     "divergence_frame_minus_row": 0.0663607680271513,
+     "frame_share": 0.20272440439078765,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "ǀ": {
+     "divergence_frame_minus_row": -0.010454828853060448,
+     "frame_share": 0.03499971660148501,
+     "holders": 1,
+     "row_share": 0.045454545454545456
+    },
+    "ǁ": {
+     "divergence_frame_minus_row": -0.008801670848941727,
+     "frame_share": 0.03665287460560373,
+     "holders": 1,
+     "row_share": 0.045454545454545456
+    },
+    "ǃ": {
+     "divergence_frame_minus_row": -0.032387297563288044,
+     "frame_share": 0.05852179334580287,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    },
+    "ɐ̃": {
+     "divergence_frame_minus_row": 0.09024439257392836,
+     "frame_share": 0.2720625743921102,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "ɖ": {
+     "divergence_frame_minus_row": -0.015430619749613128,
+     "frame_share": 0.07547847115947778,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    },
+    "ɳ": {
+     "divergence_frame_minus_row": -0.05039942014946265,
+     "frame_share": 0.0859642162141737,
+     "holders": 3,
+     "row_share": 0.13636363636363635
+    },
+    "ɾ": {
+     "divergence_frame_minus_row": 0.15323357705605622,
+     "frame_share": 0.6532335770560562,
+     "holders": 11,
+     "row_share": 0.5
+    },
+    "ʁ": {
+     "divergence_frame_minus_row": 0.05914612886216353,
+     "frame_share": 0.24096431068034535,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "ʂ": {
+     "divergence_frame_minus_row": -0.018170138727867005,
+     "frame_share": 0.0727389521812239,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    },
+    "ʈ": {
+     "divergence_frame_minus_row": -0.0607597828308592,
+     "frame_share": 0.12105839898732262,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "ʔ": {
+     "divergence_frame_minus_row": -0.10761929789306085,
+     "frame_share": 0.16510797483421186,
+     "holders": 6,
+     "row_share": 0.2727272727272727
+    },
+    "ʕ": {
+     "divergence_frame_minus_row": -0.07044256542641172,
+     "frame_share": 0.1113756163917701,
+     "holders": 4,
+     "row_share": 0.18181818181818182
+    },
+    "θ": {
+     "divergence_frame_minus_row": 0.029289665916089988,
+     "frame_share": 0.1201987568251809,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    },
+    "χ": {
+     "divergence_frame_minus_row": -0.027777348386088405,
+     "frame_share": 0.06313174252300251,
+     "holders": 2,
+     "row_share": 0.09090909090909091
+    }
+   },
+   "per_language": {
+    "ar": {
+     "divergence_frame_minus_row": -0.10761929789306085,
+     "expected_draws": 1636.3636363636363,
+     "frame_share": 0.16510797483421186,
+     "row_share": 0.2727272727272727,
+     "rows": 6
+    },
+    "de": {
+     "divergence_frame_minus_row": 0.12869212444114675,
+     "expected_draws": 1090.909090909091,
+     "frame_share": 0.3105103062593286,
+     "row_share": 0.18181818181818182,
+     "rows": 4
+    },
+    "hi": {
+     "divergence_frame_minus_row": -0.0607597828308592,
+     "expected_draws": 1090.909090909091,
+     "frame_share": 0.12105839898732262,
+     "row_share": 0.18181818181818182,
+     "rows": 4
+    },
+    "pt": {
+     "divergence_frame_minus_row": 0.09024439257392836,
+     "expected_draws": 1090.909090909091,
+     "frame_share": 0.2720625743921102,
+     "row_share": 0.18181818181818182,
+     "rows": 4
+    },
+    "xh": {
+     "divergence_frame_minus_row": -0.050557436291155056,
+     "expected_draws": 1090.909090909091,
+     "frame_share": 0.13126074552702677,
+     "row_share": 0.18181818181818182,
+     "rows": 4
+    }
+   },
+   "pool_rows": 22,
+   "repetition_factor_expected_passes_per_row": 272.72727272727275
+  },
+  "replay_plusar.jsonl": {
+   "draws_D": 6000,
+   "duration_field_missing_fraction": 0.0,
+   "duration_ok": true,
+   "duration_quantiles": {
+    "p10": 2.65,
+    "p50": 7.623,
+    "p90": 15.86
+   },
+   "languages_present": [
+    "ar",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "max_abs_divergence_capability": 0.1879428757347919,
+   "path": "/home/gabriele/upb-runtime/staging-ka1/replay_plusar.jsonl",
+   "per_capability": {
+    "a": {
+     "divergence_frame_minus_row": 0.008426992055249771,
+     "frame_share": 0.8590628985917774,
+     "holders": 2876,
+     "row_share": 0.8506359065365277
+    },
+    "dˤ": {
+     "divergence_frame_minus_row": -0.006608375073246938,
+     "frame_share": 0.009659001442576783,
+     "holders": 55,
+     "row_share": 0.01626737651582372
+    },
+    "i": {
+     "divergence_frame_minus_row": 0.025494928209329193,
+     "frame_share": 0.9598338811818226,
+     "holders": 3159,
+     "row_share": 0.9343389529724934
+    },
+    "kʰ": {
+     "divergence_frame_minus_row": -0.002879114791600062,
+     "frame_share": 0.02403599908003555,
+     "holders": 91,
+     "row_share": 0.026915113871635612
+    },
+    "q": {
+     "divergence_frame_minus_row": -0.019321885310348546,
+     "frame_share": 0.028001391826593187,
+     "holders": 160,
+     "row_share": 0.04732327713694173
+    },
+    "sˤ": {
+     "divergence_frame_minus_row": -0.008103019697182292,
+     "frame_share": 0.011713602603912058,
+     "holders": 67,
+     "row_share": 0.01981662230109435
+    },
+    "tʰ": {
+     "divergence_frame_minus_row": -0.0021808824023233538,
+     "frame_share": 0.029762329665112313,
+     "holders": 108,
+     "row_share": 0.03194321206743567
+    },
+    "tˤ": {
+     "divergence_frame_minus_row": -0.006962828053713167,
+     "frame_share": 0.008417237015792898,
+     "holders": 52,
+     "row_share": 0.015380065069506064
+    },
+    "u": {
+     "divergence_frame_minus_row": 0.04459108801444067,
+     "frame_share": 0.7455671306053901,
+     "holders": 2370,
+     "row_share": 0.7009760425909495
+    },
+    "w": {
+     "divergence_frame_minus_row": -0.0003867436978532979,
+     "frame_share": 0.44149435656834013,
+     "holders": 1494,
+     "row_share": 0.4418811002661934
+    },
+    "ç": {
+     "divergence_frame_minus_row": 0.08866614518639865,
+     "frame_share": 0.2170305344203531,
+     "holders": 434,
+     "row_share": 0.12836438923395446
+    },
+    "ð": {
+     "divergence_frame_minus_row": 0.01869483804172173,
+     "frame_share": 0.19172057007366494,
+     "holders": 585,
+     "row_share": 0.1730257320319432
+    },
+    "ðˤ": {
+     "divergence_frame_minus_row": -0.0024797261037441468,
+     "frame_share": 0.004914535948902999,
+     "holders": 25,
+     "row_share": 0.007394262052647146
+    },
+    "ħ": {
+     "divergence_frame_minus_row": -0.015233554945225353,
+     "frame_share": 0.02173775531801038,
+     "holders": 125,
+     "row_share": 0.03697131026323573
+    },
+    "ũ": {
+     "divergence_frame_minus_row": 0.024046338045953755,
+     "frame_share": 0.075214631450272,
+     "holders": 173,
+     "row_share": 0.05116829340431825
+    },
+    "ǀ": {
+     "divergence_frame_minus_row": -0.0009227869593610152,
+     "frame_share": 0.0032179997901213868,
+     "holders": 14,
+     "row_share": 0.004140786749482402
+    },
+    "ǁ": {
+     "divergence_frame_minus_row": -0.0006537872171038135,
+     "frame_share": 0.0025996880860609307,
+     "holders": 11,
+     "row_share": 0.003253475303164744
+    },
+    "ǃ": {
+     "divergence_frame_minus_row": -0.0005990888263563308,
+     "frame_share": 0.0023586159947025275,
+     "holders": 10,
+     "row_share": 0.0029577048210588583
+    },
+    "ɐ̃": {
+     "divergence_frame_minus_row": 0.03810714124434851,
+     "frame_share": 0.09134582802340796,
+     "holders": 180,
+     "row_share": 0.05323868677905945
+    },
+    "ɖ": {
+     "divergence_frame_minus_row": 0.0007492098014811217,
+     "frame_share": 0.016720815835198955,
+     "holders": 54,
+     "row_share": 0.015971606033717833
+    },
+    "ɳ": {
+     "divergence_frame_minus_row": 0.002692375909635159,
+     "frame_share": 0.018663981943352993,
+     "holders": 54,
+     "row_share": 0.015971606033717833
+    },
+    "ɾ": {
+     "divergence_frame_minus_row": 0.1879428757347919,
+     "frame_share": 0.6866119085653154,
+     "holders": 1686,
+     "row_share": 0.4986690328305235
+    },
+    "ʁ": {
+     "divergence_frame_minus_row": 0.01824068848653114,
+     "frame_share": 0.06378934273083756,
+     "holders": 154,
+     "row_share": 0.045548654244306416
+    },
+    "ʂ": {
+     "divergence_frame_minus_row": -0.0002574837075740577,
+     "frame_share": 0.010686024130343717,
+     "holders": 37,
+     "row_share": 0.010943507837917775
+    },
+    "ʈ": {
+     "divergence_frame_minus_row": -0.0025831529961362967,
+     "frame_share": 0.033205075338675887,
+     "holders": 121,
+     "row_share": 0.03578822833481218
+    },
+    "ʔ": {
+     "divergence_frame_minus_row": -0.030990867949425786,
+     "frame_share": 0.04383906402336333,
+     "holders": 253,
+     "row_share": 0.07482993197278912
+    },
+    "ʕ": {
+     "divergence_frame_minus_row": -0.02647592605665701,
+     "frame_share": 0.037410498078214324,
+     "holders": 216,
+     "row_share": 0.06388642413487133
+    },
+    "θ": {
+     "divergence_frame_minus_row": 0.032990310852879845,
+     "frame_share": 0.13887614344678698,
+     "holders": 358,
+     "row_share": 0.10588583259390713
+    },
+    "χ": {
+     "divergence_frame_minus_row": -0.007137851142355902,
+     "frame_share": 0.012974541640844335,
+     "holders": 68,
+     "row_share": 0.020112392783200237
+    }
+   },
+   "per_language": {
+    "ar": {
+     "divergence_frame_minus_row": -0.04934120370942219,
+     "expected_draws": 638.8642413487134,
+     "frame_share": 0.05713616984869671,
+     "row_share": 0.1064773735581189,
+     "rows": 360
+    },
+    "cs": {
+     "divergence_frame_minus_row": -0.04932323720598805,
+     "expected_draws": 603.3717834960071,
+     "frame_share": 0.05123872671001313,
+     "row_share": 0.10056196391600118,
+     "rows": 340
+    },
+    "de": {
+     "divergence_frame_minus_row": 0.09543412075463231,
+     "expected_draws": 858.9174800354924,
+     "frame_share": 0.23858703409388105,
+     "row_share": 0.14315291333924873,
+     "rows": 484
+    },
+    "en": {
+     "divergence_frame_minus_row": -0.030531473381489885,
+     "expected_draws": 580.301685891748,
+     "frame_share": 0.06618547426713478,
+     "row_share": 0.09671694764862467,
+     "rows": 327
+    },
+    "es": {
+     "divergence_frame_minus_row": 0.047826295249826276,
+     "expected_draws": 427.6841171251109,
+     "frame_share": 0.11910698143734476,
+     "row_share": 0.07128068618751848,
+     "rows": 241
+    },
+    "hi": {
+     "divergence_frame_minus_row": -0.011937366738832417,
+     "expected_draws": 503.99290150842944,
+     "frame_share": 0.07206145017923916,
+     "row_share": 0.08399881691807158,
+     "rows": 284
+    },
+    "it": {
+     "divergence_frame_minus_row": 0.009455853687571444,
+     "expected_draws": 663.7089618456079,
+     "frame_share": 0.12007401399517274,
+     "row_share": 0.1106181603076013,
+     "rows": 374
+    },
+    "pt": {
+     "divergence_frame_minus_row": 0.041148311641972614,
+     "expected_draws": 347.82608695652175,
+     "frame_share": 0.09911932613472624,
+     "row_share": 0.057971014492753624,
+     "rows": 196
+    },
+    "sw": {
+     "divergence_frame_minus_row": -0.0576925801077489,
+     "expected_draws": 638.8642413487134,
+     "frame_share": 0.04878479345037,
+     "row_share": 0.1064773735581189,
+     "rows": 360
+    },
+    "xh": {
+     "divergence_frame_minus_row": -0.006536258937406518,
+     "expected_draws": 124.22360248447205,
+     "frame_share": 0.01416767481000549,
+     "row_share": 0.020703933747412008,
+     "rows": 70
+    },
+    "yo": {
+     "divergence_frame_minus_row": 0.011497538746885333,
+     "expected_draws": 612.2448979591836,
+     "frame_share": 0.11353835507341595,
+     "row_share": 0.10204081632653061,
+     "rows": 345
+    }
+   },
+   "pool_rows": 3381,
+   "repetition_factor_expected_passes_per_row": 1.774622892635315
+  }
+ }
+}

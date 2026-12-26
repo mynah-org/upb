@@ -1,0 +1,16 @@
+{
+ "removed_zero_holder": {
+  "á": {
+   "min_draws": 60.0,
+   "min_hits": null,
+   "source": "TIER-D CONSERVATIVE_DEFAULT (no paired retention measurement for this contrast in local records): m=60 = 1% of D=6000, 4x consolidated floor 15, ~1/10 of measured AR protective budget 639; v=1.0 reference. Hypothesis, not measurement (REPLAY_DESIGN s3.3). YO tone-high vowel (prosody proxy); ATLAS s5 tone UNTESTED (H-vs-L .78), STIT drops tone by default. Floor only.",
+   "vuln": 1.0
+  },
+  "à": {
+   "min_draws": 60.0,
+   "min_hits": null,
+   "source": "TIER-D CONSERVATIVE_DEFAULT (no paired retention measurement for this contrast in local records): m=60 = 1% of D=6000, 4x consolidated floor 15, ~1/10 of measured AR protective budget 639; v=1.0 reference. Hypothesis, not measurement (REPLAY_DESIGN s3.3). YO tone-low vowel (prosody proxy); ATLAS s5 tone UNTESTED (M-vs-L .59). Floor only.",
+   "vuln": 1.0
+  }
+ }
+}

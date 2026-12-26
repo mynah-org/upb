@@ -1,0 +1,391 @@
+{
+ "candidates": "/home/gabriele/upb-runtime/staging-ka1/replay_plusar.jsonl",
+ "duration_present_fraction": 1.0,
+ "duration_present_rows": 3381,
+ "n_rows": 3381,
+ "per_capability": {
+  "a": {
+   "hits": 28791,
+   "holder_languages": [
+    "ar",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "sw",
+    "xh"
+   ],
+   "holders": 2876,
+   "holders_needed_at_full_pool_D6000": 149.3,
+   "min_draws": 265.0,
+   "sole_carrier_language": null
+  },
+  "dˤ": {
+   "hits": 120,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 55,
+   "holders_needed_at_full_pool_D6000": 8.5,
+   "min_draws": 15.0,
+   "sole_carrier_language": "ar"
+  },
+  "i": {
+   "hits": 16604,
+   "holder_languages": [
+    "ar",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "holders": 3159,
+   "holders_needed_at_full_pool_D6000": 13.0,
+   "min_draws": 23.0,
+   "sole_carrier_language": null
+  },
+  "kʰ": {
+   "hits": 116,
+   "holder_languages": [
+    "hi",
+    "xh"
+   ],
+   "holders": 91,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "q": {
+   "hits": 436,
+   "holder_languages": [
+    "ar",
+    "yo"
+   ],
+   "holders": 160,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "sˤ": {
+   "hits": 160,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 67,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "ar"
+  },
+  "tʰ": {
+   "hits": 154,
+   "holder_languages": [
+    "hi",
+    "xh"
+   ],
+   "holders": 108,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "tˤ": {
+   "hits": 112,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 52,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "ar"
+  },
+  "u": {
+   "hits": 7188,
+   "holder_languages": [
+    "ar",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "holders": 2370,
+   "holders_needed_at_full_pool_D6000": 20.3,
+   "min_draws": 36.0,
+   "sole_carrier_language": null
+  },
+  "w": {
+   "hits": 3277,
+   "holder_languages": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "sw",
+    "xh",
+    "yo"
+   ],
+   "holders": 1494,
+   "holders_needed_at_full_pool_D6000": 20.3,
+   "min_draws": 36.0,
+   "sole_carrier_language": null
+  },
+  "à": {
+   "hits": 0,
+   "holder_languages": [],
+   "holders": 0,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "á": {
+   "hits": 0,
+   "holder_languages": [],
+   "holders": 0,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "ç": {
+   "hits": 1407,
+   "holder_languages": [
+    "de"
+   ],
+   "holders": 434,
+   "holders_needed_at_full_pool_D6000": 8.5,
+   "min_draws": 15.0,
+   "sole_carrier_language": "de"
+  },
+  "ð": {
+   "hits": 1920,
+   "holder_languages": [
+    "ar",
+    "en",
+    "es",
+    "sw"
+   ],
+   "holders": 585,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "ðˤ": {
+   "hits": 52,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 25,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "ar"
+  },
+  "ħ": {
+   "hits": 288,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 125,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "ar"
+  },
+  "ũ": {
+   "hits": 243,
+   "holder_languages": [
+    "hi",
+    "pt",
+    "yo"
+   ],
+   "holders": 173,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "ǀ": {
+   "hits": 19,
+   "holder_languages": [
+    "xh"
+   ],
+   "holders": 14,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "xh"
+  },
+  "ǁ": {
+   "hits": 12,
+   "holder_languages": [
+    "xh"
+   ],
+   "holders": 11,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "xh"
+  },
+  "ǃ": {
+   "hits": 15,
+   "holder_languages": [
+    "xh"
+   ],
+   "holders": 10,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "xh"
+  },
+  "ɐ̃": {
+   "hits": 573,
+   "holder_languages": [
+    "pt"
+   ],
+   "holders": 180,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "pt"
+  },
+  "ɖ": {
+   "hits": 75,
+   "holder_languages": [
+    "hi"
+   ],
+   "holders": 54,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "hi"
+  },
+  "ɳ": {
+   "hits": 63,
+   "holder_languages": [
+    "hi"
+   ],
+   "holders": 54,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "hi"
+  },
+  "ɾ": {
+   "hits": 8378,
+   "holder_languages": [
+    "de",
+    "en",
+    "es",
+    "hi",
+    "it",
+    "pt",
+    "yo"
+   ],
+   "holders": 1686,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "ʁ": {
+   "hits": 261,
+   "holder_languages": [
+    "ar",
+    "pt"
+   ],
+   "holders": 154,
+   "holders_needed_at_full_pool_D6000": 8.5,
+   "min_draws": 15.0,
+   "sole_carrier_language": null
+  },
+  "ʂ": {
+   "hits": 45,
+   "holder_languages": [
+    "hi"
+   ],
+   "holders": 37,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "hi"
+  },
+  "ʈ": {
+   "hits": 200,
+   "holder_languages": [
+    "hi"
+   ],
+   "holders": 121,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "hi"
+  },
+  "ʔ": {
+   "hits": 1037,
+   "holder_languages": [
+    "ar",
+    "en",
+    "xh"
+   ],
+   "holders": 253,
+   "holders_needed_at_full_pool_D6000": 70.4,
+   "min_draws": 125.0,
+   "sole_carrier_language": null
+  },
+  "ʕ": {
+   "hits": 674,
+   "holder_languages": [
+    "ar"
+   ],
+   "holders": 216,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": "ar"
+  },
+  "θ": {
+   "hits": 796,
+   "holder_languages": [
+    "ar",
+    "en",
+    "es",
+    "pt",
+    "sw"
+   ],
+   "holders": 358,
+   "holders_needed_at_full_pool_D6000": 33.8,
+   "min_draws": 60.0,
+   "sole_carrier_language": null
+  },
+  "χ": {
+   "hits": 163,
+   "holder_languages": [
+    "ar",
+    "hi"
+   ],
+   "holders": 68,
+   "holders_needed_at_full_pool_D6000": 8.5,
+   "min_draws": 15.0,
+   "sole_carrier_language": null
+  }
+ },
+ "rows_per_language": {
+  "ar": 360,
+  "cs": 340,
+  "de": 484,
+  "en": 327,
+  "es": 241,
+  "hi": 284,
+  "it": 374,
+  "pt": 196,
+  "sw": 360,
+  "xh": 70,
+  "yo": 345
+ },
+ "zero_holder_capabilities": [
+  "à",
+  "á"
+ ]
+}

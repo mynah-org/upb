@@ -1,0 +1,5 @@
+{
+ "speaker_min_per_language": 4,
+ "context_classes_min": 2,
+ "max_pool_rows": null
+}
