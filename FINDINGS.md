@@ -1158,3 +1158,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   generative identity is equally decodable from z and realized lat
   at 10% prefix (0.938) — distributed content code, no plan-specific
   evidence. Calibration data, not architecture, binds abstention.
+- Pocket Duplex W418/W419 (2026-12-26): nested selection honestly
+  reproduces the mean+std latent pooling arm (0.836 LOMO), and the
+  latent bc signal survives within-duration-tertile stratification
+  (0.73-0.90 AUROC, duration-only ~0.45) — learned state channels
+  carry content, not duration proxies, at confirm/tentative stages.
