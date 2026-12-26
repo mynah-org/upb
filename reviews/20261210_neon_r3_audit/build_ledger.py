@@ -1691,6 +1691,21 @@ add("AE8-02", AE8, "registration", "MEDIUM", "trainer",
     "8e4f3475", [T8 + "test_vel_positive_leaves_native_terms_and_stream_bit_identical"], [], ["TESTS-WORKER-R8", "R8-VALIDATION"])
 F[-1]["validated_revision"] = DIGEST8
 
+# 2026-12-26: trainer revision 9 (v9/ beside v8). The r7/r8 pinned source lists photograph the
+# e58f996-era trainer; the committed checkout has since changed upbn/encoder.py, upbn/schema_v3.py
+# and upbn/train.py and added upbn/grad_probe3.py, so no current checkout can pass those gates
+# (observed live: PLAST trainings refused under ANCHOR28/r7 and VELDIST8/r8, fail-closed, nothing
+# trained). r9 pins the current checkout exactly (v8 list refreshed from the dgx1 checkout plus
+# grad_probe3.py, 20 files); registration changes no trainer behaviour. r7/r8 and their stages are
+# left intact for the historical entries that trained under them.
+DIGEST9 = "aa4c2458332410ae45b7185ffeab804621df8a08dbe5bbdb5a22c2b70f5b53d5"    # sha256 of the deployed v9/SOURCES.sha256
+REVISIONS["r9"] = {"sources_digest": DIGEST9, "sources_file": "v9/SOURCES.sha256"}
+PLAST9 = "PLAST9"
+STAGES += [PLAST9]
+STAGE_INCLUDES[PLAST9] = [R10, LATER]
+STAGE_REVISION[PLAST9] = "r9"
+STAGE_EVIDENCE[PLAST9] = []
+
 # 2026-12-17 night-6: entry-design defect found by the Rule-0 preparation subagent and
 # coordinator-verified on worker configs (docs/SUPERVISED_TRACK.md section 46 addendum).
 add("SEQ46-01", "Rule-0 preparation audit + coordinator config verification (reviews/20261217_rule0/REPORT.md; dgx train/config.json of SEQREP/SEQANCH/SEQDIST/SEQDISTNULL)",
@@ -1913,6 +1928,12 @@ add("S72-11", "Budget guard cross-ledger double counting demonstrated 2026-12-26
     "CONFIRMED", [NC1],
     "Adopt dedup at next LAN window under review; until then treat decreases >0.5h between COMPLETE snapshots as reconciliation-required and always archive guard JSONs with per-queue breakdowns.",
     "reviews/20261226_macwindow/BUDGET_RECONCILIATION.md", [], [], [])
+add("S72-12", "Ledger trainer-revision pins stale vs checkout, found live 2026-12-26 (reviews/20261226_night/NIGHT_NOTES.md)",
+    "registration", "MEDIUM", "trainer",
+    "Trainer revision pins r7 (stage ANCHOR28) and r8 (stage VELDIST8) photograph the e58f996-era trainer (upbn/encoder.py e01aa348...); the committed checkout has since changed upbn/encoder.py, upbn/schema_v3.py and upbn/train.py and added upbn/grad_probe3.py, so every gated training on a current checkout is refused fail-closed (observed twice live on PLAST clones, 2026-12-26; nothing trained under a mismatched trainer). The pins describe no deployable checkout until refreshed.",
+    "PATCHED", [],
+    "Revision r9 registered 2026-12-26 pinning the current checkout trainer exactly (v9/SOURCES.sha256, 20 files incl. grad_probe3.py, digest aa4c2458...; deployed on dgx1 regression tree, dgx2 mirror in a safe window) with stage PLAST9 (includes R10/LATER, no stage evidence). Registration changes no trainer behaviour; r7/r8 pins and stages left intact for historical entries. Verification: first PLAST9-gated training to run on dgx1.",
+    "v9/SOURCES.sha256 digest aa4c2458...; PLAST9 stage in this ledger", [], [], [])
 
 
 

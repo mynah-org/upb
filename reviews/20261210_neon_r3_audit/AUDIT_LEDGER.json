@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "0f87e1dc",
-  "repo_tree_digest": "6d91de4a3dbac33b58a2821f563dc50c61b077958482912c372dea6ffd284aa6"
+  "repo_tree_digest": "79cc46fa81b15e7018fb31f507e65f7606f56e8cabb36c0fc66cee05feadb11f"
  },
  "revisions": {
   "r4": {
@@ -46,6 +46,10 @@
   "r8": {
    "sources_digest": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343",
    "sources_file": "v8/SOURCES.sha256"
+  },
+  "r9": {
+   "sources_digest": "aa4c2458332410ae45b7185ffeab804621df8a08dbe5bbdb5a22c2b70f5b53d5",
+   "sources_file": "v9/SOURCES.sha256"
   }
  },
  "stage_revision": {
@@ -54,7 +58,8 @@
   "NC1": "r5",
   "R6P": "r6",
   "ANCHOR28": "r7",
-  "VELDIST8": "r8"
+  "VELDIST8": "r8",
+  "PLAST9": "r9"
  },
  "stages": [
   "R10_RELEASE",
@@ -91,7 +96,8 @@
   "NC1",
   "R6P",
   "ANCHOR28",
-  "VELDIST8"
+  "VELDIST8",
+  "PLAST9"
  ],
  "stage_includes": {
   "C1": [
@@ -215,6 +221,10 @@
    "LATER_ARMS"
   ],
   "VELDIST8": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "PLAST9": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -352,7 +362,8 @@
   "VELDIST8": [
    "TESTS-WORKER-R8",
    "R8-VALIDATION"
-  ]
+  ],
+  "PLAST9": []
  },
  "evidence_by_worker": {
   "w2": {
@@ -12027,6 +12038,26 @@
    ],
    "verification": "Adopt dedup at next LAN window under review; until then treat decreases >0.5h between COMPLETE snapshots as reconciliation-required and always archive guard JSONs with per-queue breakdowns.",
    "patch": "reviews/20261226_macwindow/BUDGET_RECONCILIATION.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S72-12",
+   "source": "Ledger trainer-revision pins stale vs checkout, found live 2026-12-26 (reviews/20261226_night/NIGHT_NOTES.md)",
+   "source_ref": "registration",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Trainer revision pins r7 (stage ANCHOR28) and r8 (stage VELDIST8) photograph the e58f996-era trainer (upbn/encoder.py e01aa348...); the committed checkout has since changed upbn/encoder.py, upbn/schema_v3.py and upbn/train.py and added upbn/grad_probe3.py, so every gated training on a current checkout is refused fail-closed (observed twice live on PLAST clones, 2026-12-26; nothing trained under a mismatched trainer). The pins describe no deployable checkout until refreshed.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Revision r9 registered 2026-12-26 pinning the current checkout trainer exactly (v9/SOURCES.sha256, 20 files incl. grad_probe3.py, digest aa4c2458...; deployed on dgx1 regression tree, dgx2 mirror in a safe window) with stage PLAST9 (includes R10/LATER, no stage evidence). Registration changes no trainer behaviour; r7/r8 pins and stages left intact for historical entries. Verification: first PLAST9-gated training to run on dgx1.",
+   "patch": "v9/SOURCES.sha256 digest aa4c2458...; PLAST9 stage in this ledger",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
