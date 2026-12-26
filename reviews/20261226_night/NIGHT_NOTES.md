@@ -84,6 +84,21 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
 - Tamil donor prep: FLEURS ta_in (rev 70bb2e84, CC BY 4.0), staging-ta1
   1667 donor + 704 dev rows, retroflex census rich. Token extraction
   (REAL tier, CPU fallback) running; multiclass calibration next.
+- Tamil codec tier COMPLETE: stop_voiceless intervocalic JOINT_CALIBRATED
+  (h8 AUC-lo95 .965 BA .916; h12 .967/.922; h16 .972/.931, all codec gates
+  pass); approximant codec gates pass but verdict MARKING_LEVEL_MAX
+  (PROVISIONAL twin route cap); lateral FAIL both tiers. Screen queued
+  after PLAST (14 entries, panel 200, builder ta_screen_entries.py).
+  Note: worker multiclass copy was stale/buggy (KeyError codec on small
+  cells); redeployed current Mac file (bab6bd9e) then ran clean.
+- dgx2 mirror: v9 tree + surgical ledger registration applied (428
+  findings, final_revision preserved); dgx2 checkout trainer still matches
+  r8 pin, so PLAST9 becomes usable there only after the checkout sync
+  (owner-tracked). Duplex GPU work untouched (87% util, own processes).
+- PLAST first readouts ES@500 (n=100 panel): L3-S11 PER 0.0881
+  [0.081,0.098] hitmax 0.01; L4-S11 PER 0.0889 [0.083,0.102] hitmax 0.00;
+  real floor 0.1088. Selective (L3) matches joint (L4) on ES acquisition
+  at seed 11 so far; DE retention readouts pending in chain.
 - Tamil token extraction REAL COMPLETE (CPU fallback, 67m): 84529 tokens,
   receipt COMPLETE, vocab sha d732ab24... Census RET: stop_voiceless 8913,
   lateral 6867, nasal 2606, approximant 1484.
@@ -125,6 +140,12 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
   separate debt. Gate PLAST9 test on worker: COMPLETE. dgx2 v9/ledger
   mirror pending a safe window. PLAST-L4-S11 TRAIN RUNNING on CUDA from
   22:50Z under PLAST9/r9 (gate.txt verified).
+- GEN contract violation (fail-closed, correct): PLAST GEN entries pinned
+  eval rev e58f996 (encoder e01aa348) vs training-time sources 0c97d8cf ->
+  CONTRACT_VIOLATION rc2, 0 audio. Fix: GEN rev retargeted to the training
+  checkout b43db463 (bundle materializes on demand); 12 GEN entries
+  retargeted, L4-S11 GEN/SCORE reset. Tamil builder GEN route switched to
+  run.sh gen with the same alignment rule.
 
 ## Git / CI
 - 08d6d66a pushed (plast readout script, Tamil probe tools+tests, reclaim
