@@ -1163,3 +1163,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   latent bc signal survives within-duration-tertile stratification
   (0.73-0.90 AUROC, duration-only ~0.45) — learned state channels
   carry content, not duration proxies, at confirm/tentative stages.
+- Pocket Duplex W420-W422 (2026-12-26): calibration ladder trades ECE
+  vs abstention ranking (Platt ECE .05 but hurts selection; temperature
+  preserves selection) — no dominant calibrator at small val n;
+  windowed generative readouts are local while global pooled probes
+  break under content splices; AMI latent advantage is 2-of-3 meetings
+  (deltas +.37/+.27/+.02), fresh confirmation needs >=4-6 meetings
+  with sign consistency pre-registered.
