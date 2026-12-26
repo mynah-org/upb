@@ -1237,3 +1237,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   false-switches alone collapses localization); conformal abstention
   controls coverage accurately but selective AUROC drops — do not
   ship confidence abstention on this evidence.
+- Pocket Duplex W450/W451 (2026-12-26): readout selection rule R2
+  (best margin-AUROC source, lowest quantile at pure falseSw<=0.15)
+  transfers across panels; ensemble-disagreement abstention works
+  for semantic probes (selective AUROC 0.767) where confidence
+  abstention fails — single-seed, confirm multi-seed before use.
