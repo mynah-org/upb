@@ -1,0 +1,108 @@
+{
+ "arms": {
+  "parent": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/ARORACLE/ar_nat",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8475568778026246,
+    "frac_lt_0.8": 0.3,
+    "frac_gt_1.25": 0.0,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.3131951466127401,
+   "ref_tokens": 3956,
+   "n_scored": 100
+  },
+  "d250": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_d250",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.84643690075149,
+    "frac_lt_0.8": 0.37,
+    "frac_gt_1.25": 0.01,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.33543983822042467,
+   "ref_tokens": 3956,
+   "n_scored": 100
+  },
+  "d500": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_d500",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8284302647612718,
+    "frac_lt_0.8": 0.39,
+    "frac_gt_1.25": 0.04,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.3756319514661274,
+   "ref_tokens": 3956,
+   "n_scored": 100
+  },
+  "d1000": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_d1000",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8476458358811301,
+    "frac_lt_0.8": 0.36,
+    "frac_gt_1.25": 0.02,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.39054600606673406,
+   "ref_tokens": 3956,
+   "n_scored": 100
+  },
+  "fs0": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_fs0",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8436100458403448,
+    "frac_lt_0.8": 0.38,
+    "frac_gt_1.25": 0.0,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.307633973710819,
+   "ref_tokens": 3956,
+   "n_scored": 100
+  }
+ },
+ "paired_vs_parent": {
+  "d250": {
+   "n_common": 100,
+   "median_dPER": 0.02226620484908462,
+   "mean_dPER": 0.02297463591125118,
+   "err_delta_total": 88,
+   "base_err_total": 1239,
+   "cur_err_total": 1327,
+   "base_ref_total": 3956
+  },
+  "d500": {
+   "n_common": 100,
+   "median_dPER": 0.04159519725557462,
+   "mean_dPER": 0.06055442267503637,
+   "err_delta_total": 247,
+   "base_err_total": 1239,
+   "cur_err_total": 1486,
+   "base_ref_total": 3956
+  },
+  "d1000": {
+   "n_common": 100,
+   "median_dPER": 0.06173780487804878,
+   "mean_dPER": 0.07017038364279066,
+   "err_delta_total": 306,
+   "base_err_total": 1239,
+   "cur_err_total": 1545,
+   "base_ref_total": 3956
+  },
+  "fs0": {
+   "n_common": 100,
+   "median_dPER": 0.0,
+   "mean_dPER": -0.0013095133347947557,
+   "err_delta_total": -22,
+   "base_err_total": 1239,
+   "cur_err_total": 1217,
+   "base_ref_total": 3956
+  }
+ },
+ "note": "collapse-PER (ejectives mapped to plain twins in ref and hyp); paired on filename; EOS bands from eval records duration_ratio (proxy, not content)"
+}

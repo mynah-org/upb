@@ -77,15 +77,21 @@ PV500 conjunctive) — H2 verdict remains NOT TESTED in registered form.
 
 PT/DE/ES retention is intact at D1000 by this measure; AR degrades
 donor-specifically (FS0 = parent), i.e. retroactive interference
-localized to Arabic at 1000 steps in this diagnostic. PV panel and
-AR q|k + ʕ|ħ contrast legs outstanding.
+localized to Arabic. AR dose curve (paired median ΔPER vs parent,
+`retention_ar_doses_v1.json`): D250 +.022 (err 1239→1327), D500
++.042 (→1486), D1000 +.062 (→1545), FS0 .000 — monotone in donor
+dose, present already at D250. Dose tradeoff at lab (primary):
+D250 EJ .375 with AR ΔPER +.022 vs D1000 EJ .625 with AR ΔPER +.062.
+PV panel and AR q|k + ʕ|ħ contrast legs outstanding.
 
 Replay-stop FA (frozen probes on generated plain stops,
 `replayfa_*_v1.json`): PT PLAIN FA at D1000 lab .017 / cor .005 /
 vel .004 (parent .011/.015/.000; FS0 ≤.030) — no donor-driven
 increase. DE PLAIN FA cor: parent .184, D1000 .143, FS0 .245
 (n=49) — no increase; DE ASP tokens absent in primary contexts of
-this panel's IPA. ES D1000 leg measured same way.
+this panel's IPA. ES PLAIN FA: parent lab .164/cor .225/vel .037,
+D1000 .148/.174/.041, FS0 .139/.188/.017 — ES baseline FA is
+probe-domain bias, not donor-driven (D1000 ≤ parent).
 
 EOS guardrail (diagnostic): no cap breach at D1000 on any panel
 (cap rates 0–.01, all arms); duration-ratio medians unchanged
