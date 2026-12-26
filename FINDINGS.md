@@ -1080,3 +1080,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   beating direct@512 0.8501 by -0.042 and unstaged hier ~0.830.
   Architecture (staged segment pretrain) and capacity compose;
   segment PER 0.328. Best IT BPE result on this panel to date.
+- Pocket Duplex EN hierarchy complete (2026-12-26, PD 31a9cdc):
+  direct pooled 0.7382@256 / 0.6855@512; staged lam0.2 0.7136 /
+  0.6557. Architecture effect ~-0.025 and capacity ~-0.055 at
+  both scales, composing in EN and IT. Staged segment-supervised
+  2-clock trunks are the current best compact BPE frontend design.
