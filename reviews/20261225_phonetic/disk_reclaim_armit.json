@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-26T03:50Z",
+ "reason": "KAEJ2 trainings disk gate (371<375G): reclaim regenerable intermediates before preregistered AR-mitigation arms",
+ "items": [
+  "SEQSTEP5D3AAR-S23/train/checkpoint_{000500,001000,001500,002000,002500}.pt (5x5.02G, D3a intermediates; final 003000 kept)",
+  "FREECAP/pt_mismatch/tf, FREECAP/pt_silenced/tf (probe captures, regenerable via FREECAP entries; ev/ results+traces kept)"
+ ],
+ "freed_gib": 26.6,
+ "parent_checkpoint_003000_sha256_before": "cdcf1bf10e04529c44f0465b35d9e67d987c2d7ba21519c190e89bf151b16e15",
+ "after": "cdcf1bf10e04529c44f0465b35d9e67d987c2d7ba21519c190e89bf151b16e15",
+ "tfattn_s71b_raw_dump": "KEPT (123G) deliberately; derived scan outputs retained"
+}
