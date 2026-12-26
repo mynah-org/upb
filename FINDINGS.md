@@ -1056,3 +1056,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   implication: staged cross-lingual pretraining claims must be
   benchmarked against longer target-only training, not matched
   epochs alone.
+- Pocket Duplex W392/chain14 staged hierarchy (2026-12-26, PD cd2b7af):
+  phon-pretrain Trunk1 10ep -> joint unfreeze (lam_phon=0.2) mean WER
+  0.7136 (3 seeds) vs direct pooled 0.7382 (paired -0.014..-0.033);
+  vs 30ep compute-matched controls edge shrinks to ~0.006 (noise).
+  Staging is a reliable small win for multi-rate trunks, not a
+  decisive superiority claim at matched compute.
