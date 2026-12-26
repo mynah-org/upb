@@ -1328,3 +1328,25 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   steering only; UPB phonetic conditioning experiments should use
   input-level insertion or boundary replanning, with teacher-edit
   evaluation rather than probe readouts.
+- Pocket Duplex W496 R1 final + W503 redesign (2026-12-27 night,
+  PD commits add5d68/fd05106, Mac teacher eval W500): input-mode
+  phonetic plan adapter with destination-trajectory loss flips
+  probe readouts but does not redirect phonetics (teacher edits
+  A2B 20/20 tie, B2A 18/20 source-closer). Combined with
+  W488-W494 zflow negatives: small adapters on a frozen backbone
+  steer readouts only. UPB implication unchanged and strengthened:
+  evaluate conditioning by realized phonetic content (teacher
+  edits), never by probe flips alone.
+- Device-skew warning for shared Mac/DGX2 decode paths (PD W502
+  probe): DGX2 UPBTTS places Mimi on CUDA while the Mac package
+  TTSModel pins Mimi to CPU (tts_model.py build_mimi().to("cpu")).
+  PD decode_one forced CPU dequantization stats against CUDA
+  latents and lost three GPU runs before a traceback probe found
+  it. Derive every tensor device from its operands; never assume
+  backend placement is identical across deployments.
+- Cross-corpus evidence (PD W499/W501 corrected): phonetic PER
+  degrades x2.5 LS->FLEURS vs BPE x1.7; frozen-encoder RNNT
+  generalizes slightly better than fine-tuned (.732 vs .763
+  tokWER FL). W499/W501 absolutes used blank-removal-first CTC
+  collapse (optimistic on repeats); corrected recomputation in
+  PD W504. Relative comparisons unaffected (same metric).
