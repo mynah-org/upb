@@ -17,6 +17,8 @@ import os
 import sys
 from pathlib import Path
 
+import numpy as np
+
 RT_P, REAL_P, TTSPT_P, EV_DIR, OUT = sys.argv[1:6]
 PRIMARY = {"intervocalic", "initial"}
 PLACE_OF = {"p": "lab", "pʰ": "lab", "b": "lab", "pʼ": "lab",
