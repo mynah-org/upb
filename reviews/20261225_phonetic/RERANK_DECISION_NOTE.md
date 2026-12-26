@@ -39,3 +39,19 @@ NOT decided tonight: candidate choice (Amharic-data screen vs recognizer
 repair first). No training is queued under either branch. Owner GO required
 for the re-preregistration; CPU probe/audit builds are the next window's
 first items under either branch.
+
+## Addendum 2026-12-26: full Amharic census (worker-verified)
+
+snapwre/amharic-speech rev 4861d6445842... full snapshot on dgx1 (348 MB
+sample shards + full fetch completed tonight). Text-column census over all
+32 parquet shards: 16,866 rows, 493 speakers (176 with >=20 clips; top
+speaker 152 clips), 51.55 h, median clip 10.65 s, LUFS median -27.8
+(p10 -37.3: quiet recordings, donor prep needs gain staging + level QC).
+Gender: male 11,575 / female 5,162 / unknown 129.
+Ejective fidel census: ጠ 12,368 tokens (dominant; glottalized coronal),
+ጸ 2,597, ፀ 844, ጰ 4 — Amharic ejectives are coronal/sibilant, NOT a
+labial/velar stop series; no phonemic kʼ (velar series is kʷ-type).
+10,072/16,866 rows contain >=1 ejective fidel.
+Columns include speaker_id, duration_s, speech bounds, lufs, votes —
+speaker-disjoint splits assertable TODAY (unlike FLEURS ka).
+Fidel->IPA deterministic table still to build+validate if pivot executes.
