@@ -1170,3 +1170,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   break under content splices; AMI latent advantage is 2-of-3 meetings
   (deltas +.37/+.27/+.02), fresh confirmation needs >=4-6 meetings
   with sign consistency pre-registered.
+- Pocket Duplex W423 (2026-12-26): sliding-window generative identity
+  readout localizes content switches coarsely (median err 17% of
+  length, 28% false switches pure) — prompt-swap diagnostics in UPB
+  generation should use windowed readouts with smoothing, not global
+  pooled probes.
