@@ -1,0 +1,56 @@
+[
+ {
+  "id": "SA-E1-DGX-KAEJ2AR2-TRAIN",
+  "status": "PENDING",
+  "command": "UPB_GATE_STAGE=VELDIST8 UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/replay_plusar.jsonl UPB_DONOR_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/ka_donor.jsonl UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/ka_dev.jsonl UPB_DONOR_LANGUAGE=ka UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/staging-ka1/ka_donor.receipt.json UPB_STAGE_ESTIMATE_H=1.3 bash /home/gabriele/upb/experiments/nc1/run.sh train {run_dir}/results.json KAEJ2AR2-S23 /home/gabriele/upb-runtime/exp/nc1/SEQSTEP5D3AAR-S23/train/checkpoint_003000.pt --scope joint --replay-languages en,it,hi,xh,yo,sw,cs,de,es,pt,ar --max-donor-rows 100000 --max-replay-rows 4000 --donor-share 0.25 --flow-batch-multiplier 4 --seed 23 --twin-weight 0 --parent-weights ema --steps 1000 --save-every 100,250,500,1000 --no-initial-save --anchor-vel-weight 1.0 --anchor-vel-null-prob 0.0 --anchor-eos-weight 0.01 --anchor-z-weight 0",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "ckpts",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_*.pt",
+     "count": 4
+    }
+   ]
+  },
+  "depends": [],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 14400,
+  "note": "AR mitigation arm (PREREG_V3 v3.1): template SA-E1-DGX-KAEJ1-TRAIN2, replay pool plus AR subset, expect correct from start"
+ },
+ {
+  "id": "SA-E1-DGX-KAEJ2FS0AR-TRAIN",
+  "status": "PENDING",
+  "command": "UPB_GATE_STAGE=VELDIST8 UPB_REPLAY_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/replay_plusar.jsonl UPB_DONOR_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/ka_donor.jsonl UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/staging-ka1/ka_dev.jsonl UPB_DONOR_LANGUAGE=ka UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/staging-ka1/ka_donor.receipt.json UPB_STAGE_ESTIMATE_H=1.3 bash /home/gabriele/upb/experiments/nc1/run.sh train {run_dir}/results.json KAEJ2FS0AR-S23 /home/gabriele/upb-runtime/exp/nc1/SEQSTEP5D3AAR-S23/train/checkpoint_003000.pt --scope joint --replay-languages en,it,hi,xh,yo,sw,cs,de,es,pt,ar --max-donor-rows 100000 --max-replay-rows 4000 --donor-share 0 --flow-batch-multiplier 4 --seed 23 --twin-weight 0 --parent-weights ema --steps 1000 --save-every 100,250,500,1000 --no-initial-save --anchor-vel-weight 1.0 --anchor-vel-null-prob 0.0 --anchor-eos-weight 0.01 --anchor-z-weight 0",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "producer",
+     "results": "/home/gabriele/upb-runtime/exp/nc1/KAEJ2FS0AR-S23/train/results.json",
+     "status": "COMPLETE"
+    },
+    {
+     "name": "ckpts",
+     "glob": "/home/gabriele/upb-runtime/exp/nc1/KAEJ2FS0AR-S23/train/checkpoint_*.pt",
+     "count": 4
+    }
+   ]
+  },
+  "depends": [],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 14400,
+  "note": "AR mitigation arm (PREREG_V3 v3.1): template SA-E1-DGX-KAEJ1FS02-TRAIN, replay pool plus AR subset, expect correct from start"
+ }
+]

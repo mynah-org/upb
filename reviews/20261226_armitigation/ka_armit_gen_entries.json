@@ -1,0 +1,198 @@
+[
+ {
+  "id": "SA-E1-DGX-KAEJ2-KAEG-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/staging-ka1/ka_panel.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ar2_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --languages ka --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ar2_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2AR2-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KAEG-D1000"
+ },
+ {
+  "id": "SA-E1-DGX-KAEJ2FS0AR-KAEG-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2FS0AR-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/staging-ka1/ka_panel.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/fs0ar_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --languages ka --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/fs0ar_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2FS0AR-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KAEGFS0R-D1000"
+ },
+ {
+  "id": "SA-E1-DGX-KARET2-AR-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/staging-step4/ar_donor/dev.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_ar2_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_ar2_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2AR2-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KARET-AR-D1000"
+ },
+ {
+  "id": "SA-E1-DGX-KARET2-AR-FS0AR",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2FS0AR-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/staging-step4/ar_donor/dev.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_fs0ar_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_ar_fs0ar_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2FS0AR-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KARET-AR-FS0"
+ },
+ {
+  "id": "SA-E1-DGX-KARET3-PT-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/exp/s1/pt_dose/eval_manifest.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ret_pt_ar2_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --languages pt --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_pt_ar2_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2AR2-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KARET2-PT-D1000"
+ },
+ {
+  "id": "SA-E1-DGX-KARET3-DE-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/exp/s1/de_dose/eval_manifest.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_ar2_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --languages de --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_ar2_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2AR2-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KARET-DE-D1000"
+ },
+ {
+  "id": "SA-E1-DGX-KARET3-ES-D1000",
+  "status": "PENDING",
+  "command": "HF_HOME=$HOME/upb-runtime/hf-cache /home/gabriele/mynah-s2s/.venv-v2/bin/python $HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/eval_upb_native.py --checkpoint /home/gabriele/upb-runtime/exp/nc1/KAEJ2AR2-S23/train/checkpoint_001000.pt --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root /home/gabriele/upb-remote-evacuation-20261129/upb-remote --cpe-root $HOME/upb/runtime/cpe --manifest /home/gabriele/upb-runtime/exp/s1/es_dose/eval_manifest.jsonl --out /home/gabriele/upb-runtime/exp/nc1/KAEG/ret_es_ar2_d1000     --cfg 2 --seed 11 --lang-mode true --unknown-language null --weights ema --min-seconds 0 --max-seconds 30 --max-frames 375 --eos-threshold -1.0 --eos-countdown 1 --languages es --per-language 100 > {run_dir}/gen.log 2>&1; rc=$?; python3 -c 'import json,sys; r=int(sys.argv[2]); json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc",
+  "expect": {
+   "version": 1,
+   "stages": [
+    {
+     "name": "ev",
+     "nonempty": [
+      "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_es_ar2_d1000/results.json"
+     ]
+    }
+   ]
+  },
+  "depends": [
+   "SA-E1-DGX-KAEJ2AR2-TRAIN"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "result_file": "{run_dir}/results.json",
+  "timeout_s": 3600,
+  "note": "AR mitigation readout gen (PREREG_V3 v3.1): template SA-E1-DGX-KARET-ES-D1000"
+ }
+]
