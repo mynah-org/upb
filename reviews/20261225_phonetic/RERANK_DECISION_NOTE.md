@@ -55,3 +55,19 @@ labial/velar stop series; no phonemic kʼ (velar series is kʷ-type).
 Columns include speaker_id, duration_s, speech bounds, lufs, votes —
 speaker-disjoint splits assertable TODAY (unlike FLEURS ka).
 Fidel->IPA deterministic table still to build+validate if pivot executes.
+
+## Addendum 2 (2026-12-26): Amharic IPA route options
+
+- No receipted Amharic route exists in UPB tooling today (worker search:
+  no amharic/ethiopic route files). A pivot donor prep must build one.
+- Deterministic fidel table is constructible from Unicode structure
+  (326 syllable chars, 7 vowel orders ä u i a e ə o per series) but
+  Amharic series mergers (h/ḥ/ḫ -> /h/, s/ṣ, tsʼ vs sʼ series) make a
+  hand table error-prone; it must be validated, not asserted.
+- espeak-ng on the dev Mac HAS an `am` voice producing IPA (cross-check
+  only). Per AGENTS IPA-provenance binding, an eSpeak route may serve
+  only as explicit compatibility control, never as silent MIT-substitute;
+  GPL phonemizer licensing is a separate component question. A local
+  letter-route table validated against espeak output + a published
+  Amharic inventory, receipted per-row, is the compliant path if pivot
+  executes. Not built tonight (ka screen readout first).
