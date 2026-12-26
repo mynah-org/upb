@@ -1,0 +1,18 @@
+{
+ "n_items": 103,
+ "auc_true_vs_manipulated": {
+  "TRUNC25": 0.5219153548873597,
+  "TRUNC25_paired_n": 103,
+  "TRUNC25_median_gap": 0.0019034350004809575,
+  "SUFFIX_SWAP": 0.6723536619851069,
+  "SUFFIX_SWAP_paired_n": 103,
+  "SUFFIX_SWAP_median_gap": 0.0892171225200804,
+  "WRONG_TARGET": 0.7866205305651672,
+  "WRONG_TARGET_paired_n": 102,
+  "WRONG_TARGET_median_gap": 0.1454612144570343,
+  "REVERSED": 0.79837873503629,
+  "REVERSED_paired_n": 103,
+  "REVERSED_median_gap": 0.15335387478538332
+ },
+ "median_true_score": -1.54858812663166
+}

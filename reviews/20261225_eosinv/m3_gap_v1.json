@@ -1,0 +1,19 @@
+{
+ "gen_items": 100,
+ "gen_frames": 13944,
+ "counts": {
+  "OTHER": 1075,
+  "NAS": 1311,
+  "STOP": 3158,
+  "VOW": 4757,
+  "FRIC": 2393,
+  "VOWNAS": 253,
+  "LIQ": 997
+ },
+ "aucs_gen": {
+  "VOWNAS_vs_VOW": 0.6752453841686186,
+  "STOP_vs_FRIC": 0.42856433967871777,
+  "VOW_vs_STOP": 0.35666860996021593,
+  "NAS_vs_VOW": 0.39211522880008054
+ }
+}
