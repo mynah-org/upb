@@ -1180,3 +1180,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   false-switch 19%); per-meeting latent deltas need >=50 SHORT eps
   per meeting to beat AUROC noise; calibration needs >=45-70
   utterances for Platt ECE ~0.06 (temperature flat ~0.11).
+- Pocket Duplex W427 (2026-12-26): windowed switch readout accuracy
+  transfers across panels (0.88) but false-switch rate does not
+  (19% -> 33%) — measure per panel/regime before trusting swap
+  diagnostics.
