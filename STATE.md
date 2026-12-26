@@ -9,13 +9,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## Finestra autonoma LAN 2026-12-26 continuazione (dgx1 UPB, dgx2 Pocket Duplex)
 
-- **Budget**: formale COMPLETE 224.022/380 (snapshot pre-ka 218.02; carica
-  finestra ~6.0 GPU-h incl. TRAIN2/FS02/KAEG/FS0R/KARET/ARORACLE; guard
-  `budget_close_ka.json`). Residuo 155.97 GPU-h.
-- **dgx1 disco**: 371 GiB liberi (>linea keeper 350 GiB, margine ~21 GiB;
-  KAEG generazioni accumulate — watch prima di capture grandi). Keeper
-  attivo; coda standalone drenata a fine finestra (ultime entry KARET-AR
-  dosi PASS). dgx2 intatta (allocazione Pocket Duplex rispettata).
+- **Budget**: formale COMPLETE 222.552/380 a chiusura braccio mitigazione
+  (guard `budget_final_armit.json`; snapshot pre-ka 218.02, pre-arm
+  224.736 — il charging merged peer oscilla tra run; wall-clock finestra
+  ~7 GPU-h). Residuo 157.44 GPU-h.
+- **dgx1 disco**: 358 GiB liberi a fine finestra (reclaim receipted 26.6G
+  per gate disco trainings; dump TFATTN 123G conservato deliberatamente).
+  Keeper attivo IDLE, coda drenata. dgx2 intatta (Duplex).
 - **Track A — screen georgiano eseguito** (prereg v2, probe recognizer-
   independent congelate): dose readout paired — lab EJ recall parent .062
   -> D1000 .625, vel .143 -> .500 (gate punto H1 met a D1000); FS0 delta
@@ -33,9 +33,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Track B**: oracle EOS replicato su AR — item premature-proxy completi
   a stop naturale (coverage 1.0, gain 0/30), come PT. Nessuna headroom
   threshold-delay su entrambi i pannelli.
-- **Ledger**: S72-06..S72-09 aggiunti (458 findings consistent, test verdi).
-  **Pending owner**: rating ciechi A2 + ES oracle v2 (R_oracle); decisione
-  H2-form vs mitigazione interferenza AR prima di qualsiasi seed-2 ka.
+- **Arm mitigazione AR** (PREREG_V3 v3.1, Neon PROCEED WITH CHANGES):
+  pool replay +360 righe AR train panel-disjoint (v2 aveva ZERO righe ar).
+  AR leg PASS (mediana dPER 0.0000, agg -0.0053 vs +.062 non mitigato;
+  FS0AR 0.0000 no masking). ka leg FAIL punti: vel EJ .357<.40, delta
+  +.214; lab ASP-FA .115>.10 (lab recall .562 ok). Tradeoff Pareto
+  pre-registrato: PASS form NOT MET, nessuno sweep sotto questo emendamento.
+- **Ledger**: S72-06..S72-10 (459 findings consistent, test verdi).
+  **Pending owner**: rating ciechi A2 + ES oracle v2 (R_oracle); scelta
+  design frontiera share×dose ka-line vs pivot Amharic (measurer-first).
 
 ## Finestra autonoma LAN 2026-12-23/24 (dgx1 UPB, dgx2 Pocket Duplex)
 

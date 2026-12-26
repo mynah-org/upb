@@ -11991,6 +11991,28 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "S72-10",
+   "source": "AR replay-protection mitigation arm readout 2026-12-26 (reviews/20261225_phonetic/ARMITIGATION_READOUT.md)",
+   "source_ref": "measurement",
+   "severity": "MEDIUM",
+   "class": "entries",
+   "description": "Matched pair (seed 23, D1000): KAEJ2AR2 donor + replay pool replays_pvdeespt_trim plus 360 panel-disjoint AR train rows (v2 pool had ZERO ar rows; sampler row-uniform, ~639 expected AR draws) vs KAEJ2FS0AR replay-only control, same pool. Neon High review PROCEED WITH CHANGES applied pre-training (v3.1 dual gates). AR leg PASS: paired median dPER vs parent 0.0000, aggregate -0.0053 (err 1239->1218) vs unmitigated +.062/+306; FS0AR control median 0.0000 aggregate +0.0053 (no masking). ka leg FAIL points: lab EJ .562 (delta vs FS0AR +.500, Fisher p=.0059) but ASP-FA .115 > .10; vel EJ .357 < .40, delta +.214 (p=.38). Collateral PT/DE/ES retention median dPER <= +.0031 and replay-FA baseline-range; EOS caps 0. Pre-registered mitigation PASS form NOT MET (Pareto tradeoff); no share sweep under this amendment.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Next ka-line design must preregister the share x dose frontier explicitly (intermediate AR share or protected dose extension); H2 registered form and seed-2 discipline unchanged.",
+   "patch": "reviews/20261225_phonetic/ARMITIGATION_READOUT.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }

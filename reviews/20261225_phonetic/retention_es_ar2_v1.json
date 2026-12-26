@@ -1,0 +1,42 @@
+{
+ "arms": {
+  "parent": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_es_parent",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8117118252270096,
+    "frac_lt_0.8": 0.45,
+    "frac_gt_1.25": 0.0,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.09054325955734406,
+   "ref_tokens": 11431,
+   "n_scored": 100
+  },
+  "ar2": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_es_ar2_d1000",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.7976119244219287,
+    "frac_lt_0.8": 0.5,
+    "frac_gt_1.25": 0.01,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.09168051788994838,
+   "ref_tokens": 11431,
+   "n_scored": 100
+  }
+ },
+ "paired_vs_parent": {
+  "ar2": {
+   "n_common": 100,
+   "median_dPER": 0.0,
+   "mean_dPER": 0.002365598609711278,
+   "err_delta_total": 13,
+   "base_err_total": 1035,
+   "cur_err_total": 1048,
+   "base_ref_total": 11431
+  }
+ },
+ "note": "collapse-PER (ejectives mapped to plain twins in ref and hyp); paired on filename; EOS bands from eval records duration_ratio (proxy, not content)"
+}

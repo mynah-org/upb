@@ -1715,3 +1715,34 @@ validation mirroring ka pipeline before any training queueing;
 (3) M3 completeness-head preregistration only if pursued — GEN-domain
 discriminative, never RT-trained/DP-likelihood deployment; (4) owner
 ratings A2 + ES oracle v2 still pending (R_oracle).
+
+### 13.32 AR mitigation arm (2026-12-26 continuation): anchoring confirmed, Pareto tradeoff
+
+Discovery driving this arm: the v2-frozen replay pool
+(replay_pvdeespt_trim) contains ZERO Arabic rows (verified counts),
+so registered AR retention ran with no replay protection; FS0 intact
+ruled out pure drift. PREREG_V3 (Neon High PROCEED WITH CHANGES,
+v3.1 tightened gates) preregistered KAEJ2AR2 (donor + 360
+panel-disjoint AR train rows, overlap audit 0 filename/text/speaker)
+vs KAEJ2FS0AR control, seed 23, D1000 primary. Disk gate initially
+refused both trainings (371<375G); receipted reclaim (D3a
+intermediates + FREECAP tf captures, 26.6G, parent sha cdcf1bf1
+verified unchanged, TFATTN 123G dump kept) restarted them.
+
+Readout (ARMITIGATION_READOUT.md): AR leg PASS — paired median
+dPER 0.0000 / aggregate -0.0053 (err 1239->1218) vs unmitigated
++.062/+306; FS0AR median 0.0000 (no masking). ka leg FAIL points:
+lab EJ .562 ✓ but ASP-FA .115 > .10; vel EJ .357 < .40, delta
++.214. Collateral PT/DE/ES retention + replay-FA clean; EOS caps 0.
+Pre-registered mitigation PASS form NOT MET: Pareto tradeoff at
+donor-share .25/1000 steps — AR anchoring and ka velar acquisition
+compete in this recipe. No share sweep under this amendment.
+
+Ledger S72-10 (459 findings consistent). Budget guard COMPLETE at
+close: 222.552 used / 157.438 remaining (pre-arm snapshot read
+224.736 — merged peer-ledger charging shifts between runs; tonight
+wall-clock ~1.2 GPU-h trainings+gens). Disk 358G free, queue drained,
+dgx1 keeper IDLE. Next: preregister share x dose frontier design if
+ka line continues (intermediate AR share / protected extension);
+H2 registered form and Amharic measurer-first prep unchanged;
+owner ratings A2 + ES oracle v2 still pending.
