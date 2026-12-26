@@ -1,0 +1,23 @@
+{
+ "items": 196,
+ "frames": 35611,
+ "n_speakers": 28,
+ "counts": {
+  "OTHER": 15191,
+  "VOW": 10803,
+  "NAS": 1900,
+  "STOP": 2935,
+  "LIQ": 1177,
+  "VOWNAS": 703,
+  "FRIC": 2901,
+  "AFFR": 1
+ },
+ "aucs": {
+  "VOWNAS_vs_VOW": 0.8769130356583282,
+  "VOW_vs_VOWNAS": 0.6319302520057926,
+  "STOP_vs_FRIC": 0.941554979712221,
+  "FRIC_vs_STOP": 0.9384866431749614,
+  "VOW_vs_STOP": 0.8898502268423883,
+  "NAS_vs_VOW": 0.9318115101741421
+ }
+}

@@ -93,3 +93,21 @@ only, no labels on eval100, no gap claim).
 
 M3 status: feasibility screen NEGATIVE at word granularity; premise neither
 proven nor killed at phone granularity. No serving use.
+
+## Phone-granularity redo (2026-12-26 night): premise ALIVE
+
+Emission head retrained on REAL_RT latents with PHONE-span labels (fixed
+phone-index Viterbi on real pt audio, manifest IPA; broad classes;
+speaker-disjoint, 28 speakers, 196 items, 35,611 frames;
+receipt `m3_phone_v1.json`):
+- VOWNAS-vs-VOW AUC 0.877, NAS-vs-VOW 0.932, STOP-vs-FRIC 0.942,
+  VOW-vs-STOP 0.890 — all above the 0.80 gate that word-granular labels
+  failed (0.681). AFFR class degenerate (1 frame; PT affricates split
+  by expected_phones) — excluded from claims.
+Conclusion: the word-granularity ceiling, not latent informativeness,
+caused the step-2 failure. M3 soft-DP emission premise is supported at
+phone granularity on real-audio latents. Still unproven: FREE_RUN_GEN
+gap (head on generated latents), DP LLR behaviour, robustness to
+rate/speaker beyond this panel. Next: apply phone-head to FREECAP Z
+(generated) posteriors + DP prototype on RT sequences with
+TRUNC/SUFFIX/WRONG_TARGET manipulations (CPU).
