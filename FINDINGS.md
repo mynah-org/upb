@@ -1268,3 +1268,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   EOS) — realized state dominates prefix plan at frame 40; try
   sentence-boundary swaps. Relevant to UPB conditioning design:
   prefix KV is not a freely steerable plan slot mid-generation.
+- Pocket Duplex W462/W463 prototypes (2026-12-26): causal GRU
+  predictive state beats persistence at 1.2s horizon but not
+  memoryless features materially; jointly-learned 2-dim bottleneck
+  states preserve confirm-stage performance while discarding
+  duration encoding (frozen random control fails) — compact learned
+  component interfaces are feasible without accuracy claims.
