@@ -1232,3 +1232,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   dominated by entry-margin gating; nested per-label pooling
   selection gains only +0.008 (noise-level); margin source for
   gating is panel-dependent — select per panel/regime.
+- Pocket Duplex W448/W449 (2026-12-26): pure-only readout selection
+  must constrain false-switches then maximize coverage (minimizing
+  false-switches alone collapses localization); conformal abstention
+  controls coverage accurately but selective AUROC drops — do not
+  ship confidence abstention on this evidence.
