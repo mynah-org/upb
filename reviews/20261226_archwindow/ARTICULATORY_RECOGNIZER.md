@@ -1,4 +1,4 @@
-# Open-inventory articulatory recognizer — feasibility study (Task C, 2026-12-28)
+# Open-inventory articulatory recognizer — feasibility study (Task C, 2026-12-26)
 
 Mac-only study. Zero SSH, zero DGX, zero GPU-h, no downloads except one light
 web fetch (HUGGING FACE model card, §7). Evidence classes: MEASURED (recorded
@@ -427,13 +427,13 @@ Explicit preference: **extend probes (P1+P4). No new big recognizer (P3).**
 
 ## 6. Prototype (CPU, local synthetic fixture — machinery demo, not speech evidence)
 
-`reviews/20261228_archwindow/trait_head_prototype.py` (numpy only, seeded,
+`reviews/20261226_archwindow/trait_head_prototype.py` (numpy only, seeded,
 no downloads; `--selftest` asserts). Trait labels are read from the real
 `phonetics_v2.segment_feature_vector(version=2)` plus the derived
 `geminate` bit (§2.2). Acoustic features are synthetic: trait-prototype
 directions + speaker offsets + a designed aspiration confound (ejective
 direction carries −0.7·aspirated component, §2.4) + noise. Observed run
-(2026-12-28, this Mac):
+(2026-12-26, this Mac):
 
 - Self-test PASS (5 groups): trait-table reads (pʼ, tˤ, ɐ̃, t͡sʼ);
   geminate gap in phonetics_v2 confirmed (`tt` → long=0) and wrapper bit=1;
@@ -460,7 +460,7 @@ abstention) executes on CPU in seconds with local fixtures only.
 
 - **Pinned recognizer** `facebook/wav2vec2-xlsr-53-espeak-cv-ft` @ `2c73378`
   (`docs/PINS.md:21` records name+revision only — **no licence recorded in
-  UPB pin records**). Light web fetch 2026-12-28: the HF model card tags
+  UPB pin records**). Light web fetch 2026-12-26: the HF model card tags
   `License: apache-2.0`. That is the card's claim only; per AGENTS policy the
   component audit (base XLSR-53 weights licence, Common Voice fine-tune data
   terms, espeak table licence) is **NOT verified** here and remains owed
@@ -495,10 +495,10 @@ abstention) executes on CPU in seconds with local fixtures only.
 
 ---
 
-*Path: `reviews/20261228_archwindow/ARTICULATORY_RECOGNIZER.md` (+ `trait_head_prototype.py`).*
+*Path: `reviews/20261226_archwindow/ARTICULATORY_RECOGNIZER.md` (+ `trait_head_prototype.py`).*
 *Five-line summary: (1) The trait table, pinned XLS-R frontend, probes and STIT calibration already exist; ka coronal codec lo .754 and ta/am floors .479/.483 bound what may be claimed. (2) Design = generalized trait-token extractor + per-trait ridge heads + graded validity mask/abstention, labels from phonetics_v2 (87-D, one geminate bit owed). (3) Prefer extending probes (P1+P4); reject a new fine-tuned recognizer now (P3); Mimi-latent head on hold behind its 12.5 fps falsifier (P2). (4) Controls: speaker/lang/host-held-out cells, codec tier, generated-domain baselines, calibration on human real speech only. (5) CPU prototype on a synthetic fixture passes its self-test and replicates the aspiration-shortcut control qualitatively (hull FA .444→.069); real-speech evidence needs the LAN artifacts in §5.*
 
-## Amendment 2026-12-28 (Neon High — REVISE)
+## Amendment 2026-12-26 (Neon High — REVISE)
 
 Neon verdict Q3: REVISE (keep P1+P4 strategy, P3 rejection, P2 hold).
 Corrections accepted: (1) **Head structure (C5):** laryngeal traits

@@ -1,4 +1,4 @@
-# Joint phonetic + temporal supervision — design study (2026-12-28, Mac-only)
+# Joint phonetic + temporal supervision — design study (2026-12-26, Mac-only)
 
 Status: **design only.** No training, generation, SSH, or worker access.
 `experiments/r9/next/residual_head_screen.py` is read, not modified or
@@ -450,7 +450,7 @@ taps — a joint arm would be flying blind).
 - Gate thresholds (residual G1/G2, battery-v2 ‡ proposals) remain
   ‡-proposed until owner GO + independent review.
 
-## Amendment 2026-12-28 (Neon High — Stage 1 DROPPED)
+## Amendment 2026-12-26 (Neon High — Stage 1 DROPPED)
 
 Neon verdict Q4: DROP Stage 1 joint-training supervision from the
 current Track S queue. Grounds accepted: (1) inverted Stage-0→1 gate

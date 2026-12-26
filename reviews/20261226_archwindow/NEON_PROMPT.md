@@ -43,7 +43,7 @@ Split: for each modifier, 3 hosts are held out (18 of 120 combos); every held ho
 every modifier is seen in training with other partners (compositional split).
 Train targets carry N(0, 0.02) observation noise; test targets are clean.
 
-Run:  python3 reviews/20261228_archwindow/composer_prototype.py
+Run:  python3 reviews/20261226_archwindow/composer_prototype.py
 Writes composer_prototype_results.json next to this script.
 """
 from __future__ import annotations
@@ -931,7 +931,7 @@ bilinear-L2 enters only with U=0 transplant receipt + reviewed code.
 9. Panel power: ka n=14–16 effect sizes inconclusive (S72-10 honesty);
    §5 may return INCONCLUSIVE by design — that outcome is priced, not a failure.
 
-Path: reviews/20261228_archwindow/PLASTICITY_DESIGN.md
+Path: reviews/20261226_archwindow/PLASTICITY_DESIGN.md
 Summary: (1) Grafts prove locus (backbone, early/mid), freezes prove little yet — never conflate them. (2) L1 front-only is measured for ACCESS only; L2 composer hinges on the A-study's conditional bilinear result; L3 selective and L4 joint exist today. (3) Escalation requires CI-ruled saturation + retention/transfer/cost evidence inside the existing curriculum→allocator→atlas loop, replay minima at every level. (4) S72-07 is replay omission under L4, not freeze evidence. (5) Smallest LAN test: L3-vs-L4 on Georgian ejectives reusing the KAEJ2AR2 anchor (~1–2 GPU-h realised, precedent-estimated).
 
 
@@ -1368,7 +1368,7 @@ Explicit preference: **extend probes (P1+P4). No new big recognizer (P3).**
 
 ## 6. Prototype (CPU, local synthetic fixture — machinery demo, not speech evidence)
 
-`reviews/20261228_archwindow/trait_head_prototype.py` (numpy only, seeded,
+`reviews/20261226_archwindow/trait_head_prototype.py` (numpy only, seeded,
 no downloads; `--selftest` asserts). Trait labels are read from the real
 `phonetics_v2.segment_feature_vector(version=2)` plus the derived
 `geminate` bit (§2.2). Acoustic features are synthetic: trait-prototype
@@ -1436,7 +1436,7 @@ abstention) executes on CPU in seconds with local fixtures only.
 
 ---
 
-*Path: `reviews/20261228_archwindow/ARTICULATORY_RECOGNIZER.md` (+ `trait_head_prototype.py`).*
+*Path: `reviews/20261226_archwindow/ARTICULATORY_RECOGNIZER.md` (+ `trait_head_prototype.py`).*
 *Five-line summary: (1) The trait table, pinned XLS-R frontend, probes and STIT calibration already exist; ka coronal codec lo .754 and ta/am floors .479/.483 bound what may be claimed. (2) Design = generalized trait-token extractor + per-trait ridge heads + graded validity mask/abstention, labels from phonetics_v2 (87-D, one geminate bit owed). (3) Prefer extending probes (P1+P4); reject a new fine-tuned recognizer now (P3); Mimi-latent head on hold behind its 12.5 fps falsifier (P2). (4) Controls: speaker/lang/host-held-out cells, codec tier, generated-domain baselines, calibration on human real speech only. (5) CPU prototype on a synthetic fixture passes its self-test and replicates the aspiration-shortcut control qualitatively (hull FA .444→.069); real-speech evidence needs the LAN artifacts in §5.*
 
 

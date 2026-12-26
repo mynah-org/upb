@@ -7,7 +7,7 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
-## Finestra architettura Mac-only 2026-12-28 (zero SSH/GPU-h) — 2 proposte droppate da Neon, 2 revisionate
+## Finestra architettura Mac-only 2026-12-26 (zero SSH/GPU-h) — 2 proposte droppate da Neon, 2 revisionate
 
 - **Budget**: invariato 222.552/380, pin STIT invariato, ledger
   invariato (460): solo decisioni di design, nessun finding alterato.
@@ -29,7 +29,7 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Residua solo la residual screen come diagnostica standalone.
 - **Stage 0 LAN aggiornato**: audit LOCO compositore + falsificatore
   trait REAL + audit coverage words[]/EN-invalid (tutti 0 GPU-h),
-  in coda a §13.33/13.34. Dettagli: reviews/20261228_archwindow/.
+  in coda a §13.33/13.34. Dettagli: reviews/20261226_archwindow/.
 
 ## Finestra Mac-only 2026-12-27 (zero SSH, zero GPU-h) — curriculum/allocator/residual-head pronti per LAN
 

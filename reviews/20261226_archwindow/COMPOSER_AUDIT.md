@@ -1,4 +1,4 @@
-# Second-generation phonetic composer — architecture audit + synthetic prototype (2026-12-28)
+# Second-generation phonetic composer — architecture audit + synthetic prototype (2026-12-26)
 
 Status: Mac-only audit and CPU prototype. Zero SSH, zero DGX/GPU, no downloads.
 Local sources read in full: `upbn/encoder.py` (483 lines), `upbn/phonetics_v2.py`
@@ -297,7 +297,7 @@ N(0,0.02) noise; test clean. 4,000 full-batch Adam steps, 5 replicates
 - **B** `y = h + m + U_t((V_t h)⊙E_t[m])`, interaction mean norm 1.2 — bilinear family.
 - **C** `y = h + m + tanh(hW_t)@S_t[m]`, interaction norm 1.2 — generic nonlinear, **not** in bilinear family.
 
-Verbatim output of the delivered run (`python3 reviews/20261228_archwindow/composer_prototype.py`, 45.6 s):
+Verbatim output of the delivered run (`python3 reviews/20261226_archwindow/composer_prototype.py`, 45.6 s):
 
 ```
 params: additive=1412  bilinear=1392  (additive has 20 more)
@@ -432,7 +432,7 @@ on held-out-host realisation with base identity intact?
   modifier effect host-by-host (COMPOSITIONAL_DESIGN §2.3.2 genealogy) — needs
   worker weights; it would sharpen §5's prior but does not change the design.
 
-## Amendment 2026-12-28 (Neon High — bilinear LAN proposal DROPPED)
+## Amendment 2026-12-26 (Neon High — bilinear LAN proposal DROPPED)
 
 Neon verdict Q1: DROP the bilinear-composer LAN experiment. Accepted
 grounds: (1) Regime A held-out blowups (rep1 0.0436, >40× noise floor)

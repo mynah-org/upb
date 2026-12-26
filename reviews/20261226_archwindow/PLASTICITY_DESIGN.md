@@ -1,4 +1,4 @@
-# Adaptive plasticity for phonetic acquisition — design study (2026-12-28)
+# Adaptive plasticity for phonetic acquisition — design study (2026-12-26)
 
 Status: DESIGN ONLY (Mac window). Zero SSH/DGX/GPU/network used. Every
 historical number is quoted from a local record (path cited); no number
@@ -458,10 +458,10 @@ bilinear-L2 enters only with U=0 transplant receipt + reviewed code.
 9. Panel power: ka n=14–16 effect sizes inconclusive (S72-10 honesty);
    §5 may return INCONCLUSIVE by design — that outcome is priced, not a failure.
 
-Path: reviews/20261228_archwindow/PLASTICITY_DESIGN.md
+Path: reviews/20261226_archwindow/PLASTICITY_DESIGN.md
 Summary: (1) Grafts prove locus (backbone, early/mid), freezes prove little yet — never conflate them. (2) L1 front-only is measured for ACCESS only; L2 composer hinges on the A-study's conditional bilinear result; L3 selective and L4 joint exist today. (3) Escalation requires CI-ruled saturation + retention/transfer/cost evidence inside the existing curriculum→allocator→atlas loop, replay minima at every level. (4) S72-07 is replay omission under L4, not freeze evidence. (5) Smallest LAN test: L3-vs-L4 on Georgian ejectives reusing the KAEJ2AR2 anchor (~1–2 GPU-h realised, precedent-estimated).
 
-## 8. Amendment 2026-12-28 (Neon High — REVISE)
+## 8. Amendment 2026-12-26 (Neon High — REVISE)
 
 Neon verdict Q2: REVISE. Corrections accepted:
 1. **L1 mis-specified (C1).** `gate = sigmoid(mod_gate(core))·x_mod`

@@ -1843,9 +1843,9 @@ window). STIT pin unchanged. dgx2 untouched (zero SSH). No ledger change:
 no empirical finding altered — defects were caught pre-run in new
 Mac-only code/designs, recorded here and in NEON_RECONCILIATION.
 
-### 13.35 Architecture window 2026-12-27/28 (Mac-only, zero GPU-h): composer, plasticity, articulatory recognizer, joint supervision
+### 13.35 Architecture window 2026-12-26 (Mac-only, zero GPU-h): composer, plasticity, articulatory recognizer, joint supervision
 
-Deliverables in `reviews/20261228_archwindow/` (prototypes rerun and
+Deliverables in `reviews/20261226_archwindow/` (prototypes rerun and
 verified by coordinator; Neon High review + reconciliation in
 `NEON_RECONCILIATION.md`; binding amendments appended to each design):
 
