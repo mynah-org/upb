@@ -1228,3 +1228,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   rescue flipped calibration labels (raw fallback stands); swap-pair
   hub screening gives small consistent gains; mean+max pooling gives
   no macro gain over mean pooling for semantic probes.
+- Pocket Duplex W445-W447 (2026-12-26): hysteresis switch readouts
+  dominated by entry-margin gating; nested per-label pooling
+  selection gains only +0.008 (noise-level); margin source for
+  gating is panel-dependent — select per panel/regime.
