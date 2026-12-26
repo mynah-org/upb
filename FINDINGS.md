@@ -1046,3 +1046,13 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   direct pooled single-clock 0.736. Phonetic supervision rescues
   multi-rate trunks; neutral vs direct at this scale. W380's earlier
   null was architecture-confounded (no 12.5Hz GRU in joint arm).
+- Pocket Duplex W387/W390 attribution correction (2026-12-26, PD
+  b4f0599/3887b0e): the W373 EN->IT segment transfer (-0.035 PER)
+  does NOT survive matched-compute controls. Scratch IT 40ep@lr1e-3
+  reaches PER 0.374 vs transfer arms 0.401 (segments) and WER 0.900
+  vs 0.906 (BPE pooled taps, trunk-only transfer). Transfer = warm
+  start reaching mid performance sooner; shared-inventory head
+  contribution inconsistent across seeds (+0.001/+0.058). UPB-side
+  implication: staged cross-lingual pretraining claims must be
+  benchmarked against longer target-only training, not matched
+  epochs alone.
