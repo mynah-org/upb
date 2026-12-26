@@ -1075,3 +1075,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   joint-from-scratch 2-clock is worse than direct (0.9158). UPB
   segment supervision as stage-1 of a 2-clock perception trunk
   transports EN->IT (cf. EN W392 D 0.7136 vs direct 0.7382).
+- Pocket Duplex W394@hid512 (2026-12-26, PD 8c98797): staged
+  2-clock IT BPE at hid512 mean WER 0.8082 (2 seeds, full panel),
+  beating direct@512 0.8501 by -0.042 and unstaged hier ~0.830.
+  Architecture (staged segment pretrain) and capacity compose;
+  segment PER 0.328. Best IT BPE result on this panel to date.
