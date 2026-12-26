@@ -55,7 +55,11 @@ doses (`readout_fs0_d{100,250,500,1000}_v1.json`):
 At D1000 both Δ points ≥ +.30 (preregistered point threshold met);
 the CI-lo ≥ +.20 leg is NOT established: token counts are 14–16 per
 place, Wilson CIs overlap, and ka_readout does not compute the
-paired sentence-cluster bootstrap the prereg specifies. Velar
+paired sentence-cluster bootstrap the prereg specifies. Unpaired
+token-level Fisher exact tests on the receipted counts give
+p = .029 (lab, 10/16 vs 3/16) and p = .033 (vel, 7/14 vs 1/14) —
+supporting donor-specificity at token level, without substituting
+for the registered cluster-bootstrap leg. Velar
 ASP-FA: FS0 stays at parent level (.35–.43) at every dose while
 donor training suppresses it to ≤.08 — the descriptor-suppression
 effect is donor-attributable, not continuation drift.
