@@ -1288,3 +1288,22 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   GRU beats MLP+time at 1.2s (+0.036); non-vacuous async slow loop
   currently hurts bc outcomes; append-only conditioning also fails
   to redirect mid-generation (non-phonetic continuation).
+- CORRECTION (Pocket Duplex W476 Neon adjudication, parent-verified
+  2026-12-26, PD HEAD 5ace62c): the W468-W472 bullet above is
+  superseded in part. "Joint bottlenecks destroy sender capability"
+  (W469b) is WITHDRAWN — the sender was freshly initialized and
+  trained only on the receiver task, so it never had the sender
+  capability; true joint neg+temporal training (W473) preserves
+  both tasks at bottleneck width >=8 and task-private 4+4.
+  "Non-vacuous async" (W471) is WITHDRAWN — the fast reflex used
+  oracle onset/bend timestamps, the stale counter was dead code,
+  and async == sync on all decision metrics; a causal latent-norm
+  detector (W479) fires ~25 frames before oracle onset because mic
+  energy responds to agent speech. "Append-only fails" (W472) is
+  WITHDRAWN as tested — it appended voice+text frames, overflowed
+  the 250 context, and used a probe broken on pure continuations;
+  corrected tests (W477-W481) show matched-row append is not
+  acoustically disruptive but yields no phonetic redirection
+  evidence. The GRU advantage survives in converged form (W478:
+  +0.031 at 1.2s, paired, 7/9 cells). Do not cite the withdrawn
+  W469b/W471/W472 conclusions as mechanism evidence.
