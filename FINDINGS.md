@@ -1062,3 +1062,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   vs 30ep compute-matched controls edge shrinks to ~0.006 (noise).
   Staging is a reliable small win for multi-rate trunks, not a
   decisive superiority claim at matched compute.
+- Pocket Duplex W396 generative-progress closure (2026-12-26, PD
+  8c1a4d7): on W378 saved generations, a causal prompt-aware clock
+  (true phone counts, 1 fitted scalar) reaches MAE 0.044 vs lat+z
+  0.102; adding z to clock gives zero gain. Internal-state progress
+  regression over a prompt-aware clock is closed on this regime;
+  UPB-side internal progress diagnostics should benchmark against
+  prompt-aware pause-gated clocks first.
