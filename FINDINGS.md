@@ -1254,3 +1254,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Pocket Duplex W456/W457 (2026-12-26): temporal-split disagreement
   fails (pooling-localization specificity confirmed); prob-smoothing
   k=9 halves switch false-alarms at preserved localization.
+- Pocket Duplex W458/W459 (2026-12-26): disagreement selective
+  gains replicate in direction on disjoint item halves (magnitude
+  unstable); R2 readout selection transfers across halves, with
+  margin-source choice the fragile step at small pure n.
