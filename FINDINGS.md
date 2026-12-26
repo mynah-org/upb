@@ -1121,3 +1121,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   (audio/word identity vs bundle flags) is mandatory before
   cross-corpus claims — a mislabeled LS-identical panel produced
   a false "perfect transport" result this cycle (W398, retracted).
+- Pocket Duplex W401 hierarchy x RNNT composition (2026-12-26, PD
+  61850ea): staged 2-clock encoder + RNNT head WER 0.597 (EN panel
+  @512) beats staged CTC 0.654 and direct-warm RNNT 0.635; frozen
+  encoder matches unfrozen (0.600). RNNT predictor/joint learning
+  on staged phonetic states is sufficient — the staged trunk is a
+  reusable encoder for transducer training. Single seed; W404
+  tests cross-corpus retention.
