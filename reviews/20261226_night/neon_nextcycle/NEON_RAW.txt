@@ -1,0 +1,205 @@
+I can see the `END OF INPUT` marker and all **4 inlined files** (`FILE 1 reviews/20261226_night/NIGHT_NOTES.md`, `FILE 2 reviews/20261226_night/ka_paired_bootstrap.py` lines 1–74, `FILE 3 reviews/20261226_night/plast_readout_table.py`, `FILE 4 reviews/20261226_night/ta_prep/TA_JOINT_PROBE_PLAN.md`).
+
+---
+
+## (a) Measured Facts vs Hypotheses & Bundle Verification Audit
+
+### Prompt Claims Flagged `UNVERIFIED-IN-BUNDLE`
+Every headline number in the prompt traces to `FILE 1`–`FILE 4` **except** the following, which cannot be verified from the 4 inlined files:
+1. **`SEQDEESR(r7)` ES PER `0.0932`** — **`UNVERIFIED-IN-BUNDLE`** (as noted in the prompt; also note `FILE 3` lists `SEQDEESR-S11` only, with no `SEQDEESR-S23` entry).
+2. **Exact PLAST arm freeze specifications**: `L1 encoder-only (front/encoder trainable, inter frozen at parent)`, `L3 selective layers 0,13-23 trainable`, and `L4 joint (all trainable)` — **`UNVERIFIED-IN-BUNDLE`**. `FILE 1` only identifies `L3` as `"Selective (L3)"` and `L4` as `"joint (L4)"`, without listing layer indices or L1's freeze mask.
+3. **`Measurer legs PASS lab+vel (measurer_domain_v2) in all dose arms`** — **partially `UNVERIFIED-IN-BUNDLE`**: `FILE 1` explicitly reports measurer legs PASS for `parent->FS0` and `FS0->D1000`, and does not reprint them for `AR2` or `D500` (though `FILE 2` confirms the measurer JSON is a frozen validation artifact shared across arms).
+4. **Missing receipts inside the bundle itself (important for interpretation):**
+   - Domain-shift control (`RT->RT 0.868, RT->GENflow 0.446, RT->GENmimi 0.511, GENmimi->GENmimi 0.527`, `FILE 1`): metric name (AUC/BA/recall) and tested language/contrast are not stated in the bundle.
+   - Tamil codec-tier `JOINT_CALIBRATED` (`FILE 1`): numeric `RT FA_twin`, `RT FA_hull` (explicitly listed as owed in `FILE 4` §2), place-identity criterion `(c)` (`FILE 4` §1), permutation-null, and unseen-word validation results are not printed in `FILE 1`.
+   - `DEACQ-S11/S23` parent PERs, all DE retention readouts, all L1 readouts, all S23 readouts, and realized PLAST training GPU-h are not yet in the bundle (`PENDING` / absent).
+
+### Measured Facts (Verified in Bundle)
+- **KABIG (389-row panel; 225/389 aligned = `0.578` coverage; ~21–22 min/arm on 1 GPU):**
+  - Lab (`n=96`): Parent `0.156` → FS0 `0.229` → D500 `0.500` (PASS `pt>=.40` route; Δ `+0.271 [0.143, 0.400]`) → D1000 `0.656` (PASS all legs; Δ `+0.427 [0.292, 0.552]`, Manski `s=0.5 [+0.046, +0.580]`) → AR2 `0.677` (PASS; Δ `+0.448 [0.333, 0.561]`, Manski `s=1` includes zero at cov `0.578`).
+  - Vel (`n=39`, **`n_clusters=3`**): Parent `0.154` (6/39) → FS0 `0.154` (6/39) → D500 `0.231` (9/39; Δ `+0.077`, CI incl. 0) → D1000 `0.308` (12/39; Δ `+0.154 [-0.050, +0.359]`, Manski incl. 0; ASP-FA diag collapses `0.373 -> 0.015`) → AR2 `0.205` (8/39; Δ `+0.051 [-0.139, +0.225]`, ASP-FA diag `0.373 -> 0.025`). Overall conjunctive `lab AND vel`: **FAIL** (vel recall leg; `INCONCLUSIVE-power`).
+  - Cor (`n=158`, exploratory): FS0 `0.430` → D1000 `0.608` (Δ `+0.177 [0.057, 0.293]`, `rtasp` leg FAIL).
+- **PLAST DE→ES (`PLAST9` / trainer rev `r9`; `SEQDEESR` under `r7`):**
+  - ES@500 (`n=100`, S11): `L3-S11` PER `0.0881 [0.081, 0.098]`, `hitmax 0.01`; `L4-S11` PER `0.0889 [0.083, 0.102]`, `hitmax 0.00`; ES real floor `0.1088`. All DE retention, L1, and S23 readouts are **PENDING**.
+- **Tamil (`FLEURS ta_in` rev `70bb2e84`, CC BY 4.0; `staging-ta1` 1667 donor / 704 dev; 84,529 REAL tokens; sentence-disjoint split; PER floor `0.479 > 0.40` = `INVALID_EVALUATOR`):**
+  - REAL tier (`selected_layer_on_dev: h8`): `stop_voiceless` intervocalic PASS (AUC `.995`, devBA `.98`, twinFA `.013–.022`, hullFA `~0`); `approximant` intervocalic PASS (AUC `.982–.986`, devBA `.94–.95`, twinFA `.027–.044`, **hull leg `None`**); `lateral` intervocalic `FAIL_REAL` (BA `.71–.78`, AUC `.85–.89`); `nasal` `FAIL_REAL`; `stop_voiced` `BLOCKED_NO_SOURCE`.
+  - Codec tier (frozen REAL thresholds): `stop_voiceless` intervocalic `JOINT_CALIBRATED` (h8 AUC-lo95 `.965` / BA `.916`; h12 `.967/.922`; h16 `.972/.931`); `approximant` `MARKING_LEVEL_MAX` (`PROVISIONAL` twin route cap); `lateral` `FAIL` both tiers. Screen queued (14 entries, panel 200, saves 100/250/500 vs FS0).
+- **Domain-shift control:** `RT->RT 0.868`, `RT->GENflow 0.446`, `RT->GENmimi 0.511`, `GENmimi->GENmimi 0.527`.
+- **Budget:** `380` GPU-h cumulative ceiling; `222.552h` snapshot-final (`~157.4` GPU-h remaining).
+
+### Hypotheses (Not Yet Established)
+- **H-Q1a:** D1000 has genuinely acquired velar ejectives at gated magnitude (`Δ >= +0.30` or `recall >= 0.40`) and failed solely due to `n_clusters=3` power. *(Alternative H-Q1b: true D1000 velar Δ is modest, ~`+0.15` to `+0.25`, i.e., a real training/data/acoustic lag behind labial, even though ASP-FA collapsed.)*
+- **H-Q2a:** Selective freezing (L3) preserves DE retention better than joint fine-tuning (L4) at matched ES acquisition. *(Alternative H-Q2b: L4 already retains DE cleanly, or L3 merely acts as a lower effective step-size/LR proxy.)*
+- **H-Q3a:** Tamil donor training yields measurable intervocalic retroflex acquisition over FS0 detectable across the RT→GEN domain gap. *(Alternative H-Q3b: FS0 already passes `ʈ|t` via in-hull Hindi `ʈ` transfer, or RT→GEN shift masks synthetic retroflexes.)*
+
+---
+
+## (b) Technical Review of Q1–Q3
+
+### Q1. Velar Ejectives — Vel-Decisive Panel & Frontier Preregistration
+
+#### Structural diagnosis of the current data (why `n_clusters=3` breaks the bootstrap)
+1. **39 tokens in 3 clusters = 13 tokens/cluster.** Natural Georgian sentences do not average 13 `kʼ` tokens per sentence; this strongly indicates either ~3 unique vel-bearing sentences replicated across ~13 prompts/seeds in the 389-row panel, or severe alignment attrition dropping almost all other vel-bearing sentences.
+2. **Exact bootstrap degeneracy at $C=3$:** Resampling $C=3$ clusters with replacement gives probability $(1/3)^3 = 1/27 \approx 0.0370 > 0.025$ to drawing the single worst cluster three times. Therefore, regardless of `reps=10000`, the 2.5th percentile (`CI-lo`) is **deterministically pinned to the single worst cluster's delta**, and the 97.5th percentile to the best cluster's delta (notice `(-0.050 + 0.359)/2 = +0.1545` vs point `+0.154`). One unlucky sentence makes `CI-lo >= +0.20` impossible.
+3. **What effect size the current data actually support:**
+   - Exact hits: FS0 `6/39 (0.154)` → D1000 `12/39 (0.308)`, Δ `+0.154`, 95% CI `[-0.050, +0.359]`.
+   - The data are **genuinely inconclusive** between a small/null effect (`0` to `+0.15`) and a gate-clearing effect (`+0.30` to `+0.36`). Critically, the **point estimate (`+0.154`) is half the `+0.30` delta gate and below the `0.40` recall gate**, while the dramatic velar ASP-FA collapse (`0.373 -> 0.015` in D1000; `0.373 -> 0.025` in AR2) is an important **positive-polarity diagnostic** suggesting D1000 *did* push velar aspirates out of the ejective region, even if `kʼ` recall itself rose only modestly.
+   - **Key implication:** A well-powered panel may either confirm D1000 PASS **or** decisively confirm D1000 FAIL on velar (ruling out `Δ >= +0.30` and exposing a genuine velar training bottleneck rather than a measurement-power artifact). Both outcomes are high-value decisions.
+4. **Manski ceiling at `cov = 0.578`:** From `FILE 2`, $\text{lo}_{\Delta} = [\Delta - s(1-\text{cov})/\text{cov}] / [1 + s(1-\text{cov})/\text{cov}]$. At `cov = 0.578`, $(1-\text{cov})/\text{cov} = 0.729$: for headline $s=1$, Manski **cannot** exclude zero unless $\Delta > 0.729$! Even for $\Delta = 0.35$, excluding zero at $s=1$ requires $\text{cov} > 1/1.35 = \mathbf{0.741}$. (At $s=0.5$, excluding zero at $\Delta = 0.35$ requires $\text{cov} > 0.588$.)
+
+#### (iv) Cluster-level power arithmetic for `delta >= +0.30 AND CI-lo >= +0.20`
+Let $C_{\text{al}}$ be the number of **aligned** vel-bearing sentence clusters, $m$ the mean aligned vel EJ tokens per cluster, $\sigma_w$ the per-token paired-difference SD ($\Delta_i \in \{-1,0,+1\}$; for $p_0=0.15 \to p_1=0.45\text{–}0.50$, $\sigma_w \approx 0.52\text{–}0.58$), and $\rho$ the intra-cluster correlation ($\text{Var}(\Delta_c) = \sigma_c^2 = \sigma_w^2[\rho + (1-\rho)/m]$; note KABIG's 3-cluster range `0.409` implies $\hat{\sigma}_c \approx 0.21\text{–}0.24$ at $m=13$, consistent with $\rho \approx 0.15\text{–}0.20$). Then $\text{SE}(\hat{\Delta}) = \sigma_c / \sqrt{C_{\text{al}}}$.
+
+- **Boundary catch:** If $\Delta_{\text{true}} = +0.30$ exactly, power for the point gate `delta >= +0.30` is **capped at 50% for any $C$**. Power must be sized for a target above the boundary (or for symmetric ruling-out of `+0.30` if $\Delta_{\text{true}} \approx +0.15$):
+  - **80% power to PASS (`CI-lo >= +0.20` AND `delta >= +0.30`) at $\Delta_{\text{true}} = +0.35$:** requires $\Delta_{\text{true}} - (1.96 + 0.842)\text{SE} \ge 0.20 \implies \mathbf{\text{SE} \le 0.0535}$ (95% CI half-width $\le 0.105$).
+  - **Exact same precision ($\text{SE} \le 0.0535$) gives 80% power to decisively rule out `+0.30` (`CI-hi < +0.30`) if $\Delta_{\text{true}} = +0.15$** (current point estimate)!
+  - **80% power to PASS at $\Delta_{\text{true}} = +0.40$** (near lab's `+0.427`): requires $\mathbf{\text{SE} \le 0.0714}$.
+- **Required aligned clusters $C_{\text{al}}$ (taking $\sigma_w = 0.55$, $\rho = 0.20$):**
+  | Design regime | $\sigma_c$ | $C_{\text{al}}$ for $\Delta_{\text{true}}=0.35$ ($\text{SE}\le .0535$) | $C_{\text{al}}$ for $\Delta_{\text{true}}=0.40$ ($\text{SE}\le .0714$) | Raw vel sentences at `cov=0.58` (target $\Delta=0.35$) |
+  |---|---:|---:|---:|---:|
+  | $m = 1$ vel EJ / sentence | `0.550` | **106** (`106` tok) | **59** (`59` tok) | ~183 raw |
+  | $m = 2$ vel EJ / sentence | `0.426` | **63** (`126` tok) | **36** (`72` tok) | **~110 raw** |
+  | $m = 3$ vel EJ / sentence | `0.376` | **49** (`147` tok) | **28** (`84` tok) | **~85 raw** |
+
+  *Takeaway:* Repeating the same 3 sentences across 13 prompts adds **zero** clusters; instead, use **unique sentences** with `1` prompt per sentence (rotating prompts across sentences). Targeting **$C_{\text{al}} \ge 55\text{–}65$ aligned vel-bearing clusters (`N_al >= 110–130` vel EJ tokens)** requires **~100–120 raw unique vel-EJ-bearing sentences** at current `0.58` coverage (preferring sentences naturally containing 2+ vel EJ tokens from the normal length distribution).
+
+#### (i) Panel composition rules (`KAVEL-V1`, ~160–200 rows total)
+- **Vel primary stratum:** **110–130 unique vel-EJ-bearing sentences** (1 generation per sentence; no multi-prompt duplication of the same `sentence_id`), targeting **≥55 aligned clusters / ≥110 aligned vel EJ tokens**, AND ensuring **≥40 aligned vel ASP (`kʰ`) + ≥40 aligned vel VOI (`g`) tokens** across ≥30 clusters on the same panel so generation-domain ASP-FA / VOI-FA diagnostics stay well-powered.
+- **Lab co-primary stratum:** Retain **≥35 aligned lab-EJ clusters (≥60–80 aligned lab EJ tokens)**. Many Georgian vel-bearing sentences naturally contain `pʼ`; top up with **~30–40 unique lab-EJ-bearing sentences** if co-occurrence yields <60 raw lab clusters. (At lab's Δ `+0.43`, 35 aligned clusters gives >95% power.)
+- **Cor exploratory:** Retained passively from natural co-occurrence (non-gating while coronal codec-tier fails).
+- **Speaker/prompt diversity:** **6–8 distinct voice prompts** (balanced across donor/host or gender strata, disjoint from training speakers if cross-speaker generalization is desired), assigned by deterministic stratified round-robin across unique sentences and **held strictly identical** across FS0 and dose arms (`(sentence_id, prompt_id, gen_seed)` paired).
+- **Coverage & alignment targets:** Pre-register a **fail-closed alignment floor** of `cov >= 0.55` specifically on the vel stratum (overall `cov >= 0.58`, stretch target `>= 0.75` if the 0-GPU-h unaligned-reason audit identifies a clean, label-blind alignment fix). Report `N_eff` (cluster-size inequality) and Manski `s in {0.5, 1.0, 1.5, 2.0}` beside every rate.
+
+#### (ii) Avoiding post-hoc selection bias
+1. **Freeze before generation:** Commit the sampling script, fixed PRNG seed, source text revision, and resulting panel manifest SHA-256 **before** any generation entry is queued.
+2. **Strict disjointness:** Draw exclusively from held-out Georgian text **disjoint from** (a) the training pool, (b) the probe calibration train/dev/test splits, and (c) **KABIG itself** (so `KAVEL-V1` is a clean, unpeeked prospective test with **zero optional-stopping bias** from KABIG's `+0.154` point estimate).
+3. **Text-only blind stratification:** Filter and stratify **strictly on orthographic/IPA text properties**, never on model scores or prior alignment outcomes:
+   - Stratify vel-bearing sentences by **phonetic context** (word-initial vs medial; following vowel class) and **utterance length bin** (matching KABIG's length distribution so alignment difficulty is not cherry-picked).
+   - Sample uniformly without replacement within strata via a fixed seed.
+4. **Reuse of existing generations:** Do **not** cherry-pick vel-bearing rows out of KABIG to assemble the primary test. Keep KABIG's existing 389-row generations intact as the historical record; treat `KAVEL-V1` standalone as primary, and report `KABIG + KAVEL-V1` pooled only as a pre-registered secondary sensitivity readout.
+
+#### (iii) Vel-only primary vs conjunctive `lab AND vel` overall
+- **Keep conjunctive `lab AND vel` on `KAVEL-V1` (recommended):** Adding ~30–40 lab top-up sentences costs only ~2 minutes/arm (~0.07 GPU-h total across 2 arms) and lets you apply the **exact unchanged PREREG_V2 conjunctive gate** on a fresh, unpeeked panel—preserving the full claim (*"cross-place Georgian ejective acquisition"*) with zero gate weakening and zero optional-stopping bias. Keep KABIG's historical FAIL intact (`AGENTS` rule 5).
+- **What a vel-only primary with lab guardrail would do:** Legitimate only as a narrow conditional addendum (*"velar power resolution conditional on KABIG's lab PASS"*); it splits the conjunctive evidence across two panels and risks weakening the standard if lab dipped on `KAVEL-V1`. Given the negligible cost of keeping lab co-primary on `KAVEL-V1`, there is no reason to weaken the conjunctive gate.
+- **Additional gate-hygiene note (`FILE 2`):** Notice the existing PREREG_V2 recall leg (`dose recall_EJ >= .40 OR (delta >= +.30 AND CI-lo >= +.20)`) allows a **point-estimate-only** pass at `0.40` with no delta or CI requirement. Keep PREREG_V2 verbatim for continuity, **and** pre-register a companion confirmation check requiring `CI-lo(delta) >= +0.20` (or at least `CI-lo(delta) > 0` and `dose recall_EJ CI-lo >= 0.35`) so a noisy `0.40` point estimate is never over-claimed as decisive acquisition.
+
+#### Minimal discriminating sequence & GPU-h cost (Q1)
+1. **Step 0 — 0 GPU-h (do BEFORE building `KAVEL-V1`):** Audit existing KABIG per-token JSONLs (`PARENT`, `FS0`, `D500`, `D1000`, `AR2`):
+   - Inspect why `n_clusters=3` for 39 vel tokens (prompt-replication vs sentence sparsity vs alignment loss) and check `n_clusters` for `lab` and `cor`.
+   - Inspect per-cluster deltas, `EJ`/`ASP`/`VOI` score distributions, and generation-domain AUC on velar (explaining the `0.373 -> 0.015` ASP-FA collapse).
+   - Tabulate the `reason` field on the `164/389` unaligned rows and check whether vel-bearing sentences suffer lower alignment coverage than average.
+2. **Step 1 — `~0.35–0.45` GPU-h total (2 arms only):** Generate + score `KAVEL-V1` (~160–200 rows; ~9–11 min/arm) on **FS0 and D1000 only** (skip AR2—its KABIG vel Δ was `+0.051`—and defer D500 unless D1000 passes and a dose curve is needed, +`0.18` GPU-h).
+3. **Pre-registered decision rule:**
+   - Conjunctive `lab AND vel` PASS on `KAVEL-V1` (with vel `CI-lo(delta) >= +0.20` and measurer legs PASS) → **velar acquisition CONFIRMED**; frontier training unlocked.
+   - Vel FAIL with `CI-hi(delta) < +0.30` and `dose recall CI-hi < 0.40` → **decisive NEGATIVE for D1000 velar acquisition** (not a power failure); halt panel enlargement and diagnose velar training/data deficit at 0 GPU-h.
+
+---
+
+### Q2. PLAST DE→ES Plasticity (`L1` / `L3` / `L4`, 500 steps, seeds 11 & 23)
+
+#### 1. Primary endpoint hierarchy & confounders
+Under Track S parsimony (do not add architectural constraints/freezing over plain joint training `L4` unless matched evidence shows it solves a real problem), **L4 is the baseline** and **L3/L1 bear the burden of proof**:
+- **Gate 0 (Validity & Problem-Existence Guardrail):** `valid_languages` True on ES and DE; `hit_max_frames_rate` within guardrail (below); and **L4 must actually exhibit material DE forgetting vs `DEACQ` parent** (`PER_DE(L4) - PER_DE(DEACQ) >= +0.020`, paired CI-lo `> 0` in both seeds). If L4 retains DE cleanly (`<= +0.015`), there is no forgetting problem to solve at 500 steps and L4 wins by parsimony.
+- **Co-Primary Endpoint A — ES Acquisition Non-Inferiority (NI) of candidate (L3 or L1) vs L4:** Candidate must not degrade ES acquisition beyond $\delta_{\text{NI}}^{\text{ES}}$.
+- **Co-Primary Endpoint B — DE Retention Superiority of candidate over L4:** Candidate must reduce DE forgetting relative to L4 by at least $\delta_{\text{sup}}^{\text{DE}}$ with paired CI excluding 0, replicated in direction across **both** seeds.
+- **Secondary:** Parent-relative DE drift (`PER_DE(arm) - PER_DE(DEACQ)`), ES vs real floor, and L1–L3–L4 plasticity-stability ordering.
+
+**Major confounder to flag before interpreting any L3 win:**
+- **Effective optimization-budget / step-size confound:** Freezing a subset of layers reduces total parameter update norm per step. Notice that on S11, both `L3` (`0.0881`) and `L4` (`0.0889`) are already **below** the ES real speech floor (`0.1088`), meaning ES may already be saturated well before step 500. If L4 continued drifting away from DE after ES saturated (e.g., steps 250→500), an L3 retention advantage at step 500 could be replicated by **plain L4 with lower LR or early stopping (250 steps)** without selective layer freezing!
+- **0-GPU-h confounder check:** Compare training loss trajectories, layerwise parameter drift $\|\theta_\ell - \theta_{\ell,\text{parent}}\|_2$, and any saved intermediate checkpoints (if present) across L1, L3, and L4.
+
+#### 2. Non-inferiority & superiority margins (locked before DE and S23 readouts)
+On `n=100` utterances, observed S11 marginal 95% CI half-widths are `±0.0085` to `±0.0095` (`L3: [0.081, 0.098]`, `L4: [0.083, 0.102]`). Because `FILE 3` (`plast_readout_table.py`) only reports marginal CIs, **compute paired utterance-level bootstrap CIs** on the shared 100-utterance panel (**0 GPU-h**; expected paired half-width ~`±0.006–0.008` assuming utterance correlation $r \approx 0.5\text{–}0.7$):
+- **ES acquisition NI margin ($\delta_{\text{NI}}^{\text{ES}}$):** **`+0.015` absolute PER** (~1.5 pp; ~14% of the `0.1088` real floor). Require paired `PER_ES(cand) - PER_ES(L4)` 95% CI upper bound `<= +0.015` (and point estimate `<= +0.008`) in **both** seeds 11 and 23. *(A tighter `+0.005` margin has ~0% power on `n=100`; a looser `+0.030` margin hides a +33% relative intelligibility drop.)*
+- **DE retention superiority margin ($\delta_{\text{sup}}^{\text{DE}}$):** Require paired `PER_DE(cand) - PER_DE(L4)` **95% CI upper bound `< 0`** AND **point reduction `<= -0.015`** (at least 1.5 pp PER saved), with the same favorable sign in **both** seeds 11 and 23.
+- **DE parent-relative retention:** Report paired `PER_DE(arm) - PER_DE(DEACQ_same_seed)` for every arm. Classify `<= +0.015` CI-hi as negligible forgetting, `>= +0.020` (CI-lo `> 0`) as material forgetting.
+
+#### 3. How `hit_max_frames_rate` should (and should not) gate
+- **Must be a hard safety guardrail (veto), NOT a ranking/superiority metric.** On `n=100`, `0.00` (0/100; Wilson 95% CI `[0.000, 0.037]`) vs `0.01` (1/100; `[0.002, 0.054]`) is pure 1-utterance sampling noise and must NOT penalize L3 relative to L4.
+- **Guardrail thresholds:**
+  - **Absolute veto:** `hitmax <= 0.03` (≤3/100) on both ES and DE (or `<= max(0.03, parent_hitmax + 0.02)` if parent > 0).
+  - **Regression veto vs L4:** Fail candidate if `hitmax(cand) - hitmax(L4) >= +0.03` on either language in either seed (or pooled across 200 utterances, McNemar exact $p < 0.05$).
+- **0-GPU-h check:** Inspect the single `hitmax=0.01` utterance in `PLAST-L3-S11` to verify whether it is a near-cap long prompt or an EOS-collapse loop.
+
+#### 4. Seed and panel adequacy (`n=100`, 2 seeds)
+- **Panel (`n=100`):** Adequate for paired differences `>= 1.5–2.0 pp` PER; underpowered for `< 1.0 pp` PER or rare `hitmax` differences. If DE retention lands in the gray zone (`-0.008` to `-0.015` with CI straddling 0), expanding the **evaluation panel** on the *already-trained* checkpoints (e.g., `n=250–300` DE utterances) is much cheaper (**~0.2–0.4 GPU-h**) than training new models.
+- **Seeds (`k=2`: S11, S23):** **Cannot support seed-level statistical inference** (`df=1`; never pool 200 utterances across seeds as if training seeds were independent replicates). With 2 seeds, this experiment is a **directional screen**:
+  - Always pair **within seed** (`PLAST-*-S11` vs `DEACQ-S11` and `PLAST-L4-S11`; same for `S23`).
+  - Agreement in both seeds = provisional directional signal; sign disagreement between S11 and S23 = **`INCONCLUSIVE` (seed variance dominates)**.
+
+#### 5. Trainer-revision crossing (`PLAST` under `r9` vs `SEQDEESR` under `r7`)
+- **Do NOT ignore the crossing:** `FILE 1` confirms `r7` → `r9` changed `encoder/schema_v3/train/objective3/acquire3`, violating matched-control validity.
+- **Recommended choice — Restrict primary claims to `r9` arm-vs-arm (`L1`/`L3`/`L4`) + parent-relative (`DEACQ-S11/S23` evaluated under the same `b43db463` eval rev): `0 GPU-h`.**
+  - `PLAST-L4` **already is** the matched joint baseline under `r9`, so `SEQDEESR(r7)` is unnecessary for the L1/L3/L4 decision. Retain `SEQDEESR(r7)` solely as an annotated historical reference (`CROSS_REVISION_r7_vs_r9`, non-gating).
+  - Verify at **0 GPU-h** that `DEACQ-S11/S23` parent readouts in `FILE 3` were generated/scored with the same `b43db463` eval contract (if not, re-eval parent DE/ES on `b43db463`: `~0.1–0.2` GPU-h).
+- **When to run a bridge arm (`~0.8–1.5` GPU-h charged, precedent-estimated):** Only if (a) 0-GPU-h config audit shows `PLAST-L4` uses a different recipe/hyperparameters than `SEQDEESR` AND continuity with `SEQDEESR` is needed, **or** (b) `PLAST-L4` exhibits an unexpected regression vs historical `SEQDEESR` (>2–3 pp worse on ES or DE) requiring isolation of a possible `r7→r9` trainer bug.
+
+#### 6. Decisive patterns: what supports vs falsifies L3
+- **Evidence preferring L3 over L4 (provisional, pending step-size/LR control):**
+  - L4 shows material DE forgetting (`>= +0.020`, CI-lo `> 0`) in both seeds;
+  - L3 passes ES NI (`CI-hi <= +0.015`, point `<= +0.008`) in both seeds;
+  - L3 beats L4 on DE retention (`point <= -0.015`, paired `CI-hi < 0`) in both seeds;
+  - `hitmax(L3) <= 0.03` and `< hitmax(L4) + 0.03` on both languages;
+  - *(Follow-up before adopting L3 into Track S: run one matched plain-L4 reduced-LR or 250-step control, `~0.8–1.5` GPU-h charged, to rule out the step-size confound.)*
+- **Patterns falsifying the selective-freezing rationale (for this DE→ES regime):**
+  1. *No forgetting problem:* L4 retains DE cleanly (`Δ_parent <= +0.015` in both seeds) → keep plain L4 (parsimony).
+  2. *No retention benefit:* L4 forgets DE (`>= +0.020`), and L3 forgets comparably or worse (`PER_DE(L3) - PER_DE(L4)` `CI-lo > -0.015`, or L3 > L4).
+  3. *Unacceptable acquisition tax:* L3 improves DE only while failing ES NI (`PER_ES(L3) - PER_ES(L4) > +0.015` or `CI-lo > +0.015`).
+  4. *EOS instability:* L3 breaches `hitmax` veto (`>= 0.05` or `>= +0.03` over L4).
+
+---
+
+### Q3. Tamil Screen Readout — Claim Boundaries & Interpretation Rules
+
+#### Structural critique of factors (a)–(e)
+1. **(a) Real-frozen thresholds across the measured RT→GEN domain gap (`0.868 -> 0.446` flow / `0.511` mimi):**
+   - **Critical distinction:** The codec-tier thresholds (`AUC-lo95 >= .80, BA >= .75, FA_twin <= .15`) in `FILE 4` §2 are **measurer calibration gates** on Mimi RT speech, **not** a standalone acquisition gate on generated audio. On generated audio, you must evaluate **both** (i) absolute generated-audio performance at the frozen real-dev `h8` threshold (`AUC-lo95 >= .80`, `BA >= .75`, `FA_twin <= .15`, **`FA_hull <= .10`**, plus place-identity criterion `(c)`), **AND** (ii) **paired sentence-cluster bootstrap superiority over the matched FS0 control** (`Δ_BA` / `Δ_recall` / `Δ_AUC` CI excluding 0, with non-degraded `FA_twin`), plus alignment coverage and Manski bounds.
+   - **Asymmetry across the domain gap:** Passing all gates *including low generated-audio `FA_twin` and `FA_hull` and positive Δ vs FS0* despite a 42-point RT→GEN shift is conservative for recall (hard to pass by accident if FA is controlled). Failing at the frozen threshold is **not** automatically a model negative (see below).
+   - **0-GPU-h pre-readout audit owed before calling `stop_voiceless` "joint":** Verify from the codec calibration receipt that `RT FA_hull <= .10` (`FILE 4` §2 flagged it owed), place-identity criterion `(c)` (retroflex `ʈ` not called as `p`/`k`), permutation-null (`<= 0.5`), and unseen-word validation actually passed in `ta_probe_multiclass.py` / `ta_probe_codec.py`. If any were not run, cap `stop_voiceless` at **marking-level** until verified!
+2. **(b) `MARKING_LEVEL_MAX` cap semantics (`approximant` `ɻ|r`):**
+   - Double cap: (i) `twin_route=PROVISIONAL` (`ர`/`ற` collision unresolved, blocker B2), **and** (ii) **`hull leg = None`** (`FILE 1` — zero out-of-language hull `r` negatives calibrated, meaning this is effectively a binary `ɻ` vs `r` probe vulnerable to the Georgian binary-probe failure mode documented in `FILE 4` §1).
+   - Passing all numeric gates on `approximant` therefore **never** supports "retroflex approximant identity" or "joint identity"; it supports only a `PROVISIONAL` marking-level distinction between `ɻ`- and `r`-labelled intervocalic spans in `h8`.
+3. **(c) Multiplicity across saves (100/250/500) × families × layers:**
+   - **Layer:** Must freeze **`h8`** (`selected_layer_on_dev: h8`, `FILE 1`); never pick best layer among `{8,12,16,20}` on generated audio.
+   - **Families:** Keep strictly separated—`stop_voiceless` intervocalic is the **sole primary** calibrated cell; `approximant` intervocalic is **secondary / marking-capped**; `lateral` intervocalic is **uncalibrated / non-promotable diagnostic**. Never pool across families or contexts (`ʈ|t` pooled was REJECTED in precedent).
+   - **Saves (100, 250, 500):** Pre-register a **fixed-sequence hierarchical gatekeeper**: test **step 500 primary**; only if 500 passes, test 250, then 100 for early-onset claims (zero multiplicity inflation at 500). If 100 passes while 250 and/or 500 fail, treat as **unstable / non-monotonic (`INCONCLUSIVE`, not a PASS)**—do not cherry-pick an early save. (If testing all 3 saves non-hierarchically, adjust CIs to 98.3% / Bonferroni $\alpha/3$.)
+4. **(d) FS0 control's own generated-audio behavior (two failure modes):**
+   - **High FS0 recall + low FS0 FA (in-hull ceiling):** `FILE 4` §5 notes `ʈ` has **1,758** unique training instances in Mixed23 via Hindi (`hi`). Thus FS0 may *already* pass the codec-tier gates! If FS0 already passes (or paired Δ dose−FS0 CI includes 0), a dose PASS reflects **pre-existing in-hull transfer**, NOT Tamil-donor acquisition.
+   - **High FS0 `FA_twin` (like Georgian velar FS0 `ASP-FA = 0.373`):** If FS0 has elevated generated-audio `FA_twin` (e.g., `0.30`) and the dose arm collapses `FA_twin` to `<= 0.15` while maintaining/raising `RET` recall and `AUC`, report FS0's high FA transparently: that is **stronger** contrastive evidence than recall alone, provided dose clears all absolute gates (`FA_twin <= 0.15`, `FA_hull <= 0.10`, `BA >= 0.75`, `AUC-lo95 >= 0.80`) AND paired `Δ_BA > 0`, `Δ_FA_twin < 0` with CIs excluding 0. If *both* FS0 and dose have `FA_twin > 0.15`, fail closed. *(Note: if FS0 itself passes cleanly, a `0.15` GPU-h `parent@0` gen+score later disambiguates parent in-hull transfer from FS0 replay drift.)*
+5. **(e) Sentence-disjoint (not speaker-disjoint) calibration ceiling:**
+   - FLEURS `ta_in` has no `speaker_id` (`FILE 4` B1); train/dev/test splits share speakers. Real/RT probe metrics may be optimistically inflated by speaker memorization, and TTS evaluation voices are out-of-FLEURS speakers (potentially worsening RT→GEN shift). Every claim must explicitly carry the **`SENTENCE_DISJOINT_PROVISIONAL`** measurer ceiling, the **`intervocalic-only`** context ceiling, **`CANDIDATE_RULE_EXECUTION_CLEAN`** transliteration status, and **`INVALID_EVALUATOR` PER floor (`.479 > .40`)**—never voice independence or full Tamil intelligibility.
+
+#### Exact allowed claim sentences (assuming frozen `h8`, `FA_hull <= 0.10`, place-identity `(c)` verified, coverage & Manski reported)
+- **`stop_voiceless` (`ʈ|t`, intervocalic) PASS at 500 only:**
+  - *If FS0 fails (or dose-500 beats FS0 with paired cluster CI excluding 0):*
+    > "At 500 steps of Tamil donor training (vs matched FS0 control on the 200-row panel), generated audio achieves gated hidden-state joint-identity separation for **intervocalic voiceless retroflex vs alveolar stops (`ʈ` vs `t`)** at the frozen real-dev `h8` threshold (`AUC-lo95 >= 0.80`, `BA >= 0.75`, generated-audio `FA_twin <= 0.15`, `FA_hull <= 0.10`, paired Δ vs FS0 CI excluding 0), emerging after step 250. This claim is restricted to **intervocalic `ʈ|t`**, bounded by a **sentence-disjoint (non-speaker-disjoint) FLEURS `ta_in` probe** and `CANDIDATE_RULE_EXECUTION_CLEAN` transliteration, and does **not** establish utterance-level Tamil intelligibility (PER floor `0.479` `INVALID_EVALUATOR`), non-intervocalic contexts, voiced retroflexes, or voice independence."
+    *(Downgrade "joint-identity" to "marking-level" if place-identity `(c)` or `FA_hull` was not verified.)*
+  - *If FS0 also passes / paired Δ vs FS0 CI includes 0:*
+    > "Intervocalic `ʈ|t` separation at 500 steps is indistinguishable from the matched FS0 control; **no incremental Tamil-donor acquisition is established** (consistent with pre-existing in-hull transfer)."
+- **`stop_voiceless` (`ʈ|t`, intervocalic) PASS at 100 already:**
+  - *If FS0 fails AND PASS persists at 250 and 500 (paired Δ vs FS0 CI excluding 0):*
+    > "Intervocalic `ʈ|t` hidden-state joint-identity separation clears all frozen-threshold gates and exceeds the matched FS0 control already at **100 steps** and persists through 250 and 500 steps (consistent with rapid in-hull access; same intervocalic, sentence-disjoint, transliteration, and non-PER boundaries as above)."
+  - *If PASS occurs at 100 ONLY and FAILS at 250 or 500:*
+    > "Non-monotonic/transient gate crossing at step 100 not sustained at the primary step-500 endpoint; **INCONCLUSIVE (not a confirmed acquisition PASS)**."
+  - *If FS0 also passes at 100 (or Δ vs FS0 CI includes 0):*
+    > "Intervocalic `ʈ|t` separation at 100 steps matches the FS0 control; **pre-existing in-hull capability only, no confirmed donor acquisition**."
+- **`approximant` (`ɻ|r`, intervocalic) PASS (at 500, paired Δ vs FS0 CI excluding 0):**
+  > "At 500 steps (vs matched FS0 control, paired Δ CI excluding 0), generated audio shows a **marking-level** hidden-state contrast between intervocalic `ɻ`-labelled and `PROVISIONAL`-routed `r`-labelled spans at the frozen real-dev `h8` threshold (**capped at `MARKING_LEVEL_MAX`**). This does **not** establish retroflex approximant segment identity or joint identity because the twin letter route (`ர`/`ற`) is `PROVISIONAL` (B2) and no hull negatives were calibrated (`hull leg = None`); sentence-disjoint probe ceiling and `INVALID_EVALUATOR` PER floor apply."
+- **`lateral` (`ɭ|l`, intervocalic) continued FAIL:**
+  > "**UNMEASURABLE / INCONCLUSIVE (measurer-blocked):** the intervocalic `ɭ|l` probe FAILED both REAL-tier and codec-tier calibration. Generated-audio scores for `ɭ|l` are strictly diagnostic and license **no claim** of either capability or model failure."
+
+#### What a FAIL on a calibrated cell (`stop_voiceless` / `approximant`) licenses
+- **Default verdict: `INCONCLUSIVE (measurer-domain-gap confounded)`, NOT model negative**—because the measured RT→GEN shift (`0.868 -> 0.446`) can push genuine synthetic retroflexes below the real-frozen threshold.
+- **0-GPU-h triage on the saved generated-audio probe dumps to separate domain-shift inconclusive from recipe-negative:**
+  1. *High threshold-free gen-audio AUC (dose > FS0) or clear acoustic F3 lowering on `ʈ` vs `t`, despite failing frozen-threshold recall/BA* → **`INCONCLUSIVE-measurer-domain`** (threshold offset across RT→GEN gap, not model failure).
+  2. *Low collapsed-ID Viterbi alignment coverage* → **`INCONCLUSIVE-coverage`** (localization failure).
+  3. *High recall paired with high `FA_twin` (> 0.15) and `Δ_AUC ≈ 0`* → **conflation / no contrastive separation** for this recipe.
+  4. *Good alignment coverage + threshold-free gen-audio AUC near chance (`~0.50–0.60`, paired `Δ_AUC` vs FS0 CI tight around 0) + no acoustic F3/burst separation* → **only then** does FAIL license **`NEGATIVE (for this tested 500-step Tamil donor recipe on intervocalic ʈ|t only)`**—never a universal backbone negative.
+
+---
+
+## (c) Final Verdicts
+
+- **Q1 (Velar Ejectives): HOLD frontier training; run 0-GPU-h KABIG dump audit first, then prospective `KAVEL-V1` (`~0.35–0.45` GPU-h) on FS0 + D1000 keeping conjunctive `lab AND vel` intact.** The 3-cluster KABIG vel leg (`n=39`, Δ `+0.154 [-0.050, +0.359]`) is structurally degenerate (minimum bootstrap quantile = single worst cluster) and genuinely inconclusive. A blind, text-stratified, KABIG-disjoint panel with ~110–130 unique vel-bearing sentences (~55–65 aligned clusters, ≥110 aligned vel EJ tokens) plus ~30–40 lab top-up sentences (1 prompt/sentence across 6–8 prompts) achieves `SE <= 0.054` (80% power to PASS at `Δ_true=+0.35` AND 80% power to decisively rule out `+0.30` at `Δ_true=+0.15`) for `< 0.5` GPU-h without weakening the conjunctive PREREG_V2 gate.
+- **Q2 (PLAST DE→ES): RESTRICT primary claims to `r9` arm-vs-arm + same-seed parent-relative (`0` GPU-h; no bridge arm needed by default), add 0-GPU-h paired utterance bootstrap, and gate L3 on conjunctive ES NI (`+0.015`) + DE superiority (`-0.015`, CI-hi `< 0`) in BOTH seeds with `hitmax` as a hard veto (`<= 0.03`).** Two seeds provide directional screening only, not seed-level inference; L4 remains the default Track S baseline unless L4 shows material DE forgetting (`>= +0.020`) and L3 passes both co-primary endpoints across both seeds (followed by a plain-L4 reduced-LR/step control before Track S adoption to rule out the step-size confound).
+- **Q3 (Tamil Screen): PROCEED with strict fail-closed claim ceilings and pre-registered 0-GPU-h calibration receipt checks (`FA_hull`, place-identity `(c)`, permutation null) before reading generated audio.** Freeze `h8`, enforce the fixed-sequence save gatekeeper (`500 -> 250 -> 100`), require paired superiority over FS0 in addition to frozen-threshold gates (to separate donor acquisition from Hindi in-hull `ʈ` transfer), cap `approximant` strictly at `MARKING_LEVEL_MAX`, keep `lateral` `INCONCLUSIVE (measurer-blocked)`, and triage any calibrated-cell FAIL at 0 GPU-h (threshold-free gen AUC + F3 acoustics) before calling it a recipe negative rather than RT→GEN domain-shift inconclusive.
