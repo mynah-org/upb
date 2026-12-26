@@ -1137,3 +1137,14 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   effective, 2-seed means R_hier 0.5519 vs staged CTC 0.6155.
   RNNT composition advantage persists/grows with scale (-0.064).
   Note: RNNT bs32 was OOM-killed on long items; bs16 stable.
+- Pocket Duplex W411-W413 Mac-local (2026-12-26, PD results-wave346-351):
+  (a) NeuDecide emb semantic probe is bag-of-frames — frame-shuffle
+  0.735 >= intact 0.721 macro AUROC, duration-only 0.534, ECE 0.159;
+  mean-pooled native semantic head suffices, calibration binds.
+  (b) AMI bc-vs-not within SHORT (LOMO): pooled mic latent 0.789 vs
+  scalar reflex+duration 0.625 — learned-state communication to a
+  confirm stage adds decision information (dev panel, high variance).
+  (c) Generative z decodes intended text at 25% prefix (12-way 0.958)
+  but remaining-phone count on unseen texts still favors the
+  prompt-aware clock (MAE 3.64 vs 3.72): identity and progress are
+  separate readouts. Relevant to UPB EOS/duration design.
