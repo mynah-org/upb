@@ -1184,3 +1184,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   transfers across panels (0.88) but false-switch rate does not
   (19% -> 33%) — measure per panel/regime before trusting swap
   diagnostics.
+- Pocket Duplex W428-W430 (2026-12-26): pooled semantic content is
+  rate-created (emb .70 >> conv .53 at matched capacity) — slow
+  semantic states are not substitutable by fast pooling; confirm
+  pooling should be prefix-adaptive (mean early, mean+std late);
+  margin-gated switch readouts trade localization rate for
+  false-switch control with no dominant threshold.
