@@ -45,6 +45,22 @@ def main():
         if r["source"] == "ka" and r["cls"] in ("EJ", "ASP", "VOI") \
                 and r["ctx"] in ("intervocalic", "initial"):
             want[r["filename"]] = True
+    hull_mode = os.environ.get("RT_HULL_MODE") == "1"
+    hull_audio = {}
+    if hull_mode:
+        # es-only hull utterances: filename -> audio from replay manifest arg in env
+        man_p = os.environ["RT_HULL_MANIFEST"]
+        for l in open(man_p):
+            if l.strip():
+                mr = json.loads(l)
+                if mr.get("language") == "es":
+                    hull_audio[mr["filename"]] = mr["audio"]
+        want = {}
+        for r in toks:
+            if r["source"] == "hull" and r["cls"] == "HULLPLAIN" \
+                    and str(r["filename"]).startswith("es__") \
+                    and r["ctx"] in ("intervocalic", "initial"):
+                want[r["filename"]] = r["filename"]
     keys = sorted(want.keys())[:cap]
     print(f"selected {len(keys)} utterances (cap {cap})", flush=True)
 
@@ -65,21 +81,28 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     failures = []
     for i, key in enumerate(keys):
-        # key format ka_<split>_<wavname>
-        parts = key.split("_", 2)
-        split, wavname = parts[1], parts[2]
-        src = Path(ka_root) / "audio" / split / wavname
+        if hull_mode:
+            src = Path(hull_audio[key])
+        else:
+            # key format ka_<split>_<wavname>
+            parts = key.split("_", 2)
+            split, wavname = parts[1], parts[2]
+            src = Path(ka_root) / "audio" / split / wavname
         if not src.exists():
             failures.append({"key": key, "error": "missing_src"})
             continue
-        wav, sr = audio_read(str(src))
+        try:
+            wav, sr = audio_read(str(src))
+        except Exception:
+            x, sr = sf.read(str(src), dtype="float32", always_2d=True)
+            wav = torch.from_numpy(x.T.copy())
         wav = wav.mean(0, keepdim=True) if wav.dim() == 2 else wav[None]
         wav = convert_audio(wav, sr, tts.sr, 1)
         x = wav[None].to(fl.bos_emb.device).float()
         with torch.no_grad():
             lat = tts.mimi.encode_to_latent(x)
             state = init_states(tts.mimi, batch_size=1,
-                                sequence_length=max(64, lat.shape[1]))
+                                sequence_length=10000)
             dec = tts.mimi.decode_from_latent(lat, state)
         out = dec[0].float().cpu().numpy()
         if out.ndim == 2:

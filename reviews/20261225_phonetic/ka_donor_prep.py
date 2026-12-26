@@ -114,9 +114,18 @@ def build(ka_dir, splits, spk_tag, out_p):
 def main():
     ka_dir, out_dir = sys.argv[1], Path(sys.argv[2])
     out_dir.mkdir(parents=True, exist_ok=True)
+    donor_info = build(ka_dir, ["train"], "tr", out_dir / "ka_donor.jsonl")
+    dev_info = build(ka_dir, ["dev", "test"], "dev", out_dir / "ka_dev.jsonl")
     receipt = {
-        "donor_train": build(ka_dir, ["train"], "tr", out_dir / "ka_donor.jsonl"),
-        "dev": build(ka_dir, ["dev", "test"], "dev", out_dir / "ka_dev.jsonl"),
+        "source": "google/fleurs ka_ge rev 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+        "licence": "CC BY 4.0",
+        "licence_status": "RECORDED",
+        "language": "ka",
+        "manifest_sha256": donor_info["sha256"],
+        "dev_manifest_sha256": dev_info["sha256"],
+        "builder": "reviews/20261225_phonetic/ka_donor_prep.py",
+        "donor_train": donor_info,
+        "dev": dev_info,
         "limitations": [
             "speaker = gender+split (PROVISIONAL pseudo-speaker; FLEURS ka_ge has no speaker_id)",
             "IPA = deterministic Mkhedruli letter route, NOT MIT-frontend output (route receipt pending)",
