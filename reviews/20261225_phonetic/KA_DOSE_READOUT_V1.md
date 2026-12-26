@@ -40,9 +40,31 @@ dgx1; copies in this directory).
   aspirated velars as ejectives, then ejective recall rises.
 - STOP-flat: not triggered (recall rises 250→1000 at both places).
 
+## FS0 continuation control (added 2026-12-26)
+
+FS0 = same parent/recipe/seed with replay only (no ka donor), same
+doses (`readout_fs0_d{100,250,500,1000}_v1.json`):
+
+| dose | lab EJ donor | lab EJ FS0 | Δlab | vel EJ donor | vel EJ FS0 | Δvel | vel ASP-FA FS0 |
+|---|---|---|---|---|---|---|---|
+| 100 | .125 | .188 | −.063 | .286 | .214 | +.071 | .365 |
+| 250 | .375 | .062 | +.312 | .071 | .071 | .000 | .349 |
+| 500 | .375 | .125 | +.250 | .286 | .000 | +.286 | .413 |
+| 1000 | .625 | .188 | +.437 | .500 | .071 | +.429 | .429 |
+
+At D1000 both Δ points ≥ +.30 (preregistered point threshold met);
+the CI-lo ≥ +.20 leg is NOT established: token counts are 14–16 per
+place, Wilson CIs overlap, and ka_readout does not compute the
+paired sentence-cluster bootstrap the prereg specifies. Velar
+ASP-FA: FS0 stays at parent level (.35–.43) at every dose while
+donor training suppresses it to ≤.08 — the descriptor-suppression
+effect is donor-attributable, not continuation drift.
+
 ## Not yet measured (prereg legs outstanding)
 
-- Δ vs FS0 (continuation-drift falsifier) — FS0R readout pending.
+- Δ-vs-FS0 CI-lo leg (paired bootstrap) — point Δ met at D1000 only.
+- H2 retention/EOS/replay legs on PT+AR panels (generations queued as
+  KARET/KARET2 entries; DE/ES/PV outstanding).
 - H2 retention panels (DE/ES/PT/AR/PV vs parent), EOS guardrail per
   dose, replay-stop FA leg (ES/PT plain, DE aspirated).
 - Manski worst-case bounds over the 43% unaligned items; single
