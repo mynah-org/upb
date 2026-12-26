@@ -133,7 +133,7 @@ def main():
                     else:
                         tot["correct"] += c
         arms[label] = {"totals": dict(tot),
-                       "by_class": {k: {str(kk): vv for kk, vv in v.most_common(12)}
+                       "by_class": {k: {str(kk): vv for kk, vv in v.most_common()}
                                     for k, v in by_class.items()}}
         print(label, dict(tot), flush=True)
     with open(OUT, "w") as fh:

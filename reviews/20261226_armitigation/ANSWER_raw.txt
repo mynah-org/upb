@@ -1,0 +1,87 @@
+Receipt confirmed: `END OF INPUT` marker received; 2 files read (`FILE 1: PREREG_V3_ARMITIGATION.md`, `FILE 2: KA_DOSE_READOUT_V1.md`).
+
+---
+
+## Classification: Measured Facts vs. Hypotheses
+
+### Measured Facts (within stated instrument/scope bounds)
+- **Replay pool omission (`PREREG_V3_ARMITIGATION.md`):** `replay_pvdeespt_trim.jsonl` has 3,021 rows over 10 languages (`sw/it/cs/pt/de/hi/en/yo/es/xh`) and **0 Arabic (`ar`) rows**.
+- **Georgian (`ka`) screen recall & FA (`KA_DOSE_READOUT_V1.md`):** On `ka_panel.jsonl` (single pseudo-speaker `female_dev`, letter-route IPA, frozen probes, 57/100 items aligned identically across doses, `n=16` lab / `n=14` vel):
+  - D1000 donor EJ recall reaches `.625` (10/16) lab and `.500` (7/14) vel vs. parent `.062` / `.143` and FS0 `.188` (3/16) / `.071` (1/14). Point `Δ` vs. FS0 is `+.437` / `+.429` (unpaired token Fisher `p = .029` / `.033`).
+  - Generation-domain `ASP-FA` at D1000 is `.077` lab / `.016` vel (VOI-FA `.000` / `.000`); donor training suppresses parent's velar ASP-FA (`.508 → ≤.079` from D100), while FS0 remains `.349–.429`.
+  - **Not measured / not established:** paired sentence-cluster bootstrap `CI-lo ≥ +.20` (unimplemented in `ka_readout`; Wilson CIs overlap), Manski bounds over the 43% unaligned items, multi-speaker generalization, MIT-frontend IPA.
+- **100-item retention diagnostics (`KA_DOSE_READOUT_V1.md`):**
+  - PT100 (`.3004 → .3034`), DE100 (`.1412 → .1372`), ES100 (`.0905 → .0900`) are intact at D1000 (median `ΔPER = 0`), with no donor-driven increase in replay-stop FA and EOS cap rates `≤ .01`.
+  - AR100 degrades monotonically with donor dose: parent `.3132` (1,239/3,956 err) → D250 `+.022` (1,327 err) → D500 `+.042` (1,486 err) → D1000 `+.062` (`.3905`, 1,545 err; `+306`), while FS0 stays flat at `.3076` (1,217 err, median `Δ = .000`). AR EOS cap is `0` and duration-ratio median is unchanged (`.848 → .848`).
+  - **Arithmetic audit note on AR error breakdown:** The classes listed in `KA_DOSE_READOUT_V1.md` (`VOWEL +64`, `STOP +40`, `PHAR +28`, `UVULAR +11`, `FRIC +11`, `EMPHATIC 0`, `LIQ −8`, `INS −19`) sum to `+127` errors (`938 → 1,065`), leaving **`+179` of the `+306` total AR error increase (`301 → 480`) in unlisted classes** (e.g., nasals, glides/approximants, or unitemized deletions/substitutions).
+- **Registered H2 status:** NOT TESTED (500-item dual-bulk panels, PV panel, AR `q|k` & `ʕ|ħ` contrast legs, frozen anchors all outstanding).
+- **Budget:** `224.022 / 380` GPU-h used (`155.978` remaining; File 1 truncates to `155.97`).
+
+### Hypotheses (not yet established)
+- **H-anchor:** AR degradation is caused by the absence of AR rows from the replay/distillation pool, and appending ~360 AR train rows will restore AR retention (`median dPER ≤ +.01`) at D1000 without collapsing `ka` ejective recall.
+- **H-conflict:** `ka` donor gradients (glottalic ejectives, uvulars, acoustic/prosodic shift) intrinsically interfere with AR representations (particularly laryngeal/pharyngeal/uvular space `ʔ, ʕ, q` or shared vowel space) even when AR is anchored.
+- **H-recognizer:** Part or all of the AR PER jump reflects recognizer sensitivity to `ka`-induced voice-quality/accent drift (e.g., glottalization/creakiness) rather than phonetic collapse audible to humans.
+- **H-pool-neutrality:** Adding AR rows to the replay pool does not degrade PT/DE/ES/PV retention or alter `ka` probe baselines in `KAEJ2FS0AR-S23`.
+
+---
+
+## Review of Questions
+
+### 1. Anchoring hypothesis vs. alternatives
+- **What existing data already constrains:**
+  - *Pure continuation drift* (forgetting AR simply from running SGD on the 10-language pool) is **falsified at D1000** by FS0 (`median ΔPER = .000`, `1,239 → 1,217`).
+  - *Dilution of existing AR replay* is **falsified by inspection** because AR had `0/3,021` rows.
+- **Anchoring vs. donor gradient interference:** These are **not mutually exclusive**—they are the two halves of the mechanism (push vs. counter-pull). Under `VELDIST8`, `anchor-vel 1.0` pins the velocity field to the parent *only on sampled replay examples*. PT/DE/ES receive both supervision and velocity anchoring against `ka`'s out-of-distribution gradients; AR receives neither (and `SEQSTEP5D3AAR` suggests AR was the most recent sequential acquisition step, potentially less consolidated than older backbone languages). Adding AR replay provides the missing counter-pull. However, if donor gradient interference on shared laryngeal/uvular/vowel space is genuinely strong, adding AR replay will either produce a **Pareto tradeoff** (`ka` recall drops) or **recover AR vowels while leaving `ʔ` / `ʕ` / `q→k` degraded**.
+- **Catastrophic drift from donor-induced gradient shock:** Consistent with the clean monotone dose curve (`+.022 / +.042 / +.062`) and the broad error spread (vowels `+64`, plus `+179` unlisted errors). Any parameter subspace unpinned by the 10 replay languages (including AR-specific IPA tokens/contexts) is free to drift whenever large `ka` gradients are present, whereas FS0 sits near equilibrium with tiny gradients. Note: if any *other* language in the parent (e.g., inside PV500) is also absent from `replay_pvdeespt_trim.jsonl`, this mechanism predicts it degraded too.
+- **Recognizer-domain artifact:** Cannot be ruled out from PER alone. Stable AR duration ratios (`.848 → .848`), `0` EOS caps, intact PT/DE/ES PER, and targeted increases in `ʔ` deletions (`44→61`), `ʕ` deletions (`17→27`), and `q→k` (`35→47`) argue against a crude global audio/alignment failure, **but** a `ka`-induced voice-quality shift (e.g., creaky/glottalized phonation perturbing the recognizer on Arabic) remains unruled out without acoustic/human spot-checks.
+- **Assessment:** Fixing the confirmed 0-AR-row bug and testing **H-anchor** is unquestionably the best next experiment—it resolves a known experimental defect first. Frame it as testing *missing AR anchoring (supervision + `VELDIST8` velocity anchoring)* and inspect class-level AR errors (`ar_confusion`) to separate global unanchored drift from residual laryngeal/uvular conflict.
+
+### 2. AR replay dose (~360/3,381 ≈ 10.6%) & seen-train-row confounds
+- **Dose depends on the unspecified sampler law:**
+  - `3,021 / 10 ≈ 302` rows/language average, so `~360` AR rows is well-matched in raw row count.
+  - **Crucial ambiguity:** File 1 states `--replay-languages adds ar` without specifying whether the dataloader samples **row-uniformly** (AR = `0.75 × 360/3,381 ≈ 8.0%` of total draws) or **language-balanced** across the 11 languages (AR = `0.75 / 11 ≈ 6.8%` of total draws regardless of row count, with `360` governing only sample diversity / epoch repetition). Either `6.8%` or `8.0%` is a sensible starting dose—large enough to anchor AR, small enough not to swamp `ka` (`25%`) or the other 10 languages—**provided** (a) per-language row counts and audio durations in `pvdeespt_trim` are actually comparable to the 360 AR rows, and (b) total AR draws over 1,000 steps do not cause excessive epoch repetition on 360 rows.
+- **Confound from replaying parent's original train rows:**
+  - Replaying prior training data is *not* a methodological flaw by itself—it is standard experience replay, symmetric with the other 10 languages in `pvdeespt_trim`.
+  - **Two genuine confounds DO arise and must be controlled:**
+    1. **Under-convergence / "bonus AR training" masking:** If parent `SEQSTEP5D3AAR-S23` had not fully converged on `ar_train_full_written.jsonl`, adding AR replay will cause `KAEJ2FS0AR-S23` to **improve** AR PER below parent (e.g., `dPER = −.04`). If `ka` still causes `+.045` interference, `KAEJ2AR2-S23` lands at `+.005` vs. parent and **falsely passes** `≤ +.01`! The current FS0AR sanity gate (`FS0AR AR median dPER <= +.01`) is one-sided and completely misses this.
+    2. **Train-to-dev proximity (speaker/text/corpus overlap):** "Disjoint by construction — train file only" guarantees file disjointness, **not** speaker-disjointness, sentence/template disjointness, or corpus-domain independence between `ar_train_full_written.jsonl` and `ar_donor/dev.jsonl`. Also verify the IPA frontend route of `ar_train_full_written.jsonl` matches the parent's AR training provenance.
+
+### 3. Are the gates discriminating? False-PASS failure modes
+The proposed PASS formula (`AR median dPER <= +.01 AND lab+vel EJ recall >= .40 AND gen ASP-FA <= .10 AND FS0AR AR median dPER <= +.01`) has **six concrete false-PASS vulnerabilities**:
+
+1. **FS0AR improvement masking donor interference:** As above—if FS0AR improves by `−.03` and donor stays at `+.005` vs. parent, donor interference is actually `+.035` vs. FS0AR yet passes. **Fix:** require BOTH `KAEJ2AR2 vs parent ≤ +.01` AND `KAEJ2AR2 vs KAEJ2FS0AR ≤ +.01`, and flag any `FS0AR vs parent < −.015` as active AR training rather than pure anchoring.
+2. **Median-only masking of tail/aggregate AR collapse:** On 100 items, up to ~40 items can severely degrade while median `ΔPER` stays `≤ +.01`. **Fix:** gate on **both** paired median `ΔPER ≤ +.01` and aggregate/mean `ΔPER` (e.g., `≤ +.015`, matching File 2's `err/ref` reporting).
+3. **Vowel recovery masking laryngeal/uvular contrast failure:** Because `ʔ`, `ʕ`, and `q` are a minority of AR tokens, overall PER can recover to `≤ +.01` while `q→k`, `ʕ` deletion, or `ʔ` deletion remain as degraded as in `KAEJ1`. **Fix:** require `ar_confusion` decomposition (including all classes—closing the `+179` gap) and report AR contrast legs (`q|k`, `ʕ|ħ`) alongside PER.
+4. **Missing `ka` donor-specificity (`Δ vs FS0AR`), `VOI-FA`, and alignment-coverage parity:**
+   - Arabic itself contains glottal stops (`ʔ`), pharyngeals, and uvulars; if AR replay raises `KAEJ2FS0AR` probe recall (e.g. to `.30`), `KAEJ2AR2` at `.42` would pass `≥ .40` with negligible donor lift (`Δ = +.12`). **Fix:** retain the prereg v2 `Δ vs FS0AR ≥ +.30` point check (and compute paired sentence-cluster bootstrap CI).
+   - `gen VOI-FA` is omitted from the PASS formula. **Fix:** require `gen VOI-FA ≤ .10`.
+   - Recall is measured on the aligned subset (`57/100` in v1). If alignment coverage drops in `KAEJ2AR2`, recall on surviving items could falsely pass. **Fix:** require alignment coverage parity (no drop vs. parent/`KAEJ1`) and report Manski bounds.
+5. **Unchecked collateral damage to PT/DE/ES:** Shifting ~9–11% of replay share to AR could regress PT/DE/ES PER or replay-stop FA, which are omitted from File 1's readout list. **Fix:** keep PT100/DE100/ES100 retention + replay-stop FA at D1000 (~0.1–0.2 GPU-h).
+6. **AR panel memorization via train-row proximity:** If the 360 AR rows share speakers or high lexical overlap with `ar_donor/dev.jsonl`, `ar_donor/dev` could recover via speaker/domain memorization while out-of-distribution AR (AR500 / unseen speakers) stays degraded. **Fix:** audit speaker/text overlap pre-training, and if an unseen-speaker/independent AR diagnostic subset exists, evaluate it too.
+
+*(Statistical power note: with `n=16` lab / `n=14` vel tokens on a single seed, one token shifts recall by `0.063–0.071`. Passing `.40` vs. `KAEJ1`'s `.625/.500` can still hide a moderate Pareto drop—report exact paired token counts against `KAEJ1` and `FS0AR`, and keep this strictly as a screen.)*
+
+### 4. What is missing from `PREREG_V3_ARMITIGATION.md`
+1. **Exposure & sampling accounting:**
+   - Explicit replay sampler law (row-uniform vs. `--replay-languages` balanced), batch size, expected AR draws and AR epochs over 1,000 steps.
+   - Per-language row counts and total audio duration of `replay_pvdeespt_trim.jsonl` vs. the ~360 AR rows (confirming balanced acoustic duration, not just row count).
+   - Verification that `VELDIST8` (`anchor-vel 1.0`, `anchor-eos .01`) actively applies to AR rows (no silent skipping/filtering) and explicit IPA provenance receipt for the AR rows.
+   - Pre-training overlap audit (utterance ID, normalized text, speaker ID) between the 360 AR stride-sampled rows and `ar_donor/dev.jsonl` (and AR500). Also check whether `ar_train_full_written.jsonl` has periodic ordering that could alias with a stride sample.
+2. **Checkpoint selection lock:** File 1 saves `100/250/500/1000` for both arms (good) but budgets/gates only D1000. Explicitly lock **D1000 as the sole primary PASS/FAIL checkpoint** (D100/250/500 strictly secondary diagnostics to prevent post-hoc checkpoint cherry-picking).
+3. **EOS & duration-ratio guardrails:** Completely absent from File 1 despite being tracked in File 2. Add explicit EOS cap rate (`≤ .02` or matched to parent `≤ .01`) and duration-ratio stability checks on AR, `ka`, and PT/DE/ES.
+4. **Complete error decomposition:** Resolve the `+179` unlisted AR errors in `ar_confusion_v1.json` so all `306` errors are accounted for before comparing `KAEJ1` vs. `KAEJ2AR2`.
+5. **Pre-registered decision rules for intermediate outcomes:** Define upfront how two non-binary outcomes will be handled:
+   - *Partial AR recovery* (e.g., AR `dPER` improves from `+.062` to `+.025`, failing `≤ +.01`): dose/share sweep vs. `anchor-vel` increase vs. stop?
+   - *FS0AR active improvement* (`FS0AR dPER < −.015`): classify as `INCONCLUSIVE` / masked interference unless `KAEJ2AR2 − KAEJ2FS0AR ≤ +.01`.
+6. **Seed & H2 scope:** Single seed (seed 23) is appropriate for this low-cost (~1.5–1.8 GPU-h) matched screen against `KAEJ1-S23`, and File 1 properly states H2 registered form remains NOT TESTED. Keep `ka_readout` paired sentence-cluster bootstrap implementation on the CPU todo list so the H1 CI-lo leg is not left perpetually unmeasured.
+
+---
+
+## Verdict: **PROCEED WITH CHANGES**
+
+**Rationale:** The `0/3,021` AR row omission in `replay_pvdeespt_trim.jsonl` is a confirmed defect, FS0 rules out pure continuation drift, and a matched seed-23 AR-protected screen (~1.5–1.8 GPU-h, ~1% of remaining 155.98 GPU-h budget) is the right, high-leverage causal test. Do **not** hold the idea, but amend `PREREG_V3_ARMITIGATION.md` before launching training to close the false-PASS holes:
+
+1. **Tighten the AR gate:** Require BOTH `KAEJ2AR2 vs parent` AND `KAEJ2AR2 vs KAEJ2FS0AR` `≤ +.01` (median AND aggregate/mean `ΔPER`), flag `FS0AR vs parent < −.015`, and require full `ar_confusion` decomposition (100% of error classes accounted for) + `q|k` / `ʕ|ħ` checks.
+2. **Tighten the `ka` and collateral gates at D1000:** Add `ka` `Δ vs FS0AR ≥ +.30`, `gen VOI-FA ≤ .10`, alignment-coverage parity (no drop vs. parent/`KAEJ1`), EOS cap + duration-ratio guardrails, and PT100/DE100/ES100 retention + replay-stop FA checks.
+3. **Record exposure & disjointness receipts pre-training:** Document the exact replay sampler law (row-uniform vs. language-balanced), batch size, AR epoch count, audio duration balance, IPA route provenance, and speaker/text/utterance overlap between the 360 AR rows and `ar_donor/dev.jsonl`.
+4. **Lock primary checkpoint and intermediate branches:** Fix D1000 as the sole primary gate checkpoint (D100/250/500 diagnostic only) and pre-register the decision rules for partial AR recovery and FS0AR improvement.
