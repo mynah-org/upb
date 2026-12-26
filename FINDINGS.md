@@ -1151,3 +1151,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
 - Pocket Duplex W414 (2026-12-26): latent bc discrimination on AMI
   reaches full-burst AUROC (0.789 LOMO) by 50% of the burst — learned
   state channels are usable at tentative stage, not confirm-only.
+- Pocket Duplex W415-W417 (2026-12-26, PD results-wave346-351):
+  pooled semantic probes match GRU probes (0.702 vs 0.721) but remain
+  miscalibrated after temperature scaling (ECE 0.16->0.11); AMI latent
+  bc signal is mean/std content, not duration encoding (R2 0.32);
+  generative identity is equally decodable from z and realized lat
+  at 10% prefix (0.938) — distributed content code, no plan-specific
+  evidence. Calibration data, not architecture, binds abstention.
