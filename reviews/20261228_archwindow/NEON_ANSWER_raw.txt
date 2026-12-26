@@ -1,0 +1,139 @@
+Confirmed: `END OF INPUT` marker is present at the end of the bundle; 5 embedded file sections (`FILE 1`–`FILE 5`, containing 6 payloads: `composer_prototype.py` + `composer_prototype_results.json`, `upbn/encoder.py` excerpts, `PLASTICITY_DESIGN.md`, `ARTICULATORY_RECOGNIZER.md`, and `JOINT_SUPERVISION_DESIGN.md`). Read-only scientific review only — no files edited, no commands executed, no credentials accessed, and no GO granted.
+
+---
+
+## 0. Classification: Measured Facts vs Hypotheses
+
+### Measured Facts (verified in embedded code/JSON or quoted from prior receipts)
+- **FILE 1 (CPU synthetic LOCO, 5 reps, $d=32, N_{\text{host}}=20, N_{\text{mod}}=6$, 102 train / 18 held-out, noise $\sigma=0.02$):**
+  - Regime A (additive truth): `Additive` held relMSE `0.00033` (train `0.00027`) vs `Bilinear` held relMSE `0.02120` (range `0.0048`–`0.0436`; train `0.00033`).
+  - Regime B (exact rank-8 bilinear truth): `Bilinear` held relMSE `0.00071` vs `Additive` `0.1616`.
+  - Regime C (nonlinear `tanh(hW)@S[m]` truth): `Additive` held relMSE `0.1378` (train `0.0797`) vs `Bilinear` `0.2034` (range `0.1496`–`0.2935`; train `0.0369`).
+- **FILE 2 (`upbn/encoder.py` code):** The live `hybrid_v3` front-end already contains **both** a multiplicative core-to-modifier gate (`gate = sigmoid(mod_gate(core)) * x[..., a:b]`, init `weight=0, bias=2.0`) **and** a zero-init nonlinear interaction MLP (`inter_out(gelu(inter_in(x)))` with token-level `interaction_dropout`), followed by `front_norm → lang_film → ctx_blocks(3,5) → out_norm` and a 24-layer FlowLM backbone.
+- **FILE 3 (quoted historical receipts):** Post-training grafts localize caps/macro to early/mid backbone (I2: L0–17 rescues caps, L18–23 does not; co-location of drift and acquisition); SEQENC encoder freeze fails DE retention (`+0.0324` vs gate `≤+0.0185`); LRBB03 (`0.3×` backbone LR) and BB-INTERP fail; S72-07 AR degradation (`+.062` @D1000) was caused by 0 AR rows in replay; KAEJ2AR2 restores AR (median `0.0000`, aggregate `-0.0053`) while failing ka point gates (`vel EJ .357<.40`, `lab ASP-FA .115>.10`, $n=14\text{–}16$).
+- **FILE 4 (quoted receipts & local code checks):** `phonetics_v2` is 87-D (105 bases) and does not mark geminate `tt` as `long`; pinned XLS-R (`2c73378`) has ka strict PER `0/100` (`null`), ka collapse-PER `0.583`, median span `20 ms` (1 frame); binary ka EJ-vs-ASP shortcuts on aspiration (hull FA `0.86–0.93`, cross-place AUC `0.065`); multiclass ka codec tier fails coronal (`AUC-lo .754<.80`, `BA .699<.75`); real-trained ka probes suffer TTS-domain FA (`lab .40 / cor .18 / vel .79`); Tamil/Amharic PER floors are INVALID (`.479/.483`); PT D1 nasalization probe fails `anchor_in_real_iqr = False`.
+- **FILE 5 (quoted receipts):** Budget `224.022 / 380` GPU-h; 12.5 fps (80 ms/frame) yields 20 ms median / 40 ms p90 boundary quantization and 6.22% overall (36–39% `et.cv`/`nl.fleurs`) phoneme-CTC infeasibility; M1 I-a terminal AUC `0.29–0.52`; `internal_del_llr` AUC `0.550/0.582`; PT+AR premature-band truncation headroom is `0/18` and `0/30`; `words[]` covers `3/196` PT gold rows, `0/412` Kabyle panel rows, and EN offset-v3 validates `217/327` (`110/327` unexplained).
+
+### Hypotheses (unmeasured / unverified claims)
+- That real phonetic host×modifier interaction lies in a shared low-rank bilinear family (Q1).
+- That L2 (`inter` or bilinear) improves held-out segment *identity* (not merely marking) over truly additive L1 (Q1/Q2).
+- That `grad_conflict` data-driven L3 selective scope preserves retention better than L4 at equal acquisition (Q2; `grad_conflict.py` has no recorded LAN run).
+- That frozen XLS-R multi-label trait ridge heads generalize across unseen hosts/languages with controlled hull and TTS-domain FA (Q3; `trait_head_prototype.py` is synthetic-only).
+- That auxiliary progress/boundary supervision improves phonetic acquisition, completeness, or retention without harming prosody (Q4; Stage 0 and Stage 1 are unrun).
+
+---
+
+## Contradictions Between Docs and Embedded Code / Results
+
+| # | Location | Doc Claim | Contradiction in Embedded Code / Results |
+|---|---|---|---|
+| **C1** | `PLASTICITY_DESIGN.md` §§2, 6 | L1 trains `additive.weight`, `modifier`, `mod_gate`, `mod_scale` with `inter_*` frozen, yet calls L1 *"strictly additive, inter frozen at 0"* (`L1≡strictly additive`). | **False twice over (FILE 2 `encoder.py`).** (1) `gate = sigmoid(mod_gate(core)) * x[..., a:b]` is a **multiplicative host×modifier interaction** once `mod_gate.weight` moves off 0. (2) On any trained `hybrid_v3` parent, freezing `inter_*` freezes it at the parent's **non-zero** learned nonlinear weights, not at 0. |
+| **C2** | `composer_prototype.py` docstring vs code & FILE 2 | Claims the prototype *"mirrors the hybrid_v3 front-end structure in miniature ... at initialisation both models are the same gated-additive map"* with a *"matched-parameter additive control."* | (1) Neither `Additive` nor `Bilinear` has `mod_gate` (not gated-additive). (2) `Additive`'s extra pathway `out_x(host_x(h) + mod_x(m))` is **algebraically identical** to `host'(h) + mod'(m)` — zero extra functional DOF, not a matched-complexity interaction control. (3) The actual `encoder.py` `inter_out(gelu(inter_in(x)))` + `interaction_dropout` is completely omitted. |
+| **C3** | `PLASTICITY_DESIGN.md` §2 | Proposes *"replace/augment with `U((V·core)·E[mod])` zero-init-U composer ... transplant at fork with U=0 (function-identical graft-at-init)."* | Replacing a parent's already-trained non-zero `inter_in/inter_out` with `U=0` is **NOT** function-identical at step 0; only augmenting (creating a double-interaction confounder) or starting from an `inter=0` parent is. |
+| **C4** | `PLASTICITY_DESIGN.md` §5 vs §1.5 | Proposes L3 vs L4 on KAEJ2AR2 to test *"less AR/retention damage"* with decision rule *"Escalate-to-L4 licensed iff L3 hits STOP-flat below H1 gates while L4 passes them."* | KAEJ2AR2 **already has zero AR retention damage** (median ΔPER `0.0000`, agg `-0.0053` — no retention headroom!) **and already FAILED H1 gates** (`vel .357<.40`, `lab ASP-FA .115>.10`), making the escalation branch logically unreachable on this anchor. |
+| **C5** | `ARTICULATORY_RECOGNIZER.md` §2.3 vs §2.4 | §2.3 specifies *"one ridge per trait bit (multi-label)"*; §2.4 says *"predict trait groups ... laryngeal trio as one 3-way decision over {plain, aspirated, ejective, voiced} per place, not 26 independent coin flips."* | Architecture mismatch between independent binary bits and grouped multi-class heads (also `{plain, aspirated, ejective, voiced}` is a **4-way**, not 3-way, decision). |
+| **C6** | `ARTICULATORY_RECOGNIZER.md` §4 P1 vs §1.1 | P1's first falsifier asks host-held-out coronal ejective codec tier (`lo≥.80, BA≥.75`) to pass *"where the binary probe failed."* | §1.1 shows the coronal codec failure (`lo .754, BA .699`) was already the **in-place multiclass** probe (`ka_probe_codec.py`), not the binary probe. Asking a harder host-held-out probe on the same features to beat an in-place probe confounds **codec information loss** with **head failure**. |
+| **C7** | `ARTICULATORY_RECOGNIZER.md` §2.5 | Universal validity mask hard-codes `"aspirated⇒obstruent"`. | Phonetically false: aspirated/breathy-aspirated sonorants (`mʰ, nʰ, lʰ, mʱ, nʱ`) exist across languages; hard constraints would forcibly abstain/corrupt valid unseen combinations. |
+| **C8** | `JOINT_SUPERVISION_DESIGN.md` §1.4 vs §5 | §1.4 mandates rate-warp, `PAUSE_INSERT`, and text-side negative augmentations during training to block the clock shortcut; §5 claims *"control = current recipe unchanged ... One variable differs."* | Mutually inconsistent: adding augmentations + text negatives + aux loss changes 3–4 variables at once; omitting them leaves the aux head vulnerable to the clock shortcut (Duplex W214b). |
+| **C9** | `JOINT_SUPERVISION_DESIGN.md` §0 vs §2.2 rung 2 | §0 claims *"No new trainer loop is needed"* (single `native_loss3` + single `loss.backward()`), while §2.2 rung 2 requires *"per-step gradient-norm monitoring"* of `‖λ·g_aux‖ ≤ 5–10% ‖g_flow‖` on shared parameters. | Measuring separate `‖g_aux‖` and `‖g_flow‖` on shared backbone parameters per step is impossible from a single summed `loss.backward()`; it requires a second backward pass per step (or periodic diagnostic probes + fixed λ). |
+
+---
+
+## Q1: Composer (FILE 1 & FILE 2)
+
+### New hypothesis vs re-run, and identifiability attack
+- **Status:** Replacing/augmenting `inter` with a low-rank bilinear composer is technically a new parameterized form, **but** FILE 1 provides **evidence AGAINST**, not for, launching it on LAN.
+- **Hidden mathematical failure inside FILE 1's own JSON (Regime A):** With $\|h\|=3, \|m\|=2, \sigma=0.02, D=32$, the observation noise floor is $32 \times 0.02^2 / (9+4) \approx 0.0010$. `Additive` achieves `0.00033` held-out relMSE. `Bilinear` achieves `0.00033` *train* relMSE, yet explodes to **`0.0436`** (rep 1) and **`0.0328`** (rep 4) on held-out pairs — **>40× the noise floor and >100× its own train error!** That is a classic **gauge / rank-8 completion instability** under minimal regularization (`wd=1e-5`, no dropout): `core`, `mod`, and `U(V(core)*E(m))` trade off on the 102 observed cells and extrapolate badly to the 18 unseen cells even when the true interaction is identically zero.
+- **Why Regime C (not B) is the closer phonetic prior — with an important nuance:**
+  - Real phonetic host×modifier interactions are neither purely additive (Regime A) nor arbitrary independent random matrices per modifier (Regime C). They are **structured, feature-conditional nonlinearities** (e.g., VOT scaling by place/voicing; F2 depression by vowel/consonant place; ejective burst scaling by supraglottal cavity volume).
+  - Crucially, in real `upbn/encoder.py`, `core` is a linear map of **compositional `phonetics_v2` features** (not random orthogonal `nn.Embedding` lookup rows as in FILE 1), modifiers are **multi-hot** (not single-index `E[m]`), and the encoder output passes through **`front_norm → lang_film → 2 ContextBlocks → 24-layer FlowLM transformer`**. A 24-layer nonlinear transformer already has unbounded interaction capacity; front-end interaction is strictly an **inductive-bias regularizer** for scarce combinations, where FILE 1 proves an unregularized bilinear head overfits seen combos (Regimes A & C) worse than plain additivity.
+- **Zero-GPU-h real-data measurement before spending any GPU-h:**
+  1. Take existing worker-cached real-speech segment representations $Y_{h,m}$ (XLS-R L12/L16 or frozen UPB backbone hidden states across an observed `(host, modifier)` grid: e.g., Kabyle plain vs pharyngealized across `{s, z, ð, t}` + Georgian plain/aspirated/ejective across `{p, t, k}` + PT oral/nasal across vowels).
+  2. Double-center $Y_{h,m} = \mu + \alpha_h + \beta_m + R_{h,m}$ and compute the **interaction variance fraction** $\|R\|_F^2 / \|Y-\mu\|_F^2$ and **singular-value spectrum** of $R$.
+  3. On leave-one-`(host, mod)`-out splits using actual **`phonetics_v2` feature vectors** $x_h, x_m$, compare (i) strictly additive, (ii) `mod_gate` gated-additive, (iii) existing `inter` GELU MLP + `interaction_dropout=0.3`, and (iv) regularized bilinear + dropout. Notice: for any single modifier, bilinear across 1 modifier reduces to a linear map of $x_h$; testing shared rank-$r$ bilinear structure requires ≥3 modifiers spanning overlapping host classes.
+- **Is zero-init transplant at fork (`U=0`) sound?**
+  - **No, as written.** On a trained `hybrid_v3` parent, *replacing* `inter` with `U=0` breaks step-0 function identity (C3). Even when added on top of an `inter=0` parent (true step-0 identity, analogous to LoRA $B=0$), Regime A proves that under Adam without strong weight decay / interaction dropout, the zero-init bilinear branch drifts into high-variance spurious cross-terms during training.
+
+- **Verdict (Q1): `DROP`** (drop the bilinear composer LAN proposal; keep existing `encoder.py` `mod_gate` + `inter` MLP as the L2 hypothesis).
+- **Single most decisive experiment (to reopen only if positive):** Zero-GPU-h CPU evaluation on real multi-modifier `(host, mod)` XLS-R / backbone representations comparing strictly additive vs `mod_gate` vs existing `inter` MLP (with dropout) vs regularized bilinear on LOCO `phonetics_v2` splits.
+- **Drop / stay-dropped criterion:** Bilinear fails to beat **existing `inter` MLP (with dropout)** by ≥15% relative LOCO MSE on real multi-modifier phonetic residuals without regressing additive-only pairs (Regime A failure mode).
+
+---
+
+## Q2: Plasticity (FILE 3)
+
+### New hypothesis vs re-run, and identifiability attack
+- **Status:** The GRAFT-vs-FREEZE separation is rigorous and avoids re-running falsified forms (BB-INTERP, LRBB03, SEQENC, adapters). **L3 selective scope** (especially data-driven layer selection vs L4 on `acquire3`) and **truly-additive L1 vs `inter`-enabled L2** are genuinely new, unexecuted hypotheses.
+- **Are the escalation criteria (§3) falsifiable as written?**
+  - **No — practically un-triggerable at $n=14\text{–}16$, and logically deadlocked by conjunctive gating:**
+    1. Criterion 1 requires STOP-flat: upper 95% cluster-bootstrap CI of $\Delta\text{AUC} < 0.10$ at **both** successive dose checks. At $n=14\text{–}16$, a single token flip is `6.25–7.1%`; even an unclustered binomial 95% CI half-width is $\approx \pm 0.25$, and cluster-bootstrap + Manski bounds are wider still. When true $\Delta\text{AUC}=0$, the upper CI bound will routinely exceed `0.15–0.25`, so STOP-flat **cannot fire** — the ladder stalls indefinitely in INCONCLUSIVE.
+    2. Requiring **ALL 5** conditions simultaneously ("only when ALL hold") means any missing auxiliary measurement (no held-host panel for criterion 4, uncalibrated `grad_conflict` for criterion 3, undefined infinite cost-to-criterion in criterion 5 when L_k never passes) permanently blocks escalation.
+- **Is the proposed §5 LAN experiment (L3 vs L4 on KAEJ2AR2, ~1–2 GPU-h realised, $n=14\text{–}16$) discriminating?**
+  - **No — doubly non-discriminating:**
+    1. **Zero retention headroom + failed anchor (C4):** On KAEJ2AR2, L4 already has **AR ΔPER median `0.0000` (agg `-0.0053`)** and **failed H1** (`vel .357<.40`, `lab ASP-FA .115>.10`). L3 cannot show lower AR damage against a `0.0000` floor, and L4 cannot license escalation via H1 pass.
+    2. **Severe underpowering ($n=14\text{–}16$):** Cannot distinguish a `0.357` vs `0.500` recall difference (only 2 tokens!). Running GPU training on a panel already known to yield INCONCLUSIVE (S72-10) guarantees wasted budget.
+- **Remaining confounders in §5:**
+  1. **Single seed (`s23` only):** Violates the repo's own two-seed rule after repeated `s11`/`s23` divergence on EOS caps and retention remedies.
+  2. **Global gradient-clipping distortion:** Freezing 12/24 layers reduces total gradient norm; under a shared global clip threshold, the unfrozen layers receive a **larger effective step size** than in L4 unless clipping is normalized per group.
+  3. **Co-location + unvalidated `grad_conflict`:** `grad_conflict` has never been run on a real fork (§7.1), evaluates in dropout-0 eval geometry (not training dropout 0.2), and selects layers by top-K `donor_share` — which I2 predicts is the **exact early/mid band where retention damage also lives**.
+  4. **Confounded `out_eos`:** Training `out_eos` inside L3 bundles stopping-head drift with transformer-layer freezing.
+  5. **Ka measurer limits (FILE 4 §1.1):** No speaker IDs in FLEURS ka (sentence-disjoint only) and unverified TTS-domain FA at frozen thresholds.
+
+- **Verdict (Q2): `REVISE`**
+- **Single most decisive experiment:** Run **L3 (data-scope selective layers from `grad_conflict` vs prior band, with per-group grad-clip parity) vs L4 (joint)** on a **well-powered regime where L4 passes acquisition AND suffers reproducible, non-zero retention/EOS harm** — specifically the **DE→ES sequential step** (both seeds `11` & `23`, where DE ΔPER is `+0.037 CI>0` on a full PER panel), *or* enlarge the ka eval panel first ($n \ge 60\text{–}100$ tokens/contrast, speaker-clustered) and test L3 vs L4 at a **stressed lower-AR-replay point** where L4 shows measurable AR degradation. Also fix L1 definition (freeze `mod_gate` + verify `inter=0`).
+- **Drop criterion (for L3 as a plasticity tier):** Across both seeds (`11` & `23`) on a powered panel, either (a) L3's retention/EOS harm is statistically indistinguishable from L4 at matched acquisition (confirming I2 co-location kills selective freezing), or (b) L3 saturates ≥10% below L4 acquisition even when using `grad_conflict` top-K layers.
+
+---
+
+## Q3: Articulatory Recognizer (FILE 4)
+
+### New hypothesis vs re-run, and identifiability attack
+- **Status:** Correctly rejects P3 (new fine-tuned recognizer — avoids domain-collapse re-run) and holds P2 (Mimi 12.5 fps latents). Generalizing ka/kab probes into a **shared factorized trait head + DSP cues (P1+P4)** is a genuinely new, disciplined extension — **but its identifiability is overstated in three places:**
+- **Is trait factorization identifiable from pinned XLS-R (`2c73378`) + Mimi codec latents at their tiers?**
+  - **Only for a small subset of slow/spectral traits on real speech; NOT globally, and NOT across tiers without explicit fixes:**
+    1. **Closed-vocab CTC localizer failure (58.3% collapse-PER):** Forced alignment on an acoustic model with `0.583` ka collapse-PER frequently places the 1-frame (20 ms) peak off the acoustic burst/closure. If the frozen eSpeak CTC model shifts peak alignment systematically between `pʼ` and `pʰ`, the span timestamp leaks the label; if it misses the burst, the trait is unrecoverable regardless of head design.
+    2. **Temporal smear across tiers:** XLS-R 1-frame±1 (60 ms) misses post-burst VOT (`30–80 ms`), closure duration (geminates `100–250 ms`), and vowel F0 contours (tone). Mimi at 12.5 fps (80 ms/frame) destroys sub-frame laryngeal cues (already evidenced by coronal codec-tier failure `lo .754`) and introduces **generator-codec circularity** if used to evaluate Mimi-generated TTS audio.
+    3. **Acoustic entanglement vs independent per-bit ridge (§2.3 vs §2.4 contradiction C5):** Independent binary ridge per trait bit will absorb corpus/phonotactic correlates (stop manner, voicelessness, vowel centralization in PT `ɐ̃`, vowel coarticulation in Kabyle). Real speech is not an additive linear combination of orthogonal trait vectors (unlike §6's synthetic fixture).
+    4. **Real → Generated domain shift:** Real-trained ka probes hit `0.40/0.18/0.79` TTS-domain FA, and PT D1 failed `anchor_in_real_iqr`. Rule 8 ("calibration on human real speech only") is right to prevent circularity on *judged* outputs, but leaves unresolved how to handle systematic TTS-domain offset without calibrating negative-only thresholds on *parent/non-target-language* plain TTS twins.
+- **Where the design STILL depends on a closed IPA vocabulary:**
+  1. **`phonetics_v2` static tables:** 105 `BASES` + fixed modifier/combining tables + tie-bar rules (unlisted bases → `unknown_symbol`; geminate `tt` vs `tː` inconsistency between UPB and STIT).
+  2. **Frozen XLS-R eSpeak CTC vocabulary + hand-authored `COLLAPSE`/`NEUTRAL` maps:** Every new language/contrast requires manual symbol-to-eSpeak collapse tables and vocab-collision audits (`ũ` 191/374 precedent). Localization is **closed-vocabulary**, not open-inventory.
+  3. **Per-language & universal validity masks (§2.5):** Language masks are closed phoneme inventories; universal hard rules (`aspirated⇒obstruent`) over-constrain valid unseen segments (C7).
+  4. **Language-specific G2P routes** (`LETTER2IPA`, `spirant_rule`) for calibration labels, plus the standing **marking ≠ identity** ceiling (no segment identity without a working PER/base-identity leg).
+
+- **Verdict (Q3): `REVISE`** (keep P1+P4 strategy and P3 rejection / P2 hold; fix C5/C6/C7 before preregistration).
+- **Single most decisive (and cheapest LAN) falsifier:** **0 GPU-h CPU run on existing worker-cached real token features** (ka + kab + ta, plus Amharic 493-speaker real split once aligned) — fit a **group-structured** (4-way laryngeal `{plain, asp, ej, voi}`) trait head on **real** speech and test (a) **host-held-out** transfer (`lab+vel → cor` on REAL audio first, decoupling Mimi codec loss from head failure), (b) **cross-language** transfer (`ka ↔ am` ejectives, true speaker-disjoint), and (c) **all-contexts hull FA + non-target generated-plain TTS FA** at frozen real thresholds, comparing `h16 span±1` vs multi-layer `{L6,L12,L16}` / peak-window (±2–3 frames).
+- **Drop criterion (for shared factorized trait head P1):** Real-speech host-held-out (`lab+vel → cor`) OR cross-language (`ka ↔ am`) AUC-lo `< 0.75`, OR all-context hull / generated-plain TTS FA `> 0.15` at frozen real thresholds despite negative-set balancing and multi-layer/window features → drop the "shared open-inventory trait head" abstraction and retain targeted per-contrast local probes + P4 DSP cues only.
+
+---
+
+## Q4: Joint Supervision (FILE 5)
+
+### New hypothesis vs re-run, and identifiability attack
+- **Status:** Attaching nucleus-weighted `words[]` progress/boundary aux heads at `z_pre_eos` is a new Track S training modification, **but** it collides with already-measured negative priors (M1 I-a `0.29–0.52`, 0/30 truncation headroom, chance deletion measurer `0.550/0.582`, §28 seed-fragile anchors) and contains **three severe identifiability/attribution flaws**:
+- **Is frozen-backbone-first staging (Stage 0 → Stage 1) sufficient to attribute effects?**
+  - **No — and the gating logic is inverted:**
+    1. **Inverted gate:** Stage 0 probes a *frozen* FM-only backbone. If Stage 0 **fails**, it means the frozen backbone lacks linear progress readout — which is the premise for needing Stage 1 *induction*, yet §5 uses Stage-0 failure to **cancel** Stage 1. Conversely, if Stage 0 **passes** (`G1 ≥ 0.80, +0.15 over Z`), the backbone *already* linearly tracks progress without aux supervision, leaving little reason to spend 8–15 GPU-h adding an aux loss.
+    2. **Uncontrolled Stage-1 confounders (C8 & C9):** §1.4 requires rate-warp, `PAUSE_INSERT`, and text-mismatch augmentations, while §5 compares against an "unchanged" control (confounding data augmentation with aux loss!). And the detached-tap arm (`tap.detach()` under identical augmentations/RNG) is marked "optional", without which representation shaping cannot be separated from augmentation or batch/clipping shifts.
+- **Biggest leakage / shortcut remaining (internal plan vs realized acoustics):**
+  - **Teacher-forced collinearity (`plan_words ≡ realization_align`):** Inside `native_loss3`, the backbone receives **ground-truth reference audio latents $Z_{1:t}$** whose `words[]` timestamps are aligned to that exact reference recording. Therefore, during TF training, **plan progress and realized acoustic progress are 100% identical**. Tagging the arm `label_source=plan_words` does nothing to stop a head at `z_pre_eos` from minimizing Huber loss via **elapsed-frame clock + realized syllable/silence count in $Z_{1:t}$**, completely bypassing cross-attention text alignment.
+  - Because TF never exposes off-policy divergence (babbling, skipping, or stalling while text remains), TF progress fit does not transfer to free-running generation (precisely the §66 TF-pass vs M1 I-a `0.29–0.52` failure mode). Using `TEXT_MISMATCH`/`TEXT_SUFFIX_SWAP` negatives to break this shortcut requires masking `flow` and `eos` losses off on corrupted rows (unspecified in `native_loss3`) and still risks splice-artifact detection.
+- **Is the matched-compute control adequate given eval ≈ training cost?**
+  - **No:**
+    1. Enforcing per-step `‖λ·g_aux‖ ≤ 5–10% ‖g_flow‖` on shared parameters requires **two backward passes per step** (not one, C9), breaking equal-steps = equal-compute parity (unless replaced by periodic diagnostic checks + static λ).
+    2. At **8–15 GPU-h** (~5–10% of the remaining `155.97` GPU-h envelope), largely eaten by battery-v2 evaluation (`3.5–5.5` GPU-h/run), launching Stage 1 is unjustified while: PT gold `words[]` coverage is `3/196`, Kabyle is `0/412`, EN offset-v3 has `110/327` (`33.6%`) unexplained invalid rows, truncation headroom is `0/30`, internal omissions are unmeasurable (`AUC 0.55–0.58`), and prosody is explicitly at risk of isochronous flattening.
+
+- **Verdict (Q4): `DROP`** (drop Stage 1 joint-training supervision from the current Track S queue; keep ONLY the already-built, `0–1.0` GPU-h `residual_head_screen.py` Stage-0 screen on existing captures as an isolated diagnostic/controller check, strictly decoupled from joint training).
+- **Single most decisive experiment (before any reopening):** Run the unmodified `residual_head_screen.py` (with Neon §Q3 preconditions: `dur_prior`+prompt-rate baseline, nested selection/max-stat, truncation-silence counterfactual, `≥1000` bootstrap) on existing PT/AR free-run captures (`0–1.0` GPU-h) **plus** a 0-GPU-h data audit closing per-pool `words[]` coverage and explaining the `110/327` invalid EN rows.
+- **Drop / stay-dropped criterion:** Stay dropped unless (1) a calibrated, non-zero free-running failure mode (e.g., reproducible late/cap or a newly calibrated deletion/truncation failure with `>10%` headroom) is demonstrated on a pool with `≥80%` verified `words[]` coverage, AND (2) Stage 0 + Stage 0b diagnose a specific cursor-tracking failure *and* Stage 1 is redesigned with matched augmentations on both arms (detached-tap control) and explicit loss-masking on text negatives.
+
+---
+
+## Summary Verdicts
+
+| Item | Verdict | Core Reason | Decisive Next Step |
+|---|---|---|---|
+| **Q1: Bilinear Composer** | **`DROP`** | Overfits Regime A (`40×` noise floor) & loses Regime C; prototype omits real `mod_gate` + `inter` MLP; `U=0` replacement breaks step-0 identity on trained parents. | 0-GPU-h real-data LOCO residual rank audit (`additive` vs `mod_gate` vs existing `inter` MLP vs regularized bilinear) on cached multi-modifier features. |
+| **Q2: Plasticity Escalation** | **`REVISE`** | Sound graft-vs-freeze split & genuinely new L3 hypothesis, but L1 mis-specified (`mod_gate`), STOP-flat un-triggerable at $n=14\text{–}16$, and KAEJ2AR2 has 0 AR headroom + failed H1 + 1 seed. | L3 vs L4 across both seeds (`11` & `23`, per-group grad-clip parity) on DE→ES sequential drift (or enlarged $n\ge 60\text{–}100$ ka panel at stressed replay). |
+| **Q3: Articulatory Recognizer** | **`REVISE`** | Right call extending probes (P1+P4) & rejecting P3/holding P2, but fix bit-vs-group head mismatch, codec-vs-head confounded falsifier, closed-vocab 58.3% collapse-PER limit, and over-strict mask rules. | 0-GPU-h CPU cross-host (`lab+vel→cor` REAL) & cross-lang (`ka↔am`) 4-way group head test with all-context hull + generated-plain TTS FA checks. |
+| **Q4: Joint Supervision** | **`DROP`** | Inverted Stage-0→1 gate, TF `plan≡realization` collinearity, augmentation & double-backward confounders, severe `words[]` gaps (`3/196` PT, `110/327` EN invalid), near-zero headroom at `8–15` GPU-h. | Run existing `residual_head_screen.py` (`0–1.0` GPU-h) as standalone diagnostic only + 0-GPU-h `words[]` coverage/EN-invalid audit; do not queue Stage 1. |

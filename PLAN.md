@@ -1842,3 +1842,52 @@ Stage 1/2 unchanged. Budget unchanged 222.552/380 (zero GPU-h this
 window). STIT pin unchanged. dgx2 untouched (zero SSH). No ledger change:
 no empirical finding altered — defects were caught pre-run in new
 Mac-only code/designs, recorded here and in NEON_RECONCILIATION.
+
+### 13.35 Architecture window 2026-12-27/28 (Mac-only, zero GPU-h): composer, plasticity, articulatory recognizer, joint supervision
+
+Deliverables in `reviews/20261228_archwindow/` (prototypes rerun and
+verified by coordinator; Neon High review + reconciliation in
+`NEON_RECONCILIATION.md`; binding amendments appended to each design):
+
+- **A Composer** (`COMPOSER_AUDIT.md` + `composer_prototype.py`):
+  live hybrid_v3 front = gated-additive + zero-init inter MLP
+  (~4% of core norm on trained phones). LOCO prototype (matched
+  params): bilinear wins only under bilinear truth (0.0007 vs 0.1616),
+  loses under additive truth (0.0212 vs 0.0003, gauge blowups >40x
+  noise floor) and generic-nonlinear truth (0.2034 vs 0.1378).
+  **Neon Q1 DROP: bilinear LAN experiment not queued.** Reopening =
+  0-GPU-h real-data LOCO residual audit (additive vs mod_gate vs
+  inter-MLP vs regularized bilinear, >=3 modifiers); >=15% relative
+  LOCO MSE over inter-MLP without additive-pair regression.
+- **B Plasticity** (`PLASTICITY_DESIGN.md` + §8 Neon amendment):
+  graft-vs-freeze separation enforced (grafts = locus only; S72-07 =
+  replay omission under L4, not freeze evidence). L1 front-only
+  (redefined: gated, inter frozen at parent), L2 shared composer =
+  existing inter form, L3 selective (data-driven layers), L4 joint.
+  Escalation needs powered panels (STOP-flat cannot fire at n=14-16).
+  Redesigned smallest LAN test: L3-vs-L4 on DE->ES sequential step,
+  seeds 11+23, per-group clip parity (~2x1000-step arms, sized at LAN
+  preregistration). Historical grad_conflict run: NO_CONFLICT +
+  SCOPE_DIFFERS (top-12 layers 0,13-23).
+- **C Articulatory recognizer** (`ARTICULATORY_RECOGNIZER.md` +
+  `trait_head_prototype.py`, synthetic selftest PASS; aspiration
+  shortcut control reproduced qualitatively FA .444->.069): extend
+  ka/kab probes with grouped 4-way laryngeal heads + graded validity
+  mask/abstention (P1+P4); P3 new recognizer rejected, P2 Mimi-latent
+  head on hold. **Neon Q3 REVISE adopted.** LAN falsifier (0 GPU-h):
+  REAL-audio host-held-out lab+vel->cor + ka<->am cross-lang on cached
+  features, hull/generated-plain FA at frozen real thresholds; drop
+  if AUC-lo <0.75 or FA >0.15. STIT pin unchanged.
+- **D Joint supervision** (`JOINT_SUPERVISION_DESIGN.md` + amendment):
+  **Neon Q4 DROP Stage 1** (inverted Stage-0 gate; TF plan==realization
+  collinearity; words[] gaps PT 3/196, Kabyle 0/412, EN 110/327
+  invalid unexplained; zero measured truncation headroom). Residual
+  screen stays standalone diagnostic (0-1.0 GPU-h, 20261227
+  preconditions). Reopening needs >10% free-running headroom on
+  >=80% verified words[] pool + matched-augmentation redesign.
+
+LAN Stage 0 additions (0 GPU-h): composer residual LOCO audit;
+trait-head REAL falsifier on cached features; words[] coverage /
+EN-invalid audit. Stage 1/2 (ka frontier) unchanged. Budget formal
+unchanged 222.552/380; zero SSH this window; dgx2 untouched; no
+ledger change (design decisions only, no finding altered).

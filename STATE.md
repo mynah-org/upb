@@ -7,6 +7,30 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra architettura Mac-only 2026-12-28 (zero SSH/GPU-h) — 2 proposte droppate da Neon, 2 revisionate
+
+- **Budget**: invariato 222.552/380, pin STIT invariato, ledger
+  invariato (460): solo decisioni di design, nessun finding alterato.
+- **Compositore bilineare: DROPPATO** (Neon Q1 + prototipo LOCO
+  verificato: vince solo se la verita' e' bilineare, esplode a
+  40x rumore sotto verita' additiva, perde sotto interazione generica;
+  sostituzione U=0 non e' identita' su parent addestrati). Riapertura:
+  audit residui LOCO su dati reali (0 GPU-h). Forma L2 = inter MLP
+  esistente.
+- **Plasticita' L1-L4: REVISE adottata** (design §8): graft≠freeze,
+  S72-07 = omissione replay sotto L4. Test LAN ridisegnato L3-vs-L4
+  su DE→ES entrambe le seed (ancora KAEJ2AR2 morta: zero headroom AR
+  + H1 gia' fallito). STOP-flat richiede pannelli n≥60.
+- **Recognizer articolatorio: REVISE adottata**: head laringee
+  raggruppate 4-way, falsificatore REAL host-held-out prima del codec
+  (0 GPU-h su feature cache). P3 rigettato, P2 Mimi in hold.
+- **Supervisione congiunta Stage 1: DROPPATA** (Neon Q4: gate
+  invertito, collinearita' TF piano≡realizzazione, gap words[]).
+  Residua solo la residual screen come diagnostica standalone.
+- **Stage 0 LAN aggiornato**: audit LOCO compositore + falsificatore
+  trait REAL + audit coverage words[]/EN-invalid (tutti 0 GPU-h),
+  in coda a §13.33/13.34. Dettagli: reviews/20261228_archwindow/.
+
 ## Finestra Mac-only 2026-12-27 (zero SSH, zero GPU-h) — curriculum/allocator/residual-head pronti per LAN
 
 - **Budget**: invariato 222.552/380 (zero GPU-h; guard non toccato;
