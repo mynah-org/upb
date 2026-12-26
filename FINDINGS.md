@@ -1242,3 +1242,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   transfers across panels; ensemble-disagreement abstention works
   for semantic probes (selective AUROC 0.767) where confidence
   abstention fails — single-seed, confirm multi-seed before use.
+- Pocket Duplex W452/W453 (2026-12-26): pooling-disagreement
+  abstention CONFIRMED across 4 seeds (selective AUROC .76-.79 @50%
+  coverage vs full .71); seed-ensemble disagreement fails;
+  confidence adds nothing on top. Architectural-diversity
+  disagreement is a usable selective signal for semantic heads.
