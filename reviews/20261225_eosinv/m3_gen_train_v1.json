@@ -1,0 +1,21 @@
+{
+ "split_mode": "speaker/voice-disjoint",
+ "n_items": 100,
+ "train_frames": 7443,
+ "test_frames": 6501,
+ "test_counts": {
+  "OTHER": 532,
+  "NAS": 615,
+  "STOP": 1447,
+  "VOW": 2225,
+  "FRIC": 1157,
+  "VOWNAS": 89,
+  "LIQ": 436
+ },
+ "aucs_gen_trained": {
+  "VOWNAS_vs_VOW": 0.8960939275344022,
+  "STOP_vs_FRIC": 0.9073259191520142,
+  "VOW_vs_STOP": 0.8348362749741813,
+  "NAS_vs_VOW": 0.8904510824883529
+ }
+}

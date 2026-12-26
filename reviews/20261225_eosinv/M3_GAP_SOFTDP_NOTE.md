@@ -62,6 +62,29 @@ full-target vs truncated-target paths with a penalty for acoustic
 content assigned to the terminal state, or per-token normalized
 scores), not just alignment likelihood.
 
+## Addendum (same night): GEN-trained heads and DP functionals v2
+
+**Emission heads trained on generated latents** (`m3_gen_train_v1.json`,
+FREECAP Z + oracle-span labels, speaker/voice-disjoint split — the ev
+manifest carries a speaker field): VOWNAS-vs-VOW 0.896, STOP-vs-FRIC
+0.907, VOW-vs-STOP 0.835, NAS-vs-VOW 0.890. Phonetic emission is
+decodable from generated latents at near-RT levels when trained
+in-domain. The REAL→GEN gap is therefore pure domain shift, not
+information absence: a GEN-domain verifier is trainable in principle,
+but it must be trained/calibrated on generated-domain data (with
+alignment labels), and its labels inherit recognizer alignment quality
+on generated audio.
+
+**DP functionals v2** (`m3_softdp2_v1.json`, RT posteriors, n=103):
+per-frame (v1 replica) AUC 0.522; per-target-token 0.433 (below chance:
+dropped tail tokens are on average the worse-explained ones, so the
+truncated target's per-token mean is *higher*); tail-25%-frames emission
+under each path 0.616 (median gap +0.066 nat/frame). No tested
+functional approaches a usable completeness discriminator (~0.8+).
+A working completeness signal, if any, needs a discriminatively trained
+head on path/tail features (induced representation, Level-II family),
+not an alignment-likelihood functional.
+
 ## Consequences for the roadmap
 
 - M3 premise (phonetic information in RT latents at phone granularity)

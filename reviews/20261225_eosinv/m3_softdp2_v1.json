@@ -1,0 +1,17 @@
+{
+ "n_items": 103,
+ "functionals": {
+  "per_frame": {
+   "auc_full_vs_trunc25": 0.5219153548873597,
+   "median_gap_full_minus_trunc": 0.0019034350004809575
+  },
+  "per_token": {
+   "auc_full_vs_trunc25": 0.43255726270147987,
+   "median_gap_full_minus_trunc": -0.03837266586026433
+  },
+  "tail25": {
+   "auc_full_vs_trunc25": 0.6159864266189085,
+   "median_gap_full_minus_trunc": 0.06618095479916075
+  }
+ }
+}
