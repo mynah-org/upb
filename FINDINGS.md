@@ -1040,3 +1040,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   0.4380 -> EN-pretrained 0.3955. Two-seed mean transfer effect
   -0.035 PER (seed7 -0.027, seed123 -0.043). Claim upgraded to
   2-seed scoped support.
+- Pocket Duplex W386 hierarchical ablation (2026-12-26, PD ccef181):
+  identical 2-clock backbone (GRU@50Hz -> pool -> GRU@12.5Hz), phon
+  auxiliary loss weight 0/0.2/1.0 gives WER 0.82avg/0.78/0.73avg vs
+  direct pooled single-clock 0.736. Phonetic supervision rescues
+  multi-rate trunks; neutral vs direct at this scale. W380's earlier
+  null was architecture-confounded (no 12.5Hz GRU in joint arm).
