@@ -82,7 +82,15 @@ localized to Arabic. AR dose curve (paired median ΔPER vs parent,
 +.042 (→1486), D1000 +.062 (→1545), FS0 .000 — monotone in donor
 dose, present already at D250. Dose tradeoff at lab (primary):
 D250 EJ .375 with AR ΔPER +.022 vs D1000 EJ .625 with AR ΔPER +.062.
-PV panel and AR q|k + ʕ|ħ contrast legs outstanding.
+PV panel and AR q|k + ʕ|ħ contrast legs outstanding. Error
+decomposition by reference class (`ar_confusion_v1.json`; totals
+cross-match the PER error counts 1239/1545/1217 exactly): parent ->
+D1000 errors VOWEL 348->412 (+64), STOP 84->124 (+40, ʔ deletions
+44->61), PHAR 80->108 (+28, ʕ deletions 17->27), UVULAR 78->89 (+11,
+q->k 35->47), FRIC 27->38 (+11), EMPHATIC 16->16 (0), LIQ 153->145,
+INS 152->133. The interference is broad (vowels dominate), not a
+pharyngeal-space collision story; emphatic realization is untouched
+at D1000.
 
 Replay-stop FA (frozen probes on generated plain stops,
 `replayfa_*_v1.json`): PT PLAIN FA at D1000 lab .017 / cor .005 /
