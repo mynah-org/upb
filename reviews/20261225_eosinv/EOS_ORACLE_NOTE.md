@@ -55,3 +55,24 @@ Caveats (do not over-read):
 Next: repeat oracle on AR panel (D3b gallery checkpoint, ar subset) where
 premature proxies were worst, before selecting any EOS intervention.
 Receipt: reviews/20261225_eosinv/oracle_v1.json
+
+## Addendum 2026-12-26: AR panel oracle (ARORACLE-NAT/SIL, PASS)
+
+Same protocol on the Arabic panel (100 items, D3b-line checkpoint;
+`oracle_ar_v1.json`). Result replicates PT exactly:
+
+- premature band (duration ratio <0.8): n=30, natural-stop coverage
+  median 1.0, silenced coverage median 1.0, fraction gaining >0.05
+  coverage from EOS suppression = 0.0.
+- complete band: n=70, coverage 1.0 / 1.0, gain 0.0.
+- EOS logit at natural stop (silenced traces): premature median +3.83,
+  complete +3.38; max pre-stop logit ≈ −5.9 / −5.4 (no early spikes).
+
+Interpretation: on two independent panels (PT/D3a, AR/D3b-line) the
+duration-ratio "premature" label does not identify missing content,
+and EOS-suppression has no measurable headroom. The gallery-scan AR
+median ratio 0.695 reflects faster-than-reference realizations with
+content intact, not truncation. Track B consequence: no threshold-delay
+or suppression-controller screen is justified on current evidence; any
+future EOS intervention must first demonstrate content-labelled defects
+(omissions/babble by alignment coverage), not duration proxies.
