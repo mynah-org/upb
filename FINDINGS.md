@@ -1251,3 +1251,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   selective gains are broad-based across semantic families;
   GRU-vs-pooled disagreement does not reproduce them — the signal
   is pooling-localization specific, not generic ensemble diversity.
+- Pocket Duplex W456/W457 (2026-12-26): temporal-split disagreement
+  fails (pooling-localization specificity confirmed); prob-smoothing
+  k=9 halves switch false-alarms at preserved localization.
