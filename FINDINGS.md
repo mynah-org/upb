@@ -1274,3 +1274,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   states preserve confirm-stage performance while discarding
   duration encoding (frozen random control fails) — compact learned
   component interfaces are feasible without accuracy claims.
+- CORRECTION Pocket Duplex W467 (2026-12-26, Neon review,
+  parent-verified): W465 async-simulator and W466 modular-learning
+  entries above are WITHDRAWN (vacuous/collinear by construction);
+  W462 downgraded to weak/null; W464 KV-transplant had K-only/RoPE
+  bugs — corrected equal-width K+V transplant still collapses
+  continuation acoustics, so no mid-generation plan redirection.
+  Do not cite W465/W466 outcomes as mechanism evidence.
