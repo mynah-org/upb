@@ -1262,3 +1262,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   gains are split-robust in direction (12/12 cells) with variable
   magnitude; R2 readout selection is fold-seed stable (same margin
   sources, localization near oracle).
+- Pocket Duplex W464 (2026-12-26): causal KV-transplant prompt-swap
+  on Pocket generation is mechanically exact (no-op parity 0.0) but
+  mid-utterance redirection fails (degenerate continuation / immediate
+  EOS) — realized state dominates prefix plan at frame 40; try
+  sentence-boundary swaps. Relevant to UPB conditioning design:
+  prefix KV is not a freely steerable plan slot mid-generation.
