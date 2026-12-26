@@ -97,3 +97,16 @@ not an alignment-likelihood functional.
   best full path − best path forced to end at ≤75% target consumption,
   or likelihood ratio per target token; retest TRUNC25.
 - No serving-controller claim is authorized by these screens.
+
+## Addendum 2 (same night): discriminative completeness head
+
+`m3_complete_head_v1.json`: binary ridge classifier on ten length-free
+Viterbi-path features (per-token emission quantiles, tail means,
+argmax agreement), GEN-trained emission heads, speaker-disjoint
+(45 test items): paired AUC full-vs-TRUNC25 = 0.720 (frac full>trunc
+0.933). Better than every alignment-likelihood functional (.52-.62)
+but below any usable verifier bar (~.80+). Learned path features carry
+real completeness signal on generated latents; broad-class posteriors
+at 12.5 fps do not carry enough. Negative for the tested form; a
+future attempt needs phone-level heads and richer temporal features
+under its own preregistration — not tonight's scope.

@@ -1,0 +1,7 @@
+{
+ "n_test_items": 45,
+ "auc_paired_full_vs_trunc25": 0.7204938271604938,
+ "frac_full_gt_trunc": 0.9333333333333333,
+ "median_score_gap": 0.12549618415332542,
+ "note": "GEN-domain discriminative screen; synthetic manipulations; not a serving verifier"
+}
