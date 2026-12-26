@@ -1175,3 +1175,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   length, 28% false switches pure) — prompt-swap diagnostics in UPB
   generation should use windowed readouts with smoothing, not global
   pooled probes.
+- Pocket Duplex W424-W426 (2026-12-26): prompt-swap readout design
+  settled at 25% windows + smoothing k=5 (median switch err 9%,
+  false-switch 19%); per-meeting latent deltas need >=50 SHORT eps
+  per meeting to beat AUROC noise; calibration needs >=45-70
+  utterances for Platt ECE ~0.06 (temperature flat ~0.11).
