@@ -1214,3 +1214,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   latent advantage collapses to +0.018 over duration alone (0.765
   vs 0.747 LOMO; featD+dur 0.630) — confirms W436: most of the
   original margin was label artifact + duration.
+- Pocket Duplex W438 (2026-12-26): strict label audit (ambiguous
+  texts dropped) leaves latent-vs-duration edge +0.016 pooled,
+  meeting-inconsistent — no residual pragmatic-bc latent signal on
+  the AMI dev panel; fresh human-pragmatic labels required.
