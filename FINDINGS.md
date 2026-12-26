@@ -1200,3 +1200,13 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   (discrete bc identity is the usable signal, not time-to-go);
   per-family semantic performance ranges 0.49-0.94 under one macro —
   per-family budgets/calibration needed in staged semantic heads.
+- CORRECTION Pocket Duplex W436 (2026-12-26, Neon High review,
+  parent-verified): earlier W412/W418/W419/W422/W425 entries in this
+  file are WITHDRAWN as pragmatic-bc evidence — the AMI bc label
+  misses mm/mm-hmm/hmm/yep (41/108 negatives are true backchannels;
+  latent probe separated nasal hums from oral words), the W419
+  duration control was sign-inverted, and W428's conv tap is
+  NeuDecide layer-0 (node 295/1372) with lat at 12.5Hz not 50Hz, so
+  rate/compression attribution is void. AUROC arithmetic verified
+  exact. Do not cite the 0.836/0.789 latent-bc numbers as intent
+  evidence; LAN label fix + deep-tap probe queued first.
