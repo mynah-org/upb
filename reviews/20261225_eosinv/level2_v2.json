@@ -1,0 +1,26 @@
+{
+ "n_frames": 28781,
+ "n_speakers": 28,
+ "L0lin": {
+  "emit_auc_te": 0.8251125745099122,
+  "rem_global_auc_te": 0.7992426890589798,
+  "rem_elapsed_matched_auc": 0.7768156141122349,
+  "rem_elapsed_n": [
+   742,
+   6171
+  ],
+  "rem_global_lo95": 0.7848159577902745,
+  "clock_global_auc": 0.8810134490188315
+ },
+ "L1mlp": {
+  "emit_auc_te": 0.8225737307298049,
+  "rem_global_auc_te": 0.7035849090078072,
+  "rem_elapsed_matched_auc": 0.6954639245002199,
+  "rem_elapsed_n": [
+   742,
+   6171
+  ],
+  "rem_global_lo95": 0.6837131763197917,
+  "clock_global_auc": 0.8810134490188315
+ }
+}
