@@ -1320,3 +1320,11 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   Directly relevant to UPB phonetic conditioning: a mutable intended
   -content memory decoupled from realized acoustic state, trainable
   with frozen backbone. Redirection training queued as GPU recipe.
+- Pocket Duplex W488-W494 correction to the adapter entry above
+  (2026-12-26 night): at zflow insertion, three training objectives
+  (probe CE, source-anchor MSE, destination-trajectory MSE) all steer
+  pooled-z readouts without changing phonetic content (teacher edits
+  remain source-closer). Treat z-level conditioning as readout
+  steering only; UPB phonetic conditioning experiments should use
+  input-level insertion or boundary replanning, with teacher-edit
+  evaluation rather than probe readouts.
