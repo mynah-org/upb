@@ -35,7 +35,7 @@ def main():
     import numpy as np
     import soundfile as sf
     import torch
-    from kab_probe import to_ids
+    from kab_probe import NEUTRAL, to_ids
     from scipy.signal import resample_poly
     from stit.ctc_tail import expected_phones, viterbi_states
     from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
@@ -71,6 +71,8 @@ def main():
 
     def align_coverage(wav_path, ipa):
         toks = [p for w in ipa.split() for p in expected_phones(w)]
+        toks = [t.replace("̃", "") for t in toks]
+        toks = [t for t in toks if t in voc or t.replace("ː", "") in NEUTRAL]
         ids, _, _ = to_ids(toks, voc, neutral=True)
         if ids is None or len(ids) < 3:
             return None
@@ -104,6 +106,7 @@ def main():
             stem = os.path.splitext(os.path.basename(fn))[0]
             for cand in (os.path.join(d, "wav", stem + ".wav"),
                          os.path.join(d, "wav", fn + ".wav"),
+                         os.path.join(d, "wav", f"upb_true_cfg2__{stem}__s11.wav"),
                          os.path.join(d, stem + ".wav")):
                 if os.path.exists(cand):
                     return cand

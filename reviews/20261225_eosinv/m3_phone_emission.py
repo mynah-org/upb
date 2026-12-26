@@ -190,6 +190,8 @@ def main():
         "NAS_vs_VOW": pair("NAS", "VOW"),
     }
     print(json.dumps(res["aucs"], indent=1))
+    np.savez(OUT.replace(".json", "_labels.npz"), X=X.astype(np.float32),
+             y=y, spk=spk)
     with open(OUT, "w") as fh:
         json.dump(res, fh, indent=1, default=str)
     print("WROTE", OUT)
