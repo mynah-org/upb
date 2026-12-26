@@ -1108,3 +1108,8 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   0.6557. Architecture effect ~-0.025 and capacity ~-0.055 at
   both scales, composing in EN and IT. Staged segment-supervised
   2-clock trunks are the current best compact BPE frontend design.
+- Pocket Duplex W397 cross-lingual staged null (2026-12-26, PD
+  de3a5b7): EN segment pretraining -> IT staged BPE 0.8179 mean
+  vs IT-only staged 0.8082 (matched epochs, hid512). With W387/
+  W390, third matched-compute confirmation that cross-lingual
+  pretraining adds nothing over target training in these recipes.
