@@ -1133,3 +1133,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   R_scratch 0.6831. Staged-encoder RNNT composition replicates
   across seeds; frozen encoder within +0.006. Scaling test at
   N=2360 (W406) running.
+- Pocket Duplex W406 RNNT-at-scale (2026-12-26, PD e65521f): N=2360
+  effective, 2-seed means R_hier 0.5519 vs staged CTC 0.6155.
+  RNNT composition advantage persists/grows with scale (-0.064).
+  Note: RNNT bs32 was OOM-killed on long items; bs16 stable.
