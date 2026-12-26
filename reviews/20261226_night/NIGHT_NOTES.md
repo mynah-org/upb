@@ -64,6 +64,12 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
   delta +0.095 CI includes zero. Reading: ARx2 replay buys lab marginally
   over D1000 at velar cost; D1000 is the better-balanced arm on the big
   panel. D500 dose leg pending (running 22:28Z).
+- D500 PASS 22:47Z; rescore lab EJ 0.500, vel 0.231, cor 0.494.
+  Bootstrap FS0->D500: lab PASS (0.229->0.500, delta +0.271 CI
+  [0.143,0.400], pt>=.40 route); vel FAIL recall (+0.077 CI includes 0).
+  Dose curve (lab): FS0 .229 -> D500 .500 -> D1000 .656 -> AR2 .677.
+  Vel: .154 -> .231 -> .308 -> .205 (AR2). Lab acquisition confirmed
+  already at 500 steps; velar stays power-limited (3 clusters).
 - AR2D1000 running from 22:06Z; PLAST trains+readouts after;
   KABIG-D500 last; D250 BLOCKED-deferred.
 
@@ -108,6 +114,17 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
   L4-vs-SEQDEESR comparison crosses trainer revisions.
 - KABIG-D500 (queued after PLAST) started 22:28Z in the gap; PLAST chain
   resumes after D500 PASS.
+- Second refusal under VELDIST8: r8 pin also stale (encoder/schema/train
+  hashes photograph e58f996; grad_probe3.py extra). Registration fix:
+  trainer revision r9 + stage PLAST9 (build_ledger.py, finding S72-12
+  PATCHED blocks=[]; ledger consistent 461). Wholesale deploy of the
+  rebuilt ledger would break TESTS-REPO evidence (tree_digest recomputed
+  79cc46fa vs deployed 64cbbf6e), so the deployed ledger was patched
+  surgically (r9_register_deployed.py) preserving final_revision;
+  repo<->deployed ledger divergence (deployed 427 findings) recorded as
+  separate debt. Gate PLAST9 test on worker: COMPLETE. dgx2 v9/ledger
+  mirror pending a safe window. PLAST-L4-S11 TRAIN RUNNING on CUDA from
+  22:50Z under PLAST9/r9 (gate.txt verified).
 
 ## Git / CI
 - 08d6d66a pushed (plast readout script, Tamil probe tools+tests, reclaim
