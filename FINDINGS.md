@@ -1069,3 +1069,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   regression over a prompt-aware clock is closed on this regime;
   UPB-side internal progress diagnostics should benchmark against
   prompt-aware pause-gated clocks first.
+- Pocket Duplex W394-full (2026-12-26, PD d4595ed): staged
+  segment-pretrained hierarchical IT BPE beats direct pooled taps
+  0.8613 vs 0.8907 mean WER (2 seeds, full 1600/400 panel, hid256);
+  joint-from-scratch 2-clock is worse than direct (0.9158). UPB
+  segment supervision as stage-1 of a 2-clock perception trunk
+  transports EN->IT (cf. EN W392 D 0.7136 vs direct 0.7382).
