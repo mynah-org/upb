@@ -1,0 +1,106 @@
+Receipt confirmed: END OF INPUT received; 3 files reviewed (`FILE 1: REPLAY_DESIGN §4`, `FILE 2: EOS_TAXONOMY §4`, `FILE 3: DOMAINSHIFT_PROTOCOL §§2–3`).
+
+---
+
+## Classification: Measured Facts vs. Hypotheses / Unverified Assumptions
+
+### Measured facts (receipt-backed as reported in the bundle)
+- **Replay / `ka`–AR trade-off (`FILE 1`, context):** `KAEJ1-D1000` (0 AR draws, 2000 donor draws) achieved `ka` lab recall `.625`, vel recall `.500` while degrading AR retention dose-dependently. `KAEJ2AR2-D1000` (360 AR rows, ~639 AR draws, 2000 donor draws) restored AR (paired median dPER `0.0000`), with `ka` vel recall `.357` and lab ASP-FA `.115` on `n=14–16` tokens (Pareto point gates failed).
+- **EOS behavior (`FILE 2`):** Oracle alignments on PT+AR show `0/18` (PT) and `0/30` (AR) premature-side headroom (duration-premature items are content-complete); remaining defects are late/silent-tail, cap, babble/extra, and unmeasured internal omission. Under teacher forcing (TF), the EOS head suppresses when content is missing (`TRUNC_ONLY`) and fires at warp completion (§71b). Frozen free-run `z` shows no linear remaining-content signal beyond elapsed+length in 5/6 E6 cells (partial ΔR² ≤ 0; elapsed alone R² `0.52–0.71`). TF-trained probes track acoustics rather than text plan (M1 terminal AUC `0.29–0.52`; variant-(a) `p_hat` `0.72` on content-complete proxy labels; `m_hat` null). Global bias/threshold cure is falsified (§61); grafts are inert; pooled refit validate-failed once (`SEQSTEP4AR`, Δgood ≤ 0 every regime) and harmed a healthy checkpoint (DE `+0.04` PER).
+- **M3 domain shift & code facts (`FILE 3`):** RT-trained phone heads (`m3_phone_v1.json`, RT→RT `0.877/0.942/0.890/0.932`) invert on GEN latents (STOP contrasts `0.357/0.429`, VOWNAS `0.675`), whereas GEN-trained heads (`m3_gen_train_v1.json`, `split_mode="speaker/voice-disjoint"`) score `0.835–0.907` GEN→GEN. Class priors differ sharply (OTHER `42.7% → 7.7%`, STOP `8.2% → 22.6%`). Code inspection confirms `m3_gen_train.py:153` checks `speaker`/`voice` on the first manifest row only (not `prompt_speaker`), and `m3_complete_head.py:207` lacks `prompt_speaker` fallback and logs no `split_mode`.
+
+### Hypotheses, extrapolations, and unverified items
+- **`FILE 1`:** That the `KAEJ2AR2` `ka` drop (`.500 → .357` velar, `.115` lab ASP-FA) is a real share/dilution effect rather than binomial noise at `n=14–16`; that AR protection follows either a draw threshold or linear ratio (`m_AR ∝ donor_dose`); that extending to 1600 steps under constant LR increases `ka` recall without collateral drift; GPU-h costs (`1.5 / 2.2 / 2.2`, max `5.9` GPU-h) are linear extrapolations.
+- **`FILE 2`:** `H_readout` (that nonlinear/multi-tap/word-level remaining-content signal exists in frozen free-run states beyond elapsed+length+acoustics); whether AR captures store H taps (unverified CPU check); that free-run calibration refit can reduce late/cap defects without increasing omissions or harming healthy checkpoints.
+- **`FILE 3`:** Hypotheses H1–H6; whether manifest `speaker`/`voice` equals generation prompt voice (unverified locally); RT/GEN speaker and text overlap; exact worker artifact roots; whether `Z` in `FREECAP/pt` is pre- or post-`input_linear` and what `Z[:,0,:]` vs `Z[:,1,:]` actually represent in the hook code.
+
+---
+
+## Question 1: Frontier Staging (`REPLAY_DESIGN` §4)
+
+### 1. Point gates at `n=14–16` are statistically unviable as branching/stop triggers — enlarge the panel first
+Using point gates at `n=14–16` to drive an adaptive 3-stage decision tree is the largest flaw in §4:
+- **1-token decision cliff:** At `n=14`, `5/14 = .357` (FAIL) and `6/14 = .429` (PASS) straddle the `.40` gate by **one token**. The difference between `KAEJ1` (`7/14 = .500`) and `KAEJ2AR2` (`5/14 = .357`) is 2 tokens (two-sided Fisher exact $p \approx 0.70$). Similarly, lab ASP-FA `.115` ($\approx 3/26$) flips across the `.10` gate on 1 token (`2/26 = .077`).
+- **~1/3 error rate per branch:** At `n=14`, if a candidate's true velar recall is `.45` (genuinely passing), $P(X \le 5) = 33.7\%$ — a one-in-three chance of a false fail that needlessly triggers Stage 2 (2.2–4.4 GPU-h). Conversely, if true velar recall is `.35` (no better than `KAEJ2AR2`), $P(X \ge 6) = 36.0\%$ — a >1/3 chance of a false pass that prematurely stops Stage 1 and locks in a wrong `m_AR` bracket. Jointly across lab/vel recall + ASP-FA + VOI-FA, false-branching probability is even higher.
+- **Reporting Fisher/bootstrap CIs beside point gates does not fix adaptive routing** if the point gate still decides whether to stop or launch B2/B3.
+- **Action before training anything:** Enlarge the `ka` evaluation panel (targeting `n ≥ 50–80` alignment-covered tokens per contrast across multiple contexts/speakers) and **first re-score the already-trained `KAEJ1-D1000`, `KAEJ2AR2-D1000`, their FS0 controls, and their intermediate saves (`100/250/500/1000`)**. This costs fractions of a GPU-h, keeps the legacy `n=14–16` panel intact as a historical anchor, verifies whether the `KAEJ2AR2` Pareto drop is real above noise, and checks whether `ka` is still climbing at step 500→1000 (which tests the premise of 1600-step extensions).
+
+### 2. Two directional logic errors and one compute redundancy in the staging (§4.1–§4.3)
+- **Branching error 1 (Stage 2a `ka ✗, AR ✓ → B3`):** If B2 (`180` AR rows, `540` AR draws, `3200` donor draws) already protects AR (`AR ✓`) yet still fails `ka` (`ka ✗`), doubling AR share in B3 (`360` AR rows, `1022` AR draws, same `3200` donor draws) is a **dominated cell** under the dilution hypothesis — more AR interference at fixed donor dose cannot fix `ka` (and wastes 2.2 GPU-h).
+- **Branching error 2 (Stage 1 `AR ✗ → B2`):** B1 (`337/2000 = 0.1685` AR:donor ratio, `5.62%` replay share) and B2 (`540/3200 = 0.1688`, identical `5.62%` share) have the **same AR:donor ratio** with 60% more interfering donor updates in B2. If B1 fails AR, B2 is heavily stacked to fail AR as well (its `540` draws are still below `KAEJ2AR2`'s `639` draws while facing 1.6× the donor dose). On `B1: AR ✗` (especially `AR ✗, ka ✓`), the discriminating next step is **B3** (restoring the known-safe `1:3.1` ratio at donor 3200), not B2. Also split `B1: AR ✗, ka ✓` from `B1: AR ✗, ka ✗` (the latter signals noise or non-monotonicity, not a clean dose threshold).
+- **Contradictory B2-pass note:** §4.3 says for `B2: ka ✓, AR ✓` to "Stop; B3 not run unless... (recommended: run only if B2 passes, as the `m_c ∝ donor-dose` test)". If B2 passes at 540 AR draws, it already **falsifies** needing 1022 draws; running B3 then only checks whether over-allocating AR hurts `ka`, not whether `m_c ∝ donor-dose`.
+- **Training redundancy (potential ~40–60% GPU-h savings):** Under constant LR, identical seed (23), identical pool, and `--max-replay-rows 4000`, **B1 is step 1000 of B2**, and **`KAEJ2AR2-D1000` is step 1000 of B3** (same for FS0 controls). If resumable optimizer+EMA states exist and dataloader RNG does not depend on `total_steps`, B2 and B3 should be **600-step continuations** of B1 and `KAEJ2AR2-D1000` respectively, rather than full 1600-step retrains from step 0. (Conversely, if LR schedule *does* depend on `total_steps`, B1 vs B2 confounds LR schedule with dose and the constant-LR assumption must be corrected.)
+
+### 3. Missing / alternative arms
+- **Stratified sampler arm:** Subsampling 360→180 AR rows confounds **replay share** with **AR row diversity / epoch repetition** (B2 draws 180 rows ~3.0× vs 1.8× in `KAEJ2AR2`). Decoupling AR draw probability from AR row count via a stratified sampler is scientifically cleaner, though deferring it to the next preregistration is reasonable if you want zero `acquire3.py` changes for this probe — provided the 180-row repetition confound is explicitly noted.
+- **Shorter-row AR-dose-matched arm at 1000 steps:** Not recommended. Shorter AR utterances alter frame count per draw, prosody, and EOS-duration distribution (risking EOS regressions) without cleanly isolating gradient competition.
+
+---
+
+## Question 2: EOS Primary vs. Fallback (`EOS_TAXONOMY` §4)
+
+### 1. Primary A is unambiguously the right first test (not Fallback B)
+- **Information per GPU-h:** Primary A costs **0 GPU-h** on existing `FREECAP/pt` captures (`≤1.0` GPU-h with AR capture/transfer) and tests the gating scientific question (`H_readout`) for *all* frozen-backbone head/calibration routes (including Fallback B and serving controllers) as well as whether Candidate C (free-run hard negatives) is worth building.
+- **Fallback B is dominated as a first step:** It costs `0.6–1.0` GPU-h up front, has a weak negative prior (grafts inert, bias cure falsified, `SEQSTEP4AR` pooled refit failed validation, documented DE `+0.04` PER harm on healthy checkpoints), and refits a *linear* head on a *subset* of the states Primary A probes.
+- **Two mandatory scope fixes so Primary A truly brackets Fallback B:**
+  1. Explicitly include the **exact input tap of the current EOS head** (both linear and MLP) in Primary A. Otherwise a negative on `{z, L12, L20}` does not formally close Fallback B.
+  2. Note the residual acoustic-silence caveat: even if `H_readout` is negative (no text-plan signal beyond clock+VAD), Fallback B could still theoretically trim *pure late-silent-tail* frames using acoustic silence cues — at high risk of Trap #2 (omissions on mid-utterance pauses). Checking how well the VAD/acoustic baseline itself separates `0-left` vs `≥2-left` quantifies that remaining sliver directly inside Primary A.
+
+### 2. Significant leakage and confounding risks in the elapsed-matched design
+1. **Prompt-length (`Lsym`) and static-prompt-duration leakage (major):**
+   - Matching pairs only on elapsed frame `t` sets pure clock `f(t)` to AUC `0.50`, **not** `f(t, Lsym)`. At any fixed `t`, `0-left` frames come overwhelmingly from **short prompts** and `≥2-left` frames from **long prompts**. Because transformer hidden states attend to the text prompt, a probe can score very high on elapsed-matched pairs simply by reading `Lsym` (or static expected duration of the text prompt, e.g., vowel/consonant composition and punctuation) without tracking generation progress at all.
+   - Furthermore, if baseline `(i)` `f(t, Lsym)` already scores `~0.85` on elapsed-matched pairs, Gate G1 (`≥ best baseline + 0.15`) becomes mathematically unreachable (ceiling `1.00`).
+   - **Fix:** Match/stratify pairs on **`(t, Lsym)`** (or **expected-progress ratio `t / E[dur(prompt)]`**), where `0-left` vs `≥2-left` separates utterances of similar expected length that actually finished early vs late due to speaking rate/pauses, and include a static text-expected-duration baseline `f(t, E[dur(prompt)])`.
+2. **Post-speech silence / instantaneous acoustic leakage (major):**
+   - `0-left` frames from `end_frame_by_phone` include **post-speech silence** (and trailing babble), whereas `≥2-left` frames are **active speech**.
+   - An MLP on `Z` (the emitted audio codec latent!) or `L12/L20` can easily beat a scalar VAD/energy baseline by `+0.15` purely by detecting phrase-final acoustics, voicing offset, or silence spectra — **without reading the remaining text plan**.
+   - **Fixes:**
+     - Treat **`Z`-only (MLP)** as an **acoustic-only ceiling baseline**, not a positive confirmation of `H_readout`! Genuine hidden plan readout requires `L12/L20` (or `EOS-tap`) to add lift **over `Z`-MLP + `(t, Lsym)`**.
+     - Add an **active-speech-only contrast** that excludes post-speech silence entirely: e.g., `1-left` (or `2-left`) vs `≥6-left` (or `last-phone` vs `≥2-left`), where both classes are active speech.
+3. **Text overlap & small-sample MLP overfitting:**
+   - `FREECAP/pt` has only 100 items (~50 train / ~50 test utterances). Verify **text-disjointness** across speaker splits (same sentence in train and test lets an MLP memorize lexical ending states) and nest all MLP regularization/hyperparameter tuning inside train speakers.
+4. **Alignment-censoring bias:**
+   - `oracle_v1.json` alignment failures / truncations / babble items must be explicitly audited (report coverage and sensitivity with/without low-coverage items), and on truncated/babble items compare AUC against **true-prompt remaining phones** vs **actually-spoken remaining phones** (directly testing plan vs acoustics).
+5. **Ambiguous G2 gate ("OR"):**
+   - `TF-fit → free-run, or PT-fit → AR` conflates two distinct questions (closed-loop shift vs cross-language generalization) and clashes with §4.1's own falsifier (`TF-positive / free-run-negative`). Split into **G2a (`PT→AR` free-run, primary generalization)** and **G2b (`TF→free-run`, mechanistic diagnostic)**.
+
+---
+
+## Question 3: Domain-Shift Protocol (`DOMAINSHIFT_PROTOCOL` §§2–3)
+
+### 1. Recovery gates as written are NOT sufficient to separate covariate shift (H1/H2) from label-lag/pipeline asymmetry (H3/H4)
+1. **Supervised Procrustes (S4d) can mask H3 label lag:**
+   - Look at what pure H3 (a 1–2 frame label lag with zero latent shift) does: short STOPs land on following VOWELs, causing RT→GEN AUC to **invert (< 0.50)** while long VOWNAS stay `> 0.50` — exactly matching the measured `0.357/0.429` vs `0.675`.
+   - Fitting **labelled** orthogonal Procrustes (S4d) on train class means (only 4–5 broad-class vectors in $\mathbb{R}^{32}$ — severely underdetermined) can **rotate GEN VOWEL latents onto RT STOP latents**, artificially passing the mapped cross-AUC ≥ 0.80 gate even when the true cause is label lag!
+   - **Fix:** Gate H1/H2 recovery strictly on **unsupervised alignment maps** (`diag` S4b, `CORAL` S4c — plus symmetric `RT→GEN` and `GEN→RT` recovery). Keep S4d Procrustes diagnostic only, inspect whether its rotation permutes phonetic classes, and require S6 lag-sweep peak at `lag = 0` before attributing recovery to H1/H2.
+2. **Mean-shift S4(a) is a mathematical no-op for linear-probe AUC:**
+   - For a frozen linear probe $w^\top x$, shifting all GEN frames by a constant vector $c$ adds a constant $w^\top c$ to every score, leaving ROC-AUC **identically unchanged** ($\Delta\text{AUC} \equiv 0$). Keep it only as a sanity/domain-AUC check, not a probe-recovery candidate.
+3. **Utterance-mean / class-mean CKA (S5) can misclassify H3 vs non-affine shift:**
+   - Utterance-mean CKA is dominated by speaker/voice-prompt identity and channel acoustics (not frame-level phonetic geometry). If `REALRT-PT6` speakers differ from `FREECAP/pt` voice prompts, utterance-mean CKA can be low even with identical phonetic subspaces.
+   - Conversely, the 4–5 class-mean CKA fallback will drop under **H3 label lag** (because GEN class means are corrupted), violating the failure rule `"low CKA ⇒ non-affine representational shift"`.
+
+### 2. Crucial missing controls (high leverage, cheap)
+1. **The decisive control — re-encode `FREECAP/pt` generated audio through `real_rt_capture.py` (Mimi encoder) (`Z_mimi(GEN_audio)`):**
+   - Evaluate frozen RT heads on `Z_mimi(GEN_audio)` using the **exact same `oracle_v1.json` GEN labels**:
+     - If AUC recovers to `≥0.85` → GEN labels are clean; the collapse is **100% in the latent path (`Z_flow` vs `Z_mimi`, H1/H2)**.
+     - If AUC still inverts (`~0.36–0.43`) → latents are fine; the collapse is **100% label-side (H3/H4/tiling/alignment)**.
+   - Even better, `(Z_flow[t], Z_mimi(GEN_audio)[t])` gives **exact frame-paired trajectories on the same 100 utterances**, allowing direct frame-level linear/diagonal regression, lag-correlation, and stream (`[:,0,:]` vs `[:,1,:]`) identification without speaker confounds.
+2. **Label-pipeline parity control:**
+   - Currently RT labels come from `m3_phone_v1_labels.npz` (`m3_phone_emission.py`) while GEN labels come from `oracle_v1.json` + `/4-tiling`. Run the **same** labelling pipeline on both domains (e.g., `oracle_v1` pipeline on RT audio, or `m3_phone_emission.py` on GEN audio) to eliminate boundary/indexing/frame-rate asymmetry between the two scripts.
+3. **Code-level verification of H2 before empirical inference:**
+   - Inspect the `FREECAP/pt` probe hook and model forward pass directly to determine as a code fact: (a) what axis 1 of `Z [step, 2, 32]` is, (b) whether `Z` is pre- or post-`input_linear` and normalized by `(emb_mean, emb_std)`, and (c) how `Z_steps` aligns with frame 0 of the generated WAV (leading silence / prompt offset).
+4. **Widen the lag sweep in S6:**
+   - Expand `{−2..+2}` to at least `{−6..+6}` codec frames (still milliseconds on CPU) so a constant prefix/decoder-latency/silence offset of 3–5 frames is not missed.
+5. **Audit `m3_complete_head.py` split in S0/S6:**
+   - Because `m3_complete_head.py:207` lacks `prompt_speaker` fallback and its receipt lacks `split_mode`, add a direct speaker-and-text-disjoint re-verification of its `0.720` completeness result.
+
+---
+
+## Verdicts
+
+- **Question 1 (Frontier staging, `REPLAY_DESIGN` §4): `HOLD`**
+  Do not queue B1/B2/B3 under `n=14–16` point-gate branching or the current Stage 1→2a→2b transitions. First enlarge the `ka` evaluation panel and re-score existing `KAEJ1`/`KAEJ2AR2` (+ intermediate saves) to confirm the Pareto drop above binomial noise; then fix the branching logic (`AR ✗` → B3, do not run B3 on `ka ✗, AR ✓`, resolve the B2-pass contradiction) and exploit step-1000 continuation if constant-LR + resumable states allow.
+- **Question 2 (EOS primary, `EOS_TAXONOMY` §4): `PROCEED WITH CHANGES`**
+  Primary A is the right first test (ahead of Fallback B). Before running/pre-registering, tighten the protocol to: (1) stratify/match on `(t, Lsym)` or `t / E[dur(prompt)]` rather than `t` alone; (2) treat `Z`-MLP as an acoustic-only baseline, include the exact EOS-head input tap, and add an active-speech-only contrast (`1/2-left vs ≥6-left`) excluding post-speech silence; (3) verify text-disjointness + nested CV on the 100-item set and alignment-coverage sensitivity; (4) split G2 into `PT→AR` (generalization) vs `TF→free-run` (diagnostic).
+- **Question 3 (Domain-shift protocol, `DOMAINSHIFT_PROTOCOL` §§2–3): `PROCEED WITH CHANGES`**
+  Proceed on CPU after adding: (1) the decisive `Z_mimi(GEN_audio)` re-encoding control + label-pipeline parity check (`m3_phone_emission` vs `oracle_v1`); (2) restricting the H1/H2 recovery gate to unsupervised maps (diag/CORAL, symmetric both directions) with `lag=0` confirmed, demoting supervised Procrustes and mean-shift (AUC no-op) to diagnostics; (3) code inspection of the `Z [step, 2, 32]` hook/normalization; (4) widening the lag sweep to `{−6..+6}` frames and avoiding over-interpretation of utterance-mean / 4-class CKA; (5) re-verifying the `m3_complete_head` split.

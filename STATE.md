@@ -7,6 +7,33 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra Mac-only 2026-12-26 (zero SSH, zero GPU-h) — LAN window da preparare
+
+- **Budget**: formale 222.552/380 all'apertura (guard; caveat S72-11:
+  il contatore non e' monotono tra snapshot — vedi riconciliazione).
+  Proposta dedup guard testata, NON deployata (review in LAN).
+- **Frontier share x dose**: Neon HOLD — prima ingrandire il pannello ka
+  (n>=50-80 token/contrasto) e ri-scorare checkpoint esistenti (Stage 0
+  CPU); branching §4 corretto (B1 AR-fail -> B3, mai B3 su ka-fail/AR-pass;
+  continuation 600-step se constant-LR verificato). Design in
+  reviews/20261226_macwindow/REPLAY_DESIGN.md §7.
+- **Eiettive composizionali**: design completo (Stage 0 bootstrap/Manski
+  ESEGUITI: bounds includono zero a s=1 — effetto donor NON worst-case
+  provato sul 43% non allineato; Fisher riprodotto). pʼ = un segmento,
+  differisce da p per il solo mod_ejective (codice verificato).
+- **Domain shift M3**: protocollo + emendamento Neon (controllo decisivo
+  Z_mimi(GEN_audio) per primo; gate recovery solo mappe non supervisionate;
+  lag sweep {-6..+6}; ispezione hook Z). Nessuna cache locale: esecuzione LAN.
+- **EOS**: tassonomia + batteria v2 + contratto protezione (anchor solo su
+  righe replay verif. in sorgente). Primary A (residual-content head,
+  elapsed-matched (t,Lsym)) PROCEED WITH CHANGES; Fallback B condizionato.
+- **Amharic**: route draft 326 righe da unicodedata; freeze-blocker:
+  espeak ordini 1<->6 scambiati vs draft (arbitraggio inventario prima del
+  freeze); finding CH ጨ serie eiettiva terza, census gate richiesto.
+- **LAN order**: Stage 0 CPU (panel+rescore+bootstrap; domain-shift control;
+  EOS Primary A) -> Stage 1 B1 (~1.5 GPU-h, solo se drop confermato) ->
+  Stage 2 condizionale. Dettagli PLAN §13.33. Rating owner pendenti.
+
 ## Finestra autonoma LAN 2026-12-26 continuazione (dgx1 UPB, dgx2 Pocket Duplex)
 
 - **Budget**: formale COMPLETE 222.552/380 a chiusura braccio mitigazione

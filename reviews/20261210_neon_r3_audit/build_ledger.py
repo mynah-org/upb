@@ -1907,6 +1907,12 @@ add("S72-10", "AR replay-protection mitigation arm readout 2026-12-26 (reviews/2
     "CONFIRMED", [NC1],
     "Next ka-line design must preregister the share x dose frontier explicitly (intermediate AR share or protected dose extension); H2 registered form and seed-2 discipline unchanged.",
     "reviews/20261225_phonetic/ARMITIGATION_READOUT.md", [], [], [])
+add("S72-11", "Budget guard cross-ledger double counting demonstrated 2026-12-26 (reviews/20261226_macwindow/BUDGET_RECONCILIATION.md)",
+    "measurement", "MEDIUM", "entries",
+    "Live budget_guard.py sums queue files independently with no cross-file deduplication: a synthetic attempt present in two ledgers (2h E1 + 1h E2 + 0.5h history = 3.5h real) charges 5.5h. Combined with stale-snapshot charge expiry on re-sync, used_h is non-monotonic across COMPLETE snapshots (observed 224.736 -> 222.552 across the 2026-12-26 night despite +1.2h new work; ceiling/authorisation unchanged, COMPLETE throughout). Tested proposal (budget_guard_dedup_proposal.py + test_budget_guard_dedup.py, Mac pure-python): dedup by (entry id, started_at) at max hours across files, history/interruption attempts keyed likewise; live 5.5 vs proposal 3.5, fail-closed preserved, existing 39 guard tests green on live code. Proposal NOT deployed (LAN-window review + deployment rules).",
+    "CONFIRMED", [NC1],
+    "Adopt dedup at next LAN window under review; until then treat decreases >0.5h between COMPLETE snapshots as reconciliation-required and always archive guard JSONs with per-queue breakdowns.",
+    "reviews/20261226_macwindow/BUDGET_RECONCILIATION.md", [], [], [])
 
 
 

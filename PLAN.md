@@ -1746,3 +1746,40 @@ dgx1 keeper IDLE. Next: preregister share x dose frontier design if
 ka line continues (intermediate AR share / protected extension);
 H2 registered form and Amharic measurer-first prep unchanged;
 owner ratings A2 + ES oracle v2 still pending.
+
+### 13.33 Mac-only window 2026-12-26 (zero SSH/GPU): frontier HOLD, EOS/domain-shift protocols tightened, budget defect
+
+Deliverables in reviews/20261226_macwindow/: REPLAY_DESIGN.md
+(capability-replay audit + allocator spec + frontier design, as
+amended §7), COMPOSITIONAL_DESIGN.md + ka_manski_bounds.py (run:
+Manski delta bounds include zero at s=1 — donor effect NOT
+worst-case-established over the 43% unaligned; Fisher reproduced),
+DOMAINSHIFT_PROTOCOL.md (as amended), EOS_TAXONOMY.md (battery v2 +
+protection contract + §4.3 amendment), AMHARIC_ROUTE_DRAFT.md +
+amharic_route_table_draft.csv (326 fidel rows from unicodedata;
+freeze-blocker found: espeak orders 1<->6 swapped vs draft),
+BUDGET_RECONCILIATION.md + dedup proposal (tested, not deployed;
+ledger S72-11, 460 findings). Neon High: frontier HOLD (enlarge ka
+panel + rescore first; two branching errors in §4 staging corrected;
+continuation-over-retrain), EOS Primary A PROCEED WITH CHANGES
+((t,Lsym) matching, Z-MLP acoustic ceiling, EOS tap, active-speech
+contrast, G2 split), domain-shift PROCEED WITH CHANGES (decisive
+Z_mimi(GEN_audio) control first, unsupervised-only recovery gates).
+
+LAN queue order (dgx1; dgx2 remains Pocket Duplex):
+- Stage 0 CPU (no GPU-h): enlarged ka panel + rescore existing
+  dose saves + paired cluster bootstrap (per-token dump); domain-
+  shift decisive control + Z-hook code inspection; EOS Primary A
+  screen on FREECAP captures (+<=0.6 GPU-h AR capture block only if
+  H taps absent). Amharic Stage-0 CPU in parallel (route freeze
+  arbitration orders 1/6, CH-series census gate, probe tiers).
+- Stage 1 GPU (~1.5h, only if Stage 0 confirms Pareto drop real):
+  B1 pair (180 AR rows, 1000 steps, donor+FS0) + gens/readouts.
+- Stage 2 GPU (conditional, branching per REPLAY_DESIGN §7):
+  B3-continuation from KAEJ2AR2-D1000 if B1 AR-fails; B2-continuation
+  from B1 if dose binding (verify constant-LR + resumable state
+  first; 600-step continuations ~0.4h each vs 2.2h retrains).
+- EOS Fallback B (0.6-1.0 GPU-h) only if Primary A positive.
+Budget formal at window open: 222.552/380 used (guard reading;
+see S72-11 for non-monotonicity caveat). Owner ratings A2 + ES
+oracle v2 still pending.

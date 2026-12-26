@@ -12013,6 +12013,28 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "S72-11",
+   "source": "Budget guard cross-ledger double counting demonstrated 2026-12-26 (reviews/20261226_macwindow/BUDGET_RECONCILIATION.md)",
+   "source_ref": "measurement",
+   "severity": "MEDIUM",
+   "class": "entries",
+   "description": "Live budget_guard.py sums queue files independently with no cross-file deduplication: a synthetic attempt present in two ledgers (2h E1 + 1h E2 + 0.5h history = 3.5h real) charges 5.5h. Combined with stale-snapshot charge expiry on re-sync, used_h is non-monotonic across COMPLETE snapshots (observed 224.736 -> 222.552 across the 2026-12-26 night despite +1.2h new work; ceiling/authorisation unchanged, COMPLETE throughout). Tested proposal (budget_guard_dedup_proposal.py + test_budget_guard_dedup.py, Mac pure-python): dedup by (entry id, started_at) at max hours across files, history/interruption attempts keyed likewise; live 5.5 vs proposal 3.5, fail-closed preserved, existing 39 guard tests green on live code. Proposal NOT deployed (LAN-window review + deployment rules).",
+   "status": "CONFIRMED",
+   "blocks": [
+    "NC1"
+   ],
+   "verification": "Adopt dedup at next LAN window under review; until then treat decreases >0.5h between COMPLETE snapshots as reconciliation-required and always archive guard JSONs with per-queue breakdowns.",
+   "patch": "reviews/20261226_macwindow/BUDGET_RECONCILIATION.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }
