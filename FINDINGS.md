@@ -1113,3 +1113,11 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   vs IT-only staged 0.8082 (matched epochs, hid512). With W387/
   W390, third matched-compute confirmation that cross-lingual
   pretraining adds nothing over target training in these recipes.
+- Pocket Duplex W399 cross-corpus verdict (2026-12-26, PD 7ec8682):
+  on TRUE FLEURS-en (src==1 panel, 490 items), staged hier 0.9003
+  and direct pooled 0.9073 WER both collapse from LS 0.655/0.684.
+  Neither tap frontend nor staged architecture confers corpus
+  robustness (cf. W348 lat32 0.85-0.91). Panel-identity audit
+  (audio/word identity vs bundle flags) is mandatory before
+  cross-corpus claims — a mislabeled LS-identical panel produced
+  a false "perfect transport" result this cycle (W398, retracted).
