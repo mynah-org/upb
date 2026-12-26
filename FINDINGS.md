@@ -1307,3 +1307,16 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   evidence. The GRU advantage survives in converged form (W478:
   +0.031 at 1.2s, paired, 7/9 cells). Do not cite the withdrawn
   W469b/W471/W472 conclusions as mechanism evidence.
+- Pocket Duplex W482 reusable mechanisms (2026-12-26, PD ea773a4):
+  (1) stack/comms.py learned communication bus — private recurrent
+  state per component, stamped messages, delay/epoch buffers with
+  stale-drop accounting; unit-tested. Time-segment component views
+  create genuine complementarity (W487: learned ≈ oracle > shuffled
+  on backchannel task) where random feature splits cannot.
+  (2) stack/conditioning_adapter.py — trainable phonetic-plan
+  adapter for Pocket generation: neutral zero-init parity (bit-exact),
+  conditional-row-only injection, input and z_flow insertion modes,
+  suspend/resume carries plan cursor + GRU state, +0.8% step cost.
+  Directly relevant to UPB phonetic conditioning: a mutable intended
+  -content memory decoupled from realized acoustic state, trainable
+  with frozen backbone. Redirection training queued as GPU recipe.
