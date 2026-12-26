@@ -1194,3 +1194,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   representations with the slow semantic state adds no FAMS signal
   (0.66-0.69 vs emb 0.70) — slow-state content subsumes pooled fast
   content at this scale; fusion needs gating, not concatenation.
+- Pocket Duplex W432-W434 (2026-12-26): score-level fusion also fails
+  (redundancy given slow semantic state); remaining-duration
+  regression from prefix latents fails at all elapsed points
+  (discrete bc identity is the usable signal, not time-to-go);
+  per-family semantic performance ranges 0.49-0.94 under one macro —
+  per-family budgets/calibration needed in staged semantic heads.
