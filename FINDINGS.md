@@ -1218,3 +1218,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   texts dropped) leaves latent-vs-duration edge +0.016 pooled,
   meeting-inconsistent — no residual pragmatic-bc latent signal on
   the AMI dev panel; fresh human-pragmatic labels required.
+- Pocket Duplex W439-W441 (2026-12-26): generative identity
+  confusions concentrate in hub text pairs (pre-screen prompt-swap
+  pairs per panel); probability smoothing beats majority voting for
+  switch readouts; cross-fit Platt calibration needs a positive-
+  slope guard (unguarded flips weak labels silently while improving
+  ECE) — pair ECE gates with AUROC invariance.
