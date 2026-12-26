@@ -1281,3 +1281,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   bugs — corrected equal-width K+V transplant still collapses
   continuation acoustics, so no mid-generation plan redirection.
   Do not cite W465/W466 outcomes as mechanism evidence.
+- Pocket Duplex W468-W472 prototypes (2026-12-26): decorrelated
+  modular learning works jointly and measurably forgets sequentially;
+  frozen-sender bottleneck messages carry no cross-task info while
+  joint bottlenecks destroy sender capability; corrected predictive
+  GRU beats MLP+time at 1.2s (+0.036); non-vacuous async slow loop
+  currently hurts bc outcomes; append-only conditioning also fails
+  to redirect mid-generation (non-phonetic continuation).
