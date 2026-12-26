@@ -1,0 +1,64 @@
+{
+ "arms": {
+  "parent": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_parent",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8412984343392156,
+    "frac_lt_0.8": 0.42,
+    "frac_gt_1.25": 0.1,
+    "frac_cap": 0.01
+   },
+   "collapse_PER": 0.14122102152027338,
+   "ref_tokens": 10827,
+   "n_scored": 100
+  },
+  "d1000": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_d1000",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8295512859090666,
+    "frac_lt_0.8": 0.44,
+    "frac_gt_1.25": 0.04,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.1371571072319202,
+   "ref_tokens": 10827,
+   "n_scored": 100
+  },
+  "fs0": {
+   "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_fs0",
+   "eos": {
+    "n": 100,
+    "ratio_median": 0.8358245475316872,
+    "frac_lt_0.8": 0.41,
+    "frac_gt_1.25": 0.02,
+    "frac_cap": 0.0
+   },
+   "collapse_PER": 0.13143068255287707,
+   "ref_tokens": 10827,
+   "n_scored": 100
+  }
+ },
+ "paired_vs_parent": {
+  "d1000": {
+   "n_common": 100,
+   "median_dPER": 0.0,
+   "mean_dPER": -0.003119850012191864,
+   "err_delta_total": -44,
+   "base_err_total": 1529,
+   "cur_err_total": 1485,
+   "base_ref_total": 10827
+  },
+  "fs0": {
+   "n_common": 100,
+   "median_dPER": -0.008658170914542733,
+   "mean_dPER": -0.008906158289988765,
+   "err_delta_total": -106,
+   "base_err_total": 1529,
+   "cur_err_total": 1423,
+   "base_ref_total": 10827
+  }
+ },
+ "note": "collapse-PER (ejectives mapped to plain twins in ref and hyp); paired on filename; EOS bands from eval records duration_ratio (proxy, not content)"
+}

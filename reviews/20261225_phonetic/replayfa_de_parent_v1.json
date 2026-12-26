@@ -1,0 +1,120 @@
+{
+ "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/KAEG/ret_de_parent",
+ "n_records": 100,
+ "n_aligned": 100,
+ "coverage": 1.0,
+ "lab": {
+  "PLAIN": {
+   "n": 7,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.35433043867586833
+   ],
+   "score_median": 0.1606295955625466
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 6,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.39033429165637346
+   ],
+   "score_median": -0.1377743305202372
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ },
+ "cor": {
+  "PLAIN": {
+   "n": 49,
+   "rate": 0.1836734693877551,
+   "wilson95": [
+    0.09976341013897065,
+    0.31357602718355
+   ],
+   "score_median": 0.1947684601224105
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 46,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07707356420776004
+   ],
+   "score_median": -0.16999577634172355
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ },
+ "vel": {
+  "PLAIN": {
+   "n": 11,
+   "rate": 0.18181818181818182,
+   "wilson95": [
+    0.051367689278583956,
+    0.47698056435423286
+   ],
+   "score_median": 0.3680920027988442
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 50,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.07134760017861413
+   ],
+   "score_median": -0.04858921803465646
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ }
+}

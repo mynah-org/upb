@@ -60,11 +60,43 @@ ASP-FA: FS0 stays at parent level (.35–.43) at every dose while
 donor training suppresses it to ≤.08 — the descriptor-suppression
 effect is donor-attributable, not continuation drift.
 
+## Retention / EOS / replay-FA diagnostic legs (100-item panels)
+
+Paired vs parent (D3a) on identical items/seeds; collapse-PER via
+pinned recognizer (`retention_{pt,ar,de,es}_v1.json`); EOS bands from
+eval records (proxy, not content). These are 100-item diagnostics,
+NOT the preregistered §62 dual-bulk H2 form (DE500/ES500/PT500/AR500/
+PV500 conjunctive) — H2 verdict remains NOT TESTED in registered form.
+
+| panel | parent PER | D1000 PER (Δ err / ref) | FS0 PER | EOS caps |
+|---|---|---|---|---|
+| PT100 | .3004 | .3034 (+37/12512, median Δ 0) | .3014 | 0 all arms |
+| DE100 | .1412 | .1372 (−44/10827, median Δ 0) | .1314 | ≤.01 |
+| ES100 | .0905 | .0900 (−6/11431, median Δ 0) | .0915 | ≤.01 |
+| AR100 | .3132 | .3905 (**+306/3956, median Δ +.062**) | .3076 | 0 all arms |
+
+PT/DE/ES retention is intact at D1000 by this measure; AR degrades
+donor-specifically (FS0 = parent), i.e. retroactive interference
+localized to Arabic at 1000 steps in this diagnostic. PV panel and
+AR q|k + ʕ|ħ contrast legs outstanding.
+
+Replay-stop FA (frozen probes on generated plain stops,
+`replayfa_*_v1.json`): PT PLAIN FA at D1000 lab .017 / cor .005 /
+vel .004 (parent .011/.015/.000; FS0 ≤.030) — no donor-driven
+increase. DE PLAIN FA cor: parent .184, D1000 .143, FS0 .245
+(n=49) — no increase; DE ASP tokens absent in primary contexts of
+this panel's IPA. ES D1000 leg measured same way.
+
+EOS guardrail (diagnostic): no cap breach at D1000 on any panel
+(cap rates 0–.01, all arms); duration-ratio medians unchanged
+(PT .886→.903, DE .841→.830, ES .812→.814, AR .848→.848).
+
 ## Not yet measured (prereg legs outstanding)
 
 - Δ-vs-FS0 CI-lo leg (paired bootstrap) — point Δ met at D1000 only.
-- H2 retention/EOS/replay legs on PT+AR panels (generations queued as
-  KARET/KARET2 entries; DE/ES/PV outstanding).
+- H2 registered form (§62 dual-bulk, 500-item panels, PV, AR contrast
+  legs, frozen anchors) — NOT TESTED; diagnostics suggest AR-specific
+  retention risk at D1000 to resolve before any seed-2 design.
 - H2 retention panels (DE/ES/PT/AR/PV vs parent), EOS guardrail per
   dose, replay-stop FA leg (ES/PT plain, DE aspirated).
 - Manski worst-case bounds over the 43% unaligned items; single

@@ -1,0 +1,120 @@
+{
+ "ev_dir": "/home/gabriele/upb-runtime/exp/nc1/TFPROBE-M1/FREECAP/pt/ev",
+ "n_records": 100,
+ "n_aligned": 100,
+ "coverage": 1.0,
+ "lab": {
+  "PLAIN": {
+   "n": 174,
+   "rate": 0.011494252873563218,
+   "wilson95": [
+    0.003157819159172317,
+    0.040934592872433576
+   ],
+   "score_median": 0.00035154248388927223
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 79,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.046371212351540646
+   ],
+   "score_median": -0.40598563906021984
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ },
+ "cor": {
+  "PLAIN": {
+   "n": 200,
+   "rate": 0.015,
+   "wilson95": [
+    0.005114237753504752,
+    0.043165729115389295
+   ],
+   "score_median": 0.0002432813905093173
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 422,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.0090208663369407
+   ],
+   "score_median": -0.2589795671475194
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ },
+ "vel": {
+  "PLAIN": {
+   "n": 256,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.014783856655649795
+   ],
+   "score_median": 0.0001790381055204321
+  },
+  "ASP": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  },
+  "VOI": {
+   "n": 43,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.08200980441345543
+   ],
+   "score_median": -0.3041559527205165
+  },
+  "EJ": {
+   "n": 0,
+   "rate": null,
+   "wilson95": [
+    null,
+    null
+   ],
+   "score_median": null
+  }
+ }
+}
