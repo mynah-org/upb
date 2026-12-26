@@ -114,6 +114,8 @@ def main():
         return x if sr == 16000 else resample_poly(x, 16000, sr).astype("float32")
 
     X_all, y_all, spk_all = [], [], []
+    item_meta = []  # (start, end, filename, toks_orig) per used item
+    frame_cursor = 0
     used = 0
     for i, p in enumerate(npzs):
         if i >= len(traces):
@@ -158,6 +160,9 @@ def main():
         X_all.append(F)
         y_all.append(lab)
         spk_all.extend([str(row.get("speaker"))] * T)
+        item_meta.append((frame_cursor, frame_cursor + T, str(fn),
+                          list(toks_orig)))
+        frame_cursor += T
         used += 1
         if used % 40 == 0:
             print("items", used, flush=True)
@@ -191,7 +196,8 @@ def main():
     }
     print(json.dumps(res["aucs"], indent=1))
     np.savez(OUT.replace(".json", "_labels.npz"), X=X.astype(np.float32),
-             y=y, spk=spk)
+             y=y, spk=spk,
+             item_meta=np.array(item_meta, dtype=object))
     with open(OUT, "w") as fh:
         json.dump(res, fh, indent=1, default=str)
     print("WROTE", OUT)
