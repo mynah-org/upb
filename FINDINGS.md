@@ -1148,3 +1148,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   but remaining-phone count on unseen texts still favors the
   prompt-aware clock (MAE 3.64 vs 3.72): identity and progress are
   separate readouts. Relevant to UPB EOS/duration design.
+- Pocket Duplex W414 (2026-12-26): latent bc discrimination on AMI
+  reaches full-burst AUROC (0.789 LOMO) by 50% of the burst — learned
+  state channels are usable at tentative stage, not confirm-only.
