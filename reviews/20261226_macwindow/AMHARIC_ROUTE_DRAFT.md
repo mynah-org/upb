@@ -614,3 +614,32 @@ Rank numbers above are SELECTION.md ranks, unchanged.
   `unicodedata` calls quoted in §0; phonological draft choices are
   labelled DRAFT at every occurrence.
 
+## Addendum 2026-12-27 — orders 1↔6 arbitrated
+
+The §0/§7.5 freeze-blocker (draft order1=ɨ, order6=ə vs espeak swapped)
+is resolved for Amharic from two independent linguistic sources fetched
+2026-12-27 (light text only):
+
+1. Amharic phonology inventory: "the close central unrounded vowel
+   ⟨ə⟩ /ɨ/ and mid-central vowel ⟨ä⟩ /ə/" — order-6 fidel ⟨ə⟩ = /ɨ/,
+   order-1 fidel ⟨ä⟩ = /ə/. The fidel chart on the same page lists
+   columns in order ä/e [ə], u, i, a, e/ē [eː], ə/û [ɨ], o, with ህ
+   (U+1205, order 6) under the [ɨ] column.
+2. Geʽez script page: "the ə (/ɨ/) form is used (the character in the
+   sixth column)" — explicit sixth-column = /ɨ/.
+
+Local espeak-ng 1.52.0 (`-v am --ipa=2`) agrees on all seven TH forms
+(ጠ tʼə, ጡ tʼu, ጢ tʼi, ጣ tʼa, ጤ tʼe, ጥ tʼɨ, ጦ tʼo). Unicode CV names
+(HA vs HE) are transliteration labels, not phonetic evidence — the
+draft's name-suffix inference was the error; espeak was right here,
+corroborated independently (espeak alone is not ground truth).
+
+`gen_amharic_route_draft.py` updated: VOWELS A→ə, E→ɨ; LAB_VOWELS
+E→ɨ; ORDER8 WE→ɨ; plain-series order-1/6 rows carry
+`ORDER1_6_ARBITRATED_2026-12-27`. Regenerated CSV diff touches only
+orders 1/6/lab:6/8:WE rows (83 rows). Caveat retained: Amharic /ə/ and
+/ɨ/ are close allophonic neighbours (both often fronted); the route
+keeps both symbols because fidel distinguishes the orders. Remaining
+freeze items unchanged (CH census, inventory cross-checks, worker
+espeak re-assert, tied/untied affricate convention).
+

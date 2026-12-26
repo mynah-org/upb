@@ -1,0 +1,169 @@
+END OF INPUT marker confirmed at the last line of the bundle; **5 embedded files** received (`experiments/prosody/replay_allocator.py`, `experiments/r9/next/residual_head_screen.py`, `reviews/20261227_macwindow/CURRICULUM_DESIGN.md` excerpts, `reviews/20261227_macwindow/BUDGET_REVIEW.md` excerpt, and `ALLOCATOR_SIMULATIONS` headline results).
+
+---
+
+## Classification: Measured Facts vs. Hypotheses (and Unverified Scope)
+
+### Measured / Verified Facts (in this bundle)
+- **Code structure verified directly:** Exact implementation of `experiments/prosody/replay_allocator.py` (399 lines) and `experiments/r9/next/residual_head_screen.py` (658 lines), including their exact formulas, control flow, edge cases, and bugs identified below.
+- **Symbolic simulation arithmetic (reproducible under its declared synthetic assumptions):** Coordinator-verified byte-identical output (`RESULTS_SHA256 924a388c...`) showing `replay_allocator.py` produces feasible synthetic pools of 29/50/80/80/77 rows at `L=7/15/30/50/100` (log–log slope `0.380`, 19/100 languages represented at `L=100`, `D=6000`), while proportional and uniform-per-language fail from `L=15`.
+- **Quoted prior UPB empirical measurements (inherited, not re-verified from raw logs here):** AR zero-replay median PER degradation `+0.062` vs protected at `~639` draws/1000 steps; held-out `q` recall `0.05` vs seen `0.78` (realised as `k`, 1 parent/1 seed); Georgian coronal codec-tier lo `0.754`; Yoruba STIT F0 `H|L 0.78`, `M|L 0.59`; Tamil/Amharic floor failures `0.479`/`0.483`.
+
+### Hypotheses / Assumptions (NOT measured evidence)
+- **Curriculum scalability & policy value:** That H3 (held-out-host composition) and H4 (reduced later dose-to-criterion) hold on UPB; that T1–T7 ranks predict realised acquisition cost/transfer; that capability retirement after two generations prevents future forgetting.
+- **Replay allocator & simulations:** That row-uniform `E[draws_c]` governs retention; that assumed minima `m_c` (`15/60/300`) and synthetic independent Bernoulli holder rates (`0.35`/`0.50`) reflect real speech; that replaying a trait in 19 languages protects the 81 omitted languages; that repeating 77 utterances ~78× each protects held-out retention.
+- **Residual-content screen:** That `L12`/`L20`/`z_pre_eos` carry a causal remaining-content signal (`H_readout`) beyond elapsed time, static text-expected duration, prompt rate, and multi-frame trailing silence; that a frozen-probe screen pass transfers to closed-loop EOS control.
+- **Budget guard C1–C5:** Soundness of the *specification* can be evaluated from the excerpt; actual implementation correctness, test coverage, and interaction with the live queue scripts are **unverified** (code not in bundle).
+
+### Excerpt / Visibility Gaps (explicitly NOT verified)
+- `CURRICULUM_DESIGN.md` §§1.1–1.6 (exact definitions of T1–T7 and gate definitions `G-measurer`/`G-floor`/`G-data`) and §2.1 (`V.json` derivation) are omitted from the bundle.
+- `BUDGET_REVIEW.md` full text and the underlying budget-guard Python source / test suite are omitted.
+- `ALLOCATOR_SIMULATIONS` full tables for `L=50, 100` and ablation runs are omitted.
+
+---
+
+## Q1 — Curriculum Design (`CURRICULUM_DESIGN.md` excerpts)
+
+### 1. Falsifiability and auditable decomposition vs. hidden scalarization
+The intent—emitting per-term tables with provenance, naming dominators, and refusing opaque weighted sums—is strong. However, **hidden scalarization and internal contradictions still leak in at four points**:
+
+1. **Missing terms (`T1, T3, T6`) between the T1–T7 table and the §1.7 Pareto frontier:** §1.7 takes the Pareto frontier over only 4 axes `(T2, T4, T5, T7)`. If `T1, T3, T6` are silently dropped from Pareto (zero weight) or folded into gates/tie-breaks, that is an undocumented projection. Meanwhile, §3's instantiation table displays only `T1/T2`, `measurer (G)`, and `cost class` while omitting `T3, T4, T6, T7` yet still assigns a strict total order `1..6`.
+2. **Strict total ranking of blocked items in §3 contradicts §1.7:** §1.7 restricts Pareto selection to `SELECTABLE` rows only, and §3 states no training candidate is selectable today. Ranking blocked training candidates alongside selectable CPU builds (`1` Amharic probe/training, `2` Tamil probe, `3` Yoruba F0, `4` Tamil training...) is an unformalized scalarization. Notably, Amharic is ranked #1 despite carrying an eSpeak order `1↔6` freeze-blocker and only a draft fidel table (§6.4), ahead of Tamil whose substrate marking is already validated. **CPU unblock tasks need their own explicit ranking criterion** (e.g., expected unlocked Pareto candidates per CPU-day, plus blocker risk), rather than inheriting training-candidate ranks.
+3. **The §1.7 tie-breaker is lexicographic scalarization—and criterion (iii) is misplaced:** With 4 coarse/discretized Pareto axes, most `SELECTABLE` candidates will be non-dominated, so the lexicographic tie-breaker `(i) ≥3 hosts/places > (ii) in-hull ~100 steps > (iii) CPU-unblockable measurer` will make most real decisions. Worse, `(iii)` is vacuous on `SELECTABLE` rows (which already passed `G-measurer`), revealing that blocked and selectable ordering rules are conflated.
+4. **Two curriculum falsifiers in §5 are logically inverted or broken as written:**
+   - **Falsifier #1:** States *"high-T2 candidates systematically need more steps than low-T2 controls"* falsifies the rule, and refers to *"novelty×transfer per cost class"* (an explicit multiplicative scalar!). Physically, **higher novelty (`T2`) is expected to require MORE steps** than low-novelty in-hull access (`500–3000` vs `~100`, as §4 itself states). Falsifier #1 should test whether **`T5` (cost-class prediction) or `T4` (expected transfer per step)** fails to rank realised `first_candidate` cost / `delta_vs_parent`, not whether novelty is faster than familiarity.
+   - **Falsifier #2:** Proposes training `G-measurer`-blocked candidates as controls to see if they yield *"decidable MEASURED-acquired cells"*. A candidate blocked for lacking a measurer **cannot** produce a MEASURED cell without first building the measurer (at which point it is no longer blocked). This falsifier is only well-defined for `G-floor` / `G-data` soft vetoes, not `G-measurer`.
+
+### 2. Are the veto gates the right ones?
+- **`G-measurer` (block training when measurer absent/uncalibrated):** Right veto, highest leverage. *One safeguard to add:* distinguish confirmatory acquisition runs from tiny, budget-capped **measurer-calibration probes** (if a measurer genuinely requires generated error samples from the model to calibrate a codec-tier detector); otherwise an unbreakable chicken-and-egg deadlock is possible.
+- **Zero-replay / allocator feasibility gate:** Essential, empirically motivated by the AR failure. **Design-vs-code gap:** §2.2 step 5 promises an EOS/prosody constraint set (*"duration quantiles ≥ parent-pool, EOS-bearing rows per critical language"*), which **does not exist in `replay_allocator.py`**.
+- **Missing hard gates:**
+  1. **`G-parent` (baseline measurement gate):** §2.2 step 3 mentions queueing Stage-0 parent measurements before training; promote this to an explicit fail-closed gate so no training run launches without a recorded parent cell.
+  2. **`G-replay` feedback into Step 4 (Selection):** Currently replay allocation (Step 5) sits downstream of selection (Step 4) with no formal rule to reject a Pareto-top candidate and fall back to the next candidate when adding that donor makes replay infeasible (e.g., due to phonetic collision raising `v_c`).
+
+### 3. Stopping / saturation rules
+- **Dose stop (§2.3):** Disciplined overall, with two gaps:
+  - `STOP-harm` is checked only `@500`; it must apply at **every** saved dose (`500`, `1000`, `2000`).
+  - `STOP-flat` (`ΔAUC ≤ .05 twice + recall < .20`) lacks a precision/CI floor (on `n=14–16` panels, sampling noise easily crosses `0.05` in either direction) and misses the "high recall + high twin FA plateau" case (where FA starts high and stays high rather than rising).
+- **Atlas saturation:** Clarify **cell vs. axis** closure—closing `kʼ` closes that host×modifier cell, not the ejective axis, unless H3 (held-out host) also passes.
+- **Capability retirement (§2.2 step 7):** Requiring two successive retained generations plus a probe-dose donor challenge is good in spirit, but **confounded by donor phonetic similarity**. Surviving two unrelated donors (e.g., tone/prosody) does not establish resilience against a phonetically competing stop-laryngeal donor. Retirement should either require a **phonetically adjacent** challenge or auto-unretire (`m_min → m_c`) whenever an incoming donor shares place/manner/laryngeal features with the retired capability.
+
+### 4. Recommended changes (Q1)
+1. Reconcile `T1..T7` with the Pareto axes (state exact roles of `T1, T3, T6`) and separate **CPU unblock prioritization** from **GPU candidate Pareto selection**.
+2. Fix §5 Falsifiers #1 (test `T5`/`T4` calibration, not raw `T2` vs steps) and #2 (scope to `G-floor`/`G-data`, not `G-measurer`).
+3. Make `G-parent` and `G-replay` explicit selection gates, extend `STOP-harm` to all doses, and add phonetic-adjacency un-retirement.
+
+---
+
+## Q2 — Replay Allocator (`replay_allocator.py`) + Scaling Simulations
+
+### 1. Which simulation assumptions are load-bearing for the `0.380` slope?
+The sublinear slope (`29 → 50 → 80 → 80 → 77` rows across `L = 7..100`) is **largely constructed by six load-bearing assumptions**, none of which hold automatically on real speech:
+
+1. **Small, saturating trait inventory (29 traits total, 3/language uniform random):** By `L=30`, 28/29 traits are already instantiated; adding 70 more languages (`L=30 → 100`) adds at most **1 new trait** (`Σ m_c`: `3,420 → 3,480`). Pool size flattens because the synthetic problem stops growing after `L=30`.
+2. **Unrealistically high, independent Bernoulli holder rates (`0.35` core, `0.50` per trait):** Real phonetic contrasts follow Zipfian frequency and phonotactic/areal constraints (often `0.5%–5%` of utterances, not `50%`), and typologically distinct traits rarely co-occur inside the same language/utterance. With `31,764` rows and independent `0.50` traits, greedy simply mines the extreme multi-trait right tail—which is why `|P|` actually *shrank* from `80` (`L=50`) to `77` (`L=100`).
+3. **Language-agnostic retention assumption (81 of 100 languages receive ZERO replay rows!):** At `L=100`, only **19 languages** appear in the 77-row pool. The simulation assumes replaying a trait in language A protects that trait—plus prosody, phonotactics, allophony, and EOS—in omitted languages B..Z. This is an untested hypothesis and directly at odds with the observed AR zero-replay degradation unless AR's entire loss came strictly from traits absent from all other languages.
+4. **Ignoring extreme repetition / memorization (`77` rows drawn `6,000` times = ~78 epochs/row, ~1 row/speaker):** With `19` languages and `speaker_min = 4`, `19 × 4 = 76` rows; the 77-row pool is essentially **one fixed utterance per speaker repeated 78 times**. Treating 78× repetition of 1 sentence as retention-equivalent to 78 distinct utterances is a severe unvalidated leap.
+5. **Fixed `Σ m_c = 3,480 < D = 6,000` with only 8 high-vulnerability traits (`m=300`):** If `m_c` must be tracked per `(host × modifier)` or `(trait × context)` cell (e.g., if H3 or H2 fails), `Σ m_c` scales far beyond `D`.
+6. **Row-uniform draws vs. acoustic frame-share and cropping:** Duration (`1.5–7.0 s`, a `4.7×` spread) is ignored. Flow-matching loss is frame-weighted, and `max_seconds`/`prompt_seconds` cropping can truncate late-utterance segments, decoupling `E[draws_c]` from actual gradient exposure.
+
+### 2. Concrete failure modes & code bugs in `replay_allocator.py` on real pools
+1. **Non-monotone ratio dilution causes premature false INFEASIBLE (structural algorithmic flaw):**
+   - `E[draws_c] = D · H[c] / n` is a **ratio** with growing denominator `n`. Adding a row without capability `c` *dilutes* `E[draws_c]`. Therefore the shortfall objective is **neither monotone nor submodular**—the `(1 - 1/e)` set-cover bound cited in `CURRICULUM_DESIGN.md §6.2` **does not apply**.
+   - **Concrete counterexample in `allocate()` (lines 322–331):** Suppose `n=20` and 8 high-vulnerability capabilities (`v=3.0, m=300`) sit right at their boundary (`H=1`, `E=300`). Adding 1 row carrying an uncovered rare low-vulnerability capability (`v=0.3, m=15`) drops each of the 8 high-`v` caps to `6000/21 = 285.71`, incurring a dilution penalty of `8 × 3.0 × (14.29/300) = 1.143`, while the rare cap reduces shortfall by at most `0.3 + 0.5 = 0.8`. Net one-step gain is `-0.343 < 1e-12`, so Phase A **breaks and declares INFEASIBLE**, even though adding a multi-row block (rare cap + reinforcing rows for the 8 caps) is strictly feasible!
+   - *Fix:* Either solve the **LP relaxation** (exact linear inequalities `Σ_i x_i (D·I[c∈i] - m_c) ≥ 0` over fractional weights `x_i ∈ [0,1]` with rounding/greedy repair—trivial in pure Python/scipy and globally optimal for feasibility!), or include a ratio-aware lookahead / minimum-pool-size warm start when `best_gain <= 0` while shortfall remains `> 0`.
+2. **Outlier / long-utterance / noisy-row mining on real correlated manifests:** Greedy selects whichever rows pack the most critical tokens. On real corpora, token-dense rows are systematically **the longest utterances** (triggering cropping), noisy/over-segmented transcripts, or atypical read sentences.
+3. **Missing EOS/duration constraints:** `CURRICULUM_DESIGN.md §2.2.5` specifies duration-quantile and EOS-bearing row constraints; neither is implemented in `replay_allocator.py`.
+4. **Implementation bugs to fix in `replay_allocator.py`:**
+   - **Context-class bug (`context_class`, lines 183–199):** `precompute_rows` scans *all* `PHONE_FIELDS` via `ea.scan_row`, but `context_class` inspects only the *first* non-empty field (`primary_phone_text`) and only the *first* occurrence in that field. If a capability is hit only in a secondary field, `context_class` returns `"unknown"`, and `"unknown"` is then **counted as a valid context class** toward `context_classes_min`! (`"unknown"` must not count toward `len(ctxs[c])`, and a single row containing both initial and final occurrences of `c` should register all observed context classes, not just the first.)
+   - **Language-less / speaker-less rows bypass constraints:** `evaluate_pool` only warns on `lang is None` / `spk is None`; Phase A can pick rows with `lang=None` to dodge `speaker_min_per_language`. Fail closed (or exclude missing-language/speaker rows when `speaker_min > 0`).
+   - **Duplicate rows across multiple `--candidates` files:** Same `filename`/audio in two manifests can be selected twice, inflating `holders` without real diversity. Deduplicate candidates by canonical audio/filename key (fail-closed on conflicting metadata).
+   - **Stratified sampler mismatch:** If `replay_stratified=true`, `replay_allocator.py` emits a warning only and still outputs a row-uniform pool marked `feasible: true`. Fail closed until stratified math is implemented.
+
+### 3. Decisive LAN measurements that falsify the scalability claim
+1. **Real-manifest feasibility + pathology audit (0 GPU-h on LAN):** Run `replay_allocator.py` on actual worker manifests with real IPA, Zipfian frequencies, and duration/cropping metadata. Falsifies the simulation's transferability if real pools (a) fail feasibility at `D=6000`, (b) collapse to `|P|` with extreme repetition (`>30×/row`) or omit retained languages, (c) select outlier durations whose critical phones are cropped by `max_seconds`, or (d) show `>2×` divergence between row-uniform `E[draws_c]` and realized acoustic frame-share.
+2. **Cross-lingual trait-protection test (GPU, decisive test of Assumption A4):** On a checkpoint carrying trait `X` in languages `L1` and `L2`, train a donor while satisfying `E[draws_X] ≥ m_X` using **`L1` rows only (`0` rows of `L2`)** vs. a matched `L1+L2` replay control. If `L2` degrades on `X` or overall PER/EOS despite `E[draws_X]` being met via `L1`, language-agnostic pooling is falsified and replay scales at least linearly in retained languages (`Ω(L)`).
+3. **Small-pool repetition vs. diversity test (GPU, decisive test of Assumption A5):** At matched `D` and matched `E[draws_c]`, compare an allocator-minimal pool (e.g., `~50–80` rows, `~75–120×` repeats) against a diverse pool (`~500–1000` rows, `~6–12×` repeats) evaluated on held-out speakers/texts. If the small pool degrades held-out retention, `E[draws_c]` alone is insufficient and a minimum unique-utterance/speaker cap per capability is mandatory.
+
+---
+
+## Q3 — Residual-Content Aux-Head Screen (`residual_head_screen.py`)
+
+### 1. Bugs & remaining leakage paths found in `residual_head_screen.py`
+The script has strong scaffolding (fail-closed missing checks, component union-find over all 4 identity fields + text, utterance bootstrap, shuffled negative). However, **seven concrete leakage paths / bugs** currently threaten the validity of a G1/G2a/G2b pass:
+
+1. **DIRECT TRAIN–TEST LEAKAGE IN `G2b` (BUG, line 612):**
+   - `evaluate_panel(tf_panel["items"], test_items, ...)` fits on **ALL** `tf_panel["items"]` and evaluates on `test_items`—never excluding `test_items`'s filenames, speakers, or texts from `tf_panel`! Because TF and free-run captures normally cover the same evaluation panel, `G2b` trains on teacher-forced states of the **exact test utterances and test speakers**.
+   - **Related gap in `G2a` (line 598):** `evaluate_panel(panel["items"], ar_panel["items"], ...)` never checks or enforces speaker/prompt-voice/text disjointness between PT and AR (e.g., shared `prompt_speaker`/`voice` across languages).
+2. **Single-frame `Z` vs. causal multi-frame `L12`/`L20` VAD/silence-duration asymmetry (MAJOR CONFOUND):**
+   - `Z` and `vad_energy_clock` only see the **single current frame `t`** (80 ms). A single frame of silence cannot distinguish a medial stop closure/pause from 400 ms of trailing post-speech silence.
+   - `L12`/`L20` are causal transformer hidden states integrating the full acoustic history `Z_{1..t}`. They can trivially compute **multi-frame silence duration** and crush single-frame `Z` by `>+0.15` AUC on `0-left vs >=2-left` with **zero** remaining-content representation.
+   - Worse, `active_1to2_vs_ge6` (which excludes post-speech silence by construction) is **diagnostic only, not a G1 co-gate**!
+3. **Static text-expected-duration & prompt-speaking-rate shortcut (MAJOR CONCEPTUAL LEAKAGE):**
+   - Matching on `(t, Lsym_bin)` controls only for coarse phone-count quantiles (5 bins), **not** for (a) **within-bin `Lsym` variation**, (b) **phone-type duration composition** (20 phones of long vowels/diphthongs/commas take 2× longer than 20 fast stops), or (c) **prompt speaker speaking rate**.
+   - A hidden state carrying only static conditioning (`text_tokens`, `prompt_speaker`) + elapsed `t`—with **zero tracking of realized speech progress**—can separate fast/short-content utterances (`rem==0` at `t`) from slow/long-content utterances (`rem>=2` at `t`) within the same `(t, Lsym_bin)` stratum, beating both `Z` (which lacks text) and linear 3-feature `clock_t_lsym`.
+4. **Baseline model-capacity asymmetry & test-set winner's curse:**
+   - Plan heads get **both Ridge and MLP** across 4 taps (8 arms), and `gate_g1` selects the **test-set maximum** (`best_arm`) without nested CV or multiple-testing correction on `lo95`.
+   - Meanwhile `clock_t_lsym` and `vad_energy_clock` get **Ridge only** (linear in `[t, Lsym, t/Lsym]`), even though the true completion boundary `t > a·Lsym + b` is non-linear (sigmoid/step). Add MLP versions of the clock/VAD baselines and select `best_plan_arm` inside `train_items` via nested CV (or apply max-stat bootstrap over all 8 plan arms).
+5. **Premature-truncation label conflation (`rem == 0` on `coverage < 1.0`, lines 295–301):**
+   - `remaining = len(ends_codec) - searchsorted(ends_codec, t)`. When an utterance truncates prematurely (only 10 of 20 phones spoken/aligned), `remaining` drops to **0 ("complete")** as soon as the 10th phone ends—labeling **truncated silence with 10 unspoken phones as `complete=1`**! This actively trains and scores the probe to detect acoustic cessation instead of true remaining text.
+   - Either drop `coverage < 0.999` from primary training/scoring (and move truncated items to the decisive counterfactual diagnostic below!), or explicitly add `(lsym - len(ends_codec))` unaligned trailing phones to `remaining` when truncation is confirmed.
+6. **`NumpyMLP` logit-bias + MSE loss mismatch (BUG, lines 184 & 199–200):**
+   - Output bias `b2` is initialized to `log(p / (1 - p))` (a logit for BCE), yet the forward pass has **no sigmoid** and optimizes raw **MSE** (`err = out - yb`). For imbalanced `p`, initial predictions start off-scale (e.g. `-1.5`), distorting a 30-epoch `lr=1e-3` Adam run. Use sigmoid + BCE for binary targets (and `b2 = p` for MSE regression).
+7. **Step-alignment bug when `common` steps are non-contiguous (`t_arr` and `eos_raw`, lines 297 & 306):**
+   - When `step_sets` is present and `common` is a subset (or non-zero-based), `taps` are indexed by `common`, yet `t_arr = np.arange(T)` and `eos[:m] = eos_raw[:m]` use dense positional `0..T-1` instead of the actual step indices in `common`! If capture steps ever have gaps/offsets, `eos_logit_raw`, `t`, and `remaining` silently misalign with `taps`.
+   - *Minor statistical note:* `bootstrap_cis` resamples utterances (`item`) rather than **speaker/text components** (the actual independent split unit), and `n_bootstrap=200` makes `lo95` (5th order statistic) noisy; resample components with `n_bootstrap >= 1000`.
+
+### 2. Is `G2a (PT→AR)` / `G2b (TF→free)` the right generalization structure?
+- **`G2a (PT→AR)`:** Right *direction* for cross-language generalization, **but currently underspecified**:
+  1. Must verify/enforce prompt-speaker and text disjointness between PT and AR.
+  2. Must require **lift over AR's own baselines** (windowed-Z ceiling and clock/duration MLP on AR), not just raw `carried_auc_matched >= 0.75` (if AR's `Z` baseline already scores `0.78`, a `0.75` carried head is *worse* than acoustic end!).
+- **`G2b (TF→free)`:** Reasonable as a *mechanistic diagnostic only* (quantifying TF↔free-run state shift), **strictly after fixing the line-612 train–test leakage** by restricting TF training to the `train_items` components.
+
+### 3. Cheaper / sharper decisive controls
+1. **Causal windowed-`Z` acoustic ceiling (0 GPU-h, pure CPU on existing `.npz`):** Fit Ridge + MLP on causal `[Z_t, mean/std(Z_{t-4..t}), ||Z_{t-8..t}||]` (~0.64 s window). Immediately closes the multi-frame VAD shortcut.
+2. **Expected-duration + prompt-rate baseline (0 GPU-h, CPU):** Fit Ridge + MLP on `[t, Lsym, dur_prior(text_phones), prompt_rate, t / dur_prior]` and add a sensitivity with finer `Lsym` matching (`exact` or `±1` phone, or `dur_prior` bins). Closes the static text-plan shortcut.
+3. **Co-gate `active_1to2_vs_ge6` + Truncation-silence counterfactual (0 GPU-h, CPU on existing captures):**
+   - Promote `active_1to2_vs_ge6` (lift over windowed-Z and clock+duration MLP) into G1: eliminates trailing silence by construction.
+   - Evaluate the trained head on **post-speech silence frames of premature-truncation items (`coverage < 0.85`)**: acoustics = silence and `t` is late, yet true remaining text `> 0`. A true remaining-content head must score **lower** (incomplete) on post-truncation silence than on true-completion silence at matched `(t, Lsym)`. Any acoustic-VAD shortcut will fail this completely.
+4. **Future-text-swap causal probe (tiny GPU cost, only if CPU screen passes):** Teacher-force the exact same acoustic prefix `Z_{1..t}` and prefix text, but swap/extend/truncate only the **unspoken text suffix**. A true `H_readout` representation must shift the probe score at `t` immediately with `Z_{1..t}`, `t`, and speaker held 100% identical.
+
+---
+
+## Q4 — Budget-Guard Dedup Proposal (`BUDGET_REVIEW.md` C1–C5)
+
+*Scope note: Reviewed from the `BUDGET_REVIEW.md` excerpt only; the underlying script and test suite were not in this bundle.*
+
+### Soundness of C1–C5
+The five changes are **architecturally sound and address real fail-open / double-count hazards**:
+- **C1 (Unified `(entry_id, started_epoch)` + UTC normalization C7, within-file sum, across-file max):** Correctly eliminates cross-namespace dedup drift while preserving legitimate P13 same-second retries within one file.
+- **C2 (`used_confirmed_h` / `used_reserved_h` / `stale_charge_h` split + append-only corrections):** Preserves fail-safe gating on total `used_h + estimate <= ceiling` while making monotonicity checkable on `used_confirmed_h`.
+- **C3 (`taken > now + 300s` fail-closed):** Closes a real silent stale-suppression vector.
+- **C4 (Stale age once per distinct sidecar):** Prevents runaway overcharging when multiple entries share one stale peer snapshot.
+- **C5 (Negative-duration fail-closed replacing `max(..., 0.0)`):** Closes a serious fail-open zero-charge bug on corrupted/swapped timestamps.
+
+### Missing edge cases to close before deployment
+1. **`NaN` / `Inf` bypass C5 and C3 comparisons:** In Python, `float('nan') < 0` and `float('nan') > now + 300` are both `False`. Explicitly assert `math.isfinite(...)` at C3, C5, and all parsed epoch/duration/ceiling/estimate inputs, plus a lower bound (`taken >= MIN_VALID_EPOCH`, e.g. 2025-01-01) so corrupt epoch `0` fails closed with a clean diagnostic rather than charging 56 years.
+2. **Potential `reserved` + `stale_charge_h` overlap (verify `open_end` convention):** If a peer snapshot taken at `T_snap` has a `RUNNING` entry and `open_end` is set to `now` (`T_snap + stale_age`), then `used_reserved_h` **already includes** the stale interval `[T_snap, now]`, so adding `stale_charge_h` double-charges that gap. If `open_end = T_snap` for peer snapshots (and `now` only for the local queue), then `used_reserved_h` (up to `T_snap`) + `stale_charge_h` (`T_snap → now`) partitions time cleanly with no overlap and no gap. State and test which convention is implemented.
+3. **C1 edge cases:**
+   - **Cross-worker `entry_id` collision:** Verify `entry_id` is globally unique across workers (or include worker/queue ID in the key if two workers could ever mint the same `entry_id` at the same second).
+   - **Torn / duplicated identical record inside one file:** Within-file sum is fail-safe for the ceiling gate, but if a crash leaves the *exact same* `(entry_id, started_at, finished_at)` row in both `main` and `history` of the same file, summing it temporarily inflates `used_confirmed_h` and will trigger a false monotonicity violation once cleaned up. Deduplicate byte/field-identical `(started_at, finished_at)` records within a file while keeping distinct P13 pairs (`T..T+1h` vs `T..T+2h`).
+   - **Future `started_at` / `finished_at` inside queue rows:** C3 only checks `snapshot_at`; check whether `started_at > now + 300s` or `finished_at > now + 300s` also fails closed (especially since a `RUNNING` job with future `started_at` must hit C5).
+4. **C2 append-only corrections governance & cross-worker sync:**
+   - Validate every correction line fail-closed (schema, finite delta, target `(entry_id, started_epoch)` exists, resulting confirmed hours `>= 0` and `<=` prior recorded value, non-empty reason/receipt reference).
+   - **Symmetry across workers:** Because the corrections file sits beside `budget_ceiling.json`, specify how it is replicated to both workers—otherwise Worker A and Worker B diverge on `used_confirmed_h`.
+   - **Exact sum identity with `margin`:** Include any margin explicitly as a named field in the identity (`used_h = used_confirmed_h + used_reserved_h + stale_charge_h + margin_h`) and compute sums before rounding.
+   - **File-rotation monotonicity:** Confirm that archiving/removing a historical queue file either fails closed or carries forward a signed confirmed-hours high-water-mark, otherwise `max_f fin_f(k)` drops silently.
+5. **C4 sidecar canonicalization & GPU-count invariant:** Deduplicate sidecars by `os.path.realpath` (or `(st_dev, st_ino)`), not raw path string, to prevent symlink double-charging. Explicitly assert/document the **1 GPU per sidecar** assumption (`stale_charge_h = 1.0 * stale_wall_h`), which would undercharge if a multi-GPU worker is ever added.
+6. **Promote F11 (argv parse crash without verdict file) from LOW to required:** If a wrapper crashes before writing the verdict file, downstream callers reading the verdict path could mistakenly consume a **stale PASS verdict** from an earlier run. Always emit a FAILED verdict (or remove/atomically replace) on invalid CLI arguments.
+
+---
+
+## Verdicts (Per Item)
+
+| Item | Verdict | Binding Rationale & Required Fixes Before Authoritative Use |
+|---|---|---|
+| **1. Curriculum Design** (`CURRICULUM_DESIGN.md`) | **REVISE BEFORE ADOPTING** | Sound Pareto/fail-closed direction, but currently contains hidden scalarization (`T1/T3/T6` dropped from §1.7 Pareto, total rank 1–6 over blocked items in §3, misplaced tie-break `(iii)`), inverted/unworkable falsifiers (§5 #1 and #2), missing `G-parent`/`G-replay` feedback gates, and `STOP-harm` restricted to `@500`. Full §§1.1–1.6 remain unverified in this bundle. |
+| **2. Replay Allocator + Scaling Sims** (`replay_allocator.py` + `ALLOCATOR_SIMULATIONS`) | **DO NOT PROMOTE / REVISE (PROVISIONAL ONLY)** | Scaling claim (`slope 0.380`) is a **synthetic artifact** of a 29-trait saturating universe, 50% independent holder rates, 81/100 omitted languages, and 78× repetition of 77 rows—not evidence of real-speech scalability. Code has a real **non-monotone dilution premature-INFEASIBLE failure mode** (not submodular; `(1-1/e)` invalid), `context_class` `"unknown"` / single-field bug, missing EOS/duration constraints promised in curriculum §2.2.5, and language-less / duplicate-row / stratified gaps. Run the real-manifest LAN audit and cross-lingual retention test before trusting allocation. |
+| **3. Residual-Content Head Screen** (`residual_head_screen.py`) | **BLOCK RUNS UNTIL FIXED (REVISE)** | **Do not treat results from the current script as valid** until blocking flaws are fixed: (1) direct train–test leakage in `G2b` (line 612) and unchecked speaker/text overlap in `G2a`; (2) missing causal windowed-`Z` ceiling and expected-duration/prompt-rate MLP baselines (huge silence-duration & static-plan shortcuts); (3) `active_1to2_vs_ge6` not co-gating G1; (4) `coverage < 1.0` premature truncations mislabeled as `rem==0` (`complete=1`); (5) `NumpyMLP` logit-bias + MSE mismatch; (6) `t_arr`/`eos_raw` positional misalignment when `common` steps are sparse; (7) test-set winner's curse across 8 plan arms + G2a missing baseline-lift check. |
+| **4. Budget-Guard Dedup C1–C5** (`BUDGET_REVIEW.md` excerpt) | **APPROVE DESIGN WITH MINOR ADDITIONS (CODE UNVERIFIED)** | Core C1–C5 design is sound and closes real fail-open bugs. Before deployment, add: `math.isfinite` + lower-epoch bounds to C3/C5, explicit `open_end` vs `stale_charge_h` non-overlap check, `realpath` sidecar dedup + 1-GPU/sidecar invariant in C4, exact-duplicate within-file handling + future row-timestamp checks in C1/C5, corrections-file validation & cross-worker sync in C2, and promote F11 (verdict-file emission on bad argv) to required. Implementation & tests still require direct source inspection. |

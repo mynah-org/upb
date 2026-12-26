@@ -57,16 +57,23 @@ SERIES_IPA = {
 }
 LABIALIZED_SERIES = {"KW", "GW", "QW", "QHW", "KXW"}
 # Unicode-name vowel suffix -> (order label, draft vowel IPA)
+# Orders 1/6 ARBITRATED 2026-12-27 (see AMHARIC_ROUTE_DRAFT.md addendum):
+# order 1 (A-suffix, <ä>) = ə, order 6 (E-suffix, <ə>) = ɨ for Amharic.
+# Sources: Amharic phonology inventory (<ə> /ɨ/, <ä> /ə/) + fidel chart
+# (order-6 column [ɨ], order-1 column [ə]); Ge'ez script page: "the ə (/ɨ/)
+# form is used (the character in the sixth column)". Unicode CV names are
+# not phonetic evidence. espeak-ng 1.52.0 --ipa=2 probe agrees (ጠ->tʼə, ጥ->tʼɨ).
 VOWELS = {
-    "A": ("1:A", "ɨ"), "U": ("2:U", "u"), "I": ("3:I", "i"),
-    "AA": ("4:AA", "a"), "EE": ("5:EE", "e"), "E": ("6:E", "ə"),
+    "A": ("1:A", "ə"), "U": ("2:U", "u"), "I": ("3:I", "i"),
+    "AA": ("4:AA", "a"), "EE": ("5:EE", "e"), "E": ("6:E", "ɨ"),
     "O": ("7:O", "o"),
 }
 # Draft vowel override inside labialized series (no U/O forms exist there;
-# the A-form is /a/-like, e.g. KWA, not /kʷɨ/). PENDING cross-check.
-LAB_VOWELS = {"A": "a", "I": "i", "AA": "a", "EE": "e", "E": "ə"}
+# the A-form is /a/-like, e.g. KWA, not /kʷə/). E-form follows the same
+# arbitrated order-6 value ɨ. Remaining overrides PENDING cross-check.
+LAB_VOWELS = {"A": "a", "I": "i", "AA": "a", "EE": "e", "E": "ɨ"}
 ORDER8_SUFFIXES = ("WAA", "WEE", "WA", "WI", "WE", "OA")
-ORDER8_VOWEL = {"WAA": "a", "WEE": "e", "WA": "a", "WI": "i", "WE": "ə", "OA": "a"}
+ORDER8_VOWEL = {"WAA": "a", "WEE": "e", "WA": "a", "WI": "i", "WE": "ɨ", "OA": "a"}
 CONS_LONGEST_FIRST = sorted(SERIES_IPA, key=len, reverse=True)
 VOWEL_SUFFIXES_LONGEST_FIRST = sorted([*VOWELS, *ORDER8_SUFFIXES], key=len, reverse=True)
 
@@ -115,8 +122,8 @@ def main():
                     raise ValueError(f"labialized series {cons} with unexpected suffix {suffix}")
                 order = f"lab:{order}"
             ipa, st = cons_ipa + vowel, status
-        if suffix == "E" and cons not in LABIALIZED_SERIES:
-            st += ";ORDER6_FINAL_SCHWA_DECISION_IN_MD"
+        if suffix in ("A", "E") and cons not in LABIALIZED_SERIES:
+            st += ";ORDER1_6_ARBITRATED_2026-12-27"
         rows.append([ch, f"U+{cp:04X}", name, cons, order, ipa, st])
 
     # asserts: every route char is NFC/NFD-stable and non-decomposing

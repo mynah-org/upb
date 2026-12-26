@@ -7,6 +7,37 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra Mac-only 2026-12-27 (zero SSH, zero GPU-h) — curriculum/allocator/residual-head pronti per LAN
+
+- **Budget**: invariato 222.552/380 (zero GPU-h; guard non toccato;
+  proposta dedup in review, NON deployata — checklist pre-deploy in
+  reviews/20261227_macwindow/NEON_RECONCILIATION.md §Q4).
+- **Curriculum capability-driven**: design + emendamento Neon §7
+  (T1 identita', T6 gate, T3->minima replay; due code GPU/CPU-unblock;
+  G-parent/G-replay; falsificatori corretti). Nessun training
+  selezionabile oggi: prima gli unblock CPU (ta joint probe, yo tone).
+- **Allocator replay**: implementato (experiments/prosody/) + sims
+  post-fix (pool 28-56 righe L=7..100, slope 0.224, hash 4907852d);
+  22 test verdi. Claim scalabilita' DECLASSATO a ipotesi (Neon: slope
+  costruito dalla famiglia sintetica). Falsificazione in LAN: audit
+  manifest reali + test cross-lingual + repetition-vs-diversity.
+  Vincoli EOS/durata NON enforced (esplicito nel report).
+- **Residual-head EOS**: screen implementato + fix bloccanti Neon
+  (leakage G2b/G2a, troncamento, Zw ceiling, co-gate attivo) PRIMA di
+  qualsiasi run reale; sintetici 5/5. Precondizioni LAN registrate
+  (dur_prior baseline, nested selection, controfattuale troncamento).
+- **Amharic**: ordini 1/6 arbitrati (1=<ä>=ə, 6=<ə>=ɨ; due fonti +
+  espeak concordi). Generatore+CSV corretti (diff 83 righe ordini 1/6).
+  Freeze-blocker rimosso; restano census CH e cross-check inventari.
+- **Neon High**: Q1/Q2/Q3/Q4 riconciliati in NEON_RECONCILIATION.md
+  (Q3 BLOCK->fix pre-run; Q2 provisional). Ledger invariato (460):
+  nessun finding empirico alterato, difetti solo in codice/design
+  nuovi mai eseguiti su dati reali.
+- **Prossima LAN (dgx1=UPB, dgx2=Duplex)**: Stage 0 CPU §13.33 +
+  audit allocator su manifest reali + precondizioni residual screen;
+  poi Stage 1 B1 solo se il drop Pareto e' confermato reale.
+  Rating owner A2 + oracle ES v2 ancora pendenti.
+
 ## Finestra Mac-only 2026-12-26 (zero SSH, zero GPU-h) — LAN window da preparare
 
 - **Budget**: formale 222.552/380 all'apertura (guard; caveat S72-11:

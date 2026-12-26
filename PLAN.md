@@ -1783,3 +1783,62 @@ LAN queue order (dgx1; dgx2 remains Pocket Duplex):
 Budget formal at window open: 222.552/380 used (guard reading;
 see S72-11 for non-monotonicity caveat). Owner ratings A2 + ES
 oracle v2 still pending.
+
+### 13.34 Mac window 2026-12-27 (zero SSH/GPU): curriculum, allocator, residual head, budget review, Amharic arbitration
+
+Deliverables in `reviews/20261227_macwindow/` (+ tools in
+`experiments/prosody/replay_allocator.py`, `tests/test_replay_allocator.py`,
+`experiments/r9/next/residual_head_screen.py`):
+
+- **Capability-driven curriculum** (`CURRICULUM_DESIGN.md` + §7 Neon
+  amendment): T1–T7 auditable terms with provenance; T1 = candidate
+  identity, T6 = fail-closed gate, T3 = replay-minima input, Pareto
+  axes (T2,T4,T5,T7); two queues (GPU SELECTABLE-only vs CPU-unblock by
+  expected unlocked candidates/CPU-day); gates G-parent + G-replay
+  feedback; STOP-harm at every dose, STOP-flat CI floor, FA plateau;
+  retirement requires phonetically adjacent challenge or auto-unretire;
+  saturation per-cell (axis needs H3). Falsifiers corrected (T5/T4
+  calibration; G-floor/G-data scope). No training selectable today:
+  CPU unblocks first (ta joint probe, yo tone instrument).
+- **Replay allocator implemented + sims** (`ALLOCATOR_SIMULATIONS.md`
+  with post-fix amendment): greedy vulnerability-weighted allocation
+  under the 6000-draw row-uniform law, fail-closed. Post-Neon-fix sims:
+  pools 28/51/54/52/56 rows at L=7…100, slope 0.224,
+  `RESULTS_SHA256 4907852d…` (supersedes 924a388c…). 22 tests pass.
+  Neon showed the slope is largely constructed by the synthetic family
+  (trait saturation, independent 50% holders, omitted languages, ~78×
+  repetition): scalability = hypothesis. LAN falsification battery:
+  real-manifest audit (0 GPU-h), cross-lingual trait-protection test,
+  repetition-vs-diversity test (see NEON_RECONCILIATION §Q2). EOS/
+  duration constraints NOT enforced (explicit in report) — LAN work.
+- **Residual-content head screen implemented** (`residual_head_screen.py`
+  + synthetic suite 5/5): (t,Lsym)-matched primary + active-speech
+  co-gate; Zw windowed-Z ceiling; MLP clock baselines; coverage-complete
+  primary restriction; G2a identity exclusion + lift-over-panel-baseline;
+  G2b identity exclusion. Neon blocking bugs fixed before any real run.
+  Accepted LAN preconditions: dur_prior/prompt-rate baseline, nested
+  arm selection, truncation counterfactual, bootstrap ≥1000.
+- **Budget guard**: independent review APPROVE WITH CHANGES (C1–C5 core
+  sound; P3/P4b retry-overlap double-counts remain — 7.0h/4.917h probes).
+  Neon Q4 additions (isfinite bounds, open_end partition test, realpath
+  dedup, corrections validation/sync, F11 verdict) recorded as
+  pre-deployment checklist in `NEON_RECONCILIATION.md` §Q4. Proposal
+  still NOT deployed; live guard untouched.
+- **Amharic orders 1/6 ARBITRATED**: order 1 ⟨ä⟩ = ə, order 6 ⟨ə⟩ = ɨ
+  for Amharic (Amharic phonology inventory + fidel chart; Geʽez script
+  "sixth column" = /ɨ/; espeak-ng probe agrees). Draft generator + CSV
+  corrected (diff confined to orders 1/6, 83 rows); addendum in
+  `reviews/20261226_macwindow/AMHARIC_ROUTE_DRAFT.md`. Freeze-blocker
+  removed; remaining freeze items unchanged.
+- **Neon High** (`NEON_PROMPT.md`/`NEON_ANSWER_raw.txt`/
+  `NEON_RECONCILIATION.md`): Q1 REVISE (fixed by amendment), Q2
+  PROVISIONAL ONLY (fixes applied; claim downgraded), Q3 BLOCK→fixed
+  pre-run, Q4 APPROVE WITH ADDITIONS (checklist recorded).
+
+LAN Stage 0 (dgx1 CPU, updated): §13.33 list PLUS allocator
+real-manifest audit; residual-screen preconditions (dur_prior baseline,
+nested selection, truncation counterfactual) before authoritative G1.
+Stage 1/2 unchanged. Budget unchanged 222.552/380 (zero GPU-h this
+window). STIT pin unchanged. dgx2 untouched (zero SSH). No ledger change:
+no empirical finding altered — defects were caught pre-run in new
+Mac-only code/designs, recorded here and in NEON_RECONCILIATION.
