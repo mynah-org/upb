@@ -1396,3 +1396,21 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   (drift vs erasure separable only with all three measures:
   orig-head, refit, pre-probe-on-post). Relevant to PLAST-style
   selective layer training retention claims.
+- Pocket Duplex W512/W513 prototypes (2026-12-27, PD ec79e28 +
+  0043630, synthetic controlled-impairment scope): W512 — recurrent
+  communication sidecars between byte-frozen specialists (neutral-
+  init incoming adapters, read-only specialist state, frozen orig
+  heads) match a trainable-receiver control (+0.110/+0.023/+0.297
+  vs solo masked) with clean retention by construction (bus-live =
+  solo clean; bus-disconnected costs only B −0.028). Structural
+  protection vs W510 forgetting: freeze the specialist, train the
+  sidecar; measure bus-dependence separately from retention.
+  W513 — emission triggering at matched rates: prediction-error
+  triggering fails (linear next-state predictor R²≈0 from stale
+  state; never beats periodic/random); message-change triggering
+  (emit when payload moved since last send) dominates all controls,
+  retaining ~97% of always-on gain at 53% message rate. Sender-side,
+  predictor-free. Design rule for staged-component traffic in UPB:
+  trigger on message novelty, not stale-state surprise. Track-D
+  PlanPlanner scaffolding (separate planning state, neutral parity,
+  suspend/resume-safe) unit-verified in PD; surrogate only.
