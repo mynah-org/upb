@@ -1,0 +1,23 @@
+{
+  "note": "PLAST step-size screen COMPLETE (2026-12-27 night, dgx1). Question: does L4@250 editing dominate L3@500 (localization advantage vs smaller step-size)? PER from *_preserve/recognition.json, upb_true_cfg2, n=100/lang. Real-speech floors: es 0.1088, de 0.1092.",
+  "cells": {
+    "L4-S11-E250":  {"per": 0.0922, "hit_max": 0.02},
+    "L4-S11-DE250": {"per": 0.1120, "hit_max": 0.05},
+    "L3-S11-E500":  {"per": 0.0881, "hit_max": 0.01},
+    "L3-S11-DE500": {"per": 0.1060, "hit_max": 0.06},
+    "L4-S11-E500":  {"per": 0.0930, "hit_max": 0.02},
+    "L4-S11-DE500": {"per": 0.1113, "hit_max": 0.07},
+    "L4-S23-E250":  {"per": 0.0930, "hit_max": 0.01},
+    "L4-S23-DE250": {"per": 0.1123, "hit_max": 0.04},
+    "L3-S23-E500":  {"per": 0.0922, "hit_max": 0.0},
+    "L3-S23-DE500": {"per": 0.0978, "hit_max": 0.03},
+    "L4-S23-E500":  {"per": 0.0890, "hit_max": 0.01},
+    "L4-S23-DE500": {"per": 0.1202, "hit_max": 0.03}
+  },
+  "verdict": {
+    "step_size_confound": "NOT SUPPORTED as sole explanation, but L4@250 does not dominate L3@500: ES S11 0.0922 vs 0.0881 (L3 better), DE S11 0.1120 vs 0.1060 (L3 better), ES S23 0.0930 vs 0.0922 (tie), DE S23 0.1123 vs 0.0978 (L3 better). Half-dose L4 is consistently at or behind L3@500.",
+    "localization_vs_full": "At matched @500: S11 L3 better both langs; S23 ES L4 0.0890 < L3 0.0922, DE L3 0.0978 << L4 0.1202. No consistent L4 advantage; DE retention favors L3.",
+    "interp_screen": "Pending queued PLAST-L4I gens (EMA-space alpha interp between L4@250 and L3@500-class update norms); verdict after those score.",
+    "adoption": "L3 remains the adoptable arm; L4-LRA NOT adopted on this screen. PLAST L1 encoder-only insufficiency for ES stands (prior night, replicated)."
+  }
+}
