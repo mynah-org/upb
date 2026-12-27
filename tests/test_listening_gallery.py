@@ -575,7 +575,7 @@ def test_prompt_and_generated_are_paired_inside_each_voice_container(tmp_path):
         row = [r for r in doc["rows"] if r["id"] == rid][0]
         prompt_src = row["prompt"]["audio"]["player"]
         gen_src = row["generated"]["audio"]["player"]
-        container = html_text.split(f'data-row="{rid}"', 1)[1].split('class="voice"', 1)[0] \
+        container = html_text.split(f'data-row="{rid}"', 1)[1].split('class="voice voice-box"', 1)[0] \
             .split('<details class="tech"', 1)[0]
         assert voice in html_text.split(f'data-row="{rid}"', 1)[1].split('class="tech"', 1)[0]
         assert container.index(prompt_src) < container.index(gen_src), (
@@ -679,7 +679,8 @@ def test_intro_diagram_topology_and_one_audio_at_a_time(tmp_path):
     html_text = (out / "index.html").read_text()
     how = html_text.split('class="how"', 1)[1].split("</section>", 1)[0]
     assert how.index("Input text") < how.index("IPA frontend") < how.index("<b>UPB</b>")
-    assert "Voice conditioning" in how
+    assert "Acoustic conditioning" in how
+    assert how.count("<b>UPB</b>") == 1  # one UPB node, both rows merge into it
     assert "does NOT pass through the IPA frontend" in how
     assert "may contain entirely different words" in how
     assert "Human reference" in how
@@ -706,3 +707,85 @@ def test_html_only_rebuild_from_pack_matches_rows_and_verifies(tmp_path):
     assert "How UPB works" in html_text
     for r in doc_b["rows"]:
         assert (rebuilt / r["generated"]["audio"]["player"]).is_file()
+
+
+# ------------------------------------------------ round-2 structural layout
+# (2026-12-27: mockup LAYOUTS implemented structurally — full-width page,
+# single-UPB diagram, horizontal player rows, voice rails, two-column
+# sentence cards. These tests pin the structure, not just labels.)
+
+def test_round2_full_width_page_and_horizontal_player_rows(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    for r in (a, b):
+        p = _wav(tmp_path / "src" / f"{r['id']}__prompt.wav", "sine")
+        r["prompt_wav"] = str(p)
+        r["prompt_rights"] = "redistributable"
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    # Page container: wide, not the old 920px centred column.
+    assert '<main class="page">' in html_text
+    assert "max-width:1240px" in html_text
+    assert "max-width:920px" not in html_text
+    # Cloning structure: target strip once at head, human strip, info
+    # strip, then a bordered voice box with a left rail per voice.
+    assert html_text.count('class="target-strip"') == 1
+    assert html_text.count('class="human-strip"') == 1
+    assert "All voices below generate the same sentence" in html_text
+    assert html_text.count('class="voice voice-box"') == 2
+    assert html_text.count('class="voice-rail"') == 2
+    # Horizontal player rows with role tones + recorded duration chips.
+    assert 'player-row tone-generated' in html_text
+    assert 'player-row tone-prompt' in html_text
+    assert 'player-row tone-reference' in html_text
+    import re as _re
+    assert _re.search(r'class="dur">\d+\.\d s<', html_text)
+    # Target reminder inside each voice box (mockup footer line).
+    assert html_text.count('class="trem"') == 2
+
+
+def test_round2_sentence_card_two_column_structure(tmp_path):
+    a, b = _generalization_pair(tmp_path, shared_prompt=True)
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert "One voice, different sentences" in html_text
+    assert html_text.count('class="sentence-grid"') == 2
+    assert html_text.count('class="sentence-left"') == 2
+    assert html_text.count('class="sentence-right"') == 2
+    assert html_text.count('class="sentence-foot"') == 2
+    assert "Input text" in html_text and "Input IPA" in html_text
+    assert "Sentence 1 of 2" in html_text and "Sentence 2 of 2" in html_text
+
+
+def test_round2_issue_chip_only_on_recorded_evidence(tmp_path):
+    clean = _row(tmp_path, "clean1")
+    capped = _row(tmp_path, "capx")
+    capped["hit_cap"] = True
+    out, _ = _run(tmp_path, [clean, capped])
+    html_text = (out / "index.html").read_text()
+    assert html_text.count("Generation limit reached") == 1
+    assert "issue-chip" in html_text
+    # Shortness alone never earns an issue chip (mockup-4 discipline):
+    short = {"id": "shortx", "measures": {"duration_s": 1.0,
+             "reference_duration_s": 2.5, "duration_ratio": 0.4,
+             "frames": 13, "hit_max_frames": False}}
+    assert lg._issue_chips(short) == ""
+
+
+def test_round2_standard_mode_hides_gains_and_owner_note_player_metadata(tmp_path):
+    # Owner round-2 fixes: durations must render before first play
+    # (preload="metadata", never 0:00/0:00), normalisation GAIN values
+    # live only in Advanced (.srcnote), and the owner-listening note is
+    # CSS-hidden outside Advanced mode.
+    a, b = _grouped_pair(tmp_path)
+    for r in (a, b):
+        p = _wav(tmp_path / "src" / f"{r['id']}__prompt.wav", "sine")
+        r["prompt_wav"] = str(p)
+        r["prompt_rights"] = "redistributable"
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert 'preload="none"' not in html_text
+    assert 'preload="metadata"' in html_text
+    import re as _re
+    for m in _re.finditer(r'class="normnote">(.*?)</p>', html_text, _re.S):
+        assert "gain" not in m.group(1).lower()
+    assert "body:not(.advanced) .owner-note{display:none}" in html_text

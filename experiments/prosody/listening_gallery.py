@@ -82,7 +82,14 @@ Generalization/prosody rows that share a *verified* identical prompt
 (prompt-audio SHA-256 from ``prompt_audio_sha256`` / the pack manifest,
 with compatible recorded prompt speakers) render as one same-voice
 group with the prompt shown once; rows whose prompts differ are never
-presented as same-voice. The page opens with the signal-flow diagram:
+presented as same-voice. Layout is structural (2026-12-27 round 2, from
+the design mockups): a full-width page container (~1240px) holding
+compact cards whose players are horizontal rows (label cell | native
+controls | waveform rendered from the played file + recorded-duration
+chip) — cloning cards are target/IPA strips + one human strip + bordered
+voice boxes with a left identity rail, and sentence cards are
+two-column (text/IPA left, player rows right) with an observed-lines
+footer; mobile stacks the same bordered containers vertically. The page opens with the signal-flow diagram:
 input text goes through the IPA frontend into UPB, while the voice
 prompt enters through voice conditioning only — it never passes
 through the IPA frontend and may say entirely different words. The
@@ -1234,11 +1241,15 @@ def _voice_label(r: dict[str, Any]) -> str:
 
 def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
                  empty_note: str, waveform: bool = True, label: str = "",
-                 role: str = "") -> str:
+                 sublabel: str = "", role: str = "") -> str:
+    """One horizontal player row: label cell | native controls | waveform.
+
+    The waveform is rendered from the exact file the player loads
+    (``audio["player"]`` in the staging pack) — never a substitute.
+    The duration chip comes from the recorded QC duration of that
+    same file (not from the mockups)."""
     audio = (role_entry or {}).get("audio")
     if audio:
-        # Waveform is rendered from the exact file the player loads
-        # (audio["player"] in the staging pack) — never a substitute.
         wave = _waveform_svg(staging, audio["player"]) if waveform else ""
         crop = ""
         if audio.get("crop"):
@@ -1249,15 +1260,32 @@ def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
         if audio.get("normalised"):
             norm = (f'<span class="muted"> loudness-normalised playback copy '
                     f'(gain {esc(audio["normalised"].get("gain_db"))} dB; raw retained)</span>')
-        label_html = f'<span class="plabel">{esc(label)}</span>' if label else ""
+        sub = f'<span class="psub">{esc(sublabel)}</span>' if sublabel else ""
+        label_html = f'<div class="plabel">{esc(label)}{sub}</div>' if label else ""
+        dur = ((role_entry or {}).get("qc") or {}).get("duration_s")
+        dur_html = (f'<span class="dur">{float(dur):.1f} s</span>'
+                    if isinstance(dur, (int, float)) and float(dur) > 0 else "")
         role_attr = f' data-role="{esc(role)}"' if role else ""
-        # File paths are Advanced-only (.srcnote is CSS-hidden unless
-        # body.advanced); standard mode shows only the discreet norm note.
-        return (f'<div class="player-row"{role_attr}>{label_html}'
-                f'<audio controls preload="none" src="{esc(audio["player"])}"></audio>{wave}'
+        # File paths and gain values are Advanced-only (.srcnote is
+        # CSS-hidden unless body.advanced); standard mode shows only a
+        # gain-free discreet norm note. preload="metadata" so durations
+        # render before first play (round-2 owner fix for 0:00/0:00).
+        norm_std = ('<span class="muted"> loudness-normalised playback copy; raw retained</span>'
+                    if audio.get("normalised") else "")
+        return (f'<div class="player-row tone-{esc(role or "plain")}"{role_attr}>{label_html}'
+                f'<audio controls preload="metadata" src="{esc(audio["player"])}"></audio>'
+                f'<div class="pwave">{wave}{dur_html}</div>'
                 f'<p class="srcnote">{esc(audio["player"])}{norm}{crop}</p>'
-                f'<p class="normnote">{norm.strip()}{crop}</p></div>')
+                f'<p class="normnote">{norm_std}</p></div>')
     return f'<p class="muted">{esc(empty_note)}</p>'
+
+
+# Role label cells (mockup structure: who/what each row is, one line + sub).
+PLAYER_LABELS = {
+    "reference": ("Human reference", "Natural recording of the target sentence"),
+    "prompt": ("Voice prompt — speaker reference", "Selects the voice only — may say different words"),
+    "generated": ("UPB generated speech", "Model output (same target sentence)."),
+}
 
 
 def _prompt_transcript_html(r: dict[str, Any]) -> str:
@@ -1276,46 +1304,55 @@ def _prompt_transcript_html(r: dict[str, Any]) -> str:
     return ""
 
 
+_PERSON_ICON = ('<svg class="vicon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+                '<circle cx="12" cy="8" r="4" fill="none" stroke="#38bdf8" stroke-width="1.8"/>'
+                '<path d="M4 20c1.2-3.6 4.2-5.4 8-5.4s6.8 1.8 8 5.4" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/></svg>')
+
+
+def _role_player(staging: Path | None, r: dict[str, Any], role: str) -> str:
+    label, sub = PLAYER_LABELS[role]
+    entry = r.get(role) or {}
+    empty = {"prompt": "",
+             "generated": "No playable generated audio for this row (see Technical details).",
+             "reference": ""}[role]
+    return _player_html(staging, entry, empty_note=empty, label=label,
+                        sublabel=sub, role=role)
+
+
 def _voice_row_html(r: dict[str, Any], staging: Path | None, *, human: bool = False,
-                    ref_row: dict[str, Any] | None = None) -> str:
+                    ref_row: dict[str, Any] | None = None,
+                    target_text: str = "") -> str:
+    """Cloning voice box: left rail (voice identity) + right player rows.
+
+    Prompt first, generated second, inside this voice's own bordered
+    container — the pairing is by row id (manifest), never by position
+    in a list."""
     if human:
         src = ref_row or r
-        note = ""
         if not ((src.get("reference") or {}).get("audio")):
-            note = '<p class="muted">Human recording exists in the source pool but is not embedded here (licence record or audio QC — see Technical details).</p>'
-            player = ""
-        else:
-            player = _player_html(staging, src.get("reference"), empty_note="",
-                                  label="Human reference — natural recording of the target sentence",
-                                  role="reference")
-        return (f'<div class="voice human">{player}{note}</div>')
+            return ('<p class="muted">Human recording exists in the source pool but is not '
+                    'embedded here (licence record or audio QC — see Technical details).</p>')
+        return _role_player(staging, src, "reference")
     label = _voice_label(r)
     ckpt_sub = ""
     if r.get("checkpoint_label") and str(r["checkpoint_label"]) != label:
         ck = str(r["checkpoint_label"])
         ck_short = ck if len(ck) <= 60 else ck[:57] + "…"
-        ckpt_sub = f' <span class="muted">· {esc(ck_short)}</span>'
+        ckpt_sub = f' <span class="ckpt">· {esc(ck_short)}</span>'
     notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
     measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
-    # Prompt first, generated second, inside this voice's own container:
-    # the pairing is by row id (manifest), never by position in a list.
     prompt_entry = r.get("prompt") or {}
     if prompt_entry.get("audio"):
-        prompt_html = ('<div class="prompt">'
-                       + _player_html(staging, prompt_entry, empty_note="",
-                                      label="Voice prompt — speaker reference (may say different words)",
-                                      role="prompt")
-                       + _prompt_transcript_html(r)
-                       + '</div>')
+        prompt_html = _role_player(staging, r, "prompt") + _prompt_transcript_html(r)
     else:
         prompt_html = ('<p class="muted small">Voice prompt audio not embedded '
                        '(rights/metadata — see Technical details).</p>'
                        + _prompt_transcript_html(r))
-    gen_html = _player_html(staging, r.get("generated"),
-                            empty_note="No playable generated audio for this row (see Technical details).",
-                            label="UPB generated speech", role="generated")
-    return (f'<div class="voice" data-row="{esc(r.get("id"))}"><div class="vlabel">{esc(label)}{ckpt_sub}</div>'
-            f'{prompt_html}{gen_html}{notes}{measured}</div>')
+    trem = f'<p class="trem">Target: <span dir="auto">“{esc(target_text)}”</span></p>' if target_text else ""
+    return (f'<div class="voice voice-box" data-row="{esc(r.get("id"))}">'
+            f'<div class="voice-rail">{_PERSON_ICON}<div class="vlabel">{esc(label)}{ckpt_sub}</div></div>'
+            f'<div class="voice-main">{_issue_chips(r)}{prompt_html}{_role_player(staging, r, "generated")}'
+            f'{trem}{notes}{measured}</div></div>')
 
 
 def _details_html(group_rows: list[dict[str, Any]], identity: dict[str, Any]) -> str:
@@ -1472,39 +1509,60 @@ def _human_html(rows: list[dict[str, Any]], group_rows: list[dict[str, Any]],
     return ""
 
 
+def _issue_chips(r: dict[str, Any]) -> str:
+    """Evidence-only attention chips (mockup-4 pattern, real data only):
+    frame-cap FAIL, reference content mismatch, ASR possible-missing.
+    Nothing is labelled an issue from length alone."""
+    chips = []
+    if r.get("hit_cap") or _verdict(r, "tts_completion").get("verdict") == "FAIL":
+        chips.append('<span class="issue-chip">Generation limit reached — check the ending</span>')
+    if _verdict(r, "content_match").get("verdict") == "FAIL":
+        chips.append('<span class="issue-chip">Reference mismatch — comparison inconclusive</span>')
+    if _missing_words(r):
+        chips.append('<span class="issue-chip">Possible missing words (ASR) — listen to confirm</span>')
+    return f'<div class="issue-row">{"".join(chips)}</div>' if chips else ""
+
+
 def _sentence_card_html(r: dict[str, Any], staging: Path | None, *,
                         identity: dict[str, Any], show_prompt: bool = True,
                         heading: str = "") -> str:
-    """One sentence: own text/IPA, prompt (unless shared at group head),
-    human reference, generated speech, observed/measured lines."""
-    text, ipa_line = _head_text_ipa([r])
+    """One sentence card (mockup-3 structure): left column carries the
+    example's own text + sent IPA; right column carries the horizontal
+    player rows (prompt unless shared at the group head, human
+    reference, generated); footer carries observed/measured lines with
+    Technical details at the right."""
+    text = _display_text(r) or ""
+    ipa = r.get("used_ipa") or r.get("expected_ipa")
+    ipa_html = (f'<p class="ipa-chip"><code dir="auto">{esc(ipa)}</code></p>' if ipa
+                else '<p class="muted small">Sent IPA not recorded.</p>')
+    chips = _issue_chips(r)
     held = ""
     if r.get("held_out") is True:
         held = '<span class="held">Held-out sentence (manifest flag)</span>'
     elif r.get("held_out"):
         held = '<span class="held">Held-out: as recorded in manifest</span>'
-    head = f'<h4>{esc(heading)}</h4>' if heading else ""
+    head = f'<span class="ex-chip">{esc(heading)}</span>' if heading else ""
     prompt_html = ""
     if show_prompt:
-        prompt_entry = r.get("prompt") or {}
-        if prompt_entry.get("audio"):
-            prompt_html = (_player_html(staging, prompt_entry, empty_note="",
-                                        label="Voice prompt — speaker reference (may say different words)",
-                                        role="prompt")
-                           + _prompt_transcript_html(r))
+        if ((r.get("prompt") or {}).get("audio")):
+            prompt_html = _role_player(staging, r, "prompt") + _prompt_transcript_html(r)
         else:
             prompt_html = ('<p class="muted small">Voice prompt audio not embedded '
                            '(rights/metadata — see Technical details).</p>'
                            + _prompt_transcript_html(r))
     ref_html = _human_html([r], [r], staging)
-    gen_html = _player_html(staging, r.get("generated"),
-                            empty_note="No playable generated audio for this row (see Technical details).",
-                            label="UPB generated speech", role="generated")
     notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
     measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
-    return (f'<div class="sentence" data-row="{esc(r.get("id"))}">{head}{held}'
-            f'{_req_html(text)}{ipa_line}{prompt_html}{ref_html}{gen_html}'
-            f'{notes}{measured}{_details_html([r], identity)}</div>')
+    return (f'<div class="sentence" data-row="{esc(r.get("id"))}">{chips}'
+            f'<div class="sentence-grid">'
+            f'<div class="sentence-left">{head}{held}'
+            f'<div class="slabel">Input text</div>{_req_html(text)}'
+            f'<div class="slabel">Input IPA</div>{ipa_html}</div>'
+            f'<div class="sentence-right">{prompt_html}{ref_html}'
+            f'{_role_player(staging, r, "generated")}</div>'
+            f'</div>'
+            f'<div class="sentence-foot"><div class="snotes">{notes}{measured}</div>'
+            f'{_details_html([r], identity)}</div></div>')
 
 
 def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
@@ -1541,16 +1599,28 @@ def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
         if not _shared_text_ipa(shown):
             return "".join(
                 _demo_card_html([r], section_cap, identity, staging) for r in shown)
-        text, ipa_line = _head_text_ipa(shown)
+        text, _ipa_line = _head_text_ipa(shown)
         banners = _reference_banner(shown, group_rows, current)
+        rep_ipa = next((r for r in shown if r.get("used_ipa") or r.get("expected_ipa")), None)
+        ipa_cell = ""
+        if rep_ipa is not None:
+            ipa_val = rep_ipa.get("used_ipa") or rep_ipa.get("expected_ipa")
+            ipa_lab = "Phonetic input (IPA) — sent" if rep_ipa.get("used_ipa") \
+                else "Phonetic input (IPA) — expected"
+            ipa_cell = (f'<div class="target-cell ipa-cell"><span class="ipa-badge">IPA</span>'
+                        f'<div><div class="slabel">{ipa_lab}</div>'
+                        f'<code dir="auto">{esc(ipa_val)}</code></div></div>')
+        target_strip = (
+            f'<div class="target-strip"><div class="target-cell">'
+            f'<div class="slabel">Target text (input)</div>{_req_html(text)}</div>'
+            f'{ipa_cell}</div>')
         return (f'<article class="demo-card cloning" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
-                f'{eyebrow}<h3>{esc(title)}</h3>'
-                f'<p class="group-note">Every voice below generated this same '
-                f'sentence. Each voice prompt only chooses whose voice to use — '
-                f'it may say entirely different words.</p>'
-                f'{_req_html(text)}{ipa_line}{banners}'
-                f'{_human_html(shown, group_rows, staging)}'
-                + "".join(_voice_row_html(r, staging) for r in shown)
+                f'{eyebrow}<h3 class="card-title">{esc(title)}</h3>'
+                f'{target_strip}{banners}'
+                f'<div class="human-strip">{_human_html(shown, group_rows, staging)}</div>'
+                f'<p class="info-strip">All voices below generate the same sentence. '
+                f'Voice prompts only determine the speaker’s voice.</p>'
+                + "".join(_voice_row_html(r, staging, target_text=text) for r in shown)
                 + f'{adv_html}{_details_html(group_rows, identity)}</article>')
     # --- same-voice generalization/prosody group (verified prompt).
     if section_cap in ("generalization", "prosody_completion") and _same_prompt(shown):
@@ -1558,7 +1628,8 @@ def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
         prompt_html = ""
         if (rep.get("prompt") or {}).get("audio"):
             prompt_html = (_player_html(staging, rep.get("prompt"), empty_note="",
-                                        label="Shared voice prompt — the same recording conditions every sentence below",
+                                        label="Shared voice prompt",
+                                        sublabel="Used for every sentence below",
                                         role="prompt")
                            + _prompt_transcript_html(rep))
         spk = next((str(r["prompt_speaker"]) for r in shown if r.get("prompt_speaker")), "")
@@ -1666,29 +1737,28 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
                 n_players += 1
     gen_cfg = identity.get("generation_config") or {}
     cfg_line = ", ".join(f"{k}={v}" for k, v in sorted(gen_cfg.items())) or "not recorded"
+    # Compact single-UPB diagram (round-2 layout): one UPB node spanning
+    # both rows; the prompt path merges into the SAME node via acoustic
+    # conditioning — there is no second UPB box.
     how = (
         '<section class="how" aria-label="How UPB works">'
-        '<h2>How UPB works</h2>'
-        '<p class="how-sub">One shared phonetic backbone. Different languages, sentences and voices.</p>'
-        '<div class="how-flow">'
+        '<div class="how-head"><h2>How UPB works</h2>'
+        '<p>One shared phonetic backbone — different languages, sentences and voices.</p></div>'
+        '<div class="how-grid">'
         '<div class="how-box"><b>Input text</b><span>What to say</span></div>'
-        '<span class="how-arrow" aria-hidden="true">→</span>'
-        '<div class="how-box"><b>IPA frontend</b><span>Pronunciation input (/ipa/)</span></div>'
-        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-arrow" aria-hidden="true">→</div>'
+        '<div class="how-box"><b>IPA frontend</b><span>Pronunciation (/ipa/)</span></div>'
+        '<div class="how-arrow" aria-hidden="true">→</div>'
         '<div class="how-box upb"><b>UPB</b><span>Shared phonetic backbone</span></div>'
-        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-arrow" aria-hidden="true">→</div>'
         '<div class="how-box"><b>Generated speech</b><span>Model output</span></div>'
+        '<div class="how-box"><b>Voice prompt</b><span>Whose voice to use — may say different words</span></div>'
+        '<div class="how-arrow" aria-hidden="true">→</div>'
+        '<div class="how-box"><b>Acoustic conditioning</b><span>Voice + prosody only</span></div>'
+        '<div class="how-arrow" aria-hidden="true">→</div>'
+        '<div class="how-merge">joins the same UPB node directly — does NOT pass through the IPA frontend</div>'
         '</div>'
-        '<div class="how-flow" style="margin-top:.45rem">'
-        '<div class="how-box"><b>Voice prompt</b><span>Whose voice to use — a short recording, possibly saying entirely different words</span></div>'
-        '<span class="how-arrow" aria-hidden="true">→</span>'
-        '<div class="how-box"><b>Voice conditioning</b><span>Voice and prosody only</span></div>'
-        '<span class="how-arrow" aria-hidden="true">→</span>'
-        '<div class="how-box upb"><b>UPB</b><span>Joins here directly — the voice prompt does NOT pass through the IPA frontend</span></div>'
-        '</div>'
-        '<div class="how-flow" style="margin-top:.45rem">'
-        '<div class="how-box"><b>Human reference</b><span>A separate recording of the target sentence, for comparison only — never an input to generation</span></div>'
-        '</div>'
+        '<div class="how-human"><b>Human reference</b><span>Separate recording of the target sentence — comparison only, never an input to generation.</span></div>'
         '<p class="how-note">The voice prompt may contain entirely different words '
         'from the target sentence; it only conditions the voice and its prosody. '
         'The words spoken always come from the input text, via the IPA frontend.</p>'
@@ -1710,15 +1780,16 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UPB — Universal Phonetic Backbone · listening gallery</title>
 <style>
-body{{font-family:system-ui,-apple-system,sans-serif;max-width:920px;margin:0 auto;padding:1rem;background:#0b1220;color:#e5e7eb;line-height:1.45}}
+body{{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#0b1220;color:#e5e7eb;line-height:1.45}}
+.page{{max-width:1240px;margin:0 auto;padding:1.1rem 1.25rem 2rem}}
 h1{{font-size:1.55rem;margin:.2rem 0 .3rem}}h2{{margin-top:1.8rem;font-size:1.15rem}}h3{{font-size:1.02rem;margin:.15rem 0 .35rem}}
-.subtitle{{color:#cbd5e1;margin:.2rem 0 .6rem;max-width:46rem}}
+.subtitle{{color:#cbd5e1;margin:.2rem 0 .6rem}}
 .badges{{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}}
 .badge{{display:inline-block;border-radius:999px;padding:.18rem .7rem;font-size:.8rem;background:#1e3a8a;color:#dbeafe}}
 .badge.offline{{background:#134e4a;color:#ccfbf1}}
 .model-line{{color:#94a3b8;font-size:.88rem;margin:.35rem 0}}
 .muted{{color:#94a3b8;font-size:.86rem}}code{{color:#bfdbfe;word-break:break-word}}
-.blurb{{color:#94a3b8;font-size:.9rem;margin:.15rem 0 .5rem;max-width:46rem}}
+.blurb{{color:#94a3b8;font-size:.9rem;margin:.15rem 0 .5rem}}
 .controls{{position:sticky;top:0;background:#0b1220;padding:.6rem 0;z-index:3;display:flex;gap:.6rem;flex-wrap:wrap;align-items:end;border-bottom:1px solid #1e293b}}
 .controls label{{display:flex;flex-direction:column;font-size:.82rem;color:#94a3b8;gap:.15rem;flex:1 1 150px;min-width:0}}
 select,button{{font-size:1rem;padding:.45rem .6rem;border-radius:8px;border:1px solid #334155;background:#111c30;color:#e5e7eb;min-height:44px;min-width:0;max-width:100%}}
@@ -1758,6 +1829,7 @@ body.advanced .srcnote{{display:block}}
 .held{{display:inline-block;font-size:.74rem;color:#a5f3fc;border:1px solid #155e75;border-radius:999px;padding:.1rem .55rem;margin:.2rem 0}}
 .measured{{color:#cbd5e1;font-size:.86rem;margin:.25rem 0}}
 .owner-note{{background:#2b2110;border-left:4px solid #f59e0b;padding:.5rem .7rem;font-size:.88rem;margin:.5rem 0}}
+body:not(.advanced) .owner-note{{display:none}}
 .prompt-tr{{font-size:.84rem;margin:.2rem 0}}
 .muted.small{{font-size:.78rem}}
 .note{{color:#fca5a5;font-size:.87rem;margin:.3rem 0}}
@@ -1771,8 +1843,71 @@ details summary{{cursor:pointer;color:#93c5fd;font-size:.9rem;padding:.3rem 0}}
 dl{{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.15rem .8rem;font-size:.84rem;margin:.4rem 0}}
 dt{{color:#94a3b8}}dd{{margin:0;word-break:break-word}}
 .techrow h5{{margin:.7rem 0 .2rem;font-size:.9rem}}
-@media (max-width:640px){{body{{padding:.7rem}}h1{{font-size:1.3rem}}.req{{font-size:1.08rem}}dl{{grid-template-columns:1fr}}dt{{margin-top:.35rem}}select{{max-width:52vw}}.how-arrow{{display:none}}.how-box{{flex-basis:100%}}audio{{height:44px}}}}
+/* ---- round-2 structural layout (mockup hierarchy, real data) ---- */
+.card-title{{font-size:1.4rem;margin:.15rem 0 .35rem}}
+.slabel{{color:#94a3b8;font-size:.8rem;margin:.35rem 0 .1rem}}
+/* compact single-UPB diagram */
+.how{{padding:.6rem .8rem;margin:.5rem 0}}
+.how-head{{display:flex;gap:.9rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.45rem}}
+.how-head h2{{margin:0;font-size:1.05rem}}
+.how-head p{{margin:0;color:#94a3b8;font-size:.88rem}}
+.how-grid{{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr auto 1fr;gap:.35rem;align-items:stretch}}
+.how-grid .how-box{{padding:.4rem .6rem}}
+.how-grid .upb{{grid-row:1/3;grid-column:5;display:flex;flex-direction:column;justify-content:center}}
+.how-merge{{grid-column:6/8;align-self:center;font-size:.8rem;color:#7dd3fc}}
+.how-human{{margin-top:.4rem;border:1px solid #334155;border-radius:10px;background:#111c30;padding:.4rem .7rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:baseline}}
+.how-human span{{color:#94a3b8;font-size:.82rem}}
+.how-note{{font-size:.85rem;margin:.4rem 0 .05rem}}
+/* horizontal player rows: label | controls | waveform+duration */
+.player-row{{display:grid;grid-template-columns:minmax(170px,250px) minmax(200px,1fr) minmax(180px,320px);gap:.35rem .9rem;align-items:center;border:1px solid #1e293b;border-radius:10px;padding:.45rem .7rem;margin:.45rem 0;background:#0d1729}}
+.player-row.tone-generated{{border-color:#155e75;background:#0a2233}}
+.player-row.tone-generated .plabel{{color:#67e8f9}}
+.plabel{{font-weight:600;font-size:.92rem;color:#e2e8f0;min-width:0}}
+.psub{{display:block;font-weight:400;font-size:.78rem;color:#94a3b8;margin-top:.12rem}}
+.pwave{{display:flex;align-items:center;gap:.6rem;min-width:0}}
+.pwave .wave{{flex:1;height:32px;margin:0}}
+.dur{{flex:0 0 auto;color:#cbd5e1;font-size:.82rem;border:1px solid #334155;border-radius:999px;padding:.1rem .55rem;background:#111c30}}
+.player-row .srcnote,.player-row .normnote{{grid-column:1/-1}}
+/* cloning: target strip, human strip, info strip, voice boxes with rail */
+.target-strip{{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #1e3a5f;border-radius:12px;background:#0d1830;margin:.5rem 0;overflow:hidden}}
+.target-cell{{padding:.6rem .9rem;min-width:0}}
+.target-cell+.target-cell{{border-left:1px solid #1e3a5f}}
+.ipa-cell{{display:flex;gap:.7rem;align-items:center}}
+.ipa-badge{{flex:0 0 auto;border:1.5px solid #38bdf8;color:#38bdf8;border-radius:8px;padding:.25rem .5rem;font-weight:700;font-size:.85rem}}
+.ipa-cell code{{color:#7dd3fc;font-size:1rem}}
+.target-cell .req{{font-size:1.25rem;margin:.1rem 0}}
+.human-strip{{border:1px solid #1e3a5f;border-radius:12px;background:#0d1830;padding:.15rem .7rem;margin:.5rem 0}}
+.human-strip .player-row{{border:none;background:none;margin:.25rem 0;padding-left:0;padding-right:0}}
+.info-strip{{border:1px solid #155e75;border-radius:10px;background:#082f3f;color:#a5f3fc;text-align:center;padding:.5rem .8rem;font-size:.9rem;margin:.5rem 0}}
+.voice-box{{display:grid;grid-template-columns:195px 1fr;border:1px solid #1e3a5f;border-radius:12px;margin:.7rem 0;background:#0d1830;overflow:hidden}}
+.voice-rail{{border-right:1px solid #1e3a5f;display:flex;flex-direction:column;gap:.45rem;justify-content:center;padding:.8rem .9rem;min-width:0}}
+.voice-rail .vlabel{{margin:0}}
+.voice-rail .ckpt{{color:#94a3b8;font-weight:400;font-size:.8rem}}
+.voice-main{{padding:.3rem .8rem .55rem;min-width:0}}
+.trem{{color:#94a3b8;font-size:.85rem;font-style:italic;margin:.25rem 0}}
+/* sentence cards: two columns + footer */
+.sentence{{border:1px solid #25476b;border-radius:12px;background:#0d1830;padding:.7rem .9rem;margin:.7rem 0}}
+.sentence-grid{{display:grid;grid-template-columns:minmax(230px,5fr) 7fr}}
+.sentence-left{{border-right:1px solid #1e3a5f;padding-right:1rem;min-width:0}}
+.sentence-right{{padding-left:1rem;min-width:0}}
+.sentence-right .player-row{{margin:.35rem 0}}
+.sentence-left .req{{font-size:1.3rem}}
+.ipa-chip{{margin:.15rem 0 .3rem}}
+.ipa-chip code{{border:1px solid #334155;border-radius:999px;padding:.22rem .75rem;display:inline-block;background:#111c30;color:#7dd3fc}}
+.ex-chip{{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:#dbeafe;background:#1e3a8a;border-radius:8px;padding:.18rem .6rem;margin:.1rem .4rem .3rem 0}}
+.sentence-foot{{display:flex;gap:1rem;align-items:flex-start;border-top:1px solid #1e293b;margin-top:.55rem;padding-top:.3rem}}
+.sentence-foot .snotes{{flex:1;min-width:0}}
+.sentence-foot details.tech{{flex:0 0 auto;margin-top:0}}
+.issue-row{{margin-bottom:.45rem}}
+.issue-chip{{display:inline-block;background:#3a2a08;border:1px solid #92400e;color:#fcd34d;border-radius:999px;padding:.22rem .7rem;font-size:.8rem;font-weight:600;margin:.1rem .4rem .1rem 0}}
+@media (max-width:760px){{.page{{padding:.8rem .7rem 1.6rem}}h1{{font-size:1.3rem}}.req{{font-size:1.08rem}}dl{{grid-template-columns:1fr}}dt{{margin-top:.35rem}}select{{max-width:52vw}}audio{{height:44px}}
+.how-grid{{grid-template-columns:1fr}}.how-grid .upb{{grid-row:auto;grid-column:auto}}.how-arrow{{display:none}}.how-merge{{grid-column:auto}}
+.target-strip{{grid-template-columns:1fr}}.target-cell+.target-cell{{border-left:none;border-top:1px solid #1e3a5f}}
+.voice-box{{grid-template-columns:1fr}}.voice-rail{{flex-direction:row;align-items:center;border-right:none;border-bottom:1px solid #1e3a5f}}
+.sentence-grid{{grid-template-columns:1fr}}.sentence-left{{border-right:none;padding-right:0}}.sentence-right{{padding-left:0}}
+.player-row{{grid-template-columns:1fr}}.sentence-foot{{flex-direction:column}}}}
 </style></head><body>
+<main class="page">
 <h1>UPB — Universal Phonetic Backbone</h1>
 <p class="subtitle">{esc(subtitle)}</p>
 <div class="badges"><span class="badge">{esc(status)}</span><span class="badge offline">Offline audio demo</span></div>
@@ -1785,6 +1920,7 @@ dt{{color:#94a3b8}}dd{{margin:0;word-break:break-word}}
 <span id="count" class="muted"></span></div>
 {sections_html}
 {about}
+</main>
 <script>
 function upd(){{var l=document.getElementById('f_lang').value,c=document.getElementById('f_demo').value,adv=document.body.classList.contains('advanced'),n=0;
 document.querySelectorAll('.demo-card').forEach(function(card){{var ok=(!l||card.dataset.lang==l)&&(!c||card.dataset.cap==c);card.style.display=ok?'':'none';

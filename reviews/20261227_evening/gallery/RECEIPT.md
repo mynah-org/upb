@@ -190,3 +190,113 @@ separate ASR/PER metrics pass over all rows, and full-build QC (CPU).
 - Same-voice group rendering against real pack data (no verified group
   exists in current data; covered by synthetic tests only).
 - The ≤1 GPU-h estimate (no worker timing was measured in this task).
+
+---
+
+# ADDENDUM — Round 2 (owner rejected v1 presentation; structural layout)
+
+Owner verdict on v1 (committed `b964a8b3`): labels improved but the page
+was still a vertical sequence of players — no structural reorganization.
+Round 2 implements the mockup LAYOUTS structurally in the same canonical
+`experiments/prosody/listening_gallery.py` (no parallel generator, no new
+audio). Round-1 history above is unchanged.
+
+## Preview v2
+
+`~/Downloads/UPB_listening_20261227_preview2/` (+ `.zip` alongside),
+built offline via `--from-pack` from the same source pack with the same
+identity overlay; v1 preview dir preserved (its `index.html`/audio were
+never modified; its screenshots were briefly overwritten by a misdirected
+capture and then re-rendered byte-identical from the v1 page).
+
+## Structural changes
+
+- **Page container:** `<main class="page">`, `max-width:1240px` (measured
+  1280px incl. padding at a 1470px viewport), killing the 920px centred
+  column. Mobile (≤760px) stacks columns vertically inside the same
+  bordered containers (voice-box/sentence/player-row grids → 1 column).
+- **Intro diagram:** compact CSS grid with ONE UPB node (`grid-row:1/3`):
+  Input text → IPA frontend → UPB → Generated speech on row 1; Voice
+  prompt → Acoustic conditioning → merges into the same UPB node on
+  row 2 (`does NOT pass through the IPA frontend`); Human reference as a
+  slim comparison-only strip. Measured height 291px — the first screen
+  also shows controls and the first cloning card. The old two-UPB-box
+  diagram is gone (exactly one `<b>UPB</b>` node; test-pinned).
+- **Players are horizontal rows everywhere:** grid `label cell | native
+  controls | waveform + duration chip`. The duration chip is the
+  recorded QC `duration_s` of the played file (198/198 present), never a
+  mockup value. Generated rows carry the cyan tone (mockup highlight).
+- **Voice cloning (“one sentence, different voices”):** group head is now
+  a two-cell target strip (Target text | IPA badge + sent IPA), one
+  full-width human-reference strip, a centred info strip, then bordered
+  voice boxes: left identity rail (person icon + voice label, vertical
+  divider) and right stacked prompt/generated player rows with a
+  `Target: …` reminder line. 18 target strips, 54 voice boxes/rails.
+- **Same-voice / sentence cards (“one voice, different sentences”):**
+  two-column grid — left: example chip, Input text, Input IPA chip;
+  right: prompt (unless shared at head) / human / generated player rows;
+  footer: observed+measured lines left, Technical details right.
+  Evidence-only attention chips (frame-cap FAIL, reference content
+  mismatch, ASR possible-missing-words) appear in sentence cards and
+  voice boxes; in the current data zero chips render (no such evidence
+  recorded) and shortness alone never earns one.
+- Semantics from round 1 are preserved: grouping fail-closed rules,
+  one not-measured line per recording, hidden paths in standard mode,
+  one-audio-at-a-time, waveforms from the played files.
+
+## Tests (verbatim output)
+
+```
+$ python3 -m pytest -q tests/test_listening_gallery.py tests/test_gallery_coverage.py
+51 passed in 0.99s
+```
+
+New round-2 tests pin: full-width page + no 920px column, target/human
+strips, voice-box count/rails, player-row tones + duration chips,
+two-column sentence structure (`Sentence i of N` chips), single-UPB
+diagram, and issue-chip-only-on-evidence (incl. the shortness negative).
+Two round-1 assertions updated for the new structure (voice-box class,
+“Acoustic conditioning” label).
+
+## Browser verification (extent, round 2)
+
+Real headless Chrome (CDP) on preview2 `file://` at 1470px and 390px:
+page width 1280px measured; diagram height 291px; 1 UPB node; player-row
+3 columns / sentence-grid 2 / voice-box 2 on desktop, voice-box 1 column
+on mobile with no horizontal overflow; 42 cards, 198 audio elements,
+0 broken, 198 duration chips; playback exclusivity re-verified (second
+`play()` paused the first, exactly 1 playing); IT filter → 6 cards.
+Screenshots `screenshot_desktop/cloning/prosody/mobile.png` in preview2
+were visually inspected and match the mockup hierarchy (wide container,
+horizontal rows, rails, two-column sentence cards).
+NOT verified (unchanged from round 1): Safari, human listening
+judgement, worker-side full build, same-voice rendering on real data
+(still no verified group in the source data; synthetic tests cover it).
+
+## Files changed in round 2 (not committed)
+
+- `experiments/prosody/listening_gallery.py` — layout restructure only
+  (render/CSS; pipeline, verdicts, grouping semantics unchanged).
+- `tests/test_listening_gallery.py` — 2 assertions updated, 3 structural
+  tests added.
+- `docs/RESEARCH_TOOLS.md` §27 — layout described, test count 48 → 51.
+- This addendum. `AGENTS.md` unchanged in round 2 (round-1 sentence stands).
+
+## Round-2 coordinator fixes (2026-12-27, after owner rejection of v1 layout)
+
+Owner verdict on v1: NOT APPROVED (labels only, no structural
+reorganization). Round 2 implemented the mockup layouts (full-width
+1240px page, single-UPB-node compact diagram, bordered voice boxes,
+two-column sentence cards). Coordinator screenshot review of preview2
+found three residual standard-mode leaks, fixed surgically in the
+canonical generator: (1) normalisation gain values moved to Advanced
+only (.srcnote); standard normnote is gain-free. (2) Owner-listening
+note CSS-hidden outside Advanced (body:not(.advanced) .owner-note).
+(3) preload="none" -> "metadata" so durations render before play
+(0:00/0:00 fix; duration chips already present). New regression test
+test_round2_standard_mode_hides_gains_and_owner_note_player_metadata.
+Preview2 index.html regenerated offline via --from-pack (no new
+audio); standard/research screenshots re-verified by coordinator in
+headless Chrome. Known remaining deviation vs brief §2 text: voice
+pairs render as stacked rows with a left identity rail (as in mockup
+2 itself) rather than literal left/right columns.
