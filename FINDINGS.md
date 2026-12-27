@@ -1414,3 +1414,19 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   trigger on message novelty, not stale-state surprise. Track-D
   PlanPlanner scaffolding (separate planning state, neutral parity,
   suspend/resume-safe) unit-verified in PD; surrogate only.
+- Pocket Duplex W514–W516 (2026-12-27, PD 6fd4bbd + 4a3b5c6,
+  synthetic scope): W514 — training with emission dropout shifts
+  the message-change accuracy/bandwidth frontier up at low rates
+  (C +0.060 at 11% message rate, drop50) with crossover ~50% rate;
+  measured timing shows hold policies are ~8% SLOWER than always-
+  send (bandwidth saved, compute not — sender still steps).
+  W515 — entropy-based receiver requests negative (receiver C
+  below solo; rolled requests = true requests; hybrid ≤ msgchg
+  frontier); learned queries remain open. W516 — late-join by
+  passive subscription: newcomer +0.115 tapping existing protocol
+  payloads, members bit-identical; sender removal degrades
+  gracefully (A −0.028/B −0.046). PlanPlanner v2 (versioned plan
+  revision, intended/generated/played accounting) unit-verified;
+  surrogate mechanics only. For UPB staged sets: quote bandwidth
+  and compute separately; join-by-subscription precedes protocol
+  renegotiation.
