@@ -1934,6 +1934,24 @@ add("S72-12", "Ledger trainer-revision pins stale vs checkout, found live 2026-1
     "PATCHED", [],
     "Revision r9 registered 2026-12-26 pinning the current checkout trainer exactly (v9/SOURCES.sha256, 20 files incl. grad_probe3.py, digest aa4c2458...; deployed on dgx1 regression tree, dgx2 mirror in a safe window) with stage PLAST9 (includes R10/LATER, no stage evidence). Registration changes no trainer behaviour; r7/r8 pins and stages left intact for historical entries. Verification: first PLAST9-gated training to run on dgx1.",
     "v9/SOURCES.sha256 digest aa4c2458...; PLAST9 stage in this ledger", [], [], [])
+add("S73-01", "KABIG big-panel readout 2026-12-26 night (reviews/20261226_night/NIGHT_NOTES.md; worker staging-ka1/bootstrap_fs0_vs_*.json)",
+    "measurement", "LOW", "entries",
+    "389-row panel, paired cluster bootstrap (10000x seed23), measurer_domain_v2 legs PASS lab+vel: lab ejective acquisition CONFIRMED (FS0->D500 delta +0.271 CI95 [0.143,0.400] pt-route PASS; FS0->D1000 +0.427 [0.292,0.552] all legs PASS; FS0->AR2 +0.448 [0.333,0.561]). Velar leg INCONCLUSIVE-power at all doses (39 tokens in 3 sentence clusters; D1000 delta +0.154 CI95 includes 0; vel ASP-FA diagnostic collapses 0.373->0.015). Conjunctive lab+vel FAIL recorded under the locked rule; B1 frontier NOT activated (Stage-1 condition unmet for vel; Neon HOLD concurs, prospective blind KAVEL-V1 panel next cycle).",
+    "CONFIRMED", [],
+    "Dose curve lab FS0 .229 -> D500 .500 -> D1000 .656 -> AR2 .677. Vel power blocker is panel composition (3 clusters), not evidence of absence: point estimates positive at D500/D1000. No gate weakened; vel claim requires the prospective panel.",
+    "reviews/20261226_night/NIGHT_NOTES.md", [], [], [])
+add("S73-02", "PLAST DE->ES plasticity matrix readout 2026-12-26 night (reviews/20261226_night/NIGHT_NOTES.md; worker exp/nc1/PLAST-*_preserve/recognition.json)",
+    "measurement", "LOW", "entries",
+    "L1 encoder-only / L3 selective layers 0,13-23 / L4 joint, 500 steps, seeds 11+23, ES acquisition + DE retention PER (n=100 panels, trainer revision r9): L4 ES .0889/.0890 DE .1113/.1202; L3 ES .0881/.0922 (paired vs L4 -0.0026 / +0.0056), DE .1060/.0978 (paired -0.0040 [-0.0125,+0.0052] / -0.0209 [-0.0312,-0.0112]); L1 ES .1287/.1281 (paired vs L4 +0.038/+0.040, CIs exclude 0) DE .0835/.0843 (best retention).",
+    "CONFIRMED", [],
+    "Under Neon-adopted criteria (ES noninferiority +0.015 and DE superiority point <=-0.015 with paired CI-hi<0, both seeds, hitmax veto): L3 ES-NI met both seeds, DE superiority met seed23 only -> adoption gates NOT fully met (no hitmax veto either seed). L1 insufficient for acquisition both seeds despite best retention. Step-size confounder check (loss/drift trajectories, 0 GPU-h) owed before any selective-freezing claim; SEQDEESR r7 values are cross-revision context only.",
+    "reviews/20261226_night/NIGHT_NOTES.md", [], [], [])
+add("S73-03", "Tamil retroflex joint probe + screen readout 2026-12-26 night (reviews/20261226_night/NIGHT_NOTES.md; worker staging-ta1/probe_codec_v1.json, ta_permnull_v1.json, probe_gen_*.json)",
+    "measurement", "LOW", "entries",
+    "stop_voiceless intervocalic JOINT_CALIBRATED (REAL AUC .995 BA .98; codec AUC-lo95 .965+ BA .916+ FA_twin .045 FA_hull <=.0025; permutation null PASS 0/1000). Donor screen 500 steps reads JOINT_CALIBRATED on generated audio at saves 100/250/500 (recall .880/.940/.991, BA .939/.968/.994) vs FS0 stop recall .350/.316/.368 (deltas +0.530/+0.624/+0.624). Approximant MARKING_LEVEL_MAX (codec gates pass; PROVISIONAL twin-route cap). Lateral FAIL_REAL in both calibrations (measurer-blocked; GEN deltas descriptive only).",
+    "CONFIRMED", [],
+    "Frozen REAL thresholds, layer h8 primary (selected on dev), fixed-sequence 500->250->100 interpretation. Claim scope: intervocalic retroflex stop identity acquired from 1667 donor rows within 100 steps (descriptive dose curve, single seed); no lateral claim; no retention/transfer claim without a dedicated preregistered panel.",
+    "reviews/20261226_night/NIGHT_NOTES.md", [], [], [])
 
 
 

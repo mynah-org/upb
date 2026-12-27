@@ -7,6 +7,36 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra LAN overnight 2026-12-26/27 (dgx1 UPB, dgx2 Duplex RO) — KABIG/PLAST/Tamil chiusi, r9 registrato
+
+- **Budget**: guard 227.751/380 all'ultimo gate (Tamil FS0 E500 GEN,
+  residuo dopo stage 151.949; consumo serata ~5.2 GPU-h); ceiling
+  invariato, dedup NON deployata, pin STIT invariato 8b9631f.
+  Dettagli e receipt: `reviews/20261226_night/` (NIGHT_NOTES +
+  neon_nextcycle/RECONCILIATION.md).
+- **KABIG**: lab eiettivo confermato a 500/1000 step (delta +0.271/
+  +0.427, CI-lo>0.29 @1000); vel INCONCLUSIVE-power (3 cluster);
+  congiuntivo FAIL registrato, frontier B1 NON attivata (Neon:
+  HOLD, serve pannello KAVEL-V1 prospettico cieco).
+- **PLAST 30/30 PASS**: L1 encoder-only insufficiente entrambe le
+  seed (ES .128) ma migliore retention DE (.084); L3 NI su ES
+  entrambe le seed, superiorita DE 1/2 seed -> gate di adozione
+  NON pienamente soddisfatti (step-size check dovuto prima di claim).
+- **Tamil**: stop retroflesso JOINT_CALIBRATED (real+codec+permnull);
+  donor GEN JOINT a 100/250/500 step (rec .880/.940/.991), delta FS0
+  stop +0.530/+0.624/+0.624; catena 14/14 PASS. Laterale
+  measurer-blocked. Disco dgx1 355G (margine 5G sul guard: reclaim
+  candidati domani, token/gen derivabili).
+- **Gate trainer r9/PLAST9** registrato (S72-12 PATCHED): pin r7/r8
+  fermi a e58f996, rifiutavano fail-closed; ledger deployed patchato
+  chirurgicamente (repo 461 vs deployed 427 finding: debito di
+  riconciliazione + TESTS-REPO da rigenerare). v9 mirrorizzato su
+  dgx2 (checkout dgx2 ancora trainer r8: sync owner-pendente).
+  Disco dgx1 392G (guard 350), keeper upb-standalone attivo.
+- **Prossimo**: KAVEL-V1 (pannello vel prospettico), step-size check
+  PLAST (0 GPU-h), riconciliazione ledger, sync dgx2. Rating owner
+  A2/oracle-ES ancora pendenti (solo protocolli dipendenti bloccati).
+
 ## Finestra architettura Mac-only 2026-12-26 (zero SSH/GPU-h) — 2 proposte droppate da Neon, 2 revisionate
 
 - **Budget**: invariato 222.552/380, pin STIT invariato, ledger

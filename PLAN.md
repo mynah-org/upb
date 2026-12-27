@@ -1891,3 +1891,79 @@ trait-head REAL falsifier on cached features; words[] coverage /
 EN-invalid audit. Stage 1/2 (ka frontier) unchanged. Budget formal
 unchanged 222.552/380; zero SSH this window; dgx2 untouched; no
 ledger change (design decisions only, no finding altered).
+
+### 13.36 LAN overnight window 2026-12-26/27 (dgx1 UPB, dgx2 Pocket Duplex read-only): KABIG, PLAST, Tamil screen, trainer-revision r9 registration
+
+Executed the §13.33-13.35 preparations as measured experiments.
+Receipts and incremental facts: `reviews/20261226_night/NIGHT_NOTES.md`;
+Neon next-cycle review + coordinator reconciliation:
+`reviews/20261226_night/neon_nextcycle/RECONCILIATION.md`.
+Budget guard snapshots: 223.036/380 at PLAST-L4 start, 225.088/380 at
+PLAST-L1-S23 start, 227.751/380 at the last gate (Tamil FS0 E500 GEN;
+wall-clock entry charging, ceiling 380 unchanged, no dedup guard
+deployed; window consumption ~5.2 GPU-h). STIT pin unchanged (8b9631f).
+
+- **KABIG (389-row ka panel, parent->FS0/dose arms, paired cluster
+  bootstrap 10000x seed 23, measurer_domain_v2 legs PASS lab+vel):**
+  lab ejective acquisition CONFIRMED at 500 steps (FS0->D500 delta
+  +0.271 CI [0.143,0.400] pt-route PASS) and 1000 (D1000 +0.427
+  [0.292,0.552], all legs PASS; AR2 +0.448 [0.333,0.561]). Velar leg
+  INCONCLUSIVE-power at every dose (n=39 tokens, 3 sentence clusters;
+  D1000 delta +0.154 CI includes 0) — not negative: vel ASP-FA
+  diagnostic collapses (0.373->0.015). Conjunctive lab+vel FAIL
+  recorded; B1 frontier NOT activated (Stage-1 condition unmet for
+  vel). Dose curve lab: FS0 .229 -> D500 .500 -> D1000 .656.
+- **PLAST DE->ES plasticity (L1 encoder / L3 selective 0,13-23 / L4
+  joint, 500 steps, seeds 11+23, ES acquisition + DE retention PER,
+  n=100 panels):** L4 stable (ES .0889/.0890, DE .1113/.1202). L3
+  ES-noninferior to L4 both seeds (paired -0.0026 / +0.0056); DE
+  superiority criterion (Neon-adopted: point <=-0.015 and paired
+  CI-hi<0, both seeds) met at seed23 only (-0.0209 [-0.0312,-0.0112])
+  not seed11 (-0.0040, CI includes 0) -> adoption gates NOT fully
+  met; hitmax no veto. L1 (encoder-only) insufficient: ES .1287/.1281
+  (paired vs L4 +0.038/+0.040, CIs exclude 0) despite best DE
+  retention (.0835/.0843). Step-size confounder check still owed
+  before any Track-S adoption claim. SEQDEESR (r7 trainer) is
+  historical context only (ES .0932 / DE .1186).
+- **Tamil retroflex joint probe + screen:** stop_voiceless
+  intervocalic JOINT_CALIBRATED (REAL AUC .995 BA .98; codec
+  AUC-lo95 .965+ BA .916+ FA_twin .045; permutation null PASS
+  0/1000 exceedances). Donor screen (500 steps, saves 100/250/500)
+  reads JOINT_CALIBRATED on generated audio at every save (recall
+  .880/.940/.991 monotonic); approximant MARKING_LEVEL_MAX (codec
+  gates pass, PROVISIONAL twin route cap); lateral FAIL_REAL both
+  calibrations (measurer-blocked). FS0 stop recall .350/.316/.368 at
+  saves 100/250/500 vs donor .880/.940/.991 (deltas +0.530/+0.624/
+  +0.624; FS0 flat = weak partial parent realization, no acquisition
+  without donor); approximant deltas +0.056/+0.250/+0.222. Frozen
+  thresholds from REAL dev; layer h8 primary (selected on dev);
+  fixed-sequence 500->250->100 interpretation. Screen chain 14/14
+  PASS after prompt-contract and brace-escaping fixes.
+- **Trainer gate defect + revision r9 (finding S72-12):** r7/r8 pins
+  photograph the e58f996-era trainer; current checkout refused
+  fail-closed twice (nothing trained mismatched). Revision r9 +
+  stage PLAST9 registered pinning HEAD exactly (20 files incl.
+  grad_probe3.py); deployed ledger patched surgically preserving
+  final_revision (wholesale deploy would break TESTS-REPO evidence
+  via tree_digest recomputation — separate debt, with repo<->deployed
+  ledger divergence 461 vs 427 findings). v9 mirrored to dgx2
+  (checkout there still r8 trainer; PLAST9 usable after sync).
+- **Defects found live and fixed (all fail-closed, no evidence lost):**
+  PLAST run-name collision; stale GEN dirs blocking retries; GEN
+  eval-revision contract (e58f996 bundle vs current training sources);
+  Tamil panel self-prompt contract; SCORE command brace escaping
+  (worker KEYERROR at launch); stale worker copy of
+  ta_probe_multiclass.py (KeyError codec on small cells).
+- **Stage-0 diagnostics:** residual-content PT screen G1 FAIL on
+  margins only (diagnostic); allocator real-pool audit fails
+  divergence/repetition rules (diagnostic-only, repetition cap owed);
+  domain-shift decisive control supports H1 (synthetic acoustic
+  realization) over H2 (normalization); composer LOCO audit BLOCKED
+  (no h16 vectors in PXZS caches; bilinear stays DROPPED); words[]
+  artefacts absent on worker and Mac (BLOCKED-absent).
+- **Next (Neon-concurred):** KAVEL-V1 prospective blind vel panel
+  (~110-130 unique vel sentences, frozen before generation) before
+  any frontier training; PLAST step-size confounder check (0 GPU-h);
+  ledger repo/deployed reconciliation + TESTS-REPO regeneration;
+  dgx2 checkout sync (owner); Tamil retention/transfer design only
+  after FS0 deltas close.

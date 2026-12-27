@@ -1350,3 +1350,30 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   tokWER FL). W499/W501 absolutes used blank-removal-first CTC
   collapse (optimistic on repeats); corrected recomputation in
   PD W504. Relative comparisons unaffected (same metric).
+
+## Night 2026-12-26/27 LAN (dgx1): KABIG, PLAST, Tamil, trainer r9
+
+- KABIG big panel (389 rows, paired cluster bootstrap): labial
+  ejective acquisition confirmed at 500 steps (delta +0.271
+  [0.143,0.400]) and 1000 (+0.427 [0.292,0.552], all measurer legs
+  PASS); velar leg INCONCLUSIVE-power at every dose (39 tokens,
+  3 sentence clusters; ASP-FA diagnostic collapses 0.373->0.015,
+  not a negative). Conjunctive FAIL recorded; frontier held for a
+  prospective blind vel panel (ledger S73-01).
+- PLAST DE->ES plasticity (L1/L3/L4, both seeds, 500 steps):
+  encoder-only L1 cannot acquire ES (PER .128 both seeds, paired
+  vs L4 +0.038/+0.040) despite best DE retention (.084); selective
+  L3 is ES-noninferior to joint L4 both seeds, DE-superior at
+  seed23 only -> adoption gates not fully met; step-size confounder
+  check owed (ledger S73-02).
+- Tamil retroflex: stop_voiceless intervocalic JOINT_CALIBRATED
+  (REAL + codec round-trip + permutation null PASS); donor screen
+  reads JOINT_CALIBRATED on generated audio at 100/250/500 steps
+  (recall .880/.940/.991 vs FS0 .350/.316/.368). Approximant capped
+  MARKING_LEVEL_MAX (provisional twin route); lateral measurer-
+  blocked FAIL_REAL in both calibrations (ledger S73-03).
+- Trainer-revision pins r7/r8 photograph the e58f996-era trainer and
+  refused every current-checkout training fail-closed; revision r9 +
+  stage PLAST9 registered (S72-12). Deployed-ledger surgical deploy
+  preserves final_revision; repo/deployed ledger reconciliation
+  (464 vs 428 findings) and TESTS-REPO regeneration remain owed.

@@ -84,6 +84,30 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
 - Tamil donor prep: FLEURS ta_in (rev 70bb2e84, CC BY 4.0), staging-ta1
   1667 donor + 704 dev rows, retroflex census rich. Token extraction
   (REAL tier, CPU fallback) running; multiclass calibration next.
+- Tamil GEN contract defect 1 (fixed): panel rows self-prompted
+  (prompt==target) -> 0 admissible rows; panel rewritten with one
+  independent prompt donor; stale GEN dirs moved .failed_contract1.
+  Defect 2 (fixed): SCORE entry brace escaping (builder .format ate one
+  level; worker KeyError WORKER_EXCEPTION before launch): all 6 SCORE
+  commands re-escaped + simulated-format verified; E100 SCORE reset.
+- Tamil screen donor readouts (h8, GEN tokens at frozen REAL thresholds):
+  stop_voiceless intervocalic JOINT_CALIBRATED @100 (lo95 .994 BA .939
+  rec .880), @250 (.998/.968/.940), @500 (1.000/.994/.991) — monotonic
+  dose curve; approximant MARKING_LEVEL_MAX all saves (rec .833/.889/.889,
+  codec gates pass); lateral FAIL_REAL all saves (measurer-blocked, as
+  calibrated). FS0 @100 (h8): stop MARKING_LEVEL_RT_FAIL rec .350 BA .672
+  (donor delta rec +0.530 BA +0.267); approximant rec .778 (delta +.056);
+  lateral rec .179 delta +.152 (both FAIL_REAL, measurer-blocked).
+  FS0 @250: stop rec .316 (delta +0.624; FS0 flat ~.32-.35 across saves =
+  weak partial parent realization, no acquisition without donor);
+  approximant FS0 reaches MARKING_LEVEL_MAX rec .639 (delta +.250);
+  lateral rec .170 delta +.179 (FAIL_REAL both). FS0 @500: stop rec
+  .368 (delta +0.624), approximant rec .667 (delta +0.222, FS0
+  MARKING_LEVEL_RT_FAIL lo95 .776), lateral rec .098 (delta +0.357,
+  FAIL_REAL both). Tamil chain 14/14 PASS (03:37Z). Final Tamil
+  interpretation (500->250->100): donor JOINT_CALIBRATED stop at all
+  saves with monotonic dose; acquisition deltas decisive vs FS0;
+  approximant marking-capped; lateral no claim (measurer).
 - Tamil codec tier COMPLETE: stop_voiceless intervocalic JOINT_CALIBRATED
   (h8 AUC-lo95 .965 BA .916; h12 .967/.922; h16 .972/.931, all codec gates
   pass); approximant codec gates pass but verdict MARKING_LEVEL_MAX
