@@ -1,0 +1,207 @@
+{
+ "schema": "upb-expressive-prompt-battery/1",
+ "status": "SPEC_ONLY_NO_GENERATION_RUN",
+ "date": "2026-12-27",
+ "provenance": {
+  "companion_doc": "reviews/20261227_prep/expressive/EXPRESSIVE_PATH.md",
+  "owner_note": "reviews/20261227_evening/owner_listening/OWNER_LISTENING_20261227.md",
+  "gallery_manifest_read": "~/Downloads/UPB_listening_latest_BUILD/pack_final3/manifest.json (~/Downloads/UPB_listening_latest/manifest.json absent on dev Mac)",
+  "checkpoint": {
+   "label": "SEQSTEP5D3BAR-S23R1/train/checkpoint_003000.pt (D3b@3000)",
+   "sha256": "ee831b2b9434078de1de587ae74e11d959a6a435c8120b9cd12cef1d8e069ed1",
+   "weights": "ema"
+  },
+  "generation_fixed": {
+   "cfg": 2.0,
+   "temperature": 0.3,
+   "n_steps": 1,
+   "max_frames": 375,
+   "eos_threshold": -1.0,
+   "eos_countdown": 1,
+   "voice_sec": 5.0,
+   "seeds": [
+    11,
+    12
+   ],
+   "note": "seed 11 = gallery seed; seed 12 = held-out robustness. Identical across all cells."
+  }
+ },
+ "targets": [
+  {
+   "id": "it__it__13092_11418_000025",
+   "language": "it",
+   "category": "prosody",
+   "used_ipa_source": "manifest.used_ipa (copy verbatim at instantiation; do not re-G2P)",
+   "reference": "manifest.reference raw file (descriptive comparator only, raw unnormalised WAV/FLAC)"
+  },
+  {
+   "id": "it__it__5014_4125_000190",
+   "language": "it",
+   "category": "prosody",
+   "used_ipa_source": "manifest.used_ipa (copy verbatim at instantiation; do not re-G2P)",
+   "reference": "manifest.reference raw file (descriptive comparator only, raw unnormalised WAV/FLAC)"
+  }
+ ],
+ "prompt_resolution_requirements": [
+  "manifest prompt_speaker/prompt_text are null for all IT rows: resolve speaker identity + transcript from source pool metadata on worker BEFORE instantiation; unresolved => affected cells INCONCLUSIVE (fail closed).",
+  "Record per prompt: file sha256, duration_s, first-5s speech fraction (stit.speech_bounds), speaker id, transcript, relation to target (same/different utterance, same/different words).",
+  "All manipulations derived from RAW files (never gallery loudness-normalised playback copies). Record manipulation params + output sha256 per variant."
+ ],
+ "cells": [
+  {
+   "cell": "P1_original",
+   "factor_content": "original prompt utterance (manifest prompt file)",
+   "factor_speaker": "original (identity to resolve)",
+   "manipulation": "none; raw file as-is",
+   "purpose": "gallery-equivalent baseline; reproduces owner rows at seed 11"
+  },
+  {
+   "cell": "P2_neutral_same_speaker",
+   "factor_content": "different utterance, same speaker, neutral delivery",
+   "factor_speaker": "same as P1 (verified)",
+   "manipulation": "select verified same-speaker other utterance; prefer similar duration/level",
+   "purpose": "sequence-use test: if prosody follows P2's rhythm/content => sequence is read"
+  },
+  {
+   "cell": "P3_diff_speaker_same_content",
+   "factor_content": "same words as P1 prompt (or closest same-text pool recording)",
+   "factor_speaker": "different speaker, same language",
+   "manipulation": "select pool row with matching transcript to P1 prompt text; record text-match quality",
+   "purpose": "crossed cell: separates CONTENT effect from SPEAKER/timbre effect"
+  },
+  {
+   "cell": "P3b_diff_speaker_diff_content",
+   "factor_content": "different utterance",
+   "factor_speaker": "different speaker (the P3 speaker's other utterance)",
+   "manipulation": "select other utterance of P3 speaker",
+   "purpose": "completes 2x2 content x speaker crossing with P1/P2"
+  },
+  {
+   "cell": "P4a_pause_stripped",
+   "factor_content": "P1 words, internal silences removed (concatenated speech segments, 20ms crossfade)",
+   "factor_speaker": "same as P1",
+   "manipulation": "stit.speech_bounds frame levels to locate silences >=80ms; remove; keep total speech identical; record removed_s",
+   "purpose": "pause-channel probe (H-pool vs H-pre)"
+  },
+  {
+   "cell": "P4b_pause_stretched_x2",
+   "factor_content": "P1 words, internal silences x2",
+   "factor_speaker": "same as P1",
+   "manipulation": "insert silence at P4a boundaries x2 duration; record added_s; NOTE first-5s truncation may cut content: report speech_s_inside_window",
+   "purpose": "pause-channel probe, opposite direction"
+  },
+  {
+   "cell": "P5a_f0_down_resample_0.85",
+   "factor_content": "P1 words, pitch+duration coupled shift x0.85 (resample playback-rate)",
+   "factor_speaker": "same source recording (shifted)",
+   "manipulation": "resample-declare-rate trick; STATE coupling in receipt: F0 and duration both change; do not claim pure-F0",
+   "purpose": "pitch-level pooled-stat probe"
+  },
+  {
+   "cell": "P5b_f0_up_resample_1.18",
+   "factor_content": "P1 words, resample x1.18",
+   "factor_speaker": "same source recording (shifted)",
+   "manipulation": "as P5a, opposite direction",
+   "purpose": "pitch-level probe, opposite direction; P5a/P5b asymmetry check"
+  },
+  {
+   "cell": "P6_silence_ceiling",
+   "factor_content": "none (silence)",
+   "factor_speaker": "none",
+   "manipulation": "5.0s silence WAV through tts.voice_latents(); PRE-CHECK on worker: zero/near-zero latent variance and prefix-shape acceptance; if code rejects, record refusal verbatim and mark cell BLOCKED (not FAIL)",
+   "purpose": "voice-contribution ceiling: generation under no voice info ~ unconditional row"
+  },
+  {
+   "cell": "P7_crop_probe",
+   "factor_content": "P1 first 5.0s (identical) vs P1 with post-5s tail replaced by different utterance tail",
+   "factor_speaker": "same for first 5s",
+   "manipulation": "two files identical in [0,5.0s), differing only after; hash-check voice_latents equal before generation",
+   "purpose": "pure Stage-A proof: latents must be identical; any output diff indicts harness nondeterminism, not the model"
+  }
+ ],
+ "crossing": {
+  "design": "content(same/different words) x speaker(same/different) = P1,P2,P3,P3b; manipulations P4/P5 nested in P1; P6 ceiling; P7 harness control",
+  "reading": "content main effect without speaker effect => prompt words leak; speaker main effect on timbre-only => identity channel works; prosody measures moving with NEITHER => generation prior (H-prior)"
+ },
+ "measures": {
+  "per_generation": [
+   "frames (n_latent_frames), hit_max_frames (manifest.measures shape)",
+   "duration_s, speech_start_s_est, speech_end_s_est, effective_speech_s_est (stit.speech_bounds.measure_file)",
+   "pause inventory: count>=120ms, max_s, median_s, total_pause_s within speech span (stit.speech_bounds frame levels)",
+   "articulation rate: frames_per_speech_s and (IPA syllable estimate)/effective_speech_s — report BOTH, label estimator",
+   "level/clip QC (stit.audio.level_stats): peak_dbfs, rms_dbfs, clip_rate — QC only, never expressivity evidence",
+   "F0 median per file (Hz): UNCALIBRATED estimator (flag in receipt); contour correlation prompt<->gen: GAP — no calibrated in-repo tool found; include only if LAN provides STIT F0, else omit and mark NOT_MEASURED"
+  ],
+  "per_prompt": [
+   "stit.prompt_quality.measure: peak/RMS/clip/active/silence (verify manipulations introduced no clipping/level shift)",
+   "speech fraction inside first 5.0s window (post-truncation reality check)",
+   "voice_latents sha256 (P7 equality check; P4/P5 sensitivity check)"
+  ],
+  "speaker_similarity": {
+   "tool": "experiments/prosody/speaker_leakage.py",
+   "quantity": "sim(gen, prompt) - max_speaker sim(gen, donor centroid); per-cell median gap + leakage fraction",
+   "embedder": "single identity per run (default STIT RawNet3 recipe per tool docstring); mixed embedders refused",
+   "calibration_gate": "same/different-speaker real-pair cell from pool: AUC>=0.90 and >=30 pairs/kind required for calibrated verdicts; otherwise DESCRIPTIVE_UNCALIBRATED (fail closed for identity claims)",
+   "controls": "prompt_self_sim_other (gen-independent same-speaker control coverage) must be reported; missing control => INCONCLUSIVE"
+  },
+  "explicitly_forbidden": [
+   "emotion/tension attribution from F0, energy, or rate",
+   "MOS-style pooling across targets",
+   "comparing loudness across raw vs normalised copies"
+  ]
+ },
+ "gates": {
+  "fail_closed": [
+   "unresolved prompt speaker/transcript kills speaker-factor cells",
+   "sent IPA mismatch vs manifest used_ipa kills the row",
+   "clipped prompt (clip_rate>0 after manipulation) kills that variant",
+   "uncalibrated similarity => no identity claim (descriptive only)",
+   "P7 latent-hash mismatch => harness nondeterminism: STOP, fix harness before reading any cell"
+  ],
+  "decision_rules": [
+   {
+    "pattern": "P4a/P4b or time-stretch moves pause/rate measures monotonically",
+    "verdict": "sequence IS read (H-pool rejected); investigate Stage E (flow/EOS) shaping"
+   },
+   {
+    "pattern": "only P3 speaker swap and P5 pitch-level move outputs; P2/P4 ≈ P1",
+    "verdict": "H-POOL CONFIRMED: training decorrelation (assign_independent_prompts) pools the voice prefix; inference prompt engineering cannot transfer prosody sequence"
+   },
+   {
+    "pattern": "no prompt cell moves prosody beyond seed noise (P1 seed11 vs seed12 spread)",
+    "verdict": "H-PRIOR: AR/EOS generation prior dominates; prompt path is not the lever"
+   },
+   {
+    "pattern": "P6 ≈ P1 on all prosody measures",
+    "verdict": "voice prefix contributes ~nothing to prosody (identity-only channel confirmed at ceiling)"
+   },
+   {
+    "pattern": "effects present at seed 11, absent/reversed at seed 12",
+    "verdict": "INCONCLUSIVE (seed-fragile); report per-seed, never pooled-vanished"
+   }
+  ],
+  "statistics": "descriptive per-cell medians + per-target pairing; seed-spread (11 vs 12) is the noise floor; no significance claims at n=2 targets — battery localises stage, does not estimate population effects"
+ },
+ "instantiation_notes": [
+  "Generation entry: coordinator queues on worker via existing evaluator (scripts/eval_upb_native.py shape: --voice-sec 5.0 --cfg 2.0 --temp 0.3 --max-frames 375 --seed {11,12}); prompt files swapped per cell; checkpoint SHA pinned above; record deployed-script SHA-256 per worker rules.",
+  "Reuse experiments/prosody/build_prompt_variants.py trim/swap machinery where it fits (bounds are exploratory energy estimates — label as such); P4/P5 manipulations are new thin derivations, receipt each with params+sha256.",
+  "Output layout: one directory per (target x cell x seed) with wav (raw), voice_latents hash, measures.json; plus battery-level receipt.json. No gallery HTML in this battery.",
+  "Budget: 2 targets x 10 cells x 2 seeds = 40 short generations; inference-only, negligible GPU-h vs ceiling — coordinator confirms before queueing."
+ ],
+ "not_verified": [
+  "P6 silence acceptance by serving prefix code (worker pre-check required)",
+  "calibrated F0-contour tooling (gap unless LAN STIT provides it)",
+  "prompt speaker identities for IT rows (null in manifest)",
+  "whether build_prompt_variants panels exist for these targets"
+ ],
+ "amendment_20261227_neon_q2": {
+  "superseded_cells": "resample rate/F0 cells (formant+Tv confounded) downgraded to secondary, formant-preserving only with fixed post-crop duration; zero-frame silence cell replaced by unconditional-prefix comparison",
+  "added_cells": [
+   "fixed-Tv post-Mimi latent-frame permutation/reversal (decisive H-pool test)",
+   "Stage-A window slice [0,5s) vs [5,10s) + pre-Mimi gain-matched variant",
+   "Mimi encode->decode codec-ceiling reference pass"
+  ],
+  "seed_floor": ">=5 generation seeds on unperturbed prompt per text; >=6-8 verified-speaker texts (prompt_speaker resolved on worker first)",
+  "governs": "EXPRESSIVE_PATH.md Coordinator amendment 2026-12-27"
+ }
+}

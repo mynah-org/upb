@@ -1,0 +1,598 @@
+{
+  "schema": "upb-gallery-lan-prep/missing-text/1",
+  "generated_by": "Mac-only local prep 2026-12-27 (zero SSH/GPU/downloads); inputs read-only",
+  "sources": {
+    "coverage": "/Users/gabrielemastrapasqua/Downloads/UPB_listening_20261227_preview2/gallery_coverage.json",
+    "manifest": "/Users/gabrielemastrapasqua/Downloads/UPB_listening_20261227_preview2/manifest.json",
+    "manifest_sha256": "24ea58e705dd2e3a65e5017d2a69e68a89108d9aad44ecadb354bdd7102e7e54",
+    "source_pack_manifest_pack_final3": "/Users/gabrielemastrapasqua/Downloads/UPB_listening_latest_BUILD/pack_final3/manifest.json",
+    "source_pack_manifest_sha256": "4b126fd107662e32518ce9407045fe338ca08f3bb022f5d7df9d3a4eda9651e4",
+    "note_on_requested_path": "~/Downloads/UPB_listening_latest/manifest.json does not exist locally; the identical-row source pack is UPB_listening_latest_BUILD/pack_final3/manifest.json (rows byte-identical to preview2; sha matches preview2 html_rebuild.source_manifest_sha256)",
+    "handoff_gen": [
+      "/Users/gabrielemastrapasqua/Downloads/upb_gallery_handoff/gen/texts.jsonl",
+      "/Users/gabrielemastrapasqua/Downloads/upb_gallery_handoff/gen/eval_manifest.jsonl",
+      "/Users/gabrielemastrapasqua/Downloads/upb_gallery_handoff/gen/results.json"
+    ]
+  },
+  "summary": {
+    "missing_text_rows": 7,
+    "language": "cs",
+    "distinct_items": 3,
+    "distinct_used_ipa": {
+      "kˈomise a ʃpˈaɲelskeː pr̝̊ˈet͡sedɲˌit͡stviː": [
+        "cs__cs__common_voice_cs_25922309"
+      ],
+      "fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa": [
+        "cs__cs__common_voice_cs_22465834",
+        "cs__cs__common_voice_cs_22465834_altA",
+        "cs__cs__common_voice_cs_22465834_altB"
+      ],
+      "prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se": [
+        "cs__cs__common_voice_cs_23963045",
+        "cs__cs__common_voice_cs_23963045_altA",
+        "cs__cs__common_voice_cs_23963045_altB"
+      ]
+    },
+    "all_cs_rows_in_pack_affected": true,
+    "other_languages_affected": 0
+  },
+  "rows": [
+    {
+      "row_id": "cs__cs__common_voice_cs_25922309",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_25922309",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "kˈomise a ʃpˈaɲelskeː pr̝̊ˈet͡sedɲˌit͡stviː",
+        "speaker": "cs-utt-common_voice_cs_25922309",
+        "prompt_speaker": null,
+        "demo_group": "cs__common_voice_cs_25922309",
+        "demo_title": "New sentence",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_25922309.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__common_voice_cs_25922309.wav",
+        "prompt_audio_raw_sha256": "ea41fab67ae85630018d02c68b0fee4564dc3a7c1d6117bd100016db3a4aba23"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_25922309.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_25922309.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_25922309.wav",
+        "eval_ipa_full_incl_prompt_part": "zˈuːt͡ʃastɲiː se hˈo tˈakeː kˈomise a ʃpˈaɲelskeː pr̝̊ˈet͡sedɲˌit͡stviː"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_25922309",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_22465834",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_22465834",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa",
+        "speaker": "cs-utt-common_voice_cs_22465834",
+        "prompt_speaker": null,
+        "demo_group": "cs__common_voice_cs_22465834",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__common_voice_cs_22465834.wav",
+        "prompt_audio_raw_sha256": "b6e56618c9f5b4fb3ec221eb87a88568da75dae626486e623508e20559cdbc61"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_22465834.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav",
+        "eval_ipa_full_incl_prompt_part": "v dlˈoʊhodˌobeːm hˈorizˌontu fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_22465834",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_22465834_altA",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_22465834_altA",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa",
+        "speaker": "cs-utt-common_voice_cs_22465834",
+        "prompt_speaker": "cs-utt-10585436876608654404",
+        "demo_group": "cs__common_voice_cs_22465834",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__10585436876608654404.wav",
+        "prompt_audio_raw_sha256": "aaa8caf9a946adef09929ab3912ab7107ac1fdb9850758d359613a2cd4bb10d6"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_22465834.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav",
+        "eval_ipa_full_incl_prompt_part": "v dlˈoʊhodˌobeːm hˈorizˌontu fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_22465834_altA",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "prompt_speaker",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_22465834_altB",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_22465834_altB",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa",
+        "speaker": "cs-utt-common_voice_cs_22465834",
+        "prompt_speaker": "cs-utt-1932659289708312769",
+        "demo_group": "cs__common_voice_cs_22465834",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__1932659289708312769.wav",
+        "prompt_audio_raw_sha256": "bb6868b200aad4c6cc424d620785ac95048d249914936b634d12a7f32c3019bb"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_22465834.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_22465834.wav",
+        "eval_ipa_full_incl_prompt_part": "v dlˈoʊhodˌobeːm hˈorizˌontu fʃˈak mˈuːʒe biːt ˈuːspjeʃnaː pˈoʊze dˈemokrˌatit͡skaː ˈevropa"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_22465834_altB",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "prompt_speaker",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_23963045",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_23963045",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se",
+        "speaker": "cs-utt-common_voice_cs_23963045",
+        "prompt_speaker": null,
+        "demo_group": "cs__common_voice_cs_23963045",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__common_voice_cs_23963045.wav",
+        "prompt_audio_raw_sha256": "6bef2c5592a75082bd71aadd22214c2e7f2b402109df836ad26bbc1046833565"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_23963045.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav",
+        "eval_ipa_full_incl_prompt_part": "jˈeɟiniːm ˈuʒivˌatelem cˈexto tˈaŋkuː je rˈusko prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_23963045",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_23963045_altA",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_23963045_altA",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se",
+        "speaker": "cs-utt-common_voice_cs_23963045",
+        "prompt_speaker": "cs-utt-2076783160134467778",
+        "demo_group": "cs__common_voice_cs_23963045",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__2076783160134467778.wav",
+        "prompt_audio_raw_sha256": "8657c1bf6467f5687b3b820d0a0018b083989a984ce9ee39f59ba1860a23f813"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_23963045.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav",
+        "eval_ipa_full_incl_prompt_part": "jˈeɟiniːm ˈuʒivˌatelem cˈexto tˈaŋkuː je rˈusko prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_23963045_altA",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "prompt_speaker",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    },
+    {
+      "row_id": "cs__cs__common_voice_cs_23963045_altB",
+      "language": "cs",
+      "variant_label": "cs__common_voice_cs_23963045_altB",
+      "missing_fields": {
+        "text": null,
+        "target_text": null,
+        "prompt_text": null,
+        "reference_transcript": null,
+        "expected_ipa": null,
+        "prompt_ipa": null
+      },
+      "coverage_detail": "no target/requested text recorded (IPA only)",
+      "present_fields": {
+        "used_ipa": "prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se",
+        "speaker": "cs-utt-common_voice_cs_23963045",
+        "prompt_speaker": "cs-utt-common_voice_cs_21450847",
+        "demo_group": "cs__common_voice_cs_23963045",
+        "demo_title": "Same text, different voices",
+        "prompt_policy": "self_split",
+        "prompt_rights": "redistributable",
+        "reference_source": {
+          "attribution": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+          "dataset": "MLS clean pool (worker path)",
+          "license": "CC BY 4.0"
+        },
+        "prompt_source_name": "cs__common_voice_cs_21450847.wav",
+        "prompt_audio_raw_sha256": "2297ae2bbafe132ec1bbda35c340980c67fbe02536181641688c2a4e3843f849"
+      },
+      "worker_source_pointers_from_local_records": {
+        "reference_wav_worker_path": "Multilingual LibriSpeech (CC BY 4.0); worker path /home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav (local mirror refs_root/ in handoff)",
+        "eval_source_audio": "/home/gabriele/frankenstein-lab/phon/recipe_eu/data/cs.cv/audio/common_voice_cs_23963045.wav",
+        "eval_audio": "/home/gabriele/fable-upb-staging/data/mls23clean/wav/target/cs__common_voice_cs_23963045.wav",
+        "eval_ipa_full_incl_prompt_part": "jˈeɟiniːm ˈuʒivˌatelem cˈexto tˈaŋkuː je rˈusko prˈostr̝̊edɲˌit͡stviːm ˈozbrojˌeniːx sˈil rˈuskeː fˈederˌat͡se"
+      },
+      "local_search": {
+        "preview2_manifest": "text/target_text/prompt_text/reference_transcript all null",
+        "handoff_texts_jsonl": {
+          "filename": "cs__common_voice_cs_23963045_altB",
+          "language": "cs",
+          "text": null
+        },
+        "handoff_eval_manifest_keys": [
+          "audio",
+          "duration",
+          "filename",
+          "gallery_demo",
+          "ipa",
+          "language",
+          "prompt_audio",
+          "prompt_policy",
+          "prompt_speaker",
+          "self_prompt",
+          "speaker",
+          "split"
+        ],
+        "handoff_results_keys": [
+          "atomic_fallback_base",
+          "condition",
+          "duration_ratio",
+          "duration_s",
+          "filename",
+          "frames",
+          "hit_max_frames",
+          "ipa",
+          "language",
+          "prompt_policy",
+          "requested_lang",
+          "seed",
+          "segments",
+          "speaker",
+          "unknown_atomic_segments",
+          "wav_file",
+          "zero_feature_segments"
+        ],
+        "note": "texts.jsonl carries an explicit text:null entry for every cs filename; eval_manifest/results carry IPA only, no text and no route/frontend keys"
+      },
+      "recovery_source": "BLOCKED-absent locally. Text must be recovered on a worker from the source pool that produced the reference audio: recipe_eu cs.cv (Common Voice source, path in eval split.source_audio) and/or the mls23clean transcript sidecars beside the reference wav. 7 rows = 3 distinct items; altA/altB variants share the base item text/IPA.",
+      "recovery_status": "BLOCKED-absent locally (Mac); LAN retrieval commands in GALLERY_LAN_PREP.md section 1"
+    }
+  ]
+}

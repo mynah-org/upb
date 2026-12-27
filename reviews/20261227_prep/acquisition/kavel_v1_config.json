@@ -1,0 +1,53 @@
+{
+ "id": "KAVEL-V1",
+ "candidate": "C1 ka velar ejective kʼ decisiveness (blind panel)",
+ "status": "READY-FOR-LAN after Stage-0",
+ "training": false,
+ "stage0": [
+  "KABIG dump audit (sigma_c, rho, coverage-loss breakdown)",
+  "checkpoint identities + SHA-256 (FS0/D500/D1000, KAEJ2AR2 lineage)",
+  "pool audit (licence/route per item)"
+ ],
+ "panel": {
+  "unique_velar_sentences_target": 120,
+  "range": [
+   110,
+   130
+  ],
+  "disjoint_from": "KABIG vel panel (normalized-text)",
+  "freeze": "SHA-256 manifest committed before generation",
+  "generation_seeds": 3
+ },
+ "arms": [
+  "FS0 (D3A3000-era control)",
+  "D500",
+  "D1000"
+ ],
+ "controls": {
+  "lab_cell": "KABIG lab panel reused (known PASS positive control)"
+ },
+ "gates": {
+  "coverage_min": 0.74,
+  "clusters_min": 100,
+  "ci_halfwidth_max": 0.15,
+  "primary": "velar dRecall(D500-FS0), dRecall(D1000-FS0) + twin-FA legs, KABIG form",
+  "bootstrap": "sentence-cluster, 10000 reps, seed 23",
+  "conjunctive": "lab PASS (known) AND vel decisive"
+ },
+ "stop_rules": [
+  "coverage<0.74 -> selection audit before re-panel",
+  "rho>0.3 -> 150 sentences pre-freeze",
+  "probe recalibration need -> STOP",
+  "preconditions unmet -> INCONCLUSIVE-power; resize once, new SHA"
+ ],
+ "cost_estimate_labelled": {
+  "gpu_h_generation": "0.3-0.6",
+  "training_gpu_h": 0,
+  "basis": "KABIG 389 wav ~21min/arm precedent"
+ },
+ "clone_shapes": [
+  "SA-E1-DGX-KABIG-PARENT GEN family (deployed queue JSON)",
+  "ka_readout2 trio-v2 + ka_paired_bootstrap.py (reviews/20261226_night/)"
+ ],
+ "parent_note": "No new training; TAMIL1 excluded (research-only). Frontier (B1) training remains HELD."
+}

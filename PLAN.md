@@ -2046,3 +2046,67 @@ shorter than ref in 9/10 rows — hypotheses only. NOT MOS/blind/verdicts;
 no historical verdict changed; backlog item, not a global blocker.
 Next gallery regeneration must verify Swahili/Xhosa/Yoruba coverage
 (currently absent from the menu despite anchor membership).
+
+### 13.39 Mac LAN-preparation window 2026-12-27 (zero SSH/GPU): shortlist, expressive path, EOS prep, battery, gallery-LAN
+
+Five parallel subagents + coordinator verification + Neon High
+(REVISE x4, all adopted after source checks, one premise partially
+rejected with receipt evidence — `reviews/20261227_prep/neon/`).
+Deliverables under `reviews/20261227_prep/`.
+
+- **Acquisitions (§2):** no new training is honestly READY today.
+  Ranked by information-per-GPU-h after Neon reorder: (1) PLAST
+  Stage-0 screen (0 GPU-h; auditor + L4@250/interpolation) then
+  L4-LRA only if earned, on the AS-RUN pool cloned verbatim
+  (coordinator fix: shortlist's replay_plusar mandate for this
+  DEACQ-era control broke matched validity); (2) KAVEL-V1 velar
+  panel (eval-only, ~0.3-0.6 GPU-h) after Stage-0 dump audit incl.
+  MNAR selection check + disjoint-supply/route verification;
+  (3) A0 parent zero-shot + Hindi retroflex calibration (CPU-first,
+  aspiration hard negatives) decoupled from (4) Tamil Gate-1
+  diagnostic-only read (TAMIL1 fails Gate 0 by construction;
+  waived diagnostic, no promotion path). Amharic BLOCKED-spec;
+  C8 yo calibration BLOCKED pending speaker map.
+- **Expressive fidelity (§3):** code trace verified (voice = per-frame
+  linear sequential prefix tokens, NO pooling — train.py assemble;
+  prompt truncated [0,5s) raw, gallery gains are playback-only;
+  duration not modelled explicitly). Neon decisive cell adopted:
+  fixed-Tv post-Mimi latent-frame permutation (pure H-pool test) +
+  Stage-A window/gain + codec-ceiling cells + >=5-seed floor;
+  resample cells downgraded (formant/Tv confounds). Battery spec
+  JSON amended; same-content cells BLOCKED pending speaker identity.
+- **EOS (§4):** genmimi_lag_sweep.py built + 16 tests + selftest PASS
+  (coordinator re-ran). Neon Stage-0a paired label-free GENflow vs
+  GENmimi diagnostic adopted WITH identity precondition (GENflow npz
+  has no filenames; tf vs ev cells — same-100 premise unproven);
+  span pooling, joint (Z/VAD+phoneme-weighted dur_prior) baseline,
+  wrong-plan in E1, leakage-vs-shift split, lag-null calibration caveat.
+- **Battery (§5):** SCREEN/FULL spec + battery_spec.json +
+  battery_entries.py builder (synthetic 13/13, coordinator re-ran);
+  Neon repairs adopted: Gate-0 expected-draws minima, donor-vs-parent
+  in SCREEN, pinned estimator/95% CI, completed provisional rule,
+  numeric paired S-EOS, Track-S hard gates vs Track-C scoping split,
+  en/fr/it canary. Costs: SCREEN ~1.2 GPU-h, FULL ~2-8 by shape.
+- **Gallery LAN (§6):** 7 missing_text rows (cs items; recovery =
+  orthography from worker source rows, never invented; route fields
+  absent on all 78 rows — backfill from results.json at LAN);
+  2 genuine same-voice/different-text pairs exist (it, pt);
+  SW/XH/YO: no local rows; licence-clean pool selection owed.
+- CI: gallery + lag-sweep tests registered (were Mac-only greens).
+
+**Ordered LAN list (tonight):**
+0. Stage-0 CPU (0 GPU-h): replay census L0-L3; PLAST auditor+screen;
+   GENmimi paired-identity + lag diagnostics; KABIG dump audit
+   (sigma_c/rho + MNAR); Tamil A0/Hindi calibration; EOS E1 census;
+   gallery route backfill + missing_text recovery.
+1. KAVEL-V1 generation (~0.3-0.6 GPU-h, after Stage-0 exit criteria).
+2. PLAST L4-LRA (~0.7-1.4 GPU-h) ONLY if screen earns it (matched pool).
+3. Tamil Gate-1 diagnostic AR read (~0.6-1.0 GPU-h, waived diagnostic)
+   + A0 generations (eval-only band).
+4. EOS E1/E2 CPU screens on existing captures (0 GPU-h).
+5. Expressive battery inference-only generations (small; speaker
+   identity resolution first).
+6. SW/XH/YO gallery generations (<=1 GPU-h) + ASR/PER metrics pass.
+7. Next acquisition training only after 0-6 (Amharic still BLOCKED-spec).
+Budget unused this window (227.751/380 snapshot stands); STIT pin
+8b9631f unchanged; dgx2/Duplex untouched.

@@ -40,6 +40,32 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   retention Gate 1 → KAVEL-V1 → screen EOS E1/E2 → L4-LRA solo se
   guadagnato → acquisizione successiva (Amharic solo dopo arbitraggio fidel).
 
+## Preparazione LAN Mac-only 2026-12-27 (zero SSH/GPU) — shortlist/batterie pronte, Neon REVISE adottato
+
+- **Deliverable:** `reviews/20261227_prep/` (acquisition SHORTLIST +
+  3 config JSON; expressive EXPRESSIVE_PATH + battery spec; EOS_PREP +
+  `standalone/genmimi_lag_sweep.py` testato 16/16; battery spec +
+  `battery_entries.py` sintetico 13/13; gallery LAN prep) + Neon
+  bundle/answer/`neon/RECONCILIATION.md` (REVISE x4 adottato dopo
+  verifica in sorgente; premessa same-100 GENflow/GENmimi parzialmente
+  respinta con evidenza dai receipt).
+- **Fatto chiave expressive:** voice conditioning = mappa lineare
+  per-frame, token prefix SEQUENZIALI, nessun pooling (verificato in
+  `upbn/train.py:211`); prompt troncato a [0,5s) raw in train/serving.
+  Cella decisiva aggiunta: permutazione latenti post-Mimi a Tv fisso.
+- **Fix pre-LAN:** pool L4-LRA nel testo shortlist contraddiceva il
+  clone verbatim (sarebbe rotto il controllo matched) — corretto;
+  Gate-0 battery da ">0 righe" a draw attesi >= m_c; SCREEN aggiunge
+  donor-vs-parent; CI 95% pinnato; split Track-S/Track-C.
+- **CI:** test gallery + lag-sweep registrati nel workflow (erano
+  verdi solo in locale). Suite prep ri-eseguita: 69 passed.
+- **Budget invariato** 227.751/380 (0 GPU-h finestra); pin STIT
+  8b9631f; dgx2/Duplex intatti. Dettagli e lista LAN ordinata:
+  PLAN §13.39.
+- **Tonight in LAN:** Stage-0 CPU → KAVEL-V1 → L4-LRA solo se
+  guadagnato → Gate-1 diagnostico/A0 → EOS E1/E2 → batteria
+  expressive → SW/XH/YO gallery → prossima acquisizione.
+
 ## Finestra LAN overnight 2026-12-26/27 (dgx1 UPB, dgx2 Duplex RO) — KABIG/PLAST/Tamil chiusi, r9 registrato
 
 - **Budget**: guard 227.751/380 all'ultimo gate (Tamil FS0 E500 GEN,
