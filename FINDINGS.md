@@ -1440,4 +1440,9 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   verified mechanically; eval-time multi-rate ticking is a poor
   accuracy/time trade. W520: trained multi-rate sidecar clocks
   also negative (small recovery, ~7% time) — encoder-level clocks
-  are the remaining multi-rate hypothesis.
+  are the remaining multi-rate hypothesis. W521: learned receiver
+  queries dominated by sender-side message-change triggering
+  (gate not met; two detached-penalty attempts invalidated and
+  preserved). W522: frozen protocol on a replaced specialist
+  transfers negatively; adapter-only refit recovers 94%. W524:
+  ring relay retains 71% of mesh gain at half channels.
