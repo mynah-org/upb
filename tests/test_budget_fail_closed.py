@@ -13,7 +13,8 @@ budget = importlib.util.module_from_spec(spec); spec.loader.exec_module(budget)
 def world(tmp_path, monkeypatch, peer_stdout="[]", peer_rc=0):
     rt = tmp_path / "rt"; (rt / "queues").mkdir(parents=True)
     camp = tmp_path / "campaign.json"; camp.write_text("[]"); (rt / "queues" / "standalone.json").write_text("[]")
-    snap = tmp_path / "peer" / "campaign.json"; snap.parent.mkdir(); snap.write_text("[]"); (snap.parent / "snapshot_at.txt").write_text("4102444800\n")
+    import time
+    snap = tmp_path / "peer" / "campaign.json"; snap.parent.mkdir(); snap.write_text("[]"); (snap.parent / "snapshot_at.txt").write_text(f"{int(time.time())}\n")
     ceil = tmp_path / "ceiling.json"; ceil.write_text(json.dumps({"ceiling_h": 10, "authorised": "test"}))
     for k, v in {"UPB_RUNTIME": rt, "UPB_CAMPAIGN_QUEUE": camp, "UPB_PEER_CAMPAIGN_SNAPSHOT": snap, "UPB_PEER_SSH": "peer", "UPB_BUDGET_CEILING": ceil}.items():
         monkeypatch.setenv(k, str(v))

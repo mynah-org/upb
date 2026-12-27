@@ -20,9 +20,11 @@ only two outcomes were simulated; LO-06: requires transitions were not).
 
 usage: qdryrun.py WORKER_SOURCE.py QUEUE.json [QUEUE.json ...]   exit 0; prints one JSON object per queue"""
 import copy
+import importlib.machinery
 import importlib.util
 import json
 import sys
+from pathlib import Path
 
 OUTCOMES = {  # outcome -> fields the worker writes
     "PASS": {"status": "PASS", "taxonomy": "PASS"},
@@ -136,8 +138,25 @@ def simulate(qw, queue):
 
 
 def main(argv):
+    if len(argv) < 2:
+        print("usage: qdryrun.py WORKER_SOURCE.py QUEUE.json [QUEUE.json ...]", file=sys.stderr)
+        return 2
+    if not Path(argv[0]).is_file():
+        print(f"qdryrun: worker source not found: {argv[0]!r}", file=sys.stderr)
+        return 2
+    # spec_from_file_location infers the loader from the suffix: an extensionless
+    # worker copy yields spec=None, and module_from_spec(None) dies with
+    # AttributeError ('NoneType' object has no attribute 'loader'). Fall back
+    # to an explicit SourceFileLoader so any readable source file loads.
     spec = importlib.util.spec_from_file_location("queue_worker_under_test", argv[0])
+    if spec is None or spec.loader is None:
+        loader = importlib.machinery.SourceFileLoader("queue_worker_under_test", argv[0])
+        spec = importlib.util.spec_from_file_location("queue_worker_under_test", argv[0], loader=loader)
+    if spec is None or spec.loader is None:
+        print(f"qdryrun: cannot load worker source {argv[0]!r}", file=sys.stderr)
+        return 2
     qw = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = qw
     spec.loader.exec_module(qw)
     for path in argv[1:]:
         queue = qw.entries_of(json.load(open(path)))

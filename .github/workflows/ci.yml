@@ -33,7 +33,7 @@ jobs:
           tests/test_acoustic_leg69.py tests/test_acquisition_cost.py tests/test_anchored_span.py \
           tests/test_audit_cap_waveforms.py tests/test_audit_ledger.py \
           tests/test_audit_mit_unsafe_rows.py tests/test_broker.py \
-          tests/test_budget_fail_closed.py tests/test_budget_guard_refusals.py \
+          tests/test_budget_fail_closed.py tests/test_budget_guard_dedup.py tests/test_budget_guard_refusals.py \
           tests/test_build_a2.py tests/test_build_dose_rebuild.py \
           tests/test_build_trim_manifests.py tests/test_compare_g1_ipa_frontends.py \
           tests/test_completion_calib.py tests/test_eos_fit_adapter.py \
@@ -54,7 +54,7 @@ jobs:
           tests/test_ops_tools.py tests/test_paired_recognition_leak.py tests/test_pinned_tools.py \
           tests/test_pool_audit.py tests/test_prepublish_check.py \
           tests/test_prosody_causal_variants.py tests/test_prosody_launcher.py \
-          tests/test_prosody_manifest.py tests/test_prune_manifest.py tests/test_qredepend.py \
+          tests/test_prosody_manifest.py tests/test_prune_manifest.py tests/test_qdryrun_render.py tests/test_qredepend.py \
           tests/test_queue_safeguards_v3.py tests/test_queue_worker_dependencies.py \
           tests/test_relational_entries.py tests/test_relational_shuffle.py \
           tests/test_reuse_table.py tests/test_rev7_exclusion_evidence.py \
