@@ -1465,4 +1465,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   mathematically broken STE, and dynamic queries are inert
   (constant-mean probe). Sender-only gates with corrected STE
   are the surviving candidate; count reverse traffic and include
-  incumbent baselines in every promotion gate.
+  incumbent baselines in every promotion gate. W537: sender-only
+  corrected-STE gate sits on the drop50 frontier (no decisive
+  advantage); clean-input emission remains the deployment risk.
