@@ -1377,3 +1377,13 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   stage PLAST9 registered (S72-12). Deployed-ledger surgical deploy
   preserves final_revision; repo/deployed ledger reconciliation
   (464 vs 428 findings) and TESTS-REPO regeneration remain owed.
+- Pocket Duplex W505b Tier-2 (2026-12-27, PD snapshot b582663):
+  learned 16d causal bus between weight-disjoint frozen
+  specialists beats random-projection and random-init-sender
+  controls in both directions (paired CIs exclude 0, 2 seeds);
+  clean-bus control shows the gain is masked-span imputation,
+  not representation upgrade. Oracle recovery capped at 37-47%
+  by independent-mask coverage (~57%). Reusable for UPB staged
+  component training: independent pretraining + narrow-bus
+  cooperation; retention under bus-only unfreezing is the open
+  test (PD W506 design ready, checkpoints saved).
