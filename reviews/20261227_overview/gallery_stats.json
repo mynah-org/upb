@@ -1,0 +1,10 @@
+{
+  "snapshot_date": "2026-12-27",
+  "gallery_pack_label": "UPB_listening_20261227_preview2",
+  "languages_present": ["ar", "cs", "de", "en", "es", "fr", "hi", "it", "pt"],
+  "languages_present_names": "Arabic, Czech, German, English, Spanish, French, Hindi, Italian and Portuguese",
+  "languages_pending": ["sw", "xh", "yo"],
+  "languages_pending_names": "Swahili, Xhosa and Yoruba",
+  "card_count_preview2": 78,
+  "note": "Preview2 manifest counts only. The PDF prose deliberately claims no final card/coverage totals: it states nine languages present with Swahili, Xhosa and Yoruba being added. After the LAN regeneration, update this file from the final pack manifest (languages_present, languages_pending, card_count) and rebuild; no document rewrite is needed."
+}
