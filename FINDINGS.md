@@ -1454,3 +1454,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   learned queries beat msgchg frontier at rate .25 (2 seeds).
   W530: joint sidecar training improves it further with clean
   retention intact. W531: stack replicates across seeds.
+  W532-534: query delay ≤4 ticks ~free, dropout graceful;
+  dropout pretraining redundant under joint ST; msgchg composes
+  near-losslessly with multi-rate stacks.
