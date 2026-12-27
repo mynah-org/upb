@@ -1456,4 +1456,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   retention intact. W531: stack replicates across seeds.
   W532-534: query delay ≤4 ticks ~free, dropout graceful;
   dropout pretraining redundant under joint ST; msgchg composes
-  near-losslessly with multi-rate stacks.
+  near-losslessly with multi-rate stacks. W535: query-dropout
+  hardened ST training removes dropout sensitivity at small
+  aligned cost — recommended default for staged query channels.
