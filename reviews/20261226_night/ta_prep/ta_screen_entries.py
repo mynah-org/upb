@@ -59,6 +59,21 @@ def main():
     panel.sort(key=lambda r: r["filename"])
     panel = panel[:200]
     assert len(panel) >= 150, len(panel)
+    # Eval contract: prompt must be a different recording with different
+    # text (prompt_is_target_recording otherwise; donor-prep rows self-prompt).
+    panel_ids = {r["filename"] for r in panel}
+    prompt = None
+    for line in open(os.path.join(ta_dir, "ta_donor.jsonl")):
+        r = json.loads(line)
+        if r["filename"] not in panel_ids and os.path.exists(r["audio"]):
+            prompt = r
+            break
+    assert prompt is not None, "no independent prompt donor row"
+    for r in panel:
+        r.pop("self_prompt", None)
+        r["prompt_audio"] = prompt["audio"]
+        r["prompt_source_filename"] = prompt["filename"]
+        r["prompt_ipa"] = prompt["ipa"]
     panel_p = os.path.join(ta_dir, "ta_panel.jsonl")
     with open(panel_p, "w") as fh:
         for r in panel:

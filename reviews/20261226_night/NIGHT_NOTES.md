@@ -98,7 +98,40 @@ Incremental measured facts; consolidated into PLAN §13.36 at close-out.
 - PLAST first readouts ES@500 (n=100 panel): L3-S11 PER 0.0881
   [0.081,0.098] hitmax 0.01; L4-S11 PER 0.0889 [0.083,0.102] hitmax 0.00;
   real floor 0.1088. Selective (L3) matches joint (L4) on ES acquisition
-  at seed 11 so far; DE retention readouts pending in chain.
+  at seed 11 so far. L4-S11 DE retention PER 0.1113 [0.103,0.125]
+  hitmax 0.07 (SEQDEESR r7 reference DE 0.1186 [0.110,0.132] h=0.05;
+  CIs overlap, cross-revision caveat applies). L3-S11 DE PER 0.1060
+  [0.098,0.122] hitmax 0.06 vs L4 0.1113. Paired per-item (n=100,
+  plast_paired_delta.py): ES L3-L4 −0.0026 [−0.0119,+0.0059] (NI met);
+  DE L3-L4 −0.0040 [−0.0125,+0.0052] (superiority point <−0.015 NOT met,
+  CI includes 0). Seed11 verdict under adopted Neon criteria:
+  noninferiority shown, superiority not shown; seed23 pending. L1-S11 ES
+  PER 0.1287 [0.120,0.141]: encoder-only adaptation insufficient at 500
+  steps (paired vs L4 +0.0382 [+0.0280,+0.0478], vs L3 +0.0407, CIs
+  exclude 0). L1-S11 DE PER 0.0835 [0.077,0.100] hitmax 0.05: best DE
+  retention (paired vs L4 −0.0256 [−0.0367,−0.0143]) but ES acquisition
+  fails — plasticity tradeoff quantified (encoder-only preserves parent,
+  cannot acquire). Seed23: L4 ES PER 0.089 (replicates S11 0.0889), DE
+  PER 0.1202 [0.113,0.137] hitmax 0.03 (seed variance vs S11 0.1113
+  ~0.009). L3-S23 ES PER 0.0922; paired L3-L4 ES +0.0056
+  [−0.0027,+0.0150] (NI point met, CI-hi touches the +0.015 margin).
+  PLAST CHAIN COMPLETE 30/30 PASS (00:49Z). Final matrix ES/DE PER:
+  L4 0.0889/0.1113 (S11), 0.089/0.1202 (S23); L3 0.0881/0.1060,
+  0.0922/0.0978; L1 0.1287/0.0835, 0.1281/0.0843 (DE paired vs L4
+  −0.0256/−0.0346, CIs exclude 0; ES acquisition fails both seeds).
+  L1-S23 DE delta vs L3 −0.0136 [−0.0221,−0.0052].
+  L3-S23 DE PER 0.0978: paired DE delta −0.0209 [−0.0312,−0.0112]
+  (point ≤−0.015 and CI-hi<0 MET at seed23; seed11 DE was −0.0040, not
+  met). Under adopted Neon criteria (both seeds required): L3 ES-NI met
+  both seeds, DE superiority met 1/2 seeds → adoption gates NOT fully
+  met; hitmax no veto either seed. L1-S23 pending (last PLAST arm).
+  Tamil perm-null PASS all cells (null mean
+  0.4996–0.5002, 0/1000 exceedances; ta_permnull_v1.json): stop-cell
+  JOINT_CALIBRATED wording unlocked; approximant stays marking-capped
+  (PROVISIONAL twin route). Codec FA numerics (probe_codec_v1.json):
+  stop twin 0.045, hull 0.0025 (h8) / 0.0 (h12), OTHER 0.004 (place
+  identity gate True, other-place AUC .997); approximant twin
+  0.123/0.122, hull leg None (no hull negatives for the family).
 - Tamil token extraction REAL COMPLETE (CPU fallback, 67m): 84529 tokens,
   receipt COMPLETE, vocab sha d732ab24... Census RET: stop_voiceless 8913,
   lateral 6867, nasal 2606, approximant 1484.
