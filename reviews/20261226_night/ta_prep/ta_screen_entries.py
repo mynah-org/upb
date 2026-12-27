@@ -133,7 +133,8 @@ def main():
             "--rt-tokens {ta}/ta_tokens_gen_{tag}{s}.jsonl "
             "> {{run_dir}}/score.log 2>&1; rc=$?; "
             "python3 -c 'import json,sys; r=int(sys.argv[2]); "
-            "json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r}},"
+            "json.dump({{{{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r}}}},"
+            "# builder .format collapses {{{{ -> {{ (stored), worker format {{ -> { (shell)"
             "open(sys.argv[3],\"w\"),indent=1)' {{run_dir}}/score.log $rc {{run_dir}}/results.json; exit $rc"
         ).format(rn=run_name, s=save, panel=panel_p, ta=ta_dir, tag=arm_tag)
         return {"id": "SA-E1-DGX-%s-E%d-SCORE" % (arm_tag, save),
