@@ -1459,3 +1459,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   near-losslessly with multi-rate stacks. W535: query-dropout
   hardened ST training removes dropout sensitivity at small
   aligned cost — recommended default for staged query channels.
+  CORRECTION (Neon adjudication, parent-verified): that default
+  is WITHDRAWN — the ST-query promotion omitted the drop50+msgchg
+  baseline, never counted reverse query bandwidth (×3-5), used a
+  mathematically broken STE, and dynamic queries are inert
+  (constant-mean probe). Sender-only gates with corrected STE
+  are the surviving candidate; count reverse traffic and include
+  incumbent baselines in every promotion gate.
