@@ -7,6 +7,39 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra Mac-only 2026-12-27 sera (zero SSH/GPU) — Tamil zero-AR trovato, Neon REVISE x4 adottato, hardening pipeline/budget
+
+- **TAMIL1 ha ereditato il replay zero-AR (S74-01, builder-proved):**
+  `ta_screen_entries.py` clona KAEJ1 senza override replay (grep
+  coordinatore: 0 hit) → pool 3.021 righe 0 AR, non `replay_plusar`.
+  Censimento worker BLOCKED-absent (checklist L0–L5 in
+  `reviews/20261227_evening/tamil/REPLAY_AUDIT.md`). TAMIL1 =
+  research-only; se L1 conferma 0 AR, anchor futuro va ritrainato su
+  `replay_plusar`. Retention prereg emendata fail-fast (Gate0 census →
+  Gate1 R-AR+R-EOS paired → Gate2 +R-HI), R-EOS era autocontraddittoria
+  (parent già 2.26%), gate NI riparati.
+- **Neon High (bundle 8 file): REVISE su Q1–Q4, tutto adottato dopo
+  verifica in sorgente** (`neon/RECONCILIATION.md`): h8 Tamil =
+  wav2vec2-xlsr SSL, non tap FlowLM (errore della mia bozza, corretto);
+  paradosso GENmimi (lag sweep dovuto, H1 condizionata); segno E1
+  corretto + baseline dur_prior; A3/A4 Tamil deferiti/droppati dietro
+  diagnostiche 0-train; regola equivalenza PLAST riscritta (CI piena).
+- **Plasticità:** audit codice verificato (LR 1e-5/2e-4, clip per-gruppo,
+  encoder sempre trainato) → step-size naive non spiega L3; screen
+  Stage-0 (L4@250 + interpolazione) prima di eventuale L4-LRA.
+- **Pipeline/budget (Mac-only, PATCHED non VERIFIED):** qdryrun fix +
+  `cmdrender.py` + `panel_validate.py` (15 test); budget dedup C1–C8
+  implementato non deployato (30 test; fixture fail-closed riparata,
+  53 passed). Deploy su worker alla ripresa LAN con smoke.
+- **Budget invariato** (snapshot 227.751/380, 0 GPU-h finestra); pin
+  STIT 8b9631f; dgx2/Duplex intatti (zero SSH). Ledger 467 (S74-01/02/03).
+  Dettagli: PLAN §13.37, `reviews/20261227_evening/`.
+- **Prossima LAN (ordine):** Stage-0 CPU (census replay L0–L3, lag sweep
+  GENmimi, auditor PLAST + screen L4@250/interpolazione, diagnostiche
+  Tamil 0-train A0/Hindi/reverse/A5-geminate, dump audit KABIG) →
+  retention Gate 1 → KAVEL-V1 → screen EOS E1/E2 → L4-LRA solo se
+  guadagnato → acquisizione successiva (Amharic solo dopo arbitraggio fidel).
+
 ## Finestra LAN overnight 2026-12-26/27 (dgx1 UPB, dgx2 Duplex RO) — KABIG/PLAST/Tamil chiusi, r9 registrato
 
 - **Budget**: guard 227.751/380 all'ultimo gate (Tamil FS0 E500 GEN,

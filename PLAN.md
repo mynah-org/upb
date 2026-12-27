@@ -1967,3 +1967,65 @@ deployed; window consumption ~5.2 GPU-h). STIT pin unchanged (8b9631f).
   ledger repo/deployed reconciliation + TESTS-REPO regeneration;
   dgx2 checkout sync (owner); Tamil retention/transfer design only
   after FS0 deltas close.
+
+### 13.37 Mac window 2026-12-27 evening (zero SSH/GPU): Tamil transfer+retention, plasticity confounder, EOS/domshift, pipeline+budget hardening
+
+Deliverables in `reviews/20261227_evening/` (Neon High bundle+answer+
+`neon/RECONCILIATION.md`: REVISE x4, all adopted after coordinator
+source verification; no material Neon claim rejected).
+
+- **Tamil (A):** transfer design separates acquisition/reuse/adaptation/
+  composition, but Neon Q1 corrections adopted as amendment: parent
+  zero-shot cell (A0) with unk-vs-hi FiLM control missing (current cap
+  DESCRIPTIVE_NO_PARENT), reverse-transfer read of TAMIL1@500 on Hindi,
+  geminate-first context holdout, FLEURS-ID overlap audit; Hindi-only
+  arm reframed as marginal-dose (FAIL uninformative), host-holdout arm
+  dropped (donor-floor unsatisfiable). **Replay audit (S74-01):**
+  builder-proved zero-AR inheritance — ta_screen_entries.py clones
+  KAEJ1 with zero replay overrides (coordinator grep 0 hits), so
+  TAMIL1 trained on the 3,021-row zero-AR pool, NOT replay_plusar;
+  worker census BLOCKED-absent with exact L0-L5 checklist. TAMIL1 =
+  research-only permanently if L1 confirms 0 AR; retention prereg
+  amended fail-fast (Gate0 census -> Gate1 R-AR+paired R-EOS -> Gate2
+  +R-HI leg), R-EOS self-contradiction fixed (parent already 2.26%),
+  NI gates repaired (CI-hi form), .880@100 scoped to zero-AR recipe.
+- **Plasticity (B):** code audit verified by coordinator in
+  acquire3.py (encoder always trains; backbone LR 1e-5 / encoder 2e-4;
+  per-group clipping; L3 freezes layers 1-12+flow_net+out_eos trained).
+  Per-parameter AdamW step size is scope-invariant, so naive step-size
+  confounder cannot explain L3's edge; total displacement differs
+  (both hypotheses predict). Stage-0 screen first (auditor on worker
+  checkpoints, L4@250, post-hoc interpolation); L4-LRA arm only if the
+  screen earns it; H-size equivalence rule replaced by full-CI form
+  (rule 1). Auditor `plast_update_audit.py` Mac selftest PASS.
+- **EOS/domshift (C):** numbers reverified from receipts. Neon Q4
+  catches adopted: Tamil h8 is wav2vec2-xlsr SSL (NOT FlowLM taps —
+  my draft equated them; corrected), GENmimi->GENflow .618 >
+  GENmimi->GENmimi .527 paradox flags possible frame-lag capture
+  defect (H1 conditional on lag sweep), E1 sign error fixed +
+  dur_prior baseline added, E2 reframed (3 spaces, matched paths,
+  wrong-plan text-leakage control). Two CPU-only LAN screens E1/E2.
+- **Pipeline (D, S74-03):** qdryrun extensionless-spec crash fixed;
+  new standalone/cmdrender.py (fail-closed brace rendering) +
+  experiments/r9/next/panel_validate.py (self-prompt gate); 15 pure
+  tests pass (coordinator re-ran). Worker redeploy+smoke owed.
+- **Budget (D, S74-02):** dedup C1-C8 implemented Mac-only in
+  v3/budget_guard.py (unified attempt key, monotone confirmed total,
+  future-snapshot refusal, stale-once, bad-argv FAILED verdict);
+  30 new tests pass; fail-closed fixture epoch fixed (53 passed
+  total). NOT deployed; 380 ceiling unchanged; deployment checklist
+  in BUDGET_DEDUP_REPORT.md (DD1/DD3/DD4/DD6 deferred decisions).
+- **KAVEL-V1/curriculum (E):** prereg draft (Stage-0 dump audit ->
+  120-sentence blind panel SHA-frozen, coverage >=0.74, conjunctive
+  lab+vel) + capability table updated (TAMIL1 not a parent; L3
+  conditional; allocator diagnostic-only; Amharic route BLOCKED-spec).
+- Ledger 467 (S74-01/02/03). Budget unchanged 227.751/380 snapshot
+  (0 GPU-h this window); STIT pin 8b9631f unchanged; dgx2/Duplex
+  untouched (zero SSH all window).
+
+**LAN order (next window):** Stage-0 CPU block (replay census L0-L3,
+GENmimi lag sweep, PLAST auditor+L4@250/interpolation screen, Tamil
+0-train diagnostics A0/Hindi-calibration/reverse-transfer/A5-geminate,
+KABIG dump audit) -> Tamil retention Gate 1 fail-fast -> KAVEL-V1
+generation -> EOS E1/E2 screens -> PLAST L4-LRA only if screen earns
+it -> next acquisition (Amharic only after fidel arbitration).

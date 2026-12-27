@@ -1952,6 +1952,24 @@ add("S73-03", "Tamil retroflex joint probe + screen readout 2026-12-26 night (re
     "CONFIRMED", [],
     "Frozen REAL thresholds, layer h8 primary (selected on dev), fixed-sequence 500->250->100 interpretation. Claim scope: intervocalic retroflex stop identity acquired from 1667 donor rows within 100 steps (descriptive dose curve, single seed); no lateral claim; no retention/transfer claim without a dedicated preregistered panel.",
     "reviews/20261226_night/NIGHT_NOTES.md", [], [], [])
+add("S74-01", "Tamil screen inherited the zero-AR replay pool (builder-proved 2026-12-27 evening; reviews/20261227_evening/tamil/REPLAY_AUDIT.md)",
+    "entry design", "HIGH", "entries",
+    "ta_screen_entries.py clones the KAEJ1 entries (donor SA-E1-DGX-KAEJ1-TRAIN2) and contains zero replay-manifest overrides (coordinator-verified grep: 0 hits), so the TAMIL1 screen inherited replay_pvdeespt_trim.jsonl (3,021 rows, 0 AR rows) instead of the AR-protected replay_plusar.jsonl (3,381 rows) built after KAEJ1 damaged AR dose-dependently (S72-07 precedent: median dPER +.022/+.042/+.062, +306 errors, FS0 0.000). Worker as-run census BLOCKED-absent locally; checklist L0-L5 in REPLAY_AUDIT.md.",
+    "CONFIRMED", [],
+    "Builder-code fact confirmed on Mac; worker execution strings unverified. Consequence: TAMIL1 checkpoints are research-only (never lineage parent) until the fail-fast retention panel (RETENTION_PANEL_PREREG.md amendment Gate 0/1) measures AR; if L1 confirms 0 AR rows, any anchor must be retrained on replay_plusar.jsonl. S73-03 acquisition numbers stand scoped to the zero-AR recipe, single seed/voice.",
+    "reviews/20261227_evening/tamil/REPLAY_AUDIT.md", [], [], [])
+add("S74-02", "Budget-guard dedup implemented Mac-only, NOT deployed (2026-12-27 evening; reviews/20261227_evening/budget/BUDGET_DEDUP_REPORT.md)",
+    "recovery", "MEDIUM", "entries",
+    "experiments/r9/v3/budget_guard.py now implements the reviewed C1-C5/C6-C8 design: unified (entry_id, started_epoch_us) attempt key (within-file sum, across-file max), used_h split into confirmed/reserved/stale/margin with timestamp-only (hence monotone) confirmed total, future-snapshot refusal (>now+300s), stale charged once per (st_dev,st_ino) sidecar, negative/future-duration refusal, bad-argv FAILED verdict instead of traceback over a stale PASS. 30 new pure tests pass on Mac (coordinator re-ran); test_budget_fail_closed year-2100 fixture updated to current epoch (53 passed across the three budget suites).",
+    "PATCHED", [],
+    "PATCHED not VERIFIED: no worker deployment, no GPU evidence, keeper transport/clock behaviour unverified; deployed miners still run the old guard. Confirmed cumulative consumption remains non-monotonic in historical snapshots (222.552 -> 221.355 recomputation) until redeploy; plan conservatively. 380 ceiling unchanged.",
+    "reviews/20261227_evening/budget/BUDGET_DEDUP_REPORT.md", [], [], [])
+add("S74-03", "Pipeline hardening: qdryrun crash, command brace rendering, panel self-prompt validation (2026-12-27 evening; reviews/20261227_evening/pipeline/PIPELINE_AUDIT.md)",
+    "entry design", "MEDIUM", "entries",
+    "qdryrun.py crashed on extensionless worker copies (spec_from_file_location returns None -> module_from_spec AttributeError at line ~140): SourceFileLoader fallback added. New standalone/cmdrender.py renders worker .format(run_dir=...) substitution fail-closed (validate-then-format, ValueError never KeyError; the Tamil SCORE brace failure class is structurally flagged). New experiments/r9/next/panel_validate.py gates panels fail-closed (realpath prompt!=target, prompt_ipa, prompt_source_filename, uniqueness, existence, required fields; exit 0/2) plus stale results.json detection via --gen-dir. 15 pure tests pass (coordinator re-ran).",
+    "PATCHED", [],
+    "PATCHED not VERIFIED: Mac-side only; worker copies need redeploy + smoke (one entry first). Builder migration to escape_literal still owed; hash-manifest Mac/worker divergence detector is design-only; deployed-ledger (428) vs repo-ledger (464) reconciliation procedure documented, deployed ledger untouched.",
+    "reviews/20261227_evening/pipeline/PIPELINE_AUDIT.md", [], [], [])
 
 
 
