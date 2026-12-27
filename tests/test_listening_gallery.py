@@ -814,3 +814,19 @@ def test_owner_approved_baseline_dynamic_language_and_neutral_length_notes(tmp_p
     assert "Conditions voice and prosody; does not define the target text" in html_text
     assert "Voice + prosody only" not in html_text
     assert "held-out corpus sentences" in html_text.lower()
+
+
+def test_shipped_pack_has_no_private_home_paths(tmp_path):
+    # Regression (2026-12-27 gallery QA): free-text provenance fields quoting
+    # worker source paths must ship basename-only in manifest/attribution/html.
+    row = _row(tmp_path, "p1")
+    row["reference_source"] = {
+        "attribution": "donor pool; worker path /home/gabriele/disk/x/common_voice_ar_1.wav end",
+    }
+    row["selection_note"] = "see /Users/gabrielemastrapasqua/data/y.wav for detail"
+    out, _ = _run(tmp_path, [row])
+    for name in ("manifest.json", "index.html", "ATTRIBUTION.md"):
+        text = (out / name).read_text()
+        assert "/home/gabriele" not in text
+        assert "/Users/gabrielemastrapasqua" not in text
+    assert "common_voice_ar_1.wav" in (out / "manifest.json").read_text()

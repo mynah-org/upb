@@ -207,6 +207,27 @@ def esc(value: Any) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+_PRIVATE_PATH_RE = re.compile(r"(?:/home/[^/\s'\"]+|/Users/[^/\s'\"]+)(?:/[^\s'\"]*)?")
+
+
+def scrub_private_paths(obj: Any) -> Any:
+    """Replace absolute home paths in shipped strings with their basename.
+
+    Free-text provenance fields (attribution, selection notes) may quote
+    worker source paths; a distributable pack must not contain private
+    filesystem paths. The basename keeps the recording identifiable.
+    """
+    if isinstance(obj, str):
+        def _rep(m: re.Match) -> str:
+            return m.group(0).rsplit("/", 1)[-1] or m.group(0)
+        return _PRIVATE_PATH_RE.sub(_rep, obj)
+    if isinstance(obj, dict):
+        return {k: scrub_private_paths(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [scrub_private_paths(v) for v in obj]
+    return obj
+
+
 def _slug(text: str) -> str:
     slug = re.sub(r"[^A-Za-z0-9._-]", "_", str(text))
     return slug.strip("._") or "row"
@@ -885,6 +906,7 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                                      "player_included": bool(audio_entry)}
             manifest_rows.append(out_row)
         # ---- write index, attribution, qc report, manifest, sums, zip
+        manifest_rows = scrub_private_paths(manifest_rows)
         (staging / "audio").mkdir(parents=True, exist_ok=True)
         manifest_doc = {
             "schema": SCHEMA_MANIFEST,
@@ -2016,11 +2038,14 @@ def rebuild_html(pack_dir: Path, out_dir: Path, *,
                          "carried verbatim, no re-measurement, no generation"),
             },
         }
+        rows = scrub_private_paths(rows)
+        new_doc["rows"] = rows
         (staging / "manifest.json").write_text(
-            json.dumps(new_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            json.dumps(scrub_private_paths(new_doc), ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         qc_src = pack_dir / "QC_REPORT.json"
         if qc_src.is_file():
-            shutil.copy2(qc_src, staging / "QC_REPORT.json")
+            (staging / "QC_REPORT.json").write_text(
+                scrub_private_paths(qc_src.read_text(encoding="utf-8")), encoding="utf-8")
         else:
             qc_doc = {"schema": SCHEMA_QC, "identity_name": identity.get("name"),
                       "note": "carried summary; source pack had no QC_REPORT.json",
@@ -2029,7 +2054,8 @@ def rebuild_html(pack_dir: Path, out_dir: Path, *,
                 json.dumps(qc_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         attr_src = pack_dir / "ATTRIBUTION.md"
         if attr_src.is_file():
-            shutil.copy2(attr_src, staging / "ATTRIBUTION.md")
+            (staging / "ATTRIBUTION.md").write_text(
+                scrub_private_paths(attr_src.read_text(encoding="utf-8")), encoding="utf-8")
         else:
             (staging / "ATTRIBUTION.md").write_text(_attribution(identity, rows), encoding="utf-8")
         (staging / "index.html").write_text(_render_html(identity, rows, staging), encoding="utf-8")
