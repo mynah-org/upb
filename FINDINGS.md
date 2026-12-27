@@ -1438,4 +1438,6 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   dominates both — predictive emission closed. W519: multi-rate
   harness parity/suspend-resume/monotonic-delivery/0-tick-stop
   verified mechanically; eval-time multi-rate ticking is a poor
-  accuracy/time trade.
+  accuracy/time trade. W520: trained multi-rate sidecar clocks
+  also negative (small recovery, ~7% time) — encoder-level clocks
+  are the remaining multi-rate hypothesis.
