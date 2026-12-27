@@ -1,0 +1,10 @@
+{
+  "snapshot_date": "2026-12-27",
+  "gallery_pack_label": "UPB_listening_20261227_preview2",
+  "languages_present": ["ar", "cs", "de", "en", "es", "fr", "hi", "it", "pt"],
+  "languages_present_names": "Arabic, Czech, German, English, Spanish, French, Hindi, Italian and Portuguese",
+  "languages_pending": ["sw", "xh", "yo"],
+  "languages_pending_names": "Swahili, Xhosa and Yoruba",
+  "card_count_preview2": 78,
+  "note": "Preview2 manifest counts only (78 rows; ar/cs/de/en/es/fr/hi/it/pt present; sw/xh/yo absent — re-verified against ~/Downloads/UPB_listening_20261227_preview2/manifest.json at recheck). The final pack manifest ~/Downloads/UPB_listening_20261227/manifest.json did not exist at recheck start. The PDF prose claims no final card totals: it states 9 present of 12 targeted with Swahili, Xhosa and Yoruba being added. FINAL REFRESH (one file, no prose rewrite): when the final manifest appears, set languages_present / languages_pending from its language field (clear pending if all 12 present; names are derived from codes if *_names left empty), update gallery_pack_label/card_count record fields, then rebuild: python3 build_overview_final.py html, Chrome print-to-PDF (see builder docstring), python3 build_overview_final.py stamp. Re-check sha256 of the two preserved PDFs afterwards."
+}
