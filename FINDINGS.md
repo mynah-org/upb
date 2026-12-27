@@ -1387,3 +1387,12 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   component training: independent pretraining + narrow-bus
   cooperation; retention under bus-only unfreezing is the open
   test (PD W506 design ready, checkpoints saved).
+- Pocket Duplex W508/W510 prototypes (2026-12-27): three-specialist
+  learned bus verified on synthetic tasks (gated routing matches
+  always-on at 57% mean activation; shuffled collapses to nocomm).
+  Retention: asymmetric bus-only unfreezing can cause severe
+  structured forgetting at excessive LR (toy: orig-head acc
+  1.00->0.67 seed-dependent), while refit probes recover part
+  (drift vs erasure separable only with all three measures:
+  orig-head, refit, pre-probe-on-post). Relevant to PLAST-style
+  selective layer training retention claims.
