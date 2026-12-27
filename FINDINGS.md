@@ -1448,4 +1448,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   ring relay retains 71% of mesh gain at half channels. W525:
   subsampled encoders at 2x/4x rates lose ~0.01 solo accuracy
   for 2-3.3x encode savings (mean-pooling collapses) — encoder
-  clocks are the viable multi-rate axis.
+  clocks are the viable multi-rate axis. W526/W529: stacks compose
+  with tick-aligned tasks (learned downsampling ≈1x stepped);
+  future-token tasks at decimated rates starve. W528: ST-hard
+  learned queries beat msgchg frontier at rate .25 (2 seeds).
