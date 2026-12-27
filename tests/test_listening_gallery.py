@@ -310,6 +310,32 @@ def test_calibrated_exact_recognised_passes_and_error_warns(tmp_path):
     assert v["tts_completion"]["verdict"] == "PASS"
 
 
+def test_uncalibrated_recogniser_dump_only_in_advanced_tech(tmp_path):
+    # Owner steer 2026-12-27 + independent review: uncalibrated recognised
+    # IPA / ASR transcripts / missing-word warnings must not leak into the
+    # standard-mode card face; they belong to Technical details (Advanced).
+    row = _content_row(tmp_path, "uncal2", ref_transcript="a b c", target_text="a b c")
+    row["recognised_ipa"] = "a b"
+    row["recognised_per"] = 0.5
+    row["asr_transcript"] = "a b"
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    face = html_text.split('<details class="tech">')[0]
+    assert "Recognised IPA:" not in face
+    assert "Heard by automatic recognition" not in face
+    assert "Possible missing words" not in face
+    assert "body:not(.advanced) .tech" in html_text
+
+
+def test_calibrated_recognised_shows_in_standard_face(tmp_path):
+    row = _content_row(tmp_path, "cal2", ref_transcript="a b", target_text="a b")
+    row["recognised_ipa"] = row["used_ipa"]
+    row["tts_calibrated"] = True
+    out, _ = _run(tmp_path, [row])
+    face = (out / "index.html").read_text().split('<details class="tech">')[0]
+    assert "Recognised IPA:" in face
+
+
 def test_missing_transcript_evidence_is_inconclusive(tmp_path):
     row = _row(tmp_path, "notext")
     row.pop("text", None)

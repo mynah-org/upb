@@ -1172,23 +1172,25 @@ def _measured_lines(r: dict[str, Any]) -> list[str]:
     tts = _verdict(r, "tts_completion")
     has_record = bool(r.get("recognised_ipa") or r.get("asr_transcript")
                       or r.get("recognised_per") is not None)
-    if r.get("recognised_ipa"):
+    # Standard mode shows a recogniser result only when it is calibrated
+    # for this language/panel (owner steer 2026-12-27: uncalibrated ASR
+    # warnings and raw recogniser dumps live in Research/Advanced, i.e.
+    # the Technical details block). Verified generation-record defects
+    # (frame cap, reference mismatch) stay as chips via _issue_chips.
+    cal = (tts.get("metrics") or {}).get("calibrated")
+    if cal is None:
+        gs = ((r.get("measures") or {}).get("gallery27_scores") or {})
+        cal = gs.get("per_validity") == "VALID_FLOOR<=0.40"
+    if cal is True and r.get("recognised_ipa"):
         per = ""
         if r.get("recognised_per") is not None:
-            cal = (tts.get("metrics") or {}).get("calibrated")
             per = (f" (error rate {r['recognised_per']}, source "
                    f"{r.get('recognised_source') or 'not recorded'}; "
                    f"calibrated: {cal})")
         lines.append(f"Recognised IPA: {r['recognised_ipa']}{per}")
-    elif r.get("recognised_per") is not None:
+    elif cal is True and r.get("recognised_per") is not None:
         lines.append(f"Recognised error rate {r['recognised_per']} "
                      f"(source {r.get('recognised_source') or 'not recorded'}).")
-    if r.get("asr_transcript"):
-        lines.append(f"Heard by automatic recognition: {r['asr_transcript']}")
-    missing = _missing_words(r)
-    if missing:
-        lines.append("Possible missing words (automatic-recognition comparison, "
-                     f"uncalibrated): “{' '.join(missing)}” — listen to confirm.")
     if not has_record:
         if tts.get("verdict") == "PASS":
             lines.append("Measured: recognised speech matches the sent IPA exactly.")
@@ -1543,8 +1545,8 @@ def _issue_chips(r: dict[str, Any]) -> str:
         chips.append('<span class="issue-chip">Generation limit reached — check the ending</span>')
     if _verdict(r, "content_match").get("verdict") == "FAIL":
         chips.append('<span class="issue-chip">Reference mismatch — comparison inconclusive</span>')
-    if _missing_words(r):
-        chips.append('<span class="issue-chip">Possible missing words (ASR) — listen to confirm</span>')
+    # ASR possible-missing is an uncalibrated proxy: Advanced-only
+    # (Technical details), never a standard-mode chip (owner steer).
     return f'<div class="issue-row">{"".join(chips)}</div>' if chips else ""
 
 
@@ -1598,20 +1600,27 @@ def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
     current = [r for r in group_rows if not _is_advanced_row(r)]
     advanced = [r for r in group_rows if _is_advanced_row(r)]
     shown = current or group_rows
+    # Capability-standard titles win over per-row demo_title (pool rows may
+    # carry stale titles after a capability regrouping); only a phonetic
+    # contrast card keeps its specific title (e.g. "Clicks — listen").
+    _std_titles = {
+        "cloning": "Same text, different voices",
+        "generalization": "New sentence",
+        "phonetic_control": "Phonetic contrast",
+        "prosody_completion": "Prosody, pauses and completion",
+        "limitations": "Current limitation",
+        ADVANCED_CAPABILITY: "Research comparison",
+    }
     title = ""
-    for r in shown + advanced:
-        if r.get("demo_title"):
-            title = str(r["demo_title"])
-            break
+    if not any(r.get("category") == "phonetic_contrast" for r in shown + advanced):
+        title = _std_titles.get(section_cap, "")
     if not title:
-        title = {
-            "cloning": "Same text, different voices",
-            "generalization": "New sentence",
-            "phonetic_control": "Phonetic contrast",
-            "prosody_completion": "Prosody, pauses and completion",
-            "limitations": "Current limitation",
-            ADVANCED_CAPABILITY: "Research comparison",
-        }.get(section_cap, "Multilingual synthesis")
+        for r in shown + advanced:
+            if r.get("demo_title"):
+                title = str(r["demo_title"])
+                break
+    if not title:
+        title = _std_titles.get(section_cap, "Multilingual synthesis")
     eyebrow = (f'<p class="eyebrow">{esc(_lang_name(lang))} · '
                f'{esc(CAPABILITY_TITLES.get(section_cap, section_cap))}</p>')
     adv_html = ""
@@ -1760,7 +1769,7 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
     n_players = 0
     for r in rows:
         for role in ("reference", "generated", "prompt"):
-            if ((r.get(role) or {}).get("audio")):
+            if (((r.get(role) or {}).get("audio") or {}).get("player")):
                 n_players += 1
     gen_cfg = identity.get("generation_config") or {}
     cfg_line = ", ".join(f"{k}={v}" for k, v in sorted(gen_cfg.items())) or "not recorded"
@@ -1798,12 +1807,12 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
         f'<dt>Weights / step</dt><dd>{esc(identity.get("weights") or "—")} / {esc(identity.get("step") or "—")}</dd>'
         f'<dt>Generation</dt><dd>{esc(cfg_line)}</dd>'
         f'<dt>Frontend</dt><dd>{esc(identity.get("frontend_id") or "see per-row Technical details")}</dd>'
-        f'<dt>Contents</dt><dd>{len(groups)} demos · {len(langs)} languages ({esc(", ".join(langs))}) · {n_players} audio players</dd>'
+        f'<dt>Contents</dt><dd>{len(groups)} demos · {len(langs)} languages ({esc(", ".join(langs))}) · __UPB_N_PLAYERS__ audio players</dd>'
         '<dt>Selection</dt><dd>Deterministic demonstration panel recorded in manifest.json — not a benchmark. '
         'Players are loudness-normalised playback copies where labelled; raw copies are retained '
         'in audio/raw__* and raw measures in QC_REPORT.json. Licences per recording: ATTRIBUTION.md.</dd>'
         '</dl></details>')
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UPB — Universal Phonetic Backbone · listening gallery</title>
 <style>
@@ -1837,6 +1846,9 @@ audio{{width:100%;height:42px;display:block}}
 .wave{{width:100%;height:34px;display:block;margin-top:.15rem}}
 .srcnote{{color:#64748b;font-size:.72rem;margin:.15rem 0 0;word-break:break-all;display:none}}
 body.advanced .srcnote{{display:block}}
+.normnote{{display:none}}
+body.advanced .normnote{{display:block}}
+body:not(.advanced) .tech{{display:none}}
 .normnote{{margin:.1rem 0}}.normnote:empty{{display:none}}
 .how{{border:1px solid #1e3a8a;border-radius:12px;background:#0d1830;padding:.8rem .95rem;margin:.7rem 0}}
 .how h2{{margin:.1rem 0 .2rem;font-size:1.05rem}}
@@ -1964,6 +1976,9 @@ upd();
 </script>
 </body></html>
 """
+    # The Contents count must describe players actually emitted in this
+    # HTML (some manifest players are suppressed by QC/licence gates).
+    return page.replace("__UPB_N_PLAYERS__", str(page.count("<audio")))
 
 
 def rebuild_html(pack_dir: Path, out_dir: Path, *,
