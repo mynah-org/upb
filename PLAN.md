@@ -2029,3 +2029,20 @@ GENmimi lag sweep, PLAST auditor+L4@250/interpolation screen, Tamil
 KABIG dump audit) -> Tamil retention Gate 1 fail-fast -> KAVEL-V1
 generation -> EOS E1/E2 screens -> PLAST L4-LRA only if screen earns
 it -> next acquisition (Amharic only after fidel arbitration).
+
+### 13.38 Owner listening feedback 2026-12-27 (qualitative; Mac-only registration)
+
+Owner listening of `~/Downloads/UPB_listening_latest` (D3b@3000,
+checkpoint sha ee831b2b..., seed 11) registered in
+`reviews/20261227_evening/owner_listening/OWNER_LISTENING_20261227.md`:
+Arabic pronunciation still needs qualitative work beyond single-contrast
+gates (axes: segmental, vowels, stress, emphatic context, duration,
+rhythm, G2P); Italian prosody-section generations perceived as tenser/
+more aggressive than reference despite similar timbre (axes: style vs
+identity, F0 contour, energy, rate, pauses, actual prompt segment).
+Light uncalibrated screen (numpy acoustic_screen.py): IT prosody gen
+speech 0.68x/0.98x reference with shorter internal pauses, AR gen
+shorter than ref in 9/10 rows — hypotheses only. NOT MOS/blind/verdicts;
+no historical verdict changed; backlog item, not a global blocker.
+Next gallery regeneration must verify Swahili/Xhosa/Yoruba coverage
+(currently absent from the menu despite anchor membership).
