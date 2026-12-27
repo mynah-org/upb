@@ -1445,4 +1445,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   (gate not met; two detached-penalty attempts invalidated and
   preserved). W522: frozen protocol on a replaced specialist
   transfers negatively; adapter-only refit recovers 94%. W524:
-  ring relay retains 71% of mesh gain at half channels.
+  ring relay retains 71% of mesh gain at half channels. W525:
+  subsampled encoders at 2x/4x rates lose ~0.01 solo accuracy
+  for 2-3.3x encode savings (mean-pooling collapses) — encoder
+  clocks are the viable multi-rate axis.
