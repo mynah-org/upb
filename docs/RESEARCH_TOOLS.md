@@ -1340,16 +1340,24 @@ displayed; the player still requires redistributable rights.
 verified. Worker runs go through `$STAGE/cpu.sh` after
 `. standalone/env.sh`, with `--stit-src ~/upb-runtime/stit/8b9631f/src`.
 
-**Canonical pipeline (separable stages; 2026-12-27 UX overhaul).** The
-page opens with the signal-flow diagram (input text → IPA frontend →
-UPB → generated speech; voice prompt → voice conditioning → UPB,
-bypassing the IPA frontend; human reference is comparison-only).
-Cloning cards show target text + sent IPA + human reference once at
-the head, then per-voice containers pairing that voice's prompt player
-(with its recorded transcript/IPA expandable only when the manifest
-carries one) with its generated player; a cloning group whose rows
-disagree on text or sent IPA is split into per-row cards, never
-presented as same-text. Generalization/prosody rows sharing a verified
+**Canonical pipeline (separable stages; 2026-12-27 UX overhaul +
+round-2 structural layout).** The page uses a full-width container
+(~1240px; mobile stacks the same bordered containers vertically) and
+opens with a compact single-UPB-node diagram (input text → IPA frontend
+→ UPB → generated speech; voice prompt → acoustic conditioning →
+the same UPB node, bypassing the IPA frontend; human reference is a
+comparison-only strip). Players are horizontal rows (label cell |
+native controls | waveform from the played file + recorded-duration
+chip), not a vertical stack. Cloning cards show a target-text/IPA strip
+and the human reference once at the head, then bordered per-voice boxes
+(identity rail left) pairing that voice's prompt player (with its
+recorded transcript/IPA expandable only when the manifest carries one)
+with its generated player and a target reminder; a cloning group whose
+rows disagree on text or sent IPA is split into per-row cards, never
+presented as same-text. Sentence (generalization/prosody) cards are
+two-column (input text/IPA left, player rows right) with an
+observed-lines footer and evidence-only attention chips (frame-cap /
+reference mismatch / ASR possible-missing — never from shortness alone). Generalization/prosody rows sharing a verified
 identical prompt (prompt-audio SHA-256 + compatible recorded prompt
 speakers) render as one same-voice group with the prompt shown once;
 different prompts are never grouped by speaker name alone, and
@@ -1406,7 +1414,7 @@ the tool refuses players for missing licences but cannot verify them.
 EOS/ASR verdicts stay with their own calibrated tools (§§10–11).
 
 **Tests.** `python3 -m pytest -q tests/test_listening_gallery.py
-tests/test_gallery_coverage.py` (48 synthetic, 2026-12-27: the original
+tests/test_gallery_coverage.py` (51 synthetic, 2026-12-27: the original
 verification/ZIP/sums, fake-STIT, disposition, licence, content-gate and
 selection tests, plus semantic regressions — cloning group with
 mismatched IPA split fail-closed, prompt↔generated pairing inside each
@@ -1414,8 +1422,11 @@ voice container, same-voice grouping only on identical prompt SHA-256
 (never on speaker name), no invented prompt transcript and no EOS claim
 from shortness, verify_pack detecting a missing manifest player,
 waveform rendered from the played file, intro-diagram topology +
-one-audio JS + hidden standard-mode paths, and HTML-only
-`rebuild_html` round-trip; coverage tests for absent languages never
+one-audio JS + hidden standard-mode paths, HTML-only
+`rebuild_html` round-trip, and round-2 structural tests (full-width
+page, single-UPB diagram, horizontal player rows with duration chips,
+voice-box rails/target strips, two-column sentence cards,
+evidence-only issue chips); coverage tests for absent languages never
 validated, reusable rows, licence/route blockers and missing files).
 
 **Example.** Synthetic CLI verified on the development machine (3 rows,

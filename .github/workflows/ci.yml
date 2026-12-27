@@ -41,9 +41,9 @@ jobs:
           tests/test_eos_temporal_stress.py tests/test_eval_contract_check.py \
           tests/test_exposure_audit2.py tests/test_exposure_replay.py \
           tests/test_family_manifest.py tests/test_filter_holdout.py tests/test_fr_nasal_export.py \
-          tests/test_gem_interval.py tests/test_h1_eos_readout.py tests/test_holdouts.py \
+          tests/test_gem_interval.py tests/test_genmimi_lag_sweep.py tests/test_h1_eos_readout.py tests/test_holdouts.py \
           tests/test_identity.py tests/test_identity_calib.py tests/test_identity_summary.py \
-          tests/test_iv_table.py tests/test_keeper.py tests/test_listening_lab.py \
+          tests/test_gallery_coverage.py tests/test_iv_table.py tests/test_keeper.py tests/test_listening_gallery.py tests/test_listening_lab.py \
           tests/test_nc1_audit_entries.py tests/test_nc1_entries_env.py \
           tests/test_nc1_entry_preflight.py tests/test_nc1_eos_trace_summary.py \
           tests/test_nc1_fetch.py tests/test_nc1_paired_recognition.py \
