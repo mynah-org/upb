@@ -1814,3 +1814,39 @@ On return to LAN, BEFORE any new experiment dispatch:
 GitHub: UPB main pushed (14319ad9 lineage); UPB has NO CI workflows
 configured (verified gh workflow list empty) — local suites are the
 evidence. STIT PR #1 CI: check result recorded at window close.
+
+## Night 2026-12-27→28 (LAN, autonomous) — resumable status
+
+Owner approved gallery structure + PDF. Quota-safe mode: deterministic
+waits, batched checks, STATE-first persistence. DGX1=UPB, DGX2=Duplex
+(untouched). Budget guard snapshot pre-night 228.153/380 GPU-h.
+
+Deliverables secured on Mac (2026-12-27 date kept):
+- `~/Downloads/UPB_listening_20261227.zip` sha256 7ba9c6560332e15e911c0f9cc156c842cb1d11ce800969a84624d8bc4dc0e0dc
+  + extracted `UPB_listening_20261227/index.html`: 78 rows, 9 langs
+  (D3b@3000-R1, ee831b2b…), QA ALL_OK, SHA256SUMS ok, zero private paths
+  after generator scrub (commit a142ede6, 49 gallery tests green).
+  UNCALIBRATED ASR warnings sit only inside Advanced <details>.
+- `~/Downloads/UPB_project_overview_20261227_final.pdf` 8pp sha256
+  0f2f4c529a772609d971744ac3f7902a7f91b05f1b738f562ebbeb4ba28e9360.
+  Refresh gallery_stats after 12-lang manifest lands (9→12).
+
+Queue (dgx1, FIFO after PLAST): PLAST@250 S11 ES+DE PASS; S23 E250 GEN
+PASS (SCORE running 22:09); then S23 DE250, SA-G27 SW/XH/YO + EXPVAR,
+FREECAP27, A0 (TA + HICOND), KAVEL1 ×9, Gate1 TAMIL1G1-AR500, interp
+PLAST-L4I ×8 (checkpoint paths fixed to staging-stage0 interp pts).
+PLAST screen partial: reviews/20261227_prep/stage0/plast_screen_partial.json
+(S11: L4@250 ES 0.0922 vs L3@500 0.0881; @500 mixed by seed).
+
+Hindi: extraction-3 (full hull, timeout 2400s from 21:46) + parallel
+hull_small extraction (hi_tokens3.jsonl) both running 22:09; on token
+file landing → recalibrate Hindi probe (ta_probe_multiclass) → A0 readout.
+
+NEXT on wake: (1) G27 gens → scripts_newrows → score (zipa+omni) →
+merge/combine → build 96-row pack → QA → replace Downloads ZIP/index;
+PDF gallery_stats refresh + rebuild _final (same date). (2) PLAST screen
+verdict + interp readout. (3) FREECAP27 oracle pass. (4) KAVEL readout2
++ paired bootstrap/Manski. (5) Gate1 AR vs parent 0.2648. (6) Independent
+gallery review. (7) Close-out: PLAN §13.40, ledger, budget snapshot,
+commit/push/CI, morning recap. Gallery scoring/build scripts:
+reviews/20261227_gallery_lan/scripts_*.py (worker staging-gallery27).
