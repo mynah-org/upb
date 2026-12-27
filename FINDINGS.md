@@ -1429,4 +1429,7 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   revision, intended/generated/played accounting) unit-verified;
   surrogate mechanics only. For UPB staged sets: quote bandwidth
   and compute separately; join-by-subscription precedes protocol
-  renegotiation.
+  renegotiation. W517: eval-time sender step-gating saves little
+  time (sidecar steps are a minor cost fraction; specialist
+  encoding dominates) and destroys accuracy; compute savings need
+  multi-rate component clocks, not message/step gating.
