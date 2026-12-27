@@ -617,7 +617,7 @@ def test_same_voice_group_shows_shared_prompt_once_per_sentence_cards(tmp_path):
     head_src = [r for r in doc["rows"] if r["id"] == "s1"][0]["prompt"]["audio"]["player"]
     assert html_text.count(f'src="{head_src}"') == 1
     assert "First sentence here." in html_text and "Second sentence here." in html_text
-    assert "Held-out sentence (manifest flag)" in html_text
+    assert "Held-out corpus sentence (manifest flag)" in html_text
     assert lg.verify_pack(out) == []
 
 
@@ -789,3 +789,28 @@ def test_round2_standard_mode_hides_gains_and_owner_note_player_metadata(tmp_pat
     for m in _re.finditer(r'class="normnote">(.*?)</p>', html_text, _re.S):
         assert "gain" not in m.group(1).lower()
     assert "body:not(.advanced) .owner-note{display:none}" in html_text
+
+
+def test_owner_approved_baseline_dynamic_language_and_neutral_length_notes(tmp_path):
+    # Approved-baseline regressions (owner 2026-12-27): a language code
+    # absent from LANG_NAMES must render dynamically (no hard-coded
+    # nine-language renderer), duration observations render with the
+    # neutral len-note class (never as measured EOS/failure notes),
+    # and an explicit held_out=False sentence is labelled custom.
+    novel = _row(tmp_path, "novel1", lang="zz")
+    novel["measures"] = {"duration_s": 1.0, "reference_duration_s": 2.5,
+                         "duration_ratio": 0.4, "frames": 13,
+                         "hit_max_frames": False}
+    a, b = _generalization_pair(tmp_path, shared_prompt=True)
+    for r in (a, b):
+        r["held_out"] = False
+    out, _ = _run(tmp_path, [novel, a, b])
+    html_text = (out / "index.html").read_text()
+    assert 'value="zz"' in html_text or ">zz<" in html_text
+    assert 'class="len-note">Noticeably shorter' in html_text
+    assert 'class="note">Noticeably shorter' not in html_text
+    assert "does not prove an early stop" in html_text
+    assert "Custom demo sentence (manifest flag)" in html_text
+    assert "Conditions voice and prosody; does not define the target text" in html_text
+    assert "Voice + prosody only" not in html_text
+    assert "held-out corpus sentences" in html_text.lower()

@@ -300,3 +300,37 @@ audio); standard/research screenshots re-verified by coordinator in
 headless Chrome. Known remaining deviation vs brief §2 text: voice
 pairs render as stacked rows with a left identity rail (as in mockup
 2 itself) rather than literal left/right columns.
+
+## Owner approval + canonical baseline consolidation (2026-12-27)
+
+Owner verdict on preview2: **UX/UI APPROVED** (browser-verified by the
+owner). preview2 is recorded as the permanent canonical UX baseline;
+AGENTS.md gallery rule updated accordingly. Small final refinements
+(no redesign), implemented in the canonical generator only:
+normalisation gains already Advanced-only (verified); generalization
+blurb/chips now distinguish held-out corpus sentences from custom demo
+sentences (manifest flag per card); duration observations render with
+the neutral len-note class, separate from measured notes (shorter
+never implies premature EOS); voice-prompt wording everywhere is now
+"conditions voice and prosody — does not define the target text".
+Anti-hardcoding audit: LANG_NAMES is display-only with code fallback
+(_lang_name), no checkpoint/sample constants in the renderer; new
+regression test builds a pack with a novel language code "zz".
+Suite: 53 passed (gallery + coverage), coordinator re-ran.
+
+### Exact LAN backlog (from gallery_coverage.json on preview2)
+
+- Languages expected 12; present 9 (ar cs de en es fr hi it pt);
+  absent: sw, xh, yo — each `new_generation_needed`, blocker
+  `no_rows_in_manifest` (licence-clean pool selection + worker
+  generation required; no language is validated by genealogy).
+- Rows: 78 total; 71 reusable as-is; 0 rows need regeneration;
+  78 need compute_metrics (ASR/PER pass); 78 route_not_recorded
+  (frontend_id/ipa_route absent per row — record at generation);
+  7 missing_text.
+- Missing-generation estimate unchanged: ≤1 GPU-h for ~30 SW/XH/YO
+  generations (arithmetic estimate, unmeasured on worker).
+- Tonight's LAN regen: full build from the selected research
+  checkpoint via the canonical command in docs/RESEARCH_TOOLS.md §27
+  (generation -> scoring -> manifest -> HTML -> ZIP -> verify);
+  HTML-only refresh of any finished pack via --from-pack (0 GPU-h).

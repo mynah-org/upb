@@ -279,6 +279,14 @@ verified on UPB artifacts.
   Specialized scientific galleries and blind listening tests may use dedicated modes but must
   reuse the common components when compatible. Every gallery change is verified as a real user experience
   (rendered page inspected, players actually load/play), not only as manifest validity.
+  **Approved UX baseline (owner, 2026-12-27, preview2):** the grouped layout — full-width page,
+  compact single-UPB-node diagram (voice prompt conditions voice/prosody, never defines target
+  text, never passes the IPA frontend), target/IPA/reference head strips, bordered per-voice and
+  per-sentence cards with input/output pairing, neutral duration notes (shorter ≠ premature EOS),
+  gains/paths/SHA/owner notes in Research/Advanced only — is the permanent structure for every
+  checkpoint and language set. Languages, checkpoints and sample IDs are data (manifest/config),
+  never renderer constants; preserve this structure in all future regenerations and never regress
+  to a wall of ambiguous players.
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
   touching checkpoints on a worker (`docs/testing.md`).
 - **Documentation ships with the feature:** every significant new or changed functionality (tool, CLI, evaluator,

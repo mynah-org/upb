@@ -180,7 +180,7 @@ CAPABILITY_TITLES = {
 CAPABILITY_BLURBS = {
     "multilingual": "One model speaking many languages. Pick a language above; the requested text (or an explicit N/A) sits above the play button.",
     "cloning": "The same sentence in the original human voice and in cloned voices. Compare timbre and pronunciation side by side.",
-    "generalization": "Sentences written for the demo, not recordings copied from a corpus — there is often no human version to compare with.",
+    "generalization": "New sentences the model was not trained on: held-out corpus sentences (real recordings exist to compare against) and custom demo sentences written for this gallery (often no human version). The chip on each card says which, per the manifest flag.",
     "phonetic_control": "Word pairs that differ by one sound. Listen for whether the contrast survives in the generated voice.",
     "prosody_completion": "Pauses and phrasing: what the sent IPA asks for, and how the ending actually lands.",
     "limitations": "Known problems in current renders, shown plainly and without trimming. If a defect was fixed in an older comparison it lives under Research / Advanced instead.",
@@ -1051,9 +1051,12 @@ def _verdict(r: dict[str, Any], name: str) -> dict[str, Any]:
     return ((r.get("content_verdicts") or {}).get(name) or {})
 
 
-def _plain_notes(r: dict[str, Any]) -> list[str]:
-    """Plain-language listening notes derived only from recorded evidence."""
-    notes: list[str] = []
+def _plain_notes(r: dict[str, Any]) -> list[tuple[str, str]]:
+    """Plain-language notes from recorded evidence only. Kinds: "len" =
+    duration observations (rendered neutrally — a shorter/longer render
+    never proves premature/late EOS); "measured" = recorded verdicts,
+    caps and measured silences."""
+    notes: list[tuple[str, str]] = []
     v = r.get("content_verdicts") or {}
     tts = _verdict(r, "tts_completion")
     gen_reasons = (((r.get("generated") or {}).get("qc") or {}).get("reasons") or [])
@@ -1061,25 +1064,25 @@ def _plain_notes(r: dict[str, Any]) -> list[str]:
     for src in r.get("source_failure_reasons") or []:
         s = str(src)
         if s.startswith("frame_cap"):
-            notes.append("Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time.")
+            notes.append(("measured", "Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time."))
         elif s.startswith("premature-stop"):
-            notes.append("Source record flags a possible early stop (a length-based candidate, not proof) — listen for missing words.")
+            notes.append(("measured", "Source record flags a possible early stop (a length-based candidate, not proof) — listen for missing words."))
         elif s.startswith("recognised_per"):
-            notes.append("The recognised speech differs a lot from what was sent (high error rate in the source record) — pronunciation needs a careful listen.")
+            notes.append(("measured", "The recognised speech differs a lot from what was sent (high error rate in the source record) — pronunciation needs a careful listen."))
         elif s.startswith("documented limitation"):
-            notes.append("Documented limitation: " + s.split(":", 1)[-1].strip())
+            notes.append(("measured", "Documented limitation: " + s.split(":", 1)[-1].strip()))
         elif s.startswith("generated_qc_fail"):
-            notes.append("The generated audio itself failed the source quality check (see Technical details).")
+            notes.append(("measured", "The generated audio itself failed the source quality check (see Technical details)."))
         else:
-            notes.append(s)
+            notes.append(("measured", s))
     if r.get("hit_cap") and "frame_cap" in tts_reasons:
         cap_note = "Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time."
-        if cap_note not in notes:
-            notes.append(cap_note)
+        if all(t != cap_note for _, t in notes):
+            notes.append(("measured", cap_note))
     if "long_trailing_silence_warn" in gen_reasons:
-        notes.append("Long silent tail after the speech (measured) — listen for dead air at the end.")
+        notes.append(("measured", "Long silent tail after the speech (measured) — listen for dead air at the end."))
     if "long_leading_silence_warn" in gen_reasons:
-        notes.append("Long pause before the speech starts (measured).")
+        notes.append(("measured", "Long pause before the speech starts (measured)."))
     measures = r.get("measures") or {}
     if isinstance(measures, dict):
         # Observed-only lines from the recorded lengths: length
@@ -1088,24 +1091,24 @@ def _plain_notes(r: dict[str, Any]) -> list[str]:
         gen_d, ref_d = measures.get("duration_s"), measures.get("reference_duration_s")
         ratio = measures.get("duration_ratio")
         if isinstance(gen_d, (int, float)) and isinstance(ref_d, (int, float)):
-            notes.append(f"Recorded lengths: generated {float(gen_d):.1f} s, human reference {float(ref_d):.1f} s.")
+            notes.append(("len", f"Recorded lengths: generated {float(gen_d):.1f} s, human reference {float(ref_d):.1f} s."))
         if isinstance(ratio, (int, float)) and float(ratio) < 0.7:
-            notes.append("Noticeably shorter than the human recording — listen for missing words (length alone does not prove an early stop).")
+            notes.append(("len", "Noticeably shorter than the human recording — listen for missing words (length alone does not prove an early stop)."))
         elif isinstance(ratio, (int, float)) and float(ratio) > 1.4:
-            notes.append("Noticeably longer than the human recording — listen for a long tail, repetition, or extra content.")
+            notes.append(("len", "Noticeably longer than the human recording — listen for a long tail, repetition, or extra content."))
         if measures.get("hit_max_frames"):
             frames = measures.get("frames")
-            notes.append("Reached the recorded generation frame limit"
+            notes.append(("measured", "Reached the recorded generation frame limit"
                          + (f" ({frames} frames)" if isinstance(frames, (int, float)) else "")
-                         + " (source record).")
+                         + " (source record)."))
     if tts.get("verdict") == "FAIL" and "frame_cap" not in tts_reasons:
-        notes.append("Completion check failed — recognised speech does not match what was sent.")
+        notes.append(("measured", "Completion check failed — recognised speech does not match what was sent."))
     elif tts.get("verdict") == "WARN":
-        notes.append("Pronunciation differs somewhere — recognised IPA does not fully match the sent IPA. Listen to this one.")
-    out: list[str] = []
-    for n in notes:
-        if n not in out:
-            out.append(n)
+        notes.append(("measured", "Pronunciation differs somewhere — recognised IPA does not fully match the sent IPA. Listen to this one."))
+    out: list[tuple[str, str]] = []
+    for kind, text in notes:
+        if (kind, text) not in out:
+            out.append((kind, text))
     return out
 
 
@@ -1283,7 +1286,7 @@ def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
 # Role label cells (mockup structure: who/what each row is, one line + sub).
 PLAYER_LABELS = {
     "reference": ("Human reference", "Natural recording of the target sentence"),
-    "prompt": ("Voice prompt — speaker reference", "Selects the voice only — may say different words"),
+    "prompt": ("Voice prompt — speaker reference", "Conditions voice and prosody — does not define the target text"),
     "generated": ("UPB generated speech", "Model output (same target sentence)."),
 }
 
@@ -1339,7 +1342,7 @@ def _voice_row_html(r: dict[str, Any], staging: Path | None, *, human: bool = Fa
         ck = str(r["checkpoint_label"])
         ck_short = ck if len(ck) <= 60 else ck[:57] + "…"
         ckpt_sub = f' <span class="ckpt">· {esc(ck_short)}</span>'
-    notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
+    notes = "".join(f'<p class="{"len-note" if k == "len" else "note"}">{esc(n)}</p>' for k, n in _plain_notes(r))
     measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
     prompt_entry = r.get("prompt") or {}
     if prompt_entry.get("audio"):
@@ -1538,7 +1541,9 @@ def _sentence_card_html(r: dict[str, Any], staging: Path | None, *,
     chips = _issue_chips(r)
     held = ""
     if r.get("held_out") is True:
-        held = '<span class="held">Held-out sentence (manifest flag)</span>'
+        held = '<span class="held">Held-out corpus sentence (manifest flag)</span>'
+    elif r.get("held_out") is False:
+        held = '<span class="held">Custom demo sentence (manifest flag)</span>'
     elif r.get("held_out"):
         held = '<span class="held">Held-out: as recorded in manifest</span>'
     head = f'<span class="ex-chip">{esc(heading)}</span>' if heading else ""
@@ -1551,7 +1556,7 @@ def _sentence_card_html(r: dict[str, Any], staging: Path | None, *,
                            '(rights/metadata — see Technical details).</p>'
                            + _prompt_transcript_html(r))
     ref_html = _human_html([r], [r], staging)
-    notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
+    notes = "".join(f'<p class="{"len-note" if k == "len" else "note"}">{esc(n)}</p>' for k, n in _plain_notes(r))
     measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
     return (f'<div class="sentence" data-row="{esc(r.get("id"))}">{chips}'
             f'<div class="sentence-grid">'
@@ -1619,7 +1624,7 @@ def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
                 f'{target_strip}{banners}'
                 f'<div class="human-strip">{_human_html(shown, group_rows, staging)}</div>'
                 f'<p class="info-strip">All voices below generate the same sentence. '
-                f'Voice prompts only determine the speaker’s voice.</p>'
+                f'Voice prompts condition each speaker’s voice and prosody; they do not define the target text.</p>'
                 + "".join(_voice_row_html(r, staging, target_text=text) for r in shown)
                 + f'{adv_html}{_details_html(group_rows, identity)}</article>')
     # --- same-voice generalization/prosody group (verified prompt).
@@ -1752,9 +1757,9 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
         '<div class="how-box upb"><b>UPB</b><span>Shared phonetic backbone</span></div>'
         '<div class="how-arrow" aria-hidden="true">→</div>'
         '<div class="how-box"><b>Generated speech</b><span>Model output</span></div>'
-        '<div class="how-box"><b>Voice prompt</b><span>Whose voice to use — may say different words</span></div>'
+        '<div class="how-box"><b>Voice prompt</b><span>Whose voice to use</span></div>'
         '<div class="how-arrow" aria-hidden="true">→</div>'
-        '<div class="how-box"><b>Acoustic conditioning</b><span>Voice + prosody only</span></div>'
+        '<div class="how-box"><b>Acoustic conditioning</b><span>Conditions voice and prosody; does not define the target text</span></div>'
         '<div class="how-arrow" aria-hidden="true">→</div>'
         '<div class="how-merge">joins the same UPB node directly — does NOT pass through the IPA frontend</div>'
         '</div>'
@@ -1833,6 +1838,7 @@ body:not(.advanced) .owner-note{{display:none}}
 .prompt-tr{{font-size:.84rem;margin:.2rem 0}}
 .muted.small{{font-size:.78rem}}
 .note{{color:#fca5a5;font-size:.87rem;margin:.3rem 0}}
+.len-note{{color:#94a3b8;font-size:.84rem;margin:.15rem 0}}
 .prompt{{margin-top:.4rem}}
 .adv-block{{border-top:1px dashed #475569;margin-top:.6rem;padding-top:.3rem}}
 .adv-title{{color:#94a3b8;font-size:.84rem;margin:.3rem 0}}
