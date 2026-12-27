@@ -71,21 +71,45 @@ Display UX (user-demo mode by default; this section is presentation only
 and never changes a verdict above): rows may carry ``demo_group`` /
 ``demo_title`` / ``voice_label`` / ``variant_label`` / ``checkpoint_label``
 to group several generated renders of one requested text into a single
-demo card (human recording, then one compact waveform player per voice),
-an allowlisted ``capability`` (multilingual / cloning / generalization /
-phonetic_control / prosody_completion / limitations /
-research_advanced; derived from category/held-out/disposition when
-absent), ``generation_era`` (current / historical), ``asr_transcript``
-and ``source_failure_reasons``. The page is ordered by capability, not by
-experiment or checkpoint; checkpoint comparisons and diagnostics live
-behind a collapsed Research/Advanced toggle; provenance, hashes, seeds
-and raw verdicts sit in per-card Technical details. Missing
-text/IPA/transcripts are shown as explicit N/A, never invented, and
-expected vs sent (used) vs recognised IPA stay distinct. Per-copy play
-states are plain language derived from the recorded verdicts; an
-uncalibrated recogniser record is "not measured", frame-cap rows are
-never presented as EOS-solved, and omission is never certified without
-a calibrated recogniser record.
+demo card (target text + sent IPA + human recording once at the head,
+then one container per voice holding that voice's prompt player paired
+with its generated player), an allowlisted ``capability``
+(multilingual / cloning / generalization / phonetic_control /
+prosody_completion / limitations / research_advanced; derived from
+category/held-out/disposition when absent), ``generation_era``
+(current / historical), ``asr_transcript`` and ``source_failure_reasons``.
+Generalization/prosody rows that share a *verified* identical prompt
+(prompt-audio SHA-256 from ``prompt_audio_sha256`` / the pack manifest,
+with compatible recorded prompt speakers) render as one same-voice
+group with the prompt shown once; rows whose prompts differ are never
+presented as same-voice. The page opens with the signal-flow diagram:
+input text goes through the IPA frontend into UPB, while the voice
+prompt enters through voice conditioning only — it never passes
+through the IPA frontend and may say entirely different words. The
+page is ordered by capability, not by experiment or checkpoint;
+checkpoint comparisons and diagnostics live behind a collapsed
+Research/Advanced toggle; provenance, hashes, seeds, file paths and
+raw verdicts sit in per-generation Technical details (file paths also
+stay hidden in standard mode and appear only under Research /
+Advanced). Missing text/IPA/transcripts are shown as explicit N/A,
+never invented, and expected vs sent (used) vs recognised IPA stay
+distinct. Per-recording states are plain language derived only from
+recorded evidence: one discreet "not measured" line when no recogniser
+record exists, observed length/silence/frame-limit lines labelled as
+recorded, never an automatic premature-EOS claim from shortness;
+frame-cap rows are never presented as EOS-solved, and omission is
+never certified without a calibrated recogniser record. Playback is
+one-audio-at-a-time (starting any player pauses the others).
+
+Pipeline stages stay separable: ``build()`` (candidate pool +
+identity -> verified pack, the worker-side generation interface is
+unchanged: generation happens outside this tool and its wavs are
+inputs), ``rebuild_html()`` / ``--from-pack`` (offline HTML rebuild
+from an existing pack's manifest + audio — no model, no
+re-measurement, works standalone on any machine), ``verify_pack()``
+and ZIP packaging. ``experiments/prosody/gallery_coverage.py`` audits
+expected-vs-present language coverage from a pack manifest and emits
+the missing-generations manifest for the worker.
 """
 from __future__ import annotations
 
@@ -804,6 +828,7 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
                 "reference_crop": row.get("reference_crop"),
                 "reference_source": row.get("reference_source"),
                 "prompt_rights": row.get("prompt_rights"),
+                "prompt_audio_sha256": source_hashes.get(f"{rid}:prompt"),
                 "prompt_text": row.get("prompt_text"), "prompt_ipa": row.get("prompt_ipa"),
                 "prompt_speaker": row.get("prompt_speaker"), "prompt_policy": row.get("prompt_policy"),
                 "measures": row.get("measures"),
@@ -920,7 +945,10 @@ def build(manifest_path: Path, identity_path: Path, out_dir: Path, *,
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)
         raise
-    zip_out = zip_path.resolve() if zip_path else out_dir.with_suffix(".zip")
+    if zip_path is False:
+        return {"pack": str(out_dir), "zip": None, "zip_sha256": None,
+                "summary": _qc_summary(manifest_rows)}
+    zip_out = zip_path.resolve() if isinstance(zip_path, Path) else out_dir.with_suffix(".zip")
     _write_zip(out_dir, zip_out)
     return {"pack": str(out_dir), "zip": str(zip_out), "zip_sha256": sha256(zip_out),
             "summary": _qc_summary(manifest_rows)}
@@ -1028,7 +1056,7 @@ def _plain_notes(r: dict[str, Any]) -> list[str]:
         if s.startswith("frame_cap"):
             notes.append("Ran to the frame cap — the ending may be cut off; the ending sound did not fire in time.")
         elif s.startswith("premature-stop"):
-            notes.append("May have stopped early — the recorded length is much shorter than the human recording (a candidate, not proof).")
+            notes.append("Source record flags a possible early stop (a length-based candidate, not proof) — listen for missing words.")
         elif s.startswith("recognised_per"):
             notes.append("The recognised speech differs a lot from what was sent (high error rate in the source record) — pronunciation needs a careful listen.")
         elif s.startswith("documented limitation"):
@@ -1042,15 +1070,27 @@ def _plain_notes(r: dict[str, Any]) -> list[str]:
         if cap_note not in notes:
             notes.append(cap_note)
     if "long_trailing_silence_warn" in gen_reasons:
-        notes.append("Long silent tail after the speech — listen for dead air at the end.")
+        notes.append("Long silent tail after the speech (measured) — listen for dead air at the end.")
     if "long_leading_silence_warn" in gen_reasons:
-        notes.append("Long pause before the speech starts.")
+        notes.append("Long pause before the speech starts (measured).")
     measures = r.get("measures") or {}
-    ratio = measures.get("duration_ratio") if isinstance(measures, dict) else None
-    if isinstance(ratio, (int, float)) and float(ratio) < 0.55:
-        notes.append(f"Much shorter than the reference (recorded length ratio {float(ratio):.2f}) — may have stopped early; listen for missing words.")
-    if isinstance(ratio, (int, float)) and float(ratio) > 1.5:
-        notes.append(f"Much longer than the human recording (recorded length ratio {float(ratio):.2f}) — listen for a long silent tail, repetition, or extra content.")
+    if isinstance(measures, dict):
+        # Observed-only lines from the recorded lengths: length
+        # differences are described, never classified as premature EOS
+        # (shortness alone proves nothing about the ending).
+        gen_d, ref_d = measures.get("duration_s"), measures.get("reference_duration_s")
+        ratio = measures.get("duration_ratio")
+        if isinstance(gen_d, (int, float)) and isinstance(ref_d, (int, float)):
+            notes.append(f"Recorded lengths: generated {float(gen_d):.1f} s, human reference {float(ref_d):.1f} s.")
+        if isinstance(ratio, (int, float)) and float(ratio) < 0.7:
+            notes.append("Noticeably shorter than the human recording — listen for missing words (length alone does not prove an early stop).")
+        elif isinstance(ratio, (int, float)) and float(ratio) > 1.4:
+            notes.append("Noticeably longer than the human recording — listen for a long tail, repetition, or extra content.")
+        if measures.get("hit_max_frames"):
+            frames = measures.get("frames")
+            notes.append("Reached the recorded generation frame limit"
+                         + (f" ({frames} frames)" if isinstance(frames, (int, float)) else "")
+                         + " (source record).")
     if tts.get("verdict") == "FAIL" and "frame_cap" not in tts_reasons:
         notes.append("Completion check failed — recognised speech does not match what was sent.")
     elif tts.get("verdict") == "WARN":
@@ -1062,33 +1102,97 @@ def _plain_notes(r: dict[str, Any]) -> list[str]:
     return out
 
 
-def _tags(r: dict[str, Any]) -> tuple[str, str, str]:
-    """(Pronunciation, Completeness, EOS) chips — never over-claims.
+NOT_MEASURED_LINE = "Recognition not measured for this recording — judge by ear."
 
-    Completeness/EOS "measured" wording requires a calibrated exact
-    recogniser PASS; an uncalibrated record reads "not measured".
+
+def _missing_words(r: dict[str, Any]) -> list[str]:
+    """Target tokens absent from the ASR transcript (proxy, labelled).
+
+    Only computed when both the target text and an ASR record are in
+    the manifest; an empty result renders nothing (ASR agreement is
+    not certification — the completion verdict stays separate).
     """
+    target = _display_text(r)
+    asr = r.get("asr_transcript")
+    if not target or not asr:
+        return []
+    heard = _norm_tokens(str(asr))
+    missing: list[str] = []
+    for tok in _norm_tokens(target):
+        if tok in heard:
+            heard.remove(tok)
+        else:
+            missing.append(tok)
+    return missing
+
+
+def _measured_lines(r: dict[str, Any]) -> list[str]:
+    """Plain-language recognition lines for one generated recording.
+
+    Measured evidence (recognised IPA/PER, ASR transcript) is shown
+    with its provenance; with no recogniser record at all exactly one
+    discreet not-measured line is returned (never repeated badges).
+    A calibrated exact-match PASS also requires the record that
+    produced it to be shown; completeness/EOS wording is never
+    derived from shortness.
+    """
+    lines: list[str] = []
     tts = _verdict(r, "tts_completion")
-    tv = tts.get("verdict") or "INCONCLUSIVE"
-    if tv == "PASS":
-        pron = "Pronunciation · matches sent IPA"
-        comp = "Completeness · measured complete"
-        eos = "EOS · ended (measured)"
-    elif tv == "WARN":
-        pron, comp, eos = "Pronunciation · check by ear", "Completeness · not measured", "EOS · not measured"
-    elif tv == "FAIL":
-        pron = "Pronunciation · differs"
-        comp = "Completeness · cut off at cap" if r.get("hit_cap") else "Completeness · check failed"
-        eos = "EOS · hit frame cap" if r.get("hit_cap") else "EOS · check failed"
-    else:
-        pron = "Pronunciation · not measured"
-        comp = "Completeness · not measured — listen for missing words"
-        eos = "EOS · not measured"
-    if not r.get("hit_cap"):
-        gen_reasons = (((r.get("generated") or {}).get("qc") or {}).get("reasons") or [])
-        if "long_trailing_silence_warn" in gen_reasons:
-            eos = "EOS · long silent tail"
-    return pron, comp, eos
+    has_record = bool(r.get("recognised_ipa") or r.get("asr_transcript")
+                      or r.get("recognised_per") is not None)
+    if r.get("recognised_ipa"):
+        per = ""
+        if r.get("recognised_per") is not None:
+            cal = (tts.get("metrics") or {}).get("calibrated")
+            per = (f" (error rate {r['recognised_per']}, source "
+                   f"{r.get('recognised_source') or 'not recorded'}; "
+                   f"calibrated: {cal})")
+        lines.append(f"Recognised IPA: {r['recognised_ipa']}{per}")
+    elif r.get("recognised_per") is not None:
+        lines.append(f"Recognised error rate {r['recognised_per']} "
+                     f"(source {r.get('recognised_source') or 'not recorded'}).")
+    if r.get("asr_transcript"):
+        lines.append(f"Heard by automatic recognition: {r['asr_transcript']}")
+    missing = _missing_words(r)
+    if missing:
+        lines.append("Possible missing words (automatic-recognition comparison, "
+                     f"uncalibrated): “{' '.join(missing)}” — listen to confirm.")
+    if not has_record:
+        if tts.get("verdict") == "PASS":
+            lines.append("Measured: recognised speech matches the sent IPA exactly.")
+        elif tts.get("verdict") != "FAIL":
+            # FAIL here is the frame-cap verdict, already explained by
+            # the observed frame-cap note — no second line needed.
+            lines.append(NOT_MEASURED_LINE)
+    elif tts.get("verdict") == "PASS" and not lines:
+        lines.append("Measured: recognised speech matches the sent IPA exactly.")
+    return lines
+
+
+def _prompt_sha(r: dict[str, Any]) -> str | None:
+    """Prompt-audio identity: builder-recorded SHA, else pack manifest."""
+    if r.get("prompt_audio_sha256"):
+        return str(r["prompt_audio_sha256"])
+    audio = ((r.get("prompt") or {}).get("audio")) or {}
+    for sub in ("raw", "normalised", "crop"):
+        entry = audio.get(sub) or {}
+        if entry.get("sha256"):
+            return str(entry["sha256"])
+    return None
+
+
+def _prompt_speakers_compatible(rows: list[dict[str, Any]]) -> bool:
+    """Recorded prompt speakers must not contradict same-voice grouping."""
+    seen = {str(r["prompt_speaker"]) for r in rows if r.get("prompt_speaker")}
+    return len(seen) <= 1
+
+
+def _same_prompt(rows: list[dict[str, Any]]) -> bool:
+    """Verified identical prompt: one SHA-256 across rows + compatible
+    recorded prompt speakers. Missing evidence never groups."""
+    shas = {_prompt_sha(r) for r in rows}
+    return len(rows) > 1 and None not in shas and len(shas) == 1 \
+        and _prompt_speakers_compatible(rows)
 
 
 def _waveform_svg(base: Path | None, rel: str, bars: int = 96) -> str:
@@ -1129,9 +1233,12 @@ def _voice_label(r: dict[str, Any]) -> str:
 
 
 def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
-                 empty_note: str, waveform: bool = True) -> str:
+                 empty_note: str, waveform: bool = True, label: str = "",
+                 role: str = "") -> str:
     audio = (role_entry or {}).get("audio")
     if audio:
+        # Waveform is rendered from the exact file the player loads
+        # (audio["player"] in the staging pack) — never a substitute.
         wave = _waveform_svg(staging, audio["player"]) if waveform else ""
         crop = ""
         if audio.get("crop"):
@@ -1142,9 +1249,31 @@ def _player_html(staging: Path | None, role_entry: dict[str, Any] | None, *,
         if audio.get("normalised"):
             norm = (f'<span class="muted"> loudness-normalised playback copy '
                     f'(gain {esc(audio["normalised"].get("gain_db"))} dB; raw retained)</span>')
-        return (f'<audio controls preload="none" src="{esc(audio["player"])}"></audio>{wave}'
-                f'<p class="srcnote">{esc(audio["player"])}{norm}{crop}</p>')
+        label_html = f'<span class="plabel">{esc(label)}</span>' if label else ""
+        role_attr = f' data-role="{esc(role)}"' if role else ""
+        # File paths are Advanced-only (.srcnote is CSS-hidden unless
+        # body.advanced); standard mode shows only the discreet norm note.
+        return (f'<div class="player-row"{role_attr}>{label_html}'
+                f'<audio controls preload="none" src="{esc(audio["player"])}"></audio>{wave}'
+                f'<p class="srcnote">{esc(audio["player"])}{norm}{crop}</p>'
+                f'<p class="normnote">{norm.strip()}{crop}</p></div>')
     return f'<p class="muted">{esc(empty_note)}</p>'
+
+
+def _prompt_transcript_html(r: dict[str, Any]) -> str:
+    """Prompt words only when recorded in the manifest; never invented."""
+    bits = []
+    if r.get("prompt_text"):
+        bits.append(f'<span>As recorded: {esc(r["prompt_text"])}</span>')
+    if r.get("prompt_ipa"):
+        bits.append(f'<span>Prompt IPA (recorded): <code>{esc(r["prompt_ipa"])}</code></span>')
+    if bits:
+        return ('<details class="prompt-tr"><summary>What the prompt says '
+                '(recorded in manifest)</summary>'
+                f'<p>{" · ".join(bits)}</p></details>')
+    if (r.get("prompt") or {}).get("audio"):
+        return '<p class="muted small">Prompt transcript not recorded in the manifest.</p>'
+    return ""
 
 
 def _voice_row_html(r: dict[str, Any], staging: Path | None, *, human: bool = False,
@@ -1156,26 +1285,37 @@ def _voice_row_html(r: dict[str, Any], staging: Path | None, *, human: bool = Fa
             note = '<p class="muted">Human recording exists in the source pool but is not embedded here (licence record or audio QC — see Technical details).</p>'
             player = ""
         else:
-            player = _player_html(staging, src.get("reference"), empty_note="")
-        return (f'<div class="voice human"><div class="vlabel">Human recording</div>'
-                f'{player}{note}</div>')
+            player = _player_html(staging, src.get("reference"), empty_note="",
+                                  label="Human reference — natural recording of the target sentence",
+                                  role="reference")
+        return (f'<div class="voice human">{player}{note}</div>')
     label = _voice_label(r)
     ckpt_sub = ""
     if r.get("checkpoint_label") and str(r["checkpoint_label"]) != label:
         ck = str(r["checkpoint_label"])
         ck_short = ck if len(ck) <= 60 else ck[:57] + "…"
         ckpt_sub = f' <span class="muted">· {esc(ck_short)}</span>'
-    tags = "".join(f'<span class="chip">{esc(t)}</span>' for t in _tags(r))
     notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
-    prompt_html = ""
+    measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
+    # Prompt first, generated second, inside this voice's own container:
+    # the pairing is by row id (manifest), never by position in a list.
     prompt_entry = r.get("prompt") or {}
     if prompt_entry.get("audio"):
-        prompt_html = ('<div class="prompt"><span class="vlabel small">Voice prompt</span>'
-                       + _player_html(staging, prompt_entry, empty_note="", waveform=False)
+        prompt_html = ('<div class="prompt">'
+                       + _player_html(staging, prompt_entry, empty_note="",
+                                      label="Voice prompt — speaker reference (may say different words)",
+                                      role="prompt")
+                       + _prompt_transcript_html(r)
                        + '</div>')
-    return (f'<div class="voice"><div class="vlabel">{esc(label)}{ckpt_sub}</div>'
-            f'{_player_html(staging, r.get("generated"), empty_note="No playable generated audio for this row (see Technical details).")}'
-            f'<div class="tags">{tags}</div>{notes}{prompt_html}</div>')
+    else:
+        prompt_html = ('<p class="muted small">Voice prompt audio not embedded '
+                       '(rights/metadata — see Technical details).</p>'
+                       + _prompt_transcript_html(r))
+    gen_html = _player_html(staging, r.get("generated"),
+                            empty_note="No playable generated audio for this row (see Technical details).",
+                            label="UPB generated speech", role="generated")
+    return (f'<div class="voice" data-row="{esc(r.get("id"))}"><div class="vlabel">{esc(label)}{ckpt_sub}</div>'
+            f'{prompt_html}{gen_html}{notes}{measured}</div>')
 
 
 def _details_html(group_rows: list[dict[str, Any]], identity: dict[str, Any]) -> str:
@@ -1260,6 +1400,113 @@ def label_or_id(r: dict[str, Any]) -> str:
     return str(r.get("variant_label") or r.get("checkpoint_label") or r.get("id"))
 
 
+def _norm_str(v: Any) -> str:
+    return " ".join(str(v or "").split())
+
+
+def _shared_text_ipa(rows: list[dict[str, Any]]) -> bool:
+    """True when every row with a value agrees on text and sent IPA."""
+    texts = {_norm_str(_display_text(r)) for r in rows if _display_text(r)}
+    ipas = {_norm_str(r.get("used_ipa") or r.get("expected_ipa")) for r in rows
+            if r.get("used_ipa") or r.get("expected_ipa")}
+    return len(texts) <= 1 and len(ipas) <= 1
+
+
+def _head_text_ipa(rows: list[dict[str, Any]]) -> tuple[str, str]:
+    """(requested text, IPA line HTML) from the first row carrying each."""
+    text = ""
+    for r in rows:
+        if _display_text(r):
+            text = str(_display_text(r))
+            break
+    bits = []
+    rep = next((r for r in rows if r.get("used_ipa") or r.get("expected_ipa")), None)
+    if rep is not None:
+        if rep.get("used_ipa"):
+            bits.append(f'<span>Sent IPA (phonetic input) <code dir="auto">{esc(rep["used_ipa"])}</code></span>')
+        elif rep.get("expected_ipa"):
+            bits.append(f'<span>Expected IPA <code dir="auto">{esc(rep["expected_ipa"])}</code></span>')
+    ipa_line = f'<p class="ipa-line">{" · ".join(bits)}</p>' if bits else ""
+    return text, ipa_line
+
+
+def _req_html(text: str) -> str:
+    if text:
+        return f'<p class="req" dir="auto">“{esc(text)}”</p>'
+    return ('<p class="req na">Requested text: not available (N/A) for this '
+            'example — see sent IPA / Technical details.</p>')
+
+
+def _reference_banner(rows: list[dict[str, Any]], group_rows: list[dict[str, Any]],
+                      current: list[dict[str, Any]]) -> str:
+    banners = ""
+    has_reference = any((r.get("reference") or {}).get("qc") is not None for r in group_rows)
+    ref_source_present = any(r.get("reference_source") for r in group_rows)
+    if current and not has_reference:
+        if ref_source_present:
+            banners += ('<p class="banner">A human reference recording exists in the source pool but is '
+                        'not embedded in this pack (licence record or audio QC — see Technical details). '
+                        'Generated speech only here; judge by ear.</p>')
+        else:
+            banners += ('<p class="banner">No human reference is recorded for this sentence — generated '
+                        'speech only, so there is nothing to compare against. Judge by ear.</p>')
+    content_fail = [str(r.get("id")) for r in rows if _verdict(r, "content_match").get("verdict") == "FAIL"]
+    if content_fail:
+        banners += ('<p class="banner">Reference mismatch — the human recording does not say exactly '
+                    'the requested text for row(s) ' + esc(", ".join(content_fail)) +
+                    ', so that comparison is inconclusive. Details below.</p>')
+    return banners
+
+
+def _human_html(rows: list[dict[str, Any]], group_rows: list[dict[str, Any]],
+                staging: Path | None) -> str:
+    ref_row = next((r for r in rows if ((r.get("reference") or {}).get("audio"))), None)
+    if ref_row is None:
+        ref_row = next((r for r in group_rows if ((r.get("reference") or {}).get("audio"))), None)
+    if ref_row is not None:
+        return _voice_row_html(ref_row, staging, human=True, ref_row=ref_row)
+    has_reference = any((r.get("reference") or {}).get("qc") is not None for r in group_rows)
+    ref_source_present = any(r.get("reference_source") for r in group_rows)
+    if (has_reference or ref_source_present) and rows:
+        return _voice_row_html(rows[0], staging, human=True, ref_row=rows[0])
+    return ""
+
+
+def _sentence_card_html(r: dict[str, Any], staging: Path | None, *,
+                        identity: dict[str, Any], show_prompt: bool = True,
+                        heading: str = "") -> str:
+    """One sentence: own text/IPA, prompt (unless shared at group head),
+    human reference, generated speech, observed/measured lines."""
+    text, ipa_line = _head_text_ipa([r])
+    held = ""
+    if r.get("held_out") is True:
+        held = '<span class="held">Held-out sentence (manifest flag)</span>'
+    elif r.get("held_out"):
+        held = '<span class="held">Held-out: as recorded in manifest</span>'
+    head = f'<h4>{esc(heading)}</h4>' if heading else ""
+    prompt_html = ""
+    if show_prompt:
+        prompt_entry = r.get("prompt") or {}
+        if prompt_entry.get("audio"):
+            prompt_html = (_player_html(staging, prompt_entry, empty_note="",
+                                        label="Voice prompt — speaker reference (may say different words)",
+                                        role="prompt")
+                           + _prompt_transcript_html(r))
+        else:
+            prompt_html = ('<p class="muted small">Voice prompt audio not embedded '
+                           '(rights/metadata — see Technical details).</p>'
+                           + _prompt_transcript_html(r))
+    ref_html = _human_html([r], [r], staging)
+    gen_html = _player_html(staging, r.get("generated"),
+                            empty_note="No playable generated audio for this row (see Technical details).",
+                            label="UPB generated speech", role="generated")
+    notes = "".join(f'<p class="note">{esc(n)}</p>' for n in _plain_notes(r))
+    measured = "".join(f'<p class="measured">{esc(x)}</p>' for x in _measured_lines(r))
+    return (f'<div class="sentence" data-row="{esc(r.get("id"))}">{head}{held}'
+            f'{_req_html(text)}{ipa_line}{prompt_html}{ref_html}{gen_html}'
+            f'{notes}{measured}{_details_html([r], identity)}</div>')
+
+
 def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
                     identity: dict[str, Any], staging: Path | None) -> str:
     lang = str(group_rows[0].get("language"))
@@ -1280,72 +1527,74 @@ def _demo_card_html(group_rows: list[dict[str, Any]], section_cap: str,
             "limitations": "Current limitation",
             ADVANCED_CAPABILITY: "Research comparison",
         }.get(section_cap, "Multilingual synthesis")
-    text = None
-    for r in shown:
-        text = _display_text(r)
-        if text:
-            break
-    if not text:
-        for r in group_rows:
-            text = _display_text(r)
-            if text:
-                break
-    # Consultable IPA line: sent IPA from the first shown row that has
-    # one; recognised IPA / ASR only when actually recorded.
-    ipa_bits = []
-    rep = next((r for r in shown if r.get("used_ipa") or r.get("expected_ipa")), None)
-    if rep is not None:
-        if rep.get("used_ipa"):
-            ipa_bits.append(f'<span>Sent IPA <code>{esc(rep["used_ipa"])}</code></span>')
-        elif rep.get("expected_ipa"):
-            ipa_bits.append(f'<span>Expected IPA <code>{esc(rep["expected_ipa"])}</code></span>')
-        if rep.get("recognised_ipa"):
-            per = f' (PER {esc(rep["recognised_per"])})' if rep.get("recognised_per") is not None else ""
-            ipa_bits.append(f'<span>Recognised IPA <code>{esc(rep["recognised_ipa"])}</code>{per}</span>')
-        if rep.get("asr_transcript"):
-            ipa_bits.append(f'<span>Heard (ASR) {esc(rep["asr_transcript"])}</span>')
-    ipa_line = f'<p class="ipa-line">{" · ".join(ipa_bits)}</p>' if ipa_bits else ""
-    banners = ""
-    has_reference = any((r.get("reference") or {}).get("qc") is not None for r in group_rows)
-    ref_source_present = any(r.get("reference_source") for r in group_rows)
-    if current and not has_reference:
-        if ref_source_present:
-            banners += ('<p class="banner">A human reference recording exists in the source pool but is '
-                        'not embedded in this pack (licence record or audio QC — see Technical details). '
-                        'Generated speech only here; judge by ear.</p>')
-        else:
-            banners += ('<p class="banner">No human reference is recorded for this sentence — generated '
-                        'speech only, so there is nothing to compare against. Judge by ear.</p>')
-    content_fail = [str(r.get("id")) for r in shown if _verdict(r, "content_match").get("verdict") == "FAIL"]
-    if content_fail:
-        banners += ('<p class="banner">Reference mismatch — the human recording does not say exactly '
-                    'the requested text for row(s) ' + esc(", ".join(content_fail)) +
-                    ', so that comparison is inconclusive. Details below.</p>')
-    ref_row = next((r for r in shown if ((r.get("reference") or {}).get("audio"))), None)
-    if ref_row is None:
-        ref_row = next((r for r in group_rows if ((r.get("reference") or {}).get("audio"))), None)
-    human_html = ""
-    if ref_row is not None:
-        human_html = _voice_row_html(ref_row, staging, human=True, ref_row=ref_row)
-    elif has_reference or ref_source_present:
-        human_html = _voice_row_html(shown[0], staging, human=True, ref_row=shown[0])
-    voice_html = "".join(_voice_row_html(r, staging) for r in shown)
+    eyebrow = (f'<p class="eyebrow">{esc(_lang_name(lang))} · '
+               f'{esc(CAPABILITY_TITLES.get(section_cap, section_cap))}</p>')
     adv_html = ""
     if advanced:
         adv_html = ('<div class="adv-block"><p class="adv-title">Research comparison — '
                     'older or other checkpoints (shown with Research / Advanced)</p>'
                     + "".join(_voice_row_html(r, staging) for r in advanced) + '</div>')
-    inconclusive = ""
-    if shown and all(_verdict(r, "tts_completion").get("verdict") in (None, "INCONCLUSIVE") for r in shown):
-        inconclusive = ('<p class="muted">Automatic pronunciation and completion checks were '
-                        'not calibrated for these examples — the tags say “not measured”; please judge by ear.</p>')
-    req = (f'<p class="req">“{esc(text)}”</p>' if text else
-           '<p class="req na">Requested text: not available (N/A) for this example — see sent IPA / Technical details.</p>')
+    # --- voice-cloning group: one text/IPA/human head, voices below.
+    # A group whose rows disagree on text or sent IPA is NOT presented
+    # as same-text: fall back to one card per row (fail closed).
+    if section_cap == "cloning" and len(shown) > 1:
+        if not _shared_text_ipa(shown):
+            return "".join(
+                _demo_card_html([r], section_cap, identity, staging) for r in shown)
+        text, ipa_line = _head_text_ipa(shown)
+        banners = _reference_banner(shown, group_rows, current)
+        return (f'<article class="demo-card cloning" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
+                f'{eyebrow}<h3>{esc(title)}</h3>'
+                f'<p class="group-note">Every voice below generated this same '
+                f'sentence. Each voice prompt only chooses whose voice to use — '
+                f'it may say entirely different words.</p>'
+                f'{_req_html(text)}{ipa_line}{banners}'
+                f'{_human_html(shown, group_rows, staging)}'
+                + "".join(_voice_row_html(r, staging) for r in shown)
+                + f'{adv_html}{_details_html(group_rows, identity)}</article>')
+    # --- same-voice generalization/prosody group (verified prompt).
+    if section_cap in ("generalization", "prosody_completion") and _same_prompt(shown):
+        rep = next((r for r in shown if ((r.get("prompt") or {}).get("audio"))), shown[0])
+        prompt_html = ""
+        if (rep.get("prompt") or {}).get("audio"):
+            prompt_html = (_player_html(staging, rep.get("prompt"), empty_note="",
+                                        label="Shared voice prompt — the same recording conditions every sentence below",
+                                        role="prompt")
+                           + _prompt_transcript_html(rep))
+        spk = next((str(r["prompt_speaker"]) for r in shown if r.get("prompt_speaker")), "")
+        verified = ('<p class="group-note">Same voice, different sentences — '
+                    'prompt identity verified by identical prompt-audio '
+                    'SHA-256 across these rows'
+                    + (f' (recorded prompt speaker: {esc(spk)})' if spk else '')
+                    + '. The prompt is shown once; each sentence has its own card below.</p>')
+        sentences = "".join(
+            _sentence_card_html(r, staging, identity=identity, show_prompt=False,
+                                heading=f"Sentence {i} of {len(shown)}")
+            for i, r in enumerate(shown, 1))
+        return (f'<article class="demo-card same-voice" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
+                f'{eyebrow}<h3>One voice, different sentences</h3>{verified}{prompt_html}'
+                f'{sentences}{adv_html}</article>')
+    # --- standard card (singletons and non-cloning groups).
+    text, ipa_line = _head_text_ipa(shown)
+    banners = _reference_banner(shown, group_rows, current)
+    if len(shown) > 1 and not _shared_text_ipa(shown):
+        # Multi-sentence group without a verified shared prompt: one
+        # sentence card per row, each with its own prompt — never
+        # presented as same-voice.
+        cards = "".join(_sentence_card_html(r, staging, identity=identity)
+                        for r in shown)
+        return (f'<article class="demo-card" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
+                f'{eyebrow}<h3>{esc(title)}</h3>{cards}{adv_html}'
+                f'{_details_html(group_rows, identity)}</article>')
+    if len(shown) == 1 and section_cap in ("generalization", "prosody_completion"):
+        body = _sentence_card_html(shown[0], staging, identity=identity)
+        return (f'<article class="demo-card" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
+                f'{eyebrow}<h3>{esc(title)}</h3>{banners}{body}{adv_html}</article>')
     return (f'<article class="demo-card" data-lang="{esc(lang)}" data-cap="{esc(section_cap)}">'
-            f'<p class="eyebrow">{esc(_lang_name(lang))} · {esc(CAPABILITY_TITLES.get(section_cap, section_cap))}</p>'
-            f'<h3>{esc(title)}</h3>{req}{ipa_line}{banners}'
-            f'{human_html}{voice_html}{inconclusive}{adv_html}'
-            f'{_details_html(group_rows, identity)}</article>')
+            f'{eyebrow}<h3>{esc(title)}</h3>{_req_html(text)}{ipa_line}{banners}'
+            f'{_human_html(shown, group_rows, staging)}'
+            + "".join(_voice_row_html(r, staging) for r in shown)
+            + f'{adv_html}{_details_html(group_rows, identity)}</article>')
 
 
 def _group_section(group_rows: list[dict[str, Any]]) -> str:
@@ -1363,6 +1612,25 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for r in rows:
         groups.setdefault(_group_key(r), []).append(r)
+    # Same-voice merge (verified prompt only): singleton generalization /
+    # prosody groups sharing one prompt-audio SHA-256 with compatible
+    # recorded prompt speakers become one group. Anything else — a
+    # shared speaker name alone, a missing hash — stays per-card and is
+    # never presented as same-voice.
+    _sv: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for grows in list(groups.values()):
+        if len(grows) == 1 and str(grows[0].get("capability")) in (
+                "generalization", "prosody_completion") \
+                and not _is_advanced_row(grows[0]):
+            sha = _prompt_sha(grows[0])
+            if sha:
+                _sv.setdefault((str(grows[0].get("language")),
+                                str(grows[0].get("capability")), sha), []).append(grows[0])
+    for (lang, _cap, sha), srows in _sv.items():
+        if len(srows) > 1 and _same_prompt(srows):
+            for r in srows:
+                groups.pop(_group_key(r), None)
+            groups[("__samevoice__", f"{lang}|{sha[:16]}")] = list(srows)
     by_cap: dict[str, list[list[dict[str, Any]]]] = defaultdict(list)
     cap_of_group: dict[tuple[str, str], str] = {}
     for key, grows in groups.items():
@@ -1382,8 +1650,11 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
             continue
         cards = "".join(_demo_card_html(g, cap, identity, staging) for g in grows_list)
         sec_id = ' id="advanced-section"' if cap == ADVANCED_CAPABILITY else ""
+        owner_note = ""
+        if cap == "prosody_completion" and identity.get("owner_listening_note"):
+            owner_note = f'<p class="owner-note">{esc(identity["owner_listening_note"])}</p>'
         sections_html += (f'<section{sec_id} data-section="{esc(cap)}"><h2>{esc(CAPABILITY_TITLES[cap])}</h2>'
-                          f'<p class="blurb">{esc(CAPABILITY_BLURBS[cap])}</p>{cards}</section>')
+                          f'<p class="blurb">{esc(CAPABILITY_BLURBS[cap])}</p>{owner_note}{cards}</section>')
     status = identity.get("status_label") or identity.get("label") or identity.get("name") or "Research candidate"
     subtitle = identity.get("subtitle") or (
         "One shared phonetic backbone — the same model speaks many languages and voices. "
@@ -1395,6 +1666,33 @@ def _render_html(identity: dict[str, Any], rows: list[dict[str, Any]],
                 n_players += 1
     gen_cfg = identity.get("generation_config") or {}
     cfg_line = ", ".join(f"{k}={v}" for k, v in sorted(gen_cfg.items())) or "not recorded"
+    how = (
+        '<section class="how" aria-label="How UPB works">'
+        '<h2>How UPB works</h2>'
+        '<p class="how-sub">One shared phonetic backbone. Different languages, sentences and voices.</p>'
+        '<div class="how-flow">'
+        '<div class="how-box"><b>Input text</b><span>What to say</span></div>'
+        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-box"><b>IPA frontend</b><span>Pronunciation input (/ipa/)</span></div>'
+        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-box upb"><b>UPB</b><span>Shared phonetic backbone</span></div>'
+        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-box"><b>Generated speech</b><span>Model output</span></div>'
+        '</div>'
+        '<div class="how-flow" style="margin-top:.45rem">'
+        '<div class="how-box"><b>Voice prompt</b><span>Whose voice to use — a short recording, possibly saying entirely different words</span></div>'
+        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-box"><b>Voice conditioning</b><span>Voice and prosody only</span></div>'
+        '<span class="how-arrow" aria-hidden="true">→</span>'
+        '<div class="how-box upb"><b>UPB</b><span>Joins here directly — the voice prompt does NOT pass through the IPA frontend</span></div>'
+        '</div>'
+        '<div class="how-flow" style="margin-top:.45rem">'
+        '<div class="how-box"><b>Human reference</b><span>A separate recording of the target sentence, for comparison only — never an input to generation</span></div>'
+        '</div>'
+        '<p class="how-note">The voice prompt may contain entirely different words '
+        'from the target sentence; it only conditions the voice and its prosody. '
+        'The words spoken always come from the input text, via the IPA frontend.</p>'
+        '</section>')
     about = (
         '<details class="about"><summary>About this pack</summary><dl>'
         f'<dt>Demonstration model</dt><dd>{esc(identity.get("name"))}</dd>'
@@ -1439,9 +1737,29 @@ button[aria-pressed="true"]{{background:#1e3a8a;border-color:#3b82f6}}
 .vlabel.small{{font-size:.82rem;color:#94a3b8}}
 audio{{width:100%;height:42px;display:block}}
 .wave{{width:100%;height:34px;display:block;margin-top:.15rem}}
-.srcnote{{color:#64748b;font-size:.72rem;margin:.15rem 0 0;word-break:break-all}}
-.tags{{display:flex;gap:.35rem;flex-wrap:wrap;margin:.4rem 0 .1rem}}
-.chip{{display:inline-block;border-radius:999px;padding:.1rem .55rem;font-size:.74rem;background:#1e293b;color:#cbd5e1;border:1px solid #334155}}
+.srcnote{{color:#64748b;font-size:.72rem;margin:.15rem 0 0;word-break:break-all;display:none}}
+body.advanced .srcnote{{display:block}}
+.normnote{{margin:.1rem 0}}.normnote:empty{{display:none}}
+.how{{border:1px solid #1e3a8a;border-radius:12px;background:#0d1830;padding:.8rem .95rem;margin:.7rem 0}}
+.how h2{{margin:.1rem 0 .2rem;font-size:1.05rem}}
+.how-sub{{color:#cbd5e1;margin:.1rem 0 .6rem}}
+.how-flow{{display:flex;flex-wrap:wrap;gap:.4rem;align-items:stretch}}
+.how-box{{flex:1 1 9rem;min-width:0;border:1px solid #334155;border-radius:10px;background:#111c30;padding:.5rem .65rem}}
+.how-box b{{display:block;font-size:.92rem}}
+.how-box span{{color:#94a3b8;font-size:.8rem}}
+.how-box.upb{{border-color:#38bdf8;background:#0c2a4a}}
+.how-arrow{{align-self:center;color:#38bdf8;font-size:1.1rem}}
+.how-note{{color:#e2e8f0;font-size:.9rem;margin:.55rem 0 .1rem}}
+.group-note{{color:#7dd3fc;font-size:.88rem;margin:.3rem 0 .5rem}}
+.plabel{{display:block;font-weight:600;font-size:.88rem;color:#e2e8f0;margin:.35rem 0 .15rem}}
+.player-row{{margin:.3rem 0}}
+.sentence{{border-top:1px solid #1e293b;padding:.55rem 0;margin-top:.5rem}}
+.sentence h4{{margin:.2rem 0}}
+.held{{display:inline-block;font-size:.74rem;color:#a5f3fc;border:1px solid #155e75;border-radius:999px;padding:.1rem .55rem;margin:.2rem 0}}
+.measured{{color:#cbd5e1;font-size:.86rem;margin:.25rem 0}}
+.owner-note{{background:#2b2110;border-left:4px solid #f59e0b;padding:.5rem .7rem;font-size:.88rem;margin:.5rem 0}}
+.prompt-tr{{font-size:.84rem;margin:.2rem 0}}
+.muted.small{{font-size:.78rem}}
 .note{{color:#fca5a5;font-size:.87rem;margin:.3rem 0}}
 .prompt{{margin-top:.4rem}}
 .adv-block{{border-top:1px dashed #475569;margin-top:.6rem;padding-top:.3rem}}
@@ -1453,12 +1771,13 @@ details summary{{cursor:pointer;color:#93c5fd;font-size:.9rem;padding:.3rem 0}}
 dl{{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.15rem .8rem;font-size:.84rem;margin:.4rem 0}}
 dt{{color:#94a3b8}}dd{{margin:0;word-break:break-word}}
 .techrow h5{{margin:.7rem 0 .2rem;font-size:.9rem}}
-@media (max-width:640px){{body{{padding:.7rem}}h1{{font-size:1.3rem}}.req{{font-size:1.08rem}}dl{{grid-template-columns:1fr}}dt{{margin-top:.35rem}}select{{max-width:52vw}}}}
+@media (max-width:640px){{body{{padding:.7rem}}h1{{font-size:1.3rem}}.req{{font-size:1.08rem}}dl{{grid-template-columns:1fr}}dt{{margin-top:.35rem}}select{{max-width:52vw}}.how-arrow{{display:none}}.how-box{{flex-basis:100%}}audio{{height:44px}}}}
 </style></head><body>
 <h1>UPB — Universal Phonetic Backbone</h1>
 <p class="subtitle">{esc(subtitle)}</p>
 <div class="badges"><span class="badge">{esc(status)}</span><span class="badge offline">Offline audio demo</span></div>
 <p class="model-line">Demonstration model: <b>{esc(identity.get("name"))}</b>{(' — ' + esc(identity.get("label"))) if identity.get("label") else ''}</p>
+{how}
 <div class="controls">
 <label>Language <select id="f_lang">{lang_opts}</select></label>
 <label>Demo type <select id="f_demo">{demo_opts}</select></label>
@@ -1475,10 +1794,124 @@ document.getElementById('count').textContent=n+' demos shown';}}
 document.getElementById('f_lang').addEventListener('change',upd);
 document.getElementById('f_demo').addEventListener('change',upd);
 document.getElementById('f_adv').addEventListener('click',function(){{var on=document.body.classList.toggle('advanced');this.setAttribute('aria-pressed',on?'true':'false');upd();}});
+// One audio at a time: starting any player pauses every other player.
+document.querySelectorAll('audio').forEach(function(a){{a.addEventListener('play',function(){{document.querySelectorAll('audio').forEach(function(o){{if(o!==a&&!o.paused)o.pause();}});}});}});
 upd();
 </script>
 </body></html>
 """
+
+
+def rebuild_html(pack_dir: Path, out_dir: Path, *,
+                 zip_path: Path | bool | None = None,
+                 identity_overlay: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Offline HTML rebuild from an existing pack (no model, no
+    re-measurement): reads ``pack_dir/manifest.json`` + audio, copies
+    the audio tree, re-renders ``index.html`` with the current
+    template, and verifies the result fail-closed. Rows, verdicts and
+    QC records are carried verbatim; only presentation changes. Works
+    standalone on any machine with numpy/soundfile (Mac included)."""
+    pack_dir = pack_dir.resolve()
+    manifest_file = pack_dir / "manifest.json"
+    if not manifest_file.is_file():
+        raise ValueError(f"--from-pack: no manifest.json in {pack_dir} (fail closed)")
+    doc = json.loads(manifest_file.read_text(encoding="utf-8"))
+    identity = dict(doc.get("identity") or {})
+    if not identity.get("name") \
+            or not (identity.get("checkpoint_sha256") or identity.get("export_sha256")):
+        raise ValueError("pack identity must carry name + checkpoint_sha256/export_sha256 (fail closed)")
+    rows = doc.get("rows") or []
+    if not rows:
+        raise ValueError(f"--from-pack: empty rows in {manifest_file} (fail closed)")
+    # Every manifest player must exist and match its recorded SHA-256.
+    expected_sha: dict[str, str] = {}
+    missing: list[str] = []
+    for row in rows:
+        for role in ("reference", "prompt", "generated"):
+            audio = ((row.get(role) or {}).get("audio")) or {}
+            for sub in ("raw", "normalised", "crop"):
+                entry = audio.get(sub) or {}
+                if entry.get("path") and entry.get("sha256"):
+                    expected_sha[str(entry["path"])] = str(entry["sha256"])
+            player = audio.get("player")
+            if player and not (pack_dir / str(player)).is_file():
+                missing.append(f"row {row.get('id')} {role} -> {player}")
+    if missing:
+        raise ValueError("--from-pack: manifest players missing in pack: "
+                         + "; ".join(missing[:10]) + (f" (+{len(missing) - 10} more)" if len(missing) > 10 else ""))
+    for rel, digest in expected_sha.items():
+        src = pack_dir / rel
+        if src.is_file() and sha256(src) != digest:
+            raise ValueError(f"--from-pack: audio SHA-256 mismatch for {rel} (fail closed)")
+    overlay_keys: list[str] = []
+    if identity_overlay:
+        overlay_keys = sorted(identity_overlay)
+        identity.update(identity_overlay)
+    out_dir = out_dir.resolve()
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise FileExistsError(f"refusing to overwrite non-empty output dir: {out_dir}")
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.tmp-", dir=str(out_dir.parent)))
+    try:
+        src_audio = pack_dir / "audio"
+        if src_audio.is_dir():
+            shutil.copytree(src_audio, staging / "audio")
+        (staging / "audio").mkdir(parents=True, exist_ok=True)
+        new_doc = {
+            "schema": doc.get("schema") or SCHEMA_MANIFEST,
+            "identity": identity,
+            "selection": doc.get("selection"),
+            "qc_gate": doc.get("qc_gate") or GATE,
+            "rows": rows,
+            "html_rebuild": {
+                "mode": "html-only-from-pack",
+                "source_pack": pack_dir.name,
+                "source_manifest_sha256": sha256(manifest_file),
+                "rows": len(rows),
+                "identity_overlay_keys": overlay_keys,
+                "note": ("presentation rebuilt offline from the source pack manifest + "
+                         "audio by listening_gallery.rebuild_html; rows/verdicts/QC "
+                         "carried verbatim, no re-measurement, no generation"),
+            },
+        }
+        (staging / "manifest.json").write_text(
+            json.dumps(new_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        qc_src = pack_dir / "QC_REPORT.json"
+        if qc_src.is_file():
+            shutil.copy2(qc_src, staging / "QC_REPORT.json")
+        else:
+            qc_doc = {"schema": SCHEMA_QC, "identity_name": identity.get("name"),
+                      "note": "carried summary; source pack had no QC_REPORT.json",
+                      "summary": _qc_summary(rows)}
+            (staging / "QC_REPORT.json").write_text(
+                json.dumps(qc_doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        attr_src = pack_dir / "ATTRIBUTION.md"
+        if attr_src.is_file():
+            shutil.copy2(attr_src, staging / "ATTRIBUTION.md")
+        else:
+            (staging / "ATTRIBUTION.md").write_text(_attribution(identity, rows), encoding="utf-8")
+        (staging / "index.html").write_text(_render_html(identity, rows, staging), encoding="utf-8")
+        errors = verify_pack(staging)
+        if errors:
+            raise ValueError("pack verification failed: " + "; ".join(errors))
+        lines = []
+        for p in sorted(staging.rglob("*")):
+            if p.is_file() and p.name != "SHA256SUMS":
+                lines.append(f"{sha256(p)}  {p.relative_to(staging).as_posix()}")
+        (staging / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+        os.replace(staging, out_dir)
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    if zip_path is False:
+        return {"pack": str(out_dir), "zip": None, "zip_sha256": None,
+                "summary": _qc_summary(rows)}
+    zip_out = zip_path.resolve() if isinstance(zip_path, Path) else out_dir.with_suffix(".zip")
+    _write_zip(out_dir, zip_out)
+    return {"pack": str(out_dir), "zip": str(zip_out), "zip_sha256": sha256(zip_out),
+            "summary": _qc_summary(rows)}
 
 
 def verify_pack(pack: Path) -> list[str]:
@@ -1511,6 +1944,22 @@ def verify_pack(pack: Path) -> list[str]:
                 errors.append(f"zero-duration audio in pack: {p.relative_to(pack)}")
         except Exception as exc:
             errors.append(f"undecodable audio in pack: {p.relative_to(pack)} ({type(exc).__name__})")
+    # Manifest players must resolve too (HTML refs alone can miss a
+    # row whose player is not rendered in standard mode).
+    manifest_file = pack / "manifest.json"
+    if manifest_file.is_file():
+        try:
+            doc = json.loads(manifest_file.read_text(encoding="utf-8"))
+            for row in doc.get("rows") or []:
+                for role in ("reference", "prompt", "generated"):
+                    audio = ((row.get(role) or {}).get("audio")) or {}
+                    player = audio.get("player")
+                    if player and not (pack / player).is_file():
+                        errors.append(
+                            f"manifest player missing file: row {row.get('id')} "
+                            f"{role} -> {player}")
+        except Exception as exc:
+            errors.append(f"unreadable manifest.json: {type(exc).__name__}")
     sums = pack / "SHA256SUMS"
     if sums.is_file():
         for line in sums.read_text(encoding="utf-8").splitlines():
@@ -1538,20 +1987,43 @@ def _write_zip(pack: Path, zip_path: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--manifest", type=Path, required=True, help="candidate-pool JSONL rows")
-    ap.add_argument("--identity", type=Path, required=True, help="checkpoint/release identity JSON")
+    ap.add_argument("--manifest", type=Path, default=None, help="candidate-pool JSONL rows (full build)")
+    ap.add_argument("--identity", type=Path, default=None, help="checkpoint/release identity JSON (full build)")
+    ap.add_argument("--from-pack", type=Path, default=None,
+                    help="existing pack dir: offline HTML-only rebuild from its manifest + audio (no model)")
+    ap.add_argument("--identity-overlay", type=Path, default=None,
+                    help="JSON object merged over the pack identity (--from-pack only; recorded in manifest)")
     ap.add_argument("--out", type=Path, required=True, help="pack output directory (created fresh)")
     ap.add_argument("--zip", dest="zip_path", type=Path, default=None, help="ZIP path (default <out>.zip)")
+    ap.add_argument("--no-zip", action="store_true", help="skip ZIP packaging")
     ap.add_argument("--per-lang", type=int, default=10, help="main-panel rows per language (default 10)")
     ap.add_argument("--seed", type=int, default=20261216, help="selection seed")
     ap.add_argument("--target-rms-dbfs", type=float, default=-20.0, help="playback-copy RMS target")
     ap.add_argument("--stit-src", default=None, help="STIT src dir (else $STIT_SRC / PYTHONPATH)")
     ap.add_argument("--require-stit", action="store_true", help="fail closed without STIT")
     args = ap.parse_args(argv)
+    if args.from_pack:
+        if args.manifest or args.identity:
+            ap.error("--from-pack cannot be combined with --manifest/--identity")
+        overlay = None
+        if args.identity_overlay:
+            overlay = json.loads(args.identity_overlay.read_text(encoding="utf-8"))
+            if not isinstance(overlay, dict):
+                ap.error("--identity-overlay must be a JSON object")
+        result = rebuild_html(args.from_pack, args.out,
+                              zip_path=False if args.no_zip else args.zip_path,
+                              identity_overlay=overlay)
+        print(json.dumps({"status": "COMPLETE", "mode": "html-only-from-pack",
+                          "pack": result["pack"], "zip": result["zip"],
+                          "zip_sha256": result["zip_sha256"], "summary": result["summary"]},
+                         ensure_ascii=False))
+        return 0
+    if not args.manifest or not args.identity:
+        ap.error("--manifest and --identity are required for a full build (or use --from-pack)")
     result = build(args.manifest, args.identity, args.out, per_lang=args.per_lang,
                    seed=args.seed, target_rms_dbfs=args.target_rms_dbfs,
                    stit_src=args.stit_src, require_stit=args.require_stit,
-                   zip_path=args.zip_path)
+                   zip_path=False if args.no_zip else args.zip_path)
     print(json.dumps({"status": "COMPLETE", "pack": result["pack"], "zip": result["zip"],
                       "zip_sha256": result["zip_sha256"], "summary": result["summary"]},
                      ensure_ascii=False))

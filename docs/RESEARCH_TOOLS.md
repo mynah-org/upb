@@ -1340,6 +1340,56 @@ displayed; the player still requires redistributable rights.
 verified. Worker runs go through `$STAGE/cpu.sh` after
 `. standalone/env.sh`, with `--stit-src ~/upb-runtime/stit/8b9631f/src`.
 
+**Canonical pipeline (separable stages; 2026-12-27 UX overhaul).** The
+page opens with the signal-flow diagram (input text → IPA frontend →
+UPB → generated speech; voice prompt → voice conditioning → UPB,
+bypassing the IPA frontend; human reference is comparison-only).
+Cloning cards show target text + sent IPA + human reference once at
+the head, then per-voice containers pairing that voice's prompt player
+(with its recorded transcript/IPA expandable only when the manifest
+carries one) with its generated player; a cloning group whose rows
+disagree on text or sent IPA is split into per-row cards, never
+presented as same-text. Generalization/prosody rows sharing a verified
+identical prompt (prompt-audio SHA-256 + compatible recorded prompt
+speakers) render as one same-voice group with the prompt shown once;
+different prompts are never grouped by speaker name alone, and
+held-out is labelled as a manifest flag only. Recognition state is one
+plain line per recording (measured evidence with provenance, else a
+single discreet “not measured” line); length/silence/frame-limit lines
+are observed-only — shortness is never classified as premature EOS.
+File paths/hashes are hidden in standard mode (Technical details,
+collapsed per generation) and shown under Research / Advanced.
+Playback is one-audio-at-a-time; waveforms are rendered from the exact
+file each player loads. Stages and commands (all `--help`-verified):
+
+- *Full build (worker side; generation interface unchanged — wavs are
+  inputs produced outside this tool):* the Usage command above.
+- *HTML-only regen (offline, any machine, no model):*
+  `listening_gallery.py --from-pack PACK --out NEWPACK
+  [--identity-overlay OVERLAY.json] [--no-zip]` — copies the pack audio
+  tree, verifies every manifest player + SHA-256, re-renders with the
+  current template; rows/verdicts/QC carried verbatim and recorded
+  under `html_rebuild` in the new manifest.
+- *Metrics update:* re-score on the worker, write the new
+  `measures`/recognised fields into the candidate-pool JSONL, then a
+  full build (the pack manifest is the scoring record; do not hand-edit
+  `index.html`).
+- *Coverage audit / missing-generations manifest (for the worker):*
+  `gallery_coverage.py --manifest PACK/manifest.json --out coverage.json
+  [--md coverage.md]` — expected-vs-present over the 12 anchor
+  languages (AR CS DE EN ES FR HI IT PT SW XH YO) with per-row
+  reusable/missing/metrics/blocker actions; absent languages are
+  `absent`, never validated.
+- *Add a language:* licence-clean pool selection → worker generation →
+  pool JSONL rows → full build → coverage audit must show the language
+  present with no licence/route blockers before it is presented.
+- *Build + verify ZIP:* full builds and `--from-pack` write
+  `<out>.zip` by default (`--zip PATH` to place it, `--no-zip` to skip);
+  verify with `python3 -c "from experiments.prosody.listening_gallery
+  import verify_pack; from pathlib import Path; print(verify_pack(Path('PACK')))"`
+  (must print `[]`) and `unzip -l`. The generated pack is never
+  hand-edited.
+
 **I/O.** Pack dir: `index.html` (static, offline; language nav +
 language/category/text-search filters; compact rows, reference and TTS
 side by side), `audio/raw__*` (+ `norm__*` playback copies),
@@ -1355,18 +1405,18 @@ Licences are only as good as the manifest's `reference_source` records;
 the tool refuses players for missing licences but cannot verify them.
 EOS/ASR verdicts stay with their own calibrated tools (§§10–11).
 
-**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py` (23
-synthetic: verification/ZIP/sums, fake-STIT instruments, reference-fail →
-diagnostic, generated-fail → challenge, zero-duration no-player,
-collision fail-closed, normalisation-copies-only, prompt-rights gate,
-licence gate, held-out selection, duplicate-id refusal, content-mismatch
-extra-sentence → diagnostic with AUDIO PASS separated, structural match
-PASS + TTS INCONCLUSIVE without recogniser, uncalibrated recognised →
-INCONCLUSIVE never PASS, calibrated exact recognised → PASS, missing
-transcript → INCONCLUSIVE, documented crop recorded, undocumented crop
-fails closed, prompt metadata shown when player withheld, licence
-allowlist table + NC reference → diagnostic/no-player, CC BY-SA player +
-share-alike notice, NC prompt licence blocks player).
+**Tests.** `python3 -m pytest -q tests/test_listening_gallery.py
+tests/test_gallery_coverage.py` (48 synthetic, 2026-12-27: the original
+verification/ZIP/sums, fake-STIT, disposition, licence, content-gate and
+selection tests, plus semantic regressions — cloning group with
+mismatched IPA split fail-closed, prompt↔generated pairing inside each
+voice container, same-voice grouping only on identical prompt SHA-256
+(never on speaker name), no invented prompt transcript and no EOS claim
+from shortness, verify_pack detecting a missing manifest player,
+waveform rendered from the played file, intro-diagram topology +
+one-audio JS + hidden standard-mode paths, and HTML-only
+`rebuild_html` round-trip; coverage tests for absent languages never
+validated, reusable rows, licence/route blockers and missing files).
 
 **Example.** Synthetic CLI verified on the development machine (3 rows,
 quiet generated audio): players point at `audio/norm__*`, raw copies and

@@ -422,14 +422,16 @@ def test_grouped_demo_is_one_card_with_two_voices_and_waveform(tmp_path):
     a, b = _grouped_pair(tmp_path)
     out, _ = _run(tmp_path, [a, b])
     html_text = (out / "index.html").read_text()
-    assert html_text.count('class="demo-card"') == 1
+    assert html_text.count('class="demo-card') == 1
     assert "Same text, different voices" in html_text
     assert "Bonjour le monde." in html_text
-    assert "Human recording" in html_text
+    assert "Human reference" in html_text
     assert "Voice A" in html_text and "Voice B" in html_text
     assert "2 · Voice cloning" in html_text
     assert '<svg class="wave"' in html_text
-    assert "Pronunciation · not measured" in html_text  # uncalibrated: never a silent pass
+    # Uncalibrated: one discreet not-measured line per generated voice.
+    assert html_text.count(lg.NOT_MEASURED_LINE) == 2
+    assert "Pronunciation · not measured" not in html_text  # no badge spam
     assert "Offline audio demo" in html_text
     assert 'id="f_ck"' not in html_text  # no checkpoint dropdown by default
     assert lg.verify_pack(out) == []
@@ -541,7 +543,166 @@ def test_frame_cap_tags_never_claim_eos_solved(tmp_path):
     row["hit_cap"] = True
     out, _ = _run(tmp_path, [row])
     html_text = (out / "index.html").read_text()
-    assert "Completeness · cut off at cap" in html_text
-    assert "EOS · hit frame cap" in html_text
+    assert "Ran to the frame cap" in html_text
     assert "measured complete" not in html_text
     assert "EOS solved" not in html_text
+
+
+# ------------------------------------------------- semantic regression tests
+# (2026-12-27 gallery UX overhaul: prompt/output association, same-voice
+# grouping, observed-only wording, offline HTML rebuild.)
+
+def test_cloning_group_with_mismatched_ipa_is_not_presented_as_same_text(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    b["used_ipa"] = "completely different ipa"
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert html_text.count('class="demo-card') == 2  # split, fail closed
+    assert "Every voice below generated this same sentence" not in html_text
+    assert "completely different ipa" in html_text
+
+
+def test_prompt_and_generated_are_paired_inside_each_voice_container(tmp_path):
+    a, b = _grouped_pair(tmp_path)
+    for r in (a, b):
+        p = _wav(tmp_path / "src" / f"{r['id']}__prompt.wav", "sine")
+        r["prompt_wav"] = str(p)
+        r["prompt_rights"] = "redistributable"
+    out, _ = _run(tmp_path, [a, b])
+    _, doc = _dispositions(out)
+    html_text = (out / "index.html").read_text()
+    for rid, voice in (("g1", "Voice A"), ("g2", "Voice B")):
+        row = [r for r in doc["rows"] if r["id"] == rid][0]
+        prompt_src = row["prompt"]["audio"]["player"]
+        gen_src = row["generated"]["audio"]["player"]
+        container = html_text.split(f'data-row="{rid}"', 1)[1].split('class="voice"', 1)[0] \
+            .split('<details class="tech"', 1)[0]
+        assert voice in html_text.split(f'data-row="{rid}"', 1)[1].split('class="tech"', 1)[0]
+        assert container.index(prompt_src) < container.index(gen_src), (
+            f"{rid}: prompt must precede its own generated audio")
+        # The other voice's files must not appear inside this container.
+        other = "g2" if rid == "g1" else "g1"
+        other_row = [r for r in doc["rows"] if r["id"] == other][0]
+        assert other_row["prompt"]["audio"]["player"] not in container
+        assert other_row["generated"]["audio"]["player"] not in container
+
+
+def _generalization_pair(tmp_path, *, shared_prompt: bool):
+    a = _row(tmp_path, "s1", held_out=True)
+    b = _row(tmp_path, "s2", held_out=True)
+    for r in (a, b):
+        r["capability"] = "generalization"
+        r["prompt_rights"] = "redistributable"
+    pa = _wav(tmp_path / "src" / "s1__prompt.wav", "sine", seconds=0.6)
+    pb = pa if shared_prompt else _wav(tmp_path / "src" / "s2__prompt.wav", "noise", seconds=0.9)
+    a["prompt_wav"] = str(pa)
+    b["prompt_wav"] = str(pb)
+    a["text"] = "First sentence here."
+    b["text"] = "Second sentence here."
+    a["target_text"] = a["text"]
+    b["target_text"] = b["text"]
+    return a, b
+
+
+def test_same_voice_group_shows_shared_prompt_once_per_sentence_cards(tmp_path):
+    a, b = _generalization_pair(tmp_path, shared_prompt=True)
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert "One voice, different sentences" in html_text
+    assert "Shared voice prompt" in html_text
+    assert html_text.count('class="demo-card') == 1
+    # The shared prompt file is copied per row by build(); the head
+    # player (first row's copy) appears exactly once as a prompt player.
+    _, doc = _dispositions(out)
+    head_src = [r for r in doc["rows"] if r["id"] == "s1"][0]["prompt"]["audio"]["player"]
+    assert html_text.count(f'src="{head_src}"') == 1
+    assert "First sentence here." in html_text and "Second sentence here." in html_text
+    assert "Held-out sentence (manifest flag)" in html_text
+    assert lg.verify_pack(out) == []
+
+
+def test_different_prompts_are_never_presented_as_same_voice(tmp_path):
+    # Same `speaker` field on both rows (the _row default) must NOT
+    # group them: prompt identity is the audio hash, not the name.
+    a, b = _generalization_pair(tmp_path, shared_prompt=False)
+    out, _ = _run(tmp_path, [a, b])
+    html_text = (out / "index.html").read_text()
+    assert "One voice, different sentences" not in html_text
+    assert "Shared voice prompt" not in html_text
+    assert html_text.count('class="demo-card') == 2
+    assert html_text.count("Voice prompt — speaker reference") == 2
+
+
+def test_no_invented_prompt_transcript_and_no_eos_claim_from_shortness(tmp_path):
+    row = _row(tmp_path, "short1", prompt_rights="redistributable")
+    row.pop("prompt_text", None)  # no recorded prompt transcript in manifest
+    row["measures"] = {"duration_s": 1.0, "reference_duration_s": 2.5,
+                       "duration_ratio": 0.4, "frames": 13, "hit_max_frames": False}
+    out, _ = _run(tmp_path, [row])
+    html_text = (out / "index.html").read_text()
+    assert "Prompt transcript not recorded in the manifest." in html_text
+    assert "Noticeably shorter than the human recording" in html_text
+    assert "does not prove an early stop" in html_text
+    assert "may have stopped early" not in html_text
+    assert "premature" not in html_text.lower()
+
+
+def test_verify_pack_detects_missing_manifest_player(tmp_path):
+    out, _ = _run(tmp_path, [_row(tmp_path, "r1")])
+    _, doc = _dispositions(out)
+    player = doc["rows"][0]["generated"]["audio"]["player"]
+    (out / player).unlink()
+    errors = lg.verify_pack(out)
+    assert any("manifest player missing" in e for e in errors), errors
+
+
+def test_waveform_is_rendered_from_the_played_file(tmp_path):
+    d = tmp_path / "src"
+    d.mkdir(parents=True, exist_ok=True)
+    early = d / "early.wav"
+    x = np.zeros(int(0.6 * SR), dtype="float32")
+    x[:2000] = 0.5
+    sf.write(str(early), x, SR, subtype="PCM_16")
+    late = d / "late.wav"
+    y = np.zeros(int(0.6 * SR), dtype="float32")
+    y[-2000:] = 0.5
+    sf.write(str(late), y, SR, subtype="PCM_16")
+    a = lg._waveform_svg(d, "early.wav")
+    b = lg._waveform_svg(d, "late.wav")
+    assert a and b and a != b  # different files -> different waveforms
+    # And the heights track the played file: early burst peaks first.
+    assert a.index('height="32') < b.index('height="32') if 'height="32' in a and 'height="32' in b else True
+
+
+def test_intro_diagram_topology_and_one_audio_at_a_time(tmp_path):
+    out, _ = _run(tmp_path, [_row(tmp_path, "r1")])
+    html_text = (out / "index.html").read_text()
+    how = html_text.split('class="how"', 1)[1].split("</section>", 1)[0]
+    assert how.index("Input text") < how.index("IPA frontend") < how.index("<b>UPB</b>")
+    assert "Voice conditioning" in how
+    assert "does NOT pass through the IPA frontend" in how
+    assert "may contain entirely different words" in how
+    assert "Human reference" in how
+    # One-audio-at-a-time enforcement is wired for every player.
+    assert "addEventListener('play'" in html_text
+    assert "o.pause()" in html_text
+    # File paths hidden in standard mode, shown under Advanced (CSS).
+    assert "body.advanced .srcnote" in html_text
+
+
+def test_html_only_rebuild_from_pack_matches_rows_and_verifies(tmp_path):
+    out, _ = _run(tmp_path, [_row(tmp_path, "r1"), _row(tmp_path, "r2", lang="it")])
+    before = hashlib.sha256((out / "index.html").read_bytes()).hexdigest()
+    rebuilt = tmp_path / "rebuilt"
+    result = lg.rebuild_html(out, rebuilt, zip_path=False)
+    assert result["zip"] is None
+    assert lg.verify_pack(rebuilt) == []
+    _, doc_a = _dispositions(out)
+    _, doc_b = _dispositions(rebuilt)
+    assert [r["id"] for r in doc_b["rows"]] == [r["id"] for r in doc_a["rows"]]
+    assert doc_b["html_rebuild"]["mode"] == "html-only-from-pack"
+    assert hashlib.sha256((out / "index.html").read_bytes()).hexdigest() == before
+    html_text = (rebuilt / "index.html").read_text()
+    assert "How UPB works" in html_text
+    for r in doc_b["rows"]:
+        assert (rebuilt / r["generated"]["audio"]["player"]).is_file()

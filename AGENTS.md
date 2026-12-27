@@ -273,7 +273,10 @@ verified on UPB artifacts.
   listening gallery must be built with the repository's canonical generator
   (`experiments/prosody/listening_gallery.py`) — shared template, manifest schema, QC gate and tests.
   Never create ad-hoc HTML builders per release or experiment; new functionality improves the canonical
-  generator. Specialized scientific galleries and blind listening tests may use dedicated modes but must
+  generator. The pipeline stages stay separable in that one tool — full build from a candidate pool,
+  offline HTML-only rebuild from an existing pack (`--from-pack`, no model), verification/ZIP, and the
+  coverage audit (`experiments/prosody/gallery_coverage.py`); commands in `docs/RESEARCH_TOOLS.md` §27.
+  Specialized scientific galleries and blind listening tests may use dedicated modes but must
   reuse the common components when compatible. Every gallery change is verified as a real user experience
   (rendered page inspected, players actually load/play), not only as manifest validity.
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
