@@ -1432,4 +1432,10 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   renegotiation. W517: eval-time sender step-gating saves little
   time (sidecar steps are a minor cost fraction; specialist
   encoding dominates) and destroys accuracy; compute savings need
-  multi-rate component clocks, not message/step gating.
+  multi-rate component clocks, not message/step gating. W518:
+  Δmessage is predictable (R² .4-.66) and predictive skipping
+  matches an oracle trigger, but message-change vs last-sent
+  dominates both — predictive emission closed. W519: multi-rate
+  harness parity/suspend-resume/monotonic-delivery/0-tick-stop
+  verified mechanically; eval-time multi-rate ticking is a poor
+  accuracy/time trade.
