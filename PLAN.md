@@ -2110,3 +2110,16 @@ Deliverables under `reviews/20261227_prep/`.
 7. Next acquisition training only after 0-6 (Amharic still BLOCKED-spec).
 Budget unused this window (227.751/380 snapshot stands); STIT pin
 8b9631f unchanged; dgx2/Duplex untouched.
+
+**Addendum owner 2026-12-27 (interpretation of §13.39):** the ordered
+list is a priority/dependency order, NOT a serial barrier. A filone
+blocked on an artifact, calibration or speaker map does not stop
+independent filoni: parallelize CPU, scoring, dataset prep, Neon
+review and gallery while DGX1 runs experiments, and move to real
+acquisitions as soon as their prerequisites pass (diagnostics alone
+all night is not the goal). The SCREEN/FULL regression battery is a
+permanent checkpoint/language-independent instrument. Verdicts stay
+separate (acquisition / retention / EOS / composition / expressive
+fidelity) — one positive metric never validates a whole capability.
+Gallery and PDF are parallel deliverables, never prerequisites
+blocking the research.
