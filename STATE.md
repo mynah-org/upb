@@ -1850,3 +1850,18 @@ verdict + interp readout. (3) FREECAP27 oracle pass. (4) KAVEL readout2
 gallery review. (7) Close-out: PLAN §13.40, ledger, budget snapshot,
 commit/push/CI, morning recap. Gallery scoring/build scripts:
 reviews/20261227_gallery_lan/scripts_*.py (worker staging-gallery27).
+
+## Night close-out 2026-12-28 00:50 CET (supersedes NEXT list above)
+
+Detail: `reviews/20261227_night2/NIGHT2_RECEIPT.md`, PLAN §13.40,
+ledger 471 (S74-04..07). Budget guard 230.23/380 used, 149.77 left.
+DGX1 queue drained of this night's chain (Gate1 BLOCKED by
+contract, interp recovered+scored); DGX2 untouched.
+Deliverables on Mac: `UPB_listening_20261227.zip` sha 4e8429d0…
+(96 rows/12 langs, QA ALL_OK) + `UPB_project_overview_20261227_final.pdf`
+sha 5f3eb4aa… (8 pp). Verdicts: KAVEL labial EJ acquired ≤500 steps
+(velar unestablished, n=17); PLAST L3 adoptable, L4-LRA rejected by
+screen+interp; residual free-run G1 FAIL (EOS tap carries
+completion); Gate1 blocked on provenance identity; A0/Hindi
+inconclusive-small. Next LAN: velar-enlarged KAVEL cell, Gate1
+identity recovery, pipeline redeploy (S74-03), dgx2 sync when free.

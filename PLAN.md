@@ -2123,3 +2123,37 @@ separate (acquisition / retention / EOS / composition / expressive
 fidelity) — one positive metric never validates a whole capability.
 Gallery and PDF are parallel deliverables, never prerequisites
 blocking the research.
+
+### 13.40 LAN night 2026-12-27→28 outcomes and next priorities
+
+Receipt: `reviews/20261227_night2/NIGHT2_RECEIPT.md`; ledger S74-04..07
+(471 findings). Budget 230.23/380 GPU-h (snapshot 23:23Z; night ≈2.1).
+
+1. **KAVEL-V1 (Georgian ejectives):** labial EJ trait acquired at
+   ≤500 steps, replicated 3 seeds (bootstrap lab deltas exclude 0;
+   Manski@1.0 excludes 0 only seed 23). Velar EJ unestablished
+   (n=17; D500 point-negative 2/3 seeds). Next: enlarged velar
+   cell on the same frozen panel before any composition claim;
+   cross-host (velar-as-held-out) design stays open.
+2. **PLAST:** step-size screen + interp screen close the
+   localization question in tested form — L3 (full-backbone,
+   encoder+LM) remains the adoptable arm; L4/L4-LRA not adopted.
+   Next plasticity question is retention-shaped (DE PER at dose),
+   not subset-shaped.
+3. **EOS/residual:** free-run residual readout FAILS G1 — the EOS
+   tap itself carries completion (matched 0.835 = baseline).
+   Serving-monitor route via frozen-state readout is closed in
+   preregistered form; supervised progress induction (Level-II
+   family, separate gates) remains the open EOS direction.
+4. **Tamil retention Gate1 BLOCKED** on eval-contract checkpoint
+   provenance (training_source_identity NOT_RECORDED). Next:
+   recover/record that identity or preregister a contract
+   revision — never a per-run waiver. AR retention stays
+   unmeasured; TAMIL1 remains research-only.
+5. **A0/Hindi probes inconclusive-small** (GEN retroflex cells
+   below min_n; Hindi donor cells likewise). Next Tamil/Hindi
+   readouts need larger panels or pooled lab-rate instruments,
+   preregistered before generation.
+6. **Deliverables:** 12-language gallery ZIP + refreshed overview
+   PDF on the Mac (2026-12-27). dgx2 sync still pending (Duplex
+   reservation); worker pipeline redeploy (S74-03) still owed.
