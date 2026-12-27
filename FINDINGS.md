@@ -1452,3 +1452,5 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   with tick-aligned tasks (learned downsampling ≈1x stepped);
   future-token tasks at decimated rates starve. W528: ST-hard
   learned queries beat msgchg frontier at rate .25 (2 seeds).
+  W530: joint sidecar training improves it further with clean
+  retention intact. W531: stack replicates across seeds.
