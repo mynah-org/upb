@@ -7,6 +7,34 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## EOS/temporal architecture round 2, Mac-only 2026-12-28 — Neon REVISE x5 adottato
+
+Detail: PLAN §13.42; `reviews/20261228_eos2/`; ledger 476
+(S74-11 gate v2 bound, S74-12 KA-VEL2 power). Eseguito localmente:
+audit attention reale (stream singolo, score EOS solo training lato
+acustico, estrazione diagnostica via proxy SDPA — overhead zero solo
+da disinstallato); prototipi CPU P0/P1/combined (28 test, controlli
+omissione/ripetizione/pausa/rate; finding chiave: sotto holdout
+composizionale la fattorizzazione compone, con hard-negative nel
+training tutti saturano); forensics2 sui 2 false-cut (meccanismi
+diversi: pausa clausale ripagata vs burst post-pausa 17.5 s forse
+babble, impossibile per regole solo-energia — prova; v2_energy1
+recupera 46.14 s legit = oracle v2_ideal, proxy85 solo 19.58 s e non
+esiste in serving); design temporale condiviso (trunk unico
+progress/boundary/pause, rate scalare separato; tasso prompt non
+trasferisce r=-0.19, registro F0 sì r=0.82 — meccanismo: pooling
+appreso da decorrelazione, ipotesi); acquisizioni (census Amharic
+Q/QW/CH mai contati, valore kʼ condizionato a freeze A1; KA-VEL2
+serve ≥150 token paired/≥100 cluster, target 120 frasi refutato).
+Neon High round 2 (bundle 17 blocchi, marker confermato, claim
+riverificati in sorgente): REVISE x5 — S0 diagnostica attention
+rivista + gate fedeltà/parità SDPA → M0/M1 on-manifold feedback
+→ T-1 C-1 rivista (probe early-step M1-vs-M2) → M2 fattorizzato
+con label A causale + controllo joint label-matched → KA-VEL2
+measurement-only dopo census; M3 condizionato; T-2/P2 standalone
+differiti; gate silenzio serving DROP come specificato. Zero GPU-h
+spesi; pin STIT 8b9631f; dgx2/Duplex intatti.
+
 ## Mac-only EOS redesign window 2026-12-28 (owner froze Dec-27 snapshot)
 
 Detail: PLAN §13.41; ledger 474 (S74-09 Amharic correction, S74-10

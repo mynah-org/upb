@@ -2191,3 +2191,27 @@ LAN priority order (next window):
   interleaved FSM (reject-for-now), recurrent in-loop state
   (reject-as-specified). Frozen-state monitors remain closed
   (S74-05/08); induced representations are the open direction.
+
+### 13.42 EOS/temporal architecture round 2 (Mac-only, 2026-12-28) — Neon REVISE x5 adopted
+
+Deliverables: `reviews/20261228_eos2/` (attention audit,
+proto/ CPU P0+P1 prototypes 28 tests, forensics/ gate v2 23 tests,
+temporal/ shared-state design + C-1 battery 7 tests, acquisition/
+prep2, neon/ bundle+answer+reconciliation). Coordinator-verified:
+58 new tests pass; Neon factual claims re-checked in source.
+
+Adopted superseding LAN order (reconciliation table):
+S0 revised attention diagnostic + SDPA fidelity/parity gate
+(0.1–0.2 GPU-h) → M0/M1 on-manifold flow-feedback vs matched control
+(~2 GPU-h, 2 seeds) → T-1 revised C-1 (+early-step M1-vs-M2 probe,
+cfg=1; 0.5–1.0 GPU-h) → M2 factorised C×A|C with causal-A labels,
+log-space loss, label-matched joint control, M2-drop vs M2-fact
+readouts (1.5–3 GPU-h) → KA-VEL2 measurement-only after enriched
+census (≥150 paired tokens/≥100 clusters; 120-sentence target
+refuted). M3 combined only if M1 and M2 show distinct gains.
+T-2 shared trunk deferred (trailing-acoustic shortcut removal +
+C-3 words[] QA); standalone P2 subsumed as twin control arm.
+Terminal-silence gate: serving DROP as specified (proxy85 not
+servable; v2_energy1 recovers 46.14 s legit vs proxy 19.58 s);
+diagnostic comparator only, tier-2 dead-air ceiling required.
+Zero GPU-h spent; pin STIT 8b9631f; dgx2/Duplex untouched.

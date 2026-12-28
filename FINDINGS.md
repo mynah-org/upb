@@ -1468,3 +1468,20 @@ Source: pocket-duplex HEAD 5a4fc19+, OVERNIGHT_REPORT_2026-12-24.md.
   incumbent baselines in every promotion gate. W537: sender-only
   corrected-STE gate sits on the drop50 frontier (no decisive
   advantage); clean-input emission remains the deployment risk.
+
+## MEASURED — EOS forensics round 2 and KA-VEL2 sizing (2026-12-28, Mac-only)
+
+- Terminal-silence gate false cuts (96-row D3b panel, no listening):
+  `5232_altB` is genuine content loss by a clause pause; `4336` is
+  proved unavoidable for any energy-only causal hangover (17.52 s
+  pause; label content-vs-babble unresolved). Gate v2 without any
+  completion signal (`v2_energy1`) recovers 46.14 s legit (= ideal
+  bound); the proxy85 variant recovers only 19.58 s and its
+  reference-span signal does not exist at serving, so serving use is
+  dropped as specified pending human/ASR audit and a tier-2 dead-air
+  ceiling. Ledger S74-11; `reviews/20261228_eos2/forensics/`.
+- KA-VEL2 sizing: the v2 panel's 34 paired velar tokens / 20 clusters
+  come from 30 primary-context tokens in 18/99 rows; the preregistered
+  gate needs ≥150 paired tokens and ≥100 clusters, refuting the
+  120-sentence unenriched target. Ledger S74-12;
+  `reviews/20261228_eos2/acquisition/`.
