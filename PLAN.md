@@ -2145,11 +2145,16 @@ Receipt: `reviews/20261227_night2/NIGHT2_RECEIPT.md`; ledger S74-04..07
    Serving-monitor route via frozen-state readout is closed in
    preregistered form; supervised progress induction (Level-II
    family, separate gates) remains the open EOS direction.
-4. **Tamil retention Gate1 BLOCKED** on eval-contract checkpoint
-   provenance (training_source_identity NOT_RECORDED). Next:
-   recover/record that identity or preregister a contract
-   revision — never a per-run waiver. AR retention stays
-   unmeasured; TAMIL1 remains research-only.
+4. **Tamil retention Gate1 measured, FAIL in preregistered form**
+   (same-night addendum): identity was recorded; failures were
+   eval-bundle encoder mismatches (per-checkpoint matching bundle
+   required, env + positional rev). R-AR: median paired Δ 0.000
+   PASS leg, aggregate Δ +0.0033 FAIL leg, FS0 sanity clean.
+   No material AR degradation detectable at n=60, but retention
+   is not claimed PASS and TAMIL1 remains research-only. Next:
+   larger paired AR panel to resolve the aggregate leg; clone
+   scripts must assert substitutions (two silent clone defects
+   this night).
 5. **A0/Hindi probes inconclusive-small** (GEN retroflex cells
    below min_n; Hindi donor cells likewise). Next Tamil/Hindi
    readouts need larger panels or pooled lab-rate instruments,

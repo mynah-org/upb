@@ -95,8 +95,20 @@ DGX2 untouched (Pocket Duplex). STIT pin unchanged (8b9631f).
   (ii) the original clone's checkpoint substitution silently
   failed, so the first "Gate1" measurement was the parent side —
   donor/FS0 sides re-queued as R4 with bundle b43db463 in both
-  env and positional slot. R-AR verdict awaits R4 donor+FS0 scores
-  (paired median + aggregate vs the R2 parent measurement).
+  env and positional slot. R4 (donor TAMIL1@500 + FS0, bundle
+  b43db463 both slots) then COMPLETED all contract checks PASS
+  (60 wavs each; scoring recovered by stage-retry after the
+  wrapper marked GENs INCONCLUSIVE on complete artifacts).
+  **R-AR verdict (preregistered form): FAIL on the aggregate leg.**
+  Median paired ΔPER (donor−parent, n=60 paired) = 0.0000 ≤ +.010
+  PASS; aggregate Δ = +0.0033 (donor 0.2832 vs parent 0.2798) > 0
+  FAIL; FS0 sanity median −0.0125 / aggregate −0.0097 (pool alone
+  does not explain damage; if anything FS0 improves on parent).
+  All arms valid, hit_max 0. Reading: no material AR degradation
+  is detectable, but the conjunctive preregistered gate is not
+  met, so retention is NOT claimed PASS. TAMIL1 remains
+  research-only; the aggregate leg would need a larger paired
+  panel to resolve ±0.003.
 
 ## NOT verified
 
