@@ -20,7 +20,7 @@ DROP = ("status", "started_at", "finished_at", "run_id", "result_sha256", "retur
 e = copy.deepcopy(tpl)
 for k in DROP:
     e.pop(k, None)
-e["id"] = "SA-N28-S0PAR-EPLAIN"
+e["id"] = "SA-N28-S0PAR-EPLAIN2"
 e["status"] = "PENDING"
 e["timeout_s"] = 1800
 e["hypothesis"] = "S0 parity gate (iii)/(i): uninstalled plain evaluator baseline, same args as E0NONE"
@@ -48,10 +48,12 @@ for t in args:
 # retarget --out
 for i, t in enumerate(out_tokens):
     if t == "--out":
-        out_tokens[i + 1] = "/home/gabriele/upb-runtime/exp/nc1/N28S0/eplain/ev"
+        out_tokens[i + 1] = "/home/gabriele/upb-runtime/exp/nc1/N28S0/eplain2/ev"
 new_tokens = [tokens[0], tokens[1], eval_path] + out_tokens
-e["command"] = " ".join(shlex.quote(t) if any(c in t for c in " $") else t
-                        for t in new_tokens) + " > {run_dir}/gen.log 2>&1; rc=$?; " \
+assert all(" " not in t and "\t" not in t for t in new_tokens), new_tokens
+# Plain join: $HOME tokens must stay unquoted so the queue shell expands
+# them (single-quoting was the EPLAIN v1 WORKER_EXCEPTION cause).
+e["command"] = " ".join(new_tokens) + " > {run_dir}/gen.log 2>&1; rc=$?; " \
     "python3 -c 'import json,sys; r=int(sys.argv[2]); " \
     "json.dump({\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}," \
     "open(sys.argv[3],\"w\"),indent=1)' {run_dir}/gen.log $rc {run_dir}/results.json; exit $rc"

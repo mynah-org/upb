@@ -1,0 +1,919 @@
+{
+ "arms": [
+  "E0",
+  "PLAIN"
+ ],
+ "comparisons": {
+  "PLAIN": {
+   "first_stop_divergence": null,
+   "n_both_traces": 100,
+   "n_eos_trace_exact": 100,
+   "n_items_union": 100,
+   "n_stop_identical": 100,
+   "n_wav_sha_identical": 100,
+   "rows": [
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000159",
+     "len_other": 126,
+     "len_ref": 126,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000205",
+     "len_other": 113,
+     "len_ref": 113,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000390",
+     "len_other": 92,
+     "len_ref": 92,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000510",
+     "len_other": 129,
+     "len_ref": 129,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000539",
+     "len_other": 121,
+     "len_ref": 121,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000580",
+     "len_other": 132,
+     "len_ref": 132,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000816",
+     "len_other": 140,
+     "len_ref": 140,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10107_11436_000845",
+     "len_other": 116,
+     "len_ref": 116,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10250_6390_000005",
+     "len_other": 132,
+     "len_ref": 132,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10250_6390_000006",
+     "len_other": 114,
+     "len_ref": 114,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10250_6390_000007",
+     "len_other": 129,
+     "len_ref": 129,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10250_6390_000014",
+     "len_other": 158,
+     "len_ref": 158,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10250_6390_000016",
+     "len_other": 142,
+     "len_ref": 142,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000000",
+     "len_other": 131,
+     "len_ref": 131,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000001",
+     "len_other": 142,
+     "len_ref": 142,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000017",
+     "len_other": 130,
+     "len_ref": 130,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000018",
+     "len_other": 147,
+     "len_ref": 147,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000019",
+     "len_other": 149,
+     "len_ref": 149,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000020",
+     "len_other": 137,
+     "len_ref": 137,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__10296_6390_000022",
+     "len_other": 149,
+     "len_ref": 149,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12249_10229_000212",
+     "len_other": 133,
+     "len_ref": 133,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12249_10229_000259",
+     "len_other": 124,
+     "len_ref": 124,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12249_10229_000278",
+     "len_other": 154,
+     "len_ref": 154,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12249_10229_000282",
+     "len_other": 110,
+     "len_ref": 110,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12249_10229_000455",
+     "len_other": 128,
+     "len_ref": 128,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000005",
+     "len_other": 155,
+     "len_ref": 155,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000009",
+     "len_other": 181,
+     "len_ref": 181,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000010",
+     "len_other": 168,
+     "len_ref": 168,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000012",
+     "len_other": 135,
+     "len_ref": 135,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000016",
+     "len_other": 112,
+     "len_ref": 112,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000020",
+     "len_other": 184,
+     "len_ref": 184,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000021",
+     "len_other": 130,
+     "len_ref": 130,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__12865_13396_000031",
+     "len_other": 127,
+     "len_ref": 127,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000002",
+     "len_other": 136,
+     "len_ref": 136,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000005",
+     "len_other": 124,
+     "len_ref": 124,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000010",
+     "len_other": 118,
+     "len_ref": 118,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000016",
+     "len_other": 139,
+     "len_ref": 139,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000020",
+     "len_other": 128,
+     "len_ref": 128,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000024",
+     "len_other": 128,
+     "len_ref": 128,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000026",
+     "len_other": 125,
+     "len_ref": 125,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2959_2564_000027",
+     "len_other": 116,
+     "len_ref": 116,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000005",
+     "len_other": 153,
+     "len_ref": 153,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000006",
+     "len_other": 184,
+     "len_ref": 184,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000033",
+     "len_other": 168,
+     "len_ref": 168,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000034",
+     "len_other": 124,
+     "len_ref": 124,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000035",
+     "len_other": 162,
+     "len_ref": 162,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000056",
+     "len_other": 143,
+     "len_ref": 143,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000080",
+     "len_other": 152,
+     "len_ref": 152,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__2961_10229_000120",
+     "len_other": 114,
+     "len_ref": 114,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3604_000016",
+     "len_other": 133,
+     "len_ref": 133,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3604_000022",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3604_000024",
+     "len_other": 147,
+     "len_ref": 147,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3648_000047",
+     "len_other": 184,
+     "len_ref": 184,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3648_000117",
+     "len_other": 149,
+     "len_ref": 149,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3648_000121",
+     "len_other": 141,
+     "len_ref": 141,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3648_000162",
+     "len_other": 276,
+     "len_ref": 276,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__4367_3648_000230",
+     "len_other": 114,
+     "len_ref": 114,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000034",
+     "len_other": 136,
+     "len_ref": 136,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000039",
+     "len_other": 279,
+     "len_ref": 279,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000121",
+     "len_other": 160,
+     "len_ref": 160,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000136",
+     "len_other": 110,
+     "len_ref": 110,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000158",
+     "len_other": 169,
+     "len_ref": 169,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000163",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000173",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5677_4272_000190",
+     "len_other": 136,
+     "len_ref": 136,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_4811_000001",
+     "len_other": 151,
+     "len_ref": 151,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000000",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000002",
+     "len_other": 128,
+     "len_ref": 128,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000003",
+     "len_other": 133,
+     "len_ref": 133,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000009",
+     "len_other": 103,
+     "len_ref": 103,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000010",
+     "len_other": 123,
+     "len_ref": 123,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__5888_5270_000012",
+     "len_other": 153,
+     "len_ref": 153,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_5323_000010",
+     "len_other": 78,
+     "len_ref": 78,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_5323_000017",
+     "len_other": 135,
+     "len_ref": 135,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_5323_000018",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_6390_000006",
+     "len_other": 126,
+     "len_ref": 126,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_6390_000009",
+     "len_other": 150,
+     "len_ref": 150,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_6390_000010",
+     "len_other": 162,
+     "len_ref": 162,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__7028_6390_000014",
+     "len_other": 144,
+     "len_ref": 144,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000005",
+     "len_other": 133,
+     "len_ref": 133,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000016",
+     "len_other": 115,
+     "len_ref": 115,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000021",
+     "len_other": 122,
+     "len_ref": 122,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000031",
+     "len_other": 125,
+     "len_ref": 125,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000033",
+     "len_other": 128,
+     "len_ref": 128,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000036",
+     "len_other": 131,
+     "len_ref": 131,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000043",
+     "len_other": 151,
+     "len_ref": 151,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9217_6390_000045",
+     "len_other": 106,
+     "len_ref": 106,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000039",
+     "len_other": 140,
+     "len_ref": 140,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000054",
+     "len_other": 135,
+     "len_ref": 135,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000074",
+     "len_other": 121,
+     "len_ref": 121,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000077",
+     "len_other": 120,
+     "len_ref": 120,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000117",
+     "len_other": 159,
+     "len_ref": 159,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000121",
+     "len_other": 130,
+     "len_ref": 130,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9351_10229_000210",
+     "len_other": 147,
+     "len_ref": 147,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000003",
+     "len_other": 115,
+     "len_ref": 115,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000004",
+     "len_other": 165,
+     "len_ref": 165,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000005",
+     "len_other": 157,
+     "len_ref": 157,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000010",
+     "len_other": 205,
+     "len_ref": 205,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000018",
+     "len_other": 163,
+     "len_ref": 163,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    },
+    {
+     "eos_max_abs_diff_common_prefix": 0.0,
+     "filename": "pt__9485_6390_000019",
+     "len_other": 172,
+     "len_ref": 172,
+     "seed": 11,
+     "stop_identical": true,
+     "wav_sha_identical": true
+    }
+   ]
+  }
+ },
+ "reference": "E0"
+}

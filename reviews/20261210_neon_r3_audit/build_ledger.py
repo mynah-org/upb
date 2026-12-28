@@ -2072,6 +2072,24 @@ add("S74-20", "Amharic census executed and KA-VEL2 staged supply exhausted (2026
     "CONFIRMED", [],
     "Scope: KA-VEL2 BLOCKED-supply on dgx1 (FLEURS ka_ge absent from cache, CV-ka absent; donor provenance receipted CC-BY-4.0 in ka_donor.receipt.json) until download+rebuild. Amharic census passes counts only; A1 freeze still blocks AM-EJ1 (DESIGN-ONLY). Census JSONs on worker staging-night28 (am sha f260b428).",
     "reviews/20261229_night/acquisition/ka_census.py", [], [], [])
+add("S74-21", "S0 free-run attention arming defect found and fixed; 3-way output parity PASS (2026-12-28 night; reviews/20261229_night/stage0/)",
+    "entry design", "HIGH", "entries",
+    "Armed free-capture entry (SA-N28-S0PAR-E1ARMED) PASSed with attn_calls_total=0: in free_capture mode vl_wrap returned before the TF attn arm/flush code, a silent no-op capture while the receipt reported attn=true. Fixed (per-item arm/flush mirroring probe logic + fail-closed zero-call checks; deployed sha256 04ce93d7 then 158d897c after GQA proxy fix). Fixed-code smoke (3 items): 8,986 real attn calls captured, outputs 3/3 bit-identical vs disarmed (wav sha + EOS traces + stops). Uninstalled baseline (EPLAIN3, plain pinned evaluator): 100/100 bit-identical vs disarmed taps capture. Gates (i) and (ii) PASS on outputs for tested configurations. Synthetic gate-(iii) core PASS (6/6 torch CPU tests: captured rows equal manual softmax recompute across decode/prefill/mask/GQA shapes, forward bit-identical); the test exposed a real proxy GQA-expansion bug (serving shapes matched-head, captures unaffected).",
+    "PATCHED", [],
+    "Scope: in-situ gate (iii) ((w@v) vs real layer output, 24 layers, serving shapes) still owed, as is the full-panel armed re-run with final code; cursor summaries PROVISIONAL until then. PATCHED not VERIFIED. Entry-construction failures tonight (quoting, {{ }} interpolation escapes, --languages kab default, stale-results stub skip) preserved as FAILED evidence with corrected v3 entries PASS.",
+    "reviews/20261229_night/stage0/S0_RECEIPT.md", [], [], [])
+add("S74-22", "E-B end_on_pause prompt-tail trim is a valid negative on the battery panel (2026-12-28 night)",
+    "measurement", "MEDIUM", "entries",
+    "Paired A/B (94 items seed11, D3BAR-EMA): prompts trimmed to STIT speech_end+0.08 s (94/94) vs identical battery control. Terminal-silence diff median 0.0 s mean -0.04 s; 86/94 ties, 3 improved, 5 worsened; tails identical (>2 s 20 vs 20, >5 s 9 vs 10, caps 1 vs 1); per-language medians all 0.0.",
+    "CONFIRMED", [],
+    "Scope: VALID NEGATIVE for prompt-tail trim form on self-split battery prompts (little tail silence exists to remove; upstream #334 targets fixed-5s prompt cuts, a different prompt policy not present here). Single seed, D3BAR parent. Serving mitigation by prompt trimming not adopted.",
+    "reviews/20261229_night/stage0/EB_RECEIPT.md", [], [], [])
+add("S74-23", "Arabic powered-panel GEN matches REF on recogniser-measurable classes; emphatics unevaluable (2026-12-28 night)",
+    "measurement", "MEDIUM", "entries",
+    "32 heldout rows with pool IPA (ar_g2p_v2; emphatic 12/pharyngeal 17/uvular 6/long-vowel strata), D3BAR-EMA seed11: caps 0/32, terminal trail p50 0.16 s p90 0.20 s, no duration outliers. XLSR-espeak CTC greedy scoring both sides (fail-closed evaluability): only 8/32 rows measurable (24 unevaluable on joint units s-emphatic/m-long/s-long absent from vocab); pharyngeal recall GEN 4/6 = REF 4/6; uvular GEN 4/6 vs REF 6/6 (tiny n); emphatic and long-vowel classes UNEVALUABLE on GEN and REF (zipa likewise emits no emphatic tokens on diag pack). Diag used_ipa byte-identical to pool IPA where checkable (24052986), so serving and training conventions agree on these texts.",
+    "CONFIRMED", [],
+    "Scope: powered readout is acoustic+measurable-class only; emphatic fidelity UNMEASURED by recogniser (owner listening on ARZH pack is the evaluator of record). No A-vs-B frontend contrast executed (identical inputs); Arm D gated on a larger measured realization deficit. Perceptual accent claims UNVERIFIED.",
+    "reviews/20261229_night/arabic/AR_RECEIPT.md", [], [], [])
 
 
 

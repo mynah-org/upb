@@ -33,6 +33,16 @@ A number is cited with where it comes from; nothing here was verified by listeni
   only); training IPA carries zero stress marks in 10,074 rows (stress arm
   dropped provisionally). Amharic census: CH supply passes (3,187 tokens),
   QW has 1 token; KA-VEL2 staged supply is exhausted (0/150 primary tokens).
+- S0 instrumentation: free-capture attention arming was a silent no-op
+  (0 calls) before the fix; after fixing, armed vs disarmed vs
+  uninstalled outputs are bit-identical (100/100 + 3/3 smoke), and the
+  capture proxy's math verifies synthetically (6/6). In-situ SDPA
+  fidelity across layers remains owed.
+- E-B prompt-tail trim (speech_end+80 ms) does not change serving EOS
+  behavior on the battery panel (paired median trail diff 0.0 s).
+  Arabic powered panel: generation matches reference on measurable
+  phone classes; emphatic fidelity is unevaluable with both current
+  recognisers (neither emits emphatic units).
 
 ## MEASURED — Dec-28 continuation diagnostics (Mac CPU proxies; ledger S74-13/14)
 

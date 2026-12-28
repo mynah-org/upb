@@ -32,10 +32,22 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   rivisto E-B → M0 vs D3-supervised → M1; dose-form D1 ucciso.
 - **GPU notte:** ~0.5h consummate (2 baseline), coda S0/E-B/batteria-EMA
   ~1h stimate. Nessuna pubblicazione HF; deliverable 27 dic congelati.
-- **NON verificato:** fedeltà SDPA (gate iii), decomposizione
+- **NON verificato:** fedeltà SDPA in-situ (gate iii), decomposizione
   cond/null/guided (serve cattura strumentata), R1(i), zipa REF, identity
   R1.jsonl ar, contenuto batteria pause/quiet-coda, download FLEURS ka_ge,
   port torch M1/D3-supervised (owed + review prima delle entry).
+- **Chiusura notte:** batteria EMA canonica PASS (cap 5.85%); parità S0
+  3-vie 100/100 bit-identica (gate i/ii PASS su output; smoke attn fixato
+  8.986 chiamate 3/3 identico; test sintetico proxy 6/6 con bug GQA
+  trovato e corretto) S74-21. E-B prompt-trim: NEGATIVO valido paired
+  (mediana diff 0.0) S74-22. Arabo powered: GEN≈REF sulle classi
+  misurabili (faringeali 4/6=4/6), emphatici non valutabili da nessun
+  recognizer attuale S74-23. Budget finale **231.267/380** (stanotte
+  ~0.41 GPU-h), coda drenata, dgx2 intatto (solo lettura snapshot peer
+  dal guard esistente). Prossimo: entry factorial branch-z (design in
+  stage0/FACTORIAL_D3_DESIGN.md) → M0 vs D3-supervised → M1 (port torch
+  + review owed); §d.4 zipa-floor sostituito da floor XLSR eseguito con
+  limite emphatici dichiarato.
 
 ## Finestra continuazione Mac-only 2026-12-28 (recupero sessione morta) — Neon round-3 REVISE x4, piano LAN §13.43
 

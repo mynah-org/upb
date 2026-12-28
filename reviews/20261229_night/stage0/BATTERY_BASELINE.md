@@ -23,9 +23,13 @@ data in `battery_v1.json`.
   intermediate (full table in `battery_v1.json`).
 - Seed sensitivity (matched 94 filenames): cap-discordant pairs 12/94 raw,
   8/94 EMA — caps are seed-lottery items, not item-deterministic defects.
-- `D3A3000-EMA` canonical baseline entry (`SA-N28-BATT-D3A3K-EMA`) queued
-  behind S0 parity entries at receipt time (PENDING); raw arm above is the
-  weights-sensitivity control, not the canonical parent baseline.
+- `D3A3000-EMA` canonical baseline (`SA-N28-BATT-D3A3K-EMA`) PASSed later
+  the same night: cap 5.85% (11/188), trail p50 0.88 s / p90 6.08 s /
+  >2 s 20.7% / >5 s 11.2% / >10 s 5.85%; seed-discordant caps 9/94.
+  Updated 3-arm readout (raw + both EMA) in `battery_v2.json`. EMA is
+  better than raw on the same parent (cap 5.85% vs 7.45%, p90 6.08 vs
+  7.48 s) — weights choice is an EOS-relevant variable, recorded, not
+  tuned here.
 
 ## Limits (declared)
 

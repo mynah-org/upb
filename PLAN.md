@@ -2324,3 +2324,20 @@ M2 unchanged (conditional after M1 outcome). GPU spent this night to
 receipt time: two preserve baselines (~0.5 GPU-h guard estimates; actual
 guard accounting at readout) + S0/E-B queue ~1.0 est. remaining ≈148.
 Zero HF publication; Dec-27 deliverables frozen.
+
+Night close-out (executed numbers): guard final **231.267/380**
+used (night spend ≈0.41 GPU-h; remaining 148.733). Canonical
+D3A3000-EMA baseline PASS (cap 5.85%, trail p90 6.08 s). S0 gates
+(i)/(ii) PASS on outputs 3-way (100/100 bit-identical uninstalled vs
+disarmed; fixed armed smoke 3/3 with 8,986 real calls after the
+free-capture arming defect was found and fixed; synthetic proxy
+fidelity 6/6 with a real GQA bug fixed) — in-situ gate (iii) and
+full-panel armed re-run still owed, cursor readouts PROVISIONAL.
+E-B prompt-trim: valid negative (paired median diff 0.0 s, tails
+identical). Arabic powered panel: GEN ≈ REF on recogniser-measurable
+classes (pharyngeal 4/6 both), emphatics unevaluable by XLSR and zipa
+alike. Next in order: factorial branch-z decomposition entry (design
+receipted) → torch port + review for M0 vs D3-supervised → M1 →
+Arabic A/B after evaluator for emphatics exists (owner listening or
+acoustic measures) → fixed-Tv. KA-VEL2 remains BLOCKED-supply (VE2
+CV-ka license/download); AM-EJ1 DESIGN-ONLY (A1).

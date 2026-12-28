@@ -342,6 +342,18 @@ def make_attention_proxy(capture_list_getter, real_F):
                     raise RuntimeError(
                         f"unexpected SDPA batch mismatch: q{tuple(q.shape)} "
                         f"k{tuple(k.shape)} v{tuple(v.shape)}")
+                if k.shape[1] != q.shape[1]:
+                    # GQA broadcast: SDPA accepts grouped k/v heads; the
+                    # capture recompute must expand them to query heads
+                    # (found by test_attn_proxy_fidelity.py, 2026-12-28).
+                    if q.shape[1] % k.shape[1] or v.shape[1] != k.shape[1]:
+                        raise RuntimeError(
+                            f"unexpected SDPA head mismatch: q{tuple(q.shape)} "
+                            f"k{tuple(k.shape)} v{tuple(v.shape)}")
+                    _rep = q.shape[1] // k.shape[1]
+                    k_cap = k.repeat_interleave(_rep, dim=1)
+                else:
+                    k_cap = k
                 try:
                     import torch
                     _ctx = torch.no_grad()
@@ -349,7 +361,7 @@ def make_attention_proxy(capture_list_getter, real_F):
                     torch = None
                     _ctx = contextlib.nullcontext()
                 with _ctx:
-                    s = (q[:, :, -1:].float() @ k.float().transpose(-1, -2)) / (
+                    s = (q[:, :, -1:].float() @ k_cap.float().transpose(-1, -2)) / (
                         q.shape[-1] ** 0.5)
                     if attn_mask is not None:
                         if attn_mask.ndim == 4:
