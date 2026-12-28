@@ -103,7 +103,8 @@ def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, to
 
 
 def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
-                 force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None):
+                 force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None,
+                 guided_weight=0.0, guided_cfg=2.0):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
     anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w} plus the
@@ -129,8 +130,21 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     random text/voice dropouts shared with the teacher) and, when vel_null_prob > 0, the unconditional velocity
     on the drawn subset are matched. With the anchor active the metrics carry
     `anchor_eos_ratio` = anchor_eos / (eos_weight * eos), the section-28 lambda-calibration audit ratio (0 when the
-    denominator is 0); with no anchor the returned dict and total are exactly as before."""
+    denominator is 0); with no anchor the returned dict and total are exactly as before.
+
+    Guided-EOS supervision (2026-12-28, D3): with guided_weight > 0 an
+    unconditional pass (keep_text=keep_voice=False, the bos-only row
+    serving combines) runs on the same teacher-forced history under an
+    RNG snapshot/restore, and BCE is added on out_eos(z_guided) with
+    z_guided = z_null + guided_cfg * (z_cond - z_null) -- the exact
+    logit serving thresholds. Gradients flow through both branches and
+    the head. guided_weight=0 (default) is bit-identical to the
+    pre-D3 objective."""
     from functools import partial
+    if not math.isfinite(guided_weight) or guided_weight < 0:
+        raise ValueError(f"guided_weight must be finite and >= 0, got {guided_weight}")
+    if not math.isfinite(guided_cfg) or guided_cfg <= 0:
+        raise ValueError(f"guided_cfg must be finite and > 0, got {guided_cfg}")
 
     fl = model.flow_lm
     normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
@@ -160,8 +174,18 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     vec, metrics, _ = model.flow.loss(partial(fl.flow_net, sel_z), torch.randn_like(target), target)
     flow_loss = vec.mean()
     total = flow_loss + eos_weight * eos_loss
+    guided_loss = None
+    if guided_weight > 0:
+        _gsnap = rng_snapshot(normalized.device)
+        _false = torch.zeros(B, dtype=torch.bool, device=normalized.device)
+        _nx, _nprefix = assemble(fl, history, text_emb, lens, voice, vframes, _false, _false)
+        _nz = _backbone_z(fl, _nx, _nprefix, T)
+        rng_restore(_gsnap)
+        guided_loss, _ = _eos_loss(fl, _nz + guided_cfg * (z - _nz), mask)
+        total = total + guided_weight * guided_loss
     dim = target.shape[-1]
     out = {"flow": float(flow_loss.detach()), "eos": float(eos_loss.detach()),
+           **({"eos_guided": float(guided_loss.detach())} if guided_loss is not None else {}),
            "flow_diag": float(metrics["flow_diag"].detach()) / dim,
            "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
            "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}

@@ -667,3 +667,62 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     assert P(resume=True, stored={}, flag=True) != []             # the option on a run that never extended
     assert P(resume=True, stored=stored, donor=["a", "q"]) != []  # finding 2: the recorded rows are not this command's donor segments
     assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)
+
+
+# --- D3 guided-EOS supervision (2026-12-28) ---------------------------------------------
+
+def _guided_call(model, enc, batch, **kw):
+    return O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.25, voice_dropout=0.25,
+                          eos_weight=kw.pop("eos_weight", 0.1), **kw)
+
+
+def test_guided_off_is_bit_identical_and_unreported():
+    """guided_weight=0 must not add a term, a metric, or consume any RNG draw (the anchor-test pattern)."""
+    model, enc, batch = world()
+    torch.manual_seed(5)
+    l0, m0 = _guided_call(model, enc, batch)
+    d0 = torch.rand(3)
+    torch.manual_seed(5)
+    l1, m1 = _guided_call(model, enc, batch, guided_weight=0.0)
+    assert abs(l0.item() - l1.item()) == 0.0 and torch.equal(d0, torch.rand(3))
+    assert "eos_guided" not in m0 and "eos_guided" not in m1
+
+
+def test_guided_pass_does_not_shift_the_stream_and_adds_its_term():
+    model, enc, batch = world()
+    torch.manual_seed(5)
+    l0, m0 = _guided_call(model, enc, batch)
+    d0 = torch.rand(3)
+    torch.manual_seed(5)
+    l1, m1 = _guided_call(model, enc, batch, guided_weight=0.3)
+    assert torch.equal(d0, torch.rand(3)), "the unconditional pass consumed training-stream draws"
+    assert "eos_guided" in m1 and m1["eos_guided"] >= 0.0
+    assert abs(l1.item() - (l0.item() + 0.3 * m1["eos_guided"])) < 1e-6
+
+
+def test_guided_cfg1_recovers_the_conditioned_eos_term():
+    """At cfg=1, z_guided == z_cond exactly, so the guided term must equal the conditioned EOS term."""
+    model, enc, batch = world()
+    torch.manual_seed(5)
+    _, m = _guided_call(model, enc, batch, guided_weight=1.0, guided_cfg=1.0)
+    assert abs(m["eos_guided"] - m["eos"]) < 1e-6
+
+
+def test_guided_gradient_reaches_head_and_backbone():
+    model, enc, batch = world()
+    loss, m = _guided_call(model, enc, batch, eos_weight=0.0, guided_weight=0.5)
+    loss.backward()
+    head = model.flow_lm.out_eos.weight.grad
+    assert head is not None and float(head.norm()) > 0.0
+    layer = model.flow_lm.transformer.layers[0].lin.weight.grad
+    assert layer is not None and float(layer.norm()) > 0.0
+
+
+def test_guided_invalid_parameters_raise():
+    model, enc, batch = world()
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, guided_weight=-0.1)
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, guided_weight=0.5, guided_cfg=0.0)
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, guided_weight=0.5, guided_cfg=float("inf"))

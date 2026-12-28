@@ -61,13 +61,15 @@ MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_no
            "speaker_proj": ("speaker_proj_weight",), "bos": ("bos_emb", "bos_before_voice")}
 # arguments that define the experiment: a resume must carry the same values as the checkpoint it continues
 ANCHOR_VEL_KEYS = ("anchor_vel_weight", "anchor_vel_null_prob")   # r8: absent from pre-r8 checkpoints, where both were off (0.0)
+GUIDED_DEFAULTS = {"guided_eos_weight": 0.0, "guided_cfg": 2.0}   # D3 (2026-12-28): absent from older checkpoints, where the pass was off
 RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
                  "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
                  "freeze_modules", "steps", "batch_size", "donor_share", "contrast_batch", "twin_pairs", "twin_weight",
                  "twin_margin", "twin_frame_frac", "anchor_z_weight", "anchor_eos_weight", "anchor_vel_weight",
                  "anchor_vel_null_prob", "history_noise",
                  "flow_batch_multiplier", "text_dropout", "voice_dropout", "donor_voice_dropout", "lr_backbone",
-                 "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "eval_every",
+                 "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "guided_eos_weight",
+                 "guided_cfg", "eval_every",
                  "seed", "eval_seed", "max_seconds", "prompt_seconds", "allow_existing_language")
 
 
@@ -146,6 +148,12 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--clip", type=float, default=1.0)
     p.add_argument("--ema-decay", type=float, default=0.999)
     p.add_argument("--eos-weight", type=float, default=0.1)
+    p.add_argument("--guided-eos-weight", type=float, default=0.0,
+                   help="D3 (2026-12-28): weight of BCE on the serving guided EOS logit out_eos(z_null + cfg*(z_cond-z_null)); "
+                        "0 = off (bit-identical to the pre-D3 objective). The unconditional pass runs under RNG restore. The "
+                        "controlled arm pairs this with --eos-weight 0, i.e. EOS supervision moves entirely onto the guided logit.")
+    p.add_argument("--guided-cfg", type=float, default=2.0,
+                   help="CFG scale of the guided-EOS combination; serving default is 2.0")
     p.add_argument("--eval-every", type=int, default=250)
     p.add_argument("--save-every", default="250,500,1000")
     p.add_argument("--seed", type=int, default=20261209)
@@ -387,8 +395,13 @@ def options_diff(stored: dict | None, a) -> dict:
     now = locked_options(a)
     # pre-r8 checkpoints have no r8 keys: they were off there, so a missing key reads as 0.0 (resume with the r8
     # velocity anchor on is still refused, as (0.0, given) differs)
-    return {k: (stored.get(k, 0.0 if k in ANCHOR_VEL_KEYS else None), now[k]) for k in RESUME_LOCKED
-            if stored.get(k, 0.0 if k in ANCHOR_VEL_KEYS else None) != now[k]}
+    def _stored(k):
+        if k in stored:
+            return stored[k]
+        if k in GUIDED_DEFAULTS:
+            return GUIDED_DEFAULTS[k]
+        return 0.0 if k in ANCHOR_VEL_KEYS else None
+    return {k: (_stored(k), now[k]) for k in RESUME_LOCKED if _stored(k) != now[k]}
 
 
 def fresh_encoder(cfg_json: dict, state: dict | None = None):
@@ -404,6 +417,10 @@ def main(argv=None) -> int:
     device = torch.device(a.device)
     if a.history_noise < 0:
         raise SystemExit("--history-noise must be >= 0")
+    if not math.isfinite(a.guided_eos_weight) or a.guided_eos_weight < 0:
+        raise SystemExit("--guided-eos-weight must be finite and >= 0 (0 = off)")
+    if not math.isfinite(a.guided_cfg) or a.guided_cfg <= 0:
+        raise SystemExit("--guided-cfg must be finite and > 0")
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
@@ -797,7 +814,7 @@ def main(argv=None) -> int:
         with torch.no_grad():                                    # audit only: never pin an autograd graph for the whole run
             _cm_loss, cm = O.native_loss3(model, enc, T.collate(chunk, device), assemble=T.assemble, text_dropout=a.text_dropout,
                                           voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
-                                          history_noise=a.history_noise,
+                                          history_noise=a.history_noise, guided_weight=a.guided_eos_weight, guided_cfg=a.guided_cfg,
                                           anchor={**teacher, "rows": torch.ones(len(chunk), dtype=torch.bool)})
         del _cm_loss
         O.rng_restore(st); T.set_flow_rng_state(model, fr)       # the training (and flow) streams continue untouched
@@ -805,7 +822,7 @@ def main(argv=None) -> int:
                               "anchor_vel": cm.get("anchor_vel"), "anchor_vel_ratio": cm.get("anchor_vel_ratio"),
                               "anchor_vel_weighted_ratio": cm.get("anchor_vel_weighted_ratio"),
                               "anchor_vel_null": cm.get("anchor_vel_null"),
-                              "eos": cm["eos"], "anchor_eos_ratio": cm.get("anchor_eos_ratio"),
+                              "eos": cm["eos"], "eos_guided": cm.get("eos_guided"), "anchor_eos_ratio": cm.get("anchor_eos_ratio"),
                               "anchor_eos_weighted_ratio": cm.get("anchor_eos_weighted_ratio"),
                               "anchor_eos_weight": a.anchor_eos_weight, "anchor_z_weight": a.anchor_z_weight,
                               "anchor_vel_weight": a.anchor_vel_weight, "anchor_vel_null_prob": a.anchor_vel_null_prob,
@@ -835,6 +852,7 @@ def main(argv=None) -> int:
         loss, m = O.native_loss3(model, enc, T.collate(rows, device), assemble=T.assemble, text_dropout=a.text_dropout,
                                  voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
                                  history_noise=a.history_noise, voice_dropout_rows=vd_rows,
+                                 guided_weight=a.guided_eos_weight, guided_cfg=a.guided_cfg,
                                  anchor=({**teacher, "rows": anchor_rows} if use_anchor else None))
         rec = dict(m)
         r6_terms: dict = {}
