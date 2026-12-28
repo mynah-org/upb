@@ -56,6 +56,8 @@ reviews/20261222_neon_h8/agy.err
 reviews/20261223_neon_arch/agy.err
 reviews/20261222_overview_v3rev/*.pdf
 reviews/20261222_overview_v3rev/pages/
+reviews/20261227_overview/pages/
+reviews/20261227_overview_final/pages/
 # public-cleanup 2026-12-23: internal/historical categories removed from HEAD
 # (see reviews/20261223_night/REPO_CLEANUP_PLAN.md) must not return.
 # Top-level only (leading slash): nested worker/runtime dirs are unaffected.
