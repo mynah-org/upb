@@ -2000,6 +2000,18 @@ add("S74-08", "Residual G2b TF→free carried diagnostic FAILS (2026-12-28 night
     "CONFIRMED", [],
     "Diagnostic only (screen's own scope label): teacher-forced readouts do not transfer to free-running deployment states — the TF/free domain shift is large enough to void TF-calibrated completion monitors. Consistent with S74-05: any future progress readout must be trained/calibrated on free-running-distribution states with deployment-domain labels.",
     "reviews/20261227_night2/staging-stage0/out/residual_freecap27_g2b.json", [], [], [])
+add("S74-09", "Amharic velar-ejective inventory claim corrected (2026-12-28 Mac audit; reviews/20261228_acquisition/SHORTLIST2.md §0.1)",
+    "entry design", "LOW", "entries",
+    "Inherited claim 'Amharic has no velar ejective' is refuted as stated: the repo census counted only ጠ/ጸ/ፀ/ጰ series and never the ቀ-series; documented Amharic inventory lists kʼ/kʷʼ (ቀ rows) and DONOR_ATLAS Mixed23 labels carry am kʼ (3,154). qʼ absence stands. Snapwre velar density is therefore UNKNOWN pending a ቀ-inclusive recount; series values require authority freeze (fidel ambiguities unresolved). Georgian train-split velar supply is exhausted (v1 120 + v2 99 sentences); dev/test remainder and Common Voice ka are the remaining velar supplies (counts/pins NOT verified this window).",
+    "CONFIRMED", [],
+    "Any Amharic/Georgian velar design must recount with the ቀ series included and freeze series values from a linguistic authority before panel construction. No acquisition claim changes; this corrects the candidate-selection premise only.",
+    "reviews/20261228_acquisition/SHORTLIST2.md", [], [], [])
+add("S74-10", "EOS failure taxonomy on 96-row pack + causal terminal-silence mitigation bound (2026-12-28 Mac forensics; reviews/20261228_forensics/)",
+    "measurement", "MEDIUM", "entries",
+    "Primary taxonomy (n=96, STIT speech_bounds pin-identical, rules frozen in code): complete_natural 74 (77.1%), complete_excess_terminal_silence 19 (19.8%), unmeasurable 1, repetition_babble_suspected 1, internal_omission_suspected 1 (low confidence); premature_stop/terminal_omission/frame_cap = 0 under stated evidence rules (duration alone never triggers premature). Excess concentrated en/sw/yo/xh (50% each). Offline mitigation simulation ( waveforms unmodified): oracle speech-bounds stop saves 85.2 s total (54.0 s on excess rows); causal gate (hangover 0.64 s + completion requirement + backstop) saves 52.2/28.2 s with 2 false cuts vs 6 without completion evidence; naive −35 dB trim saves 59.3 s but false-cuts 3 quiet endings and is non-causal. Completeness confidence medium 71/low 17/none 8 (ASR uncalibrated panel-wide).",
+    "CONFIRMED", [],
+    "Scope: D3b@3000 gallery population only; omission zeros are no-evidence-under-rules, not proof of absence; energy estimates are not calibrated VAD. PROVISIONAL pending independent review of the taxonomy code (author=measurer). The quantified bound motivates the factorised completion×acoustic-end experiment (Neon #5) and a serving-side causal gate baseline; silence mitigation never repairs missing content and raw evaluation audio stays unmodified.",
+    "reviews/20261228_forensics/FORENSICS.md", [], [], [])
 
 
 

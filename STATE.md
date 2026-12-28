@@ -1865,3 +1865,22 @@ screen+interp; residual free-run G1 FAIL (EOS tap carries
 completion); Gate1 blocked on provenance identity; A0/Hindi
 inconclusive-small. Next LAN: velar-enlarged KAVEL cell, Gate1
 identity recovery, pipeline redeploy (S74-03), dgx2 sync when free.
+
+## Mac-only EOS redesign window 2026-12-28 (owner froze Dec-27 snapshot)
+
+Detail: PLAN §13.41; ledger 474 (S74-09 Amharic correction, S74-10
+taxonomy/mitigation). Executed locally: EOS evidence map (23
+mechanisms) + 5 induced-learning candidates + CPU monotonic-tracker
+prototype (10 tests); failure taxonomy over the 96-row pack
+(77.1% natural, 19.8% excess terminal silence, ~0 premature/omission
+under stated rules) + causal gate simulation (52.2 s saved, 2 false
+cuts vs oracle 85.2 s); supervision/rhythm audit (rate does not
+transfer prompt→gen r=-0.19, F0 register does r=0.82; no local
+phone timings exist); acquisition shortlist v2 (KA-VEL2
+measurement-only READY-FOR-LAN pending census; AM-EJ1 DESIGN-ONLY);
+pipeline hardening `clone_guard.py` + 16 regression tests
+reproducing every overnight defect class (worker redeploy owed).
+Neon High EOS review reconciled: P0 attention-cursor/on-manifold
+feedback, P1 factorised heads, P2 stop-gradient twin after words[]
+QA; recurrent + NeuTTS-FSM rejected-for-now. Zero GPU-h spent.
+Next LAN order in PLAN §13.41.

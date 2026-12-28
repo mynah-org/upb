@@ -2162,3 +2162,32 @@ Receipt: `reviews/20261227_night2/NIGHT2_RECEIPT.md`; ledger S74-04..07
 6. **Deliverables:** 12-language gallery ZIP + refreshed overview
    PDF on the Mac (2026-12-27). dgx2 sync still pending (Duplex
    reservation); worker pipeline redeploy (S74-03) still owed.
+
+### 13.41 Mac-only EOS redesign window 2026-12-28 (owner-frozen Dec-27 snapshot)
+
+Evidence map (23 mechanisms, falsified-form vs family):
+`reviews/20261228_eos/EOS_EVIDENCE_MAP.md`. Candidates + Neon
+reconciliation: `reviews/20261228_eos/EOS_CANDIDATE_MECHANISMS.md`,
+`reviews/20261228_eos/neon/RECONCILIATION.md`. Taxonomy/mitigation:
+`reviews/20261228_forensics/` (S74-10). Temporal supervision +
+rhythm transfer: `reviews/20261228_temporal/`. Acquisitions:
+`reviews/20261228_acquisition/SHORTLIST2.md` (S74-09 Amharic
+correction; KA-VEL2 measurement-only READY-FOR-LAN after census;
+AM-EJ1 DESIGN-ONLY). Pipeline hardening: `experiments/nc1/clone_guard.py`
++ `tests/test_clone_guard.py` (16 tests reproducing the overnight
+defect classes; worker redeploy still owed).
+
+LAN priority order (next window):
+- **P0** Neon #6: IPA-prefix attention-cursor diagnostic on existing
+  captures (0.1–0.2 GPU-h), then on-manifold flow-feedback training
+  screen (~2 GPU-h, matched control + retention guard).
+- **P1** Factorised linguistic-completion × acoustic-ending heads
+  (~1.5 GPU-h; taxonomy precondition met: 19.8% excess-silence).
+  Causal terminal-silence gate (forensics mitigation.py) as
+  serving comparator/baseline.
+- **P2** Joint progress aux as Stop-Gradient Twin (~2 GPU-h),
+  gated on words[] QA closure (C-3, incl. EN anomaly).
+- Deferred/rejected: coupled boundary-into-acoustics, NeuTTS-style
+  interleaved FSM (reject-for-now), recurrent in-loop state
+  (reject-as-specified). Frozen-state monitors remain closed
+  (S74-05/08); induced representations are the open direction.

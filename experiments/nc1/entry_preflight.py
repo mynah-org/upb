@@ -29,6 +29,12 @@ violated in production (each guarded here has a regression test):
   appear unescaped — a literal ``{...}`` dict in an inline ``python3 -c``
   otherwise dies as WORKER_EXCEPTION before anything runs (2026-12-16 D1
   incident; literal braces must be doubled);
+- eval-bundle rev conflict (``clone_guard.py``): when a ``run.sh``
+  gen/read/preserve/gen-lang command carries BOTH ``UPB_EVAL_UPBN_REV``
+  env and a positional REV they must name the same commit -- ``run.sh``
+  lets the positional win silently, so a half-updated clone queues the
+  wrong bundle and fails CONTRACT_VIOLATION only after queueing
+  (2026-12-27 Gate1 R1, D2 class);
 - effective-exposure contract (OPTIONAL, only when an ``exposure`` context
   is passed to ``preflight()`` or any exposure CLI flag is given): training
   entries are also checked by ``experiments/r9/exposure_contract.py`` --
@@ -249,6 +255,33 @@ def _panel_manifest(entry, home):
     return None
 
 
+_CLONE_GUARD = None
+_CLONE_GUARD_TRIED = False
+
+
+def _load_clone_guard():
+    """Load the sibling clone_guard.py by path (entries.py/add_entries.py
+    load this module by path too, so a plain import is not reliable).
+    Returns None when the sibling is absent (stripped deployment); the
+    caller then warns instead of silently skipping the check."""
+    global _CLONE_GUARD, _CLONE_GUARD_TRIED
+    if _CLONE_GUARD_TRIED:
+        return _CLONE_GUARD
+    _CLONE_GUARD_TRIED = True
+    try:
+        import importlib.util
+        cand = Path(__file__).resolve().parent / "clone_guard.py"
+        if not cand.is_file():
+            return None
+        spec = importlib.util.spec_from_file_location("clone_guard", str(cand))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _CLONE_GUARD = mod
+    except Exception:
+        _CLONE_GUARD = None
+    return _CLONE_GUARD
+
+
 _EXPOSURE_CONTRACT = None
 
 
@@ -438,6 +471,32 @@ def preflight(entries, queue_entries=(), home="~", exposure=None):
             if not weights_ema and arm.endswith("-EMA"):
                 errors.append({"id": eid, "check": "arm_weights",
                                "detail": f"arm {arm!r} ends -EMA but no EMA weights requested"})
+
+        # Bundle-rev conflict (clone_guard, D2): run.sh gen/read/preserve/
+        # gen-lang take the eval-bundle revision from BOTH the
+        # UPB_EVAL_UPBN_REV env and a positional REV, and the positional
+        # silently wins (run.sh overwrites the env). A cloned entry with
+        # only one slot updated queues the wrong bundle and dies
+        # CONTRACT_VIOLATION only after expensive queueing (2026-12-27
+        # Gate1 R1). Purely syntactic: both slots present must agree.
+        _cg = _load_clone_guard()
+        if _cg is None:
+            warnings.append({"id": eid, "check": "bundle_rev_conflict",
+                             "detail": "clone_guard.py not found beside entry_preflight.py; "
+                                       "bundle conflict check not run"})
+        else:
+            try:
+                _revs = _cg.bundle_revs_from_entry(e)
+                if _revs.get("env_rev") and _revs.get("positional_rev"):
+                    try:
+                        _cg.resolve_bundle(_revs["env_rev"], _revs["positional_rev"])
+                    except _cg.CloneGuardError as _ex:
+                        errors.append({"id": eid, "check": "bundle_rev_conflict",
+                                       "detail": str(_ex)})
+            except Exception as _ex:  # underivable shape: warn, never silent
+                warnings.append({"id": eid, "check": "bundle_rev_conflict",
+                                 "detail": f"bundle revs underivable for this entry shape "
+                                           f"({type(_ex).__name__}: {_ex}); conflict unchecked"})
 
         outdir = _gen_output_dir(e, home)
         if outdir:

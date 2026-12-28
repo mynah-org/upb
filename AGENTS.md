@@ -302,7 +302,12 @@ verified on UPB artifacts.
   interpretation and GPU-hours written first (in the track's document, committed BEFORE the run). Campaign-lane
   entries were generated HELD; the standalone cycle runner (`experiments/nc1/entries.py`) generates `PENDING`
   entries with dependencies — the validation is what the specification's first entries do (a 6-step smoke of each new
-  recipe, then the gated training), so add a chain only when its specification was reviewed.
+  recipe, then the gated training), so add a chain only when its specification was reviewed. Cloning or
+  hand-building queue entries goes through `experiments/nc1/clone_guard.py` (`verify_entry_before_queue`:
+  checkpoint identity, env-vs-positional bundle rev conflict, training-vs-bundle encoder hash) — the
+  2026-12-27 night defects (silent substitution failure, bundle mismatch, `{run_dir}`/escaping, score-entry
+  filtering) are regression-tested in `tests/test_clone_guard.py`; never queue an entry whose substitutions
+  were not asserted.
 - New or changed finding: edit `build_ledger.py` (stable ids, never renumber), rebuild, commit code and ledger together.
 - Independent review: `docs/agent-workflow.md` (how to call the other reviewer, bundle size limits, sanitising).
 
