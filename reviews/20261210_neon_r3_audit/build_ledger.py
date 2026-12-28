@@ -2024,6 +2024,24 @@ add("S74-12", "KA-VEL2 velar panel sizing correction + Amharic Q-series census g
     "CONFIRMED", [],
     "Scope: counts executed on local v2 panel artifacts; VE1 remainder / VE2 (Common Voice ka) pin, yield and channel tiers NOT verified this window; enriched KA-VEL2 yield unknown until census. No acquisition or capability claim changes; this corrects panel sizing and the Amharic census premise (extends S74-09).",
     "reviews/20261228_eos2/acquisition/ACQUISITION_PREP2.md", [], [], [])
+add("S74-13", "Arabic diagnostics-pack provenance gaps + REF/GEN timing divergence measured (2026-12-28 Mac audit; reviews/20261228_cont/arabic/)",
+    "measurement", "MEDIUM", "entries",
+    "All 10 ar rows of the Dec-27 diagnostics pack carry null per-row checkpoint_label/frontend_id/ipa_route/expected_ipa (route_not_recorded, non-authoritative); D3b@3000-R1 identity holds only via the pack identity field (SEQSTEP5D3BAR-S23R1). Four alt rows carry prompt_ipa byte-identical to the base variant while prompt_text differs (stale metadata, acoustic effect inconclusive); ar has no frontend code/table/receipt in upbn/ or experiments/ and appears in neither the historical-eSpeak nor MIT lists. Executed acoustics (energy proxies + pyin, deterministic rerun SHA-identical): GEN span < REF in 9/10 rows (median ratio 0.662), articulation proxy higher in 10/10, pauses present in REF 9/10 vs GEN 1/10; manifest PER 0.40-0.63 is NOT_VALIDATED_NO_FLOOR with no REF floor. Only 6 unique texts / 4 emphatic tokens / 1 seed: segmental pronunciation fidelity is UNVERIFIED (no listening this window).",
+    "CONFIRMED", [],
+    "Scope: diagnostics pack only (10 ar rows, raw audio); proxies are not calibrated VAD/ASR; no perceptual claim. LAN arms A/B(/C/D) gated on worker Sec.d checks + powered >=30-text panel + independent evaluator (ARABIC_DIAG errata post-Neon round-3).",
+    "reviews/20261228_cont/arabic/ARABIC_DIAG.md", [], [], [])
+add("S74-14", "IT REF->GEN compression on diagnostics pack + prompt rate-transfer absence recomputed (2026-12-28 Mac audit; reviews/20261228_cont/expressive/)",
+    "measurement", "MEDIUM", "entries",
+    "On the 2 IT rows (pvHi/pvLo variants of one text): GEN span compresses to 0.59/0.61x REF, word-rate proxy rises 1.98->3.38/3.25 w/s, total pause time roughly halves, pitch RANGE compresses (9.9 -> 7.2/5.7 semitones) while RMS dynamics are near-preserved (35.2 -> 34.8/33.5 dB); no emotion is inferred from F0. Both generations converge to ~3.3 w/s despite prompt register tracking in direction (prompt +2.20 st -> GEN +3.75 st, n=1 pair). Stored prompt-transfer correlations reproduce exactly at n=12 rows (F0 register r=0.8225, rate r=-0.19) but those are 7 unique texts/speakers with duplicated references; recomputed rate transfer is again absent (r=-0.29). A pyin octave-error artefact on Arabic prompts (scope value 0.12) is recorded as instrument failure, with YIN corroborating all 12 stored prompt F0 medians (<=4 Hz); it is not a refutation of F0-register transfer.",
+    "CONFIRMED", [],
+    "Scope: 2 IT texts in the diagnostics pack, energy/word-count proxies, no listening, prompt speaker unverified. Supports only hypothesis-generation for a shared temporal-encoding deficit; corpus rate/trim prior, universal punctuation stripping and prompt rate remain rival explanations (EXPRESSIVE2 Sec.c cells required).",
+    "reviews/20261228_cont/expressive/EXPRESSIVE2.md", [], [], [])
+add("S74-15", "eosfix v1 defects found by Neon round-3 and corrected pre-LAN (2026-12-28 Mac implementation; reviews/20261228_cont/eosfix/)",
+    "entry design", "MEDIUM", "entries",
+    "Coordinator-verified in source before adoption: deterministic_group_split nominated utterances then expanded by speaker (birthday-paradox collapse empties train); joint_aux_loss averaged its A-aux term over all frames while factorised_loss masks to C==1 (supervision-density confound in the label-matched control); cursor summaries lacked w*||v|| region masses and accepted 3D inputs silently under CFG; causal A fired on leading silence and strict sequential C crediting stalled silently on a single dropped phoneme. All corrected in code (speaker-first splits + text_id disjointness, a_aux_mask=c1 default, vw region masses + assume_row0 attestation, seen-speech A gate + deletion fail-closed C with explicit allow_skips) with regression tests: 30 passed on the dev Mac (24 pre-fix + 6 new).",
+    "PATCHED", [],
+    "Scope: pure-numpy CPU contracts only. Torch port, GPU/KV behaviour, threshold calibration and S0 parity numbers are NOT verified; eosfix stays PROVISIONAL until the LAN Stage-0/1 gates run on the deployed tree. PATCHED is not VERIFIED (AGENTS Rule 6).",
+    "reviews/20261228_cont/eosfix/EOSFIX.md", [], [], [])
 
 
 

@@ -7,6 +7,50 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Finestra continuazione Mac-only 2026-12-28 (recupero sessione morta) — Neon round-3 REVISE x4, piano LAN §13.43
+
+- **Recupero:** i 5 filoni della sessione terminata sono COMPLETI come
+  design/prototipi Mac e committati (`18390657`, `cdf22c9e`): working tree
+  pulito, ledger coerente, 68 test eos2 ri-eseguiti verdi dal coordinatore.
+  Mancavano: correzioni Neon implementate, diagnostica araba, collegamento
+  expressive, entry LAN, piano consolidato. Tutte eseguite in questa
+  finestra (4 subagenti paralleli, ownership separate in
+  `reviews/20261228_cont/`). Zero SSH/GPU-h; pin STIT `8b9631f` invariato;
+  dgx2/Duplex intatti; PDF/gallery 27 dic congelati intatti.
+- **eosfix (30 test, PROVISIONAL):** contratti corretti P0/P1 — layout
+  pinnato `[n_b,n_v,n_seg]`, row-0-only con attestazione, masse vw,
+  causal-A con gate seen-speech, C fail-closed su delezione, loss
+  log-space C×A|C + controllo joint label-matched (`a_aux_mask=c1`),
+  split speaker-first + text_id. Difetti v1 trovati da Neon round-3
+  verificati in sorgente e corretti prima del commit (S74-15 PATCHED).
+- **Arabo (S74-13):** 10 righe ar del pack diagnostico con
+  frontend/route/expected_ipa nulli (non-autoritativi), 4 `prompt_ipa`
+  stale, nessun codice frontend ar nel repo. Misurato (proxy, deterministico):
+  span GEN < REF in 9/10 (mediana 0.662), pause REF 9/10 vs GEN 1/10.
+  Fedeltà segmentale UNVERIFIED (nessun ascolto). LAN: bracci A/B(/C/D)
+  su pannello ≥30 testi ×≥3 seed, falsificazione δ_min, matrice 2×2,
+  valutatore indipendente; braccio C droppato se stress non allenato.
+- **Expressive (S74-14):** IT (2 righe) span 0.59/0.61×, rate proxy ↑,
+  pause dimezzate, range F0 compresso, dinamica RMS preservata; rate del
+  prompt non trasferisce (r=-0.29 ricalcolato; r=-0.19/0.82 stocati
+  riprodotti ma n=12 righe = 7 testi unici). Artefatto pyin ottava su ar
+  registrato come guasto strumento. Fixed-Tv ridisegnato (statistiche
+  signed paired, ≥12–16 testi, controlli silence-trim/2-half/timbre).
+- **Acquisizioni:** KA-VEL2 ri-derivato (yield 0.155; target 120 frasi
+  refutato); `census_amharic.py` fail-closed testato (3 test; pool reale
+  BLOCKED-absent sul Mac). Verdetti: KA-VEL2 VE1/VE2 CONDITIONAL,
+  AM-EJ1 DESIGN-ONLY, X4 BLOCKED-measurer.
+- **LAN (§13.43):** Stage −1 CPU Day-1 (redeploy hash-verified, batteria
+  EOS permanente registrata, census, check §d arabi a 0 GPU-h) → Stage 0
+  (baseline batteria + S0 su D3A3000) → M0/M1 pilot-priced → fixed-Tv+T-1
+  (D3b@3000-R1) → Arabic A/B → M2 condizionato → KA-VEL2 post-census.
+  Envelope ~7.6–14.8 GPU-h su ~149.8 residui (snapshot §13.40; rileggere
+  il guard a inizio LAN). **Prossima azione:** alla ripresa LAN, Stage −1
+  su dgx1 poi Stage 0; nessuna entry senza clone_guard.
+- **NON verificato:** comportamento GPU/torch/KV, parità SDPA, soglie
+  calibrate, hook M1 (port torch owed), conteggi census reali, identità
+  speaker prompt IT, qualsiasi claim percettivo arabo/italiano.
+
 ## EOS/temporal architecture round 2, Mac-only 2026-12-28 — Neon REVISE x5 adottato
 
 Detail: PLAN §13.42; `reviews/20261228_eos2/`; ledger 476

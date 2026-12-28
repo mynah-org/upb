@@ -13,6 +13,25 @@ A number is cited with where it comes from; nothing here was verified by listeni
 | Prompt level and target trailing silence cause most frame caps of the parents | causal, paired; same file |
 | The corrected trainer resumes bit-exactly on CPU | a GPU-only restoration defect is not excluded (ledger OWN-14) |
 
+## MEASURED — Dec-28 continuation diagnostics (Mac CPU proxies; ledger S74-13/14)
+
+- Arabic diagnostics-pack rows carry no frontend identity: per-row
+  `frontend_id`/`ipa_route`/`expected_ipa` null on 10/10 ar rows
+  (`route_not_recorded`, non-authoritative), 4 alt rows with stale
+  byte-identical `prompt_ipa`, and no Arabic frontend code/table in the
+  repo. Measured on raw audio (deterministic rerun): GEN span < REF in
+  9/10 rows (median ratio 0.662), pauses in REF 9/10 vs GEN 1/10. Segmental
+  pronunciation fidelity is UNVERIFIED — no listening this window, and the
+  pack PER (0.40–0.63) has no REF floor (`reviews/20261228_cont/arabic/`).
+- Italian REF→GEN on the same pack (2 rows, one text, pvHi/pvLo): span
+  0.59/0.61×, word-rate proxy up, pause time roughly halved, pitch range
+  compressed (9.9→7.2/5.7 st), RMS dynamics near-preserved. Prompt speaking
+  rate does not transfer (stored r=-0.19 reproduces at n=12 rows = 7 unique
+  texts; recomputed r=-0.29) while F0 register does (r=0.82 stored; YIN
+  corroborates all 12 prompt medians ≤4 Hz; a pyin octave artefact on
+  Arabic prompts is an instrument failure, not a refutation). No emotion is
+  inferred from F0 (`reviews/20261228_cont/expressive/`).
+
 ## MEASURED — M2b stop forensics (2026-12-14)
 
 On the registered panel, the repaired evaluator joined 840 parent rows and

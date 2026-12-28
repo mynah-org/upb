@@ -2215,3 +2215,45 @@ Terminal-silence gate: serving DROP as specified (proxy85 not
 servable; v2_energy1 recovers 46.14 s legit vs proxy 19.58 s);
 diagnostic comparator only, tier-2 dead-air ceiling required.
 Zero GPU-h spent; pin STIT 8b9631f; dgx2/Duplex untouched.
+
+### 13.43 Continuation window 2026-12-28 (Mac-only recovery) — consolidated LAN plan, Neon round-3 REVISE x4 adopted
+
+Recovery verdict: the five §13.41/13.42 workstreams (attention audit,
+mechanism prototypes, terminal-silence forensics, temporal supervision,
+acquisition prep) were committed (`18390657`, `cdf22c9e`) before the
+session died; tree clean, ledger 476 consistent, 68 eos2 tests re-passed
+in coordinator rerun. COMPLETE as Mac designs/prototypes; PARTIAL against
+LAN readiness (Neon round-3 corrections now implemented in
+`reviews/20261228_cont/eosfix/`, 30 tests; no LAN queue entries exist yet
+for S0/M0/M1/M2 — entry generation via `experiments/nc1/entries.py` +
+`clone_guard.py` is Stage-1 work). New this window: Arabic diagnosis
+(`reviews/20261228_cont/arabic/`), expressive/fixed-Tv design
+(`reviews/20261228_cont/expressive/`), acquisition re-audit
+(`reviews/20261228_cont/acquisition2/`), Neon round-3 bundle+answer+
+reconciliation (`reviews/20261228_cont/neon/`). Parents pinned: EOS line
+(S0/M0/M1/M2/T-1) on **D3A3000**; Arabic/expressive/fixed-Tv on
+**D3b@3000-R1** (`SEQSTEP5D3BAR-S23R1`). Findings do not transfer across
+parents without re-measurement. Zero GPU-h spent; STIT pin `8b9631f`
+unchanged; dgx2/Duplex untouched; Dec-27 PDF/gallery frozen, untouched.
+
+LAN order (supersedes §13.42 order where they differ; dgx1 UPB only):
+
+| Stage | Work | Parent | GPU-h est. | Status / gate |
+|---|---|---|---|---|
+| −1 CPU (Day-1 parallel, `$STAGE/cpu.sh`) | worker redeploy + hash/fingerprint verify (clone_guard, budget dedup, eosfix, census, analyzers); permanent EOS battery registration; Arabic §d.1–4 checks (D3b training-IPA inventory, serving `prompt_ipa` consumption, zipa REF floor); KA-VEL2 enriched census; Amharic `census_amharic.py` run | — | 0 | READY (specs+code this window); census counts BLOCKED-absent until run |
+| 0 | EOS battery baseline on frozen parent; S0 revised (SDPA parity gate + per-head row-0 diagnostic via eosfix contract, realised content from audio, audio-aligned elapsed-clock baseline, GPU-buffered summaries) | D3A3000 | 0.3–0.6 + 0.3–0.5 (sync risk) | CONDITIONAL on Stage-−1 battery registration; null cursor ⇒ cursor gating dropped permanently |
+| EOS-1 | M0/M1 on-manifold flow-feedback vs matched control, 2 seeds; 10–20-step timing pilot FIRST, then price (rollout 2–4× step cost) | D3A3000 | pilot + 2.5–5.0 envelope | CONDITIONAL: torch port of eosfix causal-A/factorised losses + reviewed M1 rollout hook owed before queueing |
+| EXPR | fixed-Tv permutation (revised stats/controls) MERGED with T-1, shared ID cells; 12–16 texts | D3b@3000-R1 | 1.0–2.0 merged | CONDITIONAL: worker-tree hook lines re-verified at deploy; T-1 cells need prompt-speaker ID or stay INCONCLUSIVE |
+| AR | Arabic arms A/B on powered panel (≥30 texts × ≥3 seeds, independent evaluator: competing-hypothesis alignment + calibrated ASR); arm C only if stress is trained+retained; arm D only via Stage-−1/OOD gates | D3b@3000-R1 | 0.8–1.5 | CONDITIONAL; falsification by δ_min upper-CI rule + 2×2 matrix (ARABIC_DIAG errata) |
+| EOS-2 | M2 factorised C×A\|C (causal A, log-space, matched joint control) — only after EOS-1 outcome known | D3A3000 line | 2.5–4.0 if triggered | CONDITIONAL on EOS-1 + threshold calibration + deletion-tolerant C audit |
+| KA | KA-VEL2 measurement-only generation on existing checkpoints (≥150 paired tokens/≥100 clusters) | existing ckpts | 0.5–1.2 | CONDITIONAL on enriched census (VE1 FLEURS remainder preferred; VE2 needs Data Collective pin) |
+| — | AM-EJ1 training; T-2 shared trunk; standalone P2; terminal-silence serving gate | — | 0 | DESIGN-ONLY / DEFERRED / DROPPED-as-serving (diagnostic comparator only; tier-2 dead-air ceiling still owed) |
+
+Every promoted candidate passes the permanent battery (multi-language,
+≥2 gen seeds, internal-pause + quiet-ending + omission/repetition controls,
+retention + EOS legs) before promotion, and EOS robustness is re-checked
+after the next phonetic acquisition. Envelope if all conditional stages
+fire: ~7.6–14.8 GPU-h against ~149.8 remaining at the §13.40 snapshot
+(230.23/380; re-read the worker guard at LAN start). Queue entries are
+generated only from these reviewed specs (no hand-cloned entries without
+`clone_guard.verify_entry_before_queue`).
