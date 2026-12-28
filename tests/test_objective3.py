@@ -669,10 +669,12 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)
 
 
-# --- D3 guided-EOS supervision (2026-12-28) ---------------------------------------------
+# --- D3 guided-EOS supervision (2026-12-28; Neon review fixes) ----------------------------
 
 def _guided_call(model, enc, batch, **kw):
-    return O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.25, voice_dropout=0.25,
+    td = kw.pop("text_dropout", 0.25)
+    vd = kw.pop("voice_dropout", 0.25)
+    return O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=td, voice_dropout=vd,
                           eos_weight=kw.pop("eos_weight", 0.1), **kw)
 
 
@@ -685,27 +687,89 @@ def test_guided_off_is_bit_identical_and_unreported():
     torch.manual_seed(5)
     l1, m1 = _guided_call(model, enc, batch, guided_weight=0.0)
     assert abs(l0.item() - l1.item()) == 0.0 and torch.equal(d0, torch.rand(3))
-    assert "eos_guided" not in m0 and "eos_guided" not in m1
+    assert "eos_guided" not in m0 and "eos_guided" not in m1 and "eos_null" not in m1
 
 
 def test_guided_pass_does_not_shift_the_stream_and_adds_its_term():
     model, enc, batch = world()
     torch.manual_seed(5)
-    l0, m0 = _guided_call(model, enc, batch)
+    l0, _ = _guided_call(model, enc, batch)
     d0 = torch.rand(3)
     torch.manual_seed(5)
     l1, m1 = _guided_call(model, enc, batch, guided_weight=0.3)
     assert torch.equal(d0, torch.rand(3)), "the unconditional pass consumed training-stream draws"
-    assert "eos_guided" in m1 and m1["eos_guided"] >= 0.0
+    assert "eos_guided" in m1 and m1["eos_guided"] >= 0.0 and m1["eos_null"] >= 0.0
+    assert m1["guided_rows"] > 0
     assert abs(l1.item() - (l0.item() + 0.3 * m1["eos_guided"])) < 1e-6
 
 
-def test_guided_cfg1_recovers_the_conditioned_eos_term():
-    """At cfg=1, z_guided == z_cond exactly, so the guided term must equal the conditioned EOS term."""
+def test_guided_manual_recompute_kills_null_aliasing():
+    """At dropout 0 the guided term must equal a hand-built bos-only recomputation.
+
+    Kills the _nz = z (and _nz = const-folded) mutations that the cfg=1 identity
+    cannot see: with real branches differing, eos_guided must differ from eos and
+    match _eos_loss(z_null + 2*(z_cond - z_null)) recomputed independently."""
     model, enc, batch = world()
     torch.manual_seed(5)
-    _, m = _guided_call(model, enc, batch, guided_weight=1.0, guided_cfg=1.0)
-    assert abs(m["eos_guided"] - m["eos"]) < 1e-6
+    href_loss, m = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                                guided_weight=1.0, guided_cfg=2.0)
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    B, T, _ = normalized.shape
+    torch.manual_seed(5)                   # replicate the training call's first RNG consumer (the encoder)
+    text_emb = enc(batch["pack"])
+    lens, voice, vframes = batch["pack"]["lengths"], batch["voice"], batch["voice_frames"]
+    ones = torch.ones(B, dtype=torch.bool)
+    false = torch.zeros(B, dtype=torch.bool)
+    xc, pc = assemble(fl, normalized, text_emb, lens, voice, vframes, ones, ones)
+    zc = O._backbone_z(fl, xc, pc, T)
+    xn, pn = assemble(fl, normalized, text_emb, lens, voice, vframes, false, false)
+    zn = O._backbone_z(fl, xn, pn, T)
+    expected, _ = O._eos_loss(fl, zn + 2.0 * (zc - zn), batch["mask"])
+    assert abs(m["eos_guided"] - float(expected)) < 1e-6
+    assert abs(m["eos_guided"] - m["eos"]) > 1e-4, "branches coincide: the fixture cannot kill aliasing mutations"
+    assert abs(m["eos_null"] - float(O._eos_loss(fl, zn, batch["mask"])[0])) < 1e-6
+
+
+def test_guided_gradient_matches_finite_difference():
+    """Finite-difference check on bos_emb[0]: kills _nz detach mutations (the null
+    branch contributes to bos_emb only through the guided term's -1 coefficient)."""
+    model, enc, batch = world()
+    fl = model.flow_lm
+
+    def total_at(delta):
+        with torch.no_grad():
+            fl.bos_emb[0] += delta
+        model.flow._skip_rng = torch.Generator().manual_seed(0)   # private generator: reseed per call
+        torch.manual_seed(7)
+        loss, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                               eos_weight=0.0, guided_weight=0.5, guided_cfg=2.0)
+        with torch.no_grad():
+            fl.bos_emb[0] -= delta
+        return float(loss)
+
+    model.flow._skip_rng = torch.Generator().manual_seed(0)
+    torch.manual_seed(7)
+    loss, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                           eos_weight=0.0, guided_weight=0.5, guided_cfg=2.0)
+    loss.backward()
+    analytic = float(fl.bos_emb.grad[0])
+    h = 1e-3
+    fd = (total_at(h) - total_at(-h)) / (2 * h)
+    assert abs(analytic - fd) < 5e-3 + 0.05 * abs(fd), (analytic, fd)
+
+
+def test_guided_dropped_rows_are_excluded():
+    """text_dropout=1 leaves no fully conditioned row: the guided term must be
+    absent (not supervised on textless branches) and the total bit-identical."""
+    model, enc, batch = world()
+    torch.manual_seed(5)
+    l0, m0 = _guided_call(model, enc, batch, text_dropout=1.0)
+    d0 = torch.rand(3)
+    torch.manual_seed(5)
+    l1, m1 = _guided_call(model, enc, batch, text_dropout=1.0, guided_weight=0.5)
+    assert abs(l0.item() - l1.item()) == 0.0 and torch.equal(d0, torch.rand(3))
+    assert "eos_guided" not in m1
 
 
 def test_guided_gradient_reaches_head_and_backbone():
@@ -726,3 +790,5 @@ def test_guided_invalid_parameters_raise():
         _guided_call(model, enc, batch, guided_weight=0.5, guided_cfg=0.0)
     with pytest.raises(ValueError):
         _guided_call(model, enc, batch, guided_weight=0.5, guided_cfg=float("inf"))
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, eos_weight=-0.1)
