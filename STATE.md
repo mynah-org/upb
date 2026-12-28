@@ -7,6 +7,36 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Notte LAN 2026-12-28/29 — Stage −1/0 parziale, baseline batteria misurate, S0 in coda (§13.44)
+
+- **Ops dgx1:** redeploy `cf47c500→499618b4` hash-verified (una collisione
+  untracked byte-identical spostata in `~/upb-runtime/aside-20261228-night/`),
+  fingerprint registrata, STIT `8b9631f3`, budget **230.859/380** (149.141
+  residui), disco 341G, coda standalone drenata all'avvio, smoke CPU worker
+  49 PASS. dgx2 intatto (asimmetria nota, redeploy simmetrico owed).
+- **Batteria (S74-17):** D3BAR-EMA cap 4.79%, trail p50 0.84s/p90 6.48s/>5s
+  11.7%; D3A3K-raw cap 7.45%. yo catastrofico (cap 33–42%), it pulita.
+  `BATT-D3A3K-EMA` canonica ancora PENDING in coda a S0/E-B.
+- **S0:** E0NONE PASS, E1ARMED in corsa, EPLAIN accodata (parità 3-vie dopo
+  rilievo Neon XHigh). Gate (iii) fedeltà SDPA owed: letture cursore
+  PROVISIONAL finché non esiste.
+- **CPU Stage −1:** census Amharic two-build identical (CH 3187 token passa
+  il gate; QW=1; Q unfrozen A1) S74-20. KA-VEL2 supply staged esaurito
+  (0/150) BLOCKED-assente. Arabo §d: prompt_ipa solo skip-guard; stress
+  0/10074 → braccio C droppato (provvisorio su identity R1.jsonl, owed);
+  zipa REF floor NON eseguito. S74-19.
+- **Review:** upstream Pocket-TTS riverificato (tutti gli 8 PR merged;
+  D1 trimming/D3 guided-EOS) S74-16; audit negativi storici 47 esperimenti,
+  R1(ii) eseguito → NEG-06 limited-scope PT (+13.5pp inconclusivo) S74-18.
+  Neon XHigh (Helium assente in agy, sostituzione dichiarata): ordine
+  rivisto E-B → M0 vs D3-supervised → M1; dose-form D1 ucciso.
+- **GPU notte:** ~0.5h consummate (2 baseline), coda S0/E-B/batteria-EMA
+  ~1h stimate. Nessuna pubblicazione HF; deliverable 27 dic congelati.
+- **NON verificato:** fedeltà SDPA (gate iii), decomposizione
+  cond/null/guided (serve cattura strumentata), R1(i), zipa REF, identity
+  R1.jsonl ar, contenuto batteria pause/quiet-coda, download FLEURS ka_ge,
+  port torch M1/D3-supervised (owed + review prima delle entry).
+
 ## Finestra continuazione Mac-only 2026-12-28 (recupero sessione morta) — Neon round-3 REVISE x4, piano LAN §13.43
 
 - **Recupero:** i 5 filoni della sessione terminata sono COMPLETI come

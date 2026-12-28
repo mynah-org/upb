@@ -1,0 +1,30 @@
+[
+ {
+  "id": "SA-N28-BATT-D3A3K",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 bash /Users/gabrielemastrapasqua/source/personal/upb/experiments/nc1/run.sh preserve {run_dir}/results.json N28BATTD3A3K /Users/gabrielemastrapasqua/upb-runtime/exp/nc1/SEQSTEP5D3AAR-S23/train/checkpoint_003000.pt",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 1800,
+  "status": "PENDING",
+  "hypothesis": "Stage-0 EOS battery baselines (PLAN 13.43): preserve-panel generations on frozen parents D3A3000 (raw) and D3b@3000-R1 (EMA, gallery weights) for terminal-silence distribution measurement."
+ },
+ {
+  "id": "SA-N28-BATT-D3BAR-EMA",
+  "command": "UPB_GEN_WEIGHTS=ema UPB_STAGE_ESTIMATE_H=0.25 bash /Users/gabrielemastrapasqua/source/personal/upb/experiments/nc1/run.sh preserve {run_dir}/results.json N28BATTDBAR-EMA /Users/gabrielemastrapasqua/upb-runtime/exp/nc1/SEQSTEP5D3BAR-S23R1/train/checkpoint_003000.pt",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 1800,
+  "status": "PENDING",
+  "hypothesis": "Stage-0 EOS battery baselines (PLAN 13.43): preserve-panel generations on frozen parents D3A3000 (raw) and D3b@3000-R1 (EMA, gallery weights) for terminal-silence distribution measurement."
+ }
+]

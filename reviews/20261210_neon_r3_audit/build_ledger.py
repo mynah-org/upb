@@ -2042,6 +2042,36 @@ add("S74-15", "eosfix v1 defects found by Neon round-3 and corrected pre-LAN (20
     "PATCHED", [],
     "Scope: pure-numpy CPU contracts only. Torch port, GPU/KV behaviour, threshold calibration and S0 parity numbers are NOT verified; eosfix stays PROVISIONAL until the LAN Stage-0/1 gates run on the deployed tree. PATCHED is not VERIFIED (AGENTS Rule 6).",
     "reviews/20261228_cont/eosfix/EOSFIX.md", [], [], [])
+add("S74-16", "Pocket-TTS upstream audit re-verified (2026-12-28 night; reviews/20261229_night/upstream/)",
+    "measurement", "MEDIUM", "entries",
+    "All eight historically cited numbers are merged PRs verified from PR pages/patches this pass: #244 trainer debut (trail-trim born here), #309 bucketing (padding only), #311 robustness (prompt trim 0.5 s + final-period dropout 0.3, period only), #319 min-6 (public path only), #334 end_on_pause (80 ms), #353 Dora re-aligned student (weights only), #394/#397 loader end-guards (18/36->35/36 via #393/#398). Seven corrections to the Dec-17 audit recorded. Largest divergences: D1 UPB-native trains whole files vs upstream targets ending at last-word+0.2 s (SEQTRIM prevention SUPPORTED caps 5->0 3 seeds in a 69-97% trail regime; cure dose INCONCLUSIVE, replay-only -1.62% shift with adverse PT-premature point estimate); D3 serving EOS fires on CFG-guided z UPB never trains (cfg1->2 caps 54/100->1/100 measured; logit_null=-13.19 implied by 2*cond-guided, null-cancellation in silence a live hypothesis). Fine-tuners report the same family (#347, #393, Farsi v1->v2).",
+    "CONFIRMED", [],
+    "Scope: Mac/web audit; vendored worker tree (9c26eb08, ~/upb-remote-evacuation-20261129/upb-pocket-tts) NOT rechecked locally, exact commands in audit Sec.8; HF full discussions not exhausted. D1 dose-form continuation KILLED per Neon XHigh Q4 (reopen conditions in PLAN 13.44).",
+    "reviews/20261229_night/upstream/UPSTREAM_AUDIT.md", [], [], [])
+add("S74-17", "Permanent EOS battery frozen-parent baselines measured (2026-12-28 night; reviews/20261229_night/stage0/)",
+    "measurement", "HIGH", "entries",
+    "Preserve panel (94 items x seeds 11+29 = 188 gens/arm, bundle e58f996, clone_guard-verified entries): D3b@3000-R1 EMA cap 4.79%, STIT trail p50 0.84 s p90 6.48 s p95 13.32 max 17.12, >2 s 20.7% >5 s 11.7% >10 s 5.3%; D3A3000 raw cap 7.45%, p50 0.90 p90 7.48, >5 s 14.4%. Evaluator cap_rate identical; empty 0 both arms. yo catastrophic on both (cap 33-42%, trail p50 ~6-7 s); it clean (p50 0.20 s, >2 s 0%). Seed-discordant cap pairs 8/94 (EMA) and 12/94 (raw).",
+    "CONFIRMED", [],
+    "Scope: preserve/test8 panel only (self-prompt rows), 2 seeds, energy-based STIT trail (not recogniser-verified completion); pause/quiet-coda adversarial slices still owed before promotion gates; D3A3000-EMA canonical baseline queued PENDING at receipt. Zero empties is a finite-panel observation.",
+    "reviews/20261229_night/stage0/BATTERY_BASELINE.md", [], [], [])
+add("S74-18", "R1(ii) strict-coverage recomputation limits NEG-06 for PT (2026-12-28 night; reviews/20261229_night/negatives/)",
+    "measurement", "MEDIUM", "entries",
+    "Executed 0-GPU-h recomputation over existing oracle spans (counter/controls fail-closed): control gates pass (PT complete strict-complete k=2 0.9125, AR 0.9571). Premature-band strict-incomplete: PT k=2 4/18=0.222 [Wilson95 0.090-0.452] vs control 0.088 (+13.5pp); PT k=4 0.722 vs control 0.588 (same +13.5pp excess, overlapping intervals). AR: k=2 0.033 vs 0.043, k=4 0.333 vs 0.343 (no excess any k). Zero abstentions. Majority-truncation reopen rule (>=50% at k=2) not met on either panel.",
+    "CONFIRMED", [],
+    "Scope/correction: NEG-06 zero-premature-headroom downgraded VALID WITH LIMITED SCOPE for PT (consistent inconclusive +13.5pp excess, n=18; ~4 excess items/100-panel at k=2) and intact for AR. R1(i) Part-A trigger NOT executed (owed). Inherited recogniser calibration limits apply (spans not recomputed).",
+    "reviews/20261229_night/negatives/R1_RECEIPT.md", [], [], [])
+add("S74-19", "Arabic sec.d worker checks resolve prompt_IPA role and drop Arm C provisionally (2026-12-28 night; reviews/20261229_night/arabic/)",
+    "measurement", "MEDIUM", "entries",
+    "Pinned serving bundle (eval_0e369e6..._upbn_e58f996) reads prompt_ipa exactly once as a skip-guard (prompt_ipa==ipa -> prompt_shares_target_text); voice conditioning is voice_latents(prompt_audio) only, so stale prompt_ipa (S74-13) has no acoustic pathway (false-negative guard defeat remains a serving-hygiene hazard). Staged ar train file (10,074 rows) contains ZERO stress marks -> Arm C (explicit stress) dropped per round-3 gate; IPA convention carries length/gemination/emphatics in training. Diag ids: 24039826+24052986 in staged heldout (193 rows), 25190608/28272318/32907365/19532641 in neither staged train nor heldout.",
+    "CONFIRMED", [],
+    "Scope: ar_train_full_written.jsonl checked, NOT ar_donor/R1.jsonl byte-identity, and trainer ipa-vs-ipa_g2p field selection unverified - Arm C drop is PROVISIONAL until those CPU checks close. Sec.d.4 zipa REF floor NOT run. No perceptual claim.",
+    "reviews/20261229_night/arabic/SEC_D_RECEIPT.md", [], [], [])
+add("S74-20", "Amharic census executed and KA-VEL2 staged supply exhausted (2026-12-28 night; reviews/20261229_night/acquisition/)",
+    "measurement", "MEDIUM", "entries",
+    "Amharic census two-build byte-identical on snapwre snapshot 4861d64 (36 parquet = 28 train+4 test+4 validation; inherited expectation 32 noted): 16,866 rows / 493 speakers exact; arbitrated o1+o6 CH 3,187 tokens / 2,896 rows (gate >=200 tok/>=30 spk passes), Q 18,355 tokens (value UNFROZEN A1), QW 1 token (no supply); inherited order-1 counts TH 12,368 / TZ 844 / TS 2,597 / PH 4 reproduced exactly; pool sha256 4b03b4f6. KA-VEL2 census (ka_readout PRIMARY rule; anchor reproduces prep2 99/177/30/18 exactly): donor ka_donor.jsonl 461 rows, all 219 k' rows already used (KAVEL v1 120 + v2 99), remaining supply 242 rows with 0 k' tokens -> 0/150 primary tokens, 0/100 clusters.",
+    "CONFIRMED", [],
+    "Scope: KA-VEL2 BLOCKED-supply on dgx1 (FLEURS ka_ge absent from cache, CV-ka absent; donor provenance receipted CC-BY-4.0 in ka_donor.receipt.json) until download+rebuild. Amharic census passes counts only; A1 freeze still blocks AM-EJ1 (DESIGN-ONLY). Census JSONs on worker staging-night28 (am sha f260b428).",
+    "reviews/20261229_night/acquisition/ka_census.py", [], [], [])
 
 
 

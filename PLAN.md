@@ -2257,3 +2257,70 @@ fire: ~7.6–14.8 GPU-h against ~149.8 remaining at the §13.40 snapshot
 (230.23/380; re-read the worker guard at LAN start). Queue entries are
 generated only from these reviewed specs (no hand-cloned entries without
 `clone_guard.verify_entry_before_queue`).
+
+### 13.44 LAN night 2026-12-28/29 execution — Stage −1/0 done in part, order revised by Neon XHigh
+
+Executed (dgx1 only; dgx2 untouched, symmetric redeploy still owed and
+recorded as known asymmetry): checkout redeployed `cf47c500 → 499618b4`
+(fast-forward after moving one byte-identical untracked collision aside to
+`~/upb-runtime/aside-20261228-night/`), key-file SHA-256 verified vs Mac,
+fingerprint py3.12.3/torch2.10.0+cu130, STIT `8b9631f3`, budget guard
+COMPLETE **230.859/380** (149.141 remaining), disk 341G free, standalone
+queue drained at start. Worker CPU smoke: 49 tests PASS (clone_guard +
+eosfix + census). Receipts under `reviews/20261229_night/`.
+
+Stage −1 CPU results: Amharic census two-build identical (16,866 rows /
+493 speakers exact vs inherited; CH o1+o6 3,187 tokens passes its gate;
+**QW = 1 token**; Q value UNFROZEN A1 — census ≠ readiness). KA-VEL2
+census (counter validated 99/177/30/18 vs prep2): staged donor pool
+exhausted — all 219 kʼ rows already used by KAVEL v1+v2, remaining supply
+primary tokens = 0/150; FLEURS ka_ge absent from dgx1 cache and CV-ka
+absent → KA-VEL2 BLOCKED-supply until download+rebuild (donor provenance
+receipted CC-BY in `ka_donor.receipt.json`). Arabic §d: serving consumes
+`prompt_ipa` only as a skip-guard (pinned bundle source); 0/10,074 train
+rows carry stress → arm C dropped (provisional on R1.jsonl identity +
+ipa-field checks, owed); zipa REF floor NOT run.
+
+GPU Stage 0 (serial, all clone_guard-verified where nc1-generated):
+`SA-N28-BATT-D3A3K` raw PASS and `SA-N28-BATT-D3BAR-EMA` PASS —
+preserve-panel baselines measured (`stage0/BATTERY_BASELINE.md`):
+D3BAR-EMA cap 4.79%, trail p50 0.84 s / p90 6.48 s / >5 s 11.7%;
+D3A3K-raw cap 7.45%, p90 7.48 s; yo catastrophic on both (cap 33–42%),
+it clean (p50 0.20 s); seed-discordant caps 8–12/94 pairs. S0 parity pair
+`E0NONE` (running) + `E1ARMED` queued, plus `EPLAIN` (uninstalled
+baseline) added after Neon XHigh showed the pair alone cannot close
+gates (i)/(ii); gate (iii) SDPA fidelity (`|(w@v)−real_out|`) still owed
+— cursor readouts stay PROVISIONAL until it exists. `BATT-D3A3K-EMA`
+canonical baseline and `EB-TRIM-D3BAR-EMA` (E-B end_on_pause prompt-trim
+A/B vs battery control; 94/94 prompts trimmed at speech_end+0.08 s) queued.
+
+Independent reviews: upstream audit re-verified all eight PRs (#244
+trail-trim debut, #309 bucketing, #311 prompt-trim+period-dropout, #319
+min-6 public path, #334 end_on_pause, #353 Dora realign, #394/#397 loader
+guards) with 7 corrections to the Dec-17 audit; largest divergences D1
+(UPB trains whole files vs upstream last-word+0.2 s targets; SEQTRIM
+prevention supported, cure inconclusive) and D3 (serving EOS fires on
+CFG-guided z UPB never trains; measured cfg1→2 caps 54→1/100). Historical
+negatives audit classified 47 experiments (13 valid-negative, 16 limited,
+3 replication warrants R1/R2/R3 all CPU-first). R1(ii) executed: premise
+holds in majority form at k=2 both panels, but PT carries a consistent
++13.5pp premature-band excess (inconclusive, n=18) — NEG-06 limited-scope;
+R1(i) still owed. Neon XHigh (Helium unavailable in this agy install;
+slug `gemini-4-neon-xhigh` verified — substitution declared) verdicts in
+`review/NEON_NIGHT_RECONCILIATION.md`.
+
+Revised order (supersedes §13.43 where in conflict): (0-GPU) cond/null/
+guided decomposition on existing captures once instrumented traces exist
++ R1(i) + E-C trace count; (1) E-B readout; (2) **M0 vs D3-supervised**
+(BCE on `out_eos(z_guided)` at cfg=2 on identical untrimmed data,
+2 seeds, 300–500 steps — NOT a parent-only anchor) banking M0; (3) M1
+on-manifold reusing M0 after torch port + review + valid S0; (4) Arabic
+powered A/B only after CPU gates (R1.jsonl identity, ipa field, zipa REF
+floor, frontend trace); (5) fixed-Tv after spec re-review with the
+errata controls. **D1 dose-form continuation test KILLED** (reopen only
+if D3+M1 fail on Type-A excess silence AND coda-safe aligned trimming
+exists; then both-trimmed vs verbatim, never ≤0.25 s threshold tuning).
+M2 unchanged (conditional after M1 outcome). GPU spent this night to
+receipt time: two preserve baselines (~0.5 GPU-h guard estimates; actual
+guard accounting at readout) + S0/E-B queue ~1.0 est. remaining ≈148.
+Zero HF publication; Dec-27 deliverables frozen.

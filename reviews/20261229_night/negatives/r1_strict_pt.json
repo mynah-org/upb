@@ -1,0 +1,173 @@
+{
+ "bands_present": [
+  "complete",
+  "late",
+  "premature"
+ ],
+ "control_gate": {
+  "complete_band_strict_complete_rate_k2": 0.9125,
+  "pass_ge_0.80": true
+ },
+ "k1": {
+  "complete": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.0,
+   "n": 80,
+   "strict_complete": 80,
+   "strict_incomplete": 0,
+   "wilson95_incomplete_of_decided": [
+    0.0,
+    0.0458
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.0,
+    0.0
+   ]
+  },
+  "late": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.0,
+   "n": 2,
+   "strict_complete": 2,
+   "strict_incomplete": 0,
+   "wilson95_incomplete_of_decided": [
+    0.0,
+    0.6576
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.0,
+    0.0
+   ]
+  },
+  "premature": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.0,
+   "n": 18,
+   "strict_complete": 18,
+   "strict_incomplete": 0,
+   "wilson95_incomplete_of_decided": [
+    0.0,
+    0.1759
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "k2": {
+  "complete": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.0875,
+   "n": 80,
+   "strict_complete": 73,
+   "strict_incomplete": 7,
+   "wilson95_incomplete_of_decided": [
+    0.043,
+    0.1698
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.0875,
+    0.0875
+   ]
+  },
+  "late": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.0,
+   "n": 2,
+   "strict_complete": 2,
+   "strict_incomplete": 0,
+   "wilson95_incomplete_of_decided": [
+    0.0,
+    0.6576
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.0,
+    0.0
+   ]
+  },
+  "premature": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.2222,
+   "n": 18,
+   "strict_complete": 14,
+   "strict_incomplete": 4,
+   "wilson95_incomplete_of_decided": [
+    0.09,
+    0.4521
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.2222,
+    0.2222
+   ]
+  }
+ },
+ "k4": {
+  "complete": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.5875,
+   "n": 80,
+   "strict_complete": 33,
+   "strict_incomplete": 47,
+   "wilson95_incomplete_of_decided": [
+    0.478,
+    0.6889
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.5875,
+    0.5875
+   ]
+  },
+  "late": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 1.0,
+   "n": 2,
+   "strict_complete": 0,
+   "strict_incomplete": 2,
+   "wilson95_incomplete_of_decided": [
+    0.3424,
+    1.0
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    1.0,
+    1.0
+   ]
+  },
+  "premature": {
+   "abstain": 0,
+   "abstain_reasons": {},
+   "frac_incomplete_of_decided": 0.7222,
+   "n": 18,
+   "strict_complete": 5,
+   "strict_incomplete": 13,
+   "wilson95_incomplete_of_decided": [
+    0.4913,
+    0.875
+   ],
+   "worst_case_bounds_incomplete_frac": [
+    0.7222,
+    0.7222
+   ]
+  }
+ },
+ "schema_rows": 100,
+ "source": "/home/gabriele/upb-runtime/exp/nc1/TFPROBE-M1/EOSORACLE/oracle_v1.json",
+ "verdict_inputs": {
+  "measurer_inconclusive": false,
+  "note": "Part-A trigger (i) NOT recomputed here (needs S71B stop-frame join); this is R1(ii) only.",
+  "premature_frac_incomplete_k2_decided": 0.2222,
+  "premature_wilson95": [
+   0.09,
+   0.4521
+  ],
+  "premise_reopens_if_ge_0.50": false
+ }
+}

@@ -13,6 +13,27 @@ A number is cited with where it comes from; nothing here was verified by listeni
 | Prompt level and target trailing silence cause most frame caps of the parents | causal, paired; same file |
 | The corrected trainer resumes bit-exactly on CPU | a GPU-only restoration defect is not excluded (ledger OWN-14) |
 
+## MEASURED — Dec-28/29 LAN night Stage −1/0 (ledger S74-16..20)
+
+- Frozen-parent EOS battery baselines (preserve panel, 188 gens/arm):
+  D3b@3000-R1 EMA caps 4.79%, STIT terminal-silence p50 0.84 s / p90
+  6.48 s / >5 s 11.7%; D3A3000 raw caps 7.45%, p90 7.48 s. Yoruba is
+  catastrophic on both (caps 33–42%); Italian is clean (trail p50 0.20 s).
+  Caps are seed-lottery: 8–12/94 matched pairs discordant across seeds 11/29.
+- Upstream Pocket-TTS: all eight cited PRs verified merged from primary
+  sources; UPB trains whole files where upstream targets end at
+  last-word+0.2 s (prevention trimming supported, cure inconclusive), and
+  UPB serving EOS fires on CFG-guided latents it never trains — the
+  implied unconditional logit (−13.19) makes null-cancellation in silence
+  a live, testable caps hypothesis.
+- R1 strict coverage: zero-premature premise survives in majority form on
+  PT/AR at k=2, downgraded for PT by a consistent +13.5pp excess
+  incompleteness (inconclusive, n=18) at k=2 and k=4; AR clean at all k.
+- Arabic §d: serving never consumes `prompt_ipa` acoustically (skip-guard
+  only); training IPA carries zero stress marks in 10,074 rows (stress arm
+  dropped provisionally). Amharic census: CH supply passes (3,187 tokens),
+  QW has 1 token; KA-VEL2 staged supply is exhausted (0/150 primary tokens).
+
 ## MEASURED — Dec-28 continuation diagnostics (Mac CPU proxies; ledger S74-13/14)
 
 - Arabic diagnostics-pack rows carry no frontend identity: per-row
