@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "0f87e1dc",
-  "repo_tree_digest": "07a0e74e36914e878912c4a13b6fb03791cffd10bfea6c72d19713a687af1c8e"
+  "repo_tree_digest": "d4cae687bd326c4de7f93ff80bc8d5ddb3957c4c8022c77afbd5e3d606c73b6a"
  },
  "revisions": {
   "r4": {
@@ -50,6 +50,10 @@
   "r9": {
    "sources_digest": "aa4c2458332410ae45b7185ffeab804621df8a08dbe5bbdb5a22c2b70f5b53d5",
    "sources_file": "v9/SOURCES.sha256"
+  },
+  "r10": {
+   "sources_digest": "1ec9000e628d610793152c7676a6e209df7672f3b19521a99764e8224aa38339",
+   "sources_file": "v10/SOURCES.sha256"
   }
  },
  "stage_revision": {
@@ -59,7 +63,8 @@
   "R6P": "r6",
   "ANCHOR28": "r7",
   "VELDIST8": "r8",
-  "PLAST9": "r9"
+  "PLAST9": "r9",
+  "GUIDED10": "r10"
  },
  "stages": [
   "R10_RELEASE",
@@ -97,7 +102,8 @@
   "R6P",
   "ANCHOR28",
   "VELDIST8",
-  "PLAST9"
+  "PLAST9",
+  "GUIDED10"
  ],
  "stage_includes": {
   "C1": [
@@ -225,6 +231,10 @@
    "LATER_ARMS"
   ],
   "PLAST9": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "GUIDED10": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -363,7 +373,8 @@
    "TESTS-WORKER-R8",
    "R8-VALIDATION"
   ],
-  "PLAST9": []
+  "PLAST9": [],
+  "GUIDED10": []
  },
  "evidence_by_worker": {
   "w2": {
@@ -11251,6 +11262,30 @@
    "mitigation": "",
    "auto_verify": [],
    "validated_revision": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"
+  },
+  {
+   "id": "G10-01",
+   "source": "Coordinator gate audit 2026-12-28 (M0 pilot enqueue)",
+   "source_ref": "reviews/20261229_night/review/NEON_D3_RECONCILIATION.md",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Trainer revision 10 registered for the D3 guided-EOS change: objective3.py gained the guided-EOS term (eligible-row null pass, body_rng-shared draws) and acquire3.py the --guided-eos-weight/--guided-cfg options, both Neon-High reviewed with defects fixed before queueing. r9/PLAST9 and r8/VELDIST8 gates refuse the current checkout (fail-closed; the three pilot trainings of 2026-12-28 were refused in seconds, nothing trained, verified in their run logs).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "worker dry-run: audit_ledger gate GUIDED10 COMPLETE against the redeployed ledger; guards.sh checkout check passes (20/20 files equal to v10 list); pilot trainings admitted past the gate",
+   "patch": "v10/SOURCES.sha256 (DIGEST10) + GUIDED10 stage in this ledger; deployed to dgx1 audit tree with the previous ledger backed up",
+   "regression_tests": [
+    "tests/test_objective3.py::test_guided_manual_recompute_kills_null_aliasing",
+    "tests/test_objective3.py::test_guided_gradient_matches_finite_difference",
+    "tests/test_objective3.py::test_guided_dropped_rows_are_excluded"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "SEQ46-01",

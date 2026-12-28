@@ -1706,6 +1706,29 @@ STAGE_INCLUDES[PLAST9] = [R10, LATER]
 STAGE_REVISION[PLAST9] = "r9"
 STAGE_EVIDENCE[PLAST9] = []
 
+# 2026-12-28: trainer revision 10 (v10/ beside v9). The D3 guided-EOS supervision (Neon-reviewed
+# 2026-12-28, reviews/20261229_night/review/) changed upbn/objective3.py and upbn/acquire3.py after
+# the r9 pin, so no current checkout passes the r9/PLAST9 or r8/VELDIST8 gates (observed live: the
+# three M0 pilot trainings refused in seconds, fail-closed, nothing trained). r10 = the v9 list with
+# those two hashes refreshed (20 files); registration changes no trainer behaviour beyond the pin.
+# r8/r9 and their stages are left intact for historical entries.
+DIGEST10 = "1ec9000e628d610793152c7676a6e209df7672f3b19521a99764e8224aa38339"    # sha256 of the deployed v10/SOURCES.sha256
+REVISIONS["r10"] = {"sources_digest": DIGEST10, "sources_file": "v10/SOURCES.sha256"}
+GUIDED10 = "GUIDED10"
+STAGES += [GUIDED10]
+STAGE_INCLUDES[GUIDED10] = [R10, LATER]
+STAGE_REVISION[GUIDED10] = "r10"
+STAGE_EVIDENCE[GUIDED10] = []
+
+add("G10-01", "Coordinator gate audit 2026-12-28 (M0 pilot enqueue)", "reviews/20261229_night/review/NEON_D3_RECONCILIATION.md", "MEDIUM", "trainer",
+    "Trainer revision 10 registered for the D3 guided-EOS change: objective3.py gained the guided-EOS term (eligible-row null pass, body_rng-shared draws) and acquire3.py the --guided-eos-weight/--guided-cfg options, both Neon-High reviewed with defects fixed before queueing. r9/PLAST9 and r8/VELDIST8 gates refuse the current checkout (fail-closed; the three pilot trainings of 2026-12-28 were refused in seconds, nothing trained, verified in their run logs).",
+    "PATCHED", blocks=[], verification="worker dry-run: audit_ledger gate GUIDED10 COMPLETE against the redeployed ledger; guards.sh checkout check passes (20/20 files equal to v10 list); pilot trainings admitted past the gate",
+    patch="v10/SOURCES.sha256 (DIGEST10) + GUIDED10 stage in this ledger; deployed to dgx1 audit tree with the previous ledger backed up",
+    tests=("tests/test_objective3.py::test_guided_manual_recompute_kills_null_aliasing",
+           "tests/test_objective3.py::test_guided_gradient_matches_finite_difference",
+           "tests/test_objective3.py::test_guided_dropped_rows_are_excluded"),
+    evidence=())
+
 # 2026-12-17 night-6: entry-design defect found by the Rule-0 preparation subagent and
 # coordinator-verified on worker configs (docs/SUPERVISED_TRACK.md section 46 addendum).
 add("SEQ46-01", "Rule-0 preparation audit + coordinator config verification (reviews/20261217_rule0/REPORT.md; dgx train/config.json of SEQREP/SEQANCH/SEQDIST/SEQDISTNULL)",
