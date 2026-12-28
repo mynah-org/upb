@@ -681,7 +681,8 @@ def main(argv: list[str]) -> int:
 
     state = {"armed": None, "step": 0, "voice_calls": 0, "logits": [],
              "arms": [], "refusals": [], "attn_current": None,
-             "attn_counts": [], "probe_current": None, "probe_z": None,
+             "attn_counts": [], "attn_free_counts": [],
+             "probe_current": None, "probe_z": None,
              "probe_Z": None,
              "probe_counts": []}
     if attn_enabled:
@@ -867,10 +868,23 @@ def main(argv: list[str]) -> int:
                 state["probe_z"] = None
                 state["probe_Z"] = None
             if free_capture:
+                # Attn arming mirrors the probe flush above: the previous
+                # free item's calls are saved at this boundary and a fresh
+                # list is armed for the item about to generate. (Before
+                # this fix the free branch returned before the TF attn
+                # code below, so --attn captured zero calls in free mode
+                # while still reporting attn=true: silent no-op.)
+                if attn_enabled and state["attn_current"] is not None:
+                    _prev_a = len(state["attn_free_counts"])
+                    _save_attn_item(_prev_a, state["attn_current"])
+                    state["attn_free_counts"].append(len(state["attn_current"]))
+                    state["attn_current"] = None
                 state["probe_current"] = {L: [] for L in probe_layers}
                 state["probe_z"] = []
                 state["probe_Z"] = []
                 state["step"] = 0
+                if attn_enabled:
+                    state["attn_current"] = []
                 return out_v
             if attn_enabled and state["attn_current"] is not None:
                 # previous item's generation is done: flush + disarm
@@ -1050,6 +1064,15 @@ def main(argv: list[str]) -> int:
                "tf_eos_sha256": sha256_file(os.path.realpath(__file__)),
                "refusals": state["refusals"], "n_logits": len(state["logits"])}
     attn_flush_failed = False
+    if attn_enabled and free_capture and state["attn_current"] is not None:
+        _last_a = len(state["attn_free_counts"])
+        try:
+            _save_attn_item(_last_a, state["attn_current"])
+            state["attn_free_counts"].append(len(state["attn_current"]))
+        except Exception as _e:
+            receipt["attn_error"] = repr(_e)
+            attn_flush_failed = True
+        state["attn_current"] = None
     if attn_enabled and state["attn_current"] is not None and state["arms"]:
         _last = len(state["arms"]) - 1
         try:
@@ -1083,7 +1106,9 @@ def main(argv: list[str]) -> int:
     if attn_enabled:
         receipt["attn"] = True
         receipt["attn_out"] = attn_out
-        receipt["attn_calls_total"] = int(sum(state["attn_counts"]))
+        receipt["attn_calls_total"] = int(sum(state["attn_counts"])
+                                          + sum(state["attn_free_counts"]))
+        receipt["attn_free_items"] = int(len(state["attn_free_counts"]))
         receipt["tf_attn_sha256"] = sha256_file(os.path.realpath(__file__))
     ok = (rc == 0 and crash is None and not attn_flush_failed
           and not probe_flush_failed
@@ -1101,6 +1126,15 @@ def main(argv: list[str]) -> int:
             else:
                 receipt["n_free_items"] = len(traces)
                 receipt["free_steps_total"] = int(sum(state["probe_counts"]))
+            if attn_enabled:
+                if len(state["attn_free_counts"]) != len(traces):
+                    receipt["error"] = (f"free attn items {len(state['attn_free_counts'])} "
+                                        f"!= traces {len(traces)}")
+                    ok = False
+                elif sum(state["attn_free_counts"]) == 0:
+                    receipt["error"] = ("attn armed but captured zero calls in "
+                                        "free-capture mode (arming regression)")
+                    ok = False
         elif len(arms) != len(traces):
             receipt["error"] = f"arms {len(arms)} != traces {len(traces)}"
             ok = False
