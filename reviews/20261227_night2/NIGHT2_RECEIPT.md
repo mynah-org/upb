@@ -64,6 +64,40 @@ DGX2 untouched (Pocket Duplex). STIT pin unchanged (8b9631f).
 - Queue keeper had expired silently at night start; restarted by
   cron after first qadd; admission verified directly.
 
+## Addendum (second tranche, 2026-12-28 02:10 CET)
+
+- **Internal diagnostics pack built** (CPU only, canonical generator):
+  `~/Downloads/UPB_diagnostics_internal_20261227.zip` sha256
+  1378a490dd0f3a3cd31da1591b9e52811cc26e5663496ea441aebadb099c57b9 —
+  12 rows (10 AR from base pool + EXPVAR pvLo/pvHi pair, same target/
+  reference/IPA/seed), fresh diagnostics merged. Descriptive EXPVAR
+  read (n=1 pair, no claim): generated F0 median follows the prompt
+  direction (pvLo 142.9 Hz vs pvHi 175.8 Hz; reference 158.4) but
+  compressed; speaking rate converges (~3.25 w/s both) and pause
+  counts do not transfer from prompt (1–2) toward reference (4).
+- **G2b TF→free diagnostic (S74-08): FAIL.** TF-carried EOS-ridge
+  matched AUC 0.639 < 0.75 (lo95 0.486) vs free-run-trained 0.835.
+  Teacher-forced readouts do not carry to free-running states.
+- **KAVEL v1+v2 combined (219 sentences, vel/EJ paired n=34):**
+  labial EJ deltas +0.49/+0.51/+0.37 (CI exclude 0, all seeds;
+  Manski@1.0 still includes 0); velar EJ deltas +0.09/+0.15/−0.06
+  (CI and Manski include 0) — velar ejective remains unestablished
+  at doubled n. Overall lab+vel verdict FAIL/PASS/FAIL per seed.
+  Panel v2 exhausted the velar-EJ donor supply (99 new sentences).
+- **Gate1 identity recovery (corrects S74-06 first reading):** the
+  checkpoint identity WAS recorded (config.sources hashes). The
+  violation was an eval-bundle mismatch: parent A2AR@500 trained
+  with upbn/encoder e01aa348 (bundle e58f996…), donor TAMIL1@500
+  with 0c97d8cf (bundle b43db463…). R2 (parent side, e58) COMPLETE
+  with all contract checks PASS: AR PER 0.2798 (n=60, hit_max
+  0.017, valid). Two clone defects were caught and corrected en
+  route: (i) R1 kept positional rev b43db463 overriding the env;
+  (ii) the original clone's checkpoint substitution silently
+  failed, so the first "Gate1" measurement was the parent side —
+  donor/FS0 sides re-queued as R4 with bundle b43db463 in both
+  env and positional slot. R-AR verdict awaits R4 donor+FS0 scores
+  (paired median + aggregate vs the R2 parent measurement).
+
 ## NOT verified
 
 - Human listening of new SW/XH/YO rows (no ratings invented).

@@ -1,0 +1,23 @@
+{
+ "panel": "/home/gabriele/upb-runtime/staging-stage0/kavel_v2/kavel_v2add_panel.jsonl",
+ "n": 99,
+ "sha256": "5e1d4cc60fb5b871dd10fe7ff3da7fc8f8a157fdfdfc2eb04415111593d29bb7",
+ "excluded": {
+  "v1": 120,
+  "kabig_vel": 31
+ },
+ "speakers": {
+  "female_tr": 62,
+  "male_tr": 37
+ },
+ "routes": {
+  "letter_route_mkhedruli_v1_NOT_MIT": 99
+ },
+ "licence": "CC BY 4.0 (FLEURS ka_ge rev 70bb2e84, pool receipt staging-ka1/ka_donor.receipt.json)",
+ "selection_rule": "NEXT 120 vel-EJ donor rows after v1 in the v1 sha256-ranked round-robin order (filename-disjoint from v1 panel and KABIG vel sentence_ids)",
+ "generation_seeds": [
+  11,
+  23,
+  47
+ ]
+}
