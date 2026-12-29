@@ -519,14 +519,22 @@ def main():
     singleton = acquire_singleton([args.runtime / "worker.lock", str(args.queue.resolve()) + ".worker.lock"])  # noqa: F841 (held for the process lifetime)
     ledger = args.runtime / "runtime_registry.jsonl"
     started = time.monotonic()
+    started_wall = time.time()
 
     def beat(state="IDLE", pid=None, entry_id=None):
         try:
             (args.runtime / "heartbeat").write_text(now() + "\n")
-            atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS})
+            ts = time.time()
+            remaining = max(0.0, args.max_runtime_s - (time.monotonic() - started))
+            atomic_write(args.runtime / "heartbeat.json", {"at": now(), "ts": ts, "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS,
+                                                          "started_at": dt.datetime.fromtimestamp(started_wall, dt.timezone.utc).isoformat(),
+                                                          "expires_at": dt.datetime.fromtimestamp(started_wall + args.max_runtime_s, dt.timezone.utc).isoformat(),
+                                                          "remaining_s": remaining, "last_started": beat.last_started, "last_finished": beat.last_finished})
         except Exception:
             pass
     beat.entry = None
+    beat.last_started = None
+    beat.last_finished = None
     beat()
     print(f"{now()} queue worker {args.worker} pid {os.getpid()} {SAFEGUARDS} queue {args.queue}", flush=True)
     while time.monotonic() - started < args.max_runtime_s:
@@ -556,12 +564,14 @@ def main():
             time.sleep(args.poll_s)
             continue
         beat.entry = entry["id"]
+        beat.last_started = {"id": entry["id"], "at": now()}
         try:
             status, run_id, result, provenance = run_entry(entry, args, beat)
         except Exception as exc:
             status, run_id, result = "FAILED", None, None
             provenance = {"finished_at": now(), "result_sha256": None, "returncode": None, "taxonomy": "TECHNICAL_FAILURE", "raw_status": "WORKER_EXCEPTION", "artifact_state": "NONE", "error": f"{type(exc).__name__}: {exc}"}
         beat.entry = None
+        beat.last_finished = {"id": entry["id"], "status": status, "at": provenance["finished_at"]}
         update = {"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance.get("result_sha256"), "returncode": provenance.get("returncode"),
                   "raw_status": provenance.get("raw_status"), "taxonomy": provenance.get("taxonomy"), "artifact_state": provenance.get("artifact_state")}
         for k in ("killed", "verified", "verify_report", "source_identity_rc", "preflight_rc", "error", "note"):
