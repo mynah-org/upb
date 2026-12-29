@@ -2127,3 +2127,25 @@ inference unchanged. LAN_PLAN Step 6b is now the Stage 0–5 ladder.
 Budget unchanged 233.566/380 GPU-h.
 
 - 2026-12-29 prep window committed: opt-in M-R2 serving integration (Neon B1-B11 fixed), tiny-verifier bench, Helium Track-C NO-GO + 2 DP fixes, overnight runbook F0-F8 in LAN_PLAN. 205 Mac tests green, ledger 503. Next: LAN F0 preflight (keeper/budget/disk, P1 config read, r12) then Gate-0.
+
+## Notte LAN 2026-12-29/30 — F0 completa, Gate-0 H1 FIRED, R_cap+ in coda
+
+- **F0 DGX1:** backup pre-pull verificato (tarball + patch dirty,
+  `~/upb-local-backup-20261229-night/`); pull `f00b87db→cafb30e0` con
+  stash/aside (progress_labels DGX = sottoinsieme Mac); symlink
+  `experiments/{r9,nc1,prosody,s1}→tools/` riparati; budget autoritativo
+  **233.566/380** (146.434 residui); disco 376G liberi. Bundle privato
+  rsyncato e verificato **75/75 hash OK** su DGX1 (digest manifest
+  `3ec6a718…`). Trainer objective3 `ff22e296…` (= r11 + fix portabilità,
+  C2/guided già presenti) attivo su entrambi.
+- **P1:** checkpoint D3b@3000-R1 (`SEQSTEP5D3BAR-S23R1/checkpoint_003000.pt`)
+  NON ha head di progresso (probe C2 separate in checkpoint A1).
+- **Gate-0 (CPU):** H1 **FIRED** permanente — recall finestrato max 94%
+  (τ=0,07), pause-FT 0, dip 0; head batte causal clock su
+  pause-vs-terminal (ΔCI [+0,0026,+0,0355]). C3-min authority negata;
+  replay dev = baseline da battere. Dettagli: receipt locale
+  `reviews/20261229_c3/gate0/GATE0_RECEIPT.md`, ledger S74-38.
+- **In coda:** `SA-N29-RCAP-S23` (POC R_cap+ capped k=12, matched A1,
+  500 step). Keeper renewal a cavallo scadenza: UNVERIFIED finché il
+  worker non scade con lavoro pendente (atteso ~05:10Z).
+- DGX2 non toccato (Pocket Duplex).
