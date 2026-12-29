@@ -534,3 +534,109 @@ def test_preset_r_pause_budget_protects_incomplete_only():
     r = replay(sigs, preset_config("R"))
     assert r.reason == Reason.COMPLETE_PROGRESS_RMS
 
+
+
+# --- Tier-2 conjunctive verifier (preset M2, 2026-12-29 consolidation) ---
+
+def _with_ver(sigs, completed_from=None, llr_ok=True, llr_win=0.0,
+              repeat_from=None, oov=0.0):
+    out = []
+    for s in sigs:
+        t = s.frame_index
+        out.append(dataclasses.replace(
+            s,
+            ver_completed=(completed_from is not None and t >= completed_from),
+            ver_llr_ok=llr_ok,
+            ver_llr_win=(llr_win(t) if callable(llr_win) else llr_win),
+            ver_repeat=(repeat_from is not None and t >= repeat_from),
+            ver_oov_frac=oov,
+        ))
+    return out
+
+
+def test_tier2_verified_completion_overrides_incomplete_progress():
+    # r_cap still says content remains, but the acoustic verifier latched:
+    # conjunctive Tier-2 succeeds after the done-hangover in silence.
+    sigs = build(130, [(30, LOUD, 1.0, 0.6), (100, SIL, 0.6, 0.6)])
+    sigs = _with_ver(sigs, completed_from=30)
+    r = replay(sigs, preset_config("M2"))
+    assert r.reason == Reason.COMPLETE_VERIFIED
+    assert r.served_trail_frames == 4
+
+
+def test_tier2_oov_downgrades_label_and_failover_restores_tier1():
+    sigs = build(130, [(30, LOUD, 1.0, 0.0), (100, SIL, 0.0, 0.0)])
+    r = replay(_with_ver(sigs, completed_from=28, oov=0.1), preset_config("M2"))
+    assert r.reason == Reason.COMPLETE_PARTIAL_OOV_VERIFIED
+    # oov above failover frac: Tier-1 path available with Tier-1 reason
+    r2 = replay(_with_ver(sigs, completed_from=28, oov=0.5), preset_config("M2"))
+    assert r2.reason == Reason.COMPLETE_PROGRESS_RMS
+
+
+def test_tier2_repetition_and_omission_failures():
+    sigs = build(80, [(80, LOUD, 1.0, 0.5)])
+    r = replay(_with_ver(sigs, repeat_from=10), preset_config("M2"))
+    assert r.reason == Reason.FAILED_REPETITION and r.stop_frame == 10
+    sigs2 = build(80, [(80, LOUD, 1.0, 0.5)])
+    r2 = replay(_with_ver(sigs2, llr_win=lambda t: -2.0 if t >= 10 else 0.0),
+                preset_config("M2"))
+    assert r2.reason == Reason.FAILED_OMISSION and r2.stop_frame == 12
+
+
+def test_tier2_post_latch_babble_fails():
+    sigs = build(160, [(40, LOUD, 1.0, 0.6), (120, LOUD, 0.6, 0.6)])
+    r = replay(_with_ver(sigs, completed_from=30), preset_config("M2"))
+    assert r.reason == Reason.FAILED_BABBLE
+
+
+def test_tier2_suppresses_tier1_success_when_authoritative():
+    # Progress completes and silence is long, but verifier never latches
+    # (in-inventory): no Tier-1 success may leak through.
+    sigs = build(200, [(30, LOUD, 1.0, 0.0), (170, SIL, 0.0, 0.0)])
+    r = replay(_with_ver(sigs, completed_from=None), preset_config("M2"))
+    assert r.reason not in (Reason.COMPLETE_PROGRESS_RMS, Reason.COMPLETE_VERIFIED)
+
+
+def test_tier2_missing_signals_fail_closed():
+    sigs = build(300, [(30, LOUD, 1.0, 0.0), (270, SIL, 0.0, 0.0)])
+    r = replay(sigs, preset_config("M2"))  # no verifier fields set (None)
+    assert r.reason == Reason.FAILED_UNCERTAIN_END
+    assert r.state == State.FAILED
+
+
+def test_tier2_failover_disables_tier2_failures():
+    # OOV-heavy utterance: verifier non-authoritative must not abort with
+    # Tier-2 failure reasons; Tier-1 governs.
+    sigs = build(130, [(30, LOUD, 1.0, 0.0), (100, SIL, 0.0, 0.0)])
+    sigs = _with_ver(sigs, repeat_from=10, oov=0.5)
+    r = replay(sigs, preset_config("M2"))
+    assert r.reason != Reason.FAILED_REPETITION
+    assert r.reason == Reason.COMPLETE_PROGRESS_RMS
+
+
+def test_tier2_oov_frac_out_of_bounds_fails_numerical():
+    sigs = build(40, [(40, LOUD, 1.0, 0.5)])
+    sigs = _with_ver(sigs, oov=1.5)
+    r = replay(sigs, preset_config("M2"))
+    assert r.reason == Reason.FAILED_NUMERICAL
+
+
+def test_tier2_tail_timeout_when_latched_but_llr_bad():
+    # Verifier latched, llr never ok, then silence: bounded FAILED_OMISSION
+    # via ver_tail_timeout instead of hanging to the hard bound.
+    sigs = build(200, [(30, LOUD, 1.0, 0.6), (170, SIL, 0.6, 0.6)])
+    sigs = _with_ver(sigs, completed_from=28, llr_ok=False)
+    r = replay(sigs, preset_config("M2"))
+    assert r.reason == Reason.FAILED_OMISSION
+    assert r.stop_frame < 120
+
+
+def test_tier2_babble_guard_not_preempted_by_tier1():
+    # Progress completes early but Tier-2 is authoritative and has not
+    # latched: Tier-1 babble guard must not abort the healthy utterance.
+    sigs = build(130, [(30, LOUD, 1.0, 0.0), (100, LOUD, 0.0, 0.0)])
+    sigs = _with_ver(sigs, completed_from=60)
+    r = replay(sigs, preset_config("M2"))
+    # post-latch loud activity eventually trips Tier-2 babble, well after
+    # the Tier-1 guard would have fired at ~t35
+    assert r.reason == Reason.FAILED_BABBLE and r.stop_frame >= 65

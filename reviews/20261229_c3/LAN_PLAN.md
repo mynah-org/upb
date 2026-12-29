@@ -150,32 +150,45 @@ native-EOS self-labels); calibrated languages only for CTC-labeled
 rollouts; resume-verified negative pause frames. Kill criteria in the
 prereg stand. Full backbone adaptation only if B+E justify it.
 
-## Step 6b — M-R2 generation control (Tier 1 → Tier 2) — CONDITIONAL on Gate-0
+## Step 6b — M-R2 validation ladder (Stages 0–5) — CONDITIONAL on Gate-0
 
-Evidence: `reviews/20261229_arch/` (Helium round-1 design, Neon
-challenge, Helium revision, coordinator reconciliation; CPU prototypes
-implemented: controller preset R, `capped_remaining` label, `g50_dp.py`
-known-text DP). H-v0 (velocity ODE/Kalman) and I-v1 (queue backbone as
-Pocket migration) are **withdrawn** — do not implement them.
+Protocol: `reviews/20261229_mr2/MR2_PROTOCOL.md` (end-to-end signals,
+mandatory-for-success matrix, Mimi 75 Hz facts, training contract,
+permanent-resolution contract). Evidence: `reviews/20261229_arch/`
++ `reviews/20261229_mr2/` (Helium/Neon DP reviews applied; CPU
+prototypes: controller presets R/M2, `capped_remaining`, `g50_dp.py`
+v2 with correct CTC graph, backtrace latch, brute-force verified).
+H-v0/I-v1 withdrawn — do not implement.
 
-- **Tier 1 probe (~0.3–0.5 GPU-h, after Gate-0 step-1 readout):**
-  frozen-backbone `r_cap`+`r_frac`+`ending` heads on D3A3000-EMA
-  (labels via `capped_remaining`/`remaining_fraction`, mask-not-drop
-  pools under contract v0.1), live replay on torture v1 vs RMS-v1,
-  C2-fractional and ClockTracker controls. Falsifier T1: kill Tier-1
-  standalone promotion if p95 ≥0.8 s, cuts >0.5%, quiet babble leaks as
-  success, or r_cap fails to beat fractional/clock on length-stratified
-  end error (target <0.6-phone MAE near end).
-- **Tier 2 (~1.5–2.5 GPU-h est., offline first):** train G-50Hz-v2
-  emission net (CTC-only softmax + separate VAD head; causal rolling
-  STFT bit-identical train/serve; licence-clean data + Mimi round-trip;
-  measure Mimi intrinsic lag by impulse test first). Falsify OFFLINE on
-  clean refs (seen + held-out languages) and all 616 torture-v1 OFF
-  waveforms before any serving wiring: kill if clean-ref false-omission
-  >3%, omission/babble AUROC <0.90, or p95 ≥0.8 s at ≤0.5% cuts.
-  `kappa_skip` (zero-duration phone penalty — measured necessary in the
-  DP prototype) calibrated on refs at this stage. Tier-2 attaches as a
-  decoupled conjunctive auditor (`FrameSignals` input), never fused.
+- **Stage 0 (= Step 1 Gate-0):** C2CAP-S12 CPU re-audit incl. r_frac
+  end-resolution by length stratum (motivates r_cap) + C3-min fused
+  probes. Exit: z-readout decision + dev/locked split frozen.
+- **Stage 1 (= Steps 2–3):** C3-min offline replay → live smoke with
+  OFF parity. Exit: parity bit-identical + frontier on real captures.
+- **Stage 2 — R_cap+ probe (~0.3–0.5 GPU-h):** frozen-backbone
+  `r_cap`+`r_frac`+`ending` heads on D3A3000-EMA (mask-not-drop pools,
+  contract v0.1), live replay torture v1 vs RMS/C2-fractional/Clock.
+  Falsifier T1: kill standalone promotion if p95 ≥0.8 s, cuts >0.5%,
+  quiet babble leaks as success, coverage < native −2pp (adjudicated
+  completeness), or r_cap end MAE ≥0.6 phones / no better than
+  fractional+clock length-stratified.
+- **Stage 3 — G-50Hz-v2 (~1.5–2.5 GPU-h est., offline first):** Mimi
+  impulse-lag test, then emission-net training (CTC-only + VAD head,
+  causal STFT bit-identical train/serve, licence-clean + Mimi
+  round-trip + negative VAD regimes; kappa_skip/backtrace thresholds
+  calibrated on refs, worst-language floors). Falsify OFFLINE on clean
+  refs (seen + held-out) and all 616 torture-v1 OFF waveforms: kill if
+  clean-ref false-FAILED_OMISSION >3% or false-FAILED_REPETITION >1%,
+  omission/babble AUROC <0.90, or p95 ≥0.8 s at ≤0.5% cuts. Only then
+  wire Tier-2 serving (decoupled conjunctive auditor, preset M2).
+- **Stage 4 (= Step 4 instrument):** integrated M-R2 (diagnostic
+  Tier-2 or authoritative per Stage-3 verdict) vs native EOS, RMS-only
+  (preset B), C3-min (preset D/R): 616 gens/arm, locked partition,
+  permanent battery + coverage floor + overhead measurement.
+- **Stage 5 (= Step 9 candidates):** next phonetic acquisition under
+  M-R2 serving, then identical permanent EOS regression battery +
+  verifier false-alarm check (frozen Tier-2 drift gate). Promotion
+  requires EOS properties to survive the acquisition.
 - **I-0 (0-param probe, optional, before any I-v2 discussion):**
   guided-monotonic-attention regularizer on 2–4 existing SA heads.
   I-v2 clean-room pretraining is an owner-level budget decision,

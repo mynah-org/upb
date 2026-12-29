@@ -1,0 +1,123 @@
+**END OF INPUT confirmed. FILE count in inline bundle: 4** (`reviews/20261229_arch/g50_dp.py`, `reviews/20261229_mr2/MR2_PROTOCOL.md`, `tests/test_arch_prototypes.py`, `reviews/20261229_c3/controller.py`).
+
+> **Bundle-completeness & scope note (read-only review — NO GO, no files edited, no plan artifact created since this is a pure adjudication):**
+> - In the **inline bundle**, [test_arch_prototypes.py](file:///Users/gabrielemastrapasqua/source/personal/upb/tests/test_arch_prototypes.py) is **truncated** at `def test_scripted_reduplication_completes_without_repeat_flag():` (no brute-force test excerpt was inlined), and [controller.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_c3/controller.py) contains only a 20-line `FrameSignals` excerpt (preset `M2` and `step()` were not inlined).
+> - I performed supplementary **read-only** reads of the full checkout copies of [test_arch_prototypes.py](file:///Users/gabrielemastrapasqua/source/personal/upb/tests/test_arch_prototypes.py), [controller.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_c3/controller.py), [g50_dp.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_arch/g50_dp.py), and [HELIUM_REVISION.txt](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_arch/HELIUM_REVISION.txt). Findings relying on non-inlined lines are tagged **`[CHECKOUT]`**.
+
+---
+
+## DP Math Verification (`g50_dp.py` + `test_arch_prototypes.py`)
+
+Verified recursion-by-recursion against `KnownTextDP.step` (`g50_dp.py` lines 133–246) and `[CHECKOUT]` `_brute` / `test_dp_matches_bruteforce_enumeration`:
+
+1. **`V` vs `alpha` path-measure parity (fixed):** `newV` and `newA` apply identical emissions `_emit(logp, j)` and identical transition penalties (`stay: 0`, `j-1 -> j: kappa_step if j % 2 == 1 else 0`, `j-2 -> j: kappa_skip`). `p_complete = pi[NS-1] + pi[NS-2]` and `u_aud = sum(pi[j] * ((j+1)//2))` match the intended semantics (completed/entered phones, `0..L`).
+2. **BLOCKING CTC topology bug in `V`, `alpha`, `R1`, and `_brute` (`j-2 -> j` for odd `j`):**
+   - `if j >= 2: cands.append(prev[j - 2] - self.kappa_skip)` applies `kappa_skip = 4.0` to **both** even and odd `j`:
+     - Even `j = 2k` (`2k-2 -> 2k`, blank→blank skipping phone `s_k`): genuine phone skip.
+     - **Odd `j = 2k+1` (`2k-1 -> 2k+1`, phone `s_{k-1}`→phone `s_k`):** **NOT a skip!** In standard CTC this is a legal direct phone-to-phone transition whenever `target[k] != target[k-1]`, and `newU` prices `b -> a` (`b != 0, a != 0, b != a`) at `kappa_step = 0.1`. Charging `kappa_skip = 4.0` injects a **`-3.9` LLR penalty mismatch** on every direct CV/VC transition without an intervening blank. When `target[k] == target[k-1]`, standard CTC **forbids** `2k-1 -> 2k+1` altogether (identical consecutive labels require a blank); the current code lets them merge by paying `kappa_skip`.
+   - `[CHECKOUT]` `_brute` duplicates the exact same `if (j - 2) in lists: vals += [s - kappa_skip]` rule, so the `< 1e-9` brute-force test proves recursion fidelity to the buggy graph, not standard CTC topology.
+3. **BLOCKING `R1` bugs (details in Q4):** `newR` omits `kappa_step` on `R1[j-1]` for odd `j`, **never implements a `w_end -> w_start` back-edge** (`self._word_starts` is dead/unused), and shares the odd-`j` `kappa_skip` bug.
+4. **Telescoping break on `vad=False` and `in_oov` frames:** `self._v_star_prev` and `self._u_star_prev` update unconditionally even when `d` is skipped (`vad=False` or `in_oov=True`). Any penalty step or winner switch occurring on a VAD-missed frame or OOV-entering frame is silently absorbed and disappears from `_llr_hist` / `_llr_sum_active`. (In `test_omission_separates_llr_and_blocks_latch`, the `-4.00` drop happens at `t=7`, which is `vad=True`, giving `mean_llr = llr_win = -4.00 / 8 = -0.50` — so that synthetic test misses the VAD-miss erasure case.)
+5. **Minor / test-coverage gaps:**
+   - `[CHECKOUT]` `test_dp_matches_bruteforce_enumeration` checks `v_star` and `end_lse` only; it does **not** check `total_lse` (normalization of `pi`), `newU`, `newR`, OOV paths, or repeated-adjacent-phone CTC constraints.
+   - No `0 <= ph < self.P` validation on non-OOV target IDs in `__init__` (`IndexError` in `_emit`).
+   - Dead field `self._prev_u_arg` (never read) and dead `self._word_starts` (never read).
+   - `V[0]=alpha[0]=U[0]=0.0` forces starting at blank (or paying `-kappa_step` to enter a phone at `t=0`), symmetric across tracks. Float64 is safe for long utterances; a float32/GPU port should normalize `alpha` per step.
+
+---
+
+## Separate Verdicts (Questions 1–7)
+
+### (1) Missing `kappa_step` in Forward (fixed; brute-force check)
+**Verdict: PARTIALLY ACCEPTED — `V`/`alpha` parity is fixed for the coded graph, but `R1`, the odd-`j` CTC transition, and brute-force test coverage remain defective.**
+- Fixing `kappa_step` in `newA` was mandatory and is correct.
+- Same bug remains unfixed in `newR` (`self.R1[j - 1]` has no `- self.kappa_step` when `j % 2 == 1`).
+- Fix `j-2 -> j` across `V`, `alpha`, `R1`, and `_brute`:
+  - `j` even (`2k-2 -> 2k`): skip arc, cost `kappa_skip` (or forbidden in strict-CTC mode).
+  - `j` odd (`2k-1 -> 2k+1`): forbidden if `target[k] == target[k-1]`; otherwise cost `kappa_step` (matching `newU`).
+- Extend the brute-force test to cover `total_lse`, `newU`, `newR` (with back-edges), adjacent identical phones, and OOV entries, and confirm the old unpatched bugs fail the new assertions.
+
+### (2) `kappa_skip` — principled or a patch? How to calibrate/derive?
+**Verdict: PRINCIPLED (once restricted to even `j`), NOT a hack — but mislabeled as a "minimum-duration prior" and must not replace explicit skip tracking.**
+- Standard CTC training has **no** `2k-2 -> 2k` skip edge. Including a penalized deletion arc at verification time *is* a principled WFST/GOP alignment prior: it lets the DP pay a single localized deletion cost and realign onto subsequent words instead of diverging for the rest of the utterance (unlike strict CTC `kappa_skip = +∞`, which catches omissions via `p_complete -> 0` but cannot localize which word dropped).
+- **Terminology correction:** `kappa_skip` is a **zero-duration deletion log-prior**, *not* a minimum-duration prior. A single 20 ms noise spike with `logp(s_k) = -1.0` still satisfies `s_k` at cost `-1.1` vs `-4.0` to skip; enforcing `d >= d_min` (e.g., 2 subframes for non-taps) requires explicit multi-state duration modeling (HSMM), only if spurious 1-frame spikes actually appear on dev data.
+- **How to calibrate/derive (no arbitrary `4.0`, no per-language lookup):**
+  - On clean human + Mimi-roundtripped dev refs, measure the clean-ref deletion-gain distribution `Δ_skip(k) = V_strict(ref) - V_allow_skip_at_k(ref)` (how badly a real weak phone/flap/unreleased stop ever dips).
+  - Set global `kappa_skip` (or global **manner-class** priors, e.g., flap/stop vs vowel — never per-language) above the upper tail (e.g., `q99`) so clean-ref false-skip rate stays below target (e.g., `<= 1%`), cross-checked against controlled 1-phone-deleted dev probes.
+  - **Most important:** do not rely on `kappa_skip` solely through utterance-averaged LLR. Record **`n_skips_non_oov` directly from the Viterbi backtrace** (zero length dilution). Remember that finite `kappa_skip` turns `alpha` into a leaky sum over skip paths, so `p_complete` still saturates after a skip (already noted in `g50_dp.py` comments) — backtrace verification is what makes `kappa_skip` safe.
+
+### (3) OOV spans excluded from LLR — can they silently certify an omission?
+**Verdict: YES — CONFIRMED (4 distinct failure modes; requires structural guards before LAN).**
+1. **Unobservable wrong phone inside OOV slot (inherent to closed-inventory CTC):** `_emit` returns `max(logp[1:]) - kappa_oov`, so a completely wrong in-inventory phone during an OOV slot stays in the OOV state, gets masked out (`in_oov=True`), and still emits `COMPLETE_PARTIAL_OOV_VERIFIED`. Closed-inventory phone CTC cannot verify OOV *identity* — only acoustic presence.
+2. **Per-frame `kappa_oov` incentivizes skipping/absorbing real long OOV phones:** With `kappa_oov = 1.0`, emitting a genuine `d`-subframe OOV phone costs `kappa_step + 1.05*d` (`+0.1` to exit to `s_{k+1}` ⇒ `-0.2 - 1.05*d`). If the unseen phone is acoustically close to adjacent `s_{k+1}` (so `logp[1 + s_{k+1}] ≈ max(logp[1:]) = -0.05`), skipping OOV costs `-4.0 - 0.05*d` — **strictly cheaper whenever `d >= 4` subframes (`>= 80 ms`)!** Similarly, absorbing into `s_{k-1}` wins for `d >= 4–5` subframes. That makes `V` actively flee long real OOV phones and destabilize neighboring non-OOV alignment.
+3. **OOV mask erases adjacent non-OOV penalties:** Because `in_oov` only checks whether the *current winning state* `best_j` is OOV while `self._v_star_prev` updates unconditionally, switching from a penalized non-OOV path into an OOV state drops the accumulated penalty jump completely.
+4. **Zero-duration OOV skip:** Skipping an omitted OOV phone via `2k-2 -> 2k` can pass silently if the jump lands off-accumulation or is diluted.
+
+**Required guards before LAN:**
+- Replace unconditional `self._v_star_prev`/`_u_star_prev` masking with **per-state path accumulators (or Viterbi backtrace)** tracking `(non_oov_ll_sum, non_oov_active_count, non_oov_skip_count, oov_active_count, oov_skip_count)` exactly along the winning path.
+- Make `kappa_oov` a **one-time entry penalty** (or per-frame `0.0` / tiny `~0.05`), **not** `1.0/frame`, so long real OOV phones are not cheaper to skip than emit.
+- Require every OOV slot on the winning path to consume `>= d_oov_min` (`>= 1` calibrated) VAD-active non-blank subframe (a zero-duration skipped OOV slot must fail closed or downgrade to Tier-1, never certify `PARTIAL_OOV_VERIFIED`).
+- Keep provenance explicit: `COMPLETE_PARTIAL_OOV_VERIFIED` certifies *"non-OOV phones verified + OOV slot acoustically occupied (identity UNVERIFIED)"* — never claim OOV identity verification. Add `0 <= ph < P` bounds check for non-OOV targets. (Do **not** exclude neighbor phone IDs from `max(logp[1:])`; coarticulated/homorganic unseen phones legitimately peak on neighbor classes.)
+
+### (4) Shadow repetition track: Viterbi maxima vs post-latch VAD run + LLR
+**Verdict: `g50_dp.py`'s `newR` is broken (must not ship as-is), AND the coordinator's premise ("with self-loops, `max(R1)` rarely exceeds `V*`") is FALSE for multi-phone/word repetitions. Keep a fixed shadow track AND pair it with post-latch VAD+LLR.**
+- **3 defects in `newR`:**
+  1. **No back-edge:** `newR` enters from `prevV[j] - self.kappa_rep` (same index `j`), and `self._word_starts` is never used — so `R1` cannot represent any repetition at all.
+  2. **Missing `kappa_step` on `R1[j-1]` (odd `j`):** every phone entered in `R1` gains `+0.1` over `V`. On completely **clean** speech with `kappa_rep = 2.0, delta_rep = 0.5, kappa_step = 0.1`, `R1` beats `V* + 0.5` after **`26` phones** (`27` if entering at phone 0) — false `FAILED_REPETITION` on every clean utterance >= ~2.5 s! (`test_scripted_reduplication_completes_without_repeat_flag` passed only because `[1, 1, 2]` has `3` phones.)
+  3. **No unscripted-repetition test** in `test_arch_prototypes.py`.
+- **Correct math once back-edges (`w_end -> w_start <= w_end`) and `kappa_step` are fixed:**
+  - **Multi-phone / word repeat** (target `[1, 2, 3, 4]`, audio `1, 2, 1, 2, 3, 4`, 4 subframes/phone, `hi=-0.05, lo=-6.0`): `V` eats `8 * (-5.95) = -47.6` during the repeated `1, 2`; `R1` jumps `prevV[4] -> newR[1]` paying `-kappa_rep - kappa_step = -2.1` and matches cleanly ⇒ **`max(R1) - V* ≈ +45.5 >> 0.5`**.
+  - **Post-latch repeat** (`1, 2, 3, 4, 3, 4`): `R1` jumps `prevV[8] -> newR[5]` ⇒ same `≈ +45.5`, cleanly typed as `FAILED_REPETITION` (vs generic `FAILED_BABBLE`).
+  - **Single-phone prolongation/stutter** (`1, 1, 1, 1, 1, 1, 1, 1, 2`): self-loops absorb it in `V` at cost `0`, so `R1` stays `<= V* - kappa_rep`. Neither `R1` nor post-latch VAD catches mid-utterance prolongation — if that occurs in real TTS, add a calibrated max-phone-dwell check separately.
+- **Why post-latch VAD + LLR alone is insufficient:** it cannot detect **mid-utterance** repetition (`w1, w1, w2`) as `FAILED_REPETITION` (latch hasn't fired yet; LLR conflates it with `FAILED_OMISSION`), and post-latch it collapses repeats into `FAILED_BABBLE`.
+- **Fixes:** wire `prevV[w_end] - kappa_rep - kappa_step -> newR[w_start]` (never double-count emissions), match `kappa_step` and even-`j`-only `kappa_skip` inside `newR`, add a bounded phone-window fallback (`m ∈ [max(0, k - W_rep), k - 1]`, `O(W_rep * L)`) for whitespace-free scripts/mid-word syllable loops when `word_boundaries` is `None`, ban `R1` entry purely onto OOV spans, and calibrate `kappa_rep`, `delta_rep`, and `s_rep` (consider `4–6` subframes = `80–120 ms`, not `3`) on clean dev refs. Add tests for: (a) unscripted mid-utterance & post-latch repeat (must fire), (b) clean utterance `>= 40` phones (must not fire), (c) scripted reduplication (must not fire).
+
+### (5) Latch LLR floor: utterance cumulative mean vs per-word LLR
+**Verdict: BLOCKING — cumulative utterance mean fails even on short utterances (`>= 0.54 s`!) and must be replaced with backtrace-based per-word + fixed-window/per-phone + explicit skip-count checks before LAN.**
+- **Exact counterexample (no "long prefix" needed!):** With `kappa_skip = 4.0` and `latch_llr_min = -0.15`, a single cleanly omitted phone contributes `-4.0`. It clears the floor whenever `_n_llr >= ceil(4.0 / 0.15) = 27` active subframes = **`0.54 s` of speech** (`-4.0 / 27 = -0.148 >= -0.15`). On a `5 s` utterance (`250` active subframes), `-4.0 / 250 = -0.016` is completely invisible.
+- **Second gaming vector (prolongation washout):** Once `p_complete >= 0.95` and `end_gap <= 1.0`, `self.completed` is re-checked every subframe. If `mean_llr` initially fails (e.g., `-0.25`), sustaining the final phone cleanly adds `d = 0.0` frames until `mean_llr` climbs back above `-0.15` and latches `COMPLETE_VERIFIED`.
+- **Third gaming vector:** `vad=False` / `in_oov` leakage via unconditional `self._v_star_prev` / `_u_star_prev` updates (see Math #4 and Q3).
+- **Required before LAN (language-agnostic):**
+  1. **Explicit `non_oov_skip_count == 0`** (or calibrated elision policy) read from the Viterbi backtrace — zero dilution at any length.
+  2. **Per-non-OOV-word mean LLR** (`min_w mean_ll(w) >= θ_word`, round-1 spec) when word boundaries exist.
+  3. **Fixed-span window / per-phone LLR** (`min_k mean_ll(phone_k)` or min over contiguous `m`-subframe non-OOV active windows along the backtrace, e.g. `m = 10` = `0.2 s`) — prevents dilution inside long agglutinative words (Finnish/Turkish/German) and works on whitespace-free scripts.
+  4. Keep utterance-mean LLR only as a *secondary* global-degradation floor.
+- **`[CHECKOUT]` `controller.py` Tier-2 integration bugs found in the same pass (fix alongside `g50_dp.py`):**
+  - **Tier-1 `babble_guard_frames` runs before Tier-2** (even when Tier-2 is authoritative, `!_ver_failover`): a premature `r_cap` completion can abort a healthy Tier-2 utterance as `FAILED_BABBLE`. `_update_recovery()` also runs before Tier-2 using Tier-1 progress/silence unconditionally.
+  - **Failover does not disable Tier-2 failures:** when `ver_oov_frac > 0.25` (`self._ver_failover = True`), `controller.py` suppresses only Tier-2 *success*, while still letting non-authoritative Tier-2 abort with `FAILED_REPETITION`, `FAILED_OMISSION`, or `FAILED_BABBLE` — contradicting `MR2_PROTOCOL.md`.
+  - **RMS vs Tier-2 VAD mismatch & missing `H_tail_max_f`:** post-latch babble checks `cfg.use_rms and self._active_now` (and completion uses `self.silence_run`) instead of Tier-2's decoupled `post_latch_vad_run` / `sil_run` — re-importing the quiet-babble blind spot (`yo__2150` below `rms_exit`). No post-latch timeout cap (`H_tail_max_f`) exists, and `ver_completed=True` with `ver_llr_ok=False` hangs until `FAILED_BOUNDED` / `FAILED_UNCERTAIN_END` instead of exiting `FAILED_OMISSION`.
+  - **Missing bounds check on `ver_oov_frac`:** values outside `[0, 1]` trigger failover instead of `FAILED_NUMERICAL`.
+  - **Scale note on placeholder `ver_llr_collapse_threshold = -1.0` (`llr_window = 25`):** with `kappa_skip = 4.0`, clearing `< -1.0` requires `> 6.25` (`7`) skipped phones inside `0.5 s` (even `test_omission_separates_llr_and_blocks_latch` only reached `-0.50`). Must be calibrated alongside `kappa_skip` and backtrace skip flags.
+
+### (6) Tier-2 run policy in `MR2_PROTOCOL.md` (continuous DP mandatory)
+**Verdict: AGREE — continuous causal execution from frame 0 is mandatory whenever Tier 2 is authoritative.**
+- The DP state `(V, α, R1, U)` is a prefix filter over `[0..τ]`; gating emission inference or DP entry on `r_cap` or `uncertain` destroys path history and breaks `p_complete`, `u_aud`, `word_llr`, `repeat_flag`, and skip tracking.
+- **Refinements to write into `MR2_PROTOCOL.md`:**
+  1. **Known-before-frame-0 OOV bypass:** when `ver_oov_frac > verifier_oov_failover_frac` (known from target phones before decoding starts), skip running Tier 2 (or run shadow-only without failure authority, matching the Q5 `controller.py` fix).
+  2. **Post-latch cost:** after latch, completion DP tracks (`V/α/U`) can freeze if desired, while emission net + VAD (and `R1` if post-latch repeat labeling is wanted) keep running until stop.
+  3. **Update stale spec lines:** replace "cumulative LLR floor" with per-word + fixed-window/per-phone + backtrace skip checks; document `H_tail_max_f` and decoupled VAD usage; note `O(L)` / `~11 KB` holds only if `R1` uses a bounded word/phone window (not all-pairs `O(L^2)`).
+  4. **Latency & release-gate precision:** do not treat `12f -> 13f` as purely Mimi's intrinsic delay (still `[UNVERIFIED]` via impulse test on DGX — wrapper `chunk>=2` batching caused the `+1f` shift). Add explicit **clean-ref false-`FAILED_OMISSION` / false-`FAILED_REPETITION` ceilings** to the release gate, and clarify that `"native -2pp"` compares *adjudicated content completeness*, not raw `COMPLETE_NATIVE_EOS`.
+
+### (7) Training contract / frozen-verifier choices — acquisition risks?
+**Verdict: DIRECTIONALLY SOUND, WITH 5 concrete acquisition risks to close in `MR2_PROTOCOL.md` before Stage-3 training.**
+1. **Audio-space invariance ≠ acoustic-domain invariance (frozen-verifier covariate shift):** Even with an *unchanged* phone inventory, a frozen `1.29M` verifier faces drift from new TTS artifacts/slurring (after 500-step forks), allophonic/phonotactic shifts in newly acquired languages/accents (aspirated/unaspirated, tone contours, speaking rate), or Mimi codec updates — silently turning healthy speech into `FAILED_OMISSION` or shifting `p_vad`. **Fix:** add a lightweight clean-ref + generated-audio verifier false-alarm check to every promotion gate (without requiring retraining unless drift exceeds tolerance).
+2. **Retraining couples DP hyperparameters to the emission net:** *"DP hyperparameters calibrated once on refs"* contradicts retraining on inventory growth. Changing `|P_univ|` or retraining shifts emission entropy/temperature, so **every DP threshold and `p_vad` threshold must be re-calibrated and locked on dev whenever the verifier retrains**, and receipts must pin `(verifier_ckpt_hash, inventory_hash, dp_config_hash)`.
+3. **IPA provenance, tokenization parity, and missing TTS-failure negatives:** `MR2_PROTOCOL.md` omits pinning the effective IPA frontend contract (must match UPB's target frontend — e.g., `CANDIDATE_RULE_EXECUTION_CLEAN` vs eSpeak — including stress/tone/length diacritics, or mismatches silently turn into OOV / false omissions). Also, `real + Mimi-roundtrip` lacks **negative acoustic regimes** for `p_vad` (Mimi trailing hiss, breathy babble, quiet-whisper loops, low-SNR noise), which are needed alongside quiet fricatives (`y_vad=1`).
+4. **Tier-1 anchoring risk & low-resource failover coupling:** Prefer **detached post-acquisition re-probing** over anchoring `z_cond` probes during 500-step backbone acquisitions (`Track S` forbids adding unnecessary losses that can constrain `z_cond` geometry without a matched ablation). Also note that `r_cap` pools inherit XLSR alignment rejection (`xh`/`pt`/`ar`), so on low-resource languages where `oov_frac > 0.25` *and* `r_cap` lacked probe data, Tier-1 failover is **extrapolating** and must be flagged as such.
+5. **Global thresholds & Track C compositionality:** Global frame/second constants (`hangover_done=4f`, `pause_budget=19f`, `llr_window=25`, `kappa_skip`, `kappa_rep`) can skew across speaking rates, mora timing, and voiceless stop closures; gate on **worst-language dev floor**, not pooled mean only. On **Track C** zero-shot compositions, mark novel composed targets `OOV` or run Tier 2 diagnostic-only so an atomic closed-inventory verifier does not falsely kill compositional probes.
+
+---
+
+## Ranked Action List (Blocking First — **NO GO**)
+
+| Rank | Severity | Item | Source |
+|:---:|:---:|---|---|
+| **1** | **BLOCKING** | **`g50_dp.py` (`V`/`alpha`/`R1` + `_brute`):** restrict `kappa_skip` to **even `j`** (blank→blank skip); odd `j` (`2k-1 -> 2k+1`) forbidden when `target[k] == target[k-1]`, else `kappa_step` matching `newU`. | Q1, Q2, Math |
+| **2** | **BLOCKING** | **`g50_dp.py` (`newR`):** wire real one-way `prevV[w_end] - kappa_rep - kappa_step -> newR[w_start]` back-edges (plus bounded phone-window fallback when `word_boundaries=None`), restore `-kappa_step` on `R1[j-1]` (odd `j`), ban OOV-only entries, add unscripted-repeat & `>= 40`-phone clean tests. | Q4 |
+| **3** | **BLOCKING** | **`g50_dp.py` (latch & LLR):** replace length-diluted cumulative `mean_llr` (`>= 27` subframes = `0.54 s` hides a clean omission, plus prolongation washout) and leaky `_v_star_prev` / `_u_star_prev` skipping with **per-state backtrace / segment accumulators**: explicit `non_oov_skip_count`, per-word LLR, and fixed-span/per-phone non-OOV window LLR. | Q3, Q5 |
+| **4** | **BLOCKING** | **`g50_dp.py` (OOV handling):** change `kappa_oov` from per-frame (`1.0/frame`, makes real `>= 80 ms` OOV phones cheaper to skip) to one-time entry penalty (or `~0`), require `>= d_oov_min` active non-blank frames per OOV slot, document identity-unverified provenance, add `0 <= ph < P` check. | Q3 |
+| **5** | **BLOCKING** | **`controller.py` preset `M2` `[CHECKOUT]`:** disable Tier-2 failures when `self._ver_failover` is True; stop Tier-1 `babble_guard_frames` / `_update_recovery()` from pre-empting authoritative Tier 2; switch Tier-2 post-latch babble & silence to decoupled Tier-2 VAD; add `H_tail_max_f` cap; fail closed on `ver_completed ∧ ¬ver_llr_ok`; range-check `ver_oov_frac ∈ [0, 1]`. | Q5, Q6 |
+| **6** | **HIGH** | **`test_arch_prototypes.py` `[CHECKOUT]`:** expand brute-force check to standard CTC graph (no odd-`j` skip bug), `total_lse`, `newU`, `newR` with back-edges, adjacent identical phones, OOV transitions, VAD-miss skip frame, and `>= 0.54 s` single-omission test (confirming each regression fails on current code). | Q1–Q5 |
+| **7** | **MEDIUM** | **`MR2_PROTOCOL.md`:** add known-`oov_frac > 0.25` bypass rule; update latch/calibration wording (re-calibrate DP/VAD on emission-net retrain; pin verifier/inventory/DP hashes); require IPA-frontend parity & TTS-failure `p_vad` negatives; prefer detached re-probe over `z_cond` anchoring; add clean-ref false-alarm release gates, worst-language dev floors, and Track C diagnostic-only rule. | Q2, Q6, Q7 |
+
+**Final verdict: NO GO for LAN verifier training or M2 serving until items 1–6 are fixed, regression-tested (failing on current code), and re-reviewed (with full non-truncated inline bundle).**

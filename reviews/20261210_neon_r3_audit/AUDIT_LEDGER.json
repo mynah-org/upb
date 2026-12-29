@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "dc07f646905d3a6d2b8818eb84754838cdbc16fe",
-  "repo_tree_digest": "c13ce78c1a08b05e805606e425747bc08b675c5c4b7cdd264a3d9151e4704f8e"
+  "repo_tree_digest": "93354ee15e3d86d9a762a99346ed5be4ba24977b6e187865bf9139d0d85082f7"
  },
  "revisions": {
   "r4": {
@@ -12891,6 +12891,26 @@
    "blocks": [],
    "verification": "Scope: CPU prototypes implemented and tested this window (controller preset R, capped_remaining label, g50_dp.py known-text DP with latch/LLR-floor/OOV-wildcard; 174-test suite green). NOT verified: trained G-50Hz emissions, r_cap free-running end accuracy (<0.6 phone target), Mimi buffering lag, DP CPU latency. LAN sequence (LAN_PLAN 6b): Tier-1 frozen probe after Gate-0 (~0.3-0.5 GPU-h), Tier-2 offline falsification on refs + 616 torture waves before serving wiring (~1.5-2.5 GPU-h est.), I-0 zero-param guided-attention probe optional, I-v2 clean-room deferred to owner budget decision. No GO granted by any reviewer.",
    "patch": "reviews/20261229_arch/ARCH_RECONCILIATION.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S74-36",
+   "source": "G-50Hz DP v1 had a wrong CTC transition graph (free phone-skip, geminate merge, dilutable latch, broken shadow); v2 with backtrace latch is brute-force verified (2026-12-29)",
+   "source_ref": "entry design",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Helium+Neon reviews of g50_dp.py v1 (reviews/20261229_mr2/): kappa_skip charged on odd j penalized legal phone-to-phone transitions and let identical phones merge; utterance-mean LLR latch clears a single omission after >=0.54s clean speech (exact counterexample, coordinator-reproduced); shadow R1 had no back-edge and false-fired repetition on clean speech after ~26 phones; per-frame kappa_oov made long OOV phones cheaper to skip than emit; free CTC skip made clean omissions invisible to LLR and posterior (measured in prototype: delta=0.0 before pricing).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Scope: v2 rewrite (reviews/20261229_arch/g50_dp.py): skip arcs only into blank states, direct transitions only for distinct phones, geminate invariant, single Forward/Viterbi path measure (exact brute-force enumeration <1e-9), backtrace latch (non-OOV skips==0, OOV occupancy, per-word/window/mean floors, final-blank exit), one-time OOV entry penalty, rebuilt R1 with word back-edges, -inf fail-closed numerics, O(P) unconstrained track. Controller Tier-2 gating fixed likewise (authority pre-ingestion, failover disables Tier-2 failures, decoupled VAD counters, tail timeout, OOV bounds). 192-test suite green. PATCHED not VERIFIED: thresholds uncalibrated (LAN Stage 3), no trained emissions exist, Mimi lag unmeasured. Default inference path unchanged.",
+   "patch": "reviews/20261229_mr2/MR2_RECONCILIATION.md",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],

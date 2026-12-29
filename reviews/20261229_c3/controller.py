@@ -114,6 +114,8 @@ class TerminationReason(Enum):
     # when OOV phones were wildcarded. Tier 1 never emits either.
     COMPLETE_VERIFIED = "COMPLETE_VERIFIED"
     COMPLETE_PARTIAL_OOV_VERIFIED = "COMPLETE_PARTIAL_OOV_VERIFIED"
+    FAILED_OMISSION = "FAILED_OMISSION"      # verifier LLR collapse sustained
+    FAILED_REPETITION = "FAILED_REPETITION"  # verifier shadow-track repeat
     FAILED_BOUNDED = "FAILED_BOUNDED"
     FAILED_BABBLE = "FAILED_BABBLE"  # sustained activity after content-complete
     FAILED_NUMERICAL = "FAILED_NUMERICAL"
@@ -159,6 +161,18 @@ class FrameSignals:
     ending_logit: float | None = None
     rms_db: float = -80.0
     frame_index: int = 0
+    # Tier-2 known-text verifier (G-50Hz-v2 DP state aggregated to this
+    # 12.5 Hz frame; all None/absent = verifier unavailable -> fail closed
+    # when use_verifier is set). ver_completed is the DP's monotonic
+    # latch; ver_llr_win is the mean Viterbi-vs-Viterbi LLR delta over the
+    # recent VAD-active window; ver_oov_frac is the per-utterance OOV
+    # phone fraction (constant per utterance).
+    ver_completed: bool | None = None
+    ver_llr_ok: bool | None = None
+    ver_llr_win: float | None = None
+    ver_repeat: bool = False
+    ver_oov_frac: float | None = None
+    ver_vad_active: bool | None = None  # any-VAD subframe in this latent frame
 
 
 @dataclass(frozen=True)
@@ -267,6 +281,17 @@ class ControllerConfig:
     # gated on the ending head — babble is loud, ending is a silence head).
     hangover_done: int = 0
     babble_guard_frames: int = 0
+    # Tier-2 verifier (preset M2). When use_verifier and the utterance is
+    # in-inventory (ver_oov_frac <= failover frac), Tier-1 successes are
+    # suppressed: only the conjunctive Tier-2 latch may succeed. Above the
+    # failover fraction Tier 1 remains available (downgraded provenance).
+    use_verifier: bool = False
+    verifier_oov_failover_frac: float = 0.25
+    ver_llr_collapse_threshold: float = -1.0
+    ver_llr_sustain: int = 3
+    ver_post_latch_babble_frames: int = 6
+    ver_tail_timeout_frames: int = 25  # latched-but-LLR-bad silence -> FAILED_OMISSION
+    verifier_require_progress: bool = False  # ablation knob: conjoin r_cap
     min_active: int = 8
     min_frames: int = 16
     rms_window: int = 512       # ring-buffer bound for the p90 history
@@ -296,6 +321,12 @@ class ControllerConfig:
             raise ValueError("hangover > 0 and min_active/min_frames >= 0 required")
         if self.hangover_done < 0 or self.babble_guard_frames < 0:
             raise ValueError("hangover_done/babble_guard_frames must be >= 0 (0 disables)")
+        if not (0.0 <= self.verifier_oov_failover_frac <= 1.0):
+            raise ValueError("verifier_oov_failover_frac must lie in [0, 1]")
+        if not math.isfinite(self.ver_llr_collapse_threshold):
+            raise ValueError("ver_llr_collapse_threshold must be finite")
+        if self.ver_llr_sustain < 1 or self.ver_post_latch_babble_frames < 1:
+            raise ValueError("ver_llr_sustain/ver_post_latch_babble_frames must be >= 1")
         if self.progress_sustain <= 0 or self.ending_sustain <= 0:
             raise ValueError("sustain counts must be > 0")
         if self.rms_window <= 0:
@@ -333,6 +364,7 @@ PRESET_ALIASES = {
     "e": "E", "progress_ending_rms": "E", "progress+ending+rms": "E",
     "f": "F", "full": "F",
     "r": "R", "rcap": "R", "r_cap": "R", "m_r2": "R", "mr2": "R",
+    "m2": "M2", "tier2": "M2", "m_r2_t2": "M2",
 }
 
 
@@ -357,6 +389,9 @@ def preset_config(name: str, **overrides) -> ControllerConfig:
         # dual-regime hangover + babble guard; short pause budget while
         # incomplete (1.5 s — calibration item for Gate-0, see LAN_PLAN).
         cfg = replace(base, use_progress=True, use_rms=True,
+                      hangover_done=4, babble_guard_frames=5, pause_budget=19)
+    elif key == "M2":  # M-R2 integrated: Tier-1 R + conjunctive Tier-2 verifier
+        cfg = replace(base, use_progress=True, use_rms=True, use_verifier=True,
                       hangover_done=4, babble_guard_frames=5, pause_budget=19)
     else:  # F: full, eos as one vote + Track-A-style veto (ONF used -8)
         cfg = replace(base, use_eos=True, use_progress=True, use_ending=True,
@@ -399,6 +434,13 @@ class StreamingController:
         self._jump_run = 0
         self.uncertain = False              # latched; suppresses all success
         self._post_done_active_run = 0      # M-R2 babble guard counter
+        # Tier-2 verifier state.
+        self._ver_failover = False
+        self._ver_completed_latest = False
+        self._ver_collapse_run = 0
+        self._ver_postlatch_active_run = 0
+        self._ver_sil_run = 0
+        self._ver_act_run = 0
         # Ending tracking.
         self._ending_run = 0
         # Native EOS countdown (Track A semantics; -1 = not armed).
@@ -590,6 +632,8 @@ class StreamingController:
             if cfg.use_rms and self.silence_run > 0 and self.active_frames > 0:
                 return State.INTERNAL_PAUSE
             return State.SPEAKING
+        if cfg.use_verifier and self._ver_completed_latest and not self._ver_failover:
+            return State.FINALIZING
         if cfg.use_progress and self._progress_complete():
             confirming = (self._ending_run > 0 or self._eos_cd > 0
                           or (cfg.use_rms and self.silence_run > 0))
@@ -610,7 +654,8 @@ class StreamingController:
         cfg = self.config
         # Fail closed on any non-finite present signal, used or not.
         for val in (signals.eos_logit, signals.progress_remaining,
-                    signals.ending_logit, signals.rms_db):
+                    signals.ending_logit, signals.rms_db,
+                    signals.ver_llr_win, signals.ver_oov_frac):
             if val is not None and not math.isfinite(val):
                 return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL,
                                     frame=self._seen)
@@ -646,10 +691,21 @@ class StreamingController:
         if cfg.use_ending:
             self._update_ending(signals.ending_logit)
         eos_expired_now = self._update_eos(signals.eos_logit) if cfg.use_eos else False
+        # Tier-2 authority pre-ingestion (Helium Q5): failover/completion
+        # known BEFORE Tier-1 babble guard and recovery, which must not
+        # abort a healthy Tier-2 utterance on Tier-1 signals alone.
+        tier2_authoritative = False
+        if cfg.use_verifier and signals.ver_oov_frac is not None:
+            if not (0.0 <= signals.ver_oov_frac <= 1.0):
+                return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL, frame=t)
+            self._ver_failover = signals.ver_oov_frac > cfg.verifier_oov_failover_frac
+            # Authoritative from frame 0 (in-inventory + signals present):
+            # Tier-1 babble/recovery must not preempt Tier-2 verdicts.
+            tier2_authoritative = not self._ver_failover
         # Never spoke + sustained silence: stalled, not a pause.
         if cfg.use_rms and self.active_frames == 0 and self.silence_run > cfg.pause_budget:
             return self._finish(State.FAILED, TerminationReason.FAILED_STALLED, frame=t)
-        if cfg.use_rms and cfg.use_progress:
+        if cfg.use_rms and cfg.use_progress and not tier2_authoritative:
             failed = self._update_recovery()
             if failed is not None:
                 return self._finish(State.FAILED, failed, frame=t)
@@ -658,14 +714,78 @@ class StreamingController:
         # (silence) head, which cannot fire during loud babble. Uses the
         # RMS hysteresis state; quiet babble below rms_exit is a known
         # Tier-1 limitation (Tier-2 VAD territory), documented not hidden.
-        if cfg.babble_guard_frames > 0 and cfg.use_rms and cfg.use_progress:
+        if (cfg.babble_guard_frames > 0 and cfg.use_rms and cfg.use_progress
+                and not tier2_authoritative):
             if (not self.uncertain and self._progress_complete() and self._active_now):
                 self._post_done_active_run += 1
                 if self._post_done_active_run >= cfg.babble_guard_frames:
                     return self._finish(State.FAILED, TerminationReason.FAILED_BABBLE, frame=t)
             elif not self._active_now:
                 self._post_done_active_run = 0
-        reason = self._success_reason(t, prog, eos_expired_now)
+        # --- Tier-2 known-text verifier (decoupled conjunctive auditor) ---
+        ver_reason = None
+        if cfg.use_verifier:
+            if (signals.ver_completed is None or signals.ver_llr_ok is None
+                    or signals.ver_llr_win is None or signals.ver_oov_frac is None
+                    or not isinstance(signals.ver_repeat, bool)):
+                self.uncertain = True  # required verifier signals missing
+                self._ver_failover = False
+                self._ver_completed_latest = False
+            else:
+                self._ver_failover = signals.ver_oov_frac > cfg.verifier_oov_failover_frac
+                self._ver_completed_latest = bool(signals.ver_completed)
+                # Tier-2 VAD counters (decoupled from RMS hysteresis when
+                # the aggregator supplies ver_vad_active).
+                if signals.ver_vad_active is not None:
+                    if signals.ver_vad_active:
+                        self._ver_act_run += 1
+                        self._ver_sil_run = 0
+                    else:
+                        self._ver_sil_run += 1
+                        self._ver_act_run = 0
+                if not self._ver_failover:
+                    if signals.ver_repeat:
+                        return self._finish(State.FAILED, TerminationReason.FAILED_REPETITION, frame=t)
+                    if not signals.ver_completed:
+                        if signals.ver_llr_win < cfg.ver_llr_collapse_threshold:
+                            self._ver_collapse_run += 1
+                            if self._ver_collapse_run >= cfg.ver_llr_sustain:
+                                return self._finish(State.FAILED, TerminationReason.FAILED_OMISSION, frame=t)
+                        else:
+                            self._ver_collapse_run = 0
+                    else:
+                        self._ver_collapse_run = 0
+                        postlatch_active = (self._ver_act_run > 0 if signals.ver_vad_active is not None
+                                            else self._active_now)
+                        if postlatch_active:
+                            self._ver_postlatch_active_run += 1
+                            if self._ver_postlatch_active_run >= cfg.ver_post_latch_babble_frames:
+                                return self._finish(State.FAILED, TerminationReason.FAILED_BABBLE, frame=t)
+                        else:
+                            self._ver_postlatch_active_run = 0
+                        # Latched but LLR-bad: bounded tail, never a hang.
+                        tail_sil = (self._ver_sil_run if signals.ver_vad_active is not None
+                                    else self.silence_run)
+                        if not signals.ver_llr_ok and tail_sil >= cfg.ver_tail_timeout_frames:
+                            return self._finish(State.FAILED, TerminationReason.FAILED_OMISSION, frame=t)
+                        eff_sil_ok = (tail_sil >= (cfg.hangover_done or cfg.hangover)
+                                      if signals.ver_vad_active is not None
+                                      else (not cfg.use_rms or self.silence_run >= (cfg.hangover_done or cfg.hangover)))
+                        if (signals.ver_llr_ok and not self.uncertain
+                                and not self._ver_failover
+                                and t >= cfg.min_frames
+                                and (not cfg.verifier_require_progress or self._progress_complete())
+                                and eff_sil_ok):
+                            ver_reason = (TerminationReason.COMPLETE_VERIFIED
+                                          if signals.ver_oov_frac == 0.0
+                                          else TerminationReason.COMPLETE_PARTIAL_OOV_VERIFIED)
+        if ver_reason is not None:
+            return self._finish(State.FINISHED, ver_reason, frame=t)
+        # Conjunctive Tier-2: in-inventory utterances may not succeed on
+        # Tier-1 signals alone while the verifier is authoritative.
+        reason = None
+        if not (cfg.use_verifier and not self._ver_failover):
+            reason = self._success_reason(t, prog, eos_expired_now)
         if reason is not None:
             return self._finish(State.FINISHED, reason, frame=t)
         if t >= cfg.max_frames - 1:  # hard bound; incomplete here is failure

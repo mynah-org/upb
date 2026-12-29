@@ -2114,4 +2114,16 @@ C3 on real audio, keeper renewal. Budget unchanged 233.566/380 GPU-h.
 Next LAN window: r12/redeploy → H3 Stage-0 preflights (P1 hard gate)
 → Gate-0 fused with Stage-1 probes → L2 → Tier-1 R_cap probe.
 
+M-R2 consolidation COMPLETE (2026-12-29 Mac-only,
+`reviews/20261229_mr2/`): end-to-end protocol + permanent-resolution
+contract written; Mimi audit (75 Hz encoder rate, waveform is the
+genuine acoustic evidence); DP v2 rewritten after Helium/Neon REJECT
+(correct CTC graph, backtrace latch, geminate-safe, brute-force
+exact) and integrated as controller preset M2 with fail-closed
+Tier-2 gating. Ledger 502 findings (S74-36 PATCHED). Suite 236 green.
+NOT verified: trained G emissions, threshold calibration, Mimi
+impulse lag, R_cap end accuracy, anything on real audio. Default
+inference unchanged. LAN_PLAN Step 6b is now the Stage 0–5 ladder.
+Budget unchanged 233.566/380 GPU-h.
+
 

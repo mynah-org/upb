@@ -2512,3 +2512,38 @@ sequences Tier-1 frozen probe after Gate-0 (~0.3–0.5 GPU-h) and
 Tier-2 offline falsification before serving (~1.5–2.5 GPU-h est.);
 I-v2 clean-room deferred to an owner budget decision. Ledger S74-35.
 Budget unchanged 233.566/380 GPU-h.
+
+### 13.51 M-R2 consolidated: end-to-end protocol, DP v2 brute-force verified, validation ladder Stages 0–5
+
+Mac-only (2026-12-29; `reviews/20261229_mr2/`). The M-R2 protocol is
+now specified end-to-end (`MR2_PROTOCOL.md`): signal matrix,
+mandatory-for-success rules per tier, out_eos with no authority,
+continuous-DP run policy (prefix-filter argument: gating Tier-2
+destroys path history), Mimi temporal facts verified in upstream
+source (SEANet hop 320 → 75 Hz encoder embeddings, stride-6
+downsample to 12.5 Hz latents; genuine 50 Hz-class information lives
+in the decoded waveform and decoder-side 75 Hz activations, never in
+interpolated latents), training contract (Tier-1 detached re-probes,
+frozen Tier-2 with drift gates + recalibration-on-retrain + hash
+pinning, IPA parity pin, negative VAD regimes, Track-C
+diagnostic-only) and the permanent-resolution contract (hard
+boundedness vs empirical completeness, coverage floor so a
+FAILED-everything controller cannot pass). Helium+Neon reviews of
+the DP prototype found and the rewrite fixed: wrong CTC transition
+graph (skip charged on phone→phone arcs, geminates mergeable), a
+latch any single omission dilutes past after 0.54 s, a shadow track
+with no back-edge false-firing on clean speech after ~26 phones,
+per-frame OOV wildcard pricing that pays users to skip long OOV
+phones, and Tier-1 preemption of Tier-2 verdicts in the controller.
+DP v2 (`g50_dp.py`) is exact against brute-force path enumeration
+(<1e-9 on Viterbi max and Forward end-logsumexp), geminate-safe,
+backtrace-latched (zero non-OOV skips, OOV occupancy, per-word/
+window/mean floors); controller preset M2 integrates Tier-2
+fail-closed with failover semantics. Suite 236 Mac tests green.
+LAN_PLAN Step 6b rewritten as validation ladder Stages 0–5 (Gate-0 →
+C3-min smoke → R_cap+ probe → G offline falsification → integrated
+M-R2 vs native/RMS/C3-min → acquisition survival). Ledger S74-36
+(PATCHED, not VERIFIED: thresholds uncalibrated, no trained
+emissions). Default inference path unchanged; preset M2 opt-in.
+Budget unchanged 233.566/380 GPU-h.
+

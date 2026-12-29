@@ -2224,6 +2224,13 @@ add("S74-35", "EOS-by-construction round: velocity-ODE/Kalman (H-v0) and queue-b
     "Scope: CPU prototypes implemented and tested this window (controller preset R, capped_remaining label, g50_dp.py known-text DP with latch/LLR-floor/OOV-wildcard; 174-test suite green). NOT verified: trained G-50Hz emissions, r_cap free-running end accuracy (<0.6 phone target), Mimi buffering lag, DP CPU latency. LAN sequence (LAN_PLAN 6b): Tier-1 frozen probe after Gate-0 (~0.3-0.5 GPU-h), Tier-2 offline falsification on refs + 616 torture waves before serving wiring (~1.5-2.5 GPU-h est.), I-0 zero-param guided-attention probe optional, I-v2 clean-room deferred to owner budget decision. No GO granted by any reviewer.",
     "reviews/20261229_arch/ARCH_RECONCILIATION.md", [], [], [])
 
+add("S74-36", "G-50Hz DP v1 had a wrong CTC transition graph (free phone-skip, geminate merge, dilutable latch, broken shadow); v2 with backtrace latch is brute-force verified (2026-12-29)",
+    "entry design", "HIGH", "trainer",
+    "Helium+Neon reviews of g50_dp.py v1 (reviews/20261229_mr2/): kappa_skip charged on odd j penalized legal phone-to-phone transitions and let identical phones merge; utterance-mean LLR latch clears a single omission after >=0.54s clean speech (exact counterexample, coordinator-reproduced); shadow R1 had no back-edge and false-fired repetition on clean speech after ~26 phones; per-frame kappa_oov made long OOV phones cheaper to skip than emit; free CTC skip made clean omissions invisible to LLR and posterior (measured in prototype: delta=0.0 before pricing).",
+    "PATCHED", [],
+    "Scope: v2 rewrite (reviews/20261229_arch/g50_dp.py): skip arcs only into blank states, direct transitions only for distinct phones, geminate invariant, single Forward/Viterbi path measure (exact brute-force enumeration <1e-9), backtrace latch (non-OOV skips==0, OOV occupancy, per-word/window/mean floors, final-blank exit), one-time OOV entry penalty, rebuilt R1 with word back-edges, -inf fail-closed numerics, O(P) unconstrained track. Controller Tier-2 gating fixed likewise (authority pre-ingestion, failover disables Tier-2 failures, decoupled VAD counters, tail timeout, OOV bounds). 192-test suite green. PATCHED not VERIFIED: thresholds uncalibrated (LAN Stage 3), no trained emissions exist, Mimi lag unmeasured. Default inference path unchanged.",
+    "reviews/20261229_mr2/MR2_RECONCILIATION.md", [], [], [])
+
 
 
 def _tool():
