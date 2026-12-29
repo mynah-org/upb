@@ -17,9 +17,18 @@ Kill criteria (SHOOTOUT_PREREG, frozen):
 - (ii) FIRED: primary trail>2s CI includes 0 (caps point-improve
   but CI touches 0). No credited improvement.
 - (iii) not fired: flow degradation +1.04% < 2%.
-- (i) free-running progress AUC: UNMEASURED (separate capture run;
-  does not rescue the verdict — kill (ii) alone ends the line as
-  tested).
+- (i) free-running progress accuracy MEASURED afterwards (capture
+  SA-N28-C2CAP-S12, `c2_auc.json`, 83/94 items): head MAE 0.039 vs
+  clock 0.144 (diff CI95 [-0.115, -0.085]) — the representation IS
+  present free-running and far better than elapsed-time. AUC for
+  content-complete detection saturates at 1.0 for head, clock and
+  ending head alike (diff CI [-0.012, -0.002]) and is uninformative
+  as operationalized. So: representation present-but-unused (heads
+  had no stop authority; joint TF training did not reshape stopping
+  in 500 steps). Kill (ii) stands regardless; a future preregistered
+  variant wiring the head into a controller, or M1 v2 on-manifold
+  EOS training, would be a different mechanism — not a tuning of
+  this one.
 
 **Verdict: NEGATIVE for the tested form** (joint TF progress/ending
 heads, weights 1.0/1.0, heads lr 1e-3, 500 steps). The heads fit
