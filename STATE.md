@@ -2099,4 +2099,19 @@ calibration on worker audio, STIT pin 8b9631f3 source check, C3 on
 real audio, keeper live renewal. Budget unchanged 233.566/380 GPU-h.
 Nothing ran on a worker; Dec-27 deliverables untouched.
 
+EMA audit COMPLETE (2026-12-29 Mac-only, `reviews/20261229_ema/`):
+ramped EMA = delivery-only trailing ~100-step average at 500-step
+forks (parent 1.7e-18); Helium: trough untestable, late degradation
+implausible (EMA mitigates), EOS secondary-variance only (S74-34).
+LAN_PLAN Step 5b added (E-hist RAW reads before any EMA arm).
+EOS-by-construction round COMPLETE (`reviews/20261229_arch/`):
+Helium H-v0/I-v1 withdrawn under Neon challenge; adopted M-R2
+(R_cap+ Tier-1 implemented as controller preset R + capped_remaining
+label; G-50Hz-v2 Tier-2 DP prototype with measured kappa_skip
+minimum-duration fix) (S74-35). Ledger 501 findings. NOT verified:
+r_cap end accuracy, trained G emissions, Mimi lag, EMA E-hist reads,
+C3 on real audio, keeper renewal. Budget unchanged 233.566/380 GPU-h.
+Next LAN window: r12/redeploy → H3 Stage-0 preflights (P1 hard gate)
+→ Gate-0 fused with Stage-1 probes → L2 → Tier-1 R_cap probe.
+
 

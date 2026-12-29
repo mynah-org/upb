@@ -1,0 +1,1977 @@
+You are Helium XHigh, independent architectural reviewer. This is a from-first-principles design challenge, NOT a review of our current proposals. Reason freely; propose fundamentally better architectures if they exist; do not anchor on C3/M1.
+
+THE PROBLEM (measured, weeks of evidence): UPB is a universal phonetic-backbone TTS built on Kyutai Pocket TTS (autoregressive transformer, KV cache, flow-matching latent prediction, Mimi codec latents at 12.5 fps, voice-prompt prefix, IPA conditioning via compositional encoder, CFG at inference). Native EOS is unreliable: 500-step acquisition forks routinely produce 5-20s terminal silence, frame caps, babble; the parent itself measures trail>2s ~14-21%. Teacher-forced EOS/progress supervision repeatedly fails to transfer to free-running stopping (M0/D3/C2 NEGATIVE pattern). A learned free-running progress head tracks remaining content well (MAE 0.039 vs clock 0.144) but has no stop authority in the current model. An RMS-activity serving controller cannot jointly satisfy trail~0 / p95<0.8s / content-cuts<=0.5% (measured Pareto wall; torture battery v1: served trail>2s 0/616 but p95 1.04s FAIL, adjudicated cuts 11/616 FAIL, not adopted).
+
+THE ARCHITECTURAL QUESTION: given a known target IPA sequence, a continuous AR acoustic generator, causal KV-cached transformer, flow prediction, 12.5Hz latents, voice prefix, and full control of training+inference code — how can generation be made FINITE and STRUCTURALLY CONTROLLED so linguistic completion and acoustic termination are governed explicitly rather than by an emergent EOS logit? Can we know what remains to be spoken instead of asking the model if it feels finished? Can content generation be separated from time/pause/completion generation? Can native EOS be made optional or removed entirely?
+
+EXPLORE at least: (A) deterministic inference governance (bounded protocol, completion states, causal acoustic evidence, recovery) — are existing signals sufficient with zero training? (B) explicit temporal plan (duration/boundary planner per phoneme/syllable/word, frame budgets, corrections; allocated duration != realized pronunciation) (C) NeuTTS-inspired START/DURATION/END/GAP/COMPLETE event grammar via a tiny independent head governing the continuous backbone (D) target-conditioned monotonic generation (pointer/local windows/transducer-like advancement, advancement causally dependent on acoustic realization not elapsed time) (E) joint acoustic+temporal head with feedback into the backbone (position, remaining content/duration, boundary, pause, completion, uncertainty) (F) finite generation by construction (bounded segments, duration-conditioned flow, hierarchical blocks, explicit terminal segments — preserve coarticulation/prosody/streaming) (G) tiny latent-space content verifier (causal CTC/monotonic DP/small GRU distilled from offline ASR; must detect omission/repetition/babble; no large ASR at inference). Plus your own alternatives.
+
+FOR EACH serious candidate REQUIRE: exact architectural change; math formulation; tensor shapes/state; training targets + label construction; losses + gradient paths; causal inference pseudocode; CFG + KV-cache interaction; streaming/batching; complexity + added params; migration path from existing checkpoints; acquisition compatibility; failure modes/counterexamples; Mac-CPU-testable prototype; smallest decisive GPU experiment; falsification + release criteria. Identify what is GUARANTEED BY CODE (bounded generation, bounded trail for successes, no unlimited EOS wait, no silent acceptance of incomplete content, bounded recovery, streaming flush correctness, explicit termination reasons) vs what remains EMPIRICAL (linguistic completeness). If completion cannot be verified: bounded recovery or explicit failure, never fake success.
+
+CONSTRAINTS: one universal backbone (no per-language models/adapters); compositional phonetics; future acquisitions must not break termination; CPU/GPU/streaming/batching; voice cloning; natural pauses/expressive timing; future duplex turn-taking is a secondary benefit. Deliver at least one MINIMAL-CHANGE solution and one AMBITIOUS EOS-free architecture. Rank by reliability, plausibility, complexity, serving cost, migration cost. Do not favor our C3/M1 designs automatically. End with a ranked verdict (no GO granted).
+
+Confirm in your first line: END OF INPUT marker received + number of FILE sections. Distinguish measured facts from hypotheses throughout.
+
+
+===== FILE: reviews/20261229_c3/controller.py lines None-None =====
+#!/usr/bin/env python3
+"""C3 streaming stopping controller (2026-12-29, reviews/20261229_c3).
+
+A small, pure-stdlib, deterministic state machine that decides, per latent
+frame (12.5 fps in UPB), whether generation stops. It generalises the
+Track-A zero-training controller (reviews/20261229_night/stage0/
+controller_gen.py: winsorized causal-p90 decoded-RMS activity with hysteresis,
+silence hangover 12f / min_active 8 / min_frames 16, optional native-EOS veto)
+with the C2 learned heads (upbn/objective3.py C2 block): a progress head
+predicting remaining-content fraction in [0, 1] (sigmoid on z_cond) and an
+acoustic-ending head (logit on z_cond, frame >= speech_end), plus the native
+EOS logit (out_eos on z).
+
+Design rules (fail closed, mirroring AGENTS.md gate policy):
+- Uncertain or incomplete is NEVER labelled success. Success reasons are only
+  emitted when the preset's evidence actually fires; everything else ends in
+  a FAILED_* reason.
+- Every sequence terminates by max_frames (hard bound), whatever the signals.
+- Any non-finite present signal (NaN/inf in eos/progress/ending/rms_db)
+  terminates immediately as FAILED_NUMERICAL. Silence must therefore be
+  encoded as a finite low rms_db (e.g. -70), not -inf.
+- Missing progress where the preset requires it latches `uncertain` and
+  suppresses all success stops (pause/recovery path instead).
+- Sustained progress regression (increase > jump_eps over the running
+  minimum, for jump_sustain consecutive frames) latches `uncertain` and
+  suppresses all success stops. This is the repetition guard.
+- RMS activity thresholds carry an absolute floor (rms_floor_db, default
+  -60 dBFS): without it the causal-p90 estimator reactivates on constant
+  silence once the buffer median collapses to the silence value, which
+  breaks stall/pause accounting on long horizons. DEVIATION from Track A
+  v1 (Neon review 2026-12-29): any absolute floor changes behaviour when
+  speech p90 is soft (with -60 dBFS the exit threshold clamps only below
+  p90 < -38 dBFS, the enter threshold below p90 < -46 dBFS); preset B is
+  therefore "Track A v1 + floor/stall guard", not bit-exact v1. The
+  winsorized-p90 median collapse on >50%-quiet histories is retained
+  Track-A behaviour (parity), documented in _winsorized_p90.
+- RMS silence stops are vetoed while progress_remaining > veto_eps (the
+  learned analogue of Track A's EOS veto), so a genuine internal pause or a
+  quiet final consonant cannot be cut while the progress head still reports
+  content remaining.
+- Sustained silence with incomplete/uncertain progress beyond pause_budget
+  enters bounded RECOVERY windows (counted attempts); exhausting them ends
+  as FAILED_UNCERTAIN_END. Silence from the very start (never any activity)
+  ends as FAILED_STALLED. Progress incomplete at the hard bound ends as
+  FAILED_BOUNDED, never as success.
+
+Presets (signal subsets, for matched comparisons through one code path):
+  A native-only        eos threshold + countdown (Track-A generator rule)
+  B rms-only           Track A v1 exactly (winsorized causal p90, hangover 12,
+                       min_active 8, min_frames 16) -> COMPLETE_RMS
+  C progress-only      remaining < eps sustained -> COMPLETE_PROGRESS
+  D progress+rms       progress complete + RMS hangover (progress-vetoed)
+                       -> COMPLETE_PROGRESS_RMS
+  E progress+ending+rms  D plus ending-head confirmation (babble can stop)
+                       -> COMPLETE_PROGRESS_RMS
+  F full               E plus native EOS as one vote / veto -> COMPLETE_FULL
+
+ClockTracker is a drop-in replacement for the progress signal (remaining
+estimated from elapsed frames vs a reference duration, as in the C2 clock
+baseline clip(1 - t/t_ref, 0, 1)); feeding its output as
+FrameSignals.progress_remaining runs the identical controller code path,
+which is the matched control for the learned head.
+
+Memory is bounded: the RMS history is a ring buffer of at most
+config.rms_window values; all other state is O(1) counters. No model or
+third-party imports; step() is a pure function of (config, signals so far).
+"""
+from __future__ import annotations
+
+import math
+from collections import deque
+from dataclasses import dataclass, field, replace
+from enum import Enum
+
+__all__ = [
+    "State",
+    "TerminationReason",
+    "FrameSignals",
+    "StepResult",
+    "ControllerConfig",
+    "StreamingController",
+    "ClockTracker",
+    "clock_remaining",
+    "preset_config",
+    "PRESET_ALIASES",
+]
+
+FPS = 12.5  # UPB latent frame rate (frames per second); 12f hangover = 0.96 s
+
+
+class State(Enum):
+    STARTING = "STARTING"
+    SPEAKING = "SPEAKING"
+    INTERNAL_PAUSE = "INTERNAL_PAUSE"
+    CONTENT_COMPLETE = "CONTENT_COMPLETE"
+    FINALIZING = "FINALIZING"
+    RECOVERY = "RECOVERY"
+    FINISHED = "FINISHED"
+    FAILED = "FAILED"
+
+
+class TerminationReason(Enum):
+    COMPLETE_NATIVE_EOS = "COMPLETE_NATIVE_EOS"
+    COMPLETE_PROGRESS = "COMPLETE_PROGRESS"
+    COMPLETE_PROGRESS_RMS = "COMPLETE_PROGRESS_RMS"
+    COMPLETE_FULL = "COMPLETE_FULL"
+    # Track-A v1 rms-only hangover stop (preset B). Kept distinct from
+    # COMPLETE_PROGRESS_RMS so rms-only results are never read as
+    # progress-confirmed.
+    COMPLETE_RMS = "COMPLETE_RMS"
+    FAILED_BOUNDED = "FAILED_BOUNDED"
+    FAILED_NUMERICAL = "FAILED_NUMERICAL"
+    FAILED_STALLED = "FAILED_STALLED"
+    FAILED_UNCERTAIN_END = "FAILED_UNCERTAIN_END"
+
+
+@dataclass
+class FrameSignals:
+    """Per-frame inference signals read by the controller.
+
+    eos_logit:           native EOS logit (out_eos on z), or None if absent.
+    progress_remaining:  learned remaining-content fraction in [0, 1] with
+                         frame-start semantics (value at the start of this
+                         frame), or None if the head is unavailable/absent.
+    ending_logit:        acoustic-ending head logit (high = acoustic done),
+                         or None if absent.
+    rms_db:              decoded-audio RMS of this frame in dBFS (finite;
+                         use a low finite value such as -70 for silence).
+
+    Serving contract (Neon review 2026-12-29 — wiring hazards):
+    - progress_remaining MUST be post-sigmoid head output on z_cond.float()
+      (the training-time input of the C2 progress head); ending_logit MUST
+      be the raw (pre-sigmoid) ending-head logit on the same z_cond.float().
+      Passing a raw progress logit instead of the sigmoid output fails
+      closed (out-of-range -> FAILED_NUMERICAL), never silently clamps
+      beyond a 1e-4 tolerance.
+    - eos_logit under CFG is out_eos(z_guided) (the serving-loop value);
+      document which branch a deployment feeds — the controller does not
+      recompute it.
+    - rms_db for frame t is available only AFTER sampling/decoding frame t,
+      while progress/ending for frame t are computed from z before frame t
+      is sampled. Callers must step() once per emitted frame in that order;
+      StepResult.frame (inclusive index of the frame just consumed) is the
+      stop index a serving loop should break on after emitting that frame.
+    frame_index:         caller-supplied frame counter (the controller also
+                         keeps its own count and uses the larger of the two
+                         for the hard bound, so a stuck index still bounds).
+    """
+
+    eos_logit: float | None = None
+    progress_remaining: float | None = None
+    ending_logit: float | None = None
+    rms_db: float = -80.0
+    frame_index: int = 0
+
+
+@dataclass(frozen=True)
+class StepResult:
+    state: State
+    should_stop: bool
+    reason: TerminationReason | None = None
+    frame: int = -1  # controller-effective index of the frame just consumed
+
+
+def clock_remaining(frame_index: int, reference_frames: int) -> float:
+    """Clock-baseline remaining fraction: clip(1 - t/t_ref, 0, 1).
+
+    Same formula as the C2 free-running clock baseline (c2_auc.py)."""
+    if reference_frames <= 0:
+        raise ValueError(f"reference_frames must be > 0, got {reference_frames}")
+    return min(1.0, max(0.0, 1.0 - frame_index / reference_frames))
+
+
+class ClockTracker:
+    """Drop-in progress-signal replacement estimated from elapsed frames.
+
+    Stateless given the frame index: step(t) == clock_remaining(t, ref).
+    Construct with reference_frames, or reference_seconds at FPS=12.5.
+    Feed the output as FrameSignals.progress_remaining to run the identical
+    controller code path with the clock instead of the learned head.
+    """
+
+    def __init__(self, reference_frames: int | None = None,
+                 reference_seconds: float | None = None, fps: float = FPS):
+        if reference_frames is None:
+            if reference_seconds is None:
+                raise ValueError("ClockTracker needs reference_frames or reference_seconds")
+            reference_frames = max(1, int(round(reference_seconds * fps)))
+        if reference_frames <= 0:
+            raise ValueError(f"reference_frames must be > 0, got {reference_frames}")
+        self.reference_frames = int(reference_frames)
+
+    def step(self, frame_index: int) -> float:
+        return clock_remaining(frame_index, self.reference_frames)
+
+    __call__ = step
+
+    def signals(self, base: FrameSignals) -> FrameSignals:
+        """Return a copy of `base` with progress_remaining from the clock."""
+        return replace(base, progress_remaining=self.step(base.frame_index))
+
+
+def _median(sorted_vals: list[float]) -> float:
+    n = len(sorted_vals)
+    mid = n // 2
+    if n % 2:
+        return sorted_vals[mid]
+    return 0.5 * (sorted_vals[mid - 1] + sorted_vals[mid])
+
+
+def _percentile(sorted_vals: list[float], q: float) -> float:
+    """Linear-interpolation percentile (numpy default semantics), sorted input."""
+    n = len(sorted_vals)
+    if n == 1:
+        return sorted_vals[0]
+    rank = q * (n - 1)
+    lo = int(math.floor(rank))
+    hi = min(lo + 1, n - 1)
+    frac = rank - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def _winsorized_p90(values) -> float:
+    """Track-A winsorized causal p90: cap at 3*median, then 90th percentile."""
+    svals = sorted(values)
+    med = _median(svals)
+    if med > 0:
+        cap = 3.0 * med
+        svals = [v if v < cap else cap for v in svals]
+    return _percentile(svals, 0.90)
+
+
+@dataclass
+class ControllerConfig:
+    """Configuration for StreamingController. Use preset_config(name) for the
+    matched-comparison presets A-F, then override individual fields with
+    dataclasses.replace as needed (e.g. a smaller max_frames in tests)."""
+
+    name: str = "custom"
+    # Signal subset actually used for decisions. Present-but-unused signals
+    # are still finite-checked (fail closed); missing *unused* signals are
+    # inert. Missing *required* progress latches `uncertain` (see module doc).
+    use_eos: bool = False
+    use_progress: bool = False
+    use_ending: bool = False
+    use_rms: bool = False
+    # Hard bound: step() always terminates by this frame.
+    max_frames: int = 750  # 60 s at 12.5 fps
+    # Native EOS (preset A rule, replicated from controller_gen.py).
+    eos_threshold: float = 0.0
+    eos_countdown: int = 5
+    # Track-A veto: rms hangover vote blocked while eos_logit <= eos_veto
+    # (only when use_eos and eos_veto is not None; preset F sets -8.0).
+    eos_veto: float | None = None
+    # RMS activity (Track A v1 defaults).
+    hangover: int = 12
+    min_active: int = 8
+    min_frames: int = 16
+    rms_window: int = 512       # ring-buffer bound for the p90 history
+    rms_enter_ratio: float = 0.12   # inactive -> active above 0.12 * p90
+    rms_exit_ratio: float = 0.05    # active -> inactive below 0.05 * p90
+    rms_floor_db: float = -60.0     # absolute floor on both thresholds (deviation, see module doc)
+    # Progress head.
+    progress_eps: float = 0.05      # remaining <= eps counts as complete
+    progress_sustain: int = 3       # consecutive frames <= eps required
+    progress_warmup_frames: int = 3  # initial tracker frames excluded from min/jump stats
+    veto_eps: float = 0.05          # rms stop vetoed while remaining > veto_eps
+    # Ending head.
+    ending_threshold: float = 0.0   # logit above this counts as acoustic done
+    ending_sustain: int = 3
+    # Pause / recovery / stall.
+    pause_budget: int = 50          # 4.0 s of silence tolerated in a pause
+    recovery_window: int = 25       # frames per recovery attempt (2.0 s)
+    max_recovery_attempts: int = 2
+    # Progress-regression (repetition) guard.
+    jump_eps: float = 0.15
+    jump_sustain: int = 5
+
+    def __post_init__(self):
+        if self.max_frames <= 0:
+            raise ValueError("max_frames must be > 0")
+        if self.hangover <= 0 or self.min_active < 0 or self.min_frames < 0:
+            raise ValueError("hangover > 0 and min_active/min_frames >= 0 required")
+        if self.progress_sustain <= 0 or self.ending_sustain <= 0:
+            raise ValueError("sustain counts must be > 0")
+        if self.rms_window <= 0:
+            raise ValueError("rms_window must be > 0")
+        if self.pause_budget < 0 or self.recovery_window <= 0 or self.max_recovery_attempts < 0:
+            raise ValueError("pause_budget >= 0, recovery_window > 0, attempts >= 0 required")
+        if not (0.0 <= self.progress_eps <= 1.0 and 0.0 <= self.veto_eps <= 1.0):
+            raise ValueError("progress_eps/veto_eps must lie in [0, 1]")
+        if not (math.isfinite(self.jump_eps) and 0.0 < self.jump_eps <= 1.0):
+            raise ValueError("jump_eps must be finite and in (0, 1]")
+        if self.jump_sustain < 1 or self.progress_warmup_frames < 0:
+            raise ValueError("jump_sustain >= 1 and progress_warmup_frames >= 0 required")
+        if not math.isfinite(self.ending_threshold):
+            raise ValueError("ending_threshold must be finite")
+        if self.eos_veto is not None and not math.isfinite(self.eos_veto):
+            raise ValueError("eos_veto must be finite or None")
+        if not (math.isfinite(self.rms_enter_ratio) and math.isfinite(self.rms_exit_ratio)
+                and 0.0 < self.rms_exit_ratio <= self.rms_enter_ratio):
+            raise ValueError("rms ratios must be finite with 0 < exit <= enter")
+        if not math.isfinite(self.rms_floor_db):
+            raise ValueError("rms_floor_db must be finite")
+        if not math.isfinite(self.eos_threshold) or self.eos_countdown < 0:
+            raise ValueError("eos_threshold finite and eos_countdown >= 0 required")
+
+    @classmethod
+    def preset(cls, name: str) -> "ControllerConfig":
+        return preset_config(name)
+
+
+PRESET_ALIASES = {
+    "a": "A", "native": "A", "native_only": "A", "native-only": "A",
+    "b": "B", "rms": "B", "rms_only": "B", "rms-only": "B", "tracka": "B",
+    "c": "C", "progress": "C", "progress_only": "C", "progress-only": "C",
+    "d": "D", "progress_rms": "D", "progress+rms": "D",
+    "e": "E", "progress_ending_rms": "E", "progress+ending+rms": "E",
+    "f": "F", "full": "F",
+}
+
+
+def preset_config(name: str, **overrides) -> ControllerConfig:
+    """Matched-comparison presets A-F (see module docstring for semantics)."""
+    key = PRESET_ALIASES.get(str(name).strip().lower())
+    if key is None:
+        raise ValueError(f"unknown preset {name!r}; aliases: {sorted(PRESET_ALIASES)}")
+    base = ControllerConfig(name=key)
+    if key == "A":  # native-only: threshold + countdown, no other gates
+        cfg = replace(base, use_eos=True, min_frames=0, min_active=0)
+    elif key == "B":  # Track A v1 exactly
+        cfg = replace(base, use_rms=True)  # hangover 12 / min_active 8 / min_frames 16 defaults
+    elif key == "C":
+        cfg = replace(base, use_progress=True)
+    elif key == "D":
+        cfg = replace(base, use_progress=True, use_rms=True)
+    elif key == "E":
+        cfg = replace(base, use_progress=True, use_ending=True, use_rms=True)
+    else:  # F: full, eos as one vote + Track-A-style veto (ONF used -8)
+        cfg = replace(base, use_eos=True, use_progress=True, use_ending=True,
+                      use_rms=True, eos_veto=-8.0)
+    cfg.name = key
+    return replace(cfg, **overrides) if overrides else cfg
+
+
+def _progress_reason(cfg: ControllerConfig) -> TerminationReason:
+    if cfg.use_eos and cfg.use_ending and cfg.use_rms:
+        return TerminationReason.COMPLETE_FULL
+    if cfg.use_rms or cfg.use_ending:
+        return TerminationReason.COMPLETE_PROGRESS_RMS
+    return TerminationReason.COMPLETE_PROGRESS
+
+
+class StreamingController:
+    """Streaming stopping controller. Feed one FrameSignals per frame via
+    step(); it returns (state, should_stop, reason) as a StepResult tuple.
+
+    Once terminal (FINISHED/FAILED) the result latches: further step() calls
+    return the same terminal result unchanged. Counters are public read-only
+    diagnostics (active_frames, silence_run, recovery_attempts, uncertain,
+    last_active_frame, rms_buffer_len)."""
+
+    def __init__(self, config: ControllerConfig):
+        self.config = config
+        self._seen = 0                      # internal frame count (next index)
+        self._terminal: StepResult | None = None
+        # RMS activity (Track A estimator, ring-buffered history).
+        self._rms_hist: deque = deque(maxlen=config.rms_window)
+        self._rms_active = False
+        self.active_frames = 0
+        self.silence_run = 0
+        self.last_active_frame: int | None = None
+        self._active_now = False
+        # Progress tracking.
+        self._progress_run = 0              # consecutive frames <= eps
+        self._progress_min: float | None = None
+        self._jump_run = 0
+        self.uncertain = False              # latched; suppresses all success
+        # Ending tracking.
+        self._ending_run = 0
+        # Native EOS countdown (Track A semantics; -1 = not armed).
+        self._last_eos: float | None = None
+        self._eos_cd = -1
+        self._eos_expiries = 0  # diagnostic count of countdown completions
+        # Recovery.
+        self.recovery_attempts = 0
+        self._recovery_active = False
+        self._recovery_left = 0
+
+    @property
+    def rms_buffer_len(self) -> int:
+        return len(self._rms_hist)
+
+    @property
+    def terminal(self) -> bool:
+        return self._terminal is not None
+
+    def _finish(self, state: State, reason: TerminationReason, frame: int = -1) -> StepResult:
+        self._terminal = StepResult(state, True, reason, frame=frame)
+        return self._terminal
+
+    def _update_rms(self, rms_db: float, t: int) -> None:
+        cfg = self.config
+        lin = 10.0 ** (rms_db / 20.0)
+        self._rms_hist.append(lin)
+        p90 = _winsorized_p90(self._rms_hist)
+        floor_lin = 10.0 ** (cfg.rms_floor_db / 20.0)
+        if self._rms_active and lin < max(cfg.rms_exit_ratio * p90, floor_lin):
+            self._rms_active = False
+        elif not self._rms_active and lin > max(cfg.rms_enter_ratio * p90, floor_lin):
+            self._rms_active = True
+        self._active_now = self._rms_active
+        if self._rms_active:
+            self.active_frames += 1
+            self.silence_run = 0
+            self.last_active_frame = t
+        else:
+            self.silence_run += 1
+
+    def _update_progress(self, prog: float | None, t: int = 0) -> None:
+        cfg = self.config
+        if prog is None:  # required signal missing -> uncertain, no success
+            self.uncertain = True
+            self._progress_run = 0
+            self._jump_run = 0
+            return
+        if t < cfg.progress_warmup_frames:
+            # Tracker warm-up: lead-in frames (often a saturated ~1.0) must
+            # not poison the running minimum used by the jump guard.
+            if prog <= cfg.progress_eps:
+                self._progress_run += 1
+            else:
+                self._progress_run = 0
+            return
+        if self._progress_min is None or prog < self._progress_min:
+            self._progress_min = prog
+            self._jump_run = 0
+        elif prog > self._progress_min + cfg.jump_eps:
+            self._jump_run += 1
+            if self._jump_run >= cfg.jump_sustain:
+                self.uncertain = True
+        else:
+            self._jump_run = 0
+        if prog <= cfg.progress_eps:
+            self._progress_run += 1
+        else:
+            self._progress_run = 0
+
+    def _update_ending(self, ending: float | None) -> None:
+        cfg = self.config
+        if ending is None:  # required signal missing -> uncertain (fail closed)
+            self.uncertain = True
+            self._ending_run = 0
+            return
+        if ending > cfg.ending_threshold:
+            self._ending_run += 1
+        else:
+            self._ending_run = 0
+
+    def _update_eos(self, eos: float | None) -> bool:
+        """Track-A countdown (parity with controller_gen.py: arm on the first
+        frame above threshold, decrement every frame, so countdown N fires
+        at t_cross+N-1 and N=0 fires identically to N=1; a missing eos
+        freezes the countdown — step() latches `uncertain` separately).
+        Returns True on frames where the countdown has completed AND eos is
+        currently above threshold. If eos drops at/below threshold while
+        the countdown sits at 0, the expiry is voided and the countdown is
+        re-armable (no sticky-0 reuse for preset F's eos vote)."""
+        cfg = self.config
+        if eos is None:
+            return False
+        if eos > cfg.eos_threshold and self._eos_cd < 0:
+            self._eos_cd = cfg.eos_countdown
+        if self._eos_cd > 0:
+            self._eos_cd -= 1
+        if self._eos_cd == 0:
+            if eos <= cfg.eos_threshold:
+                self._eos_cd = -1  # stale expiry voided; re-armable
+                return False
+            self._eos_expiries += 1
+            return True
+        return False
+
+    def _progress_complete(self) -> bool:
+        return self._progress_run >= self.config.progress_sustain
+
+    def _update_recovery(self) -> TerminationReason | None:
+        """Bounded recovery on sustained silence with incomplete/uncertain
+        progress. Returns FAILED_UNCERTAIN_END when attempts are exhausted."""
+        cfg = self.config
+        incomplete = not self._progress_complete()
+        if self._recovery_active:
+            if self._active_now:
+                self._recovery_active = False  # speech resumed; attempt counted
+                self._recovery_left = 0
+                return None
+            self._recovery_left -= 1
+            if self._recovery_left > 0:
+                return None
+            if self.recovery_attempts >= cfg.max_recovery_attempts:
+                return TerminationReason.FAILED_UNCERTAIN_END
+            self.recovery_attempts += 1
+            self._recovery_left = cfg.recovery_window
+            return None
+        if (self.silence_run > cfg.pause_budget and self.active_frames > 0
+                and (incomplete or self.uncertain or self._progress_complete())):
+            if self.recovery_attempts >= cfg.max_recovery_attempts:
+                return TerminationReason.FAILED_UNCERTAIN_END
+            self.recovery_attempts += 1
+            self._recovery_active = True
+            self._recovery_left = cfg.recovery_window
+        return None
+
+    def _success_reason(self, t: int, prog: float | None,
+                        eos_expired_now: bool) -> TerminationReason | None:
+        cfg = self.config
+        if self.uncertain:
+            return None  # uncertain suppresses every success path (fail closed)
+        min_ok = t >= cfg.min_frames
+        if cfg.use_progress:
+            if not min_ok:
+                return None
+            if cfg.use_rms and self.active_frames < cfg.min_active:
+                return None
+            eos_vetoed = (cfg.use_eos and cfg.eos_veto is not None
+                          and self._last_eos is not None
+                          and self._last_eos <= cfg.eos_veto)
+            hangover_met = (cfg.use_rms and self.silence_run >= cfg.hangover
+                            and not eos_vetoed)
+            ending_met = cfg.use_ending and self._ending_run >= cfg.ending_sustain
+            # EOS vote: countdown completed AND eos currently above threshold
+            # (a stale latched expiry from an earlier spike does not confirm).
+            eos_vote = (cfg.use_eos and self._eos_cd == 0
+                        and self._last_eos is not None
+                        and self._last_eos > cfg.eos_threshold)
+            progress_only = not (cfg.use_rms or cfg.use_ending or cfg.use_eos)
+            # Primary: learned content complete + at least one confirmation
+            # (progress-only preset C needs no second signal).
+            if self._progress_complete() and (progress_only or hangover_met
+                                              or ending_met or eos_vote):
+                return _progress_reason(cfg)
+            # RMS path: hangover stop not vetoed by progress (remaining at or
+            # below veto_eps), sustained for >= 2 frames so a single-frame
+            # progress dip during a pause cannot bypass completeness. With
+            # veto_eps == progress_eps this only fires ahead of the sustain
+            # count; a looser veto_eps trades cut risk.
+            if (hangover_met and prog is not None and prog <= cfg.veto_eps
+                    and self._progress_run >= 2):
+                return _progress_reason(cfg)
+            return None
+        if cfg.use_eos and eos_expired_now and min_ok:
+            return TerminationReason.COMPLETE_NATIVE_EOS
+        if (cfg.use_rms and self.silence_run >= cfg.hangover
+                and self.active_frames >= cfg.min_active and min_ok):
+            return TerminationReason.COMPLETE_RMS
+        return None
+
+    def _state(self) -> State:
+        cfg = self.config
+        if self._recovery_active:
+            return State.RECOVERY
+        if self.uncertain:
+            # Never report completion states while uncertain (Neon review).
+            if cfg.use_rms and self.silence_run > 0 and self.active_frames > 0:
+                return State.INTERNAL_PAUSE
+            return State.SPEAKING
+        if cfg.use_progress and self._progress_complete():
+            confirming = (self._ending_run > 0 or self._eos_cd > 0
+                          or (cfg.use_rms and self.silence_run > 0))
+            return State.FINALIZING if confirming else State.CONTENT_COMPLETE
+        has_spoken = (self.active_frames > 0 if cfg.use_rms
+                      else self._progress_min is not None and self._progress_min < 1.0)
+        if cfg.use_rms and self.silence_run > 0 and self.active_frames > 0:
+            return State.INTERNAL_PAUSE
+        if not has_spoken and self._seen <= 1:
+            return State.STARTING
+        if not has_spoken and cfg.use_rms:
+            return State.STARTING
+        return State.SPEAKING
+
+    def step(self, signals: FrameSignals) -> StepResult:
+        if self._terminal is not None:
+            return self._terminal
+        cfg = self.config
+        # Fail closed on any non-finite present signal, used or not.
+        for val in (signals.eos_logit, signals.progress_remaining,
+                    signals.ending_logit, signals.rms_db):
+            if val is not None and not math.isfinite(val):
+                return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL,
+                                    frame=self._seen)
+        try:
+            caller_idx = int(signals.frame_index)
+        except (TypeError, ValueError, OverflowError):
+            return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL,
+                                frame=self._seen)
+        # Effective frame: caller's index, but never behind our own count.
+        t = max(caller_idx, self._seen)
+        self._seen = t + 1
+        self._last_eos = signals.eos_logit
+        prog = signals.progress_remaining
+        if prog is not None:
+            prog = float(prog)
+            if prog < -1e-4 or prog > 1.0 + 1e-4:
+                # Out-of-range by more than float noise: almost certainly a
+                # raw logit wired where post-sigmoid output belongs. Fail
+                # closed; never silently clamp a serving-contract violation.
+                return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL, frame=t)
+            prog = min(1.0, max(0.0, prog))
+        if cfg.use_rms:
+            if signals.rms_db is None:
+                return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL, frame=t)
+            rms_val = float(signals.rms_db)
+            if rms_val < -200.0 or rms_val > 50.0:
+                return self._finish(State.FAILED, TerminationReason.FAILED_NUMERICAL, frame=t)
+            self._update_rms(rms_val, t)
+        if cfg.use_eos and signals.eos_logit is None:
+            self.uncertain = True  # required signal missing: no success path
+        if cfg.use_progress:
+            self._update_progress(prog, t)
+        if cfg.use_ending:
+            self._update_ending(signals.ending_logit)
+        eos_expired_now = self._update_eos(signals.eos_logit) if cfg.use_eos else False
+        # Never spoke + sustained silence: stalled, not a pause.
+        if cfg.use_rms and self.active_frames == 0 and self.silence_run > cfg.pause_budget:
+            return self._finish(State.FAILED, TerminationReason.FAILED_STALLED, frame=t)
+        if cfg.use_rms and cfg.use_progress:
+            failed = self._update_recovery()
+            if failed is not None:
+                return self._finish(State.FAILED, failed, frame=t)
+        reason = self._success_reason(t, prog, eos_expired_now)
+        if reason is not None:
+            return self._finish(State.FINISHED, reason, frame=t)
+        if t >= cfg.max_frames - 1:  # hard bound; incomplete here is failure
+            return self._finish(State.FAILED, TerminationReason.FAILED_BOUNDED, frame=t)
+        return StepResult(self._state(), False, None, frame=t)
+
+===== FILE: upbn/objective3.py lines 88-363 =====
+def _backbone_z(fl, x: torch.Tensor, prefix: torch.Tensor, T_audio: int) -> torch.Tensor:
+    out = fl.out_norm(fl.transformer(x, model_state=None))
+    if fl.z_proj is not None:
+        out = fl.z_proj(out)
+    idx = prefix[:, None] + torch.arange(T_audio, device=out.device)[None, :]
+    return out.gather(1, idx[:, :, None].expand(-1, -1, out.shape[-1]))
+
+
+def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    is_eos = ~mask
+    is_eos[:, 0] = False
+    logits = fl.out_eos(z).squeeze(-1)
+    loss = ((is_eos * F.softplus(-logits) + (~is_eos) * F.softplus(logits)) * shifted).sum() / shifted.sum().clamp_min(1)
+    return loss, logits
+
+
+def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
+                 force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None,
+                 guided_weight=0.0, guided_cfg=2.0, progress_heads=None, progress_weight=0.0,
+                 ending_weight=0.0):
+    """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
+    optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
+    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w} plus the
+    optional r8 keys "vel_weight" (default 0) and "vel_null_prob" (default 0, see below).
+    `voice_dropout_rows` (B,) gives each row its own voice-dropout probability (donor rows against replay rows); it
+    consumes the same random draw as the scalar whenever the scalar would draw, and one draw when only the per-row
+    probabilities are non-zero.
+
+    The anchor (docs/SUPERVISED_TRACK.md section 28, ANCHOR-EOS) runs the frozen parent on the SAME inputs and the
+    SAME dropout draws (the teacher pass restores both RNG snapshots, so it never shifts the student's stream) and
+    adds z_weight * anchor_z + eos_weight * anchor_eos on the selected rows only; either weight may be 0 (EOS-only
+    anchoring leaves the z term computed but unweighted). With vel_weight > 0 the frozen parent's instantaneous
+    velocity is matched too (`anchor_vel_term`, same interpolant point for student and teacher, per-dimension
+    units like the native flow term; the velocity noise/time and the null-row draw come from a domain-separated
+    local Generator seeded by one draw from the restored-RNG block, so the student's stream and the native
+    flow/EOS terms are bit-identical to the vel_weight = 0 path and the velocity draws alias no later stream
+    segment). With vel_null_prob > 0 a random subset of the anchor rows additionally gets a sliced
+    student/teacher pass (only the drawn rows) with keep_text forced off, anchoring the unconditional velocity
+    branch that cfg serving combines (`anchor_vel_null`, scaled by the drawn fraction n_null/n_anchor so its
+    expected weight is vel_null_prob * vel_weight at any replay row count); text embeddings are reused from the
+    conditioned pass, which is exact because `assemble` writes no text token for a dropped row. LIMIT: the
+    z/EOS anchors and the guided combination itself are still not anchored -- only the conditioned pass (per-row
+    random text/voice dropouts shared with the teacher) and, when vel_null_prob > 0, the unconditional velocity
+    on the drawn subset are matched. With the anchor active the metrics carry
+    `anchor_eos_ratio` = anchor_eos / (eos_weight * eos), the section-28 lambda-calibration audit ratio (0 when the
+    denominator is 0); with no anchor the returned dict and total are exactly as before.
+
+    Guided-EOS supervision (2026-12-28, D3): with guided_weight > 0 an
+    unconditional pass (keep_text=keep_voice=False, the bos-only row
+    serving combines -- verified against the serving recording loop)
+    runs on the same teacher-forced history, sliced to the rows whose
+    conditioned branch kept both text and voice (dropped rows define
+    no serving guided logit), under body_rng restore so both branches
+    share backbone draws and the training stream is untouched. BCE is
+    added on out_eos(z_guided) with z_guided = z_null + guided_cfg *
+    (z_cond - z_null) -- the exact logit serving thresholds -- and the
+    detached unconditional-branch BCE is reported as `eos_null`.
+    Gradients flow through both branches and the head. guided_weight=0
+    (default) is bit-identical to the pre-D3 objective.
+
+    C2 progress supervision (2026-12-29, SHOOTOUT_PREREG): with
+    progress_weight > 0 (resp. ending_weight > 0) a linear head on z
+    predicts the per-frame remaining-content fraction (sigmoid + masked
+    MSE against batch["progress_remaining"]) resp. acoustic completion
+    (BCE against batch["acoustic_done"]); batches carry per-frame masks
+    ("progress_mask" / "ending_mask") from the alignment label builder.
+    Only rows whose text was kept supervise (a dropped-text row defines
+    no linguistic progress), and only masked-in frames count. Both
+    weights 0 (default) attach nothing and are bit-identical to the
+    pre-C2 objective. Heads are trainer-side diagnostics: they are not
+    part of the checkpointed model state dict (acquire3 saves them under
+    their own payload key) and carry no serving stop authority here."""
+    from functools import partial
+    if not math.isfinite(guided_weight) or guided_weight < 0:
+        raise ValueError(f"guided_weight must be finite and >= 0, got {guided_weight}")
+    if not math.isfinite(guided_cfg) or guided_cfg <= 0:
+        raise ValueError(f"guided_cfg must be finite and > 0, got {guided_cfg}")
+    if not math.isfinite(eos_weight) or eos_weight < 0:
+        raise ValueError(f"eos_weight must be finite and >= 0, got {eos_weight}")
+    if not math.isfinite(progress_weight) or progress_weight < 0:
+        raise ValueError(f"progress_weight must be finite and >= 0, got {progress_weight}")
+    if not math.isfinite(ending_weight) or ending_weight < 0:
+        raise ValueError(f"ending_weight must be finite and >= 0, got {ending_weight}")
+    if progress_weight > 0 or ending_weight > 0:
+        if not isinstance(progress_heads, dict):
+            raise ValueError("progress/ending weights > 0 require progress_heads dict of linear heads")
+        if progress_weight > 0 and ("progress" not in progress_heads or "progress_remaining" not in batch or "progress_mask" not in batch):
+            raise ValueError("progress_weight > 0 requires progress_heads['progress'] and batch progress_remaining/progress_mask")
+        if ending_weight > 0 and ("ending" not in progress_heads or "acoustic_done" not in batch or "ending_mask" not in batch):
+            raise ValueError("ending_weight > 0 requires progress_heads['ending'] and batch acoustic_done/ending_mask")
+
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    B, T, _ = normalized.shape
+    enc_rng = rng_snapshot(normalized.device)
+    text_emb = enc(batch["pack"])
+    if force_null:
+        keep_text = keep_voice = torch.zeros(B, dtype=torch.bool)
+    else:
+        keep_text = torch.rand(B) >= text_dropout if text_dropout > 0 else torch.ones(B, dtype=torch.bool)
+        if voice_dropout_rows is not None and (voice_dropout > 0 or bool((voice_dropout_rows > 0).any())):
+            keep_voice = torch.rand(B) >= voice_dropout_rows.to(torch.float32).cpu()
+        else:
+            keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+    history = normalized
+    if history_noise > 0 and model.training:
+        history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)
+    lens, voice, vframes = batch["pack"]["lengths"], batch["voice"], batch["voice_frames"]
+    body_rng = rng_snapshot(normalized.device)                 # for the anchor teacher: same draws in the backbone too
+    x, prefix = assemble(fl, history, text_emb, lens, voice, vframes, keep_text, keep_voice)
+    z = _backbone_z(fl, x, prefix, T)
+    mask = batch["mask"]
+    eos_loss, eos_logits = _eos_loss(fl, z, mask)
+    sel_z, target = z[mask].float(), normalized[mask].float()
+    if fbm > 1:
+        sel_z, target = sel_z.repeat(fbm, 1), target.repeat(fbm, 1)
+    vec, metrics, _ = model.flow.loss(partial(fl.flow_net, sel_z), torch.randn_like(target), target)
+    flow_loss = vec.mean()
+    total = flow_loss
+    if eos_weight > 0:                       # never attach 0.0 * eos_loss to the graph
+        total = total + eos_weight * eos_loss
+    guided_loss = None
+    eos_null_value = None
+    guided_rows = 0
+    if guided_weight > 0:
+        eligible = keep_text & keep_voice    # only fully conditioned rows define a serving guided logit
+        guided_rows = int(eligible.sum())
+        if guided_rows > 0:
+            _gsnap = rng_snapshot(normalized.device)
+            _idx_dev, _idx_cpu = eligible.to(normalized.device), eligible.cpu()
+            _false = torch.zeros(guided_rows, dtype=torch.bool, device=keep_text.device)
+            rng_restore(body_rng)            # the null pass shares the conditioned pass's backbone draws
+            _nx, _nprefix = assemble(fl, history[_idx_dev], text_emb[_idx_dev], lens[_idx_cpu],
+                                     voice[_idx_dev], vframes[_idx_cpu], _false, _false)
+            _nz = _backbone_z(fl, _nx, _nprefix, T)
+            rng_restore(_gsnap)
+            guided_loss, _ = _eos_loss(fl, _nz + guided_cfg * (z[_idx_dev] - _nz), mask[_idx_dev])
+            total = total + guided_weight * guided_loss
+            with torch.no_grad():            # telemetry only: watch for null-branch drift (Neon review)
+                eos_null_value = float(_eos_loss(fl, _nz, mask[_idx_dev])[0].detach())
+    progress_loss = ending_loss = None
+    progress_frames = ending_frames = 0
+    if progress_weight > 0 or ending_weight > 0:
+        keep_t = keep_text.to(mask.device)
+        if progress_weight > 0:
+            pm = batch["progress_mask"].to(mask.device) & mask & keep_t[:, None]
+            progress_frames = int(pm.sum())
+            if progress_frames > 0:   # index first (sel_z pattern): dtype-safe, masked NaNs never enter
+                pred = torch.sigmoid(progress_heads["progress"](z[pm].float())).squeeze(-1)
+                tgt = batch["progress_remaining"].to(device=z.device, dtype=torch.float32)[pm]
+                progress_loss = ((pred - tgt) ** 2).mean()
+                total = total + progress_weight * progress_loss
+        if ending_weight > 0:
+            em = batch["ending_mask"].to(mask.device) & mask & keep_t[:, None]
+            ending_frames = int(em.sum())
+            if ending_frames > 0:
+                logits_e = progress_heads["ending"](z[em].float()).squeeze(-1)
+                tgt_e = batch["acoustic_done"].to(device=z.device, dtype=torch.float32)[em]
+                ending_loss = F.binary_cross_entropy_with_logits(logits_e, tgt_e)
+                total = total + ending_weight * ending_loss
+    dim = target.shape[-1]
+    out = {"flow": float(flow_loss.detach()), "eos": float(eos_loss.detach()),
+           **({"eos_guided": float(guided_loss.detach()), "eos_null": eos_null_value,
+               "guided_rows": guided_rows} if guided_loss is not None else {}),
+           **({"progress": float(progress_loss.detach()) if progress_loss is not None else None,
+               "ending": float(ending_loss.detach()) if ending_loss is not None else None,
+               "progress_frames": progress_frames, "ending_frames": ending_frames}
+              if (progress_weight > 0 or ending_weight > 0) else {}),
+           "flow_diag": float(metrics["flow_diag"].detach()) / dim,
+           "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
+           "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}
+    if anchor is not None and bool(anchor["rows"].any()):
+        vel_weight = float(anchor.get("vel_weight", 0.0))       # r8: absent in pre-r8 anchor dicts, where it was off
+        vel_null_prob = float(anchor.get("vel_null_prob", 0.0))
+        if not math.isfinite(vel_weight) or vel_weight < 0:
+            raise ValueError(f"anchor vel_weight must be finite and >= 0, got {vel_weight}")
+        if not 0.0 <= vel_null_prob <= 1.0:
+            raise ValueError(f"anchor vel_null_prob must be in [0, 1], got {vel_null_prob}")
+        if vel_null_prob > 0 and vel_weight == 0:
+            raise ValueError("anchor vel_null_prob needs vel_weight > 0 (it only adds an unconditional pass to the velocity anchor)")
+        after = rng_snapshot(normalized.device)
+        with torch.no_grad():
+            rng_restore(enc_rng)                               # the frozen encoder sees the same dropout draws
+            t_emb = anchor["enc"](batch["pack"])
+            rng_restore(body_rng)                              # and the same draws in the backbone, if it has any
+            tx, tprefix = assemble(anchor["model"].flow_lm, history, t_emb, lens, voice, vframes, keep_text, keep_voice)
+            tz = _backbone_z(anchor["model"].flow_lm, tx, tprefix, T)
+            t_logits = anchor["model"].flow_lm.out_eos(tz).squeeze(-1)
+        vel_noise = vel_t = vel_null_noise = vel_null_t = vel_null_rows = None
+        rows_cpu = anchor["rows"].detach().cpu()
+        if vel_weight > 0:
+            # Domain-separated local generator (Neon #8): one int64 seed is drawn from the restored stream and
+            # rewound, then every velocity draw comes from a private Generator seeded by it. The student's
+            # stream (CPU and CUDA: rng_snapshot always saves both) is bit-identical after the block, and the
+            # velocity draws alias no segment of any later global-stream consumer (they come from the local
+            # generator, not from re-reading the rewound segment). The seed advances every step because the
+            # native draws between steps advance the stream the seed is drawn from.
+            rng_restore(after)
+            seed = int(torch.randint(0, 2**62, (1,), dtype=torch.int64).item()) ^ 0x5EED5EED
+            gen = torch.Generator(device=normalized.device).manual_seed(seed & ((1 << 63) - 1))
+            sel = mask & anchor["rows"].to(mask.device)[:, None]
+            vel_noise = torch.randn(normalized[sel].shape, dtype=torch.float32, device=normalized.device, generator=gen)  # randn_like(x, generator=) equivalent; portable to torch builds without that kwarg
+            vel_t = torch.rand((int(sel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
+            if vel_null_prob > 0:
+                draw = torch.rand(rows_cpu.shape[0], device=normalized.device, generator=gen)
+                vel_null_rows = rows_cpu & (draw.cpu() < vel_null_prob)
+                nsel = mask & vel_null_rows.to(mask.device)[:, None]
+                vel_null_noise = torch.randn(normalized[nsel].shape, dtype=torch.float32, device=normalized.device, generator=gen)
+                vel_null_t = torch.rand((int(nsel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
+            rng_restore(after)
+        else:
+            rng_restore(after)                                 # as before r8: the teacher pass never shifts the stream
+        a_z, a_eos = anchor_terms(z, tz, eos_logits, t_logits, mask, anchor["rows"].to(mask.device))
+        if anchor.get("eos_weight", 0.0) > 0:                   # never attach 0.0 * a_eos to the graph (as for a_z below)
+            total = total + anchor["eos_weight"] * a_eos
+        if anchor.get("z_weight", 0.0) > 0:                     # never attach 0.0 * a_z to the graph (section-28 EOS-only mode)
+            total = total + anchor["z_weight"] * a_z
+        denom = eos_weight * float(eos_loss.detach()) + (guided_weight * float(guided_loss.detach())  # section 28: ratios to the total active EOS supervision (guided included, D3)
+                                                            if guided_loss is not None else 0.0)
+        out.update({"anchor_z": float(a_z.detach()), "anchor_eos": float(a_eos.detach()),
+                    "anchor_eos_ratio": float(a_eos.detach()) / denom if denom > 0 else 0.0,
+                    "anchor_eos_weighted_ratio": anchor.get("eos_weight", 0.0) * float(a_eos.detach()) / denom if denom > 0 else 0.0})
+        if vel_weight > 0:
+            a_vel, vel_rel = anchor_vel_term(model, anchor["model"], z, tz, normalized, mask,
+                                             anchor["rows"].to(mask.device), noise=vel_noise, t=vel_t)
+            total = total + vel_weight * a_vel
+            fdenom = float(flow_loss.detach())                 # ratios of the velocity anchor to the native flow term
+            v = float(a_vel.detach())
+            out.update({"anchor_vel": v,
+                        "anchor_vel_ratio": v / fdenom if fdenom > 0 else 0.0,
+                        "anchor_vel_weighted_ratio": vel_weight * v / fdenom if fdenom > 0 else 0.0,
+                        "anchor_vel_rel": float(vel_rel.detach()) if vel_rel is not None else None})
+            if vel_null_prob > 0:
+                # Sliced null pass (Neon #8): only the drawn rows go through assemble/backbone, so compute and
+                # retained activations scale with n_null, not B. The contribution is scaled by the drawn
+                # fraction n_null/n_anchor, so its expected weight is vel_null_prob * vel_weight times the
+                # per-row term -- invariant to the replay row count (the unscaled form's expected factor was
+                # 1-(1-p)^n_anchor, which silently rescales with batch_size/donor_share). Keys are emitted on
+                # every vel_null_prob > 0 step, including 0-row draws.
+                n_anchor = int(rows_cpu.sum())
+                n_null = int(vel_null_rows.sum()) if vel_null_rows is not None else 0
+                frac = n_null / n_anchor if n_anchor > 0 else 0.0
+                if n_null > 0:
+                    idx_dev, idx_cpu = vel_null_rows.to(mask.device), vel_null_rows
+                    keep_text_sub = torch.zeros(n_null, dtype=torch.bool, device=keep_text.device)
+                    keep_voice_sub = keep_voice[vel_null_rows.to(keep_voice.device)]
+                    rng_restore(body_rng)                      # student/teacher null passes share backbone draws
+                    kx, kprefix = assemble(fl, history[idx_dev], text_emb[idx_dev], lens[idx_cpu],
+                                           voice[idx_dev], vframes[idx_cpu], keep_text_sub, keep_voice_sub)
+                    kz = _backbone_z(fl, kx, kprefix, T)
+                    with torch.no_grad():
+                        rng_restore(body_rng)
+                        ktx, ktprefix = assemble(anchor["model"].flow_lm, history[idx_dev], t_emb[idx_dev], lens[idx_cpu],
+                                                 voice[idx_dev], vframes[idx_cpu], keep_text_sub, keep_voice_sub)
+                        ktz = _backbone_z(anchor["model"].flow_lm, ktx, ktprefix, T)
+                    rng_restore(after)                         # the student's stream is still untouched
+                    a_vel_null, null_rel = anchor_vel_term(
+                        model, anchor["model"], kz, ktz, normalized[idx_dev], mask[idx_dev],
+                        torch.ones(n_null, dtype=torch.bool, device=mask.device),
+                        noise=vel_null_noise, t=vel_null_t)
+                    total = total + vel_weight * frac * a_vel_null
+                    vn = float(a_vel_null.detach())
+                    out.update({"anchor_vel_null": vn,
+                                "anchor_vel_null_ratio": vn / fdenom if fdenom > 0 else 0.0,
+                                "anchor_vel_null_weighted_ratio": vel_weight * frac * vn / fdenom if fdenom > 0 else 0.0,
+                                "anchor_vel_null_rel": float(null_rel.detach()) if null_rel is not None else None,
+                                "anchor_vel_null_rows": n_null, "anchor_vel_null_frac": frac})
+                else:
+                    out.update({"anchor_vel_null": None, "anchor_vel_null_ratio": 0.0,
+                                "anchor_vel_null_weighted_ratio": 0.0, "anchor_vel_null_rel": None,
+                                "anchor_vel_null_rows": 0, "anchor_vel_null_frac": 0.0})
+    out["total"] = float(total.detach())
+    return total, out
+
+
+
+===== FILE: upbn/objective3.py lines 357-441 =====
+                    out.update({"anchor_vel_null": None, "anchor_vel_null_ratio": 0.0,
+                                "anchor_vel_null_weighted_ratio": 0.0, "anchor_vel_null_rel": None,
+                                "anchor_vel_null_rows": 0, "anchor_vel_null_frac": 0.0})
+    out["total"] = float(total.detach())
+    return total, out
+
+
+def anchor_terms(z, tz, eos_logits, t_logits, mask, rows):
+    """Mean squared distance to the frozen parent on the valid audio frames of the selected rows: conditioning
+    vector (per dimension, relative to the parent's mean square so the weight is scale-free) and EOS logit
+    (every slot that carries an EOS target, i.e. the valid frames and the terminal slot). The two terms are
+    independent: with z_weight = 0 (section 28 EOS-only anchoring) the EOS term above is unchanged by any z
+    distance, and slots outside the selected rows or outside the shifted EOS mask contribute nothing."""
+    m = (mask & rows[:, None]).unsqueeze(-1).float()
+    n = m.sum().clamp_min(1)
+    scale = (tz.float().square().mean(-1, keepdim=True) * m).sum() / n
+    a_z = ((z.float() - tz.float()).square().mean(-1, keepdim=True) * m).sum() / n / scale.clamp_min(1e-8)
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    e = (shifted & rows[:, None]).float()
+    a_eos = ((eos_logits.float() - t_logits.float()).square() * e).sum() / e.sum().clamp_min(1)
+    return a_z, a_eos
+
+
+def anchor_vel_term(model, t_model, z, tz, normalized, mask, rows, *, noise, t):
+    """Mean squared instantaneous-velocity distance to the frozen parent on the valid frames of the selected
+    rows, in the same units as `flow_diag_frames`: the student reads its own conditioning `z`, the teacher
+    (under no_grad) reads `tz`, and both read the SAME interpolant x_t = t * x1 + (1 - t) * noise at the same t.
+    Units are per-dimension MSE (mean over frames and latent dims): the native `flow_loss` is likewise
+    per-dimension (the LSD objective sums `flow_diag` over the latent dim and divides by it under the fixed
+    loss weight, as `native_loss3`'s own flow_diag reporting does), so `anchor_vel` and `flow` are directly
+    comparable and a vel_weight is calibrated against the native flow term. `noise` is shaped like the
+    selected x1 frames and `t` is (n_frames, 1). Returns (term, rel) where rel = term / mean(v_teacher^2)
+    is a scale-free diagnostic, None when the teacher velocity is exactly zero or no frame is selected (an
+    exact-zero denominator has no meaningful ratio; these terms are diagnostics, unlike the clamped scale
+    in `anchor_terms`).
+
+    Both flow_net calls are bracketed by an RNG snapshot/restore (student entry state restored before the
+    teacher call and again after it): if a flow net ever gained a stochastic layer in train() mode, student
+    and teacher would still see identical draws and the caller's stream would be untouched."""
+    sel = mask & rows[:, None]
+    if not bool(sel.any()):
+        return z.new_zeros(()), None
+    z_s, z_t, x1 = z[sel].float(), tz[sel].float(), normalized[sel].float()
+    x_t = t * x1 + (1.0 - t) * noise
+    state = rng_snapshot(z.device)
+    v_s = model.flow_lm.flow_net(z_s, t, t, x_t)
+    rng_restore(state)
+    with torch.no_grad():
+        v_t = t_model.flow_lm.flow_net(z_t, t, t, x_t)
+    rng_restore(state)
+    term = (v_s - v_t).square().mean()
+    denom = float(v_t.square().mean().detach())
+    return term, (term.detach() / denom if denom > 0 else None)
+
+
+def flow_diag_frames(model, z_sel: torch.Tensor, target: torch.Tensor, noise: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
+    """Instantaneous flow-matching error per frame (mean over latent dimensions), at given noise and time."""
+    x_t = t * target + (1 - t) * noise
+    pred = model.flow_lm.flow_net(z_sel, t, t, x_t)
+    return (pred - (target - noise)).square().mean(-1)
+
+
+def frame_selection(z_true: torch.Tensor, z_twin: torch.Tensor, mask: torch.Tensor, frac: float) -> torch.Tensor:
+    """Bool (B, T): the valid frames kept for the margin. frac <= 0 keeps all valid frames; otherwise, per row, the
+    ceil(frac * valid) frames where the two texts move the conditioning vector most."""
+    if frac <= 0:
+        return mask.clone()
+    d = (z_true.detach().float() - z_twin.detach().float()).norm(dim=-1).masked_fill(~mask, -1.0)
+    keep = torch.zeros_like(mask)
+    for b in range(mask.shape[0]):
+        n = int(mask[b].sum())
+        if n:
+            keep[b, d[b].topk(min(n, max(1, math.ceil(frac * n)))).indices] = True
+    return keep & mask
+
+
+def local_anchor(z: torch.Tensor, tz: torch.Tensor, sel: torch.Tensor) -> torch.Tensor:
+    """Mean squared distance between the student's and a frozen teacher's conditioning vectors on the selected
+    frames, per dimension, relative to the teacher's mean square there (scale-free, as `anchor_terms`)."""
+    m = sel.unsqueeze(-1).float()
+    n = m.sum().clamp_min(1)
+    scale = (tz.float().square().mean(-1, keepdim=True) * m).sum() / n
+    return ((z.float() - tz.float()).square().mean(-1, keepdim=True) * m).sum() / n / scale.clamp_min(1e-8)
+
+
+
+===== FILE: reviews/20261229_night/stage0/TRACKA_RECEIPT.md lines None-None =====
+# Track A zero-training inference controller — receipts (2026-12-29)
+
+Design: streaming state machine around the existing generation loop.
+Signals (all causal): per-branch EOS logits, decoded-audio RMS activity
+(Mimi streaming decode in 2-frame chunks, hysteresis vs running p90),
+frame count. Stop authority: silence hangover (default 12 frames = 0.96 s
+of inactive decoded audio after >= 8 active frames and >= 16 frames);
+native EOS remains a parallel stop; frame cap bounds everything;
+non-finite latent/EOS aborts as FAILED_NUMERICAL. Every item emits
+{reason, completeness, stop_frame, silence_run, active_frames} — no
+silent trimming: served audio is exactly the generated prefix and the
+termination reason is part of the record. Implementation:
+`controller_gen.py` (fork of the parity-checked factorial loop; disabled
+path bit-identical, verified 6/6 wav sha vs factorial baseline).
+
+## Offline replay on existing battery generations (188/arm, C0 shown)
+
+| rule | served trail>2s | trail p95 | cut rate |
+|------|----------------|-----------|----------|
+| native | 17.0% | 7.2 s | — |
+| hangover 6f | 0.0% | 0.48 s | 9.6% |
+| hangover 12f (hyst.) | 0.0% | 0.96 s | 0.53% (1/188) |
+| hangover 25f | 0.0% | 2.0 s | 1.6% |
+| 12f + EOS gate (>−4) | 11.2% | 6.5 s | 0.5% |
+
+EOS-gating hurts: the broken EOS logit stays < −4 through long terminal
+silences. Internal-pause distribution in generated audio: p99 = 0.8 s,
+so a 0.96 s hangover sits just above natural pauses. Causal-p90 activity
+misclassifies quiet babble stretches as silence (yo__2150 in-loop smoke:
+stopped at frame 38 while native activity continues — a real premature
+risk on babble/quiet-speech items; prompt-anchored thresholds replayed
+worse on cuts). Latent→activity linear probe unreliable across item
+folds (AUC 0.54–0.98) → decoded RMS is the activity signal.
+
+## In-loop smoke (6 factorial items, D3A3000-EMA, seed 11)
+
+OFF parity: 6/6 wav sha identical to the factorial baseline.
+ON: en__1819 native_eos at 125 (genuine long speech untouched);
+cs__2073 native at 22; sw__1046 controller stop 48 (native 125, ~7 s
+silence → ~1 s served trail); yo__1427 stop 50 (native 125);
+yo__4875 stop 74 (native 96, reference 6.0 s — matches); yo__2150
+controller stop 38 (native 343 babble frames; post-stop activity exists
+— premature-cut risk item, see above). Prefix audio identical to OFF
+(max abs diff ≤ 9.2e-5, decode-path numerics).
+
+## Fixed-Tv content (XLSR floor, paired vs identity, 16 items)
+
+Permuting the voice prefix degrades content, not only timing:
+PER diff shuffle +7.6pp, swap2 +5.7pp, reverse +2.3pp (recall −4.4/−4.6/
+−1.2pp). Duration compression from prefix disorder is therefore NOT
+evidence of temporal control — it is realization damage. (Identity PER
+0.284 absolute: recogniser floor; paired diffs are the signal.)
+
+## CTRL94 in-loop validation (188 gens/arm, D3A3000-EMA, seeds 11/29)
+
+Native baseline (OFF): trail>2s 12.77%, trail>5s 6.38%, trail p95 6.02 s.
+
+| config | served >2s | served >5s | p95 | activity-cuts | adjudicated content cuts |
+|---|---|---|---|---|---|
+| v1 (winsorized causal-p90, hangover 12f) | 0.0% | 0.0% | 1.04 s | 8/188 (4.26%) | 2/188: it10446 (genuine long internal pause), it12428 (final word) |
+| ONF (hangover 25f + EOS veto −8) | 6.91% | 0.0% | 2.08 s | 5/188 (2.66%) | 1/188 confirmed (it12428 final word, segment decodes “…amavaluː”); 1 ambiguous (sw29791174, garbled 8-phone segment); 3 babble tails (empty segments) |
+
+Reasons v1: native_eos 111, controller_silence 76, FAILED_BOUNDED 1.
+Reasons ONF: native_eos 159, controller_silence 27, FAILED_BOUNDED 2.
+**Frontier verdict:** no RMS-activity config satisfies both boundedness
+(trail>2s ≈ 0, p95 < 0.8 s) and content safety (cuts ≤ ~0.5%) — the
+activity estimator is the binding constraint (quiet babble and quiet
+speech are not separable by decoded RMS). v1 is the stronger
+boundedness fail-safe (deterministic bound, explicit FAILED_BOUNDED
+accounting) with a measured ~1% content-cut risk concentrated on
+long-pause/quiet-final items; ONF trades most of the tail elimination
+for fewer cuts but still cuts it12428. Neither is adopted into serving
+on CTRL94 alone; the torture battery (below) is the adoption test.
+Serving integration has NOT been done (fork-only) — nothing to roll back.
+
+## S0 gate (iii): in-situ SDPA vs explicit-softmax fidelity
+
+EAGER2 produced NaNs from decode step 1: pocket KV caches are
+NaN-pre-filled, masked slots carry NaN k/v, and `0 * NaN` poisons a
+naive eager `w @ v` (flash SDPA is immune). Fixed with `nan_to_num` on
+k/v in the eager clone (s0gate3_gen.py sha256
+`4680d23a…`, deployed hash-verified); EAGER3 PASS. Comparison vs SDPA2
+(3 items): stop frames identical 3/3 (125/125/22), stop EOS agrees to
+0.002. Per-frame divergence starts at bf16 quantum (~1e-3 by frame 10)
+and amplifies autoregressively (en: eos 8.1e-2 by frame 40) — the
+pre-registered strict "<1e-3 over the full trajectory" criterion FAILS
+on en/yo-z as written; per-step kernel fidelity and decision-level
+identity hold. Recorded as strict-fail/mechanism-pass; the in-situ
+attention probe (explicit softmax on captured qk each step) is
+validated for per-step readout use.
+
+## Torture battery evaluation (complete, 2026-12-29)
+
+Panel v1 (308 items) prompt repair 2026-12-29: 102 rows (es/it/de/pt)
+lacked resolvable `prompt_audio`; filled by existing conventions
+(mls23split wav/prompt 40, ebtrim_prompts 2, mls23prompt/prompts 60;
+remaining 206 rows already carried mls23clean/ar_donor paths). First
+queueing (SA-N28-TORTURE*-S*) failed fast on `KeyError: prompt_audio`
+(no generations burned); requeued as `-R2` OFF/ON x seeds 11/29,
+clone-guard verified. All 4 entries PASS; readout
+(`torture_readout.py`, same hysteresis-RMS estimator as CTRL94;
+616 gens, 0 missing wav; reasons: native_eos 424,
+controller_silence 191, FAILED_BOUNDED 1).
+
+| metric | native (raw) | served (v1 controller) |
+|---|---|---|
+| trail >2 s | 9.9% | **0.0% (0/616)** |
+| trail >5 s | 5.68% | 0.0% |
+| trail p95 | 5.86 s | 1.04 s |
+| trail p99 / max | 21.91 s / 24.88 s | 1.04 s / 1.04 s |
+
+Per-language served >2s = 0.0% in all 12 languages (native worst:
+yo 48.3%). Item-level 0/308 → rule-of-three 95% upper bound ~0.97%.
+Activity cuts 33/616 (5.36%), CTC-adjudicated on the post-stop
+segments of the OFF audio: **11 content cuts (1.79%)**, 3 ambiguous
+fragments, 19 babble/empty tails. Content cuts: it10446, it12428,
+it5077_000018, it5077_000032, it6807, pt10250, de2506_000033,
+de3731, de2506_000029, cs16534201460580009056, es13697 (several after
+genuine long internal pauses; it12428/pt10250 lose final content).
+
+**Gate adjudication (TORTURE_SPEC v1):** (1) served trail>2s zero
+observed — PASS (0/616; not a population-zero claim). (2) served
+p95 < ~0.8 s — FAIL (1.04 s; structural hangover floor 12f = 0.96 s).
+(3) no material premature-cut increase — FAIL (1.79% adjudicated
+content cuts). (4) retention battery — UNMEASURED in this run
+(inference-only fork; prefix-identity property stands from CTRL94).
+**Verdict: v1 controller NOT adopted as the release fail-safe.**
+The torture panel confirms the CTRL94 frontier at scale: decoded-RMS
+activity cannot jointly pass boundedness and content safety. The
+permanent path is the B/C2 progress shootout (`SHOOTOUT_PREREG.md`),
+with M1 v2 behind it; the controller remains available fork-only
+behind explicit completeness labeling if an interim bound is wanted.
+
+## Status / next gate
+
+Torture OFF/ON readout against `TORTURE_SPEC.md` gates decides the
+interim fail-safe adoption. The permanent fix remains Track B/C
+(cursor/event progress) or D (M1 on-manifold) per the Helium
+reconciliation; a latent activity probe (v2) is only justified if the
+torture readout shows cuts — not tails — dominating.
+
+===== FILE: reviews/20261229_night/stage0/C2_READOUT_RECEIPT.md lines None-None =====
+# C2 shootout readout — verdict (2026-12-29)
+
+Arms: A0/A1 500 steps from D3A3000-EMA on labeled D1-clean pools
+(C2_ARMS_RECEIPT.md). Battery: preserve panel_test8, EMA weights,
+seeds 11+29, 188 gens/arm (`c2_battery.json`, STIT speech_bounds
+trails via analyze_battery.py; paired readout c2_readout.py).
+
+Paired endpoints A1 − A0 (item bootstrap 95% CI, n=188):
+- trail>2s: −1.06pp [−4.26, +1.60] — CI includes 0
+- trail>5s: −1.06pp [−3.19, +1.06]
+- capped: −0.53pp [−1.60, 0.00] (A0 4/188, A1 3/188)
+- dur_ratio<0.6 proxy: −1.06pp [−2.66, 0.00]
+- trail medians identical 0.34 s; p90 3.10 s (A0) vs 2.48 s (A1)
+- flow loss steps>50: A0 0.2855 vs A1 0.2884 (+1.04%)
+
+Kill criteria (SHOOTOUT_PREREG, frozen):
+- (ii) FIRED: primary trail>2s CI includes 0 (caps point-improve
+  but CI touches 0). No credited improvement.
+- (iii) not fired: flow degradation +1.04% < 2%.
+- (i) free-running progress accuracy MEASURED afterwards (capture
+  SA-N28-C2CAP-S12, `c2_auc.json`, 83/94 items): head MAE 0.039 vs
+  clock 0.144 (diff CI95 [-0.115, -0.085]) — the representation IS
+  present free-running and far better than elapsed-time. AUC for
+  content-complete detection saturates at 1.0 for head, clock and
+  ending head alike (diff CI [-0.012, -0.002]) and is uninformative
+  as operationalized. So: representation present-but-unused (heads
+  had no stop authority; joint TF training did not reshape stopping
+  in 500 steps). Kill (ii) stands regardless; a future preregistered
+  variant wiring the head into a controller, or M1 v2 on-manifold
+  EOS training, would be a different mechanism — not a tuning of
+  this one.
+
+**Verdict: NEGATIVE for the tested form** (joint TF progress/ending
+heads, weights 1.0/1.0, heads lr 1e-3, 500 steps). The heads fit
+teacher-forced labels almost exactly (progress MSE 0.0995→0.0026)
+yet free-running tails do not significantly move — the TF→FR
+distribution shift again, now shown for progress supervision
+exactly as for guided-EOS in the M0 pilot. No weight/lr tuning
+(epilogue forbidden by prereg). Per adopted ordering the next
+mechanism is M1 v2 (on-manifold, free-running externally-labelled
+trajectories); the AUC capture lane remains scientifically useful
+for M1 design (representation present-but-unused vs absent
+free-running) and is queued as a diagnostic, not as a rescue.
+
+Raw battery trails remain poor in absolute terms (p90 ~2.5–3.1 s):
+the shootout does not change the interim controller picture
+(torture gates stand: v1 not adopted).
+
+===== FILE: reviews/20261229_c3/UPSTREAM_SYNTHESIS.md lines 1-220 =====
+# Upstream synthesis for C3 — fork timestamps, EOS interventions, Kyutai RL training, NeuTTS Mini grammar
+
+**Date / accessed:** 2026-12-29 (Mac-only: GitHub primary sources + this checkout; no SSH, no GPU, no model run).
+**Relation to prior audits:** extends `reviews/20261229_night/upstream/UPSTREAM_AUDIT.md` and
+`reviews/20261229_night/upstream2/UPSTREAM2_AUDIT.md` + `fork_mechanism.md` — read first, **not repeated**.
+This file adds only what C3 needs beyond them: (1) causal-availability timing of the fork signal
+relative to a *stopping decision*, under UPB CFG/KV/SDPA conditions; (2) maintainer-vs-community
+separation for every EOS-adjacent issue/PR; (3) newest Kyutai trainer semantics (target-end, EOS
+labels, CFG in training, rollout rewards) with one correction to the prior audit's RL description;
+(4) NeuTTS Mini grammar at token level from the native runtime source; (5) hybrid-architecture
+assessment against the C3 design (`reviews/20261229_c3/controller.py`, PLAN §13.45–13.46).
+
+**Revisions pinned (re-verified 2026-12-29, unchanged since prior audit except UPB HEAD)**
+
+- Fork: `dpm63/pocket-tts-timestamped` @ `dd0beb98de56fc56f516113a23279a6be937a85c` (HEAD, v1.5.0).
+  https://github.com/dpm63/pocket-tts-timestamped
+- Upstream: `kyutai-labs/pocket-tts` `main` @ `cf3c1807c2d78b9776cb99c77f4186665a07041f` (HEAD; v4.0.2 lineage).
+  https://github.com/kyutai-labs/pocket-tts
+- NeuTTS: `neuphonic/neutts` @ `dfd1c3c88297c190f69ca6b7f7b3431373a211fa` (HEAD, package v2.1.0).
+  https://github.com/neuphonic/neutts
+- UPB checkout HEAD `8add09fc1e5bcfc65e9a86c6e8c60436c5aab974` (moved since prior audit's `4d04dd17`;
+  no upstream-facing code fact below depends on the difference).
+
+**Evidence classes used throughout:** `MEASURED` = read in primary source this pass (file:line or
+PR/issue body via `gh`); `REPORTED` = author-stated numbers not reproduced here; `INFERRED` =
+conclusion drawn from source structure, not directly stated. Prior-audit `MEASURED` facts are
+cited as such, not re-derived.
+
+**UPB baseline (from receipts, not re-measured):** Track A RMS controller frontier — v1 hangover
+12f gives 0.0% served trail>2s at 1.79% adjudicated content cuts (torture, 616 gens), NOT adopted
+(`TRACKA_RECEIPT.md`). C2 shootout NEGATIVE as tested (TF progress/ending heads, 500 steps;
+trail>2s diff −1.06pp CI [−4.26,+1.60] includes 0) but free-running progress MAE 0.039 vs clock
+0.144 — representation present-but-unused (`C2_READOUT_RECEIPT.md`, PLAN §13.46). C3 = deterministic
+controller over {native EOS on guided z, C2 progress on z_cond, ending head on z_cond, decoded-RMS
+activity} with fail-closed reasons (`controller.py` docstring, MEASURED).
+
+## 1. pocket-tts-timestamped — causal availability during streaming
+
+Fork mechanism detail is in `fork_mechanism.md` (prior audit); only the C3-relevant timing
+questions are sharpened here.
+
+### 1.1 Mechanism (one paragraph, `MEASURED` fork `dd0beb9`)
+
+Read-only seated-head attention readout: after SDPA, `SelectedAttentionCapture.capture_attention`
+(`timestamps/alignment.py:65-90`) recomputes per-head `Q·K/√d` over the text-key slice only,
+softmax over text keys, reduces via `token_to_unit` overlap matrix, sums/averages over 2–5
+searched heads per checkpoint; `WordAlignment.process_frame` (`alignment.py:148-202`) is a
+one-pass monotonic FSM (≤1 word advance/frame, never revised) gated by decoded-frame voicing
+(RMS > 1e-3, `alignment.py:14-20`). No forced alignment, no ASR, no DTW refinement — streaming
+and non-streaming use the identical causal algorithm (PR #280 body, `MEASURED` via `gh`).
+Capture cannot influence latent/EOS/audio (fork tests assert audio equality; not run here).
+
+### 1.2 When is a timestamp actually available to a stopping decision? (`MEASURED` + `INFERRED`)
+
+The fork signal is causal on the **audio timeline** but **lagged on the decision timeline** —
+the distinction C3 must price in:
+
+1. Frame *t*'s unit scores exist as soon as the backbone step for *t* completes (query *t* vs
+   keys ≤ *t*). `MEASURED`.
+2. The FSM decision for frame *t* additionally requires the **decoded** frame *t* (voicing gate),
+   which is produced by a separate decoder thread: generation thread → `latents_queue` →
+   decoder worker splits each decoded batch back into per-frame audio and queues word events
+   **before** that frame's `AudioChunk` (`tts_model.py:676-734`, fork; prior audit §6 `MEASURED`).
+   Event latency is therefore decoder-batch lag, not lookahead. `MEASURED` (structure);
+   wall-clock magnitude `REPORTED` (+0.2 ms/frame on i5-12400F, PR #280; fork end-to-end
+   runtime NOT reproduced).
+3. Consequence for a controller (`INFERRED`): the fork cursor can gate frame *t+k* decisions
+   (k ≥ 1 frame + decode queue), never frame *t*'s own EOS/latent. It is a *trailing* progress
+   signal, like Track A's decoded-RMS (which needed a 2-frame streaming-decode path in
+   `controller_gen.py`). A UPB serving loop that decodes only at the end (factorial loop)
+   cannot consume fork events causally at all without adding that decode-feedback path.
+4. One boundary is **not** causal even on the audio timeline (`MEASURED` `alignment.py:167-202`):
+   a punctuated final word stays open through trailing silence and is force-closed by
+   `finish(audio_end)` at stream end. Its `end_time` is therefore only known retroactively.
+   Mid-utterance boundaries are causal; the final-word close — exactly the boundary a tail
+   detector cares about — may just echo the EOS decision (prior audit §2.3, concurred).
+
+### 1.3 Adaptation to UPB IPA-prefix cursor under CFG/KV-cache (`MEASURED` UPB-side)
+
+- **Capture site exists UPB-side already.** `factorial_branch_gen.py:111-132` wraps
+  `F.scaled_dot_product_attention` and recomputes explicit softmax on captured q/k per step.
+  S0 gate (PLAN §13.45, `TRACKA_RECEIPT.md`): stop frames identical 3/3 vs SDPA, stop-EOS agrees
+  to 0.002, but strict full-trajectory 1e-3 criterion FAILS (autoregressive amplification from
+  bf16 quantum). Recorded strict-fail/mechanism-pass; probe validated for **per-step** readout.
+  The fork uses the same recompute trick (post-SDPA QK re-read), so no eager-SDPA switch is
+  needed — per-step fidelity is sufficient for a read-only signal, and a controller that stops
+  on it intentionally diverges trajectories anyway. `INFERRED` from S0 + fork structure.
+- **NaN-pad hazard is UPB-specific and fork-invisible.** UPB KV caches are NaN-pre-filled
+  (S0: EAGER2 NaNs from step 1 via `0 * NaN` poisoning). The fork slices a clean single-row
+  text span; UPB serves a 2-row CFG batch, right-aligned (`factorial_branch_gen.py:176-194`:
+  cond row = `[bos, voice, t_emb]`, null row = bos only, left pads per row). A port must
+  slice **row 0 (cond) only**, at `text_start = pad_cond + n_b + n_v`, excluding pad slots —
+  otherwise explicit QK matmul over NaN keys poisons the softmax the fork assumes clean.
+  Fork's `finish_frame` returns row 0 (`alignment.py:114`) which happens to be cond UPB-side,
+  but its row-independent slice is wrong under right alignment. `MEASURED` (both codebases).
+- **Unit mapping:** fork maps SentencePiece tokens→words via tokenizer offsets
+  (`text.py:185-301`). UPB conditions on encoder IPA-segment embeddings (`cpe.encode_texts`);
+  the cursor unit would be the IPA segment group, mapped from encoder segment ids — new code,
+  no tokenizer-offset shortcut. `MEASURED` structure; effort `HYPOTHESIS`.
+- **CFG caveat (shared with C2):** the cursor measures the **cond branch's** attention plan,
+  while the sampled latent/EOS use guided `z = z_null + cfg·(z_cond − z_null)`. Under CFG=2
+  the realized acoustics can diverge from the cond plan (the D3 failure mode). The C2 head
+  (on z_cond) carries the same caveat and still measured MAE 0.039 free-running under serving
+  CFG — empirical evidence the caveat is not fatal on that battery, not a proof for tails.
+  `MEASURED` (C2 receipt) + `INFERRED` (shared-caveat reading).
+- **Head existence is the open empirical question.** Fork heads are per-checkpoint constants
+  searched against CrisperWhisper references (`scripts/timestamp_eval/`). UPB's recorded
+  traces average over heads (`region_masses`, `factorial_branch_gen.py:100-109`), discarding
+  head identity — CPU replay cannot recover fork scores. Cheapest test = one instrumented
+  generation pass with per-head capture on existing capped items (worker, generation-only).
+  Whether aligning heads exist for an IPA-trained multilingual backbone (yo included) is
+  `UNVERIFIED`.
+
+### 1.4 License
+
+Fork code: **MIT**, `LICENSE` byte-identical to upstream (`MEASURED`, prior audit + re-read
+2026-12-29). Weights/voices are separate upstream/HF artifacts, not covered by the fork code
+license (see §5 table).
+
+## 2. Issue #66 and EOS/silence discussions — what was actually adopted
+
+All items below fetched via `gh` 2026-12-29 from `kyutai-labs/pocket-tts`. Maintainer =
+collaborator-association accounts (manu-lm, gabrieldemarmiesse); everything else is community.
+
+### 2.1 Issue #66 record (`MEASURED`)
+
+- Opened 2026-01-19 by vvolhejn (CONTRIBUTOR); closed 2026-09-03 by gabrieldemarmiesse
+  (COLLABORATOR): fork linked, "We can consider this issue done then." No upstream merge;
+  upstream `main` @ `cf3c180` has no timestamp code (prior audit, concurred).
+- PR #280 (dpm63, 2026-09-01, closed unmerged 2026-09-02): gabrieldemarmiesse declined merge
+  explicitly on maintenance burden ("reluctant to bring it in because we don't want to have to
+  maintain it") and proposed the standalone-repo + README-listing route, which is what happened.
+- Community demand (NONE association): alexboone29 (rejects post-processing overhead on-device),
+  gabrielcsapo (Whisper post-hoc sync works), leonaaardob (voice cloning needs timestamps).
+  vvolhejn (2026-06-22): won't be prioritized; "definitely a research project."
+- **Reading for UPB:** upstream's institutional answer to timestamps is "external fork, MIT,
+  not maintained upstream." There is no upstream timestamp API to wait for or to inherit
+  correctness from; fork accuracy numbers (MAE 38–72 ms vs CrisperWhisper) are fork-reported
+  (`REPORTED`, PR #280 table) and were measured against a post-hoc aligner — see §5 flags.
+
+### 2.2 Maintainer-adopted interventions (`MEASURED` from merged PR bodies, all manu-lm unless noted)
+
+| PR | Intervention | Where it acts | Measured effect (author-reported) |
+|---|---|---|---|
+| #319 (merged 2026-09-23) | Ignore EOS on first 6 generated frames (0.48 s); `_MIN_FRAMES_BEFORE_EOS = 6` in public serving (`tts_model.py:89`) | Serving stop rule (anti-premature only) | Single-word exact match 90.8%→92.3% (40 words × 2 seeds × 8 voices); 10 frames hurts (85.5%). Sentences unchanged. |
+| #334 (merged 2026-09-27) | `end_on_pause`: cut prompt trailing silence, fade 20 ms, append 80 ms silence before encoding voice prompt | Serving prompt prep | Bursts 17/400→0/400 on english_2026-04; WER 2.05%→1.66%; lead silence 0.41→0.32 s (320 gens). |
+| #369 (merged 2026-10-14) | `default_eos_threshold` config field (default −4.0, unchanged value) | Serving configurability | None claimed; explicit arg still wins. |
+| #353 (merged 2026-10-11) | Replace default English model with Dora-data student (re-aligned, CTC) | Training data | #347 end-repeats worst-checkpoint 22/26/74 → 2/7/1 (of 540/450/120); WER/UTMOS tied-or-better. |
+| #394 (merged 2026-10-21) | Loader fallback: unaligned last word ⇒ keep file end (was: trim to previous word) | Training data | 1.15% of Dora rows affected (94% numbers); fixes learned early-stop before final numbers (#393). |
+| #397 (merged 2026-10-21) | Loader: skip punctuation-only trailing words in trim decision | Training data | 1.5% FR manifest, 8% YODAS rows. |
+| #311 (merged 2026-09-17) | `freeze_head` option; `final_punct_dropout`; `prompt_trim_max_sec` | Fine-tuning options | `freeze_head` freezes **flow_net (sampler head) only** (`training/train.py:127-130` — `MEASURED` this pass); EOS head is NOT covered by this flag. |
+| #309 / #244 | Length-bucketed batches (default 20); training code lands | Throughput / repo | Padding ~40%→~1%; no EOS claim. |
+
+**EOS-head freezing, precisely:** there is no general "freeze EOS during fine-tune" option.
+EOS freezing exists only inside the distillation setup — `attach_distillation`
+(`training/modules/builders.py:118-119`) disables grad on both `flow_net` **and** `out_eos`
+because the student regresses the teacher's guidance-combined backbone z (`MEASURED`).
+`freeze_head` (#311) is sampler-head-only. Upstream's stance, stated in code structure:
+fine-tunes freeze the sampler to preserve latent geometry; distillation/RL freeze both heads
+and move backbone state. Nobody upstream trains the EOS head on guided/free-running states
+as a supported recipe — UPB's guided-EOS BCE (`objective3.py`, default off, prior audit §3.2)
+has no upstream counterpart.
+
+**Sampler / min-length:** no sampler change for EOS was adopted in any item fetched.
+Min-length exists only as the anti-premature-start 6-frame guard (#319, public serving only;
+trainer `generate()` has no min-frames — `MEASURED` `training/modules/model.py` generate loop).
+No minimum-length-for-tails, no EOS-logit bias adoption upstream.
+
+### 2.3 The #347 negative result — upstream's own falsification (`MEASURED`, maintainer statement)
+
+Issue #347 (end-of-sentence repeats, open): manu-lm (COLLABORATOR, 2026-10-11) states the
+cause was HiFi-TTS-2 training data ("only weakly learns when to stop at the end of the text")
+and lists what did **not** fix it: `eos_threshold`, EMA weights, learning-rate cooldown, and
+**an extra stop loss**. A data swap (Dora + CTC re-alignment) fixed it at every checkpoint.
+Community data points in the same thread: Shackless (CONTRIBUTOR) — threshold −10 still
+repeats 4/30 and cuts 32/180 normal sentences; reporter saeedesmaili — `eos_threshold=-3.0`,
+`temp=0.1` did not help. **This is the strongest upstream evidence that stop-rule/stop-loss
+tuning does not cure data-driven stopping defects** — directly relevant to C3's scope
+(controller = fail-safe bound, not cure) and to UPB's D1-first ordering.
+
+### 2.4 Community anecdotes — NOT adopted, no maintainer endorsement
+
+- #113 (open): max-length-without-EOS. Maintainer gabrieldemarmiesse only requested a
+  real-world repro ("quite outside of distribution"). Contributor markd89 traced his case to
+  a stale 1.x voice safetensors on 2.0 (recreated export fixes it) — weights/state, not stop rule.
+- #6 (open) / PR #242 (open draft, Mayank06711): in-text pause tags. Community hacks
+  (ellipsis strings, `[Xs]` zero-concatenation by TerryS94) are external-client splicing —
+  silence never touches the model. PR #242 implements `[pause]`/SSML `<break>` the same way
+  (draft, syntax undecided with maintainers, unmerged). No EOS interaction claimed by anyone.
+- #66 Whisper-sync comment (gabrielcsapo): post-hoc ASR timestamps on-device with memory
+  juggling — reported working, explicitly the overhead path alexboone29 rejects.
+- #37 (open, visemes): maintainer "I'm not familiar with viseme" — untouched.
+
+**Separation summary:** everything upstream *adopted* for termination is prompt-side (#334),
+start-side (#319), configurability (#369), or data-side (#353/#394/#397). No adopted item
+adds a progress/cursor signal, an EOS-logit intervention at serving beyond threshold
+config, or a free-running stopping loss. The community fork (#280→standalone) is the only
+cursor mechanism in the ecosystem, and maintainers deliberately kept it external.
+
+## 3. Current Kyutai training — target-end, EOS labels, CFG, rollout rewards
+
+All `MEASURED` on upstream `cf3c180` source fetched 2026-12-29 unless marked otherwise.
+This section *updates* prior-audit §3 with primary lines and one correction (§3.4).
+
+### 3.1 Target-end construction (`MEASURED` `training/dataloader/loader.py`)
+
+- `TRAIL_SEC = 0.2` (`loader.py:109`): "silence kept after the last word, so EOS has a
+  consistent target." Applied identically on audio path (`_sample`, `:190-198` region) and
+  latent path (`_latent_target_frames`, `:242-246`): target ends at last-aligned-word + 0.2 s.
+- `_last_word_end` (`loader.py:130-143`): skips punctuation-only trailing words (#397);
+  returns `None` — keeping the **file end** — when the last spoken word is unaligned (#394)
+  or no alignment exists. Both fallbacks fail *long* (keep audio), never short.
+- Loader comment states the rationale verbatim: "12% of utterances carry >1s of trailing
+  silence, and training on it teaches the model to emit silence instead of EOS, so
+  generations never terminate." (`MEASURED`)
+- Prompt side: `prompt_trim_max_sec` uniform 0..N tail trim (default 0.5 in `DataArgs`,
+  `args.py:31`); random word-boundary cut for same-utterance prompt/target split (`_choose_cut`).
+
+### 3.2 EOS labels (`MEASURED` `training/modules/model.py:124-151` region)
+
+
+===== FILE: reviews/20261229_night/upstream2/UPSTREAM2_AUDIT.md lines 1-140 =====
+# Upstream extension 2 — timestamped fork, issue #66, newest trainer vs UPB
+
+**Date:** 2026-12-29 (Mac-only: GitHub primary sources + clones + this checkout; no SSH, no GPU, no model run).
+**Ownership:** only `reviews/20261229_night/upstream2/`. Companion code-level file: `fork_mechanism.md`.
+**Relation to prior audit:** extends `../upstream/UPSTREAM_AUDIT.md` (2026-12-29,
+UPB @ `499618b4`, upstream v4.0.2) — read first, **not repeated**. This file
+adds only: (a) the timestamped fork, (b) issue #66/PR #280 + a fresh
+EOS/silence/timestamp scan, (c) trainer changes/confirmations since that audit
+including two items it marked UNVERIFIED, (d) the NeuTTS summary. Where this
+file and the prior audit disagree, §1 says so explicitly.
+
+**Revisions pinned**
+
+- UPB checkout HEAD `4d04dd17478153069687bf4460d108cf124ba0c8`. Local SHA-256:
+  `upbn/train.py 08e8bc07…` (unchanged from prior audit),
+  `upbn/objective3.py f4cd6b28…` and `upbn/acquire3.py 0a3aaee0…`
+  (**changed** since `499618b4` — guided-EOS, §3.2).
+- Fork: `dpm63/pocket-tts-timestamped` @ `dd0beb98de56fc56f516113a23279a6be937a85c`
+  (v1.5.0, 2026-12-22 read from commit; pushed 2026-12-28), shallow clone
+  `/tmp/upb_ts_fork/repo`.
+- Upstream: `kyutai-labs/pocket-tts` `main` @ `cf3c1807c2d78b9776cb99c77f4186665a07041f`
+  (2026-12-28). Latest release still **v4.0.2** (`5d508ed…`, 2026-12-28);
+  post-v4.0.2 commits touch only `training/modules/muon.py`, the local align
+  script (#491), tests, and Rust version (compare API, `MEASURED`). Trainer
+  facts below are therefore also v4.0.2 facts.
+
+**UPB failure baseline for plausibility judgements** (coordinator-provided
+this pass, not re-measured here): terminal-trail p90 ≈ 6–7 s, cap rate
+≈ 5–7%, Yoruba (`yo`) catastrophic. These are worse than the prior audit's
+96-pack numbers (19.8% excess silence, caps8 2.26%) — presumably a different /
+newer battery. Rankings below use the provided baseline; magnitudes from the
+prior audit are not carried over.
+
+## 0. Head findings
+
+1. **The timestamped fork is a causal, read-only attention readout — not an
+   aligner and not a fix for anything.** Per generated frame it softmaxes
+   2–5 searched heads' queries over text keys only, maps tokens→word units,
+   and runs a monotonic FSM gated by decoded-audio voicing. No new parameters,
+   <0.1% FLOPs, ~0.05 ms/frame capture-only on this Mac (synthetic probe).
+   It cannot influence EOS/latents/audio. **For UPB its value is diagnostic**,
+   not therapeutic: a causal per-word clock during generation — including,
+   potentially, an online wasted-trail measure (last-word close frame vs
+   stop frame). It does **not** port as-is: UPB serves CFG=2 with IPA-segment
+   conditioning, the fork serves single-pass SentencePiece text; both the
+   capture site (cond row only) and the token→unit mapping (encoder segments,
+   not tokenizer offsets) and the head search itself must be redone for UPB
+   checkpoints (§2.3). License of the fork code is MIT, byte-identical to
+   upstream's `LICENSE` (`MEASURED`).
+2. **Issue #66 ("Word-level timestamps") was closed 2026-09-03 as done-via-fork,
+   with no upstream merge.** The implementing PR #280 (dpm63, 2026-09-01) was
+   closed unmerged 2026-09-02; maintainer gabrieldemarmiesse closed #66 pointing
+   at the standalone fork. Upstream `main` today has **no timestamp code**
+   (`MEASURED`, normalized diff). So "upstream timestamps" = adopt the fork's
+   mechanism (MIT), not wait for upstream.
+3. **Newest upstream trainer = prior audit's trainer, plus primary-source
+   confirmation of the RL stage it had only secondarily.** EOS loss, shifted
+   mask, target-end trim (`TRAIL_SEC=0.2`), audio/latent paths, bucketing
+   default 5, distill-with-frozen-heads — all byte-for-byte the mechanisms
+   already tabled (`MEASURED` on `cf3c180`). Newly verified from source:
+   Gaussian-Z GRPO (#453/#456) and ReFL (`training/rl/refl.py`) **both freeze
+   `flow_net` and `out_eos`** in the distillation setup they require, and
+   roll out free-running generations (no-EOS rows get no reward / are dropped).
+   Upstream's current fine-tuning stance really is "never move the EOS head;
+   move backbone state (guided distillation, RL anchor) or fix data ends."
+4. **One UPB-side change since the prior audit matters:** `objective3.py` now
+   contains guided-EOS supervision (default **off**, `guided_weight=0.0`) —
+   BCE on exactly the serving logit `out_eos(z_null + cfg·(z_cond−z_null))`.
+   The prior audit's D3 ("UPB trains no guided pass in any objective") is now
+   **stale as a code statement**; it remains true for any run that didn't turn
+   the flag on. This is the upstream-distillation idea implemented UPB-side in
+   EOS-head space rather than backbone-z space (§3.2, D3 update).
+5. **Nothing in the newest upstream trainer explains the provided baseline
+   (trail p90 6–7 s, caps 5–7%, yo catastrophic) better than the prior audit's
+   ranking.** D1 (target-end truth) still first, D3 (CFG-guided EOS) second
+   and now actionable in-code, D11-new (no free-running reward/rollout term
+   UPB-side) is the only genuinely new divergence row — plausibility as an
+   *amplifier-remover*, untested form in UPB. The fork contributes measurement,
+   not a mechanism fix (§3.3).
+6. **Issue scan found no new upstream EOS/silence fix beyond the prior audit's
+   list.** Relevant open items remain #113 (max-length-without-EOS, stale-voice
+   cause suggested), #6/#242 (in-text pauses, PR open/draft), #347 (end repeats,
+   already known). New since prior audit: #490/#491 local forced-alignment
+   duration (aligner tooling, not serving), #369 (config EOS threshold default,
+   already in main).
+
+## 1. Corrections/updates to the prior audit
+
+| # | Prior audit statement | Update (evidence) |
+|---|---|---|
+| U1 | §8.6: "#459 Gaussian-Z RL primary page (frozen-EOS claim currently secondary)". | **Resolved primary-source.** `training/rl/gaussian_z_rl.py`, `training/args.py:111-139,299-304`, `training/modules/builders.py:118-119` on `cf3c180`: RL requires a distillation setup (`distill_cfg_coef>0`); `attach_distillation` does `disable_grad(flow_lm.flow_net)` and `disable_grad(flow_lm.out_eos)`. Claim confirmed from code, not search snippets. |
+| U2 | D3: "UPB trains no guided pass in any objective" (@499618b4). | **Stale.** `upbn/objective3.py:135-203` (guided-EOS, 2026-12-28) + `upbn/acquire3.py:151-156,420-423` flags, default `guided_eos_weight=0.0`. Anchor z/EOS still conditioned-only (`objective3.py:128-130` limit text unchanged). |
+| U3 | §2 context/#280 absent (fork known only as README link). | **Added.** #66 closed-via-fork; PR #280 closed unmerged; fork mechanism audited (§2, companion file). Upstream main has no timestamps. |
+| U4 | "Upstream main post-v4.0.2" horizon open-ended. | **Pinned:** main `cf3c180` differs from v4.0.2 only in muon/align-script/Rust-version. No trainer drift to re-audit. |
+| U5 | §5.6 RL described from secondary sources ("Gaussian-Z GRPO, PR #459"). | **Superseded by §3.2 D11** with primary file:line. (PR numbers #453/#456 per search API; the #459 numbering in the prior audit was not re-verified — cite code, not the PR number.) |
+
+Everything else in the prior audit (D1–D10, §2 PR table, corrections C1–C7)
+was spot-re-verified against `cf3c180` where this pass re-read the files
+(loader, model, args, encode) and stands.
+
+## 2. Timestamped fork + issue #66
+
+Full code detail: `fork_mechanism.md`. Summary verdicts here.
+
+### 2.1 Issue #66 record (`MEASURED` via `gh`, 2026-12-29)
+
+- **#66 "Word-level timestamps"** — opened 2026-01-19 by vvolhejn (contributor),
+  label `enhancement`, **closed 2026-09-03**. Body: track interest in
+  word-level timestamps "when was each word of the input said?"; Pocket has
+  none natively; would integrate an extraction pipeline if interest is
+  significant. References Kyutai TTS 1.6B timestamps and issue #37 (visemes).
+- **Community demand comments:** alexboone29 (2026-02-20, needs it, rejects
+  post-processing overhead on-device), gabrielcsapo (Whisper post-hoc sync
+  works, memory juggling), damageboy, leonaaardob (2026-06-20, voice cloning
+  needs timestamps).
+- **Maintainer/contributor position:** vvolhejn (2026-06-22): unlikely to be
+  prioritized; would welcome a PR but warns it is "definitely a research
+  project", suggesting whisper-timestamped-style attention inspection adapted
+  to a decoder-only model. gabrieldemarmiesse (collaborator, 2026-09-03,
+  closing): fork added to README, "We can consider this issue done then."
+- **Linked PR:** cross-reference timeline shows **PR #280 "Implement word-level
+  timestamps"** by dpm63 (created 2026-09-01, **closed 2026-09-02, not merged**).
+  Its body is the design record: searched heads attend to current/next word;
+  RMS −60 dB silence gate disambiguates; alternatives (argmax jump, any-future
+  dominates) rejected; per-head MAE vs CrisperWhisper 2.0 small **as reported
+  in the PR** (e.g. English 2026-04 L3H8: 44.5 ms, 552 samples); stated
+  limitation that streaming==non-streaming algorithm leaves DTW accuracy on
+  the table; overhead claim +0.8 ms first frame / +0.2 ms subsequent on
+  i5-12400F (author-reported).
+- **No upstream fix exists to port.** Upstream `main` `cf3c180` contains no
+  timestamp module, config field, or API (`MEASURED`, normalized diff + grep).
+
+### 2.2 Fork mechanism verdict (one line each; detail in companion file)
+
+| Question | Verdict |
+|---|---|
+| How extracted? | Searched backbone attention heads, read out per frame — no separate model, no forced alignment, no ASR. Softmax over text keys only, tokens→units overlap mapping, head-averaged. |
+| Causal during generation? | **Yes, with decoder lag.** Scores use query *t* vs keys ≤*t*; monotonic FSM, ≤1 word advance/frame, never revised. Events emit from the decoder thread per decoded 80 ms frame, so wall-clock lags generation by queue/batch, not by lookahead. Non-streaming API uses the identical causal algorithm. |
+| Realized speech or expected alignment? | **Hybrid, attention-led.** Times are frame indices on the realized decoded audio and opening requires a voiced frame; word *identity* is the attention pointer. Skipped/mispronounced words with normal attention movement are timed by the plan, not the sound; never-opened words are absent. Fork's own Rust README: "not proof that every word was pronounced". |
+| Word/char? | Words (plus punctuation units internally). **No character timestamps.** |
+
+===== FILE: reviews/20261229_h3/helium/HELIUM_RECONCILIATION.md lines None-None =====
+# Helium XHigh H3 challenge — coordinator reconciliation
+
+Date: 2026-12-29. Reviewer output: `HELIUM_ANSWER.txt` (26,398 bytes,
+marker + 5 files confirmed; 3 files truncated in-bundle, disclosed by
+the reviewer). Helium's verdict on the drafted L0→L1→L2 design: **NO —
+not as drafted**; ranked verdict withholds GO for training and for
+locking the contract as permanent. Every material finding below was
+checked against source/receipts by the coordinator. Classes:
+**CONFIRMED**, **ACCEPTED** (adopted into design/contract), **CORRECTED**
+(error in an upstream subagent doc, errata appended), **DEFERRED**.
+
+## Coordinator-verified facts added this window
+
+- **Stage-0a Mac decomposition executed** (`stage0_mac/decompose_c0a0.py`,
+  deterministic): paired C0→A0 (n=188): trail>2s 40→27 (−6.91pp, 95% CI
+  [−11.70,−2.13], exact McNemar 17v4 p=0.007); Δlog(1+trail) −0.145
+  [−0.216,−0.080]. By language: gain is **not yo-concentrated**
+  (non-yo −6.10pp [−10.98,−1.83], McNemar 13v3 p=0.021; yo −12.5pp CI
+  includes 0 at n=24 but Δlog1p −0.44 excludes 0). Helium's ≥80%-in-yo
+  falsifier is **not triggered** (yo = 3 of 13 fewer >2s items).
+- **STIT `speech_bounds` is an energy estimate**: verified in local
+  mynah-stit source (`stit.speech_bounds/0` docstring: "They are energy
+  ESTIMATES, not voice activity detection"; 20 ms RMS vs relative
+  percentiles). UPB pin `8b9631f3…` re-check owed at LAN deployment.
+
+## Accepted design changes (LAN_PLAN revised accordingly)
+
+1. **Ordering replaced.** Old L0→L1→L2 (both contrasts vs L0) is replaced
+   by Helium's stages: **Stage 0** CPU preflights P1/P2+/P3/P4+ (0 GPU-h;
+   P1 mismatch = hard stop) → **Stage 1** conditional C0 re-gen on C2's
+   exact bundle + `A0-raw` volatility probe fused with the Gate-0 C3
+   capture audit (~0.3–0.6 GPU-h) → **Stage 2** `L2` first (P_filt =
+   exact A0 kept filenames, untrimmed wavs; `A0 − L2` is the pure
+   row-matched trimming contrast, A0 reused free) → **Stage 3** ONE
+   contingent arm (L1 / L3_strat / L0+2nd seed). Happy path ≈0.85 GPU-h.
+2. **Statistics replaced.** Co-primary endpoints: paired trail>2s with
+   exact McNemar discordants + CI **and** continuous Δlog(1+trail);
+   equivalence by TOST ([−2,+2]pp), never "CI includes 0 = equivalent";
+   overall + yo/non-yo always; credit requires ≥65% of the verified gap
+   with agreeing continuous endpoint; `dur_ratio<0.6` guardrail kept but
+   supplemented by a terminal-completeness check where calibrated
+   (dur_ratio cannot see a clipped 100–300 ms final consonant).
+3. **P9 reframed.** Between fresh-fork C0/A0, ramped EMA is a variance
+   amplifier (~57-step window; all 218 replay repeats land inside it),
+   not a mean-shift confound. `A0-raw ≈ A0-EMA` does **not** test parent
+   retention; retention is recorded UNTESTED pending a constant-0.999
+   fork (deferred Stage 5). Volatility falsifier: |A0-raw − A0-EMA| ≥3pp
+   or ≥3 caps → multi-step checkpoints + 2nd seed mandatory.
+4. **New confounds recorded:** length-bucketing absence (Kyutai buckets,
+   UPB shuffles), prompt-mate reassignment/singleton drops under
+   filtering, repeat saturation inside the EMA window, non-equivalent
+   trimming populations (L1−L0 on 7,021 ≠ A0−L2 on 5,323), batch-order
+   divergence across pool sizes at seed 23.
+5. **Contract demoted to provisional v0.1** with Helium §5 amendments
+   applied: STIT-only corroboration rule, masked-row
+   `quiet_final_verified` rule, R2 frame-math corrected (exact counts
+   per policy; guarantee claim withdrawn), `eos_frame` →
+   `post_speech_start_frame` with `eos_slot` reserved for `n_frames`,
+   `encode_rounding_policy` declared, no destructive wav rewrites
+   (sample offsets recorded), counter-ordering and LAN provenance
+   companions specified. All test-pinned (24 tests).
+
+## Corrections to subagent documents (errata appended in place)
+
+- `PREPROCESS_AUDIT.md`: P9 falsifier logic withdrawn (item 3 above);
+  P10 parent mislabel corrected (parent = D3A3000-EMA, not C0).
+- `SILENCE_PRIOR.md`: "refuted" scoped to uncalibrated STIT ends;
+  generated-trail figures attributed to A0 (27/188), C0 stated (40/188).
+
+## Historical conclusions: adjudication
+
+- **Overclaimed**: P9 attribution to C0→A0; A0-raw as P9 falsifier;
+  unscoped "refuted" for silence-prior; `eos_weight=0.1` harmlessness by
+  upstream parity (UPB lacks upstream's aligned trim, bucketing, and
+  constant EMA — dilution risk stands until measured).
+- **Underclaimed** (accepted as Stage-0 items): bucketing omission,
+  prompt-mate effects, pre-trim lineage of `replay_pvdeespt_trim.jsonl`,
+  `dropped_long` rescues, wav-rewrite quantization, parent's
+  `trim_silence_env` (decided by P1/`config.json` read, T0 in the
+  Arabic/Italian audit converges on the same read).
+- **Arabic/Italian preprocessing hypotheses** (subagent D): A3 and I1
+  code-closed against; A4 confined to the C2 label path; T0 checkpoint
+  config read is the shared first discriminator. Kept separate from EOS.
+
+## Verdict of this reconciliation
+
+Helium's challenge is adopted in full where it is source-backed, which
+is everywhere checked here. The LAN_PLAN H3 section is rewritten to
+Stages 0–3 with Helium's falsifiers; M1 v2 remains sequenced *after*
+H3 attribution and Gate-0, as the brief requires. No GO is granted by
+this review for training, deployment changes, or contract permanence.
+
+===== FILE: reviews/20261229_ema/EMA_KERNELS.md lines None-None =====
+# EMA weighting kernels — exact derivation and diagnostics
+
+Module: `reviews/20261229_ema/ema_diagnostics.py` (pure stdlib).
+Tests: `tests/test_ema_diagnostics.py` (`python3 -m pytest -q tests/test_ema_diagnostics.py`).
+This note derives the kernel delivered by the UPB trainer's EMA, tabulates it
+for the four canonical fork scenarios, and states what "EMA delivery" actually
+averages at the 100–2000-step continuation scales UPB uses.
+
+## 1. Convention verified against `upbn/train.py`
+
+- Decay rule (train.py:176): `ema_decay_at(step, decay) = min(decay, (1+step)/(10+step))`.
+- Update (train.py:325–328): `shadow.mul_(d).add_(p, alpha=1-d)`, once per optimizer step.
+- Call site (train.py:618–619, 644–646): the loop body does `step += 1` **before**
+  `ema.update(step)`. The update therefore uses the **post-increment** step:
+  a fresh fork applies decays at steps `1..N`; a run resumed with restored
+  step `S0` applies `S0+1 .. S0+N`. The module encodes this as
+  `first_step_index=1` (a parameter, so the alternative pre-increment
+  convention can be costed — see the mutation test).
+- Shadow initialisation:
+  - fresh `EMA(...)` clones the live weights, i.e. the parent **raw** weights
+    (train.py:322);
+  - fresh fork from a parent checkpoint carrying an EMA shadow: train.py:540–541
+    overwrites the shadow with the **parent shadow**, step stays 0 (ramp restarts);
+  - true resume: train.py:530–539 restores step counter **and** shadow.
+  The kernel numbers are identical for `parent_raw` vs `parent_shadow` inits;
+  only the vector the parent weight multiplies changes. Both inits are carried
+  through every receipt so the distinction is never silent.
+
+## 2. Derivation
+
+With decays `d_1..d_N` applied in order to raw iterates `p_1..p_N` and initial
+shadow `s_0`, the recurrence `s_k = d_k s_{k-1} + (1-d_k) p_k` unrolls to
+
+```
+s_N = W0 * s_0 + sum_j w_j p_j,
+W0  = prod_{k=1..N} d_k,
+w_j = (1 - d_j) * prod_{k=j+1..N} d_k        (w_N = 1 - d_N).
+```
+
+The weights telescope to exactly 1. `w_j` is also the sensitivity
+`||d s_N / d p_j||` per scalar parameter. Age of `p_j` at delivery is `N-j`
+steps (most recent = 0); the initial shadow has age `N`.
+
+**Closed form (ramp regime).** The cap `C = 0.999` binds only once
+`(1+s)/(10+s) >= C`, i.e. at step `s* = (10C-1)/(1-C) = 8990`. Below `s*` the
+decay is the pure ramp and the parent product telescopes over exactly 9
+factors:
+
+```
+prod_{s=A..B} (s+1)/(s+10) = [(A+1)...(A+9)] / [(B+2)...(B+10)]   (~ N^-9),
+```
+
+with a factor `C` per step above `s*`. Consequences while in the ramp regime:
+
+- parent weight decays **polynomially** (`~ N^-9`), not exponentially;
+- mean age is `N/10 + 0.1` steps (measured identity, pinned by tests at
+  `N = 100..4000`; asymptotically age/`N` has density `9(1-x)^8`, mean `1/10`);
+- `ESS/N -> 17/81 ≈ 0.210` and the 90%-mass trailing window is `≈ 0.226 N`
+  (`1 - 0.1^(1/9)`), both confirmed numerically below.
+
+For the fixed upstream-style rule `d_k = 0.999`, `W0 = 0.999^N` exactly and
+ESS saturates near `(1+C)/(1-C) ≈ 1999` for large `N` (1198.7 at N=4000 and
+still rising, since the parent term still holds 1.8% there).
+
+## 3. Scenario table
+
+(a) UPB ramped fresh fork, shadow = parent raw. (b) Fixed 0.999 fresh fork.
+(c) UPB ramped, parent-shadow restore + step reset (train.py:540 path) —
+kernel identical to (a); the parent weight multiplies the parent *shadow*
+instead of the parent raw weights. (d) True resume, ramped, step offset 3000.
+
+| N | (a/c) parent W0 | ESS | mean age (all) | mean age (non-parent) | win90 |
+|---|---|---|---|---|---|
+| 100 | 2.154e-12 | 22.2 | 10.1 | 10.1 | 24 |
+| 250 | 7.688e-16 | 53.7 | 25.1 | 25.1 | 58 |
+| 500 | 1.669e-18 | 106.2 | 50.1 | 50.1 | 115 |
+| 1000 | 3.439e-21 | 211.1 | 100.1 | 100.1 | 228 |
+| 2000 | 6.899e-24 | 421.0 | 200.1 | 200.1 | 453 |
+| 4000 | 1.366e-26 | 840.8 | 400.1 | 400.1 | 905 |
+
+| N | (b) parent W0 = 0.999^N | ESS | mean age (all) | mean age (non-parent) | win90 |
+|---|---|---|---|---|---|
+| 100 | 0.904792 | 1.22 | 95.1 | 48.7 | — (parent > 10%) |
+| 250 | 0.778703 | 1.65 | 221.1 | 119.3 | — |
+| 500 | 0.606379 | 2.72 | 393.2 | 228.7 | — |
+| 1000 | 0.367695 | 7.37 | 631.7 | 417.5 | — |
+| 2000 | 0.135200 | 53.28 | 863.9 | 686.3 | — |
+| 4000 | 0.018279 | 1198.7 | 980.7 | 924.5 | 2302 |
+
+| N | (d) parent W0 (step0=3000) | ESS | mean age (all) | mean age (non-parent) | win90 |
+|---|---|---|---|---|---|
+| 100 | 0.744882 | 1.80 | 86.6 | 47.3 | — |
+| 250 | 0.487238 | 4.19 | 178.9 | 111.3 | — |
+| 500 | 0.250376 | 15.64 | 275.0 | 199.8 | — |
+| 1000 | 0.075423 | 145.6 | 377.5 | 326.7 | 905 |
+| 2000 | 0.010150 | 948.2 | 497.1 | 481.6 | 1131 |
+| 4000 | 0.000493 | 1469.9 | 700.0 | 698.3 | 1582 |
+
+## 4. Kernel mass by age bucket at N = 500 (text plot, 60 chars = 1.0 mass)
+
+```
+(a/c) UPB ramped fresh fork, shadow restored or raw — identical kernel
+  parent    0.000000 |
+  age 0-10  0.179479 | ###########
+  age 11-50 0.436163 | ##########################
+  age 51-100 0.249551 | ###############
+  age 101-500 0.134807 | ########
+  age >500  0.000000 |
+
+(b) Fixed decay 0.999 fresh fork
+  parent    0.606379 | ####################################
+  age 0-10  0.010945 | #
+  age 11-50 0.038800 | ##
+  age 51-100 0.046367 | ###
+  age 101-500 0.297508 | ##################
+  age >500  0.000000 |
+
+(d) UPB ramped true resume, step offset 3000
+  parent    0.250376 | ###############
+  age 0-10  0.027886 | ##
+  age 11-50 0.095668 | ######
+  age 51-100 0.107764 | ######
+  age 101-500 0.518306 | ###############################
+  age >500  0.000000 |
+```
+
+Sensitivity of the last raw step (`w_N = 1 - d_N`) at N=500: ramped fresh
+0.01765, fixed 0.001, resumed-from-3000 0.00256. The earliest raw steps of a
+ramped fresh fork carry almost no weight (`w_1 ≈ 7.5e-18` at N=500): the
+small early decays `(1-d_j)` are multiplied by the product of all later
+decays, which the telescoping product crushes.
+
+## 5. Audit claim check (PREPROCESS_AUDIT P9)
+
+Claim: ramped fresh-fork parent contribution at N=500 is ≈ 1.7e-18.
+Re-derived here two independent ways (direct product; 9-factor closed form
+`[(2..10)] / [(502..510)]`): **1.6690112698344028e-18**. **Agreed.**
+For contrast the fixed-0.999 parent at N=500 is `0.999^500 = 0.606379` — a
+factor ~3.6e17 larger. Using the wrong rule where the ramp is claimed is
+exactly the mutation the test suite guards (`test_mutation_constant_decay_where_ramped_claimed_differs_materially`).
+
+## 6. Interpretation — what "EMA delivery" averages at 500-step scale
+
+For a fresh UPB fork at the standard acquisition length (~500 steps), the
+delivered EMA is **not parent-anchored at all**. The parent (raw or restored
+shadow — scenario (c) changes nothing numerically) contributes 1.7e-18: the
+delivered average is a property of this fork's own trajectory alone, with
+
+- 61.6% of mass on the most recent 50 steps, 86.5% within the last 100 steps;
+- mean parameter age 50.1 steps, effective sample size ≈ 106 steps;
+- the final raw iterate entering with weight 0.0176 (17.6× its fixed-decay weight).
+
+So at 500-step scale "EMA delivery" ≈ a trailing ~100-step average of the
+fork's own iterates, dominated by the last ~50. Two consequences worth
+stating plainly:
+
+1. **Warmup/transient iterates are erased, not averaged in.** The first steps
+   of the fork (including any LR warmup behaviour) have essentially zero
+   weight in the delivered EMA. If a fork's early phase matters, it matters
+   only through its effect on later raw iterates.
+2. **Fresh fork ≠ resume, qualitatively.** A true resume from step 3000 keeps
+   25% of the restored shadow after 500 further steps (mean age 275), because
+   the ramp there is already 0.997. A fresh fork *from the same checkpoint*
+   (scenario (c), the train.py:540 shadow-restore path with step reset) keeps
+   2.2e-12 of that same shadow after just 100 steps. Any pipeline that forks
+   with `--init-from` semantics but expects resume-like EMA continuity is
+   misreading the kernel by ~17 orders of magnitude at N=500.
+
+Conversely, upstream fixed-decay intuition ("EMA at 500 steps is still 60%
+parent, ESS ≈ 3") does not transfer to UPB's ramped rule at any fork length
+tested (already by N=100 the ramped parent is 2e-12 while fixed is 0.905).
+
+## 7. Module API (`ema_diagnostics.py`)
+
+- `kernel_weights(n_steps, decay_rule="upb_ramped"|"fixed"|callable, init="parent_raw"|"parent_shadow", *, step0=0, decay_cap=0.999, first_step_index=1)` → dict with `parent`, chronological `steps`, applied `decays`, labels.
+- `parent_contribution(...)`, `parent_contribution_closed_form(n, decay_cap=0.999, *, step0, first_step_index)` (9-factor telescope + cap tail; agrees with the direct product past the 8990 crossover, tested at N=9500).
+- `effective_sample_size(...)` — `1/sum(w^2)` over **all** components incl. parent.
+- `mean_age(..., include_parent=True)` — parent counts at age `N`; `False` conditions on non-parent mass.
+- `sensitivity_profile(...)` — chronological `w_j = ||dEMA/d(raw_j)||`.
+- `effective_window(..., mass=0.90)` — smallest trailing raw window holding `mass`; `None` when parent mass alone exceeds `1-mass`.
+- `mass_by_age_bucket(...)` — `parent, 0-10, 11-50, 51-100, 101-500, >500`.
+- `summarize()` — JSON-serialisable receipt (`upb-ema-kernel-diagnostics/1`) with scenarios (a)–(d) at N ∈ {100, 250, 500, 1000, 2000, 4000}.
+
+## 8. Verification
+
+`python3 -m pytest -q tests/test_ema_diagnostics.py` → **51 passed**,
+including: weights sum to 1 (tight tol, incl. N=0/1 boundaries); booked
+values 1.669e-18 (ramped, N=500) and 0.606379 (fixed, N=500) reproduced with
+`abs=0.0` tolerances so they are not vacuous; closed form vs direct product
+to N=9500 and step offsets 3000/8990/12000; monotonicity of parent/ESS/age;
+resume direction (`fresh << resumed << fixed` parent at N=500); mutations —
+constant-decay-where-ramped-claimed (factor >1e17), pre-increment index
+(~10× shift), steps-only ESS (drops the parent term, >100× error at fixed
+N=500). NOT verified: GPU/torch execution of `EMA.update` itself (the kernel
+is derived from the recurrence algebraically; no checkpoint was loaded), and
+any claim about which tensor the inference export delivers — the shadow
+saved at train.py:576 is the object this kernel describes.
+
+===== FILE: /Users/gabrielemastrapasqua/source/personal/pocket-duplex/research/UPB_TRANSFER.md lines 1-110 =====
+# Transfer report for UPB (separate from duplex roadmap)
+
+Consolidated from wave-1 reviews/02, wave-2 w2-upb-benefits and
+wave-2 synthesis §7. For UPB's own programme; pocket-duplex
+roadmap decisions do not depend on UPB adopting these. Each item:
+claim, evidence, limitation, validation experiment.
+
+## Corrections pocket-duplex owes (fix propagation upstream)
+- C1 "CFG load-bearing" is regime-bound (UPB cfg2/thr−1 only);
+  every cited UPB number needs a serving-regime statement
+  (cfg_flow, cfg_eos, thr, min-frames/tail, R). Evidence:
+  upb_tts.py:29,166,171 vs own.py:47.
+- C2 EOS refit: proven Mixed-type (caps→0, EOS_PLAYBOOK:68-73),
+  falsified PV500-type (EOS_PLAYBOOK:108-116). Universal forms
+  both rejected. Fixed in pocket feasibility.md.
+- C3 Codec-destroys-stops withdrawn to OPEN: no contrast loses
+  separability raw→round-trip in crude measures, but stops are
+  unseparable even raw (PLAN §13.10-13.11). Burst/VOT measures owed.
+- C4 Streaming-L15 failure cause reopened: "not lookahead amount"
+  invalid at n=4; regime factorial (mel-center × conv-state ×
+  phase) is the decider (blocked-on-weights).
+- C5 250-window covers offline encode too (own.py:510-511):
+  streaming claims must reproduce windowed parity.
+- C6 E/D containment understated in proposals.md: shared-z EOS +
+  post-all-layers read + trajectory persistence ⇒ serving-z
+  (guided) anchor + refit screen mandatory for any trunk touch.
+
+## Findings UPB may adopt (method transfers)
+- T1 Guided-z anchoring: objective3 anchor covers cond pass only
+  (objective3.py:114-119). Validation: toy Q3 guided-anchor arm.
+- T2 Regime statement + R-parity check on every panel (cfg1 R=2
+  decoupled-still-doubles-compute finding, NEON_CFG).
+- T3 G-ctl injection point: post-context (primary) vs front-end;
+  host-overlap preregistered decoded-base predictions.
+- T4 Dose stratification by hull distance (FR 500 vs Kabyle 4000;
+  universal knee rejected) + EMA-age statement on RAW/EMA reads.
+- T5 Dual-tier instrument validity (real + codec round-trip)
+  as promotion gate; lane-occupancy X2 on G1 manifests (minutes
+  CPU once manifests available; pocket X2-lite inventory done,
+  tone lane 0.000 over bare bases by construction).
+- T6 Single-seed anchor/refit rescues = kill-only evidence
+  (seed11/23 precedent, both λ arms disambiguated).
+
+## Offers from duplex (hypotheses, toy-gated)
+- Played-cursor progress labels as candidate I3 supervision
+  (circularity flagged; needs phone-per-frame mapping toy).
+- Barge/done/cap-stop trace distinction for EOS calibration.
+- Rules-replay receipt (wave2): plateau-below-threshold behaviour
+  reproduced on real RulesState; fallback fires at ≥1.2 s pauses.
+
+## Requests (minimal, reciprocated above)
+- No-CFG matched panel if available (duplex EOS budgets are
+  unportable without it).
+- Burst-level codec measures X1 as shared instrument.
+- Lane-occupancy audit on G1 manifests when convenient.
+
+Explicit non-asks: no G1 swap-in, no joint training, no shared
+checkpoint lineage until toy gates pass ≥2 seeds.
+
+## Wave-3 delta
+- Regime pilot on staged preview (bf16 CPU): 0 caps/16 both regimes,
+  median duration ratio 1.09 — defect screen passed at pilot scale;
+  full forked panel (true min6/after) + PER still owed. z_proj=None
+  live-verified (perp-w exact on these weights).
+- Prompt inversion (measured, Nemotron): explicit sw-KE prompt
+  67% unk vs auto near-reference — prompt-dictionary audits belong
+  in UPB frontend QC too (fail-closed provenance catches this).
+- Conditioning-magnitude discipline (new, measured): trained
+  FiLM norm 7.16 -> 5/8 caps; norm-clipped 0.5 -> 0/8. Any UPB
+  conditioning-scale change needs the same magnitude audit
+  (cf. target_norm 0.418 in cpe_config) + free-running gate.
+
+## Wave5 Q4 addendum (2026-12-17)
+- Position-confound lesson transfers directly: any UPB progress/boundary probe (frames-to-boundary, >=90% phonemes) MUST position-match negatives or report pos-residualized AUC; relative position alone reached AUC 0.98-1.00 on final-vs-internal boundary classification in it/es read speech (pocket-duplex q9 receipt). Progress-readout enthusiasm for EOS calibration stays gated on matched controls (synthesis D12 guard upheld, now with measured confound magnitude).
+
+## Wave 6 addendum (2026-12-17)
+- Codec parity discipline: terminate all probes at the CONSUMED tensor (post-downsample), incl. reset stratum. Pocket Mimi shipped _to_framerate drops state (maxabs 0.71 chunked); fix = thread model_state (same modules in UPB fork). UPB currently encodes whole-clip only (upb_tts.py:93) — any streaming user-encode is new code; pre-fix offline encodes stand, future streaming differs up to ~0.9 maxabs scale.
+- Progress harness transfers unchanged: P-B' (ΔR² vs pos-spline + circular-shift nulls, word-stratified) on UPB preview trunk; pocket PASS => UPB candidate only, pocket null => nothing (reviewer-struck lower-bound inference).
+- Nemotron staged is RNN-T (no CTC head): CTC forced alignment unavailable locally; silver RNN-T token times + MFA-deferred path documented in wave6/w6-phonetic-progress.md §3.
+- P-B' transferred for free: harness (q12) is trunk-agnostic; run unchanged on UPB preview. Pocket/user-side null licenses nothing about UPB agent-side route-b (reviewer M11). Silver-label ceiling caveat applies identically to UPB fits.
+- E-2 checkpoint parity (deepcopy+RNG save = bit-exact resume) transfers as resumable-rendering substrate evidence; UPB trunk parity untested (same modules, own panel decides). z-leg null on english24l licenses nothing for UPB (M11).
+- Branch-isolation contract transfers: immutable checkpoint + deepcopy-on-restore + per-branch RNG; UPB loop must checkpoint BOTH CFG rows + countdown + first flag (single-row restore silently breaks guided-z). UPB trunk parity untested — E2-B1 rerun on UPB preview is the transfer experiment.
+- XLSR/Nemotron cross-aligner disagreement 0.34s median (es word bounds) warns against silver-label progress claims in UPB fits too; en-anchor pending.
+- Label-trust chain now measured: CTC (960H en) 0.030s vs Nemotron-RNNT 0.061s gold coverage error. Any UPB progress fit should use CTC/MFA-grade labels; Nemotron token times carry blank-runner lag ~2x. P-B'' null transfers as caution only (user-side reps; UPB agent-side z-leg untested).
+- E2-E1 correction: batch==per-latent decode (2.1e-07) when KV offset advances per latent — shipped UPB batch decode and streaming per-latent decode are waveform-equivalent; earlier 0.335 concern retracted (harness missed increment_steps, same class as wave5 bug-1).
+- Snapshot: slim valid-prefix checkpoint (k12: 21.3MB/2.1ms vs 54.6MB) + encoder-cache drop exact — candidate UPB checkpoint representation; both-CFG-rows requirement stands.
+- Nemotron L15 endpoint AUC .943 diagnostic (pocket-side corpus, invalid contest) — transfer to UPB is hypothesis only.
+- E-1 lesson for UPB chunking: KV-append epoch semantics require pending-z from append output; discarding it silently yields zero-frame epochs (EOS context repeat). Relevant to any UPB sub-sentence chunking design.
+- Dialogue-final endpointing is materially harder than read-speech finality (AUC .61-.63 vs .94): UPB multilingual endpoint/progress claims must validate on dialogue-grade speech, not read corpora. DailyTalk 200-clip extract strata too small (turn-final n=20) — scale before conclusions.
+- E-1 append lesson: pending-z approximation is NOT shipped append semantics; UPB sub-sentence chunking must replicate shipped _generate append path exactly (incl. uncond row + first-latent source) and gate on epoch-2 intelligibility with WER-tolerant scoring + baseline sanity first.
+- Dialogue endpoint ceiling ~0.68 AUC (DSP+L15 causal, n=2364 turn finals) consolidates v3/v4/v5: read-speech finality (.94) does not transfer. UPB endpoint/progress work should budget for dialogue-grade supervision and transition-relevance targets, not read-speech proxies.
+- Wave 10 (Mynah cross-read): VoiceChat PAD is a trained pacing token — never map PAD/HOLD semantics onto another talker's tts_pad (CER .79-.95 measured on Qwen lane); Pocket HOLD is untrained-direction risk, same caution for any UPB wait-state design. Tyger/Nemotron CPU timing (parent-verified, results-wave10-tyger-cpu.md) shows the 638M frontend is not CPU-realtime; UPB-side streaming-ASR plans should budget a student frontend or GPU serving, and never reuse Tyger thresholds (.915/.4) as PASS bars on a new distribution. Phoneme-Pocket (eu14-SP4000) vs UPB-229 are separate lineages — do not import eu14 .049-class bars into UPB; UPB es remains zero-shot profile-transfer only.
+- EXP2 EN (wave18): espeak-ng word-mode G2P (1.52) + tie-strip segments into preview-229 with ZERO uncovered tokens on DailyTalk vocab (30,016 tokens; 2 stress variants mapped). lv-60-espeak-cv-ft teacher PER .231 on dialogue held-out (aligner space) vs UPB en floor class .20-.24 REPORTED — consistent. Sequence heads on 12.5Hz Mimi latents: CTC PER .51 del-share .65 (structurally capped), RNNT PER .50 del .42. If UPB-side phonetic recognition heads contemplate 12.5Hz latent rates, budget for the same deletion/rate wall or use higher-rate taps. Inventory claims: preview-229 only; canonical-298 has no local artifact (struck in wave18 audit).
+- Scale note (wave22): frame-head accuracy on Mimi-32 saturates early with data (801->2135 utts: acc .701->.716). UPB-side perception heads trained on 12.5Hz latents should expect similar diminishing returns from data alone; representation/architecture changes dominate.
+- IT floor double-unconfirmed (wave26b): lv60 .455 / xlsr53 .373 PER on FLEURS-it vs espeak-it G2P — both >0.30 fail-closed bound, while UPB REPORTED it floor .178 (matched panels). Corpus/G2P pipeline dominates floor measurement; UPB IT PER floors should not be quoted against FLEURS-style read speech without pipeline matching.
+
+## Wave 32-34 transfer items (2026-12-17)
+- T32-1 Articulatory-aux KILL (Pocket EN frame head): schema-v3 BCE aux
+  dPERf within +-0.007, shuffled control matches. For UPB: symbolic
+  schema vectors exist for gold tokens but encoder-side factorisation
+  value does not imply recogniser-side supervision value. Receipt:
+  experiments/results-wave33-upb-aux.md.
+- T32-2 Coarse-projection floors are convention-relative: EN gain .026
+  vs IT .117 under identical map. UPB floor comparisons across
+  languages should report convention-decomposed floors (substitution
+  classes: tap/trill, lax/tense, affricate tokenisation) before
+  acoustic interpretation. Receipt: experiments/results-wave29-en-coarse.md.
+- T32-3 Steps-matched scaling law: apparent data-scale failure was an
+  optimisation-steps confound (4x data x fixed epochs). Any UPB
+  scale-up comparison should match total gradient steps, not epochs.
+
+===== END OF INPUT =====

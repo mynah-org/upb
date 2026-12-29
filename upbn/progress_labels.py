@@ -58,6 +58,23 @@ def remaining_fraction(states, n_targets: int, ratio: int = 4) -> np.ndarray:
     return 1.0 - before / float(n_targets)
 
 
+def capped_remaining(states, n_targets: int, k_cap: int = 12, ratio: int = 4) -> np.ndarray:
+    """Per-latent-frame capped remaining-phone fraction at frame START
+    (M-R2 Tier-1 label, Helium/Neon architecture round 2026-12-29):
+    min(L - consumed_before_t, k_cap) / k_cap. Constant 1/k_cap resolution
+    per phone near utterance end regardless of total length L (fixes the
+    fractional label's length-scaling flaw: eps=0.05 meant 0.6 phones at
+    L=12 but 10 phones at L=200). Frame-start semantics identical to
+    remaining_fraction. Saturates at 1.0 while >k_cap phones remain —
+    pair with remaining_fraction (r_frac head) for whole-utterance
+    divergence checks; never use alone for mid-utterance monitoring."""
+    if k_cap <= 0:
+        raise ValueError("k_cap must be positive")
+    c = consumed_counts(states, n_targets, ratio)
+    before = np.concatenate([[0], c[:-1]]) if len(c) > 1 else np.zeros(1, dtype=np.int64)
+    return np.clip(n_targets - before, 0, k_cap) / float(k_cap)
+
+
 def word_remaining(states, phone_word: list, ratio: int = 4) -> np.ndarray:
     """Per-latent-frame remaining-WORD fraction: a word counts as consumed
     once its first phone has started. phone_word[i] = word index of phone i

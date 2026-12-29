@@ -2465,3 +2465,50 @@ gate → gen-only probes fused with Gate-0 → L2 first for the pure
 `A0 − L2` trimming contrast → one contingent arm; happy path
 ≈0.85 GPU-h); M1 v2 stays sequenced after H3. Ledger S74-32/33.
 Budget unchanged 233.566/380 GPU-h.
+
+### 13.49 EMA audit: delivery-only ramped EMA, retention 1.7e-18 at acquisition forks; no causal role in trough/degradation
+
+Mac-only (2026-12-29; `reviews/20261229_ema/`). Exact kernel
+derived and test-pinned (`ema_diagnostics.py`, 51 tests): fresh
+500-step fork parent contribution 1.669e-18 (ESS 106, mean age ~50)
+vs fixed-0.999's 0.6064; true resume from step 3000 keeps 0.2504.
+History: ramp born with EMA in `0e369e68`, never changed; Mixed era
+had no EMA (raw delivery). Shadow never feeds training in acquire3;
+C2 heads sit outside EMA. Evidence inventory: exactly one clean
+paired RAW/EMA readout exists (D3A3000@3000 trail>2s −6.38pp,
+seed-11-only; caps null); no paired retention/phonetic RAW-EMA
+evidence exists anywhere. Helium verdicts adopted: early trough
+untestable-as-stated/implausible-as-lag; late degradation
+IMPLAUSIBLE (RAW@4k worse than EMA@4k in every cell — EMA mitigates);
+EOS instability plausible only as secondary variance modifier;
+simultaneous-gain delivery implausible for parent-interpolation
+policies. LAN_PLAN gains Step 5b (E0 fused into P1, E-hist gen-only
+reads of French/PV/N2 RAW checkpoints before any EMA arm, E3 deferred
+to a calibrated r12 fork). No trainer policy changed. Ledger S74-34.
+
+### 13.50 EOS by construction: H-v0/I-v1 withdrawn under Neon challenge; M-R2 adopted (R_cap+ Tier-1, G-50Hz-v2 Tier-2)
+
+Mac-only architectural round (2026-12-29; `reviews/20261229_arch/`).
+Helium round-1 ranked its own H-v0 (content-velocity ODE + Kalman
+fusion + verifier) first and I (remaining-IPA-queue cross-attention
+backbone, EOS deleted) third. Neon XHigh falsified H-v0 on
+source/math (zero-inflated velocity target, unconstructible mode
+labels, missing covariance, ratchet, fail-open tail, zero added exit
+capability over G) and I as a Pocket migration (alignment machinery
+destruction, RoPE/CFG asymmetry, alignment dependency); Helium
+conceded point-by-point and withdrew both. Converged candidate
+**M-R2**: Tier-1 C3-R_cap+ (capped-remaining-phones label at constant
+1/12 end-resolution + fraction head for divergence + dual-regime
+hangover + babble guard not conditioned on the ending head +
+`out_eos` removed from the stop path) and Tier-2 G-50Hz-v2 decoupled
+known-text verifier (Viterbi LLR, acyclic tracks, monotonic latch,
+OOV wildcard). Coordinator DP prototype measured one more defect in
+G-as-drafted: CTC phone-skip is free (zero-duration), making clean
+omissions invisible to LLR and posterior alike — priced via a
+minimum-duration `kappa_skip` prior in all tracks. Implemented and
+tested this window: controller preset R, `capped_remaining` label,
+`g50_dp.py` prototype (174-test Mac suite green). LAN_PLAN Step 6b
+sequences Tier-1 frozen probe after Gate-0 (~0.3–0.5 GPU-h) and
+Tier-2 offline falsification before serving (~1.5–2.5 GPU-h est.);
+I-v2 clean-room deferred to an owner budget decision. Ledger S74-35.
+Budget unchanged 233.566/380 GPU-h.

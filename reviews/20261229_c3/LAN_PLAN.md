@@ -112,6 +112,34 @@ credited only via the Stage-2 `A0 − L2` contrast under the criteria
 above; a TOST-null result attributes the C0→A0 gain to filtering/
 coverage/dose and redesigns M1 v2 accordingly.
 
+## Step 5b — EMA delivery audit experiments — CONDITIONAL, after H3 Stage 0/1 (no Gate-0/H3 delay)
+
+Evidence: `reviews/20261229_ema/` (history, kernels + diagnostics
+module, RAW/EMA evidence inventory, alternatives, Helium
+reconciliation). Established: EMA is delivery-only; ramped fresh-fork
+parent retention at 500 steps = 1.7e-18 (vs fixed-0.999 0.606; resume
+from 3000 keeps 0.250); C2 heads sit outside EMA. Helium verdicts:
+H-a untestable/implausible-as-lag, H-b implausible (EMA mitigates late
+degradation in long runs), H-c plausible secondary variance modifier,
+H-d implausible for parent-interpolation policies.
+
+- **E0 (fused into H3 preflight P1, 0 GPU-h):** inventory saved RAW
+  checkpoint sequences per arm (cadence, existence) + `--ema-decay`
+  overrides in worker entries.
+- **E-hist (gen-only, ~0.3 GPU-h):** read existing French/PV/N2 RAW
+  checkpoints at trough/degradation points — decides H-a/H-b shares
+  before any EMA trainer arm is designed.
+- **E1** = H3 Stage-1 `A0-raw` probe (already planned; volatility only,
+  retention UNTESTED by construction).
+- **E2-lite:** reconstruction from L2's planned 100/250/500 raw saves
+  as a delivery-variance probe ONLY (STIT trails; anchors confound
+  retention readings — not a retention vehicle).
+- **E3 (deferred to r12 + census-ready calibrated fork):** one run
+  tracking exact per-step shadows at multiple decays, read out with
+  recall+FA+retention+EOS battery. Dual-EMA/carried-step deferred
+  until that readout demands them. No live trainer/policy change
+  before E-hist + E3 preregistration.
+
 ## Step 6 — M1 v2 free-running supervision — CONDITIONAL on steps 1+5 (≈0.3–0.4 GPU-h for stages B+E)
 
 Per `M1V2_PREREG.md` as amended by Helium reconciliation §5: stage B
@@ -121,6 +149,37 @@ from independently validated acoustic/linguistic evidence only (never
 native-EOS self-labels); calibrated languages only for CTC-labeled
 rollouts; resume-verified negative pause frames. Kill criteria in the
 prereg stand. Full backbone adaptation only if B+E justify it.
+
+## Step 6b — M-R2 generation control (Tier 1 → Tier 2) — CONDITIONAL on Gate-0
+
+Evidence: `reviews/20261229_arch/` (Helium round-1 design, Neon
+challenge, Helium revision, coordinator reconciliation; CPU prototypes
+implemented: controller preset R, `capped_remaining` label, `g50_dp.py`
+known-text DP). H-v0 (velocity ODE/Kalman) and I-v1 (queue backbone as
+Pocket migration) are **withdrawn** — do not implement them.
+
+- **Tier 1 probe (~0.3–0.5 GPU-h, after Gate-0 step-1 readout):**
+  frozen-backbone `r_cap`+`r_frac`+`ending` heads on D3A3000-EMA
+  (labels via `capped_remaining`/`remaining_fraction`, mask-not-drop
+  pools under contract v0.1), live replay on torture v1 vs RMS-v1,
+  C2-fractional and ClockTracker controls. Falsifier T1: kill Tier-1
+  standalone promotion if p95 ≥0.8 s, cuts >0.5%, quiet babble leaks as
+  success, or r_cap fails to beat fractional/clock on length-stratified
+  end error (target <0.6-phone MAE near end).
+- **Tier 2 (~1.5–2.5 GPU-h est., offline first):** train G-50Hz-v2
+  emission net (CTC-only softmax + separate VAD head; causal rolling
+  STFT bit-identical train/serve; licence-clean data + Mimi round-trip;
+  measure Mimi intrinsic lag by impulse test first). Falsify OFFLINE on
+  clean refs (seen + held-out languages) and all 616 torture-v1 OFF
+  waveforms before any serving wiring: kill if clean-ref false-omission
+  >3%, omission/babble AUROC <0.90, or p95 ≥0.8 s at ≤0.5% cuts.
+  `kappa_skip` (zero-duration phone penalty — measured necessary in the
+  DP prototype) calibrated on refs at this stage. Tier-2 attaches as a
+  decoupled conjunctive auditor (`FrameSignals` input), never fused.
+- **I-0 (0-param probe, optional, before any I-v2 discussion):**
+  guided-monotonic-attention regularizer on 2–4 existing SA heads.
+  I-v2 clean-room pretraining is an owner-level budget decision,
+  not scheduled here.
 
 ## Step 7 — Arabic frontend vs realization A/B — DESIGN-ONLY
 

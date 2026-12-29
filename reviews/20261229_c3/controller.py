@@ -108,7 +108,14 @@ class TerminationReason(Enum):
     # COMPLETE_PROGRESS_RMS so rms-only results are never read as
     # progress-confirmed.
     COMPLETE_RMS = "COMPLETE_RMS"
+    # Tier-2 acoustic-verifier successes (G-50Hz-v2 design, 2026-12-29
+    # architecture round): COMPLETE_VERIFIED requires in-inventory
+    # acoustic confirmation; the PARTIAL_OOV label downgrades provenance
+    # when OOV phones were wildcarded. Tier 1 never emits either.
+    COMPLETE_VERIFIED = "COMPLETE_VERIFIED"
+    COMPLETE_PARTIAL_OOV_VERIFIED = "COMPLETE_PARTIAL_OOV_VERIFIED"
     FAILED_BOUNDED = "FAILED_BOUNDED"
+    FAILED_BABBLE = "FAILED_BABBLE"  # sustained activity after content-complete
     FAILED_NUMERICAL = "FAILED_NUMERICAL"
     FAILED_STALLED = "FAILED_STALLED"
     FAILED_UNCERTAIN_END = "FAILED_UNCERTAIN_END"
@@ -254,6 +261,12 @@ class ControllerConfig:
     eos_veto: float | None = None
     # RMS activity (Track A v1 defaults).
     hangover: int = 12
+    # M-R2 Tier-1 dual regime (preset R, 0 = disabled = legacy behavior):
+    # once progress is complete, a SHORT hangover releases the stop;
+    # sustained RMS activity after completion is FAILED_BABBLE (never
+    # gated on the ending head — babble is loud, ending is a silence head).
+    hangover_done: int = 0
+    babble_guard_frames: int = 0
     min_active: int = 8
     min_frames: int = 16
     rms_window: int = 512       # ring-buffer bound for the p90 history
@@ -281,6 +294,8 @@ class ControllerConfig:
             raise ValueError("max_frames must be > 0")
         if self.hangover <= 0 or self.min_active < 0 or self.min_frames < 0:
             raise ValueError("hangover > 0 and min_active/min_frames >= 0 required")
+        if self.hangover_done < 0 or self.babble_guard_frames < 0:
+            raise ValueError("hangover_done/babble_guard_frames must be >= 0 (0 disables)")
         if self.progress_sustain <= 0 or self.ending_sustain <= 0:
             raise ValueError("sustain counts must be > 0")
         if self.rms_window <= 0:
@@ -317,6 +332,7 @@ PRESET_ALIASES = {
     "d": "D", "progress_rms": "D", "progress+rms": "D",
     "e": "E", "progress_ending_rms": "E", "progress+ending+rms": "E",
     "f": "F", "full": "F",
+    "r": "R", "rcap": "R", "r_cap": "R", "m_r2": "R", "mr2": "R",
 }
 
 
@@ -336,6 +352,12 @@ def preset_config(name: str, **overrides) -> ControllerConfig:
         cfg = replace(base, use_progress=True, use_rms=True)
     elif key == "E":
         cfg = replace(base, use_progress=True, use_ending=True, use_rms=True)
+    elif key == "R":  # M-R2 Tier 1: progress signal carries r_cap semantics
+        # (capped remaining phones, upbn/progress_labels.capped_remaining);
+        # dual-regime hangover + babble guard; short pause budget while
+        # incomplete (1.5 s — calibration item for Gate-0, see LAN_PLAN).
+        cfg = replace(base, use_progress=True, use_rms=True,
+                      hangover_done=4, babble_guard_frames=5, pause_budget=19)
     else:  # F: full, eos as one vote + Track-A-style veto (ONF used -8)
         cfg = replace(base, use_eos=True, use_progress=True, use_ending=True,
                       use_rms=True, eos_veto=-8.0)
@@ -376,6 +398,7 @@ class StreamingController:
         self._progress_min: float | None = None
         self._jump_run = 0
         self.uncertain = False              # latched; suppresses all success
+        self._post_done_active_run = 0      # M-R2 babble guard counter
         # Ending tracking.
         self._ending_run = 0
         # Native EOS countdown (Track A semantics; -1 = not armed).
@@ -525,7 +548,10 @@ class StreamingController:
             eos_vetoed = (cfg.use_eos and cfg.eos_veto is not None
                           and self._last_eos is not None
                           and self._last_eos <= cfg.eos_veto)
-            hangover_met = (cfg.use_rms and self.silence_run >= cfg.hangover
+            eff_hangover = (cfg.hangover_done if (cfg.hangover_done > 0
+                                                  and self._progress_complete())
+                            else cfg.hangover)
+            hangover_met = (cfg.use_rms and self.silence_run >= eff_hangover
                             and not eos_vetoed)
             ending_met = cfg.use_ending and self._ending_run >= cfg.ending_sustain
             # EOS vote: countdown completed AND eos currently above threshold
@@ -627,6 +653,18 @@ class StreamingController:
             failed = self._update_recovery()
             if failed is not None:
                 return self._finish(State.FAILED, failed, frame=t)
+        # M-R2 babble guard: sustained RMS activity AFTER content-complete
+        # is failure, never success — and never conditioned on the ending
+        # (silence) head, which cannot fire during loud babble. Uses the
+        # RMS hysteresis state; quiet babble below rms_exit is a known
+        # Tier-1 limitation (Tier-2 VAD territory), documented not hidden.
+        if cfg.babble_guard_frames > 0 and cfg.use_rms and cfg.use_progress:
+            if (not self.uncertain and self._progress_complete() and self._active_now):
+                self._post_done_active_run += 1
+                if self._post_done_active_run >= cfg.babble_guard_frames:
+                    return self._finish(State.FAILED, TerminationReason.FAILED_BABBLE, frame=t)
+            elif not self._active_now:
+                self._post_done_active_run = 0
         reason = self._success_reason(t, prog, eos_expired_now)
         if reason is not None:
             return self._finish(State.FINISHED, reason, frame=t)

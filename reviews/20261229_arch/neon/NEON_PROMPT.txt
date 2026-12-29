@@ -1,0 +1,557 @@
+You are Neon XHigh, independent architectural challenger. A competing reviewer (Helium) proposes three candidate architectures for making UPB TTS generation finite by construction (full excerpts below), ranked H-v0 (content-velocity ODE + post-sample verifier, minimal-change) > G-50Hz (standalone known-text CTC verifier) > I (consume-and-emit remaining-IPA-queue backbone with monotonic cross-attention, EOS deleted). Your job: ATTACK these proposals. Find incorrect assumptions, hidden dependencies, serving/train mismatches, math errors, and simpler alternatives that dominate them. Verify claims against the included source (progress_labels.py, controller.py excerpts). Coordinator-verified facts: C2 progress/ending heads are LINEAR heads on z_cond.float() only (no y_t input today); consumed_counts exists in progress_labels.py; frame rate 12.5fps Mimi latents; CFG=2 at serving (z_guided for flow/out_eos, z_cond for heads).
+
+Confirm in your first line: END OF INPUT marker + FILE count. For each candidate (H, G, I): verdict SOUND / SOUND-WITH-FIXES / FLAWED with the single strongest objection and the concrete fix or falsifier. Check specifically: (1) H's velocity target from consumed_counts differences — is it learnable from z_cond+y_{t-1} causally, and does the Kalman fusion actually add anything over G alone? (2) G-50Hz verifier cost/latency claims (1.3M params, <0.5ms/frame) and its supervision (CTC on 50Hz log-mel from Mimi decode — streaming causality, decoder buffering vs Track-A chunk quantization measured earlier at 12f->13f). (3) I's migration cost from existing checkpoints (cross-attention insertion invalidates trained weights? KV-cache claim), training data needs, and coarticulation risk. (4) Any candidate that dominates all three on reliability-per-complexity. End with your own ranked verdict (no GO granted). Read-only review.
+
+
+===== FILE: reviews/20261229_arch/HELIUM_DESIGN.md lines 509-796 =====
+### Candidate (G) — Tiny Causal Content Verifier (Known-Text Forced-Alignment + Garbage Sink)
+
+*Question: Can a tiny causal verifier distilled/trained from offline multilingual ASR/CTC detect **omission, repetition, stall, and babble** from emitted audio **without** running a large ASR at inference?*
+
+**First-principles insight — why this beats `UPB_TRANSFER.md` Wave 18's wall:**
+Wave 18 `[MEASURED]` found **open-vocabulary** CTC on 12.5 Hz Mimi latents hits `PER = 0.51` (deletion share `0.65`). **Known-text forced alignment/verification** is a strictly easier statistical task than open-vocabulary decoding:
+1. You already know $S = (s_1, \dots, s_L)$ — the Viterbi/Forward DP only chooses *when* each $s_i$ happened (or fell into `SILENCE`/`GARBAGE`), NOT which of ~229 phonemes occurred blindly!
+2. Even better: **tap Mimi's decoder intermediate features at ~50 Hz (`4x` latent rate, `20 ms/frame`)** inside the existing streaming Mimi decoder (`[UNVERIFIED]` exact layer/channel — inspect `mimi.decoder` on worker!). That completely eliminates the `80 ms` sub-frame closure/tap deletion wall at nearly zero extra codec compute!
+
+1. **Exact architectural change:** Separate, read-only, **zero-backbone-modification** module $V_\chi$ running post-sample:
+   - **Input (two variants):**
+     - **G-12.5Hz (simplest, fastest):** Mimi latent `y_t: [1, 32]` (no decode needed for verification! 12.5 Hz → subject to Wave 18 deletion wall; suitable for *coarse* word/syllable/babble/silence verification, NOT individual short stops!).
+     - **G-50Hz (recommended!):** Causal intermediate activation map `h_mimi[4t : 4t+4]: [1, 4, C_tap]` from Mimi's causal decoder (already computed while generating PCM!) — **or** lightweight causal log-mel frontend (80 bins, 20 ms hop, `< 0.1 ms` CPU) on decoded PCM `pcm_t`! *(Log-mel is **codec-independent** and verifiable on real speech + Mimi round-trip!)*
+   - **Acoustic Emission Network:** 2-layer causal depthwise-separable ConvNet / GRU (`d=256`) emitting **per-20ms-frame log-probabilities** over:
+     $$\mathcal{A} = \underbrace{\mathcal{P}_{\text{univ}}}_{\sim 230\text{–}300\text{ phones}} \;\cup\; \{\texttt{BLANK},\; \texttt{SIL},\; \texttt{GARBAGE}\}$$
+     *(Test **atomic universal IPA logits** vs **factorized schema-v3 feature log-likelihoods** `[HYPOTHESIS]`: note Wave 33 T32-1 `[MEASURED: UPB_TRANSFER.md]` killed articulatory-aux BCE for open-vocab frame-head accuracy, so do NOT assume factorized wins without an ablation!)*
+   - **Exact Causal Known-Text Monotonic Forward/Viterbi DP** over expanded CTC sequence $\tilde{S} = (\texttt{b}, s_1, \texttt{b}, s_2, \dots, s_L, \texttt{b})$ (length $2L + 1$) **in parallel with an unconstrained `GARBAGE` / `SIL` background model** (competitive log-likelihood ratio $\text{LLR}_t$!).
+2. **Math formulation:**
+   - **Exact CTC Forward recurrence (causal, $O(L)$ per 20 ms step, trivial for $L \le 300$!):**
+     $$\alpha_t(j) = \text{logsumexp}_{j' \in \text{pred}(j)} \alpha_{t-1}(j') + \log p(a_j \mid h_{\le t}),$$
+     where $\text{pred}(j)$ allows stay (`j`), step-1 (`j-1`), and blank-skip (`j-2` when $a_j \neq \texttt{BLANK} \land a_j \neq a_{j-2}$).
+   - **Expected alignment cursor & remaining content (causally from actual audio!):**
+     $$\pi_t(j) = \text{softmax}_j(\alpha_t(j)), \qquad u_t = \sum_{j=0}^{2L} \pi_t(j) \cdot \left\lceil \frac{j}{2} \right\rceil, \qquad P_{\text{complete}}(t) = \pi_t(2L-1) + \pi_t(2L).$$
+   - **Babble / omission / hallucination detector (competing background HMM):**
+     Maintain unconstrained log-likelihood $\beta_t = \text{logsumexp}_a (\beta_{t-1} + \log p(a \mid h_{\le t}))$ (or max-per-frame unconstrained path, i.e., **unconstrained CTC / best-phone path** minus a mild prior penalty $\kappa$ to avoid matching noise), and track **windowed log-likelihood ratio**:
+     $$\Delta\text{LLR}_t = \frac{1}{W_v}\sum_{\tau=t-W_v+1}^{t} \big(\Delta \max_j \alpha_\tau(j) - \Delta \beta_\tau\big).$$
+     - If $P_{\text{complete}}(t) > 1 - \epsilon_c$ **and** trailing silence $\ge H_{\text{short}}$ (e.g. `2–4` frames = `0.16–0.32 s`) **and** **global alignment score passes** ($\text{LLR}_{\text{utt}} > \theta_{\text{ok}}$) **and** every required **syllable/word peak** registered non-trivial posterior mass → **`COMPLETE_VERIFIED`**!
+     - If speech continues loudly **after** $P_{\text{complete}} \approx 1$ while `SIL` log-prob is low and `GARBAGE`/phone-mismatch mass is high → **`FAILED_BABBLE`** (stops immediately in `~0.24–0.40 s`, **does NOT wait 25 s!** — solving `yo__2150`!).
+     - If `ΔLLR_t` collapses mid-utterance (skipped word, repeated word, hallucinated phrase) → **latch `FAILED_OMISSION` / `uncertain`** (never fake `COMPLETE_VERIFIED`!).
+   - **Optional Repetition Detector:** augment the DP graph with a tiny penalty back-edge from end-of-word $w$ to start-of-word $w$ (or to start of any recent word $w-1..w$): if the Viterbi path takes the back-edge, **repetition is caught explicitly!**
+3. **Tensor shapes / state:**
+   - Per `80 ms` latent frame (`4` sub-frames at `50 Hz`): `x_sub: [1, 4, 80]` (log-mel) or `[1, 4, C_tap]` (Mimi tap), Conv/GRU hidden `[1, 256]`, emissions `log_p: [4, ~300]`.
+   - DP state: `α: [2L+1]` float32 (`L <= 300` → `601` floats = `2.4 KB`!), optional back-edge state, `β: scalar`, sliding `LLR` ring buffer (`25` floats).
+4. **Training targets + label construction:**
+   - **CTC loss on real speech + Mimi round-trip audio** (dual-tier! per `UPB_TRANSFER.md` T5), supervised directly against target IPA sequences `S` (no forced alignments needed for training CTC!).
+   - **Distillation (even stronger!):** offline teacher (e.g. `xlsr53` / `lv60-espeak-cv-ft` / multilingual wav2vec2-CTC — *license audit required per artifact before use!*) generates frame-level soft posteriors at `50 Hz`, giving **dense frame-level supervision** instead of sparse CTC spikes, plus explicit `SIL`/`GARBAGE` labels!
+   - **Negative/adversarial calibration set (mandatory!):** construct synthetic corrupted audio **on worker**: (a) drop middle/final word, (b) duplicate a word, (c) splice post-speech babble/noise, (d) truncate final `100–300 ms` consonant (`it12428` style!), (e) insert `1.0–1.5 s` internal pause (`it10446` style!). Tune/validate `θ_ok` and `H_short` strictly on held-out calibration folds (never torture test set!).
+5. **Losses + gradient paths:** Completely decoupled from TTS backbone (`0` gradient into `flow_lm` or `cpe`!).
+   $$\mathcal{L}_V = \mathcal{L}_{\text{CTC}}(S, \log p) + \lambda_{\text{kd}} \text{KL}(p_{\text{teacher}} \,\|\, p) + \lambda_{\text{sil}} \text{BCE}(p_{\text{SIL}}, y_{\text{sil}}).$$
+   *(Teacher runs offline once; online student is 1–2M params!)*
+6. **Causal inference pseudocode:**
+```python
+dp = KnownTextCTCDP(target_phones=S, allow_repeat_edges=True)  # 2L+1 + back-edges
+for t in range(T_max):
+    z_cond, z_null = backbone_step(inp, kv_state)
+    y_t = flow_decode(z_null + cfg*(z_cond - z_null), noise_t, n_steps)
+    pcm_t, h_tap_t = mimi_stream_decode_with_tap(y_t, mstate)   # 4 sub-frames @ 50Hz
+    emit(pcm_t)
+    log_p = verifier_step(h_tap_t or log_mel(pcm_t), v_state)   # [4, V]
+    for sub in range(4):
+        st = dp.step(log_p[sub])   # returns p_complete, u_t, llr_win, repeat_flag, sil_p
+    if st.repeat_flag: return finish("FAILED_REPETITION", t)
+    if st.llr_collapsed: return finish("FAILED_OMISSION", t)
+    if st.p_complete >= 0.95:
+        tail_ok = (st.sil_run >= H_short_sub) or (st.post_complete_babble_sub >= H_bab)
+        if tail_ok:
+            if st.post_complete_babble_sub >= H_bab: return finish("FAILED_BABBLE", t)
+            if st.utt_coverage_ok and st.utt_llr >= theta_ok:
+                return finish("COMPLETE_VERIFIED", t)
+            return finish("FAILED_OMISSION", t)
+    if st.sil_run >= pause_budget_sub and st.p_complete < 0.95:
+        return finish("FAILED_STALLED" if t < min_active else "FAILED_UNCERTAIN_END", t)
+    inp = flow_lm.input_linear(y_t.expand(R, 1, -1))
+return finish("FAILED_BOUNDED", T_max - 1)
+```
+   *(Subtle critical detail: **causal CTC blank-runner lag!** Standard causal CTC emits a phoneme peak ~1–3 sub-frames (`20–60 ms`) after acoustic onset; verify `H_short_sub` (`e.g. 8–16 sub-frames = 0.16–0.32 s`) comfortably clears final-consonant emission lag so `it12428` is NEVER cut!)*
+7. **CFG + KV-cache interaction:** **100% decoupled!** Zero interaction with CFG, `z_guided`, `z_null`, KV cache, or NaN left-pads! Works identically at CFG=1, CFG=2, any sampler (`lsd`, `ot`, `n_steps`), and **even on external/non-Pocket models!**
+8. **Streaming / batching:** Strictly causal (`20 ms` sub-frame resolution, `<= 1` frame decoder lag = `80 ms` if decoded per frame). **Tiny runtime cost:** `1–2M` param Conv/GRU + `O(L)` logsumexp over `600` floats takes **`~0.1–0.5 ms/frame` CPU** (orders of magnitude faster than running Whisper/XLSR!). Batching: pad `S` to `L_max` and run vectorized `[B, 2L_max+1]` logsumexp (pure tensor op!).
+9. **Complexity + added params:**
+   - **G-12.5Hz:** `32 -> 256` + 2 causal GRU/Conv layers (`~0.85M`) + `256 -> 300` (`77K`) ≈ **`0.95M` params**.
+   - **G-50Hz (log-mel 80-bin, recommended):** `80 -> 256` (`21K`) + 3-layer causal ConvNeXt/Bi-free Conformer-block (`k=5`, dilated `[1,2,4]`, `~0.8M`) + 1 GRU(`256`) (`395K`) + `256 -> 300` (`77K`) ≈ **`1.3M` params** (zero teacher at inference!).
+   - *(Note: Mimi-tap vs log-mel: log-mel has **zero dependency on Mimi internal layer layouts** and transfers to real-audio validation seamlessly!)*
+10. **Migration path:** **Instant plug-in** onto EVERY existing UPB checkpoint (G1, D3A3000-EMA, C2-A1, future generations) with zero retrain of the TTS backbone and bit-identical prefix audio!
+11. **Acquisition compatibility:** **BEST of all 9 architectures!** Because `V_χ` operates on universal IPA + audio (`log-mel`), **no 500-step TTS acquisition fork can ever corrupt or drift `V_χ`!** Only when adding genuinely **unseen phonetic segments** absent from `V_χ`'s training inventory does `V_χ` need an incremental universal-IPA update (or **factorized schema-v3 feature log-likelihood** fallback so unseen combinations of known features work zero-shot — test empirically vs atomic!).
+12. **Failure modes / counterexamples:**
+    - **12.5 Hz deletion wall (if G-12.5Hz used):** misses short stops/taps → false `FAILED_OMISSION` or missed cuts. **Avoid G-12.5Hz for final-consonant verification; use G-50Hz!**
+    - **Unseen/zero-shot phoneme or language shift (e.g. `yo` tones, clicks, `ř`):** acoustic mismatch depresses `LLR` on *valid* speech → elevated false `FAILED_OMISSION` (fails **closed**, safe against fake success, annoying UX unless `V_χ` is trained multilingually + `GARBAGE` threshold calibrated per-phone-seenness!).
+    - **Voice-cloning timbre shift / noisy reference:** if `V_χ` overfits clean speakers, hoarse/expressive voices degrade `LLR` (train with heavy speaker diversity + Codec round-trip!).
+    - **Homophone / subtle vowel-substitution blindness:** if `V_χ` is tiny (`1.3M`), subtle phonetic contrasts (e.g. `i` vs `ɪ`, voiced vs voiceless stop in noise) have weak margin — **be honest: `V_χ` reliably detects omissions, repetitions, stalls, babble, and gross mispronunciations; it is NOT a human ear for subtle accent/allophone fidelity!**
+    - **Non-causal CTC peaking bias on quiet trailing fricative:** `/s, f, θ/` at `-45 dBFS` can blend into `SIL`; mitigate by training `V_χ` on real un-trimmed soft tails + `log-mel` dynamic range compression (no linear RMS floor!).
+    - **Teacher license audit:** offline distillation teacher weights (`xlsr53` / `wav2vec2` / `Whisper`) need component-level license review `[MEASURED: UPSTREAM_SYNTHESIS.md §5]` before commercial training data generation! Training pure CTC directly on public licence-clean speech avoids teacher-weight terms entirely (tradeoff: slower convergence / slightly weaker frame calibration).
+13. **Mac-CPU-testable prototype:** Build pure-Python/PyTorch `KnownTextCTCDP` (exact Forward logsumexp + `SIL`/`GARBAGE` background + repetition back-edges) and unit-test on **synthetic posterior matrices** simulating: (i) clean speech, (ii) 1-word omission, (iii) 1-word repetition, (iv) `1.5 s` internal pause (`it10446`), (v) quiet final fricative (`it12428`), (vi) post-speech babble (`yo__2150`), (vii) blank-runner lag of 3 sub-frames, (viii) NaN input! Verify 0 false `COMPLETE_VERIFIED` on (ii), (iii), (vi) and 0 premature cuts on (iv), (v)!
+14. **Smallest decisive GPU experiment:** Train **`G-50Hz` log-mel causal CTC verifier (`~1.3M` params)** on existing UPB multilingual D1-clean training audio (real + Mimi round-trip, NO TTS backbone run!). Evaluate **offline first** on: (a) synthetic corrupted real speech (omission/repeat/truncate-150ms/babble/pause-1.5s), (b) **all 616 torture-battery v1 OFF waveforms + CTC-adjudicated labels** (exact paired comparison vs RMS-v1 and vs `C2` progress head!). Budget: ~1–2 GPU-h training + minutes replay `[HYPOTHESIS: est.]`.
+15. **Falsification + release criteria:** Kill `G-50Hz` (at `1.3M` scale) if on held-out corrupted-speech validation: omission-detection AUROC `< 0.90` OR babble-detection AUROC `< 0.90` OR on torture v1 (`616` gens) **false-cut rate `> 0.5%`** OR **`trail>2s > 0.5%`** OR **`trail p95 >= 0.8 s`** OR false-`FAILED_OMISSION` rate on clean human+Mimi reference clips `> 3%` (too noisy for UX!). *Also directly test G-12.5Hz vs G-50Hz matched — expects G-50Hz to beat G-12.5Hz cleanly on final-consonant truncation.*
+
+---
+
+### Candidate (H) — *[Own Alternative 1]* Content-Velocity ODE + Post-Sample Verifier (Closed-Loop EOS-Free)
+
+*Core insight: Combine the **best measured signal** UPB already proved (`z_cond` progress MAE `0.039`) in **length-invariant differential form** ($\dot{u}_t$, local content velocity!) with **post-sample causal acoustic verification (G-50Hz)** and **zero `out_eos` dependence** — eliminating CFG poisoning, absorbing silence basins, and open-loop phantom clocks simultaneously, **without** rewriting Pocket's transformer architecture!*
+
+1. **Exact architectural change:**
+   - **No change to `flow_net` or `out_eos` serving math** (`out_eos` simply ignored/deprecated; `flow_net` stays 100% intact on `z_guided`!).
+   - Two tiny decoupled modules:
+     1. **Differential Content-Velocity & Mode Head $D_\eta$** reading `(z_cond[t], y_t)` (NOT `z_guided`!): emits mode distribution $m_t \in \{\texttt{SPEECH}, \texttt{PAUSE}, \texttt{TAIL}\}$ and instantaneous content velocity $\dot{u}_t = \Delta u_t \ge 0$ (phones/frame, mean $\mu_t$ & log-var $\log\sigma_t^2$, plus soft boundary indicator).
+     2. **Post-Sample Acoustic Verifier $V_\chi$** (`G-50Hz` log-mel DP over known target $S$ with `GARBAGE`/`SIL` sink and repetition back-edges).
+   - **Closed-loop state fusion (Kalman-style monotone filter):**
+     The verifier's audio-grounded expected cursor $u_t^{\text{aud}}$ corrects the backbone's predicted integral $u_t^{\text{pred}}$ — **and divergence $|u_t^{\text{pred}} - u_t^{\text{aud}}| > \delta_{\text{div}}$ IS ITSELF the omission/hallucination/stall alarm!**
+2. **Math formulation:**
+   - Continuous monotone content coordinate $s_t \in [0, L]$ (starts $s_0 = 0$):
+     - Predict: $s_t^- = \text{clip}(s_{t-1} + \mathbb{I}[m_t = \texttt{SPEECH}] \cdot \dot{u}_t,\; 0,\; L)$.
+     - Observe (from `G-50Hz` posterior mean + variance $(u_t^{\text{aud}}, v_t^{\text{aud}})$):
+       $$K_t = \frac{\sigma_t^2}{\sigma_t^2 + v_t^{\text{aud}}}, \qquad s_t = \text{clip}\big((1 - K_t) s_t^- + K_t u_t^{\text{aud}},\; s_{t-1},\; L\big).$$
+     - **Innovation / disagreement residual:** $e_t = s_t^- - u_t^{\text{aud}}$!
+       - $e_t \gg 0$ sustained (`pred` rushing ahead of `audio`!) $\Rightarrow$ **model omitted speech or stalled while thinking it moved!**
+       - $e_t \ll 0$ sustained (`audio` ahead of `pred`) $\Rightarrow$ rate surprise (adjust `s_t` upward cautiously if `LLR` high!).
+       - $m_t = \texttt{PAUSE}$ bounded by `pause_budget` (`1.5 s` default; `FAILED_STALLED` if never spoke).
+       - **Hard `TAIL` transition:** once `s_t >= L - ε` **and** `P_complete(G-50Hz) >= 0.90`, enter `TAIL` (≤ `H_tail = 5` frames = `0.40 s`), stop cleanly on first `SIL` sustain (`2–3f` = `0.16–0.24 s`!) → **`COMPLETE_VERIFIED`**!
+       - If `s_t >= L - ε` while `G-50Hz` disagrees (`P_complete < 0.90` or `LLR` low) → **bounded grace window (`<= 8f`), then `FAILED_OMISSION` / `FAILED_UNCERTAIN_END`** — NEVER fake success!
+   - **Why $\dot{u}_t$ beats `progress_remaining` $r_t$:**
+     - **Length-invariant O(1) target:** on a 20 s utterance (`L=200` phones), $r_t$ shrinks by `0.004/frame` (vanishing step signal, hard threshold `ε=0.05` = `10` phones = **`~1 full word` truncated if miscalibrated!**). By contrast, $\dot{u}_t$ is always `~0.5–2.0 phones/frame` regardless of whether the utterance is `1` word or `30` seconds!
+     - **Monotone integration** eliminates progress-regression spikes by construction; `e_t` catches acoustic disagreement directly!
+3. **Tensor shapes / state:** `z_cond: [1, 1024]`, `y_t: [1, 32]`, `h_t` (G-50Hz): `[4, 80] -> [4, ~300]`, DP `α: [2L+1]`. Filter state: 4 scalars `(s_t, P_t, pause_run, tail_run)` + DP buffer (`~3 KB`).
+4. **Training targets + label construction:**
+   - For $D_\eta$: $\dot{u}_t^* = c_t - c_{t-1} \in [0, 4+]$ directly from `progress_labels.consumed_counts` (`[MEASURED: progress_labels.py]`), `m_t^*` = `SPEECH` if $\dot{u}_t^* > 0$ or inside active phone span, `PAUSE` if blank between phones `0 < c_t < L`, `TAIL` if $c_t = L$!
+   - For $V_\chi$: exact CTC (+ optional offline distillation) targets on real + Mimi round-trip audio, same as `(G)`.
+   - **Zero backbone retraining required for H-v0** (both `D_\eta` and `V_\chi` attach read-only to existing checkpoints!).
+5. **Losses + gradient paths:**
+   - $D_\eta$: $\text{GaussianNLL}(\dot{u}_t^*, \mu_t, \sigma_t) + \text{CE}(m_t^*, m_t)$ with **heavy `z_cond` dropout (`p=0.5`)** so $D_\eta$ genuinely reads `y_t`! Detached from backbone in H-v0 (zero risk to audio!).
+   - $V_\chi$: $\mathcal{L}_{\text{CTC}} + \lambda_{\text{kd}}\mathcal{L}_{\text{KD}} + \lambda_{\text{sil}}\mathcal{L}_{\text{sil}}$, completely independent.
+   - *(Optional H-v1: once H-v0 verified, feed remaining coordinate $(L - s_t, m_t, e_t)$ back into backbone row 0 with zero-init `Linear(4, 1024)` for active pacing!)*
+6. **Causal inference pseudocode:**
+```python
+s, pause_run, tail_run, div_run = 0.0, 0, 0, 0
+dp = KnownTextCTCDP(target_phones=S, allow_repeat_edges=True)
+for t in range(T_max):
+    z_cond, z_null = backbone_step(inp, kv_state)
+    y_t = flow_decode(z_null + cfg*(z_cond - z_null), noise_t, n_steps)
+    pcm_t = mimi_stream_decode_1frame(y_t, mstate)
+    emit(pcm_t)
+    # 1. Predict velocity from (z_cond, y_t)
+    u_dot, u_var, mode = vel_head(z_cond, y_t)
+    s_pred = min(L, s + (u_dot if mode == SPEECH else 0.0))
+    # 2. Observe acoustic posterior via G-50Hz DP
+    for sub in range(4):
+        st = dp.step(verifier_step(log_mel_sub(pcm_t, sub), v_state))
+    # 3. Monotone Kalman fusion + innovation check
+    K = u_var / max(u_var + st.u_var, 1e-6)
+    s = min(L, max(s, (1 - K) * s_pred + K * st.u_mean))
+    if abs(s_pred - st.u_mean) > div_thresh_phones: div_run += 1
+    else: div_run = 0
+    if st.repeat_flag: return finish("FAILED_REPETITION", t)
+    if div_run >= div_sustain and st.llr_collapsed: return finish("FAILED_OMISSION", t)
+    # 4. Explicit EOS-free termination
+    if s >= L - eps_u and st.p_complete >= 0.90:
+        tail_run += 1
+        if st.sil_run >= 8 or tail_run >= H_tail:       # 0.16s silence OR 0.40s cap!
+            reason = "COMPLETE_VERIFIED" if st.utt_llr >= theta_ok else "FAILED_OMISSION"
+            return finish(reason, t)
+        if st.post_complete_babble_sub >= 12:            # 0.24s babble after done!
+            return finish("FAILED_BABBLE", t)
+    elif st.sil_run >= pause_budget_sub:
+        return finish("FAILED_STALLED" if s < 1.0 else "FAILED_UNCERTAIN_END", t)
+    inp = flow_lm.input_linear(y_t.expand(R, 1, -1))
+return finish("FAILED_BOUNDED", T_max - 1)
+```
+   **Look at those trail numbers:** once content ends, `sil_run >= 8 sub-frames (0.16 s)` or `H_tail = 5 frames (0.40 s)` — **NOT `12f = 0.96 s`!** It breaks the RMS Pareto wall *by construction*, because `s >= L - eps_u ∧ p_complete >= 0.90` guarantees we only apply the tight `0.16–0.40 s` hangover *after* the last phoneme has actually been acoustically confirmed!
+7. **CFG + KV-cache interaction:** Zero corruption! H-v0 changes **nothing** in `z_guided`, `flow_net`, or KV caches; `out_eos` is completely removed from the stop path! Even better: H-v0 **isolates and measures CFG drift directly** (when `z_guided` diverges from `z_cond`, `e_t = s_pred - u_aud` spikes!).
+8. **Streaming / batching:** Strictly frame-causal, 0 extra frame lookahead (`80 ms` single-frame Mimi decode). `< 0.5 ms` CPU overhead/frame. Fully batchable!
+9. **Complexity + added params:** `D_\eta` (`1024->256` + `32->64` + heads ≈ `290K`) + `V_\chi` (`G-50Hz` ≈ `1.3M`) ≈ **`1.6M` params total** (`~1%` of backbone, zero inference teacher!).
+10. **Migration path:** **Instant drop-in** on every existing UPB checkpoint (zero audio change, zero parent overwrite!). Optional H-v1 adds zero-init feedback once H-v0 passes.
+11. **Acquisition compatibility:** **Very high!** `V_\chi` is frozen and language-universal across 500-step forks; `D_\eta` is tiny, read-only, and anchored/re-probeable in minutes on the fork's frozen backbone — a 500-step acquisition fork under ramped EMA **cannot** destroy the verifier or re-introduce 20 s silences!
+12. **Failure modes / counterexamples:**
+    - **Unseen phoneme missing from `V_\chi`:** `u_aud` stalls on the unseen segment while `s_pred` advances → `div_run` fires `FAILED_OMISSION` (safe fail-closed, but UX friction until `V_\chi` sees that phone or uses feature-based fallback!).
+    - **Extreme speaking rate (e.g. `> 2x` fast):** if `D_\eta` variance $\sigma_t$ under-covers, Kalman gain $K_t$ could be too low — enforce a minimum floor on $K_t$ (or reset `s_pred` to `st.u_mean` whenever `st.llr_win` is high, i.e., trust verified audio over prediction!).
+    - **H-v0 does NOT *prevent* the backbone from hallucinating babble or skipping a word** — it *detects and terminates/fails* it cleanly (optional bounded retry with a different seed or lower `temp` recovers at serving time!). Active prevention of skips/babble belongs to `(I)`.
+    - **20 s utterance `u_var` drift:** over 250 frames, small unbiased velocity noise accumulates variance $\sim \sqrt{T}$ — handled cleanly because `V_\chi` resets variance every voiced frame via Kalman observation!
+13. **Mac-CPU-testable prototype:** Extend `(G)`'s synthetic DP testbench with the monotone Kalman filter `(s, u_dot, u_var, u_aud, v_aud)`: test (a) 20 s utterance with biased `u_dot` (`+15%` / `-15%`) rescued by `u_aud`, (b) forced omission (audio skips word 5 of 10 → `e_t` triggers `FAILED_OMISSION`), (c) quiet final fricative (`it12428` → tight `0.16 s` post-complete hangover waits for fricative emission!), (d) `1.5 s` internal pause (`it10446` → `s < L`, zero cut!), (e) post-speech babble (`yo__2150` → stopped in `0.24 s` as `FAILED_BABBLE`!).
+14. **Smallest decisive GPU experiment:** Fuse with `(G)`'s `G-50Hz` training (`+15 min` for `D_\eta` probe on frozen `D3A3000-EMA`, same aligned D1-clean pools!). Evaluate H-v0 on torture v1 (`616` gens) against `(A)` RMS-v1, `(A)` C2-progress-gated, and `(G)`-alone: measure **trail>2s, trail p95 (`<0.8s` target!), adjudicated content cuts (`<=0.5%` target!), `FAILED_BABBLE` precision, `FAILED_OMISSION` false-alarm on clean refs, AND effect on long utterances (`> 10 s`) vs short (`1–2` words)**!
+15. **Falsification + release criteria:** Kill H-v0's Kalman fusion if `D_\eta + V_\chi` fails to beat `V_\chi`-alone (i.e. `D_\eta` adds zero precision/latency benefit — Occam's razor favors simpler `(G)`!). Release requires on torture v1: `trail>2s <= 0.5%`, `trail p95 < 0.8 s`, adjudicated content cuts `<= 0.5%`, `FAILED_OMISSION` false-alarm on clean reference audio `<= 3%`, and ≥2 seeds with retention battery untouched (`0` prefix diff before stop!).
+
+---
+
+### Candidate (I) — *[Own Alternative 2]* Consume-and-Emit Remaining-IPA-Queue Backbone with Monotonic Cross-Attention (Ambitious EOS-Free Architecture)
+
+*Question: If we were willing to perform one deliberate architectural upgrade to build a **truly universal, compositional, EOS-free phonetic TTS backbone**, what is the cleanest possible architecture?*
+
+**First-principles design:** Remove the root cause of all 6 pathologies at once:
+1. **No static text prefix inside self-attention** (so the KV cache holds *only* `[bos_before_voice, voice_prompt, generated_audio]`, keeping voice timbre & acoustic continuity clean and removing prefix-length scaling from self-attention!).
+2. **Dynamic Monotonic Cross-Attention over the IPA Queue** inserted into a subset of layers (e.g. 6 of 24: layers `{3, 7, 11, 15, 19, 23}`), reading a **sliding/monotonic soft window** centered on the explicit cursor $u_t$ over `E = [e_1, ..., e_L, e_END]` (with `e_END` explicitly representing end-of-text!).
+3. **Explicit Unspoken-Remainder Input** fed every step: `q_t = [e_{k_t}, e_{k_t+1}, rem_pool(E_{k_t:L}), frac_rem]` — the backbone **literally sees what remains to be spoken** at every frame, making silence-basin confusion and accidental skips structurally hard!
+4. **EOS-free termination:** `out_eos` is **deleted**. Advancement uses a **monotonic attention/advance head** (word-level cursor $w_t$ or phone-level soft monotonic alignment $\alpha_t \in \Delta^{L+1}$ trained with exact forward marginalization / CTC-like loss on acoustic frames $y_t$, optionally gated by `G-50Hz`!). Once mass reaches `e_END` (confirmed acoustically by `G-50Hz` or `tail_done`), emit `<= H_tail` (`<= 5f`) decay frames and **halt deterministically**.
+
+```mermaid
+flowchart TB
+    IPA["IPA S -> UPBEncoder (hybrid_v3)"] --> Q["Phonetic Queue E = [e_1..e_L, e_END]"]
+    Q --> MONO["Monotonic Window Mask M(u_t) (local + unspoken tail)"]
+    VP["Voice Prompt v_emb"] --> SA["24L Causal Self-Attn (KV: voice + y_<t ONLY)"]
+    YL["Prev latent y_{t-1} + rem_summary(u_t)"] --> SA
+    MONO --> CA["Gated Cross-Attn (6/24 layers, bottleneck d=512)"]
+    SA --> CA
+    CA --> ZC["z_cond (and z_null with CA masked to 0!)"]
+    ZC --> FLOW["flow_net(z_guided) -> y_t"]
+    FLOW --> MIMI["Mimi streaming decode -> PCM + 50Hz features"]
+    ZC --> ADV["Cursor Update (z_cond, y_t) -> u_{t+1}"]
+    MIMI --> VER["G-50Hz Audit (optional closed-loop gate)"]
+    VER --> ADV
+    ADV -->|"u_t == END + H_tail"| HALT["STOP (No out_eos parameter!)"]
+```
+
+1. **Exact architectural change:**
+   - **Self-attention KV prefix shrinks:** `[bos_before_voice, v_emb, bos, y_0, ..., y_{t-1}]` (NO `t_emb` in self-attention!).
+   - **Add 6 Gated Bottleneck Cross-Attention blocks** at layers `{3, 7, 11, 15, 19, 23}` (`d_model=1024`, bottleneck `d_ca=512`, `tanh(g_l)` zero-init gate per layer!).
+   - **Add Monotonic Cursor Mask** `M(u_t)` biasing/masking cross-attention keys to `[max(0, u_t - w_-), min(L, u_t + w_+)]` (e.g., `w_- = 4` phones past context for coarticulation, `w_+ = 12` phones lookahead for anticipatory assimilation & prosody!) plus **one global pooled summary token** of the remaining phrase (for utterance-level intonation declination!).
+   - **Add Acoustic-Causal Cursor Head** $A_\phi(z_{\text{cond}}, y_t, E_{\text{win}}) \to \Delta w_t \in \{0, 1, 2\}$ (word-anchored) OR **soft monotonic alignment step** (inspired by monotonic multihead attention / Transducer, parameterized as stay/advance over units!).
+   - **Delete `out_eos`** entirely (`-1,025` params).
+2. **Math formulation:**
+   - At frame $t$, given cursor $u_t \in [0, W]$ (word-anchored, with exact phone span $[p_{\text{start}}(u_t), p_{\text{end}}(u_t))$):
+     - Cross-attn layer $l$:
+       $$h^{(l)'} = h^{(l)} + \tanh(g_l) \cdot W_O^{(l)} \text{SDPA}\!\left(W_Q^{(l)} \text{LN}(h^{(l)}),\; W_K^{(l)} E,\; W_V^{(l)} E;\; \text{mask}=M(u_t)\right).$$
+     - Null CFG branch: **cross-attention gate forced to `0`** (exact equivalence to dropping `t_emb`, and also drop `v_emb` for full `keep_text=keep_voice=False`!). Notice **`z_null` can even share the voice/audio KV structure cleanly without right-pad alignment bugs!**
+     - Exact finite termination: once $u_t = W$ (pointing to `e_END`), cross-attention sees `[last_word_phones, e_END]` only; enter `TAIL`, sample `<= H_tail` frames until `sil_run >= 2–3f` or `H_tail`, then **terminate**!
+     - Optional closed-loop coupling: fuse `u_t` with `G-50Hz` DP posterior (exact same Kalman/veto rule as `(H)`!) so acoustic omission cannot hide behind cursor advance.
+3. **Tensor shapes / state:**
+   - `E`: `[B, L+1, 1024]` (precomputed once per utterance!).
+   - Self-attn KV cache: `[R, width_v + T_max, ...]` (**strictly shorter** than Pocket's prefix by `L` positions — faster self-attn on long text!).
+   - Per cross-attn layer: `K, V` cached once as `[1, L+1, 512]` (zero recomputation per frame!).
+   - Per-frame `Q`: `[1, 1, 512]`, masked window width $\le w_- + w_+ + 2 \approx 18$ keys (constant $O(1)$ per frame even for 500-phone paragraphs!).
+   - Cursor state: `u_t` (int), `pause_run` (int), `tail_run` (int).
+4. **Training targets + label construction:**
+   - **Word/phone alignments** from CTC-960h/MFA (`#394/#397` fail-long; unknown rows masked). Note: **soft monotonic window** `[p_start(w) - 4, p_end(w) + 12]` tolerates ±150 ms alignment jitter effortlessly!
+   - **Cursor-jitter augmentation (mandatory!):** randomly shift teacher-forced `u_t` by `±1` word (`p=0.15`) and supervise `Δw_t` to recover toward ground-truth `w_t*`!
+   - **Null-text & null-voice dropout:** `keep_text=False` zeroes `tanh(g_l)` cross-attention outputs and `rem_summary`; `keep_voice=False` drops `v_emb` from self-attn prefix.
+   - **Bonus:** Supports **arbitrarily long texts** (paragraphs!) without hitting static-prefix context limits — just stream `E` through the moving window!
+5. **Losses + gradient paths:**
+   $$\mathcal{L} = \mathcal{L}_{\text{flow}} + \lambda_{\Delta} \text{CE}(\Delta w_t, \Delta w_t^*) + \lambda_{\text{align}} \mathcal{L}_{\text{guided\_attn}}(A_{\text{CA}}, w_t^*) + \lambda_{\text{tail}} \mathcal{L}_{\text{end\_sil}}(y_{\text{TAIL}}).$$
+   - `guided_attn` softly encourages cross-attention weights to concentrate on the current word inside `M(u_t)` (preventing cross-attn collapse to `e_END` or averaging!).
+   - **Zero `eos_loss`!**
+   - `vel_weight` anchor during transition phase (comparing old static-prefix teacher vs new cross-attn student!).
+6. **Causal inference pseudocode:**
+```python
+E = enc_with_end(ipa, lang)                          # [1, L+1, 1024]
+KV_ca = [ca.cache_kv(E) for ca in cross_attn_layers] # computed ONCE!
+kv_sa = init_sa_kv_voice_only(v_emb)                 # NO text in SA cache!
+u, pause_run, tail_run = 0, 0, 0
+for t in range(T_max):
+    rem = rem_summary(E, u)                          # [1, 1024], row 0 only
+    mask = window_mask(u, w_past=4, w_ahead=12)      # sees [past, cur, ahead] + e_END iff near end
+    z_cond, z_null = backbone_step_ca(inp, kv_sa, KV_ca, mask, rem_row0=rem)
+    y_t = flow_decode(z_null + cfg*(z_cond - z_null), noise_t, n_steps)
+    pcm_t = mimi_stream_decode_1frame(y_t, mstate)
+    emit(pcm_t)
+    if u < W:
+        delta, mode = adv_head(z_cond, y_t, word_emb(E, u), word_emb(E, u+1))
+        # Optional G-50Hz veto: block delta if G says current word still unpronounced
+        if verifier and verifier.blocks_advance(pcm_t, u): delta = 0
+        u = min(W, u + delta)
+        pause_run = pause_run + 1 if (delta == 0 and mode == PAUSE) else 0
+        if pause_run > B_pause: return finish("FAILED_STALLED_OR_PAUSE", t)
+    else:
+        tail_run += 1
+        if sil_ok(pcm_t) or tail_run >= H_tail:
+            return finish("COMPLETE_VERIFIED" if verifier_ok else "COMPLETE_PLAN_UNVERIFIED", t)
+    inp = flow_lm.input_linear(y_t.expand(R, 1, -1))
+return finish("FAILED_BOUNDED", T_max - 1)
+```
+7. **CFG + KV-cache interaction:** **Architecturally cleanest of all 9!**
+   - `cond` row reads `KV_ca` (masked by `M(u_t)`) and `rem`; `null` row sets cross-attention gate = `0` and `rem = 0`.
+   - **No NaN left-pads on text keys** (`KV_ca` is packed cleanly for row 0!).
+   - **Wait: subtle alignment trap!** Self-attention KV positions shift if you drop `t_emb` (old checkpoint learned `voice` followed by `t_emb` followed by `bos`!). Therefore migration MUST use a **distillation warm-start phase** (below), NOT naive prefix deletion!
+   - **Voice-independent `z_null`:** `keep_voice=False` stays clean; **duplex bonus:** you can *append new spoken words* to `E` mid-utterance without rebuilding the KV cache (`KV_ca` just appends new `K,V` columns — native streaming TTS from LLM tokens!).
+8. **Streaming / batching:** **Best-in-class streaming!** `80 ms` frame latency, **$O(1)$ per-frame text attention** regardless of utterance length, supports **live text-append** (LLM streaming!) and **instant barge-in truncation** (`future duplex turn-taking`!). Batching: pad `E` to `L_max` + boolean `mask[b]` (pure tensor ops!).
+9. **Complexity + added params:**
+   - 6 bottleneck cross-attn blocks (`d_model=1024, d_ca=512`: per block `Q,K,V,O` = `4 * 1024 * 512 = 2,097,152` × 6 = `12,582,912`) + `LN` + `6` scalars `g_l` ≈ **`12.6M` params** (full `d_ca=1024`: `~25.2M`).
+   - Advance head + `rem_summary` proj: **`~0.9M` params**.
+   - Optional `G-50Hz` closed-loop verifier: **`~1.3M` params**.
+   - Removed: `out_eos` (`-1,025` params).
+   - **Total: `~13.5M – 14.8M` params** (roughly `+10–15%` if Pocket transformer is ~100–120M class `[UNVERIFIED exact total param count]`).
+10. **Migration path (explicitly non-trivial — be honest!):**
+    - **Phase 1 (Zero-risk bridge):** Attach the 6 zero-init cross-attn blocks while **keeping `t_emb` in the static SA prefix** (hybrid transition!). Step-0 output is bit-exact parent! Train with `t_emb` stochastic dropout (`0% -> 100%` curriculum, `distill` velocity match against frozen Pocket teacher, `[HYPOTHESIS: ~10k–30k steps on full multilingual G1 pool]` — **NOT** a 500-step fork!).
+    - **Phase 2:** Once `t_emb_drop = 100%` matches or beats parent PER/UTMOS/voice-cloning, remove `t_emb` from SA prefix and `out_eos` cleanly!
+    - **Important:** Do **NOT** attempt this from a single-language 500-step fork or inside ramped EMA reset (`EMA_KERNELS.md`: use constant `0.999` or full training schedule!).
+11. **Acquisition compatibility:** **Architectural dream once migrated!**
+    - `UPBEncoder` (`hybrid_v3`) feeds `E` unchanged → **full compositional phonetics preserved**!
+    - **New-language 500-step acquisition** touches `hybrid_v3` / `lang_film` / optionally LoRA or backbone — **cannot create 20 s silences or frame caps** because `out_eos` no longer exists, `e_END` terminates inside `H_tail`, and `G-50Hz` audits every word!
+    - Cross-attention separates *language/phonetics* (`E` + `CA`) from *universal acoustics/voice* (`SA` + `flow_net`), making future multilingual reuse and low-resource acquisition structurally cleaner `[HYPOTHESIS]`.
+12. **Failure modes / counterexamples:**
+    - **Cross-attention skip/repeat during Phase 1/2:** without `guided_attn` + `M(u_t)` hard monotonicity, CA could jump past hard words or loop on vowels. (Prevented by hard window `M(u_t)` + monotonic `u_t`!)
+    - **Loss of global sentence prosody** if `w_+ = 12` is too narrow for long-range question intonation / phrase declination → mitigated by **always including** the pooled remaining-sentence summary `rem_summary` + punctuation/boundary lane in `E`!
+    - **Migration cost & regression risk:** largest compute/engineering bet (`10k–30k` steps + full capability/retention/composition re-qualification!). If the pretrained Pocket backbone secretly relies on SA-prefix `t_emb` for voice-text alignment, Phase 1 `t_emb_drop=100%` may lose acoustic quality compared to `(H)` or `(D)`!
+    - **Sub-frame word skips** if `adv_head` advances on `z_cond` without `G-50Hz` veto (same phantom-advance risk as `(D)`!).
+    - **Code-switching / unknown-IPA token stalling** `adv_head` at `Δw=0` → bounded by `B_pause` (`FAILED_STALLED_OR_PAUSE`).
+13. **Mac-CPU-testable prototype:** Tiny `2-layer, d=64` synthetic `QueueCrossAttnTransformer` testbench (no pretrained weights!): verify (a) `g_l = 0` bit-exact parity with SA-only mode, (b) `null` row invariance when `E` is completely mutated (`maxabs == 0.0`!), (c) `M(u_t)` prevents attending beyond `u_t + w_+` and forces `e_END` visibility only near `W`, (d) live text-append (`E` grown mid-stream) leaves past SA KV entries untouched and strictly finite, (e) termination invariant (`u == W` → `<= H_tail` steps, zero `out_eos`!).
+14. **Smallest decisive GPU experiment:** **Do NOT launch full Phase 1 blindly!** Run a **cheap de-risking gate first**: test **`(I-mini)`** — attach **2** cross-attn layers (e.g. L11, L23, `d_ca=256`, `~2M` params) to a copy of the UPB base with `t_emb_drop = 0.5 -> 1.0` curriculum on **a 2-language subset** (e.g. `en + it` or `it + yo`, ~`2,000–3,000` steps matched against plain Pocket continuation, `[HYPOTHESIS: ~4–8 GPU-h]`). Test: (1) does `t_emb_drop=1.0` match plain Pocket flow loss + PER + voice-cloning cosine? (2) Does removing `out_eos` eliminate `trail>2s` (`<= 0.5%`) and `caps` (`0`) across `yo` and `it`? (3) Does moving `u_t` causally shift synthesized word identity (causal intervention proof!)?
+15. **Falsification + release criteria:** Kill `(I)` migration if at `t_emb_drop = 1.0` on the 2-language pilot: PER/CER degrades `> +1.0 pp`, OR voice-cloning speaker sim drops `> 0.02`, OR `flow_loss` degrades `> 3%`, OR causal cursor intervention fails (changing `u_t` doesn't reliably steer emitted word!). Full-scale release requires full multilingual retention + composition (Track C!) re-qualification, `trail>2s <= 0.5%`, `p95 < 0.8 s`, `cuts <= 0.5%`, and `0` `out_eos` dependencies anywhere in serving.
+
+---
+
+
+===== FILE: upbn/progress_labels.py lines None-None =====
+"""C2 shootout progress labels (pure): CTC alignment states -> per-latent-frame
+remaining-content fraction.
+
+Input states come from STIT `ctc_tail.viterbi_states`: one label index per CTC
+frame (index into the target token list, -1 for blank frames). The backbone
+runs at 12.5 latent fps against the recogniser's 50 CTC fps, so each latent
+frame covers `ratio` CTC frames (default 4). "Consumed" at a latent frame is
+the number of distinct target phones started up to the end of that frame's
+CTC span; blanks inherit the count so far (silence consumes nothing).
+
+Fail-closed contract: an alignment is rejected (ValueError) when it is empty,
+non-monotone, never reaches the last phone, or starts consuming before/at a
+negative index. Incomplete alignments must be excluded upstream, never
+silently renormalized.
+"""
+import numpy as np
+
+
+def consumed_counts(states, n_targets: int, ratio: int = 4) -> np.ndarray:
+    """Per-latent-frame consumed-phone counts from CTC states.
+
+    states: sequence of ints (target index or -1 for blank), len = n_ctc_frames.
+    Returns int array of len ceil(n_ctc_frames / ratio).
+    """
+    st = [int(s) for s in states]
+    if n_targets <= 0:
+        raise ValueError("n_targets must be positive")
+    if ratio <= 0:
+        raise ValueError("ratio must be positive")
+    if not st:
+        raise ValueError("empty alignment")
+    if min(st) < -1 or max(st) >= n_targets:
+        raise ValueError(f"state index out of range for {n_targets} targets")
+    n_lat = -(-len(st) // ratio)
+    out = np.zeros(n_lat, dtype=np.int64)
+    cur = 0
+    seen_max = -1
+    for i in range(n_lat):
+        for s in st[i * ratio:(i + 1) * ratio]:
+            if s > seen_max:
+                seen_max = s
+                cur = s + 1
+        out[i] = cur
+    if np.any(np.diff(out) < 0):
+        raise ValueError("non-monotone consumed counts")
+    if out[-1] != n_targets:
+        raise ValueError(f"alignment consumed {out[-1]} of {n_targets} phones (incomplete)")
+    return out
+
+
+def remaining_fraction(states, n_targets: int, ratio: int = 4) -> np.ndarray:
+    """Per-latent-frame remaining-content fraction in [0, 1] at frame START:
+    frame t's label counts only phones consumed in frames < t, matching the
+    causal backbone state z[t] (which predicts frame t from history < t).
+    Shifted one frame vs consumed_counts (which is through-frame)."""
+    c = consumed_counts(states, n_targets, ratio)
+    before = np.concatenate([[0], c[:-1]]) if len(c) > 1 else np.zeros(1, dtype=np.int64)
+    return 1.0 - before / float(n_targets)
+
+
+def word_remaining(states, phone_word: list, ratio: int = 4) -> np.ndarray:
+    """Per-latent-frame remaining-WORD fraction: a word counts as consumed
+    once its first phone has started. phone_word[i] = word index of phone i
+    (non-decreasing, starting at 0)."""
+    pw = [int(w) for w in phone_word]
+    if not pw:
+        raise ValueError("empty phone_word")
+    n_words = max(pw) + 1
+    if pw != sorted(pw) or pw[0] != 0:
+        raise ValueError("phone_word must be non-decreasing and start at word 0")
+    consumed = consumed_counts(states, len(pw), ratio)
+    # frame-start semantics (see remaining_fraction): shift consumed by one frame
+    before = np.concatenate([[0], consumed[:-1]]) if len(consumed) > 1 else np.zeros(1, dtype=np.int64)
+    # phones consumed before frame t -> words started: word of the last consumed phone
+    idx = np.clip(before - 1, 0, len(pw) - 1)
+    words_started = np.where(before > 0, np.array(pw, dtype=np.int64)[idx] + 1, 0)
+    return 1.0 - words_started / float(n_words)
+
+===== FILE: reviews/20261229_c3/controller.py lines 1-180 =====
+#!/usr/bin/env python3
+"""C3 streaming stopping controller (2026-12-29, reviews/20261229_c3).
+
+A small, pure-stdlib, deterministic state machine that decides, per latent
+frame (12.5 fps in UPB), whether generation stops. It generalises the
+Track-A zero-training controller (reviews/20261229_night/stage0/
+controller_gen.py: winsorized causal-p90 decoded-RMS activity with hysteresis,
+silence hangover 12f / min_active 8 / min_frames 16, optional native-EOS veto)
+with the C2 learned heads (upbn/objective3.py C2 block): a progress head
+predicting remaining-content fraction in [0, 1] (sigmoid on z_cond) and an
+acoustic-ending head (logit on z_cond, frame >= speech_end), plus the native
+EOS logit (out_eos on z).
+
+Design rules (fail closed, mirroring AGENTS.md gate policy):
+- Uncertain or incomplete is NEVER labelled success. Success reasons are only
+  emitted when the preset's evidence actually fires; everything else ends in
+  a FAILED_* reason.
+- Every sequence terminates by max_frames (hard bound), whatever the signals.
+- Any non-finite present signal (NaN/inf in eos/progress/ending/rms_db)
+  terminates immediately as FAILED_NUMERICAL. Silence must therefore be
+  encoded as a finite low rms_db (e.g. -70), not -inf.
+- Missing progress where the preset requires it latches `uncertain` and
+  suppresses all success stops (pause/recovery path instead).
+- Sustained progress regression (increase > jump_eps over the running
+  minimum, for jump_sustain consecutive frames) latches `uncertain` and
+  suppresses all success stops. This is the repetition guard.
+- RMS activity thresholds carry an absolute floor (rms_floor_db, default
+  -60 dBFS): without it the causal-p90 estimator reactivates on constant
+  silence once the buffer median collapses to the silence value, which
+  breaks stall/pause accounting on long horizons. DEVIATION from Track A
+  v1 (Neon review 2026-12-29): any absolute floor changes behaviour when
+  speech p90 is soft (with -60 dBFS the exit threshold clamps only below
+  p90 < -38 dBFS, the enter threshold below p90 < -46 dBFS); preset B is
+  therefore "Track A v1 + floor/stall guard", not bit-exact v1. The
+  winsorized-p90 median collapse on >50%-quiet histories is retained
+  Track-A behaviour (parity), documented in _winsorized_p90.
+- RMS silence stops are vetoed while progress_remaining > veto_eps (the
+  learned analogue of Track A's EOS veto), so a genuine internal pause or a
+  quiet final consonant cannot be cut while the progress head still reports
+  content remaining.
+- Sustained silence with incomplete/uncertain progress beyond pause_budget
+  enters bounded RECOVERY windows (counted attempts); exhausting them ends
+  as FAILED_UNCERTAIN_END. Silence from the very start (never any activity)
+  ends as FAILED_STALLED. Progress incomplete at the hard bound ends as
+  FAILED_BOUNDED, never as success.
+
+Presets (signal subsets, for matched comparisons through one code path):
+  A native-only        eos threshold + countdown (Track-A generator rule)
+  B rms-only           Track A v1 exactly (winsorized causal p90, hangover 12,
+                       min_active 8, min_frames 16) -> COMPLETE_RMS
+  C progress-only      remaining < eps sustained -> COMPLETE_PROGRESS
+  D progress+rms       progress complete + RMS hangover (progress-vetoed)
+                       -> COMPLETE_PROGRESS_RMS
+  E progress+ending+rms  D plus ending-head confirmation (babble can stop)
+                       -> COMPLETE_PROGRESS_RMS
+  F full               E plus native EOS as one vote / veto -> COMPLETE_FULL
+
+ClockTracker is a drop-in replacement for the progress signal (remaining
+estimated from elapsed frames vs a reference duration, as in the C2 clock
+baseline clip(1 - t/t_ref, 0, 1)); feeding its output as
+FrameSignals.progress_remaining runs the identical controller code path,
+which is the matched control for the learned head.
+
+Memory is bounded: the RMS history is a ring buffer of at most
+config.rms_window values; all other state is O(1) counters. No model or
+third-party imports; step() is a pure function of (config, signals so far).
+"""
+from __future__ import annotations
+
+import math
+from collections import deque
+from dataclasses import dataclass, field, replace
+from enum import Enum
+
+__all__ = [
+    "State",
+    "TerminationReason",
+    "FrameSignals",
+    "StepResult",
+    "ControllerConfig",
+    "StreamingController",
+    "ClockTracker",
+    "clock_remaining",
+    "preset_config",
+    "PRESET_ALIASES",
+]
+
+FPS = 12.5  # UPB latent frame rate (frames per second); 12f hangover = 0.96 s
+
+
+class State(Enum):
+    STARTING = "STARTING"
+    SPEAKING = "SPEAKING"
+    INTERNAL_PAUSE = "INTERNAL_PAUSE"
+    CONTENT_COMPLETE = "CONTENT_COMPLETE"
+    FINALIZING = "FINALIZING"
+    RECOVERY = "RECOVERY"
+    FINISHED = "FINISHED"
+    FAILED = "FAILED"
+
+
+class TerminationReason(Enum):
+    COMPLETE_NATIVE_EOS = "COMPLETE_NATIVE_EOS"
+    COMPLETE_PROGRESS = "COMPLETE_PROGRESS"
+    COMPLETE_PROGRESS_RMS = "COMPLETE_PROGRESS_RMS"
+    COMPLETE_FULL = "COMPLETE_FULL"
+    # Track-A v1 rms-only hangover stop (preset B). Kept distinct from
+    # COMPLETE_PROGRESS_RMS so rms-only results are never read as
+    # progress-confirmed.
+    COMPLETE_RMS = "COMPLETE_RMS"
+    FAILED_BOUNDED = "FAILED_BOUNDED"
+    FAILED_NUMERICAL = "FAILED_NUMERICAL"
+    FAILED_STALLED = "FAILED_STALLED"
+    FAILED_UNCERTAIN_END = "FAILED_UNCERTAIN_END"
+
+
+@dataclass
+class FrameSignals:
+    """Per-frame inference signals read by the controller.
+
+    eos_logit:           native EOS logit (out_eos on z), or None if absent.
+    progress_remaining:  learned remaining-content fraction in [0, 1] with
+                         frame-start semantics (value at the start of this
+                         frame), or None if the head is unavailable/absent.
+    ending_logit:        acoustic-ending head logit (high = acoustic done),
+                         or None if absent.
+    rms_db:              decoded-audio RMS of this frame in dBFS (finite;
+                         use a low finite value such as -70 for silence).
+
+    Serving contract (Neon review 2026-12-29 — wiring hazards):
+    - progress_remaining MUST be post-sigmoid head output on z_cond.float()
+      (the training-time input of the C2 progress head); ending_logit MUST
+      be the raw (pre-sigmoid) ending-head logit on the same z_cond.float().
+      Passing a raw progress logit instead of the sigmoid output fails
+      closed (out-of-range -> FAILED_NUMERICAL), never silently clamps
+      beyond a 1e-4 tolerance.
+    - eos_logit under CFG is out_eos(z_guided) (the serving-loop value);
+      document which branch a deployment feeds — the controller does not
+      recompute it.
+    - rms_db for frame t is available only AFTER sampling/decoding frame t,
+      while progress/ending for frame t are computed from z before frame t
+      is sampled. Callers must step() once per emitted frame in that order;
+      StepResult.frame (inclusive index of the frame just consumed) is the
+      stop index a serving loop should break on after emitting that frame.
+    frame_index:         caller-supplied frame counter (the controller also
+                         keeps its own count and uses the larger of the two
+                         for the hard bound, so a stuck index still bounds).
+    """
+
+    eos_logit: float | None = None
+    progress_remaining: float | None = None
+    ending_logit: float | None = None
+    rms_db: float = -80.0
+    frame_index: int = 0
+
+
+@dataclass(frozen=True)
+class StepResult:
+    state: State
+    should_stop: bool
+    reason: TerminationReason | None = None
+    frame: int = -1  # controller-effective index of the frame just consumed
+
+
+def clock_remaining(frame_index: int, reference_frames: int) -> float:
+    """Clock-baseline remaining fraction: clip(1 - t/t_ref, 0, 1).
+
+    Same formula as the C2 free-running clock baseline (c2_auc.py)."""
+    if reference_frames <= 0:
+        raise ValueError(f"reference_frames must be > 0, got {reference_frames}")
+    return min(1.0, max(0.0, 1.0 - frame_index / reference_frames))
+
+
+class ClockTracker:
+    """Drop-in progress-signal replacement estimated from elapsed frames.
+
+    Stateless given the frame index: step(t) == clock_remaining(t, ref).
+    Construct with reference_frames, or reference_seconds at FPS=12.5.
+    Feed the output as FrameSignals.progress_remaining to run the identical
+    controller code path with the clock instead of the learned head.
+
+===== END OF INPUT =====

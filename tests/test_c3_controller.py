@@ -496,3 +496,41 @@ def test_config_validation_rejects_bad_values():
     with pytest.raises(ValueError):
         preset_config("D", progress_warmup_frames=-1)
 
+
+# --- M-R2 Tier-1 preset R (2026-12-29 architecture round) ---
+
+def test_preset_r_short_hangover_after_completion():
+    # progress (r_cap semantics) completes at t29 (sustain 3); preset R
+    # releases after hangover_done=4 silent frames, not the legacy 12.
+    sigs = build(130, [(30, LOUD, 1.0, 0.0), (100, SIL, 0.0, 0.0)])
+    rr = replay(sigs, preset_config("R"))
+    rd = replay(sigs, preset_config("D"))
+    assert rr.reason == Reason.COMPLETE_PROGRESS_RMS
+    assert rr.stop_frame < rd.stop_frame
+    assert rr.served_trail_frames == 4
+
+
+def test_preset_r_babble_guard_fires_without_ending():
+    # After content-complete, sustained loud activity >= 5f -> FAILED_BABBLE.
+    # Preset R has no ending head: the guard must not be gated on it
+    # (Helium gap-1: ending positives are post-speech silence only).
+    # Precedence check: a real 10f silence after completion releases the
+    # short hangover (success) before any later babble segment exists.
+    sigs = build(160, [(30, LOUD, 1.0, 0.0), (10, SIL, 0.0, 0.0), (120, LOUD, 0.0, 0.0)])
+    r = replay(sigs, preset_config("R"))
+    assert r.reason == Reason.COMPLETE_PROGRESS_RMS
+    # Babble case: only 2 silent frames (below hangover_done=4), then loud
+    # activity resumes while progress is complete -> FAILED_BABBLE.
+    sigs2 = build(160, [(30, LOUD, 1.0, 0.0), (2, SIL, 0.0, 0.0), (128, LOUD, 0.0, 0.0)])
+    r2 = replay(sigs2, preset_config("R"))
+    assert r2.reason == Reason.FAILED_BABBLE
+
+
+def test_preset_r_pause_budget_protects_incomplete_only():
+    # Internal pause while incomplete: 15f pause < pause_budget 19 -> no stop,
+    # generation continues and completes normally afterwards.
+    sigs = build(160, [(15, LOUD, 1.0, 0.55), (15, SIL, 0.55, 0.55),
+                       (15, LOUD, 0.55, 0.0), (115, SIL, 0.0, 0.0)])
+    r = replay(sigs, preset_config("R"))
+    assert r.reason == Reason.COMPLETE_PROGRESS_RMS
+
