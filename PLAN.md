@@ -2376,7 +2376,27 @@ monotonic progress/event shootout (Tracks B/C2) pre-registered CPU-first;
 only on shootout failure; (4) Arabic emphatic evaluator or explicit
 human-listening gate (recognisers cannot emit emphatic units);
 (5) acquisitions (KA-VEL2 supply-blocked; AM-EJ1 design-only) each
-through the permanent EOS/retention battery. Budget guard re-read
-2026-12-29: 214.676/380 used by standalone/budget.py (merged queues;
-differs from the 231.267 close-out reading by accounting snapshot —
-both readings ≤ ceiling, discrepancy flagged in STATE).
+through the permanent EOS/retention battery. Budget guard fresh
+re-read 2026-12-29T10:20Z: 233.566/380 used, 146.434 remaining
+(errata: intra-window 214.676/217.396 readings were a stale
+2026-12-24 file read with wrong argv order; corrected in STATE).
+
+### 13.46 C2 shootout executed — negative as tested; representation present-but-unused
+
+The §13.45 order was executed through the shootout: trainer
+revision r11 registered (stage C2PROG11; GUIDED10 correctly refused
+the C2 checkout twice, 21-file pin after the progress_labels
+refusal), Neon-High review with 5 blocking fixes, labeled
+D1-clean pools (5323 rows), matched A0/A1 500-step arms, permanent
+battery readout. Verdict NEGATIVE for the 500-step TF form:
+kill(ii) fired (trail>2s diff −1.06pp CI [−4.26,+1.60] includes 0;
+caps 3 vs 4), kill(iii) not fired (flow +1.04%), and kill(i)
+measured afterwards — the progress head tracks remaining content
+free-running at MAE 0.039 vs clock 0.144, so supervision induced a
+real progress representation that stopping behaviour does not use
+(heads were diagnostics-only). TF→FR shift remains the central
+obstacle (M0/D3/C2 pattern). Next: own-preregistration mechanisms
+only — M1 v2 on-manifold EOS supervision, or a head-wired bounded
+controller variant — each with frozen falsifiers before training.
+Receipts: C2POOL_RECEIPT, C2_ARMS_RECEIPT, C2_READOUT_RECEIPT;
+ledger S74-28, G11-01.

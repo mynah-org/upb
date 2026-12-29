@@ -2039,12 +2039,13 @@ consistent). DGX1: keeper fixed version deployed + cron healthy
 (--check HEALTHY; live renewal after expiry STILL UNOBSERVED — worker
 restarted manually ~05:06Z 12-29, expiry ~13:06Z; verify renewal with
 PENDING work present). DGX2 untouched (Pocket Duplex).
-Budget: standalone/budget.py (merged queues) final re-read
-217.396/380 used, 162.594 remaining (torture window spend ≈2.7h;
-earlier intra-window reading 214.676) — differs from the 231.267
-§13.44 close-out reading by accounting snapshot; discrepancy
-UNRECONCILED in detail, both readings under ceiling. Disk dgx1
-~397G free at last check.
+Budget: standalone/budget.py EST OUT order (fresh read
+2026-12-29T10:20Z) 233.566/380 used, 146.434 remaining, consistent
+with the 231.267 §13.44 close-out (+~2.3h C2 window). ERRATA: the
+214.676/217.396 figures recorded earlier in this section were a
+stale 2026-12-24 output file read by mistake (wrong argv order
+failed silently); corrected here, no conclusion depended on them.
+Disk dgx1 ~397G free at last check.
 
 Torture battery v1 OFF/ON R2 COMPLETE (616 gens, all PASS):
 served trail>2s 0/616 all languages (native 9.9%, p99 21.9s),
@@ -2060,11 +2061,18 @@ at 1 confirmed cut. Adoption awaits torture readout
 (`torture_readout.py`, deployed /tmp on dgx1). Controller is fork-only;
 nothing integrated into serving.
 Gate (iii) closed with strict-fail/mechanism-pass recorded (S74-27).
-NOT verified: keeper live renewal after expiry (expiry ~13:06Z not
-reached at last check; queue empty), dgx2 ledger r10 sync asymmetry,
-budget discrepancy root cause, retention cells under torture run.
-Adoption decision TAKEN: not adopted (gates 2/3 fail). Next:
-alignment-label builder + QA for the C2 shootout (SHOOTOUT_PREREG),
-implementation review, then matched 500-step arms; M1 v2 behind it.
+NOT verified: keeper live renewal after expiry (expiry ~13:06Z;
+queue empty at last check 10:20Z), dgx2 ledger sync asymmetry (dgx2
+untouched; r11 not deployed there), retention cells under torture run.
+C2 shootout COMPLETE (2026-12-29): implementation Neon-reviewed
+(5 blocking fixed), pool labeled (5323 rows), arms A0/A1 500 steps,
+battery readout kill(ii) FIRED (trail>2s CI includes 0), kill(iii)
+not fired, kill(i) measured: head tracks progress free-running
+(MAE 0.039 vs clock 0.144) but has no stop authority — verdict
+NEGATIVE as tested (S74-28). Trainer r11/C2PROG11 registered and
+installed on dgx1 (23/38 gates COMPLETE, zero regressions; worker
+evidence v11 COMPLETE 107 passed, 28/28 mutations). Next mechanism
+needs its own preregistration: M1 v2 on-manifold EOS supervision
+or head-as-controller-signal variant. DGX1 queue empty, keeper HEALTHY.
 
 
