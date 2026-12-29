@@ -70,14 +70,47 @@ omissions, repetitions; retention intact. Falsifier **H2** applies.
 Queue PASS ≠ scientific PASS; raw and served metrics reported separately
 with paired CIs and denominators.
 
-## Step 5 — H3 matched D1-clean control — READY-FOR-LAN recipe (≈0.3–0.5 GPU-h)
+## Step 5 — H3 attribution (REVISED 2026-12-29 per Helium challenge) — stages 0–3
 
-Explains or kills the C0→A0 jump (p90 6.26→3.10 s, caps 10→4 on the
-no-loss control arm). Parent D3A3000-EMA; identical filtered pool subset,
-recipe, lr, seed; trimmed (D1-clean, 0.2 s margin) vs untrimmed target-end
-arms; battery readout with raw trail>2s/>5s, caps, dur_ratio. Falsifier
-**H3**: paired CIs include 0 ⇒ trimming is not the cause; attribute to pool
-filtering/subset composition and redesign M1 v2 accordingly.
+Full design: `reviews/20261229_h3/C0A0_DIFF.md` +
+`reviews/20261229_h3/helium/HELIUM_RECONCILIATION.md`. The naive
+L0→L1→L2 ordering is **withdrawn** (confounded dose/repeat/EMA-window
+and non-equivalent trimming populations). Revised sequence:
+
+- **Stage 0 (0 GPU-h, CPU preflights — hard gate):** Mac Stage-0a
+  decomposition DONE 2026-12-29 (`reviews/20261229_h3/stage0_mac/`:
+  −6.91pp CI excludes 0, McNemar 17v4, gain not yo-concentrated).
+  Worker preflights under `cpu.sh`: **P1** read C0/A0 `config.json`
+  (replay langs, donor cap, `trim_silence_env`, shadow restore,
+  warmup, LR) — any mismatch aborts training arms until that factor
+  is isolated; **P2+** trimmed-and-kept share and reject splits after
+  all filters (if trimmed_and_kept ≈ 0%, trimming is falsified at
+  0 GPU-h); **P3** source trailing-silence mass + STIT-vs-alignment
+  end bias; **P4+** full evaluator-bundle diff (not one file).
+- **Stage 1 (~0.3–0.6 GPU-h, gen-only):** conditional C0 re-gen on
+  C2's exact bundle (only if P4+ finds drift; TOST ±2pp), `A0-raw`
+  volatility probe (≥3pp or ≥3 caps ⇒ multi-step ckpts + 2nd seed
+  everywhere; raw≈EMA leaves parent-retention P9 **UNTESTED**), fused
+  with the Gate-0 C3 capture audit on the same forward passes.
+- **Stage 2 (~0.55 GPU-h):** `L2` first — P_filt (exact A0 kept
+  filenames, original untrimmed wavs, r11, seed 23, checkpoints at
+  100/250/500 + raw + EMA). `A0 − L2` = pure trimming contrast on
+  identical 5,323 rows (A0 reused free); `L2 − C0(C2-bundle)` tests
+  filtering+coverage. Pools built/validated under the EOS-aware
+  contract v0.1 (`reviews/20261229_h3/preprocess_contract.py`).
+  Endpoints: paired trail>2s (exact McNemar + CI) **and** Δlog(1+trail)
+  co-primary; yo/non-yo always; credit iff ≥65% of verified gap with
+  both endpoints agreeing; falsified by TOST [−2,+2]pp; else
+  INCONCLUSIVE → 2nd seed, never attribution.
+- **Stage 3 (~0.55 GPU-h, strictly contingent):** exactly one of
+  L1 (trim wins), L3_strat (filter wins), or L0 + 2nd seed
+  (split/borderline/volatile). Constant-0.999 EMA fork deferred
+  unless Stage 1 flags volatility. Happy path ≈0.85 GPU-h total.
+
+Falsifier **H3** (unchanged in spirit, corrected in form): trimming is
+credited only via the Stage-2 `A0 − L2` contrast under the criteria
+above; a TOST-null result attributes the C0→A0 gain to filtering/
+coverage/dose and redesigns M1 v2 accordingly.
 
 ## Step 6 — M1 v2 free-running supervision — CONDITIONAL on steps 1+5 (≈0.3–0.4 GPU-h for stages B+E)
 
@@ -127,8 +160,10 @@ reported with confidence bounds, never as proof of zero risk.
 
 ## Ordering summary
 
-0 redeploy/r12 → 1 Gate 0 → 2 offline replay → 3 live smoke → 4 held-out
-validation; in parallel after 0: 5 H3 control → 6 M1 v2 B+E. 7–9 proceed
-CPU-first in parallel; 10 blocked. Total planned envelope ≈ 1.3–3.4 GPU-h
-— well inside the remaining 146.434 GPU-h; the rest stays unspent until
+0 redeploy/r12 → 5-Stage0 preflights (hard gate, 0 GPU-h) → 1 Gate 0 fused
+with 5-Stage1 gen-only probes → 2 offline replay → 5-Stage2 L2 → 3 live
+smoke → 4 held-out validation; 5-Stage3 contingent single arm; 6 M1 v2
+B+E only after H3 attribution. 7–9 CPU-first in parallel; 10 blocked.
+Total planned envelope ≈ 2.2–4.3 GPU-h (H3 happy path ≈0.85) — well
+inside the remaining 146.434 GPU-h; the rest stays unspent until
 evidence justifies it.

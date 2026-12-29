@@ -2087,4 +2087,16 @@ controller on real audio (SYNTHETIC-ONLY), keeper live renewal,
 unchanged. Next LAN window starts at LAN_PLAN.md step 0 (r12
 registration + redeploy), then Gate-0 capture audit.
 
+H3 investigation COMPLETE (2026-12-29 Mac-only, `reviews/20261229_h3/`):
+C0→A0 gain proven real but unattributed (trim×filter×coverage confound
++ EMA-window variance; S74-32); silence-prior strong form refuted only
+vs uncalibrated STIT ends (S74-33); EOS-aware preprocessing contract
+v0.1 provisional + validator (24 tests, Neon fixes applied, Helium
+amendments pinned). LAN_PLAN step 5 rewritten Stages 0–3 (L2 first,
+A0−L2 pure trim contrast; P1 config read is the hard gate). Ledger
+499 findings. NOT verified: H3 attribution (LAN Stages 0–3), detector
+calibration on worker audio, STIT pin 8b9631f3 source check, C3 on
+real audio, keeper live renewal. Budget unchanged 233.566/380 GPU-h.
+Nothing ran on a worker; Dec-27 deliverables untouched.
+
 

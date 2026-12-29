@@ -2432,3 +2432,36 @@ validation; H3 control and M1 v2 stages B+E in parallel; Arabic
 A/B DESIGN-ONLY pending provenance and a human emphatic gate).
 Budget unchanged: 233.566/380 GPU-h (146.434 remaining). Nothing in
 this window ran on a worker; C3 is CPU-VERIFIED/SYNTHETIC-ONLY.
+
+### 13.48 H3 investigation: C0→A0 gain is a pool confound; EOS-aware preprocessing contract v0.1 provisional
+
+Five Mac subagents + Helium XHigh challenge + Neon implementation
+review (2026-12-29, zero SSH/GPU; `reviews/20261229_h3/`). Exact
+C0→A0 reconstruction: the control arm A0 trained on a pool that was
+both D1-retrimmed (1281 rows, trail>0.25 s → cut at speech_end+0.1 s)
+and CTC-filtered *pre-pool* (1698 rows rejected outright, against the
+preregistered mask-not-drop), with pilot replay-language flag and
+donor subset unrecorded. Mac Stage-0a paired recomputation confirms
+the gain (−6.91pp trail>2s, McNemar 17v4 p=0.007, not yo-concentrated)
+but attribution is a three-way confound; UPB's ramped EMA (~57-step
+window at step 500, all replay repeats inside it) adds delivery
+variance, and parent retention (1.7e-18 vs upstream 0.606) is recorded
+UNTESTED — the drafted A0-raw falsifier for it was logically invalid
+and is withdrawn (errata appended to PREPROCESS_AUDIT). Silence-prior
+analysis: strong form refuted only relative to uncalibrated STIT
+`speech_bounds` ends (verified in STIT source as an energy estimate,
+not VAD); ordinary targets keep full tails as flow targets with EOS
+positives diluted ~1:70–97 at weight 0.1. Permanent EOS-aware
+preprocessing contract implemented as a fail-closed validator
+(`preprocess_contract.py`, 24 tests; Neon ACCEPT WITH FIXES applied,
+Helium amendments pinned: STIT-only corroboration, masked-row
+quiet-final verification, sample-level trim provenance) — status
+**provisional v0.1** until H3 attribution and per-language detector
+calibration. Arabic/Italian preprocessing hypotheses mostly
+code-closed against (no loudness stage; edges-only trim); the shared
+first discriminator is the checkpoint `config.json` read (T0/P1).
+LAN_PLAN step 5 rewritten to Helium's Stages 0–3 (preflight hard
+gate → gen-only probes fused with Gate-0 → L2 first for the pure
+`A0 − L2` trimming contrast → one contingent arm; happy path
+≈0.85 GPU-h); M1 v2 stays sequenced after H3. Ledger S74-32/33.
+Budget unchanged 233.566/380 GPU-h.
