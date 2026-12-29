@@ -792,3 +792,118 @@ def test_guided_invalid_parameters_raise():
         _guided_call(model, enc, batch, guided_weight=0.5, guided_cfg=float("inf"))
     with pytest.raises(ValueError):
         _guided_call(model, enc, batch, eos_weight=-0.1)
+
+
+# --- C2 progress supervision (2026-12-29; SHOOTOUT_PREREG) --------------------------------
+
+def _labeled_world(labeled=(0, 1, 3)):
+    """world() variant whose items carry C2 labels on the given row indices.
+
+    progress_remaining: linear 1 -> 0 over the row's latent frames;
+    acoustic_done: 0 everywhere except the last real frame. Rows not in
+    `labeled` carry no label fields at all (unaligned-pool exclusion)."""
+    model, enc, _ = world()
+    items = []
+    for i, r in enumerate(ROWS):
+        pk = enc.featurize_texts([r["ipa"]], [r["language"]], device=torch.device("cpu"), unknown_language="error")
+        n = int(pk["lengths"][0])
+        it = {"latents": torch.randn(6 + i, C), "voice": torch.randn(3 + i, C),
+              "pack": {"features": pk["features"][0, :n], "seg_ids": pk["seg_ids"][0, :n], "lang_id": int(pk["lang_ids"][0])}}
+        if i in labeled:
+            frames = 6 + i
+            it["progress_remaining"] = torch.linspace(1.0, 0.0, frames).tolist()
+            done = [0.0] * frames; done[-1] = 1.0
+            it["acoustic_done"] = done
+        items.append(it)
+    return model, enc, collate(items, torch.device("cpu")), items
+
+
+def _c2_heads():
+    return {"progress": nn.Linear(D, 1), "ending": nn.Linear(D, 1)}
+
+
+def _reseed(model, seed=5):
+    """Deterministic call pair: global RNG plus the toy Flow's private skip generator
+    (manual_seed alone does not reset the Flow instance generator)."""
+    torch.manual_seed(seed)
+    model.flow._skip_rng.manual_seed(0)
+
+
+def test_c2_off_is_bit_identical_and_unreported():
+    model, enc, batch, _ = _labeled_world()
+    _reseed(model)
+    l0, m0 = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0)
+    d0 = torch.rand(3)
+    heads = _c2_heads()
+    _reseed(model)
+    l1, m1 = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                          progress_heads=heads, progress_weight=0.0, ending_weight=0.0)
+    assert abs(l0.item() - l1.item()) == 0.0 and torch.equal(d0, torch.rand(3))
+    assert "progress" not in m0 and "progress" not in m1 and "ending_frames" not in m1
+
+
+def test_c2_terms_add_exactly_and_count_only_labeled_frames():
+    model, enc, batch, items = _labeled_world()
+    _reseed(model)
+    l0, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0)
+    heads = _c2_heads()
+    _reseed(model)
+    l1, m1 = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                          progress_heads=heads, progress_weight=0.7, ending_weight=0.3)
+    assert m1["progress"] >= 0.0 and m1["ending"] >= 0.0
+    exp_frames = sum(6 + i for i in (0, 1, 3))          # unaligned row 2 contributes nothing
+    assert m1["progress_frames"] == exp_frames and m1["ending_frames"] == exp_frames
+    assert abs(l1.item() - (l0.item() + 0.7 * m1["progress"] + 0.3 * m1["ending"])) < 1e-6
+
+
+def test_c2_unaligned_batch_attaches_nothing():
+    model, enc, batch, _ = _labeled_world(labeled=())
+    _reseed(model)
+    l0, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0)
+    heads = _c2_heads()
+    _reseed(model)
+    l1, m1 = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                          progress_heads=heads, progress_weight=1.0, ending_weight=1.0)
+    assert abs(l1.item() - l0.item()) == 0.0
+    assert m1["progress_frames"] == 0 and m1["progress"] is None and m1["ending"] is None
+    l1.backward()
+    assert heads["progress"].weight.grad is None and heads["ending"].weight.grad is None
+
+
+def test_c2_gradients_flow_to_heads_and_backbone():
+    model, enc, batch, _ = _labeled_world()
+    heads = _c2_heads()
+    loss, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                           progress_heads=heads, progress_weight=1.0, ending_weight=1.0)
+    loss.backward()
+    assert heads["progress"].weight.grad is not None and heads["progress"].weight.grad.abs().sum() > 0
+    assert heads["ending"].weight.grad is not None and heads["ending"].weight.grad.abs().sum() > 0
+    bb = model.flow_lm.transformer.layers[0].lin.weight
+    assert bb.grad is not None and bb.grad.abs().sum() > 0
+
+
+def test_c2_fail_closed_contracts():
+    model, enc, batch, _ = _labeled_world()
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, progress_weight=0.5)                       # no heads at all
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, progress_weight=0.5, progress_heads={})    # missing head
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, progress_weight=-0.5, progress_heads=_c2_heads())
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, batch, ending_weight=float("inf"), progress_heads=_c2_heads())
+    bare = {k: v for k, v in batch.items() if k != "progress_remaining"}
+    with pytest.raises(ValueError):
+        _guided_call(model, enc, bare, progress_weight=0.5, progress_heads=_c2_heads())
+
+
+def test_c2_collate_slices_labels_and_excludes_eos_slot():
+    _, _, batch, items = _labeled_world()
+    pm = batch["progress_mask"]
+    for i, it in enumerate(items):
+        n = int(it["latents"].shape[0])
+        assert bool(pm[i, n]) is False                     # terminal EOS slot never supervised
+        if i == 2:
+            assert not bool(pm[i].any())                   # unaligned row: nothing supervised
+        else:
+            assert int(pm[i].sum()) == n

@@ -154,6 +154,11 @@ def parse(argv=None) -> argparse.Namespace:
                         "controlled arm pairs this with --eos-weight 0, i.e. EOS supervision moves entirely onto the guided logit.")
     p.add_argument("--guided-cfg", type=float, default=2.0,
                    help="CFG scale of the guided-EOS combination; serving default is 2.0")
+    p.add_argument("--progress-weight", type=float, default=0.0,
+                   help="C2 (2026-12-29): weight of masked MSE on the remaining-content head over z (labels from the "
+                        "alignment label builder, carried per pool row as progress_remaining); 0 = off (bit-identical).")
+    p.add_argument("--ending-weight", type=float, default=0.0,
+                   help="C2: weight of masked BCE on the acoustic-completion head over z (row field acoustic_done); 0 = off.")
     p.add_argument("--eval-every", type=int, default=250)
     p.add_argument("--save-every", default="250,500,1000")
     p.add_argument("--seed", type=int, default=20261209)
@@ -421,6 +426,10 @@ def main(argv=None) -> int:
         raise SystemExit("--guided-eos-weight must be finite and >= 0 (0 = off)")
     if not math.isfinite(a.guided_cfg) or a.guided_cfg <= 0:
         raise SystemExit("--guided-cfg must be finite and > 0")
+    if not math.isfinite(a.progress_weight) or a.progress_weight < 0:
+        raise SystemExit("--progress-weight must be finite and >= 0 (0 = off)")
+    if not math.isfinite(a.ending_weight) or a.ending_weight < 0:
+        raise SystemExit("--ending-weight must be finite and >= 0 (0 = off)")
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
@@ -659,6 +668,23 @@ def main(argv=None) -> int:
     groups = [{"params": encoder_params, "lr": a.lr_encoder, "weight_decay": 0.0, "name": "upb_encoder"}]
     if backbone:
         groups.insert(0, {"params": backbone, "lr": a.lr_backbone, "weight_decay": a.weight_decay, "name": "backbone"})
+    # C2 progress heads (trainer-side diagnostics on z; excluded from EMA and from the
+    # checkpointed model state dict — saved under their own payload key in save()).
+    progress_heads = None
+    if a.progress_weight > 0 or a.ending_weight > 0:
+        for wname, key in (("progress", "progress_remaining"), ("ending", "acoustic_done")):
+            w = a.progress_weight if key == "progress_remaining" else a.ending_weight
+            if w > 0 and not any(it.get(key) is not None for it in donor + replay):
+                raise SystemExit(f"C2 coverage gate: --{'progress' if key == 'progress_remaining' else 'ending'}-weight > 0 "
+                                 f"but no donor/replay row carries {key} labels; refusing a silent no-op head")
+        _zd = model.flow_lm.out_eos.in_features
+        progress_heads = {}
+        if a.progress_weight > 0:
+            progress_heads["progress"] = nn.Linear(_zd, 1).to(device)
+        if a.ending_weight > 0:
+            progress_heads["ending"] = nn.Linear(_zd, 1).to(device)
+        groups.append({"params": [p for h in progress_heads.values() for p in h.parameters()],
+                       "lr": a.lr_backbone, "weight_decay": 0.0, "name": "progress_heads"})
     opt = torch.optim.AdamW(groups, betas=(0.9, 0.95))
     named = {f"model.{k}": p for k, p in model.named_parameters() if p.requires_grad}
     named.update({f"cpe.{k}": p for k, p in enc.named_parameters()})
@@ -668,6 +694,13 @@ def main(argv=None) -> int:
     step = 0
     sampler = {"donor": [[], 0, 0], "replay": [[], 0, 0], "contrast": [[], 0, 0]}
     if a.resume:
+        if progress_heads is not None and not ck.get("progress_heads"):
+            raise SystemExit("resume: C2 weights > 0 but the checkpoint carries no progress_heads (config mismatch)")
+        if progress_heads is None and ck.get("progress_heads"):
+            raise SystemExit("resume: checkpoint carries progress_heads but C2 weights are 0 (config mismatch)")
+        if progress_heads is not None:
+            for _k, _h in progress_heads.items():
+                _h.load_state_dict(ck["progress_heads"][_k], strict=True)
         opt.load_state_dict(ck["optimizer"])
         step, sampler = int(ck["step"]), ck["acq_sampler"]
         random.setstate(ck["rng_python"]); torch.set_rng_state(ck["rng_cpu"])
@@ -756,6 +789,8 @@ def main(argv=None) -> int:
                    "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                    "rng_flow": T.flow_rng_state(model), "config": config, "clip_stats": clip_stats.state(),
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
+        if progress_heads is not None:      # C2 heads live outside the model state dict (serving never sees them)
+            payload["progress_heads"] = {k: h.state_dict() for k, h in progress_heads.items()}
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)
         with tmp.open("rb") as f:
@@ -848,6 +883,8 @@ def main(argv=None) -> int:
         step += 1
         if "backbone" in by_name:
             by_name["backbone"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
+        if "progress_heads" in by_name:
+            by_name["progress_heads"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         by_name["upb_encoder"]["lr"] = a.lr_encoder * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         opt.zero_grad(set_to_none=True)
         rows = [donor[i] for i in draw("donor", donor_idx, n_donor)] + [replay[i] for i in draw_replay(a.batch_size - n_donor)]
@@ -855,6 +892,8 @@ def main(argv=None) -> int:
                                  voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
                                  history_noise=a.history_noise, voice_dropout_rows=vd_rows,
                                  guided_weight=a.guided_eos_weight, guided_cfg=a.guided_cfg,
+                                 progress_heads=progress_heads, progress_weight=a.progress_weight,
+                                 ending_weight=a.ending_weight,
                                  anchor=({**teacher, "rows": anchor_rows} if use_anchor else None))
         rec = dict(m)
         r6_terms: dict = {}
@@ -885,6 +924,8 @@ def main(argv=None) -> int:
         by_group = O.grad_report(named) if logging else None      # before clipping
         gn_b = float(torch.nn.utils.clip_grad_norm_(backbone, a.clip)) if backbone else 0.0
         gn_e = float(torch.nn.utils.clip_grad_norm_(encoder_params, a.clip))
+        gn_h = float(torch.nn.utils.clip_grad_norm_(
+            [p for h in progress_heads.values() for p in h.parameters()], a.clip)) if progress_heads else 0.0
         if backbone:
             clip_stats.add("backbone", gn_b)
         clip_stats.add("upb_encoder", gn_e)
@@ -893,6 +934,7 @@ def main(argv=None) -> int:
             ema.update(step)
         if logging:
             rec.update({"step": step, "loss": float(loss.detach()), "grad_norm_backbone": gn_b, "grad_norm_encoder": gn_e,
+                        **({"grad_norm_progress_heads": gn_h} if progress_heads else {}),
                         "grad_norm_by_group": by_group, "clipping": clip_stats.report(),
                         "elapsed_s": time.time() - t0, "donor_passes": sampler["donor"][2],
                         **({"retain_passes": sampler["retain"][2]} if "retain" in sampler else {}),

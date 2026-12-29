@@ -190,15 +190,28 @@ def collate(items: list[dict], device: torch.device) -> dict:
     feats = torch.zeros(b, l_max, items[0]["pack"]["features"].shape[-1])
     seg_ids = torch.zeros(b, l_max, dtype=torch.long)
     seg_mask = torch.zeros(b, l_max, dtype=torch.bool)
+    prog = torch.zeros(b, t_max); prog_m = torch.zeros(b, t_max, dtype=torch.bool)
+    done = torch.zeros(b, t_max); done_m = torch.zeros(b, t_max, dtype=torch.bool)
     for i, x in enumerate(items):
         n, m, k = int(x["latents"].shape[0]), int(x["voice"].shape[0]), int(x["pack"]["features"].shape[0])
         lat[i, :n], mask[i, :n], voice[i, :m] = x["latents"], True, x["voice"]
         feats[i, :k], seg_ids[i, :k], seg_mask[i, :k] = x["pack"]["features"], x["pack"]["seg_ids"], True
+        # C2 progress labels (optional per row): sliced to the row's real latent
+        # frames, so the terminal EOS slot and padding stay masked out. Rows
+        # without labels keep an all-False mask (excluded, never repaired).
+        for key, dst, dstm in (("progress_remaining", prog, prog_m), ("acoustic_done", done, done_m)):
+            if x.get(key) is not None:
+                arr = torch.as_tensor(x[key], dtype=torch.float32).reshape(-1)
+                kk = min(int(arr.shape[0]), n)
+                if kk > 0:
+                    dst[i, :kk], dstm[i, :kk] = arr[:kk], True
     pack = {"features": feats.to(device), "seg_ids": seg_ids.to(device), "seg_mask": seg_mask.to(device),
             "lengths": torch.tensor([int(x["pack"]["features"].shape[0]) for x in items]),
             "lang_ids": torch.tensor([int(x["pack"]["lang_id"]) for x in items], device=device)}
     return {"latents": lat.to(device), "mask": mask.to(device), "voice": voice.to(device),
-            "voice_frames": torch.tensor([int(x["voice"].shape[0]) for x in items]), "pack": pack}
+            "voice_frames": torch.tensor([int(x["voice"].shape[0]) for x in items]), "pack": pack,
+            "progress_remaining": prog.to(device), "progress_mask": prog_m.to(device),
+            "acoustic_done": done.to(device), "ending_mask": done_m.to(device)}
 
 
 def assemble(fl, normalized, text_emb, text_lens, voice, voice_frames, keep_text, keep_voice):

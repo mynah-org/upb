@@ -104,7 +104,8 @@ def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, to
 
 def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
                  force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None,
-                 guided_weight=0.0, guided_cfg=2.0):
+                 guided_weight=0.0, guided_cfg=2.0, progress_heads=None, progress_weight=0.0,
+                 ending_weight=0.0):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
     anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w} plus the
@@ -143,7 +144,20 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     (z_cond - z_null) -- the exact logit serving thresholds -- and the
     detached unconditional-branch BCE is reported as `eos_null`.
     Gradients flow through both branches and the head. guided_weight=0
-    (default) is bit-identical to the pre-D3 objective."""
+    (default) is bit-identical to the pre-D3 objective.
+
+    C2 progress supervision (2026-12-29, SHOOTOUT_PREREG): with
+    progress_weight > 0 (resp. ending_weight > 0) a linear head on z
+    predicts the per-frame remaining-content fraction (sigmoid + masked
+    MSE against batch["progress_remaining"]) resp. acoustic completion
+    (BCE against batch["acoustic_done"]); batches carry per-frame masks
+    ("progress_mask" / "ending_mask") from the alignment label builder.
+    Only rows whose text was kept supervise (a dropped-text row defines
+    no linguistic progress), and only masked-in frames count. Both
+    weights 0 (default) attach nothing and are bit-identical to the
+    pre-C2 objective. Heads are trainer-side diagnostics: they are not
+    part of the checkpointed model state dict (acquire3 saves them under
+    their own payload key) and carry no serving stop authority here."""
     from functools import partial
     if not math.isfinite(guided_weight) or guided_weight < 0:
         raise ValueError(f"guided_weight must be finite and >= 0, got {guided_weight}")
@@ -151,6 +165,17 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
         raise ValueError(f"guided_cfg must be finite and > 0, got {guided_cfg}")
     if not math.isfinite(eos_weight) or eos_weight < 0:
         raise ValueError(f"eos_weight must be finite and >= 0, got {eos_weight}")
+    if not math.isfinite(progress_weight) or progress_weight < 0:
+        raise ValueError(f"progress_weight must be finite and >= 0, got {progress_weight}")
+    if not math.isfinite(ending_weight) or ending_weight < 0:
+        raise ValueError(f"ending_weight must be finite and >= 0, got {ending_weight}")
+    if progress_weight > 0 or ending_weight > 0:
+        if not isinstance(progress_heads, dict):
+            raise ValueError("progress/ending weights > 0 require progress_heads dict of linear heads")
+        if progress_weight > 0 and ("progress" not in progress_heads or "progress_remaining" not in batch or "progress_mask" not in batch):
+            raise ValueError("progress_weight > 0 requires progress_heads['progress'] and batch progress_remaining/progress_mask")
+        if ending_weight > 0 and ("ending" not in progress_heads or "acoustic_done" not in batch or "ending_mask" not in batch):
+            raise ValueError("ending_weight > 0 requires progress_heads['ending'] and batch acoustic_done/ending_mask")
 
     fl = model.flow_lm
     normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
@@ -201,10 +226,34 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
             total = total + guided_weight * guided_loss
             with torch.no_grad():            # telemetry only: watch for null-branch drift (Neon review)
                 eos_null_value = float(_eos_loss(fl, _nz, mask[_idx_dev])[0].detach())
+    progress_loss = ending_loss = None
+    progress_frames = ending_frames = 0
+    if progress_weight > 0 or ending_weight > 0:
+        keep_t = keep_text.to(mask.device)
+        if progress_weight > 0:
+            pm = batch["progress_mask"].to(mask.device) & mask & keep_t[:, None]
+            progress_frames = int(pm.sum())
+            if progress_frames > 0:
+                pred = torch.sigmoid(progress_heads["progress"](z).squeeze(-1))
+                tgt = batch["progress_remaining"].to(device=z.device, dtype=z.dtype)
+                progress_loss = (((pred - tgt) ** 2) * pm).sum() / pm.sum()
+                total = total + progress_weight * progress_loss
+        if ending_weight > 0:
+            em = batch["ending_mask"].to(mask.device) & mask & keep_t[:, None]
+            ending_frames = int(em.sum())
+            if ending_frames > 0:
+                logits_e = progress_heads["ending"](z).squeeze(-1)
+                tgt_e = batch["acoustic_done"].to(device=z.device, dtype=z.dtype)
+                ending_loss = (F.binary_cross_entropy_with_logits(logits_e, tgt_e, reduction="none") * em).sum() / em.sum()
+                total = total + ending_weight * ending_loss
     dim = target.shape[-1]
     out = {"flow": float(flow_loss.detach()), "eos": float(eos_loss.detach()),
            **({"eos_guided": float(guided_loss.detach()), "eos_null": eos_null_value,
                "guided_rows": guided_rows} if guided_loss is not None else {}),
+           **({"progress": float(progress_loss.detach()) if progress_loss is not None else None,
+               "ending": float(ending_loss.detach()) if ending_loss is not None else None,
+               "progress_frames": progress_frames, "ending_frames": ending_frames}
+              if (progress_weight > 0 or ending_weight > 0) else {}),
            "flow_diag": float(metrics["flow_diag"].detach()) / dim,
            "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
            "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}
