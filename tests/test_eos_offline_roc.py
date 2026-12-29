@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from experiments.prosody import eos_offline_roc as roc
+from tools.prosody import eos_offline_roc as roc
 
 
 def _item(name, reference, trace, **extra):

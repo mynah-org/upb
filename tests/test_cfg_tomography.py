@@ -8,7 +8,7 @@ import random
 
 import pytest
 
-from experiments.prosody import cfg_tomography as ct
+from tools.prosody import cfg_tomography as ct
 
 
 def _head(w, b):

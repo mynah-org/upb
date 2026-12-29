@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import split_loss_eval as sle
+from tools.prosody import split_loss_eval as sle
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -28,7 +28,7 @@ def write_manifest(path, data):
 # --- module imports without torch ----------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import split_loss_eval; "
+    code = ("import sys; from tools.prosody import split_loss_eval; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr

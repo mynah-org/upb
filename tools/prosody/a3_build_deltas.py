@@ -93,7 +93,7 @@ def _load_sibling_by_path(name: str):
 def _sibling(name: str):
     """Package import first (repo layout), by-path fallback (standalone copy)."""
     try:
-        mod = importlib.import_module(f"experiments.prosody.{name}")
+        mod = importlib.import_module(f"tools.prosody.{name}")
         return mod
     except Exception:
         return _load_sibling_by_path(name)

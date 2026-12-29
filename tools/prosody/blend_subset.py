@@ -61,7 +61,7 @@ _ROOT = str(Path(__file__).resolve().parents[2])
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from experiments.prosody.derive_transplant import (  # noqa: E402
+from tools.prosody.derive_transplant import (  # noqa: E402
     _CONTAINERS,
     _fsync_and_replace,
     _load_torch_checkpoint,
@@ -135,7 +135,7 @@ def blend_tensors(base_sd, donor_sd, patterns, alpha):
 def _blend_via_swap(base_sd, donor_sd, patterns, adapt):
     # swap_tensors has no adapt hook; reuse the payload-level core on a
     # one-container fake payload is overkill -- call the impl directly.
-    from experiments.prosody.derive_transplant import _swap_impl
+    from tools.prosody.derive_transplant import _swap_impl
 
     pats = validate_patterns(patterns)
     new, info = _swap_impl(_validate_sd(base_sd, "base_sd"), _validate_sd(donor_sd, "donor_sd"), pats, adapt=adapt)

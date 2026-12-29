@@ -17,9 +17,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import a3_steering as a3
-from experiments.prosody import activation_capture as ac
-from experiments.prosody import activation_patching as ap
+from tools.prosody import a3_steering as a3
+from tools.prosody import activation_capture as ac
+from tools.prosody import activation_patching as ap
 
 REPO = Path(__file__).resolve().parents[1]
 LAYER12 = "transformer.layers.12"
@@ -470,8 +470,8 @@ def test_legacy_spec_shape_unchanged_without_steering():
 # --- distant-span refusal reuse -----------------------------------------------------
 
 def test_distant_span_refusal_reuse():
-    from experiments.prosody.anchored_span import AnchoredSpanError, segment_distant_span
-    from experiments.prosody.anchored_span import classify_pair
+    from tools.prosody.anchored_span import AnchoredSpanError, segment_distant_span
+    from tools.prosody.anchored_span import classify_pair
     host = ["a", "b", "c", "d", "e", "f", "g", "h"]
     mod = ["a", "b", "X", "d", "e", "f", "g", "h"]  # diff at 2, suffix len 5
     al = classify_pair(host, mod)
@@ -722,7 +722,7 @@ def test_legacy_gate0b_spec_normalisation_golden():
 # --- import discipline ----------------------------------------------------------------
 
 def test_no_torch_imports_in_a3_modules():
-    code = ("import sys; from experiments.prosody import a3_steering, activation_patching; "
+    code = ("import sys; from tools.prosody import a3_steering, activation_patching; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True,
                           text=True, timeout=60)

@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import blend_subset as bs
-from experiments.prosody import derive_transplant as dt
+from tools.prosody import blend_subset as bs
+from tools.prosody import derive_transplant as dt
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "tools/prosody/blend_subset.py"
@@ -34,7 +34,7 @@ def _payload(bb, cpe_lang=99.0, extra=1.0):
 
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import blend_subset; "
+    code = ("import sys; from tools.prosody import blend_subset; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr

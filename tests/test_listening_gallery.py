@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from experiments.prosody import listening_gallery as lg
+from tools.prosody import listening_gallery as lg
 
 SR = 24000
 

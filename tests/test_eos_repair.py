@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import eos_repair as er
+from tools.prosody import eos_repair as er
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "tools/prosody/eos_repair.py"
@@ -120,7 +120,7 @@ def _run_cli(args, cwd=REPO):
 # --------------------------------------------------------------- import / help
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import eos_repair; "
+    code = ("import sys; from tools.prosody import eos_repair; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True,
                           text=True, timeout=60)

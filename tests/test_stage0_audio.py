@@ -2,7 +2,7 @@
 
 import json
 
-from experiments.prosody import stage0_audio
+from tools.prosody import stage0_audio
 
 
 def test_stage0_accepts_historical_string_split(tmp_path, monkeypatch):

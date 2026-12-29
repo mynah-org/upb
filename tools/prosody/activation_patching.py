@@ -240,8 +240,8 @@ def _load_sibling_by_path(name: str):
 
 
 try:
-    from experiments.prosody import activation_analysis as _aa
-    from experiments.prosody import activation_capture as _ac
+    from tools.prosody import activation_analysis as _aa
+    from tools.prosody import activation_capture as _ac
 except Exception:  # standalone deployed copy without the repo package layout: load by path
     _ac = _load_sibling_by_path("activation_capture")
     _aa = _load_sibling_by_path("activation_analysis")

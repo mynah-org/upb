@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import grad_audit as ga
+from tools.prosody import grad_audit as ga
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[1]
 # --- import discipline ---------------------------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import grad_audit; "
+    code = ("import sys; from tools.prosody import grad_audit; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
@@ -326,7 +326,7 @@ def test_uniform_token_frame_mask():
 # --- CLI (pure paths only: --help, spec errors, refuse-overwrite) ---------------------
 
 def test_cli_help_and_spec_refusal():
-    help_run = subprocess.run([sys.executable, "-m", "experiments.prosody.grad_audit", "--help"],
+    help_run = subprocess.run([sys.executable, "-m", "tools.prosody.grad_audit", "--help"],
                               cwd=REPO, capture_output=True, text=True, timeout=60)
     assert help_run.returncode == 0, help_run.stderr
     for flag in ("--checkpoint", "--batch", "--model-dir", "--pocket-root", "--weights", "--out",
@@ -338,7 +338,7 @@ def test_cli_help_and_spec_refusal():
 
 
 def test_cli_refuses_existing_out_and_bad_specs_before_loading(tmp_path):
-    base = [sys.executable, "-m", "experiments.prosody.grad_audit",
+    base = [sys.executable, "-m", "tools.prosody.grad_audit",
             "--checkpoint", str(tmp_path / "ck.pt"), "--model-dir", str(tmp_path),
             "--pocket-root", str(tmp_path), "--device", "cpu"]
     # missing checkpoint file -> fail closed (torch import happens after these checks?
@@ -525,7 +525,7 @@ def _cli(tmp_path):
 def test_cli_refuses_identical_drift_checkpoint_before_loading(tmp_path):
     ck, model_dir, pocket, manifest = _cli(tmp_path)
     out = tmp_path / "audit.json"
-    proc = subprocess.run([sys.executable, "-m", "experiments.prosody.grad_audit",
+    proc = subprocess.run([sys.executable, "-m", "tools.prosody.grad_audit",
                            "--checkpoint", str(ck), "--drift-checkpoint", str(ck),
                            "--batch", f"DE_all={manifest}", "--model-dir", str(model_dir),
                            "--pocket-root", str(pocket), "--device", "cpu",
@@ -539,7 +539,7 @@ def test_cli_refuses_identical_drift_checkpoint_before_loading(tmp_path):
 def test_cli_refuses_malformed_extend_and_pair_before_loading(tmp_path):
     ck, model_dir, pocket, manifest = _cli(tmp_path)
     out = tmp_path / "audit.json"
-    base = [sys.executable, "-m", "experiments.prosody.grad_audit",
+    base = [sys.executable, "-m", "tools.prosody.grad_audit",
             "--checkpoint", str(ck), "--batch", f"DE_all={manifest}",
             "--model-dir", str(model_dir), "--pocket-root", str(pocket),
             "--device", "cpu", "--out", str(out)]

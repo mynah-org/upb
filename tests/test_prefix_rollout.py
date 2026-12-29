@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import prefix_rollout as pr
+from tools.prosody import prefix_rollout as pr
 
 REPO = Path(__file__).resolve().parents[1]
 T = 10
@@ -23,7 +23,7 @@ T = 10
 # --- module imports without torch ------------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import prefix_rollout; "
+    code = ("import sys; from tools.prosody import prefix_rollout; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr

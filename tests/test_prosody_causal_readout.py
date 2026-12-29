@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from experiments.prosody.run_causal_readout import (
+from tools.prosody.run_causal_readout import (
     expected_internal,
     identity,
     local_pause,

@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from experiments.prosody.build_prompt_variants import build
+from tools.prosody.build_prompt_variants import build
 
 
 def _write(path: Path, leading: float, active: float, trailing: float, sr: int = 16_000) -> None:

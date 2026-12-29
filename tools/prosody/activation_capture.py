@@ -182,7 +182,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 try:
-    from experiments.r9.eos import eos_factorial_gen as _eos_factorial
+    from tools.r9.eos import eos_factorial_gen as _eos_factorial
 
     CAPTURE = _eos_factorial.CAPTURE
 except Exception:  # standalone deployed copy without the repo layout: prompt capture stays local

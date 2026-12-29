@@ -3,7 +3,7 @@
 import json
 import pytest
 
-from experiments.prosody.audit_mit_unsafe_rows import counter_from, main, row_reasons
+from tools.prosody.audit_mit_unsafe_rows import counter_from, main, row_reasons
 
 
 def valid_row(**extra):

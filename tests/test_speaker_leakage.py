@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import speaker_leakage as sl
+from tools.prosody import speaker_leakage as sl
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -431,7 +431,7 @@ def test_cli_help_lists_flags():
 
 
 def test_module_imports_without_optional_stacks():
-    code = ("import sys; from experiments.prosody import speaker_leakage; "
+    code = ("import sys; from tools.prosody import speaker_leakage; "
             "assert 'torch' not in sys.modules; assert 'versa' not in sys.modules; "
             "assert 'soundfile' not in sys.modules; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)

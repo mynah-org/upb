@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from experiments.prosody.listening_gallery import licence_redistributable  # noqa: E402
+from tools.prosody.listening_gallery import licence_redistributable  # noqa: E402
 
 SCHEMA_COVERAGE = "upb-listening-gallery-coverage/1"
 

@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import a3_build_deltas as bd
-from experiments.prosody import a3_steering as a3
-from experiments.prosody import activation_capture as ac
-from experiments.prosody import activation_patching as ap
+from tools.prosody import a3_build_deltas as bd
+from tools.prosody import a3_steering as a3
+from tools.prosody import activation_capture as ac
+from tools.prosody import activation_patching as ap
 
 DIM = 4
 NSEG = 7

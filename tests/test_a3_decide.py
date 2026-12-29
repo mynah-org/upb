@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody.a3_decide import decide
+from tools.prosody.a3_decide import decide
 
 REPO = Path(__file__).resolve().parents[1]
 

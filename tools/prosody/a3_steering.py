@@ -48,7 +48,7 @@ existing Gate-0b readout's responsibility, not this module's.
 Usage (offline, from existing Gate-0b captures; rows/dim extraction is
 the caller's job -- this module does only the LOO arithmetic)::
 
-    from experiments.prosody import a3_steering as a3
+    from tools.prosody import a3_steering as a3
     result = a3.compute_loo_delta(rows_by_pair, held_out, layer=12,
                                   capture_hashes=hashes_by_pair)
     a3.write_delta_file("delta_<held_out>.npz", result)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import derive_transplant as dt
+from tools.prosody import derive_transplant as dt
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "tools/prosody/derive_transplant.py"
@@ -22,7 +22,7 @@ SCRIPT = REPO / "tools/prosody/derive_transplant.py"
 # --- import discipline -------------------------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import derive_transplant; "
+    code = ("import sys; from tools.prosody import derive_transplant; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr

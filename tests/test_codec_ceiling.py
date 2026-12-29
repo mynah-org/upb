@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import codec_ceiling as cc
+from tools.prosody import codec_ceiling as cc
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -37,7 +37,7 @@ def write_source(path: Path, data: bytes = b"src-audio") -> Path:
 # --- module imports without torch ----------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import codec_ceiling; "
+    code = ("import sys; from tools.prosody import codec_ceiling; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
@@ -232,7 +232,7 @@ def test_run_roundtrip_refuses_without_torch_deps(tmp_path):
     out_dir = tmp_path / "out"
     code = (
         "import sys; sys.modules['torch'] = None\n"
-        f"from experiments.prosody import codec_ceiling as cc\n"
+        f"from tools.prosody import codec_ceiling as cc\n"
         "try:\n"
         f"    cc.run_roundtrip({str(manifest)!r}, {str(out_dir)!r}, model_dir={str(tmp_path)!r}, pocket_root={str(tmp_path)!r})\n"
         "except RuntimeError as e:\n"

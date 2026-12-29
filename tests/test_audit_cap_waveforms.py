@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody.audit_cap_waveforms import delta, frame_features, load_results, safe_audio
+from tools.prosody.audit_cap_waveforms import delta, frame_features, load_results, safe_audio
 
 
 def test_frame_features_handles_periodic_signal_without_crashing():

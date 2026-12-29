@@ -12,8 +12,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from experiments.prosody import activation_capture as ac
-from experiments.prosody import activation_patching as ap
+from tools.prosody import activation_capture as ac
+from tools.prosody import activation_patching as ap
 
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "tools/prosody/activation_patching.py"
@@ -70,7 +70,7 @@ def _donor_capture(pair, layer="transformer.layers.12", shape=(3, 2), value=1.0)
 # --- import discipline -----------------------------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import activation_patching; "
+    code = ("import sys; from tools.prosody import activation_patching; "
             "assert 'torch' not in sys.modules, 'torch imported at module level'; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr

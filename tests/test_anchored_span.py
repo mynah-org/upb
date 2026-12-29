@@ -108,7 +108,7 @@ def test_segment_substitution_width2_refused():
 
 
 def test_segment_distant_span_substitution():
-    from experiments.prosody.anchored_span import segment_distant_span, AnchoredSpanError
+    from tools.prosody.anchored_span import segment_distant_span, AnchoredSpanError
     host = ["a", "b", "c", "d", "e", "f", "g", "h"]
     mod = ["a", "b", "X", "d", "e", "f", "g", "h"]
     al = classify_pair(host, mod)

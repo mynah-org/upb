@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody.build_causal_variants import build
+from tools.prosody.build_causal_variants import build
 
 
 def source(tmp_path: Path) -> Path:

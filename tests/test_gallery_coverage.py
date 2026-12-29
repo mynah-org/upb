@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from experiments.prosody import gallery_coverage as gc
+from tools.prosody import gallery_coverage as gc
 
 
 def _row(pack: Path, rid: str, lang: str, *, licence="CC0-1.0",

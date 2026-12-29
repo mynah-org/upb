@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from experiments.prosody import artifact_index as ai
+from tools.prosody import artifact_index as ai
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -85,7 +85,7 @@ def runs_by_path(records):
 # --- import discipline --------------------------------------------------------
 
 def test_module_imports_without_torch():
-    code = ("import sys; from experiments.prosody import artifact_index; "
+    code = ("import sys; from tools.prosody import artifact_index; "
             "assert 'torch' not in sys.modules; print('OK')")
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
