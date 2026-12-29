@@ -23,8 +23,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "831429ee5dc9e3f72678380c23a177976904e285",
-  "repo_tree_digest": "285ee8706c656b7c8ec6af0666d3977301db3682e67ca206f45204c5152c0243"
+  "repo_commit": "34e316e2394df136f1d073a6eaa71c2f15862fcc",
+  "repo_tree_digest": "a37e57e11ad6a92873b2ab3e03678623abd469a66d9d7b7036c513625774e2c8"
  },
  "revisions": {
   "r4": {
@@ -54,6 +54,10 @@
   "r10": {
    "sources_digest": "1ec9000e628d610793152c7676a6e209df7672f3b19521a99764e8224aa38339",
    "sources_file": "v10/SOURCES.sha256"
+  },
+  "r11": {
+   "sources_digest": "f4f9ee6d0986e782e982754f853d485cda08f4a54e3d8563eb7ed5910092a253",
+   "sources_file": "v11/SOURCES.sha256"
   }
  },
  "stage_revision": {
@@ -64,7 +68,8 @@
   "ANCHOR28": "r7",
   "VELDIST8": "r8",
   "PLAST9": "r9",
-  "GUIDED10": "r10"
+  "GUIDED10": "r10",
+  "C2PROG11": "r11"
  },
  "stages": [
   "R10_RELEASE",
@@ -103,7 +108,8 @@
   "ANCHOR28",
   "VELDIST8",
   "PLAST9",
-  "GUIDED10"
+  "GUIDED10",
+  "C2PROG11"
  ],
  "stage_includes": {
   "C1": [
@@ -235,6 +241,10 @@
    "LATER_ARMS"
   ],
   "GUIDED10": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C2PROG11": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -374,7 +384,8 @@
    "R8-VALIDATION"
   ],
   "PLAST9": [],
-  "GUIDED10": []
+  "GUIDED10": [],
+  "C2PROG11": []
  },
  "evidence_by_worker": {
   "w2": {
@@ -11262,6 +11273,32 @@
    "mitigation": "",
    "auto_verify": [],
    "validated_revision": "48f38c1c1ecfd26439459ad49f9079ee33e7dadc2e98065c2ce7e7e8a64a8343"
+  },
+  {
+   "id": "G11-01",
+   "source": "Coordinator gate audit 2026-12-29 (C2 shootout enqueue)",
+   "source_ref": "reviews/20261229_night/c2review/NEON_RECONCILIATION.md",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Trainer revision 11 registered for the C2 progress-supervision change: objective3.py gained masked progress/ending linear heads on z_cond (weights 0 bit-identical), train.py collate gained fail-closed label slicing, acquire3.py gained --progress-weight/--ending-weight/--lr-progress-heads with coverage gate and resume lock; all Neon-High reviewed with 5 blocking findings fixed before queueing. The GUIDED10/r10 gate refuses the current checkout (fail-closed; both C2 arms refused in seconds, nothing trained, verified in their run logs).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "worker install: ledger_install/install.sh gate comparison on dgx1 (C2PROG11 COMPLETE after install, zero COMPLETE->not-COMPLETE regressions vs the previous ledger; deployed-file check 20/20 files equal to the v11 list beside it); C2 smoke SA-N28-C2SMK-S2 PASS is not training evidence for this stage (smoke bypasses the >10-step gate) and is not claimed as such",
+   "patch": "v11/SOURCES.sha256 (DIGEST11) + C2PROG11 stage in this ledger; deployed to the dgx1 audit tree with the previous ledger backed up by install.sh",
+   "regression_tests": [
+    "tests/test_objective3.py::test_c2_off_is_bit_identical_and_unreported",
+    "tests/test_objective3.py::test_c2_gradients_flow_to_heads_and_backbone",
+    "tests/test_objective3.py::test_c2_force_null_rows_never_supervise",
+    "tests/test_objective3.py::test_c2_weights_are_resume_locked_with_legacy_defaults"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "G10-01",

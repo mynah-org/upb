@@ -1720,6 +1720,31 @@ STAGE_INCLUDES[GUIDED10] = [R10, LATER]
 STAGE_REVISION[GUIDED10] = "r10"
 STAGE_EVIDENCE[GUIDED10] = []
 
+# 2026-12-29: trainer revision 11 (v11/ beside v10). The C2 progress supervision (Neon-High reviewed
+# 2026-12-29, reviews/20261229_night/c2review/) changed upbn/train.py (collate label slicing),
+# upbn/objective3.py (masked progress/ending heads on z) and upbn/acquire3.py (flags, coverage gate,
+# resume lock) after the r10 pin, so the GUIDED10 gate refuses the current checkout (observed live:
+# both C2 arms refused in seconds, fail-closed, nothing trained). r11 = the v10 list with those three
+# hashes refreshed (20 files); registration changes no trainer behaviour beyond the pin. r10 and its
+# stage are left intact for historical entries.
+DIGEST11 = "f4f9ee6d0986e782e982754f853d485cda08f4a54e3d8563eb7ed5910092a253"    # sha256 of the deployed v11/SOURCES.sha256
+REVISIONS["r11"] = {"sources_digest": DIGEST11, "sources_file": "v11/SOURCES.sha256"}
+C2PROG11 = "C2PROG11"
+STAGES += [C2PROG11]
+STAGE_INCLUDES[C2PROG11] = [R10, LATER]
+STAGE_REVISION[C2PROG11] = "r11"
+STAGE_EVIDENCE[C2PROG11] = []
+
+add("G11-01", "Coordinator gate audit 2026-12-29 (C2 shootout enqueue)", "reviews/20261229_night/c2review/NEON_RECONCILIATION.md", "MEDIUM", "trainer",
+    "Trainer revision 11 registered for the C2 progress-supervision change: objective3.py gained masked progress/ending linear heads on z_cond (weights 0 bit-identical), train.py collate gained fail-closed label slicing, acquire3.py gained --progress-weight/--ending-weight/--lr-progress-heads with coverage gate and resume lock; all Neon-High reviewed with 5 blocking findings fixed before queueing. The GUIDED10/r10 gate refuses the current checkout (fail-closed; both C2 arms refused in seconds, nothing trained, verified in their run logs).",
+    "VERIFIED", blocks=[], verification="worker install: ledger_install/install.sh gate comparison on dgx1 (C2PROG11 COMPLETE after install, zero COMPLETE->not-COMPLETE regressions vs the previous ledger; deployed-file check 20/20 files equal to the v11 list beside it); C2 smoke SA-N28-C2SMK-S2 PASS is not training evidence for this stage (smoke bypasses the >10-step gate) and is not claimed as such",
+    patch="v11/SOURCES.sha256 (DIGEST11) + C2PROG11 stage in this ledger; deployed to the dgx1 audit tree with the previous ledger backed up by install.sh",
+    tests=("tests/test_objective3.py::test_c2_off_is_bit_identical_and_unreported",
+           "tests/test_objective3.py::test_c2_gradients_flow_to_heads_and_backbone",
+           "tests/test_objective3.py::test_c2_force_null_rows_never_supervise",
+           "tests/test_objective3.py::test_c2_weights_are_resume_locked_with_legacy_defaults"),
+    evidence=())
+
 add("G10-01", "Coordinator gate audit 2026-12-28 (M0 pilot enqueue)", "reviews/20261229_night/review/NEON_D3_RECONCILIATION.md", "MEDIUM", "trainer",
     "Trainer revision 10 registered for the D3 guided-EOS change: objective3.py gained the guided-EOS term (eligible-row null pass, body_rng-shared draws) and acquire3.py the --guided-eos-weight/--guided-cfg options, both Neon-High reviewed with defects fixed before queueing. r9/PLAST9 and r8/VELDIST8 gates refuse the current checkout (fail-closed; the three pilot trainings of 2026-12-28 were refused in seconds, nothing trained, verified in their run logs).",
     "VERIFIED", blocks=[], verification="worker dry-run: audit_ledger gate GUIDED10 COMPLETE against the redeployed ledger (correct evidence root, zero problems); deployed-file check passes (20/20 files equal to v10 list beside it); all three pilot trainings admitted past the gate and ran to completion (dgx1, 2026-12-28T21:53Z onward, progress.jsonl step 500)",
