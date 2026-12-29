@@ -21,6 +21,17 @@ import sys
 import time
 
 
+def check_fresh(out, started_at):
+    """Refuse to let a stale OUT file pose as a fresh reading (2026-12-29 incident: wrong argv order
+    failed silently under `2>/dev/null` and an old output file was quoted as current budget)."""
+    try:
+        mtime = os.path.getmtime(out)
+    except OSError:
+        raise SystemExit(f"refused: budget output {out} was not written by this run (missing)")
+    if mtime < started_at - 5:
+        raise SystemExit(f"refused: budget output {out} predates this run (stale file, not a fresh reading)")
+
+
 def uncounted(entries, where):
     """The guard counts entries by id prefix. A standalone entry under another name would run uncounted: refuse."""
     bad = [str(e.get("id")) if isinstance(e, dict) else repr(e)[:40] for e in entries if not (isinstance(e, dict) and str(e.get("id", "")).startswith("SA-"))]
@@ -48,6 +59,7 @@ def read_queue(path):
 
 
 def main(a):
+    _t0 = time.time()
     est, out = float(a[0]), a[1]
     if not (math.isfinite(est) and est >= 0):                 # a negative or non-finite estimate would lower or disable the test
         raise SystemExit(f"refused: the stage estimate {a[0]!r} is not a finite number >= 0")
@@ -73,7 +85,9 @@ def main(a):
     uncounted(parse_queue(r.stdout, "the peer's standalone queue"), "the peer's standalone queue")      # must be a queue, not an error page
     open(peer_sa + ".tmp", "w").write(r.stdout); os.replace(peer_sa + ".tmp", peer_sa)
     open(os.path.join(work, "peer", "snapshot_at.txt"), "w").write(f"{time.time():.0f}\n")
-    return g.main([out, "0", str(est), "R10,SA", merged, env["UPB_PEER_CAMPAIGN_SNAPSHOT"], peer_sa], ceiling_file=env["UPB_BUDGET_CEILING"])
+    rc = g.main([out, "0", str(est), "R10,SA", merged, env["UPB_PEER_CAMPAIGN_SNAPSHOT"], peer_sa], ceiling_file=env["UPB_BUDGET_CEILING"])
+    check_fresh(out, _t0)
+    return rc
 
 
 if __name__ == "__main__":

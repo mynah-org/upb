@@ -287,13 +287,13 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
             seed = int(torch.randint(0, 2**62, (1,), dtype=torch.int64).item()) ^ 0x5EED5EED
             gen = torch.Generator(device=normalized.device).manual_seed(seed & ((1 << 63) - 1))
             sel = mask & anchor["rows"].to(mask.device)[:, None]
-            vel_noise = torch.randn_like(normalized[sel].float(), generator=gen)
+            vel_noise = torch.randn(normalized[sel].shape, dtype=torch.float32, device=normalized.device, generator=gen)  # randn_like(x, generator=) equivalent; portable to torch builds without that kwarg
             vel_t = torch.rand((int(sel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
             if vel_null_prob > 0:
                 draw = torch.rand(rows_cpu.shape[0], device=normalized.device, generator=gen)
                 vel_null_rows = rows_cpu & (draw.cpu() < vel_null_prob)
                 nsel = mask & vel_null_rows.to(mask.device)[:, None]
-                vel_null_noise = torch.randn_like(normalized[nsel].float(), generator=gen)
+                vel_null_noise = torch.randn(normalized[nsel].shape, dtype=torch.float32, device=normalized.device, generator=gen)
                 vel_null_t = torch.rand((int(nsel.sum()), 1), device=normalized.device, dtype=torch.float32, generator=gen)
             rng_restore(after)
         else:
