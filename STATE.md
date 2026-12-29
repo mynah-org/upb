@@ -2032,4 +2032,30 @@ completion); Gate1 blocked on provenance identity; A0/Hindi
 inconclusive-small. Next LAN: velar-enlarged KAVEL cell, Gate1
 identity recovery, pipeline redeploy (S74-03), dgx2 sync when free.
 
+## Update 2026-12-29 (permanent EOS architecture window; PLAN §13.45)
+
+HEAD 70ca66e2 at writing. Ledger 492 findings (S74-25/26/27 added,
+consistent). DGX1: keeper fixed version deployed + cron healthy
+(--check HEALTHY; live renewal after expiry STILL UNOBSERVED — worker
+restarted manually ~05:06Z 12-29, expiry ~13:06Z; verify renewal with
+PENDING work present). DGX2 untouched (Pocket Duplex).
+Budget: standalone/budget.py (merged queues) reads 214.676/380 used,
+165.314 remaining — differs from the 231.267 §13.44 close-out reading
+by accounting snapshot; discrepancy UNRECONCILED in detail, both
+readings under ceiling. Disk dgx1 ~397G free.
+
+Running on dgx1: torture battery v1 OFF/ON R2 (308 items x seeds
+11/29 x 2 arms, entries SA-N28-TORTURE*-R2; panel prompt repair:
+102 rows filled — mls23split/prompt 40, ebtrim 2, mls23prompt 60).
+CTRL94 verdict (S74-25): RMS-activity controller frontier — v1 kills
+>2s tails (0% vs 12.8% native) at 2/188 content cuts; ONF 6.91% tails
+at 1 confirmed cut. Adoption awaits torture readout
+(`torture_readout.py`, deployed /tmp on dgx1). Controller is fork-only;
+nothing integrated into serving.
+Gate (iii) closed with strict-fail/mechanism-pass recorded (S74-27).
+NOT verified: torture readout/gates, keeper live renewal, dgx2 ledger
+r10 sync asymmetry, budget discrepancy root cause. Next: torture
+readout → adoption decision; then D1-clean + progress/event shootout
+pre-registration (CPU-first).
+
 

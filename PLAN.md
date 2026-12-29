@@ -2341,3 +2341,40 @@ receipted) → torch port + review for M0 vs D3-supervised → M1 →
 Arabic A/B after evaluator for emphatics exists (owner listening or
 acoustic measures) → fixed-Tv. KA-VEL2 remains BLOCKED-supply (VE2
 CV-ka license/download); AM-EJ1 DESIGN-ONLY (A1).
+
+### 13.45 Permanent EOS architecture window 2026-12-29 — controller frontier measured, torture adoption test running
+
+Owner brief (2026-12-29): bounded generation as a primary architectural
+objective (no 5–20 s terminal tails, babble, caps); generation-control
+contract with explicit states/invariants; Tracks A–E; keeper §8 fix;
+permanent torture battery. Helium XHigh review adopted (layered order:
+boundedness controller → D1 target-end hygiene → progress/event
+shootout → M1 v2 on-manifold only if shootout fails); upstream audit
+extended (pocket-tts-timestamped fork + issue #66) in
+`reviews/20261229_night/upstream2/`.
+
+Executed: keeper liveness/heartbeat/safe-renewal deployed on dgx1
+(PATCHED, ledger S74-26; live-renewal proof still owed). Track A
+CTRL94 paired validation complete (188 gens/arm): native trail>2s
+12.77%; v1 controller 0.0% with 2/188 adjudicated content cuts; ONF
+6.91% with 1 confirmed cut — RMS-activity frontier, neither config
+jointly meets the release bars (ledger S74-25). S0 gate (iii): eager
+clone NaN defect found/fixed (NaN-pre-filled KV caches), stop frames
+identical 3/3 vs SDPA, strict 1e-3 full-trajectory criterion fails on
+en as written (ledger S74-27). Torture battery v1 (308 held-out
+items): panel prompt repair (102 rows), OFF/ON R2 evaluation running
+at this writing; gate adjudication per TORTURE_SPEC decides interim
+fail-safe adoption. No candidate promoted; no HF publication;
+Dec-27 deliverables frozen.
+
+Order from here: (1) torture readout → adoption decision for the v1
+fail-safe (fork-only until then); (2) D1-clean parent + z_cond
+monotonic progress/event shootout (Tracks B/C2) pre-registered CPU-first;
+(3) M1 v2 (frozen-head, free-running externally-labelled trajectories)
+only on shootout failure; (4) Arabic emphatic evaluator or explicit
+human-listening gate (recognisers cannot emit emphatic units);
+(5) acquisitions (KA-VEL2 supply-blocked; AM-EJ1 design-only) each
+through the permanent EOS/retention battery. Budget guard re-read
+2026-12-29: 214.676/380 used by standalone/budget.py (merged queues;
+differs from the 231.267 close-out reading by accounting snapshot —
+both readings ≤ ceiling, discrepancy flagged in STATE).
