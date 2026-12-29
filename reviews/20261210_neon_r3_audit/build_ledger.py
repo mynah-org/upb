@@ -2161,6 +2161,13 @@ add("S74-26", "Standalone keeper expiry defect: 8h worker lifetime left a PENDIN
     "Scope: PATCHED not VERIFIED — live renewal after an actual expiry is still unobserved (worker restarted manually 2026-12-29 ~05:06Z, expires ~13:06Z; cron renewal path must be observed once with PENDING work present). A PENDING queue with no live worker must never again read as healthy progress.",
     "standalone/keeper.py", [], [], [])
 
+add("S74-28", "C2 progress-head shootout negative at 500 steps: TF fit does not move free-running tails (2026-12-29)",
+    "measurement", "HIGH", "trainer",
+    "Matched 500-step arms from D3A3000-EMA on labeled D1-clean pools (A0 plain vs A1 joint progress+ending heads on z_cond, weights 1.0/1.0, heads lr 1e-3; Neon-reviewed implementation, r11/C2PROG11 gate). A1 fits teacher-forced labels closely (progress MSE 0.0995->0.0026, ending BCE 0.691->0.0136) with flow loss +1.04% vs A0. Permanent battery (188 gens/arm, paired): trail>2s A1-A0 -1.06pp 95% CI [-4.26,+1.60], trail>5s -1.06pp [-3.19,+1.06], capped -0.53pp [-1.60,0.00] (4 vs 3), medians identical 0.34s, p90 2.48s vs 3.10s.",
+    "CONFIRMED", [],
+    "Scope: NEGATIVE for the tested form only (500-step TF joint supervision at frozen weights/lr from a converged parent). Pre-registered kill (ii) FIRED (primary CI includes 0); kill (iii) not fired (+1.04% < 2%); kill (i) free-running AUC UNMEASURED (diagnostic capture queued separately, cannot rescue the verdict). No post-hoc tuning per preregistration. Pattern matches M0/D3: TF supervision does not transfer to free-running tails; next mechanism per adopted ordering is M1 v2 on-manifold supervision under its own preregistration.",
+    "reviews/20261229_night/stage0/C2_READOUT_RECEIPT.md", [], [], [])
+
 add("S74-27", "Gate-(iii) eager-attention clone NaN-poisoned by pocket NaN-pre-filled KV caches; fixed and decision-identical (2026-12-29)",
     "measurement", "MEDIUM", "measurement",
     "Naive explicit-softmax eager clone produced NaN from decode step 1 (EAGER2): pocket KV caches are allocated NaN-filled and masked slots carry NaN k/v, so 0*NaN poisons w@v (flash SDPA immune). Fix: nan_to_num on k/v in the clone (s0gate3_gen.py sha256 4680d23a..., deployed hash-verified). EAGER3 PASS; vs SDPA2 on 3 items stop frames identical 3/3 (125/125/22) and stop EOS agrees to 0.002, while full-trajectory maxdiff exceeds the pre-registered 1e-3 on en (eos 8.1e-2) through autoregressive amplification from bf16-quantum per-step diffs.",
