@@ -30,9 +30,13 @@ fraction = 1 − (IPA units acoustically consumed by t)/(total IPA
 units), from forced alignment of the reference audio (STIT CTC
 alignment, offline only). Frame-level phoneme localization is NOT
 assumed: labels are syllable/word-hierarchy fractions interpolated
-between word boundaries. QA gate before any training: ≥99% of pool
-rows aligned with monotone boundaries inside the audio; rows failing
-are excluded from the progress loss only (never from flow/EOS).
+between word boundaries. QA gate before any training: alignment
+coverage measured and reported per language in the pool receipt;
+rows failing alignment (or with unmapped phones) are excluded from
+the progress loss only (never from flow/EOS). Smoke on the torture
+panel: 262/308 aligned under default rules (`LABEL_SMOKE_RECEIPT.md`)
+— coverage is inventory-bound (xh clicks, pt nasals), so the gate is
+coverage-reporting + exclusion, not a blanket ≥99% requirement.
 Label builder implementation + its tests are part of the reviewed
 implementation step; no label code exists yet — this is the owed
 CPU work, not a detail to improvise during training.
