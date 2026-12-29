@@ -201,7 +201,13 @@ def collate(items: list[dict], device: torch.device) -> dict:
         # without labels keep an all-False mask (excluded, never repaired).
         for key, dst, dstm in (("progress_remaining", prog, prog_m), ("acoustic_done", done, done_m)):
             if x.get(key) is not None:
-                arr = torch.as_tensor(x[key], dtype=torch.float32).reshape(-1)
+                arr = torch.as_tensor(x[key], dtype=torch.float32)
+                if arr.ndim != 1:
+                    raise ValueError(f"C2 label {key} must be 1-D, got shape {tuple(arr.shape)}")
+                if arr.numel() and (not torch.isfinite(arr).all() or float(arr.min()) < 0.0 or float(arr.max()) > 1.0):
+                    raise ValueError(f"C2 label {key} values must be finite and within [0, 1]")
+                if abs(int(arr.shape[0]) - n) > 1:   # builder/encode rounding tolerance, documented in SHOOTOUT_PREREG
+                    raise ValueError(f"C2 label {key} length {int(arr.shape[0])} vs latents {n} frames differs by > 1")
                 kk = min(int(arr.shape[0]), n)
                 if kk > 0:
                     dst[i, :kk], dstm[i, :kk] = arr[:kk], True

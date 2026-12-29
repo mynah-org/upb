@@ -49,9 +49,13 @@ def consumed_counts(states, n_targets: int, ratio: int = 4) -> np.ndarray:
 
 
 def remaining_fraction(states, n_targets: int, ratio: int = 4) -> np.ndarray:
-    """Per-latent-frame remaining-content fraction in [0, 1]:
-    1.0 before anything is consumed, 0.0 once the last phone has started."""
-    return 1.0 - consumed_counts(states, n_targets, ratio) / float(n_targets)
+    """Per-latent-frame remaining-content fraction in [0, 1] at frame START:
+    frame t's label counts only phones consumed in frames < t, matching the
+    causal backbone state z[t] (which predicts frame t from history < t).
+    Shifted one frame vs consumed_counts (which is through-frame)."""
+    c = consumed_counts(states, n_targets, ratio)
+    before = np.concatenate([[0], c[:-1]]) if len(c) > 1 else np.zeros(1, dtype=np.int64)
+    return 1.0 - before / float(n_targets)
 
 
 def word_remaining(states, phone_word: list, ratio: int = 4) -> np.ndarray:
@@ -65,7 +69,9 @@ def word_remaining(states, phone_word: list, ratio: int = 4) -> np.ndarray:
     if pw != sorted(pw) or pw[0] != 0:
         raise ValueError("phone_word must be non-decreasing and start at word 0")
     consumed = consumed_counts(states, len(pw), ratio)
-    # phones consumed -> words started: word of the last consumed phone
-    idx = np.clip(consumed - 1, 0, len(pw) - 1)
-    words_started = np.where(consumed > 0, np.array(pw, dtype=np.int64)[idx] + 1, 0)
+    # frame-start semantics (see remaining_fraction): shift consumed by one frame
+    before = np.concatenate([[0], consumed[:-1]]) if len(consumed) > 1 else np.zeros(1, dtype=np.int64)
+    # phones consumed before frame t -> words started: word of the last consumed phone
+    idx = np.clip(before - 1, 0, len(pw) - 1)
+    words_started = np.where(before > 0, np.array(pw, dtype=np.int64)[idx] + 1, 0)
     return 1.0 - words_started / float(n_words)

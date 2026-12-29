@@ -52,6 +52,16 @@ CPU work, not a detail to improvise during training.
   STIT-bounds-derived acoustic completion (frame ≥ speech_end);
   masked BCE. This is the factorized half that distinguishes
   "content done, acoustics still ringing" from silence-as-babble.
+- Frozen hyperparameters (Neon review 2026-12-29): progress_weight
+  1.0, ending_weight 1.0, heads lr 1e-3 (`--lr-progress-heads`,
+  resume-locked; fresh heads do not share the backbone lr).
+- Label-frame contract: labels are built on the SAME trimmed audio
+  the trainer encodes (`cache_audio_rows` applies `trim_edges`);
+  collate fails closed unless label length matches encoded latent
+  length within 1 frame. The pool receipt reports the
+  `acoustic_done` positive-frame fraction; if median positives per
+  row < 2 frames the ending lane is flagged degenerate before any
+  training (D1-clean trimming makes positives rare by construction).
 - Gradient contract: heads train jointly (backbone receives both
   losses; stop-gradient variants are a follow-up arm only if the
   joint form degrades flow metrics — pre-registered here to avoid

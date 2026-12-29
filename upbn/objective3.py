@@ -233,18 +233,18 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
         if progress_weight > 0:
             pm = batch["progress_mask"].to(mask.device) & mask & keep_t[:, None]
             progress_frames = int(pm.sum())
-            if progress_frames > 0:
-                pred = torch.sigmoid(progress_heads["progress"](z).squeeze(-1))
-                tgt = batch["progress_remaining"].to(device=z.device, dtype=z.dtype)
-                progress_loss = (((pred - tgt) ** 2) * pm).sum() / pm.sum()
+            if progress_frames > 0:   # index first (sel_z pattern): dtype-safe, masked NaNs never enter
+                pred = torch.sigmoid(progress_heads["progress"](z[pm].float())).squeeze(-1)
+                tgt = batch["progress_remaining"].to(device=z.device, dtype=torch.float32)[pm]
+                progress_loss = ((pred - tgt) ** 2).mean()
                 total = total + progress_weight * progress_loss
         if ending_weight > 0:
             em = batch["ending_mask"].to(mask.device) & mask & keep_t[:, None]
             ending_frames = int(em.sum())
             if ending_frames > 0:
-                logits_e = progress_heads["ending"](z).squeeze(-1)
-                tgt_e = batch["acoustic_done"].to(device=z.device, dtype=z.dtype)
-                ending_loss = (F.binary_cross_entropy_with_logits(logits_e, tgt_e, reduction="none") * em).sum() / em.sum()
+                logits_e = progress_heads["ending"](z[em].float()).squeeze(-1)
+                tgt_e = batch["acoustic_done"].to(device=z.device, dtype=torch.float32)[em]
+                ending_loss = F.binary_cross_entropy_with_logits(logits_e, tgt_e)
                 total = total + ending_weight * ending_loss
     dim = target.shape[-1]
     out = {"flow": float(flow_loss.detach()), "eos": float(eos_loss.detach()),

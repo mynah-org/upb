@@ -871,15 +871,68 @@ def test_c2_unaligned_batch_attaches_nothing():
 
 
 def test_c2_gradients_flow_to_heads_and_backbone():
+    """Detach-killing: each head alone must change the backbone gradient vs the
+    matched zero-weight pass (a z.detach() mutation in either head fails)."""
     model, enc, batch, _ = _labeled_world()
     heads = _c2_heads()
-    loss, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
-                           progress_heads=heads, progress_weight=1.0, ending_weight=1.0)
-    loss.backward()
-    assert heads["progress"].weight.grad is not None and heads["progress"].weight.grad.abs().sum() > 0
-    assert heads["ending"].weight.grad is not None and heads["ending"].weight.grad.abs().sum() > 0
     bb = model.flow_lm.transformer.layers[0].lin.weight
-    assert bb.grad is not None and bb.grad.abs().sum() > 0
+
+    def bb_grad(**kw):
+        model.zero_grad(set_to_none=True)
+        for h in heads.values():
+            h.zero_grad(set_to_none=True)
+        _reseed(model)
+        loss, _ = _guided_call(model, enc, batch, text_dropout=0.0, voice_dropout=0.0,
+                               progress_heads=heads, **kw)
+        loss.backward()
+        return bb.grad.clone()
+
+    g0 = bb_grad()
+    assert bb_grad(progress_weight=1.0).sub(g0).abs().sum() > 0
+    assert heads["progress"].weight.grad is not None and heads["progress"].weight.grad.abs().sum() > 0
+    assert bb_grad(ending_weight=1.0).sub(g0).abs().sum() > 0
+    assert heads["ending"].weight.grad is not None and heads["ending"].weight.grad.abs().sum() > 0
+
+
+def test_c2_force_null_rows_never_supervise():
+    model, enc, batch, _ = _labeled_world()
+    _, m = _guided_call(model, enc, batch, force_null=True,
+                        progress_heads=_c2_heads(), progress_weight=1.0, ending_weight=1.0)
+    assert m["progress_frames"] == 0 and m["ending_frames"] == 0
+    assert m["progress"] is None and m["ending"] is None
+
+
+def test_c2_collate_fails_closed_on_bad_labels():
+    _, _, _, items = _labeled_world(labeled=())
+    n0 = int(items[0]["latents"].shape[0])
+    bad_variants = [
+        [0.5] * (n0 + 2),                    # length differs by > 1
+        [[0.5] * n0, [0.5] * n0],           # 2-D
+        [float("nan")] + [0.5] * (n0 - 1),  # non-finite
+        [1.5] + [0.5] * (n0 - 1),           # out of [0, 1]
+    ]
+    for bad in bad_variants:
+        rows = [dict(it) for it in items]
+        rows[0] = {**rows[0], "progress_remaining": bad}
+        with pytest.raises(ValueError):
+            collate(rows, torch.device("cpu"))
+
+
+_C2_REQUIRED = ["--parent", "p", "--model-dir", "m", "--pocket-root", "r", "--donor-manifest", "d",
+                "--donor-dev-manifest", "dd", "--donor-language", "fr", "--replay-manifest", "rp",
+                "--replay-dev-manifest", "rd", "--out", "o", "--scope", "joint"]
+
+
+def test_c2_weights_are_resume_locked_with_legacy_defaults():
+    assert "progress_weight" in A3.RESUME_LOCKED and "ending_weight" in A3.RESUME_LOCKED
+    assert "lr_progress_heads" in A3.RESUME_LOCKED
+    a = A3.parse(_C2_REQUIRED)
+    assert a.progress_weight == 0.0 and a.ending_weight == 0.0 and a.lr_progress_heads == 1e-3
+    stored = A3.locked_options(a)
+    assert A3.options_diff(stored, A3.parse(_C2_REQUIRED)) == {}
+    legacy = {k: v for k, v in stored.items() if k not in ("progress_weight", "ending_weight", "lr_progress_heads")}
+    assert A3.options_diff(legacy, A3.parse(_C2_REQUIRED)) == {}          # pre-C2 checkpoint resumes
+    assert A3.options_diff(legacy, A3.parse(_C2_REQUIRED + ["--progress-weight", "0.5"])) != {}
 
 
 def test_c2_fail_closed_contracts():

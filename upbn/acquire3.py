@@ -62,6 +62,7 @@ MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_no
 # arguments that define the experiment: a resume must carry the same values as the checkpoint it continues
 ANCHOR_VEL_KEYS = ("anchor_vel_weight", "anchor_vel_null_prob")   # r8: absent from pre-r8 checkpoints, where both were off (0.0)
 GUIDED_DEFAULTS = {"guided_eos_weight": 0.0, "guided_cfg": 2.0}   # D3 (2026-12-28): absent from older checkpoints, where the pass was off
+C2_DEFAULTS = {"progress_weight": 0.0, "ending_weight": 0.0, "lr_progress_heads": 1e-3}   # C2 (2026-12-29): absent where the heads were off
 RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
                  "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
                  "freeze_modules", "steps", "batch_size", "donor_share", "contrast_batch", "twin_pairs", "twin_weight",
@@ -69,7 +70,7 @@ RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "repl
                  "anchor_vel_null_prob", "history_noise",
                  "flow_batch_multiplier", "text_dropout", "voice_dropout", "donor_voice_dropout", "lr_backbone",
                  "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "guided_eos_weight",
-                 "guided_cfg", "eval_every",
+                 "guided_cfg", "progress_weight", "ending_weight", "lr_progress_heads", "eval_every",
                  "seed", "eval_seed", "max_seconds", "prompt_seconds", "allow_existing_language")
 
 
@@ -159,6 +160,9 @@ def parse(argv=None) -> argparse.Namespace:
                         "alignment label builder, carried per pool row as progress_remaining); 0 = off (bit-identical).")
     p.add_argument("--ending-weight", type=float, default=0.0,
                    help="C2: weight of masked BCE on the acoustic-completion head over z (row field acoustic_done); 0 = off.")
+    p.add_argument("--lr-progress-heads", type=float, default=1e-3,
+                   help="C2: learning rate for the fresh progress/ending heads (they start from random init on a "
+                        "converged backbone, so they do not share the backbone lr); resume-locked.")
     p.add_argument("--eval-every", type=int, default=250)
     p.add_argument("--save-every", default="250,500,1000")
     p.add_argument("--seed", type=int, default=20261209)
@@ -405,6 +409,8 @@ def options_diff(stored: dict | None, a) -> dict:
             return stored[k]
         if k in GUIDED_DEFAULTS:
             return GUIDED_DEFAULTS[k]
+        if k in C2_DEFAULTS:
+            return C2_DEFAULTS[k]
         return 0.0 if k in ANCHOR_VEL_KEYS else None
     return {k: (_stored(k), now[k]) for k in RESUME_LOCKED if _stored(k) != now[k]}
 
@@ -430,6 +436,8 @@ def main(argv=None) -> int:
         raise SystemExit("--progress-weight must be finite and >= 0 (0 = off)")
     if not math.isfinite(a.ending_weight) or a.ending_weight < 0:
         raise SystemExit("--ending-weight must be finite and >= 0 (0 = off)")
+    if not math.isfinite(a.lr_progress_heads) or a.lr_progress_heads <= 0:
+        raise SystemExit("--lr-progress-heads must be finite and > 0")
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
@@ -672,19 +680,23 @@ def main(argv=None) -> int:
     # checkpointed model state dict — saved under their own payload key in save()).
     progress_heads = None
     if a.progress_weight > 0 or a.ending_weight > 0:
-        for wname, key in (("progress", "progress_remaining"), ("ending", "acoustic_done")):
-            w = a.progress_weight if key == "progress_remaining" else a.ending_weight
-            if w > 0 and not any(it.get(key) is not None for it in donor + replay):
-                raise SystemExit(f"C2 coverage gate: --{'progress' if key == 'progress_remaining' else 'ending'}-weight > 0 "
-                                 f"but no donor/replay row carries {key} labels; refusing a silent no-op head")
+        if not 0.0 <= a.text_dropout < 1.0:
+            raise SystemExit("C2 coverage gate: text_dropout >= 1.0 would leave zero keep_text rows to supervise")
+        _nd = int(round(a.batch_size * a.donor_share))
+        _pools = (donor if _nd > 0 else []) + (replay if a.batch_size - _nd > 0 else [])
+        for _flag, _key, _w in (("--progress-weight", "progress_remaining", a.progress_weight),
+                                ("--ending-weight", "acoustic_done", a.ending_weight)):
+            if _w > 0 and not any(it.get(_key) and len(it[_key]) > 0 for it in _pools):
+                raise SystemExit(f"C2 coverage gate: {_flag} > 0 but no sampled donor/replay row carries "
+                                 f"non-empty {_key} labels; refusing a silent no-op head")
         _zd = model.flow_lm.out_eos.in_features
         progress_heads = {}
         if a.progress_weight > 0:
-            progress_heads["progress"] = nn.Linear(_zd, 1).to(device)
+            progress_heads["progress"] = torch.nn.Linear(_zd, 1).to(device)
         if a.ending_weight > 0:
-            progress_heads["ending"] = nn.Linear(_zd, 1).to(device)
+            progress_heads["ending"] = torch.nn.Linear(_zd, 1).to(device)
         groups.append({"params": [p for h in progress_heads.values() for p in h.parameters()],
-                       "lr": a.lr_backbone, "weight_decay": 0.0, "name": "progress_heads"})
+                       "lr": a.lr_progress_heads, "weight_decay": 0.0, "name": "progress_heads"})
     opt = torch.optim.AdamW(groups, betas=(0.9, 0.95))
     named = {f"model.{k}": p for k, p in model.named_parameters() if p.requires_grad}
     named.update({f"cpe.{k}": p for k, p in enc.named_parameters()})
@@ -699,6 +711,9 @@ def main(argv=None) -> int:
         if progress_heads is None and ck.get("progress_heads"):
             raise SystemExit("resume: checkpoint carries progress_heads but C2 weights are 0 (config mismatch)")
         if progress_heads is not None:
+            if set(ck["progress_heads"].keys()) != set(progress_heads.keys()):
+                raise SystemExit("resume: checkpoint progress_heads keys "
+                                 f"{sorted(ck['progress_heads'].keys())} != requested {sorted(progress_heads.keys())} (config mismatch)")
             for _k, _h in progress_heads.items():
                 _h.load_state_dict(ck["progress_heads"][_k], strict=True)
         opt.load_state_dict(ck["optimizer"])
@@ -751,6 +766,14 @@ def main(argv=None) -> int:
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
+        **({"c2_label_coverage": {
+            "donor_progress_rows": sum(1 for it in donor if it.get("progress_remaining")),
+            "donor_ending_rows": sum(1 for it in donor if it.get("acoustic_done")),
+            "donor_rows": len(donor),
+            "replay_progress_rows": sum(1 for it in replay if it.get("progress_remaining")),
+            "replay_ending_rows": sum(1 for it in replay if it.get("acoustic_done")),
+            "replay_rows": len(replay)}}
+           if progress_heads else {}),
         **({"anchor_eos_pass": "conditioned_pass_only",
             "anchor_cfg_limitation": "no unconditional/CFG pass exists in this trainer for the z/EOS anchors; the "
                                      "serving-time guided combination (cfg) itself is not anchored (section 28)"} if use_anchor else {}),
@@ -884,7 +907,7 @@ def main(argv=None) -> int:
         if "backbone" in by_name:
             by_name["backbone"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         if "progress_heads" in by_name:
-            by_name["progress_heads"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
+            by_name["progress_heads"]["lr"] = a.lr_progress_heads * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         by_name["upb_encoder"]["lr"] = a.lr_encoder * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         opt.zero_grad(set_to_none=True)
         rows = [donor[i] for i in draw("donor", donor_idx, n_donor)] + [replay[i] for i in draw_replay(a.batch_size - n_donor)]
@@ -929,6 +952,8 @@ def main(argv=None) -> int:
         if backbone:
             clip_stats.add("backbone", gn_b)
         clip_stats.add("upb_encoder", gn_e)
+        if progress_heads:
+            clip_stats.add("progress_heads", gn_h)
         opt.step()
         if ema is not None:
             ema.update(step)

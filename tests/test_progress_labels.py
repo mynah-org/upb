@@ -9,7 +9,8 @@ def test_basic_consumption_and_blanks():
     # 8 CTC frames = 2 latent frames at ratio 4; phones 0..2, blanks inherit.
     st = [-1, -1, 0, 0, 1, -1, 2, -1]
     np.testing.assert_array_equal(consumed_counts(st, 3), [1, 3])
-    np.testing.assert_allclose(remaining_fraction(st, 3), [2 / 3, 0.0])
+    # frame-start semantics: frame 0 has consumed nothing yet, frame 1 starts with 1 consumed
+    np.testing.assert_allclose(remaining_fraction(st, 3), [1.0, 2 / 3])
 
 
 def test_silence_consumes_nothing():
@@ -51,11 +52,12 @@ def test_word_remaining():
     pw = [0, 0, 1, 2, 2]
     st = [0, 1, 2, 3, 4] + [-1] * 15  # 20 CTC frames = 5 latent at ratio 4
     r = word_remaining(st, pw)
-    assert r[0] == 0.0  # first latent frame already started all 3 words (phones start fast here)
+    assert r[0] == 1.0  # frame-start semantics: nothing consumed before frame 0
+    assert r[1] == 0.0  # by frame 1 every word has started (all phones in frame 0's span)
     assert np.all(np.diff(r) <= 0)
-    # slower alignment: one word per latent frame
+    # slower alignment: word boundaries land one per latent frame (start-of-frame labels)
     st2 = [0, 1] * 2 + [2] * 4 + [3, 4] * 2
-    np.testing.assert_allclose(word_remaining(st2, pw, ratio=4), [2 / 3, 1 / 3, 0.0])
+    np.testing.assert_allclose(word_remaining(st2, pw, ratio=4), [1.0, 2 / 3, 1 / 3])
 
 
 def test_word_remaining_bad_map_rejected():
