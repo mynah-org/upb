@@ -16,9 +16,14 @@ sys.path.insert(0, str(ROOT))
 from experiments.nc1.clone_guard import verify_entry_before_queue  # noqa: E402
 
 HOME = "/home/gabriele"
-PINNED_ENC = (f"{HOME}/upb-runtime/pinned/"
-              "eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05"
-              "/upbn/encoder.py")
+import subprocess
+# The pilot arms were trained by the deployed checkout itself (GUIDED10/r10), so the
+# generation bundle rev is that checkout's HEAD (run_generate.sh materializes the pinned
+# bundle from that git rev) and the training-time encoder is its upbn/encoder.py.
+# (Written from the e58f996 assumption first; clone_guard refused: D2 bundle mismatch.)
+REV_FULL = subprocess.run(["git", "-C", f"{HOME}/upb", "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+PINNED_ENC = f"{HOME}/upb/upbn/encoder.py"
 ARM_MAP = {  # pilot train arm -> (gen arm name, queue id)
     "SEQSTEP6C0-S23": ("SEQSTEP6C0-S23-EMA", "SA-N28-BATT6C0-EMA"),
     "SEQSTEP6C2-S23": ("SEQSTEP6C2-S23-EMA", "SA-N28-BATT6C2-EMA"),
@@ -29,7 +34,7 @@ for train_arm, (gen_arm, eid) in ARM_MAP.items():
     ck = f"{HOME}/upb-runtime/exp/nc1/{train_arm}/train/checkpoint_000500.pt"
     cmd = (f"UPB_STAGE_ESTIMATE_H=0.3 UPB_GEN_WEIGHTS=ema "
            f"bash {HOME}/upb/experiments/nc1/run.sh preserve {{run_dir}}/results.json "
-           f"{gen_arm} {ck} e58f996")
+           f"{gen_arm} {ck} {REV_FULL}")
     e = {"id": eid, "command": cmd, "pass_statuses": ["COMPLETE"],
          "result_file": "{run_dir}/results.json", "timeout_s": 3600,
          "hypothesis": "M0 pilot permanent-battery generation (preserve panel_test8, EMA): paired EOS readout vs C0",
