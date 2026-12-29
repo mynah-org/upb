@@ -1,0 +1,128 @@
+END OF INPUT received: **yes** (`===== END OF INPUT =====`). `FILE:` sections received: **4** — **bundle defect flagged:** section 4 ([EMA_ALTERNATIVES_LAN.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/EMA_ALTERNATIVES_LAN.md)) was **truncated mid-sentence in the inline bundle** at §3 item 2 (omitting H-dilute, §4, §5 E0/E1/E2, §6, §7, and §8). To review the requested E2 and E0/E1/E2 ordering directly rather than guessing, I read the remainder of that file plus the supporting sources ([ema_diagnostics.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/ema_diagnostics.py), [analysis_c.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/analysis_c.py), [train.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/train.py), [acquire3.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/acquire3.py), [LAN_PLAN.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_c3/LAN_PLAN.md), [PREPROCESS_AUDIT.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_h3/PREPROCESS_AUDIT.md), [export_inference.py](file:///Users/gabrielemastrapasqua/source/personal/upb/tools/release/export_inference.py), [run.sh](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/nc1/run.sh), [run_train.sh](file:///Users/gabrielemastrapasqua/source/personal/upb/standalone/run_train.sh), [derive_merge.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/r9/next/derive_merge.py), [build_c2arm_entries.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_night/stage0/build_c2arm_entries.py), [BATTERY_BASELINE.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_night/stage0/BATTERY_BASELINE.md), [C2_READOUT_RECEIPT.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_night/stage0/C2_READOUT_RECEIPT.md)) read-only from the checkout; bundle-vs-checkout provenance is kept separate below. Zero files modified; zero SSH/GPU.
+
+---
+
+## 1. Separate verdicts by hypothesis
+
+### (H-a) EMA delivery explains part of the historical early-acquisition trough
+- **Verdict:** **Untestable-as-stated** on historical artifacts (and **implausible as a lag/parent-retention driver**).
+- **Why:** "Early-acquisition trough" conflates three distinct shapes that point different ways:
+  1. *French PER trough at 500–1,000 steps:* RAW already matches EMA at the trough (B1 RAW@500 `0.1049/0.1078` vs EMA `0.1031/0.1096`; B3 RAW@1000 `0.1014` vs EMA `0.0984`), which argues against delivery lag creating the trough.
+  2. *PV500 caps spike:* happens at step 500 in every B1–B3 arm while PV macro PER is clean and French caps sit at floor; **PV-RAW was never evaluated at 100/250/500**.
+  3. *Steps 100–250 lag:* under UPB's ramp, `mean_age` is only **10.1 steps** at `N=100` (`W0=2.15e-12`, `ESS=22.2`) and **25.1 steps** at `N=250` (`W0=7.69e-16`, `ESS=53.7`). The ramp tracks raw closely, so it cannot explain a Kyutai-style lag trough; at most, its *short* smoothing window could pass through raw variance (e.g., at PV500).
+- **Concrete falsifier:** On the saved B1/B2B/B3 checkpoints at steps `100, 250, 500, 1000`, if `RAW(s) ≈ EMA(s)` on both French PER and PV caps/PER (same trough location and PV500 spike magnitude on raw weights), then EMA delivery explains none of the trough. Conversely, a large `RAW@500 ≠ EMA@500` PV-cap gap implicates delivery smoothing/variance specifically at that spike.
+- **Cheapest decisive measurement:** Generation-only reads of existing **RAW** checkpoints at `100/250/500/1000` on French and PV (plus `2000/4000` on PV) — **0 training GPU-h**.
+
+### (H-b) EMA explains late degradation in long chains
+- **Verdict:** **Implausible** as a primary mechanism (indirect between-fork starting-point effect remains unmeasured, not excluded).
+- **Why:**
+  1. *Within long single runs (4,000 steps):* the transcribed French evidence points the **opposite** way — **RAW@4k is worse than EMA@4k in every cell** (B1 CTRL `0.1820` vs `0.1373`; BAL `0.1718` vs `0.1532`; B2B `4k−500` RAW `+0.0329` vs EMA `+0.0292`; FX3 `Δ+0.039`). Delivery EMA *mitigates* late degradation there rather than causing it.
+  2. *Across multi-fork chains (e.g., SEQSTEP):* because UPB resets the ramp on every `acquire3` fork (`R_500 = 1.67e-18`), there is **zero** cross-generation EMA ghosting (unlike constant 0.999's `0.606^k`). Inside a run, EMA never feeds training ([acquire3.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/acquire3.py#L906-L960)). The only path left for EMA to hurt a chain is between forks via `--parent-weights ema` supplying a slightly worse initial live point / anchor teacher than `raw`. That is a small indirect hypothesis, not an explanation of the monotonic `+0.083/+0.086` Swahili degradation or French 4k drift.
+- **Concrete falsifier:** (i) Single-run: PV `RAW@4k ≥ EMA@4k` (with matched retention failure on raw weights) plus N2 `§14.2d` RAW@3k/4k matching or worsening EMA's Swahili drift rules out delivery-caused late degradation. (ii) Chain feedback: a matched 2-generation fork chain seeded with `parent-weights raw` vs `parent-weights ema` (same teacher rule) showing identical generation-2 drift rules out the indirect path.
+- **Cheapest decisive measurement:** First recover/read existing **§14.2d N2 RAW@3k/4k** and generate **PV RAW@2k/4k** from saved checkpoints (0 training GPU-h); only test `parent-weights raw` vs `ema` in a 2-gen fork if a real cross-fork hypothesis survives.
+
+### (H-c) EMA (window/variance) contributes to EOS instability (terminal trails/caps)
+- **Verdict:** **Plausible** as a *secondary variance/smoothing modifier*; **implausible** as the primary cause of chronic 5–20 s trails.
+- **Why:**
+  - *For:* On P1 (D3A3000@3000, delivery-only, `n=188`), EMA lowers `trail>2s` by **−6.38pp** (51→39, `14/2`, McNemar `p=0.0042`), lowers both-uncapped `trail>2s` (**36→27**, mean `−0.152 s`), and moves `mean Δtrail_s` in the same direction in **both** seeds (`−0.361 s` seed 11, `−0.325 s` seed 29). G1@8000 raw→EMA drops caps `18.11% → 2.36%` (127 rows, single seed 11). At `N=500`, ramped EMA has `ESS=106.2` (`win90=115`) vs `ESS=630.9` at `N=3000` and `1680.3` at `N=8000`, so short forks do smooth ~6× less than a 3k parent.
+  - *Against:* The effect **reverses sign** across arms/seeds: §14.1 `K0L@2000` parent caps are *worse* on EMA (**20 vs 9**, `p=0.012`), and §14.2 zˤ-panel EMA trails *later* (**+0.89…+1.58 s**) across four constant-LR arms. Meanwhile chronic Yo/Arabic trails persist even on long-averaged EMA (`D3A3000-EMA`: Yo `16/24` trail>2s, `8/24` caps; `A0-EMA` p90 still `3.10 s`). Thus EMA changes *where* a noisy checkpoint lands in tail variance — it neither causes nor cures the chronic stopping defect.
+- **Concrete falsifier:** Across **≥2 matched 500-step forks** (or ≥2 training seeds) read with **≥3 generation seeds** on a single pre-registered primary endpoint (`trail>2s` + `Δlog1p(trail_s)`), if `RAW − ramped-EMA` flips sign across arms/seeds around 0 (or stays inside a properly powered equivalence band), then short-fork window/variance contributes no systematic EOS penalty.
+- **Cheapest decisive measurement:** Fix `contract_weights` logging first, then run **RAW vs ramped-EMA** on `A0` (and `C0` if Stage 1 triggers) with **≥3 generation seeds** (not 2) — and on `D3A3000` add seeds 3/4 to test whether P1's `trail>2s` and `caps` effects replicate. Do *not* confuse this with a parent-retention test ([PREPROCESS_AUDIT.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_h3/PREPROCESS_AUDIT.md#L421-L431)).
+
+### (H-d) A different delivery (fixed decay / carried state / checkpoint averaging) would improve acquisition+retention+EOS simultaneously rather than trade them off
+- **Verdict:** **Implausible** for single-point parent-interpolation policies (`const-0.999`, `carried-ramp`, `BLEND`); **untestable-as-stated** for true late-trajectory variance averaging (without parent pull-back).
+- **Why:**
+  - *Fixed decay 0.999 (`R_500=0.606`, `f=0.214`) and carried-ramp from 3000 (`R_500=0.250`, exact `f=0.450`):* along any fork that improves acquisition while eroding retention, a convex combination with `θ_parent` sits **on the trade-off curve**. Simultaneous improvement on all three requires either (i) non-monotonic overshoot/curvature beating both endpoints jointly, or (ii) extreme nonlinear saturation where acquisition is already maximal at `f=0.21` while EOS/retention gain sharply — neither is measured. Worse, `const-0.999` at `N=500` has **ESS = 2.72** (dominated by `W0² = 0.368`): it is mostly a parent anchor, not a smooth trajectory average. And carried-ramp silently turns into `const-0.999` by fork ~12, tying smoothing to lineage age rather than task change.
+  - *Dual EMA:* cannot win simultaneously in one delivered checkpoint; it *defers* the trade-off to selection time (creating a forking-paths risk unless strictly pre-registered).
+  - *Late-basin averaging (e.g., const-0.99 `R_500=0.0066`, `ESS=197.3`, or SWA over converged late steps without `θ_parent`):* this is the **only** variant that could plausibly nudge all three upward simultaneously — *if* high-frequency SGD noise degrades all three at once. Even then, zero paired RAW/EMA retention or calibrated phonetic readouts exist to judge it.
+- **Concrete falsifier:** On a **calibrated** phonetic acquisition fork (target recall + twin FA + alignment coverage + PV retention + ≥3-seed EOS battery with content/ASR leg), if **no** candidate delivery beats both `ramped-EMA` and `θ_parent` across (acquisition, retention, EOS) — specifically, any candidate gaining retention/EOS loses acquisition beyond non-inferiority (or vice versa) — H-d is falsified for the tested recipe.
+- **Cheapest decisive measurement:** **Not E2 on L2.** Instrument **one** already-planned **census-ready calibrated acquisition fork** to track exact per-step shadows (`ramped`, `const-0.99`, `const-0.999` — one extra `mul_/add_` pass each in fp32, pending unified-memory fit check) and evaluate all three plus `RAW` and `θ_250` on the same panel/seeds (1 train, gen-only comparison, zero quadrature bias).
+
+---
+
+## 2. Challenge to E2 (reconstruction-from-saved-raws in [EMA_ALTERNATIVES_LAN.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/EMA_ALTERNATIVES_LAN.md#L483-L558))
+
+Five concrete defects make E2's current design unreliable even for its narrow EOS-only goal:
+
+1. **Severe quadrature bias breaks `L2C999-EMA` AND destroys the `BLEND ≈ C999` discriminator.** For saves `{100, 250, 500}` at `N=500`, I recomputed exact `const-0.999` vs E2's hold-last-value quadrature:
+
+   | Estimator | `W0` | `w_500` (on final raw!) | linearised `f` | mean age (steps) | non-parent iid var (`Σ_{j≥1} w_j²`) |
+   |---|---:|---:|---:|---:|---:|
+   | Exact `const-0.999` | `0.6064` | **`0.0010`** | **`0.2135`** | **`393.23`** | **`0.000316`** |
+   | E2 `L2C999` (`100,250,500`) | `0.6064` | **`0.2213` (221×)** | **`0.2883` (+35%)** | `355.84` (−37.4) | **`0.064820` (205×)** |
+   | E2 `L2C999` on A0 (`250,500`) | `0.6064` | **`0.2213` (221×)** | **`0.3075` (+44%)** | — | **`0.078668` (249×)** |
+   | Piecewise-linear interp (`0,100,250,500`) | `0.6374` | `0.1157` (116×) | `0.2135` (exact) | `393.23` (exact) | `0.046768` (148×) |
+   | E2 `L2BLEND` (`0.214 θ_500 + 0.786 θ_p`) | `0.7860` | **`0.2140`** | `0.2140` | — | `0.045796` |
+
+   - `L2C999` and `L2BLEND` are **not `f`-matched** (`0.288` vs `0.214`), so `C999 ≠ BLEND` cannot separate averaging/curvature from `+35%` extra displacement.
+   - Worse, `L2C999` puts **virtually the same noisy `θ_500` spike (`0.221`)** as `L2BLEND` (`0.214`), while carrying **205×** exact `const-0.999`'s non-parent variance — and **0.180** less parent mass replaced by early iterates `(θ_100, θ_250)` (curvature/LR-peak confound). Even switching to piecewise-linear interpolation still leaves `116×` weight on `θ_500` and `148×` non-parent variance. **3 knots cannot simulate a 1000-step smoother.**
+
+2. **`L2SWA` and `L2TAIL` cannot identify a "free variance win."** Their decision rule (*"TAIL/SWA > EMA ⇒ sparse averaging is a free variance win"*) directly contradicts §2.5 of the same doc: `L2SWA` (`ESS=3`, `mean_age=216.7`) and `L2TAIL` (`ESS=2`, `mean_age=125.0`) provide **far less** step-level smoothing than `L2-EMA` (`ESS=106.2`, `mean_age=50.1`). Without evaluating **`θ_250` raw / `EMA_250`** (already on disk!), `TAIL > EMA` cannot separate averaging from **early stopping (`step 250 > step 500`)**.
+
+3. **`TOST ±2pp` at `n=188` is mathematically dead on arrival.** Using P1's actual discordant rate (`16/188 = 8.5%`, `SE ≈ 2.13pp`), the 90% CI half-width is **`±3.50pp` > `±2.0pp`**. Even at `tot_disc = 10`, *zero* possible `(b, c)` outcomes pass Wald TOST `±2pp`; at `tot_disc = 7` (P1 caps), *zero* pass. Plus, discrete percentile cluster-bootstrap CIs under-cover on sparse counts (demonstrated in P1's own `trail>5s` below). No multiplicity control is specified across 4 arms × multiple endpoints × yo/non-yo slices.
+
+4. **Wrong experimental vehicle for both H-d and retention.** `L2` is a single-seed (`23`) Arabic continuation with **no calibrated phonetic cell**, **no ASR/content leg**, and **anchors ON** (`anchor_vel_weight=1.0`, `anchor_eos_weight=0.01`) which already supply training-time parent pull on 75% replay rows. E2 on `L2` can only measure STIT energy trails on 1 seed while confounding EMA retention with anchor retention.
+
+5. **Two concrete spec contradictions in §5.5 and §7 D5:**
+   - **Equality gate contradiction:** §4.3 puts `D1` (`--ema-mode`) into **r12**, §5.3 trains `L2` on **r11**, yet §5.5 demands `R999/R99` (r12) raw `checkpoint_000500` tensors be *bit-identical* to `L2` (r11). Moreover, **neither** [acquire3.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/acquire3.py#L860-L878) nor [train.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/train.py) enables `torch.use_deterministic_algorithms` or cuDNN determinism (the sole `deterministic` grep hit at `acquire3.py:870` is a comment).
+   - **Broken interim `run.sh merge` claim:** §7 D5 claims `run.sh merge` with `P=parent, A=raw500, B=parent, λ=0.214` produces `BLEND`. **False:** [derive_merge.py](file:///Users/gabrielemastrapasqua/source/personal/upb/experiments/r9/next/derive_merge.py#L63-L66) refuses unless **both** `A` and `B` record `parent.sha256 == sha256(P)` and `parent.weights == "ema"` — passing `B = P` fails closed.
+
+*(Also minor storage note: D5 stores identical delivered tensors in both `model`/`cpe` and `ema` — double disk, 12–32 GB for 4 arms — solely to pass `run.sh`'s `*-EMA` routing check.)*
+
+---
+
+## 3. Challenge to E0 / E1 / E2 ordering vs Gate-0 / H3
+
+- **E0 (0 GPU-h, fused with H3 Stage-0 P1): KEEP, but incomplete.** Adding two zero-cost checks makes it strictly stronger: (i) read **`D3A3000`'s own `config.json`** (`steps`, `parent.step`, `ema_decay`) to settle single-3000 vs 6×500 chain ([EMA_HISTORY.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/EMA_HISTORY.md) §4.4); (ii) inventory saved intermediate checkpoints (`100/250/500/1k/2k/4k`) for **B1/B2B/B3 and N2**, plus locate the missing `§14.2d` / `§14.2b` readouts.
+- **E1 (`A0-raw` volatility probe, fused with H3 Stage 1): KEEP, with fixes.** Fix `contract_weights: None` passthrough in the battery analyzer first (provenance currently rests solely on queued spec JSONs). Add **≥3 generation seeds** — on `A0`'s `4/188` cap baseline, Stage 1's `≥3 caps` trigger is severely underpowered on 2 seeds. Keep its scope locked strictly to volatility, never parent retention.
+- **E2 (~1.2 GPU-h on L2 + ~1.1 GPU-h contingent retrain = ~2.3 GPU-h): DEFER behind Gate-0, historical RAW reads, and H3 Stage 2 readout.**
+  - `1.2 GPU-h` is **larger than the entire H3 happy path (`~0.85 GPU-h`)** and **3× M1 v2 B+E (`0.3–0.4 GPU-h`)**, and E2+fallback (`2.3 GPU-h`) rivals the entire [LAN_PLAN.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_c3/LAN_PLAN.md#L165-L169) envelope (`2.2–4.3 GPU-h`). Budget headroom (`146.4 GPU-h`) is not the constraint — **information value per GPU-h and queue distraction** are.
+  - Before paying for 4 biased sparse approximations on an uncalibrated Arabic vehicle, you should know: (a) whether **Gate-0 / C3-min** already crushes `trail>2s` at serving time, (b) what **historical RAW checkpoints** say about H-a/H-b, and (c) what **`L2 − A0` and `L2 − C0`** show in H3 Stage 2.
+  - **Only pre-L2 constraint worth keeping now:** ensure `L2` passes `--save-every 100,250,500` (overriding [run_train.sh](file:///Users/gabrielemastrapasqua/source/personal/upb/standalone/run_train.sh#L41)'s final-only default) and do not run `retain.py --remove-full` before reading H3 Stage 2 (plus `θ_250` raw/EMA if needed).
+
+---
+
+## 4. Overclaimed conclusions, math bugs, and code discrepancies found
+
+1. **Bundle truncation:** `EMA_ALTERNATIVES_LAN.md` cut off mid-sentence at §3 item 2 in the inline bundle; a headless reviewer could not see E0/E1/E2.
+2. **Three arithmetic errors in `EMA_HISTORY.md` §1.2's ramp table** (exact formula `d = (1+s)/(10+s)`, `1/(1-d) = (10+s)/9`):
+   - `s=250`: doc writes `d=0.9615`, window `26.0` → exact **`0.965385`**, window **`28.89`** (−2.89 steps; doc appears to have used `250/260` / `1−10/250`).
+   - `s=3000`: doc writes `d=0.9967`, window `300.2` → exact **`0.997010`**, window **`334.44`** (**−34.24 steps / −10.2%**, directly contradicting §2.3's own `334`).
+   - `s=8000`: doc writes `d=0.9989`, window `898.2` → exact **`0.998876`**, window **`890.00`** (+8.20 steps).
+   *(All other rows `s=1, 10, 100, 500, 1000, 8990` match within rounding.)*
+3. **"Window ≈57 steps" conflation across `EMA_HISTORY.md` & `EMA_ALTERNATIVES_LAN.md`:** `1/(1-d_500) = 56.67` is the final-step time constant, **not** the averaging spread of a ramped kernel (`ESS = 106.2`, `win90 = 115`, with `13.5%` mass still at age `101–500`). Similarly, `EMA_ALTERNATIVES_LAN.md` §1 prints carried-ramp `3000→3500` as *"window ~360 steps"* (exact `1/(1-d_3500) = 390.0`) and guesses `f ~0.5–0.6*` (exact **`0.4501`**, outside the guessed band).
+4. **Precision / scope errors in `EMA_KERNELS.md` / [ema_diagnostics.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/ema_diagnostics.py):**
+   - `EMA_KERNELS.md` §1 and `ema_diagnostics.py`'s docstring cite only `train.py:540-541` shadow-restore-on-fork and **omit `acquire3.py:529,704,725-726`** (the actual trainer for SEQSTEP/C0/A0/A1/L2, which clones live and restores only on `--resume`).
+   - §2 calls `mean_age = N/10 + 0.1` a *"measured identity"* — it fails at small `N` by the `O(N^-8)` parent boundary term (`N=1`: `0.1818` vs `0.2000`; `N=2`: `0.2955` vs `0.3000`; `N=10`: `−6e-6`; accurate to `<1e-12` only at `N≥100` and below `s*=8990`).
+   - §2 labels `w_j` as `||d s_N / d p_j||` (total derivative) instead of partial `∂s_N/∂p_j` holding subsequent iterates fixed (§6 caveats this properly; §2 overstates it).
+   - Minor type bug: [ema_diagnostics.py:111](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/ema_diagnostics.py#L111) annotates `decays_for(...) -> list[int]` though it returns `list[float]`.
+   - *Verified correct:* `W0(500) = 1.6690112698344028e-18`, `0.999^500 = 0.606379`, `s* = 8990`, 9-factor closed form, `ESS/N → 17/81`, `win90/N → 1 − 0.1^(1/9) = 0.2257`, `age/N` asymptotic density `9(1-x)^8`, `d(1) = 2/11 = 0.1818`.
+5. **Over-correction & statistical caveats in `RAW_EMA_EVIDENCE.md` / [analysis_c.py](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_ema/analysis_c.py):**
+   - **Gelman–Stern fallacy on P1's seed split:** calling P1 *"a seed-11 signal"* and seed 29 *"flat"* overstates `p=0.002` vs `p=0.69`. Fisher exact test comparing `(10/0)` vs `(4/2)` is **`p = 0.125`** (no seed interaction); continuous `mean Δtrail_s` is nearly identical (`−0.361 s` seed 11 vs `−0.325 s` seed 29), `trail>5s` discordants are **`4/1` in both seeds**, and `caps` is `4/2` in seed 29 vs `1/0` in seed 11.
+   - **McNemar vs cluster bootstrap discrepancy:** `analysis_c.py` clusters filenames in `cluster_boot_ci` (94 clusters) but runs unclustered `exact_mcnemar_p` on 188 `(filename, seed)` pairs (benign on P1's `trail>2s` because all 16 discordants sit on 16 distinct filenames; invalid if both seeds flip). Conversely, on `trail>5s` (`8/2`), exact McNemar gives **`p=0.109`** while the discrete percentile bootstrap CI **`[−6.38, −0.53]` excludes 0** — proving percentile bootstrap anti-conservatism on sparse counts.
+   - **9 correlated endpoints**, no multiplicity control; `dur_ratio or 9` latent missingness trap (currently 0 missing/zero rows in P1, verified).
+   - Properly flagged by `RAW_EMA_EVIDENCE.md`: [BATTERY_BASELINE.md](file:///Users/gabrielemastrapasqua/source/personal/upb/reviews/20261229_night/stage0/BATTERY_BASELINE.md#L27-L31)'s *"EMA is better than raw on the same parent (cap 5.85% vs 7.45%)"* overstates the `caps` endpoint (CI `[−4.26, +1.06]`), and `D3A3Kraw` vs `D3BARema` is checkpoint-confounded.
+6. **Overclaim in `EMA_ALTERNATIVES_LAN.md` §2.5:** asserting *"iterates are in one basin by construction, so the usual weight-averaging caveat (barriers...) does not bite"* is asserted without evidence — high-LR excursions and nonlinear autoregressive EOS thresholds can produce barriers between `θ_100` and `θ_500`.
+
+---
+
+## 5. Measured facts vs hypotheses
+
+- **Code-verified (checkout read-only):** ramp `min(decay, (1+s)/(10+s))` and `step+=1` before `ema.update(step)` ([train.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/train.py#L176-L177), `:619,646`; [acquire3.py](file:///Users/gabrielemastrapasqua/source/personal/upb/upbn/acquire3.py#L906-L959)); EMA delivery-only inside a run; `train.py` split-start fork vs `acquire3.py` clone-from-live / resume-only restore; C2 progress heads raw-only and excluded from `named`; `export_inference.py` hardcodes EMA; `derive_merge.py` refuses `B=parent`; no `use_deterministic_algorithms` in either trainer.
+- **Recomputed this pass (Mac, exact):** all kernel tables above (incl. `1.669e-18`, `0.606379`, `f=0.4501` carried-3000, `EMA_HISTORY` table errors, E2 quadrature biases + PL quadrature); `analysis_c.py` P1 stats (`trail>2s −6.38pp`, caps `−1.60pp`, `both-uncapped 36→27`, Fisher `p=0.125`, per-seed `mean Δtrail_s`), `TOST ±2pp` power failure at `n=188`; `contract_weights: None` in `battery_v2.json`.
+- **Bundle/receipt-backed, NOT re-audited from per-row files:** §14.1/§14.2 K0L/K0b/AB6n/B6d/G1 discordants (p-values recomputed from transcribed counts only), P5/P6 127-row caps, P7 French curves, `C2` shootout & `A0/A1` metrics.
+- **UNVERIFIABLE-Mac (worker-side):** Kyutai foundation run config; `D3A3000` single-3000 vs 6×500 `config.json`; C0 `save_every` & retain state of C0/A0/B1–B3/N2; `§14.2d` / `§14.2b` execution status; checkpoint byte sizes; unified-memory headroom for extra fp32 shadows.
+- **Hypotheses (unestablished):** H-a (PV500 share), H-b (indirect chain-init effect), H-c (systematic short-fork EOS penalty), H-d (simultaneous gain via late-basin smoothing), H-dilute (phonetic dilution vs chord blend), weight-space one-basin connectivity.
+
+---
+
+## 6. Ranked verdict — **NO GO granted**
+
+No GO is granted for E2 generation, D1–D5 implementation/training, retrains, or export changes. Recommended priority order (scientific value per GPU-h, zero delay to Gate-0 / H3):
+
+1. **Fix docs & measurement plumbing (0 GPU-h):** repair the 3 wrong rows in `EMA_HISTORY.md` §1.2, `window` vs `ESS`/`win90` labels, `acquire3.py` omission in `EMA_KERNELS.md`, `decays_for` return hint, P1's "seed-11 signal" over-interpretation, E2's `derive_merge.py` & `r11/r12` determinism contradictions, and wire `contract_weights` into the battery analyzer.
+2. **Expand E0 (0 GPU-h, fused with H3 Stage-0 P1):** add `D3A3000/config.json`, historical B1/B2B/B3/N2 intermediate checkpoints, and `§14.2d` / `§14.2b` status. Keep `--save-every 100,250,500` and snapshot-not-delete policy for `L2`.
+3. **Run Gate-0 + E1 (`A0-raw` volatility probe) as planned — with ≥3 gen seeds (or explicit 2-seed power caveat).** Do not treat E1 as a parent-retention test.
+4. **Cheapest decisive H-a / H-b measurement (0 training GPU-h):** read existing saved **RAW** checkpoints on **French `100/250/500/1000`**, **PV `100/250/500/2000/4000`**, and **`§14.2d` N2 `3k/4k`** before designing any new EMA trainer arm.
+5. **Run H3 Stage 2 (`L2` vs `A0`/`C0`) before any E2 spend:** only if H3 leaves a large unresolved delivery question and Gate-0/C3-min does not supersede it, consider **targeted** gen-only checks (`θ_250` raw/EMA + `θ_500` raw/EMA at ≥3 gen seeds; drop the biased 3-knot `L2C999` quadrature and dead `TOST ±2pp` rule).
+6. **Test H-d properly *once* on a calibrated phonetic fork (deferred to r12 + census-ready contrast):** track **exact per-step shadows** (`ramped`, `const-0.99`, `const-0.999`) in one run (after verifying unified-memory cost and independent diff review), evaluated with target recall + twin FA + PV retention + ≥3-seed EOS battery + content/ASR leg. Keep `Dual EMA` (D3), `carried-step` (D2), and two-generation chains deferred until that readout demands them.
