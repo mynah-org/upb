@@ -15,7 +15,7 @@ cmd = ("UPB_REPLAY_MANIFEST=" + POOL + "/replay_labeled.jsonl "
        "UPB_DONOR_MANIFEST=" + POOL + "/donor_labeled.jsonl "
        "UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/staging-step4/ar_donor/dev.jsonl "
        "UPB_DONOR_LANGUAGE=ar "
-       "UPB_DONOR_RECEIPT=/home/gabriele/upb-runtime/staging-step4/ar_donor/R1.receipt.json "
+       "UPB_DONOR_RECEIPT=" + POOL + "/donor_receipt.json "
        "UPB_STAGE_ESTIMATE_H=0.1 bash /home/gabriele/upb/experiments/nc1/run.sh smoke __RUN_DIR__/results.json "
        "N28C2SMK " + CK + " --scope joint --replay-languages en,it,hi,xh,yo,sw,cs,de,es,pt "
        "--max-donor-rows 100000 --max-replay-rows 4000 --donor-share 0.25 --flow-batch-multiplier 4 "
@@ -23,7 +23,7 @@ cmd = ("UPB_REPLAY_MANIFEST=" + POOL + "/replay_labeled.jsonl "
        "--anchor-eos-weight 0.01 --anchor-z-weight 0 --save-every 6 --no-initial-save "
        "--allow-existing-language --eos-weight 0.1 --progress-weight 1.0 --ending-weight 1.0")
 cmd = cmd.replace("{", "{{").replace("}", "}}").replace("__RUN_DIR__", "{run_dir}")
-e = {"id": "SA-N28-C2SMK-S1", "command": cmd, "pass_statuses": ["COMPLETE"],
+e = {"id": "SA-N28-C2SMK-S2", "command": cmd, "pass_statuses": ["COMPLETE"],
      "result_file": "{run_dir}/results.json", "timeout_s": 1800,
      "hypothesis": "C2 smoke: 6-step run.sh smoke with progress/ending heads on labeled D1-clean pools; telemetry must show progress_frames>0 and checkpoint_000006 must carry progress_heads",
      "status": "PENDING"}
