@@ -471,7 +471,9 @@ def test_linux_normal_expiry_then_restart_runs_each_entry_once(tmp_path):
     a, rt, qf = setup(tmp_path, [E("e1", command="sleep 3"), E("e2", command="sleep 1", depends=["e1"], allow_dependency_status=["PASS", "COMPLETE", "INCONCLUSIVE", "FAIL"])])
     assert real(a, worker_cmd(a, 1)).startswith("start:")                   # this worker's runtime ends during e1
     assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is True, 20)
-    assert real(a, worker_cmd(a, 1)).startswith("healthy:")                 # and it is left alone while it lives
+    # left alone while it lives: HEALTHY, or EXPIRING_SOON when the 1 s worker is
+    # inside the keeper's expiring-soon window — both verdicts mean "no restart".
+    assert real(a, worker_cmd(a, 1)).startswith(("healthy:", "expiring_soon:"))
     assert wait_for(lambda: K.lock_held(str(qf.resolve()) + ".worker.lock") is False and K.lock_held(str(rt / "worker.lock")) is False and status(a)["e1"] not in ("PENDING", "RUNNING"))
     assert status(a)["e2"] == "PENDING"
     assert real(a, worker_cmd(a, 30)).startswith("start:")                  # normal expiry with pending work: restarted
