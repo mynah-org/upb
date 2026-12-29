@@ -1725,9 +1725,10 @@ STAGE_EVIDENCE[GUIDED10] = []
 # upbn/objective3.py (masked progress/ending heads on z) and upbn/acquire3.py (flags, coverage gate,
 # resume lock) after the r10 pin, so the GUIDED10 gate refuses the current checkout (observed live:
 # both C2 arms refused in seconds, fail-closed, nothing trained). r11 = the v10 list with those three
-# hashes refreshed (20 files); registration changes no trainer behaviour beyond the pin. r10 and its
+# hashes refreshed plus upbn/progress_labels.py pinned (21 files); registration changes no trainer
+# behaviour beyond the pin. r10 and its
 # stage are left intact for historical entries.
-DIGEST11 = "f4f9ee6d0986e782e982754f853d485cda08f4a54e3d8563eb7ed5910092a253"    # sha256 of the deployed v11/SOURCES.sha256
+DIGEST11 = "4e7cfe7df34dc683d57c0f463f6307bbb36d23766d11cf76e38f9d6ff8a86bd0"    # sha256 of the deployed v11/SOURCES.sha256
 REVISIONS["r11"] = {"sources_digest": DIGEST11, "sources_file": "v11/SOURCES.sha256"}
 C2PROG11 = "C2PROG11"
 STAGES += [C2PROG11]
@@ -1737,7 +1738,7 @@ STAGE_EVIDENCE[C2PROG11] = []
 
 add("G11-01", "Coordinator gate audit 2026-12-29 (C2 shootout enqueue)", "reviews/20261229_night/c2review/NEON_RECONCILIATION.md", "MEDIUM", "trainer",
     "Trainer revision 11 registered for the C2 progress-supervision change: objective3.py gained masked progress/ending linear heads on z_cond (weights 0 bit-identical), train.py collate gained fail-closed label slicing, acquire3.py gained --progress-weight/--ending-weight/--lr-progress-heads with coverage gate and resume lock; all Neon-High reviewed with 5 blocking findings fixed before queueing. The GUIDED10/r10 gate refuses the current checkout (fail-closed; both C2 arms refused in seconds, nothing trained, verified in their run logs).",
-    "VERIFIED", blocks=[], verification="worker install: ledger_install/install.sh gate comparison on dgx1 (C2PROG11 COMPLETE after install, zero COMPLETE->not-COMPLETE regressions vs the previous ledger; deployed-file check 20/20 files equal to the v11 list beside it); C2 smoke SA-N28-C2SMK-S2 PASS is not training evidence for this stage (smoke bypasses the >10-step gate) and is not claimed as such",
+    "VERIFIED", blocks=[], verification="worker install: ledger_install/install.sh gate comparison on dgx1 (C2PROG11 COMPLETE after install, zero COMPLETE->not-COMPLETE regressions vs the previous ledger; deployed-file check 21/21 files equal to the v11 list beside it); C2 smoke SA-N28-C2SMK-S2 PASS is not training evidence for this stage (smoke bypasses the >10-step gate) and is not claimed as such",
     patch="v11/SOURCES.sha256 (DIGEST11) + C2PROG11 stage in this ledger; deployed to the dgx1 audit tree with the previous ledger backed up by install.sh",
     tests=("tests/test_objective3.py::test_c2_off_is_bit_identical_and_unreported",
            "tests/test_objective3.py::test_c2_gradients_flow_to_heads_and_backbone",
