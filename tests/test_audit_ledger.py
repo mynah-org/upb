@@ -180,7 +180,10 @@ def test_no_finding_ever_disappears_from_the_ledger():
     now = {f["id"] for f in json.load(open(ROOT / path, encoding="utf-8"))["findings"]}
     revs = subprocess.run(["git", "log", "--format=%h", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.split()
     for rev in revs:
-        old = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, capture_output=True, text=True).stdout
+        shown = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, capture_output=True, text=True)
+        if shown.returncode != 0:
+            continue  # absent at this revision (e.g. the 2026-12-29 local-only untrack)
+        old = shown.stdout
         lost = {f["id"] for f in json.loads(old)["findings"]} - now
         assert not lost, (rev, sorted(lost))
 

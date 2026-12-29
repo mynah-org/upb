@@ -46,3 +46,30 @@ Notes:
   refuse — that is the backup working as intended. Resolve after backup.
 - Historical commits still contain formerly tracked artifacts; no history
   rewrite was performed.
+
+## Private R&D synchronization to LAN devices (permanent procedure)
+
+Public Git is not the complete source of truth for active R&D. For experimental
+work on an authorized worker (DGX1 = UPB only; DGX2 = Pocket Duplex only):
+
+1. **Manifest first (Mac):** build the bundle manifest for exactly the code to
+   deploy, e.g.
+   `find reviews/20261229_c3 reviews/20261229_arch reviews/20261229_prep reviews/20261229_h3 -name '*.py' -type f | sort | xargs shasum -a 256 > PRIVATE_BUNDLE_MANIFEST.sha256`
+   (reference copy: `reviews/20261229_prep/PRIVATE_BUNDLE_MANIFEST.sha256`).
+2. **Transfer:** incremental rsync over SSH of only the required files into the
+   worker's staging/private tree. **No `--delete` by default.** Never overwrite
+   an active training environment or a deployed tree with a RUNNING entry.
+3. **Verify (worker):** `sha256sum -c PRIVATE_BUNDLE_MANIFEST.sha256` against the
+   transferred tree; any mismatch/missing file = fail closed, do not launch.
+4. **Record in the run receipt:** public source revision (`git rev-parse HEAD`),
+   bundle digest (sha256 of the manifest), trainer pin hash, worker environment
+   fingerprint (interpreter/torch/STIT versions), checkpoint hashes.
+5. **Reproducibility:** keep the manifest + receipts in the local dated review
+   dir with incremental private backups (Mac:
+   `~/source/personal/upb-local-backup-20261229/`). A public commit hash alone
+   does not identify a run containing local-only code.
+
+Validation is split: public CI covers stable tracked code from a clean clone;
+the private R&D suite (experimental code/fixtures/regressions) runs locally and
+on the worker from the synced bundle. Public CI green never implies private
+validation green.

@@ -5,7 +5,7 @@ name: CI
 # are deliberately NOT in this list; they remain executable locally:
 # test_a2_readout_decide, test_build_a2, test_h1_eos_readout, test_acoustic_leg69,
 # test_timing_rejoin, test_nc1_entries_env, test_nc1_plan_n2_coverage,
-# test_nc1_verdicts (see AGENTS.md "Local-only research artifacts").
+# test_nc1_verdicts, test_s60_seed_glob (see AGENTS.md "Local-only research artifacts").
 # The file list is explicit by design: tests/ also holds torch/GPU suites that
 # belong on the workers (docs/testing.md). Regenerate the list with the static
 # filter documented in docs/testing.md, then re-run it locally before editing.
@@ -63,7 +63,7 @@ jobs:
           tests/test_queue_safeguards_v3.py tests/test_queue_worker_dependencies.py \
           tests/test_relational_entries.py tests/test_relational_shuffle.py \
           tests/test_reuse_table.py tests/test_rev7_exclusion_evidence.py \
-          tests/test_s60_seed_glob.py tests/test_schema_v3.py tests/test_serial_gate.py \
+          tests/test_schema_v3.py tests/test_serial_gate.py \
           tests/test_stage0_audio.py tests/test_standalone_guards.py tests/test_stit_contract.py \
           tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py \
           tests/test_tonight_entries.py \

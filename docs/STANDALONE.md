@@ -230,3 +230,11 @@ With `--dry-run` after the script name it only records what it would do. Status 
   `keeper_decisions.jsonl` and `keeper_cron.log` (they are records); remove the stop file last.
 - Requirements checked on both workers: the runtime is on a local ext file system (the kernel lock table names it
   by device and inode); tmux's `remain-on-exit` is off.
+
+## Private R&D deployment (local-only code)
+
+Experimental implementations not in public Git (M-R2/C3/H3 and successors) deploy
+by the manifest-first rsync procedure in `docs/LOCAL_ONLY_RESEARCH.md`: SHA-256
+manifest before transfer, destination hash verification, receipt records source
+revision + bundle digest + trainer pin + environment fingerprint, fail closed on
+mismatch, no rsync `--delete` by default, never overwrite an active environment.

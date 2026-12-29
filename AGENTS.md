@@ -347,3 +347,38 @@ Product readiness and composition research are judged apart: `docs/RELEASE_POLIC
 `docs/RELEASE_REGISTRY.md`. What belongs in UPB, in STIT and in mynah-s2s: `docs/ECOSYSTEM.md`. No weights or cards
 are published without the owner's approval of the exact files. The repository, not a conversation, is the memory:
 leave `STATE.md` so that another agent can continue from it.
+
+## Private R&D and public release policy (binding, 2026-12-29)
+
+1. **Private R&D by default.** All ongoing research, experimental implementations, ablations, temporary
+   training recipes, reviewer bundles, scientific ledgers and intermediate results stay local-only and
+   gitignored (`experiments/`, `reviews/`, `EXPERIMENTS.*` — see the local-only section above). PLAN, STATE,
+   experiment records and evidence keep being maintained locally, respecting the boundary. Compiling,
+   passing tests or promising results never justify publishing experimental code. Never relocate private
+   research into tracked directories to bypass this policy.
+2. **Deployment sync.** Public Git is no longer the complete source of truth for active R&D. Deploy to
+   authorized LAN devices with the existing deployment infrastructure or incremental rsync over SSH:
+   transfer only the required code/configs/manifests, generate a SHA-256 manifest **before** transfer,
+   verify destination hashes after, and record source revision + local bundle digest + trainer pin +
+   dependency versions in the run receipt. Fail closed on missing files, stale manifests or hash
+   mismatches. Never overwrite an active training environment; no rsync `--delete` by default. DGX1 is
+   UPB-exclusive; DGX2 is Pocket Duplex-exclusive unless the owner authorizes otherwise. Procedure:
+   `docs/LOCAL_ONLY_RESEARCH.md`.
+3. **Reproducibility without public Git.** Every run's exact experimental code must survive in immutable
+   private snapshots / content-addressed bundles (`PRIVATE_BUNDLE_MANIFEST.sha256` per bundle, local
+   experiment receipts, checksums, incremental private backups). A public commit hash alone does not
+   identify a run containing local-only code. Extend existing mechanisms; no new storage framework.
+4. **Two validation suites.** Public CI = stable tracked code from a clean clone. Private R&D suite =
+   experimental code, research fixtures, scientific regressions, local integration tests (named in
+   `.github/workflows/ci.yml` as deliberately absent from the public list). Both must remain functional;
+   public CI green does not imply private validation green.
+5. **Promotion.** An experimental component may go public only when its claims are evidence-backed,
+   implementation + regression tests pass, independent reviews are resolved, serving/training
+   compatibility is established, documentation/reproducibility instructions are complete, **and the owner
+   explicitly approves publication**. Promote only the finalized reusable implementation, its tests and
+   approved docs — never the whole experimental history, discarded prototypes, raw dumps or reviewer
+   discussions.
+6. **Hygiene.** Keep the public repo to stable, reusable, intentionally released components. Never
+   force-add ignored research files. Never rewrite public history without explicit owner authorization.
+   Before every public push, verify the staged diff (including renames and generated docs) against this
+   boundary.
