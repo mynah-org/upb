@@ -2362,10 +2362,12 @@ jointly meets the release bars (ledger S74-25). S0 gate (iii): eager
 clone NaN defect found/fixed (NaN-pre-filled KV caches), stop frames
 identical 3/3 vs SDPA, strict 1e-3 full-trajectory criterion fails on
 en as written (ledger S74-27). Torture battery v1 (308 held-out
-items): panel prompt repair (102 rows), OFF/ON R2 evaluation running
-at this writing; gate adjudication per TORTURE_SPEC decides interim
-fail-safe adoption. No candidate promoted; no HF publication;
-Dec-27 deliverables frozen.
+items): panel prompt repair (102 rows), OFF/ON R2 evaluation COMPLETE
+(616 gens): served trail>2s 0/616 all languages vs native 9.9%
+(p99 21.9 s), served p95 1.04 s, adjudicated content cuts 11/616
+(1.79%) — TORTURE_SPEC gates (1) PASS, (2)/(3) FAIL: v1 controller
+NOT adopted as release fail-safe; frontier confirmed at scale.
+No candidate promoted; no HF publication; Dec-27 deliverables frozen.
 
 Order from here: (1) torture readout → adoption decision for the v1
 fail-safe (fork-only until then); (2) D1-clean parent + z_cond

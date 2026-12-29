@@ -23,8 +23,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "91a2f223f651eb39f19423cdb61c27ddd83c1bda",
-  "repo_tree_digest": "30430ace82427673c0b059dcfc8ec8d21115633d43a9dcc8ac05f9d72112f236"
+  "repo_commit": "831429ee5dc9e3f72678380c23a177976904e285",
+  "repo_tree_digest": "285ee8706c656b7c8ec6af0666d3977301db3682e67ca206f45204c5152c0243"
  },
  "revisions": {
   "r4": {
@@ -12652,7 +12652,7 @@
    "description": "CTRL94 paired in-loop validation (94 items x seeds 11/29, D3A3000-EMA, 188 gens/arm): native trail>2s 12.77%, >5s 6.38%, p95 6.02s. v1 (winsorized causal-p90 activity, hangover 12f): served >2s 0.0%, p95 1.04s, activity-cuts 8/188, CTC-adjudicated content cuts 2/188 (it10446 long internal pause; it12428 final word). ONF (hangover 25f + EOS veto -8): served >2s 6.91%, >5s 0.0%, p95 2.08s, cuts 5/188 = 1 confirmed content (it12428) + 1 ambiguous (sw29791174) + 3 babble tails. FAILED_BOUNDED accounted in both arms (v1: 1, ONF: 2).",
    "status": "CONFIRMED",
    "blocks": [],
-   "verification": "Scope: MEASURED frontier on battery94/D3A3000-EMA only; decoded-RMS activity is the binding constraint (quiet babble vs quiet speech inseparable). Neither config meets the joint bar (trail>2s ~0 AND p95<0.8s AND cuts <=~0.5%); adoption undecided pending torture-battery readout (308 items). Controller remains fork-only (no serving integration). Torture panel v1 prompt repair (102 rows) and fast-fail R2 requeue recorded in the receipt.",
+   "verification": "Scope: MEASURED frontier on battery94/D3A3000-EMA only; decoded-RMS activity is the binding constraint (quiet babble vs quiet speech inseparable). Neither config meets the joint bar (trail>2s ~0 AND p95<0.8s AND cuts <=~0.5%). Torture battery v1 (308 items x seeds 11/29, 616 gens) then adjudicated: served trail>2s 0/616 in all 12 languages (item-level upper bound ~0.97%), served p95 1.04s, adjudicated content cuts 11/616 (1.79%) — gates (1) PASS, (2)/(3) FAIL, v1 controller NOT adopted as release fail-safe. Controller remains fork-only (no serving integration). Torture panel v1 prompt repair (102 rows) and fast-fail R2 requeue recorded in the receipt.",
    "patch": "reviews/20261229_night/stage0/TRACKA_RECEIPT.md",
    "regression_tests": [],
    "mutation_tests": [],

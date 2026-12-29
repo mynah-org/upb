@@ -89,7 +89,7 @@ identity hold. Recorded as strict-fail/mechanism-pass; the in-situ
 attention probe (explicit softmax on captured qk each step) is
 validated for per-step readout use.
 
-## Torture battery evaluation (running)
+## Torture battery evaluation (complete, 2026-12-29)
 
 Panel v1 (308 items) prompt repair 2026-12-29: 102 rows (es/it/de/pt)
 lacked resolvable `prompt_audio`; filled by existing conventions
@@ -97,7 +97,39 @@ lacked resolvable `prompt_audio`; filled by existing conventions
 remaining 206 rows already carried mls23clean/ar_donor paths). First
 queueing (SA-N28-TORTURE*-S*) failed fast on `KeyError: prompt_audio`
 (no generations burned); requeued as `-R2` OFF/ON x seeds 11/29,
-clone-guard verified. Readout and gate adjudication pending completion.
+clone-guard verified. All 4 entries PASS; readout
+(`torture_readout.py`, same hysteresis-RMS estimator as CTRL94;
+616 gens, 0 missing wav; reasons: native_eos 424,
+controller_silence 191, FAILED_BOUNDED 1).
+
+| metric | native (raw) | served (v1 controller) |
+|---|---|---|
+| trail >2 s | 9.9% | **0.0% (0/616)** |
+| trail >5 s | 5.68% | 0.0% |
+| trail p95 | 5.86 s | 1.04 s |
+| trail p99 / max | 21.91 s / 24.88 s | 1.04 s / 1.04 s |
+
+Per-language served >2s = 0.0% in all 12 languages (native worst:
+yo 48.3%). Item-level 0/308 → rule-of-three 95% upper bound ~0.97%.
+Activity cuts 33/616 (5.36%), CTC-adjudicated on the post-stop
+segments of the OFF audio: **11 content cuts (1.79%)**, 3 ambiguous
+fragments, 19 babble/empty tails. Content cuts: it10446, it12428,
+it5077_000018, it5077_000032, it6807, pt10250, de2506_000033,
+de3731, de2506_000029, cs16534201460580009056, es13697 (several after
+genuine long internal pauses; it12428/pt10250 lose final content).
+
+**Gate adjudication (TORTURE_SPEC v1):** (1) served trail>2s zero
+observed — PASS (0/616; not a population-zero claim). (2) served
+p95 < ~0.8 s — FAIL (1.04 s; structural hangover floor 12f = 0.96 s).
+(3) no material premature-cut increase — FAIL (1.79% adjudicated
+content cuts). (4) retention battery — UNMEASURED in this run
+(inference-only fork; prefix-identity property stands from CTRL94).
+**Verdict: v1 controller NOT adopted as the release fail-safe.**
+The torture panel confirms the CTRL94 frontier at scale: decoded-RMS
+activity cannot jointly pass boundedness and content safety. The
+permanent path is the B/C2 progress shootout (`SHOOTOUT_PREREG.md`),
+with M1 v2 behind it; the controller remains available fork-only
+behind explicit completeness labeling if an interim bound is wanted.
 
 ## Status / next gate
 

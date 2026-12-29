@@ -2044,18 +2044,25 @@ Budget: standalone/budget.py (merged queues) reads 214.676/380 used,
 by accounting snapshot; discrepancy UNRECONCILED in detail, both
 readings under ceiling. Disk dgx1 ~397G free.
 
-Running on dgx1: torture battery v1 OFF/ON R2 (308 items x seeds
-11/29 x 2 arms, entries SA-N28-TORTURE*-R2; panel prompt repair:
-102 rows filled — mls23split/prompt 40, ebtrim 2, mls23prompt 60).
+Torture battery v1 OFF/ON R2 COMPLETE (616 gens, all PASS):
+served trail>2s 0/616 all languages (native 9.9%, p99 21.9s),
+served p95 1.04s, adjudicated content cuts 11/616 (1.79%).
+Gates: (1) PASS, (2) p95 FAIL, (3) cuts FAIL → v1 controller NOT
+adopted as release fail-safe (ledger S74-25 updated). Panel prompt
+repair: 102 rows filled — mls23split/prompt 40, ebtrim 2,
+mls23prompt 60. DGX1 queue now empty; keeper HEALTHY at last check
+(06:56Z; expiry ~13:06Z not yet reached — live renewal STILL owed).
 CTRL94 verdict (S74-25): RMS-activity controller frontier — v1 kills
 >2s tails (0% vs 12.8% native) at 2/188 content cuts; ONF 6.91% tails
 at 1 confirmed cut. Adoption awaits torture readout
 (`torture_readout.py`, deployed /tmp on dgx1). Controller is fork-only;
 nothing integrated into serving.
 Gate (iii) closed with strict-fail/mechanism-pass recorded (S74-27).
-NOT verified: torture readout/gates, keeper live renewal, dgx2 ledger
-r10 sync asymmetry, budget discrepancy root cause. Next: torture
-readout → adoption decision; then D1-clean + progress/event shootout
-pre-registration (CPU-first).
+NOT verified: keeper live renewal after expiry (expiry ~13:06Z not
+reached at last check; queue empty), dgx2 ledger r10 sync asymmetry,
+budget discrepancy root cause, retention cells under torture run.
+Adoption decision TAKEN: not adopted (gates 2/3 fail). Next:
+alignment-label builder + QA for the C2 shootout (SHOOTOUT_PREREG),
+implementation review, then matched 500-step arms; M1 v2 behind it.
 
 
