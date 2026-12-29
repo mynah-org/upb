@@ -2039,10 +2039,12 @@ consistent). DGX1: keeper fixed version deployed + cron healthy
 (--check HEALTHY; live renewal after expiry STILL UNOBSERVED — worker
 restarted manually ~05:06Z 12-29, expiry ~13:06Z; verify renewal with
 PENDING work present). DGX2 untouched (Pocket Duplex).
-Budget: standalone/budget.py (merged queues) reads 214.676/380 used,
-165.314 remaining — differs from the 231.267 §13.44 close-out reading
-by accounting snapshot; discrepancy UNRECONCILED in detail, both
-readings under ceiling. Disk dgx1 ~397G free.
+Budget: standalone/budget.py (merged queues) final re-read
+217.396/380 used, 162.594 remaining (torture window spend ≈2.7h;
+earlier intra-window reading 214.676) — differs from the 231.267
+§13.44 close-out reading by accounting snapshot; discrepancy
+UNRECONCILED in detail, both readings under ceiling. Disk dgx1
+~397G free at last check.
 
 Torture battery v1 OFF/ON R2 COMPLETE (616 gens, all PASS):
 served trail>2s 0/616 all languages (native 9.9%, p99 21.9s),
