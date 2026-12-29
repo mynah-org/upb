@@ -32,6 +32,7 @@ from stit.ctc_tail import map_phones, viterbi_states
 from stit.phonetics import segment
 from upbn import progress_labels as pl
 from upbn import train as T
+sys.path.insert(0, "/home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts")  # make_model's pocket root (default below)
 from pocket_tts.data.audio_utils import convert_audio
 
 torch.set_grad_enabled(False); torch.set_num_threads(4)
@@ -74,7 +75,9 @@ def process(rows, tag, stats):
             x, sr = sf.read(str(r["audio"]), dtype="float32", always_2d=True)
             wav = convert_audio(torch.from_numpy(x.T.copy()).mean(0, keepdim=True), sr, 24000, 1).clamp(-1, 1)[0].numpy()
             m = sb.measure(wav, 24000)
-            end_s = float(m["speech_end_s"]); dur_s = len(wav) / 24000.0
+            if not m.get("speech_found"):
+                stats["reject_no_speech"] += 1; continue
+            end_s = float(m["speech_end_s_est"]); dur_s = len(wav) / 24000.0
             audio_path = str(r["audio"])
             if dur_s - end_s > 0.25:
                 cut = int(min(len(wav), (end_s + 0.1) * 24000))
@@ -84,8 +87,8 @@ def process(rows, tag, stats):
                 stats["trimmed_tail"] += 1
             lat = mimi.encode_to_latent(torch.from_numpy(wav)[None, None].float()).float().cpu()[0]
             n_lat = int(lat.shape[0])
-            # labels from the exact wav above, resampled to 16 kHz for the CTC model
-            y = resample_poly(wav, 16000, 24000).astype("float32") if sr != 16000 else wav.astype("float32")
+            # labels from the exact wav above (24 kHz by construction), resampled to 16 kHz for CTC
+            y = resample_poly(wav, 16000, 24000).astype("float32")
             words = [segment(w) for w in (r.get("ipa") or "").split()]
             phones = [p for w in words for p in w]
             phone_word = [j for j, w in enumerate(words) for _ in w]
