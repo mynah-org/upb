@@ -2121,6 +2121,27 @@ add("S74-24", "M0 pilot: guided-EOS supervision (D3) does not improve terminal s
     "Scope: NEGATIVE for the tested form only (500-step teacher-forced guided supervision at weight 0.1/cfg 2 from an already-converged parent whose dev EOS BCE is ~0.005; dose may be far below the regime where the formulation matters). Plain EOS weight 0.2 matches D3 everywhere: the guided formulation is unnecessary at this dose. Pre-registered next mechanism is on-manifold (free-running) supervision (M1), not more weight tuning. ASR probe scoring executed on all three arms but yields no calibrated cells on the preserve panel (guardrail ASR component UNMEASURED); dur_ratio<0.6 proxy shows no premature-stop signal (D3-C0 -1.06pp).",
     "reviews/20261229_night/stage0/PILOT_RECEIPT.md", [], [], [])
 
+add("S74-25", "Track A RMS-activity controller frontier: boundedness and content safety cannot both be met by decoded-RMS activity alone (2026-12-29)",
+    "measurement", "HIGH", "measurement",
+    "CTRL94 paired in-loop validation (94 items x seeds 11/29, D3A3000-EMA, 188 gens/arm): native trail>2s 12.77%, >5s 6.38%, p95 6.02s. v1 (winsorized causal-p90 activity, hangover 12f): served >2s 0.0%, p95 1.04s, activity-cuts 8/188, CTC-adjudicated content cuts 2/188 (it10446 long internal pause; it12428 final word). ONF (hangover 25f + EOS veto -8): served >2s 6.91%, >5s 0.0%, p95 2.08s, cuts 5/188 = 1 confirmed content (it12428) + 1 ambiguous (sw29791174) + 3 babble tails. FAILED_BOUNDED accounted in both arms (v1: 1, ONF: 2).",
+    "CONFIRMED", [],
+    "Scope: MEASURED frontier on battery94/D3A3000-EMA only; decoded-RMS activity is the binding constraint (quiet babble vs quiet speech inseparable). Neither config meets the joint bar (trail>2s ~0 AND p95<0.8s AND cuts <=~0.5%); adoption undecided pending torture-battery readout (308 items). Controller remains fork-only (no serving integration). Torture panel v1 prompt repair (102 rows) and fast-fail R2 requeue recorded in the receipt.",
+    "reviews/20261229_night/stage0/TRACKA_RECEIPT.md", [], [], [])
+
+add("S74-26", "Standalone keeper expiry defect: 8h worker lifetime left a PENDING queue idle; liveness/heartbeat/renewal fix deployed (2026-12-29)",
+    "entry design", "HIGH", "queue / ops",
+    "2026-12-28 night: the queue worker's 8-hour session expired while PENDING entries remained; the GPU sat idle ~30 min (owner-spotted). standalone/keeper.py extended with classify_liveness (heartbeat fields written by queue_worker.py), --check HEALTHY/ATTENTION verdicts, and safe renewal (restart only when pending work exists and no live worker holds the lock; single-worker exclusion). Deployed hash-verified on dgx1; keeper cron log shows healthy rounds every 10 min; 16 liveness tests pass on dgx1 Linux (79+55 Mac).",
+    "PATCHED", [],
+    "Scope: PATCHED not VERIFIED — live renewal after an actual expiry is still unobserved (worker restarted manually 2026-12-29 ~05:06Z, expires ~13:06Z; cron renewal path must be observed once with PENDING work present). A PENDING queue with no live worker must never again read as healthy progress.",
+    "standalone/keeper.py", [], [], [])
+
+add("S74-27", "Gate-(iii) eager-attention clone NaN-poisoned by pocket NaN-pre-filled KV caches; fixed and decision-identical (2026-12-29)",
+    "measurement", "MEDIUM", "measurement",
+    "Naive explicit-softmax eager clone produced NaN from decode step 1 (EAGER2): pocket KV caches are allocated NaN-filled and masked slots carry NaN k/v, so 0*NaN poisons w@v (flash SDPA immune). Fix: nan_to_num on k/v in the clone (s0gate3_gen.py sha256 4680d23a..., deployed hash-verified). EAGER3 PASS; vs SDPA2 on 3 items stop frames identical 3/3 (125/125/22) and stop EOS agrees to 0.002, while full-trajectory maxdiff exceeds the pre-registered 1e-3 on en (eos 8.1e-2) through autoregressive amplification from bf16-quantum per-step diffs.",
+    "CONFIRMED", [],
+    "Scope: instrument defect found by the gate itself, fixed, evidence preserved (EAGER2 FAILED runs retained). Strict pre-registered <1e-3 full-trajectory criterion FAILS as written on en/yo-z; per-step fidelity and decision identity hold — recorded both ways, criterion not retroactively weakened. In-situ attention probe validated for per-step readout.",
+    "reviews/20261229_night/stage0/TRACKA_RECEIPT.md", [], [], [])
+
 
 
 
