@@ -2,7 +2,7 @@
 """C2 shootout arms (SHOOTOUT_PREREG): matched 500-step continuations of
 D3A3000-EMA on the N28C2POOL labeled pools. A0 = pilot-identical opts with
 C2 weights 0; A1 = identical + progress/ending weights 1.0. run.sh train
-(gate stage GUIDED10 as the pilot entries). usage (worker): -> verified JSON.
+(gate stage C2PROG11; R2 after GUIDED10 refusal). usage (worker): -> verified JSON.
 Stored command form: {run_dir} single, literal braces doubled.
 """
 import json, sys
@@ -13,7 +13,7 @@ ENC = "/home/gabriele/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375
 POOL = "/home/gabriele/upb-runtime/exp/nc1/N28C2POOL"
 
 def entry(eid, arm, pw):
-    cmd = ("UPB_GATE_STAGE=GUIDED10 UPB_REPLAY_MANIFEST=" + POOL + "/replay_labeled.jsonl "
+    cmd = ("UPB_GATE_STAGE=C2PROG11 UPB_REPLAY_MANIFEST=" + POOL + "/replay_labeled.jsonl "
            "UPB_DONOR_MANIFEST=" + POOL + "/donor_labeled.jsonl "
            "UPB_DONOR_DEV_MANIFEST=/home/gabriele/upb-runtime/staging-step4/ar_donor/dev.jsonl "
            "UPB_DONOR_LANGUAGE=ar UPB_DONOR_RECEIPT=" + POOL + "/donor_receipt.json "
@@ -31,7 +31,7 @@ def entry(eid, arm, pw):
             "status": "PENDING"}
 
 out = []
-for eid, arm, pw in (("SA-N28-C2A0-S23", "N28C2A0-S23", "0.0"), ("SA-N28-C2A1-S23", "N28C2A1-S23", "1.0")):
+for eid, arm, pw in (("SA-N28-C2A0-S23-R3", "N28C2A0-S23", "0.0"), ("SA-N28-C2A1-S23-R3", "N28C2A1-S23", "1.0")):
     e = entry(eid, arm, pw)
     assert "{run_dir}" in e["command"] and "{{run_dir}}" not in e["command"]
     verify_entry_before_queue(e, CK, bundle_encoder_path=ENC, repo_dir="/home/gabriele/upb", home="/home/gabriele")
