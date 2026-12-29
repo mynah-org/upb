@@ -40,8 +40,10 @@ term, so 500 steps at lr 1e-5 barely move the EOS behaviour.
   beating/matching C2): **not met** — point estimate is adverse vs C0
   and D3 ties the plain-weight C2 arm everywhere.
 - Guardrail proxy (dur_ratio<0.6): no premature-stop signal.
-  ASR scoring of the three battery gens queued (SA-N28-SCO6*-EMA);
-  recorded separately when complete.
+  ASR probe scoring executed (SA-N28-SCO6*-EMA PASS) but the Kabyle
+  pair-probe yields **no calibrated cells** on the preserve panel
+  (`gen_pv_probe.json` cells empty in all three arms): the ASR
+  guardrail component is UNMEASURED on this panel, not passed.
 
 **Classification: NEGATIVE for the tested form** — teacher-forced
 guided-EOS supervision at weight 0.1/cfg 2 for 500 steps from a

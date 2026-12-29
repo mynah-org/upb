@@ -49,6 +49,39 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   + review owed); §d.4 zipa-floor sostituito da floor XLSR eseguito con
   limite emphatici dichiarato.
 
+## Continuazione LAN 2026-12-29 (parte 2) — factorial, fixed-Tv, pilota M0 negativo, r10/GUIDED10
+
+- **Factorial FULL (18 item, D3A3000-EMA):** margini guided allo stop
+  sottili (8/18 ≤2 logit); cond non cruccia mai in 2/18, null in 5/18;
+  identità affine guided verificata (3.8e-6). `factorial_readout_full.json`.
+- **Fixed-Tv readout (16 item):** permutare l'ordine dei frame del
+  prefisso voce (multinsieme esatto preservato) comprime la durata:
+  shuffle 0.746, reverse 0.851, swap2 0.950 (mediane paired, 0 cap).
+  Contenuto degli output accorciati NON verificato ASR (owed).
+- **Port D3 + review Neon High:** difetti reali trovati e corretti
+  (righe dropped escluse, body_rng, device, denominatore anchor,
+  telemetria eos_null, test anti-mutazione 41/41). Registrazione
+  trainer **r10/stage GUIDED10** (G10-01 VERIFIED): i gate r8/r9
+  rifiutavano fail-closed il checkout corrente. Evidenza TESTS-REPO
+  rigenerata a `880739a9` (90 passed) e ledger ripinnato; ledger
+  deployato su dgx1 (489 finding, sha `64d0790f`).
+- **Pilota M0 NEGATIVO (S74-24):** C0/C2/D3 500 step matched; paired
+  trail>2s D3−C0 +2.13pp (CI [0,+4.79]), D3≈C2 ovunque; nessun drift
+  null (eos_null piatto); proxy omissioni pulito; ASR probe eseguito
+  senza celle calibrate sul pannello preserve (componente ASR del
+  guardrail UNMEASURED). Prossimo meccanismo pre-registrato: M1
+  on-manifold, non più tuning di peso EOS.
+- **Ops dgx1:** disco liberato via `retain` sanzionato su 5 arm
+  (+86G, snapshot verificati; parenti/candidati intatti); keeper
+  scaduto alle 04:37 UTC (8h) e riavviato 05:06 UTC — scade di nuovo
+  ~13:06 UTC 29 dic se non rinnovato. Tree a `f00b87db`.
+  Budget **232.246/380** (147.454 residui dopo BATT6D3; spesa pilota
+  ~0.98 GPU-h). dgx2 intatto (asimmetria ledger r10 owed, fuori
+  finestra Duplex).
+- **NON verificato:** sweep soglia operating-point su C0 (criterio
+  Pareto Neon Q3.2, serve gen a thr≠−1), contenuto ASR celle Tv,
+  gate SDPA in-situ (iii), design M1.
+
 ## Finestra continuazione Mac-only 2026-12-28 (recupero sessione morta) — Neon round-3 REVISE x4, piano LAN §13.43
 
 - **Recupero:** i 5 filoni della sessione terminata sono COMPLETI come
