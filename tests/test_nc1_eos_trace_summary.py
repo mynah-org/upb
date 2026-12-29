@@ -1,10 +1,10 @@
-"""experiments/nc1/eos_trace_summary.py: stop logits against the measured end of speech."""
+"""tools/nc1/eos_trace_summary.py: stop logits against the measured end of speech."""
 import importlib.util
 import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("eos_trace_summary", REPO / "experiments/nc1/eos_trace_summary.py")
+spec = importlib.util.spec_from_file_location("eos_trace_summary", REPO / "tools/nc1/eos_trace_summary.py")
 et = importlib.util.module_from_spec(spec); spec.loader.exec_module(et)
 
 

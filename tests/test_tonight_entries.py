@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("tonight", ROOT / "experiments" / "r9" / "next" / "make_tonight_entries.py")
+spec = importlib.util.spec_from_file_location("tonight", ROOT / "tools" / "r9" / "next" / "make_tonight_entries.py")
 T = importlib.util.module_from_spec(spec); spec.loader.exec_module(T)
 W1, W2 = T.worker1(), T.worker2()
 ALL = W1 + W2
@@ -61,7 +61,7 @@ def test_the_optional_stage_is_last_and_the_dumps_do_not_wait_for_it():
 
 
 def test_every_specification_named_exists_and_outputs_are_new_directories_outside_standard_names():
-    specs = ROOT / "experiments" / "r9" / "next" / "validation" / "specs"
+    specs = ROOT / "tools" / "r9" / "next" / "validation" / "specs"
     for n in T.MINIMAL + T.SUFFICIENCY + T.EXTENDED + T.PLAIN:
         assert (specs / f"{n}.json").is_file(), n
         assert json.load(open(specs / f"{n}.json", encoding="utf-8"))["select"]["segments"] in (["zˤ"], ["z"], [])

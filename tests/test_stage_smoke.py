@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("torch")
 HERE = Path(__file__).resolve().parents[1]
-PATH = next(p for p in (HERE / "experiments" / "r9" / "v3" / "stage_smoke_check.py", HERE / "stage_smoke_check.py") if p.exists())
+PATH = next(p for p in (HERE / "tools" / "r9" / "v3" / "stage_smoke_check.py", HERE / "stage_smoke_check.py") if p.exists())
 spec = importlib.util.spec_from_file_location("stage_smoke_check", PATH)
 ss = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ss)

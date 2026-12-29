@@ -1,4 +1,4 @@
-"""experiments/nc1/audit_entries.py: NEGATIVE CONTROLS. The auditor must reject a wrong checkpoint identity, an
+"""tools/nc1/audit_entries.py: NEGATIVE CONTROLS. The auditor must reject a wrong checkpoint identity, an
 incomplete preservation panel, a stale (reused) generation output and a mismatched panel manifest — and accept the
 untouched fixture, so that a rejection is caused by the tampering and not by the fixture."""
 import hashlib
@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("audit_entries", REPO / "experiments/nc1/audit_entries.py")
+spec = importlib.util.spec_from_file_location("audit_entries", REPO / "tools/nc1/audit_entries.py")
 ae = importlib.util.module_from_spec(spec); spec.loader.exec_module(ae)
 EVAL_SHA = "e110835478202977" + "0" * 48
 T0 = time.time() - 100

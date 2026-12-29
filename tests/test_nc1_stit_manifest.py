@@ -1,4 +1,4 @@
-"""experiments/nc1/stit_manifest.py: evaluator generation directories as a STIT generation manifest."""
+"""tools/nc1/stit_manifest.py: evaluator generation directories as a STIT generation manifest."""
 import importlib.util
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("stit_manifest", REPO / "experiments/nc1/stit_manifest.py")
+spec = importlib.util.spec_from_file_location("stit_manifest", REPO / "tools/nc1/stit_manifest.py")
 sm = importlib.util.module_from_spec(spec); spec.loader.exec_module(sm)
 
 

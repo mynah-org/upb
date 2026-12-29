@@ -1,7 +1,7 @@
 """Pure tests for Track C A3 steering machinery (DESIGN_A3 sections 3/5).
 
-Covers experiments/prosody/a3_steering.py (pure-numpy LOO Delta builder) and the
-opt-in ``steering`` mode of experiments/prosody/activation_patching.py (spec syntax,
+Covers tools/prosody/a3_steering.py (pure-numpy LOO Delta builder) and the
+opt-in ``steering`` mode of tools/prosody/activation_patching.py (spec syntax,
 Delta provenance verification, steering arithmetic). No torch model, no GPU, no worker:
 the GPU hook path is smoke-validated by the coordinator on a worker, not here.
 
@@ -728,6 +728,6 @@ def test_no_torch_imports_in_a3_modules():
                           text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     assert "OK" in proc.stdout
-    for rel in ("experiments/prosody/a3_steering.py", "experiments/prosody/activation_patching.py"):
+    for rel in ("tools/prosody/a3_steering.py", "tools/prosody/activation_patching.py"):
         for line in (REPO / rel).read_text(encoding="utf-8").splitlines():
             assert not line.startswith(("import torch", "from torch")), (rel, line)

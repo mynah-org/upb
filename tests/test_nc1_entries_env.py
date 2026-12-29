@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def render(tmp_path, env, args=("ARM", "$HOME/x/ck.pt")):
     spec = tmp_path / "spec.json"
     spec.write_text(json.dumps({"tag": "t", "entries": [{"id": "A-TRAIN", "step": "train", "args": list(args), "env": env, "gpu_h": 0.1}]}))
-    return subprocess.run([sys.executable, str(ROOT / "experiments" / "nc1" / "entries.py"), str(spec)], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(ROOT / "tools" / "nc1" / "entries.py"), str(spec)], capture_output=True, text=True)
 
 
 def test_home_in_an_environment_value_is_expanded(tmp_path):
@@ -30,6 +30,6 @@ def test_another_variable_in_an_environment_value_is_refused(tmp_path):
 
 def test_the_specification_of_the_french_curve_renders_without_a_literal_variable():
     spec = ROOT / "reviews" / "20261213_night" / "specs" / "spec_w1_f2.json"
-    r = subprocess.run([sys.executable, str(ROOT / "experiments" / "nc1" / "entries.py"), str(spec)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "nc1" / "entries.py"), str(spec)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert all("$" not in e["command"].replace("{run_dir}", "") for e in json.loads(r.stdout))

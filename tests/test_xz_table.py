@@ -3,7 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-XZ = Path(__file__).resolve().parents[1] / "experiments" / "r9" / "acq" / "xz"
+XZ = Path(__file__).resolve().parents[1] / "tools" / "r9" / "acq" / "xz"
 
 
 def mod(name):

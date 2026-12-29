@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/codec_ceiling.py (codec-ceiling calibration runner).
+"""Pure tests for tools/prosody/codec_ceiling.py (codec-ceiling calibration runner).
 
 No torch / codec execution: the roundtrip core is driven by injected fakes, the compare builder
 is pure arithmetic on synthetic identity_calib outputs, and torch-absence is checked in a
@@ -45,7 +45,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_or_codec_imports_in_source():
-    src = (REPO / "experiments/prosody/codec_ceiling.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/codec_ceiling.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "from pocket_tts",
                                     "from hybrid", "import soundfile", "import upbn")), line
@@ -412,7 +412,7 @@ def test_tiers_quotable_calibrated_fragile():
 
 
 def test_cli_help_smoke():
-    proc = subprocess.run([sys.executable, str(REPO / "experiments/prosody/codec_ceiling.py"), "--help"],
+    proc = subprocess.run([sys.executable, str(REPO / "tools/prosody/codec_ceiling.py"), "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     for flag in ("--compare", "--manifest", "--out-dir", "--model-dir", "--pocket-root", "--auc-tolerance"):

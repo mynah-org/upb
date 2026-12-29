@@ -32,11 +32,11 @@ def load(path, name):
 
 
 cmdrender = load(ROOT / "standalone" / "cmdrender.py", "cmdrender")
-panel_validate = load(ROOT / "experiments" / "r9" / "next" / "panel_validate.py",
+panel_validate = load(ROOT / "tools" / "r9" / "next" / "panel_validate.py",
                       "panel_validate")
-qdryrun = load(ROOT / "experiments" / "r9" / "qdryrun.py", "qdryrun_under_test")
+qdryrun = load(ROOT / "tools" / "r9" / "qdryrun.py", "qdryrun_under_test")
 
-QDRYRUN = str(ROOT / "experiments" / "r9" / "qdryrun.py")
+QDRYRUN = str(ROOT / "tools" / "r9" / "qdryrun.py")
 WORKER = str(ROOT / "standalone" / "queue_worker.py")
 
 

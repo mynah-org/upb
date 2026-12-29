@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/phonetic_coverage.py (synthetic fixtures only).
+"""Pure tests for tools/prosody/phonetic_coverage.py (synthetic fixtures only).
 
 No torch, no model loads, no worker/network: the tool uses only stdlib plus
 upbn.phonetics_v2 / upbn.schema_v3.
@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments" / "prosody" / "phonetic_coverage.py"
+SCRIPT = ROOT / "tools" / "prosody" / "phonetic_coverage.py"
 sys.path.insert(0, str(ROOT))
 
 _spec = importlib.util.spec_from_file_location("phonetic_coverage", SCRIPT)

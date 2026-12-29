@@ -3,7 +3,7 @@ import copy
 import importlib.util
 from pathlib import Path
 
-P = Path(__file__).resolve().parents[1] / "experiments" / "r9" / "acq" / "eval_contract_check.py"
+P = Path(__file__).resolve().parents[1] / "tools" / "r9" / "acq" / "eval_contract_check.py"
 spec = importlib.util.spec_from_file_location("ecc", P)
 ecc = importlib.util.module_from_spec(spec); spec.loader.exec_module(ecc)
 H = {n: f"h{i}" for i, n in enumerate(ecc.UPBN)}

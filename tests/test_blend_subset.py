@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/blend_subset.py.
+"""Pure tests for tools/prosody/blend_subset.py.
 
 Synthetic plain-dict payloads only (nested lists as tensor values): no
 torch, no checkpoint files. The torch IO path is smoke-validated on a
@@ -15,7 +15,7 @@ from experiments.prosody import blend_subset as bs
 from experiments.prosody import derive_transplant as dt
 
 REPO = Path(__file__).resolve().parents[1]
-SCRIPT = REPO / "experiments/prosody/blend_subset.py"
+SCRIPT = REPO / "tools/prosody/blend_subset.py"
 PAT = ["model.flow_lm.transformer.*"]
 
 

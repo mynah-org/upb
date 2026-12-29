@@ -8,7 +8,7 @@ From 2026-12-12 new UPB work is launched from the checkout `~/upb` on a worker. 
 ## What is where
 | thing | where | note |
 |---|---|---|
-| code (trainer, encoder, launchers, queue tools, worker) | this checkout | `upbn/`, `standalone/`, `experiments/r9/q*.py`, `runtime/cpe/` (encoder package the trainer imports), `runtime/probe/` (Kabyle probe scorer) |
+| code (trainer, encoder, launchers, queue tools, worker) | this checkout | `upbn/`, `standalone/`, `tools/r9/q*.py`, `runtime/cpe/` (encoder package the trainer imports), `runtime/probe/` (Kabyle probe scorer) |
 | machine configuration | `config/local.env` (git-ignored; template `config/standalone.env.example`) | every path outside the checkout is named there; a missing variable is an error |
 | Python environment | `~/upb-env` | made by `standalone/make_env.sh` from an existing environment by HARD LINKS: no second copy of torch / CUDA; `~/upb-env/requirements.lock` lists the 211 packages (torch 2.10.0+cu130, Python 3.12.3) |
 | foundation | `~/upb-runtime/foundation/english24l/` | hard links to the hub files of `kyutai/pocket-tts` @ `db04f0e`; `SHA256SUMS` beside them |
@@ -21,8 +21,8 @@ From 2026-12-12 new UPB work is launched from the checkout `~/upb` on a worker. 
 ```
 cd ~/upb && git pull --ff-only
 bash standalone/start_worker.sh                      # one tmux worker on ~/upb-runtime/queues/standalone.json
-python3 experiments/r9/qadd.py ~/upb-runtime/queues/standalone.json < entries.json
-python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json
+python3 tools/r9/qadd.py ~/upb-runtime/queues/standalone.json < entries.json
+python3 tools/r9/qstat.py ~/upb-runtime/queues/standalone.json
 ```
 - Training: `standalone/run_train.sh RUN_DIR PARENT [acquire3 options]` (same contract as the campaign's launcher:
   admitted replay pool, donor receipt, source hashes; records the commit).
@@ -87,19 +87,19 @@ the launchers: "Execution contract" below); what is still open is listed at the 
   an atomic JSON file under the run's guard directory.
 - **Ledger gate**: a training of more than 10 steps (a fixed cap, not read from the environment) needs `UPB_GATE_STAGE`
   (the stage it is for) and `UPB_GATE_RESULT`, the output of
-  `experiments/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
+  `tools/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
   as `UPB_LEDGER` (same sha256), at most 24 hours old — AND for a stage whose trainer revision is the checkout's:
   the launcher compares the checkout's `upbn` files with the pinned source list of the stage's revision and refuses
   another one (ledger D12-11). **Which revision the checkout's trainer is, and which stage a gated training must
   ask for, is stated in `STATE.md`** (since 2026-12-12: revision 6, stage `R6P`, on both workers; revision 5's stage
-  `NC1` is refused from this checkout by design). The cycle runner makes the gate itself (`experiments/nc1/run.sh
+  `NC1` is refused from this checkout by design). The cycle runner makes the gate itself (`tools/nc1/run.sh
   train`, with `UPB_GATE_STAGE` in the queue entry's `env`); by hand:
-  `python3 experiments/r9/v3/audit_ledger.py gate $UPB_LEDGER STAGE OUT.json --evidence-root $R9` (on machine 2 add
+  `python3 tools/r9/v3/audit_ledger.py gate $UPB_LEDGER STAGE OUT.json --evidence-root $R9` (on machine 2 add
   `--worker w2`). The installed ledger (count and hash: `STATE.md`) is BUILT ON A NAMED COMMIT with the repository
   test evidence of that commit: later commits that do not change the tested paths do not invalidate it, so the
   ledger's commit is normally older than the checkout's HEAD. A NEW stage or finding needs: its entry in
   `build_ledger.py`, a rebuild on a commit with fresh repository test evidence
-  (`experiments/r9/v3/make_repo_test_evidence.py`), and the installation on both workers
+  (`tools/r9/v3/make_repo_test_evidence.py`), and the installation on both workers
   (`~/upb-runtime/ledger_install/install.sh`, `--worker w2` on machine 2). History: revision 5 reached machine 2 on
   2026-12-12 (ledger D12-13), revision 6 was deployed on both the same day.
 - **Checkpoints**: without `--save-every` the training launcher keeps ONE full checkpoint, the final one. After the
@@ -156,7 +156,7 @@ The stage and the estimate are fixed where they are reviewed — in the queue sp
 
 ## Notes from the cold-start sessions (things a fresh agent tripped on)
 - The workers have `grep` and `find`, not `rg`; no patch tool: write a specification locally and copy it.
-- `experiments/nc1/entries.py` generates PENDING entries with dependencies (they run as soon as a worker admits
+- `tools/nc1/entries.py` generates PENDING entries with dependencies (they run as soon as a worker admits
   them); the older campaign generators produced HELD entries. Queue only what was specified and reviewed.
 - Paths of anchors differ between the workers (`docs/MODEL_REGISTRY.md`); hash a parent before queueing.
 - Queue records of cycle-runner entries say `artifact_state: UNVERIFIED`: they carry no `expect` specification.
@@ -171,18 +171,18 @@ For a block queued with tag `T` (the queue ids are `SA-T-…`; the tag is the `t
    fetch it), start the chain again with the same command line (`ps` shows it while it runs; the commands used on
    13 December are in `STATE.md`'s checklist and the chains' logs).
 2. **Audit first** (on the worker that ran the entries; from an export of `main` if the worker's checkout is older):
-   `python3 experiments/nc1/audit_entries.py ~/upb-runtime/audit/audit_T_<time>.json <SINCE_UTC> SA-T-` — pass the
+   `python3 tools/nc1/audit_entries.py ~/upb-runtime/audit/audit_T_<time>.json <SINCE_UTC> SA-T-` — pass the
    block's prefix: the default prefixes cover only the queues of the morning of 13 December. `<SINCE_UTC>`: the day
    the block was queued, e.g. `2026-12-13T06:50:00+00:00`. Use a generation or a training only if its entry is
    VERIFIED. Entries of derived weights that were removed after generation (the strength sweeps) are UNVERIFIED by
-   design: say so wherever their numbers are used. For raw / EMA pairs also `experiments/nc1/audit_pairs.py`.
+   design: say so wherever their numbers are used. For raw / EMA pairs also `tools/nc1/audit_pairs.py`.
 3. **Tables**: worker 1, `~/upb-runtime/exp/nc1/tables/T_<panel>_<time>.json` (`zx`, `sx`, `hx`, `qx`: per system the
    counts `target_read`, `target_scored`, `marked`, `decoded_identity`, `marked_and_identity`, the twin counts);
    the newest `<time>` is the run to read (an earlier one may predate a restart); parent-language recognition:
    `~/upb-runtime/exp/nc1/<ARM>/preserve/recognition.json`; French: `<ARM>/<ARM>_frNNNN_preserve/recognition.json`.
    A tag may have been used by an EARLIER cycle (tables of `c1_*` dated 12 December belong to another block): go by
    the date in the file name.
-4. **Gated verdicts** (joint capabilities): `python3 experiments/nc1/verdicts.py PLAN.json OUT.json zx=TABLE.json`,
+4. **Gated verdicts** (joint capabilities): `python3 tools/nc1/verdicts.py PLAN.json OUT.json zx=TABLE.json`,
    with the control row the block names merged into the table when the block says so (`docs/SUPERVISED_TRACK.md`
    16.1 shows the merge). Paired tests: `paired_weights.py` (Kabyle tokens), `paired_recognition.py` (recognition,
    sentences as units; it needs STIT on the path: `PYTHONPATH=~/upb-runtime/stit/current/src`).
@@ -198,7 +198,7 @@ A worked example of all six steps: block C1, `docs/NEXT_CYCLE.md` ("two-seed rea
 `reviews/20261213_c1_gate/` and `reviews/20261213_c1_four_seed/`.
 
 ## Keeper (restart of the queue worker without the development machine)
-**Status since 13 December 2026: LIVE on both workers** (cron line `*/10 * * * * /bin/bash $HOME/upb/standalone/keeper_cron.sh # upb-keeper-standalone`, the path written out in each crontab). Switching between dry run and live = adding or removing `--dry-run` after the script name in that line (keep a copy of the crontab first). What to check after a restart, and the sign of each failure: `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md` section 3; what was observed at the first restarts and after a reboot: `reviews/20261213_keeper/RECONCILIATION.md`, last section; recovery after a reboot, step by step, as done on 13 December: `STATE.md`, incident section (run `experiments/r9/qrecover.py QUEUE REASON`, move a partial training directory aside, move the stale `heartbeat.json` aside; the keeper's next round starts the worker).
+**Status since 13 December 2026: LIVE on both workers** (cron line `*/10 * * * * /bin/bash $HOME/upb/standalone/keeper_cron.sh # upb-keeper-standalone`, the path written out in each crontab). Switching between dry run and live = adding or removing `--dry-run` after the script name in that line (keep a copy of the crontab first). What to check after a restart, and the sign of each failure: `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md` section 3; what was observed at the first restarts and after a reboot: `reviews/20261213_keeper/RECONCILIATION.md`, last section; recovery after a reboot, step by step, as done on 13 December: `STATE.md`, incident section (run `tools/r9/qrecover.py QUEUE REASON`, move a partial training directory aside, move the stale `heartbeat.json` aside; the keeper's next round starts the worker).
 `standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
 it ended and admissible work is pending, and does nothing on any doubt. It never edits the queue, never kills and
 never runs an entry. Installed per worker as ONE cron line through `standalone/keeper_cron.sh` (which sets its own
@@ -220,8 +220,8 @@ With `--dry-run` after the script name it only records what it would do. Status 
   `touch $UPB_RUNTIME/KEEPER_STOP` (the machine). It stops future STARTS only; a running worker is not touched.
   Resume: remove the file.
 - **After a worker died with a job**: the keeper reports attention and starts nothing. Confirm the job is dead
-  (`python3 experiments/r9/qlive.py $UPB_RUNTIME/worker/standalone`), resolve the RUNNING entry
-  (`experiments/r9/qrecover.py` or `qstale.py`), THEN `mv $UPB_RUNTIME/worker/standalone/heartbeat.json{,.aside_$(date -u +%Y%m%dT%H%M%SZ)}`: the keeper does not clear a
+  (`python3 tools/r9/qlive.py $UPB_RUNTIME/worker/standalone`), resolve the RUNNING entry
+  (`tools/r9/qrecover.py` or `qstale.py`), THEN `mv $UPB_RUNTIME/worker/standalone/heartbeat.json{,.aside_$(date -u +%Y%m%dT%H%M%SZ)}`: the keeper does not clear a
   heartbeat that says RUNNING.
 - **After three starts with no new completed run** it stops starting: look at `keeper.log` and the last run
   directory, fix the cause, then `mv $UPB_RUNTIME/worker/standalone/keeper_state.json{,.aside_$(date -u +%Y%m%dT%H%M%SZ)}`.

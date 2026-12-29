@@ -1,4 +1,4 @@
-"""Cycle verdicts from joint tables (experiments/nc1/verdicts.py): the fail-closed rules, on synthetic tables and on
+"""Cycle verdicts from joint tables (tools/nc1/verdicts.py): the fail-closed rules, on synthetic tables and on
 the stored tables of cycle NC1."""
 import json
 import os
@@ -7,7 +7,7 @@ import sys
 import pytest
 
 HERE = os.path.dirname(__file__)
-sys.path.insert(0, os.path.join(HERE, "..", "experiments", "nc1"))
+sys.path.insert(0, os.path.join(HERE, "..", "tools", "nc1"))
 import verdicts as V  # noqa: E402
 
 
@@ -85,7 +85,7 @@ def test_stored_tables_of_cycle_nc1_reproduce_the_readout():
     zx, hx = (os.path.join(d, f"c2_{n}_20261212T155657Z.json") for n in ("zx", "hx"))
     if not (os.path.exists(zx) and os.path.exists(hx)):
         pytest.skip("stored tables not present")
-    p = json.load(open(os.path.join(HERE, "..", "experiments", "nc1", "plan_nc1.json"), encoding="utf-8"))
+    p = json.load(open(os.path.join(HERE, "..", "tools", "nc1", "plan_nc1.json"), encoding="utf-8"))
     t = {"zx": json.load(open(zx, encoding="utf-8")), "hx": json.load(open(hx, encoding="utf-8"))}
     with pytest.raises(ValueError):                              # the historical plan has no gates: refused for a new readout
         V.judge(p, t)

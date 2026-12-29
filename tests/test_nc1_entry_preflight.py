@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "experiments" / "nc1"))
+sys.path.insert(0, str(REPO / "tools" / "nc1"))
 import entry_preflight as pf  # noqa: E402
 
 
@@ -46,7 +46,7 @@ def score_entry(gen_id="SA-T-GEN", arm="A1-EMA", cond_env=None):
     env = f"UPB_PRESERVE_CONDITION={cond_env} " if cond_env else ""
     return {
         "id": "SA-T-SCORE", "status": "PENDING", "gpu_h": 0.0,
-        "command": (f"{env}bash $HOME/upb/experiments/nc1/preserve_score.sh "
+        "command": (f"{env}bash $HOME/upb/tools/nc1/preserve_score.sh "
                     f"{arm}@$HOME/upb-runtime/exp/nc1/{arm}/gen_fr > {{run_dir}}/preserve.log 2>&1; true"),
         "depends": [gen_id], "allow_dependency_status": ["PASS"],
     }
@@ -101,7 +101,7 @@ def test_output_path_uniqueness(tmp_path):
 def test_arm_weights_coherence(tmp_path):
     # run.sh gen template: EMA weights require the -EMA arm suffix (run.sh refuses otherwise)
     e = {"id": "SA-T-RUNSH-GEN", "status": "PENDING", "gpu_h": 0.3,
-         "command": ("UPB_GEN_WEIGHTS=ema bash $HOME/upb/experiments/nc1/run.sh gen "
+         "command": ("UPB_GEN_WEIGHTS=ema bash $HOME/upb/tools/nc1/run.sh gen "
                      "{run_dir}/results.json VI-BAL1000 $HOME/ck.pt frx $HOME/panel.jsonl e58f996")}
     rep = pf.preflight([e], home=str(tmp_path))
     assert errs(rep, "arm_weights")
@@ -192,7 +192,7 @@ def _exposure_fixtures(tmp_path):
 def _train_entry(tmp_path, replay, donor, extra_args="", extra_fields=None):
     e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
          "command": (f"UPB_REPLAY_MANIFEST={replay} UPB_DONOR_MANIFEST={donor} "
-                     f"UPB_DONOR_LANGUAGE=es bash $HOME/upb/experiments/nc1/run.sh train "
+                     f"UPB_DONOR_LANGUAGE=es bash $HOME/upb/tools/nc1/run.sh train "
                      f"{{run_dir}}/results.json ARM1 $HOME/parent.pt --steps 500 {extra_args}")}
     if extra_fields:
         e.update(extra_fields)
@@ -233,7 +233,7 @@ def test_exposure_wiring_unresolved_entry_fails_closed(tmp_path):
     replay, donor, acq, launcher = _exposure_fixtures(tmp_path)
     e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
          "command": (f"UPB_DONOR_MANIFEST={donor} UPB_DONOR_LANGUAGE=es "
-                     "bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json "
+                     "bash $HOME/upb/tools/nc1/run.sh train {run_dir}/results.json "
                      "ARM1 $HOME/parent.pt --steps 500 --replay-languages en,de")}
     rep = pf.preflight([e], home=str(tmp_path), exposure=_exposure_ctx(acq, launcher))
     assert not rep["ok"], rep
@@ -286,7 +286,7 @@ def test_exposure_cli_stage_repeatable_scripts_and_hash(tmp_path):
     launcher2 = tmp_path / "run_train2.sh"
     launcher2.write_text(launcher.read_text() + "# second deployed copy\n")
     e = {"id": "SA-E1-TRAIN", "status": "PENDING", "gpu_h": 0.6,
-         "command": ("bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json "
+         "command": ("bash $HOME/upb/tools/nc1/run.sh train {run_dir}/results.json "
                      "ARM1 $HOME/parent.pt --steps 500 --replay-languages en,de")}
     entries = tmp_path / "entries.json"
     entries.write_text(json.dumps([e]))

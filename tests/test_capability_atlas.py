@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/capability_atlas.py (synthetic fixtures only).
+"""Pure tests for tools/prosody/capability_atlas.py (synthetic fixtures only).
 
 No torch, no worker/network: the tool is stdlib-only and joins exported
 JSON schemas (phonetic_coverage / dataset_profile / identity_eval).
@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments" / "prosody" / "capability_atlas.py"
+SCRIPT = ROOT / "tools" / "prosody" / "capability_atlas.py"
 sys.path.insert(0, str(ROOT))
 
 _spec = importlib.util.spec_from_file_location("capability_atlas", SCRIPT)

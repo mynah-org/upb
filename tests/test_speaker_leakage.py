@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/speaker_leakage.py (F6 speaker-leakage check).
+"""Pure tests for tools/prosody/speaker_leakage.py (F6 speaker-leakage check).
 
 No audio, no models: synthetic embeddings in R^6 with known geometry
 (prompt speaker = e0, donor speaker = e1, other donor = e2, noise = e3..e5).
@@ -422,7 +422,7 @@ def test_cli_exit_codes_and_overwrite_refusal(tmp_path):
 
 
 def test_cli_help_lists_flags():
-    proc = subprocess.run([sys.executable, str(REPO / "experiments/prosody/speaker_leakage.py"), "--help"],
+    proc = subprocess.run([sys.executable, str(REPO / "tools/prosody/speaker_leakage.py"), "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     for flag in ("--embeddings", "--manifest", "--embedder", "--calibration", "--margin",

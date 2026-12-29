@@ -7,7 +7,7 @@ from pathlib import Path
 
 _REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "paired_recognition", _REPO / "experiments" / "nc1" / "paired_recognition.py")
+    "paired_recognition", _REPO / "tools" / "nc1" / "paired_recognition.py")
 pr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pr)
 

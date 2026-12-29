@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/activation_capture.py (no torch model, no GPU, no worker).
+"""Pure tests for tools/prosody/activation_capture.py (no torch model, no GPU, no worker).
 
 Run on the dev machine: python3 -m pytest -q tests/test_activation_capture.py
 The GPU capture loop itself is smoke-validated by the coordinator on a worker, not here.
@@ -29,7 +29,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/activation_capture.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/activation_capture.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch")), line
 

@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/prefix_rollout.py.
+"""Pure tests for tools/prosody/prefix_rollout.py.
 
 No torch and no GPU: schedule planning/anchoring, paired-noise seed derivation,
 trace/growth statistics, the F4 reading classifier (incl. the zero-horizon and
@@ -31,13 +31,13 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/prefix_rollout.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/prefix_rollout.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "from upbn", "import upbn")), line
 
 
 def test_help_runs():
-    proc = subprocess.run([sys.executable, "experiments/prosody/prefix_rollout.py", "--help"],
+    proc = subprocess.run([sys.executable, "tools/prosody/prefix_rollout.py", "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     for flag in ("--child", "--null-w2", "--null-ctrl2000", "--panel", "--out",

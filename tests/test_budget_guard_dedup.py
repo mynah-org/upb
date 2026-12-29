@@ -26,7 +26,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("budget_guard_dedup", ROOT / "experiments" / "r9" / "v3" / "budget_guard.py")
+spec = importlib.util.spec_from_file_location("budget_guard_dedup", ROOT / "tools" / "r9" / "v3" / "budget_guard.py")
 g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
 
 NOW = dt.datetime.now(dt.timezone.utc)

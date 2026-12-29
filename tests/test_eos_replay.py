@@ -1,11 +1,11 @@
-"""Tests of the offline stop-rule replay (experiments/r9/next/eos_replay.py)."""
+"""Tests of the offline stop-rule replay (tools/r9/next/eos_replay.py)."""
 import os
 import random
 import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import eos_replay as er  # noqa: E402
 
 

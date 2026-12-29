@@ -1,9 +1,9 @@
-"""Tests of the base-consonant identity decision (experiments/r9/next/identity.py)."""
+"""Tests of the base-consonant identity decision (tools/r9/next/identity.py)."""
 import os
 import random
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import identity as idn  # noqa: E402
 
 CLASSES = {"z": ["z"], "s": ["s"], "ð": ["ð", "d"], "vowel": ["a", "i"]}

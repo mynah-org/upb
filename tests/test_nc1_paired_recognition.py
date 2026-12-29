@@ -1,4 +1,4 @@
-"""experiments/nc1/paired_recognition.py: paired phone error rate and frame-cap counts of two readouts of one panel."""
+"""tools/nc1/paired_recognition.py: paired phone error rate and frame-cap counts of two readouts of one panel."""
 import importlib.util
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("stit.paired")
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("paired_recognition", REPO / "experiments/nc1/paired_recognition.py")
+spec = importlib.util.spec_from_file_location("paired_recognition", REPO / "tools/nc1/paired_recognition.py")
 pr = importlib.util.module_from_spec(spec); spec.loader.exec_module(pr)
 
 

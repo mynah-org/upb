@@ -10,7 +10,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 HERE = Path(__file__).resolve().parents[1]
-PATH = next(p for p in (HERE / "experiments" / "r9" / "v3" / "smoke_check.py", HERE / "smoke_check.py") if p.exists())  # repo / deployed
+PATH = next(p for p in (HERE / "tools" / "r9" / "v3" / "smoke_check.py", HERE / "smoke_check.py") if p.exists())  # repo / deployed
 spec = importlib.util.spec_from_file_location("smoke_check", PATH)
 sc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sc)

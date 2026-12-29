@@ -1,4 +1,4 @@
-"""Pure-Python tests of the intervention specification and token selection (experiments/r9/next/intervene.py).
+"""Pure-Python tests of the intervention specification and token selection (tools/r9/next/intervene.py).
 The tensor part is tested in tests/test_intervene_torch.py (runs where torch model code may run)."""
 import os
 import sys
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import intervene as iv  # noqa: E402
 
 BASE = {"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["zˤ"]}}
@@ -187,7 +187,7 @@ def test_arg_refuses_repeated_and_equals_forms():
 
 # ---- completion of the final review (the evaluator, the specifications): reviews/20261211_afternoon/NEON_FINAL_PART2.md
 
-SPEC_DIR = os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next", "validation", "specs")
+SPEC_DIR = os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next", "validation", "specs")
 
 
 def test_every_declared_specification_validates_and_only_the_null_ones_are_null():

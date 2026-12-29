@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("identity_summary", ROOT / "experiments" / "r9" / "next" / "identity_summary.py")
+spec = importlib.util.spec_from_file_location("identity_summary", ROOT / "tools" / "r9" / "next" / "identity_summary.py")
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 
 

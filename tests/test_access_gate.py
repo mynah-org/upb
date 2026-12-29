@@ -1,10 +1,10 @@
-"""Tests of the accessibility verdict rule (experiments/r9/next/access_gate.py)."""
+"""Tests of the accessibility verdict rule (tools/r9/next/access_gate.py)."""
 import os
 import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import access_gate as ag  # noqa: E402
 
 C = lambda r, fa: {"recall": r, "false_alarm": fa, "n_marked": 100, "n_plain": 100}     # noqa: E731

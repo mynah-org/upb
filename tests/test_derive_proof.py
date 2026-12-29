@@ -1,4 +1,4 @@
-"""Tests of the whole-checkpoint equality proof of the derivation tools (experiments/r9/next/derive_eos_ckpt.py).
+"""Tests of the whole-checkpoint equality proof of the derivation tools (tools/r9/next/derive_eos_ckpt.py).
 Pure Python: tensors are stood in for by a small class with dtype / shape; the torch path runs on a worker."""
 import json
 import os
@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import derive_eos_ckpt as de  # noqa: E402
 
 

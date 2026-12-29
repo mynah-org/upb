@@ -1,4 +1,4 @@
-"""Tests for experiments/prosody/activation_analysis.py.
+"""Tests for tools/prosody/activation_analysis.py.
 
 Hand-computed small matrices only (known CKA / Procrustes values derived in
 the comments); no torch, no model. All expected values are closed-form.
@@ -43,7 +43,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/activation_analysis.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/activation_analysis.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "import upbn", "from upbn")), line
 

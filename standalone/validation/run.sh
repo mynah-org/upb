@@ -49,7 +49,7 @@ step() {
                     "$UPB_PY" "$HERE/compare_tokens.py" "$V/gen_existing_tokens.jsonl" "$(dirname "$PREV")/kab_tokens.jsonl" "$V/parity_tokens.json" ;;
     train-gated)    # beyond a bounded smoke: a REAL gate of the stage, made from the installed ledger; a passing gate of a
                     # stage bound to another trainer revision must be refused
-                    R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")"); TS=$(date -u +%Y%m%dT%H%M%SZ); A="$UPB_REPO/experiments/r9/v3/audit_ledger.py"
+                    R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")"); TS=$(date -u +%Y%m%dT%H%M%SZ); A="$UPB_REPO/tools/r9/v3/audit_ledger.py"
                     D=(); skip=0; for x in "${OPTS[@]}"; do if (( skip )); then skip=0; continue; fi; if [[ "$x" == --save-every ]]; then skip=1; continue; fi; D+=("$x"); done
                     "$UPB_PY" "$A" gate "$UPB_LEDGER" "${UPB_GATE_OTHER_STAGE:-XZS}" "$V/gate_other.$TS.json" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
                     refused "$V/g_other" env UPB_GATE_RESULT="$V/gate_other.$TS.json" UPB_GATE_STAGE="${UPB_GATE_OTHER_STAGE:-XZS}" bash "$S/run_train.sh" "$V/g_other" "$PARENT" "${D[@]}" --steps 12

@@ -1,4 +1,4 @@
-"""Tests for the offline A3 Delta builder (experiments/prosody/a3_build_deltas.py).
+"""Tests for the offline A3 Delta builder (tools/prosody/a3_build_deltas.py).
 
 Synthetic fixtures are schema-faithful activation_capture pair captures with
 --prefill-capture extras: ``<layer>_prefill@t0.00__<cond>`` matrices with

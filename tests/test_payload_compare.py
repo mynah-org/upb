@@ -7,7 +7,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 HERE = Path(__file__).resolve().parents[1]
-PATH = next(p for p in (HERE / "experiments" / "r9" / "v3" / "payload_compare.py", HERE / "payload_compare.py") if p.exists())
+PATH = next(p for p in (HERE / "tools" / "r9" / "v3" / "payload_compare.py", HERE / "payload_compare.py") if p.exists())
 spec = importlib.util.spec_from_file_location("payload_compare", PATH)
 pc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pc)

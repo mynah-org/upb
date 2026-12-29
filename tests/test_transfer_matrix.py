@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/transfer_matrix.py (synthetic fixtures only).
+"""Pure tests for tools/prosody/transfer_matrix.py (synthetic fixtures only).
 
 No torch, no worker/network. Atlas fixtures are hand-written rows in the
 capability_atlas output schema; one integration test builds an atlas
@@ -23,8 +23,8 @@ def _load(name, rel):
     return mod
 
 
-tm = _load("transfer_matrix", "experiments/prosody/transfer_matrix.py")
-ca = _load("capability_atlas_for_transfer_test", "experiments/prosody/capability_atlas.py")
+tm = _load("transfer_matrix", "tools/prosody/transfer_matrix.py")
+ca = _load("capability_atlas_for_transfer_test", "tools/prosody/capability_atlas.py")
 
 
 def atlas_row(**over):

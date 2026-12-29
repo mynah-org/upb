@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/activation_patching.py (no torch model, no GPU, no worker).
+"""Pure tests for tools/prosody/activation_patching.py (no torch model, no GPU, no worker).
 
 Run on the dev machine: python3 -m pytest -q tests/test_activation_patching.py
 The GPU patching loop itself is smoke-validated by the coordinator on a worker, not here.
@@ -16,7 +16,7 @@ from experiments.prosody import activation_capture as ac
 from experiments.prosody import activation_patching as ap
 
 REPO = Path(__file__).resolve().parents[1]
-SCRIPT = REPO / "experiments/prosody/activation_patching.py"
+SCRIPT = REPO / "tools/prosody/activation_patching.py"
 
 
 # --- helpers -------------------------------------------------------------------

@@ -30,7 +30,7 @@ def corpus(tmp_path, readers=60, per=24, seed=1):
 
 def run(script, *args):
     env = {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
-    return subprocess.run([sys.executable, os.path.join(ROOT, "experiments", "s1", script), *map(str, args)], capture_output=True, text=True, env=env)
+    return subprocess.run([sys.executable, os.path.join(ROOT, "tools", "s1", script), *map(str, args)], capture_output=True, text=True, env=env)
 
 
 def test_builder_and_selector_fit_together_and_keep_the_experiment_contract(tmp_path):

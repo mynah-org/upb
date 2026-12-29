@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/cfg_tomography.py (no torch, no GPU, no worker).
+"""Pure tests for tools/prosody/cfg_tomography.py (no torch, no GPU, no worker).
 
 Run on the dev machine: python3 -m pytest -q tests/test_cfg_tomography.py
 """

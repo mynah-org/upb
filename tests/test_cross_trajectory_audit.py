@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/cross_trajectory_audit.py.
+"""Pure tests for tools/prosody/cross_trajectory_audit.py.
 
 No torch and no GPU: the manifest builder, EOS summary, reading classifier,
 aggregation, sidecar/resume helpers and CLI validation are tested with fakes
@@ -28,13 +28,13 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/cross_trajectory_audit.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/cross_trajectory_audit.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "from upbn", "import upbn")), line
 
 
 def test_help_runs():
-    proc = subprocess.run([sys.executable, "experiments/prosody/cross_trajectory_audit.py", "--help"],
+    proc = subprocess.run([sys.executable, "tools/prosody/cross_trajectory_audit.py", "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     for flag in ("--parent", "--child", "--panel", "--parent-wavs", "--child-wavs",
@@ -792,7 +792,7 @@ def test_sidecar_guided_roundtrip(tmp_path):
 
 
 def test_help_shows_guided_cfg_flag():
-    proc = subprocess.run([sys.executable, "experiments/prosody/cross_trajectory_audit.py", "--help"],
+    proc = subprocess.run([sys.executable, "tools/prosody/cross_trajectory_audit.py", "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr
     assert "--guided-cfg" in proc.stdout

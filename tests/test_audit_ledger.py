@@ -1,4 +1,4 @@
-"""The audit ledger's consistency rules and release gate (experiments/r9/v3/audit_ledger.py): the gate must refuse a
+"""The audit ledger's consistency rules and release gate (tools/r9/v3/audit_ledger.py): the gate must refuse a
 stage while a blocking finding is unresolved, while the ledger is inconsistent, or while the evidence on disk is
 missing, failing or produced by another code revision."""
 import copy
@@ -7,8 +7,10 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("audit_ledger", ROOT / "experiments" / "r9" / "v3" / "audit_ledger.py")
+spec = importlib.util.spec_from_file_location("audit_ledger", ROOT / "tools" / "r9" / "v3" / "audit_ledger.py")
 al = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(al)
 T = "tests/test_x.py::test_it"
@@ -142,6 +144,8 @@ def test_gate_refuses_missing_failing_or_incomplete_evidence(tmp_path):
 
 def test_the_real_ledger_is_consistent_and_rendered():
     path = ROOT / "reviews" / "20261210_neon_r3_audit" / "AUDIT_LEDGER.json"
+    if not path.exists():
+        pytest.skip("local-only ledger records absent in public checkout")
     ledger = json.load(open(path, encoding="utf-8"))
     assert al.check(ledger) == []
     assert (path.parent / "AUDIT_LEDGER.md").read_text(encoding="utf-8") == al.render(ledger)       # the rendered copy is current
@@ -171,6 +175,8 @@ def test_no_finding_ever_disappears_from_the_ledger():
     """Every id that was ever committed must still be there (an edit of the ledger source dropped one on 2026-12-10)."""
     import subprocess
     path = "reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json"
+    if not (ROOT / path).exists():
+        pytest.skip("local-only ledger records absent in public checkout")
     now = {f["id"] for f in json.load(open(ROOT / path, encoding="utf-8"))["findings"]}
     revs = subprocess.run(["git", "log", "--format=%h", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.split()
     for rev in revs:
@@ -281,7 +287,7 @@ def test_on_demand_test_evidence_is_needed_only_by_the_stages_whose_findings_nam
 
 
 def test_linux_evidence_uses_the_ledgers_tree_digest_formula():
-    spec2 = importlib.util.spec_from_file_location("ml", ROOT / "experiments" / "r9" / "v3" / "make_linux_test_evidence.py")
+    spec2 = importlib.util.spec_from_file_location("ml", ROOT / "tools" / "r9" / "v3" / "make_linux_test_evidence.py")
     ml = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(ml)
     import subprocess
     names = sorted(set(subprocess.run(["git", "ls-files", "--", *ml.TESTED], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")) - {""})

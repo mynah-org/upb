@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
-    "reuse_table", Path(__file__).resolve().parents[1] / "experiments" / "r9" / "acq" / "reuse" / "reuse_table.py")
+    "reuse_table", Path(__file__).resolve().parents[1] / "tools" / "r9" / "acq" / "reuse" / "reuse_table.py")
 rt = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rt)
 C = "upb_true_cfg2"

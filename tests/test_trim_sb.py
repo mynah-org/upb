@@ -1,5 +1,5 @@
 """Pure tests for the H1 speech-bounds trim builder helpers
-(experiments/r9/build_trim_manifests_sb.py): tail-energy guard rule and
+(tools/r9/build_trim_manifests_sb.py): tail-energy guard rule and
 fade-out. The trim decision itself is the sec.44 precedent `decide`
 (tested with its own suite); here we pin the new H1-specific logic:
 guard threshold semantics (loud tail -> verbatim, unknown -> verbatim)
@@ -12,9 +12,9 @@ import numpy as np
 import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(_REPO / "experiments" / "r9"))
+sys.path.insert(0, str(_REPO / "tools" / "r9"))
 _spec = importlib.util.spec_from_file_location(
-    "build_trim_manifests_sb", _REPO / "experiments" / "r9" / "build_trim_manifests_sb.py")
+    "build_trim_manifests_sb", _REPO / "tools" / "r9" / "build_trim_manifests_sb.py")
 sb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sb)
 

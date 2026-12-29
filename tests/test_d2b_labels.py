@@ -2,8 +2,7 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "reviews",
-                                "20261223_night"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "reviews", "20261223_night"))
 from d2b_labels import (build_vocab, collapse_greedy, encode_phones,  # noqa: E402
                         phone_error_rate)
 

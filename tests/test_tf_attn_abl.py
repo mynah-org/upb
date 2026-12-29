@@ -17,7 +17,7 @@ import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "tf_attn_abl", _REPO / "experiments" / "r9" / "next" / "tf_attn_abl.py")
+    "tf_attn_abl", _REPO / "tools" / "r9" / "next" / "tf_attn_abl.py")
 tf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tf)
 

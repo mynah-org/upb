@@ -1,4 +1,4 @@
-"""Pure tests for the TF v3 helpers in experiments/r9/next/tf_eos.py
+"""Pure tests for the TF v3 helpers in tools/r9/next/tf_eos.py
 (sec.64c paired Tend vs 0.5*Tend trim + silence continuation).
 
 Mutation targets (incl. reviews/20261222_tfrev3 findings):
@@ -18,7 +18,7 @@ import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "tf_eos", _REPO / "experiments" / "r9" / "next" / "tf_eos.py")
+    "tf_eos", _REPO / "tools" / "r9" / "next" / "tf_eos.py")
 tf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tf)
 

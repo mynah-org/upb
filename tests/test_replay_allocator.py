@@ -1,4 +1,4 @@
-"""experiments/prosody/replay_allocator.py: greedy minima, caps, fail-closed exits.
+"""tools/prosody/replay_allocator.py: greedy minima, caps, fail-closed exits.
 
 Hand-counted fixtures. Default config steps=100, batch=8, donor_share=.25
 -> 2 donor + 6 replay rows/step -> D = 600 replay draws (the 6000-draw law
@@ -21,8 +21,8 @@ def _load(name, rel):
     return mod
 
 
-ra = _load("replay_allocator", "experiments/prosody/replay_allocator.py")
-ea = _load("exposure_audit2_for_allocator_tests", "experiments/r9/next/exposure_audit2.py")
+ra = _load("replay_allocator", "tools/prosody/replay_allocator.py")
+ea = _load("exposure_audit2_for_allocator_tests", "tools/r9/next/exposure_audit2.py")
 
 Z = "zˤ"  # pharyngealised z (marked segment, single encoder key)
 

@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("rel", ROOT / "experiments" / "r9" / "next" / "make_relational_entries.py")
+spec = importlib.util.spec_from_file_location("rel", ROOT / "tools" / "r9" / "next" / "make_relational_entries.py")
 R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 E = R.entries()
 
@@ -27,7 +27,7 @@ def test_the_canary_is_a_short_run_that_can_never_pass_as_a_parent():
 
 def test_every_status_the_launcher_can_write_is_known_to_the_entries():
     import re
-    src = (ROOT / "experiments" / "r9" / "next" / "train_parent_map.py").read_text()
+    src = (ROOT / "tools" / "r9" / "next" / "train_parent_map.py").read_text()
     written = set(re.findall(r'"((?:COMPLETE|STOPPED_EARLY|STARTED|TRAINER_[A-Z_]+|FAILED_[A-Z_]+))"', src))
     assert written <= set(R.STATUSES), written - set(R.STATUSES)
     assert "COMPLETE" in E[0]["fail_statuses"] and "STOPPED_EARLY" in E[1]["fail_statuses"]

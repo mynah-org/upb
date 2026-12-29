@@ -1,4 +1,4 @@
-"""experiments/nc1/fetch.sh: a generation directory is published only when every file's SHA-256 equals the peer's.
+"""tools/nc1/fetch.sh: a generation directory is published only when every file's SHA-256 equals the peer's.
 The peer is a directory; `ssh` is a script on PATH that runs the remote command there and can be told to fail in
 the ways a real transfer fails. Each case runs the same scenario from a plain caller and from one with
 `set -euo pipefail` (third independent review: a failed pipe used to end such a caller before the quarantine)."""
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-FETCH = Path(__file__).resolve().parents[1] / "experiments" / "nc1" / "fetch.sh"
+FETCH = Path(__file__).resolve().parents[1] / "tools" / "nc1" / "fetch.sh"
 pytestmark = pytest.mark.skipif(not all(shutil.which(t) for t in ("bash", "tar", "sha256sum", "xargs")), reason="needs bash, tar, sha256sum")
 
 SSH = r'''#!/bin/bash

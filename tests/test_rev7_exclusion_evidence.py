@@ -1,4 +1,4 @@
-"""experiments/r9/next/rev7_exclusion_evidence.py: the revision-6 side and the comparison (pure Python)."""
+"""tools/r9/next/rev7_exclusion_evidence.py: the revision-6 side and the comparison (pure Python)."""
 import json
 import os
 import subprocess
@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOL = str(ROOT / "experiments" / "r9" / "next" / "rev7_exclusion_evidence.py")
+TOOL = str(ROOT / "tools" / "r9" / "next" / "rev7_exclusion_evidence.py")
 
 
 def test_the_revision_6_side_removes_rows_holding_the_item_at_any_length(tmp_path):

@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("filter_holdout", Path(__file__).parents[1] / "experiments/r9/v2/filter_holdout.py")
+spec = importlib.util.spec_from_file_location("filter_holdout", Path(__file__).parents[1] / "tools/r9/v2/filter_holdout.py")
 fh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fh)
 

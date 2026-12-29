@@ -1,4 +1,4 @@
-"""experiments/r9/exposure_contract.py: fail-closed effective-exposure contract.
+"""tools/r9/exposure_contract.py: fail-closed effective-exposure contract.
 
 Regression tests for the two measured defects (ledger SEQ46-01/02):
 - SEQ46-01: a mixed-language replay manifest + no --replay-languages override
@@ -21,7 +21,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "exposure_contract", REPO / "experiments" / "r9" / "exposure_contract.py")
+    "exposure_contract", REPO / "tools" / "r9" / "exposure_contract.py")
 ec = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ec)
 
@@ -60,7 +60,7 @@ def launcher(tmp_path, text=GOOD_LAUNCHER, name="run_train.sh"):
 def train_entry(replay, donor, *, donor_lang="es", args="", fields=None, env_extra=""):
     e = {"id": "SA-T-TRAIN", "status": "PENDING",
          "command": (f"{env_extra}UPB_REPLAY_MANIFEST={replay} UPB_DONOR_MANIFEST={donor} "
-                     f"UPB_DONOR_LANGUAGE={donor_lang} bash $HOME/upb/experiments/nc1/run.sh train "
+                     f"UPB_DONOR_LANGUAGE={donor_lang} bash $HOME/upb/tools/nc1/run.sh train "
                      f"{{run_dir}}/results.json ARM1 $HOME/parent.pt --steps 500 {args}")}
     if fields:
         e.update(fields)
@@ -199,7 +199,7 @@ def test_unresolved_launcher_default_fails_closed(tmp_path):
     donor = manifest(tmp_path, "d.jsonl", ["es"], per_lang=1)
     e = {"id": "SA-T-TRAIN", "status": "PENDING",
          "command": (f"UPB_DONOR_MANIFEST={donor} UPB_DONOR_LANGUAGE=es "
-                     "bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json ARM1 "
+                     "bash $HOME/upb/tools/nc1/run.sh train {run_dir}/results.json ARM1 "
                      "$HOME/parent.pt --steps 500 --replay-languages en")}
     rep = pre(tmp_path, e)  # no UPB_REPLAY_MANIFEST, no stage/default supplied
     assert rep["verdict"] == "FAIL"
@@ -463,9 +463,9 @@ def test_scanner_bounded_by_glob_and_max_arms(tmp_path):
 
 def test_module_loads_when_copied_outside_repo(tmp_path):
     # Worker smoke copies this tool to /tmp; module import must not assume
-    # the experiments/r9 depth (found by the dgx smoke, 2026-12-18).
+    # the tools/r9 depth (found by the dgx smoke, 2026-12-18).
     dest = tmp_path / "exposure_contract.py"
-    dest.write_bytes((REPO / "experiments" / "r9" / "exposure_contract.py").read_bytes())
+    dest.write_bytes((REPO / "tools" / "r9" / "exposure_contract.py").read_bytes())
     spec = importlib.util.spec_from_file_location("exposure_contract_tmp", str(dest))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)  # must not raise

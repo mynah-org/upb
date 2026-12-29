@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "experiments" / "r9" / "next"))
+sys.path.insert(0, str(ROOT / "tools" / "r9" / "next"))
 import unshared_modifier as um  # noqa: E402
 from shuffle_audit import _schema  # noqa: E402
 
@@ -52,7 +52,7 @@ def test_refusals():
 
 
 def test_a_partial_map_goes_on_a_hybrid_parent_only():
-    src = open(os.path.join(ROOT, "experiments", "r9", "next", "derive_shuffle_ckpt.py"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "tools", "r9", "next", "derive_shuffle_ckpt.py"), encoding="utf-8").read()
     ns: dict = {}
     exec(src[src.index("def check_partial"):src.index("def main")], ns)
     cp = ns["check_partial"]
@@ -64,7 +64,7 @@ def test_a_partial_map_goes_on_a_hybrid_parent_only():
 
 def test_a_partial_map_must_be_the_one_its_report_describes(tmp_path):
     import json
-    src = open(os.path.join(ROOT, "experiments", "r9", "next", "derive_shuffle_ckpt.py"), encoding="utf-8").read()
+    src = open(os.path.join(ROOT, "tools", "r9", "next", "derive_shuffle_ckpt.py"), encoding="utf-8").read()
     ns: dict = {"json": json}
     exec(src[src.index("def check_report"):src.index("def main")], ns)
     cr = ns["check_report"]

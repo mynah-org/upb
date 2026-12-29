@@ -1,8 +1,8 @@
-"""experiments/prosody/retention_curves.py: retention/acquisition tables + pre-registered gates.
+"""tools/prosody/retention_curves.py: retention/acquisition tables + pre-registered gates.
 
 The paired statistic is STIT's in production; here a deterministic fake stit.paired.compare is
 injected into sys.modules BEFORE retention_curves is imported (retention_curves resolves the compare
-callable at call time and delegates all paired mathematics to experiments/nc1/paired_recognition.py,
+callable at call time and delegates all paired mathematics to tools/nc1/paired_recognition.py,
 which expects compare(pairs, kind=..., interval=..., boot=...) -> mean_change/interval95/p_sign/counts).
 The fake mirrors the unit = sentence averaging of the real core and uses a [min, max] interval over the
 per-unit differences, so uniform fixtures give collapsed, exactly known intervals.
@@ -84,7 +84,7 @@ def _stub_stit_paired():
             sys.modules[key] = saved
 
 _spec = importlib.util.spec_from_file_location(
-    "retention_curves", REPO / "experiments/prosody/retention_curves.py")
+    "retention_curves", REPO / "tools/prosody/retention_curves.py")
 rc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rc)
 
@@ -157,7 +157,7 @@ def _run(tmp_path, scenario, *, arms=("better", "worse"), gates=None, probes=(),
 def test_stub_compare_is_resolved_and_paired_module_is_imported_by_path():
     assert rc.load_compare() is _fake_compare
     paired = rc.load_paired_module()
-    assert paired.__file__.endswith("experiments/nc1/paired_recognition.py")
+    assert paired.__file__.endswith("tools/nc1/paired_recognition.py")
     assert callable(paired.items_of) and callable(paired.pair)
 
 

@@ -75,3 +75,9 @@ reviews/20261227_overview_final/pages/
 reviews/*/evidence/
 reviews/*/out/
 reviews/*/raw/
+
+# Local-only research artifacts (never publish; see AGENTS.md)
+experiments/
+reviews/
+EXPERIMENTS.jsonl
+EXPERIMENTS.md

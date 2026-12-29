@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "experiments" / "r9" / "next" / f"make_{name}_entries.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / "r9" / "next" / f"make_{name}_entries.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     return m
 

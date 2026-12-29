@@ -1,4 +1,4 @@
-"""Pure-CPU tests for experiments/prosody/eos_temporal_stress.py (synthetic fixtures only)."""
+"""Pure-CPU tests for tools/prosody/eos_temporal_stress.py (synthetic fixtures only)."""
 import importlib.util
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ def load(name, path):
     return mod
 
 
-ets = load("eos_temporal_stress_under_test", "experiments/prosody/eos_temporal_stress.py")
+ets = load("eos_temporal_stress_under_test", "tools/prosody/eos_temporal_stress.py")
 P, F, A = ets.PASS, ets.FAIL, ets.ABSTAIN
 
 

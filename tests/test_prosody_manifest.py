@@ -15,8 +15,8 @@ def load(name, path):
     return mod
 
 
-builder = load("prosody_manifest", "experiments/prosody/build_manifest.py")
-sidecar = load("g1_sidecar", "experiments/prosody/build_g1_sidecar.py")
+builder = load("prosody_manifest", "tools/prosody/build_manifest.py")
+sidecar = load("g1_sidecar", "tools/prosody/build_g1_sidecar.py")
 
 
 def _fixture(tmp_path):

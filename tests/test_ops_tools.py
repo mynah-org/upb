@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-V3 = ROOT / "experiments" / "r9" / "v3"
+V3 = ROOT / "tools" / "r9" / "v3"
 
 
 def sh(*args):
@@ -28,7 +28,7 @@ def test_wait_files_passes_only_on_a_passing_status(tmp_path):                  
 
 
 def qretry(queue, *ids):
-    return subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "qretry.py"), str(queue), "test", *ids], capture_output=True, text=True)
+    return subprocess.run([sys.executable, str(ROOT / "tools" / "r9" / "qretry.py"), str(queue), "test", *ids], capture_output=True, text=True)
 
 
 def test_qretry_never_releases_a_hold_and_returns_gated_entries_behind_their_gate(tmp_path):    # NA-D11
@@ -46,7 +46,7 @@ def test_qretry_never_releases_a_hold_and_returns_gated_entries_behind_their_gat
 
 
 def test_rewire_helper_refuses_to_run(tmp_path):                                    # NQ-F11
-    r = subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "ops" / "rewire_smoke_hybrid2_20261210.py"), str(tmp_path / "q.json")],
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "r9" / "ops" / "rewire_smoke_hybrid2_20261210.py"), str(tmp_path / "q.json")],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "must not be run" in r.stderr and not list(tmp_path.iterdir())
 
@@ -116,7 +116,7 @@ def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path)
     q.write_text(json.dumps(entries))
 
     def release(*ids):
-        return subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "qrelease.py"), str(q), str(gate), "R10_RELEASE", str(ledger), "LEDGER", *ids],
+        return subprocess.run([sys.executable, str(ROOT / "tools" / "r9" / "qrelease.py"), str(q), str(gate), "R10_RELEASE", str(ledger), "LEDGER", *ids],
                               capture_output=True, text=True).returncode
 
     for bad in ({"status": "FAILED", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())},

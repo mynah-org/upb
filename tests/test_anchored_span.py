@@ -1,8 +1,8 @@
-"""Pure tests for experiments/prosody/anchored_span.py (Track C v2)."""
+"""Pure tests for tools/prosody/anchored_span.py (Track C v2)."""
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "prosody"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "prosody"))
 
 import pytest  # noqa: E402
 from anchored_span import (  # noqa: E402

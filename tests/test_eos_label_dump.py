@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "experiments" / "r9" / "next"))
-spec = importlib.util.spec_from_file_location("eos_label_dump", ROOT / "experiments" / "r9" / "next" / "eos_label_dump.py")
+sys.path.insert(0, str(ROOT / "tools" / "r9" / "next"))
+spec = importlib.util.spec_from_file_location("eos_label_dump", ROOT / "tools" / "r9" / "next" / "eos_label_dump.py")
 E = importlib.util.module_from_spec(spec); spec.loader.exec_module(E)
 
 

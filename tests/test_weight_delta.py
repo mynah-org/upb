@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/weight_delta.py.
+"""Pure tests for tools/prosody/weight_delta.py.
 
 Synthetic numpy state dicts only: no torch checkpoint files, no torch
 import at module level. The torch loader (load_checkpoint) is therefore
@@ -36,7 +36,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/weight_delta.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/weight_delta.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "import upbn", "from upbn")), line
 

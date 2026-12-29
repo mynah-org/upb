@@ -18,7 +18,7 @@ directory with `stage.sh`. Until the probe scorer and the STIT revision are show
 | campaign tree (`$R9`), deployed and hash-pinned | `$STAGE/regression/upb_native_r9` (`v2/` evaluator, `v3/` gate tools, `acq/`, `runs/`, `panels/`, `audit/`) |
 | queues | `~/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json` (worker 1), `…dgx2r9z.json` (worker 2) |
 | CPU wrapper (memory guard, the right Python) | `$STAGE/cpu.sh SCRIPT ARGS` |
-| staging of unvalidated code | `$STAGE/gap_cycle_20261211` (created by `experiments/r9/next/validation/stage.sh`) |
+| staging of unvalidated code | `$STAGE/gap_cycle_20261211` (created by `tools/r9/next/validation/stage.sh`) |
 
 ## Rules
 - One GPU job per machine, only through the queue. An entry is `PENDING` or `HELD`; training stages are released by
@@ -42,7 +42,7 @@ directory with `stage.sh`. Until the probe scorer and the STIT revision are show
   edit a deployed pinned file, run a model outside the queue (CPU model runs go through `cpu.sh`).
 - **Memory**: large loads can freeze a machine (unified memory): lean loaders and the page-cache guard on every large
   job. **Disk**: at least 100 GB free; an arm writes about 4-13 GB.
-- **Recovery after a power cut or a dead lane**: `experiments/r9/power_recover.sh`, `start_worker.sh`,
+- **Recovery after a power cut or a dead lane**: `tools/r9/power_recover.sh`, `start_worker.sh`,
   `night/night_keeper.sh` (cron). Known open points of these tools: ledger findings L3-*, L4-*, LO-* (triage:
   `../reviews/20261211_afternoon/LEDGER_TRIAGE.md`, group DEPLOY).
 - Queues run without the development machine. What does NOT yet run without it: deciding, generating and releasing

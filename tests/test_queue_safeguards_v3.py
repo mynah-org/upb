@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = ROOT / "scripts" / "queue_worker.py"
-R9 = ROOT / "experiments" / "r9"
+R9 = ROOT / "tools" / "r9"
 
 
 def load(path, name):

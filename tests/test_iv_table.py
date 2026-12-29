@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("iv_table", ROOT / "experiments" / "r9" / "next" / "iv_table.py")
+spec = importlib.util.spec_from_file_location("iv_table", ROOT / "tools" / "r9" / "next" / "iv_table.py")
 T = importlib.util.module_from_spec(spec); spec.loader.exec_module(T)
 PAIR = "zˤ|z"
 

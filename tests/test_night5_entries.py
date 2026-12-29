@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("night5", ROOT / "experiments" / "r9" / "next" / "make_night5_entries.py")
+spec = importlib.util.spec_from_file_location("night5", ROOT / "tools" / "r9" / "next" / "make_night5_entries.py")
 N = importlib.util.module_from_spec(spec); spec.loader.exec_module(N)
 W1, W2 = N.worker1(), N.worker2()
 ALL = W1 + W2

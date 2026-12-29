@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/derive_transplant.py.
+"""Pure tests for tools/prosody/derive_transplant.py.
 
 Synthetic plain-dict payloads only (nested lists as tensor values): no
 torch checkpoint files, no torch import -- the torch IO path needs a
@@ -16,7 +16,7 @@ import pytest
 from experiments.prosody import derive_transplant as dt
 
 REPO = Path(__file__).resolve().parents[1]
-SCRIPT = REPO / "experiments/prosody/derive_transplant.py"
+SCRIPT = REPO / "tools/prosody/derive_transplant.py"
 
 
 # --- import discipline -------------------------------------------------------

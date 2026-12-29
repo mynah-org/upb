@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments/prosody/boundary_gaps.py"
+SCRIPT = ROOT / "tools/prosody/boundary_gaps.py"
 
 
 def load():

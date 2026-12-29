@@ -1,4 +1,4 @@
-"""experiments/prosody/exposure_replay.py: expected draws, epoch bounds, label honesty.
+"""tools/prosody/exposure_replay.py: expected draws, epoch bounds, label honesty.
 
 Tiny fixtures with hand-counted encoder segments (exposure_audit2 keys()):
 donor rows (fr): azi / azˤa / zˤz(+phonemes zˤ) / aa  ->  a=5, z=2, i=1, zˤ=3
@@ -13,7 +13,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "exposure_replay", REPO / "experiments/prosody/exposure_replay.py")
+    "exposure_replay", REPO / "tools/prosody/exposure_replay.py")
 er = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(er)
 

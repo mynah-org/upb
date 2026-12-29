@@ -8,7 +8,7 @@ ROOT = Path(__file__).parents[1]
 
 def load():
     spec = importlib.util.spec_from_file_location(
-        "gem_interval", ROOT / "experiments/prosody/gem_interval.py")
+        "gem_interval", ROOT / "tools/prosody/gem_interval.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

@@ -1,4 +1,4 @@
-"""Tests for experiments/prosody/artifact_index.py.
+"""Tests for tools/prosody/artifact_index.py.
 
 Synthetic fixture trees only (fake recognition/provenance JSON, dummy .pt
 bytes): the indexer must never need a real worker tree, and hashing is
@@ -93,7 +93,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_heavy_imports_in_source():
-    src = (REPO / "experiments/prosody/artifact_index.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/artifact_index.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "import numpy", "import upbn")), line
 

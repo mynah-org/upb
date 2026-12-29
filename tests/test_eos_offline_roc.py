@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/eos_offline_roc.py (synthetic traces, no model).
+"""Pure tests for tools/prosody/eos_offline_roc.py (synthetic traces, no model).
 
 Run on the dev machine: python3 -m pytest -q tests/test_eos_offline_roc.py
 numpy is used only in the optional .npz loader test; everything else is lists.

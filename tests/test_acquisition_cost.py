@@ -1,4 +1,4 @@
-"""experiments/prosody/acquisition_cost.py: cost curves + first all-gates pass.
+"""tools/prosody/acquisition_cost.py: cost curves + first all-gates pass.
 
 Retention fixtures are hand-built retention_curves reports (schema
 upb-retention-curves/1) -- the tool under test must evaluate the caller's
@@ -14,7 +14,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "acquisition_cost", REPO / "experiments/prosody/acquisition_cost.py")
+    "acquisition_cost", REPO / "tools/prosody/acquisition_cost.py")
 ac = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ac)
 

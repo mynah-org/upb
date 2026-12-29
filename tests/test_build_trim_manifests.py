@@ -1,4 +1,4 @@
-"""Pure tests for the sec44 trim rule in experiments/r9/build_trim_manifests.py.
+"""Pure tests for the sec44 trim rule in tools/r9/build_trim_manifests.py.
 
 Synthetic durations only (no audio, no STIT).  The boundary cases pin the
 measured night-5 precedent: trim iff the saving beyond the +0.15 s pad is
@@ -9,7 +9,7 @@ import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments/r9/build_trim_manifests.py"
+SCRIPT = ROOT / "tools/r9/build_trim_manifests.py"
 
 
 def load():

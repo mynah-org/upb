@@ -1,4 +1,4 @@
-"""Pure-CPU tests for experiments/prosody/challenge_generator.py (no torch, no I/O off tmp)."""
+"""Pure-CPU tests for tools/prosody/challenge_generator.py (no torch, no I/O off tmp)."""
 import hashlib
 import importlib.util
 import json
@@ -18,7 +18,7 @@ def load(name, path):
     return mod
 
 
-cg = load("challenge_generator_under_test", "experiments/prosody/challenge_generator.py")
+cg = load("challenge_generator_under_test", "tools/prosody/challenge_generator.py")
 
 
 def _write_jsonl(path: Path, rows) -> Path:

@@ -1,9 +1,9 @@
-"""Regression cases of the calibrated identity rule used by the readouts (experiments/r9/next/identity_calib.py;
+"""Regression cases of the calibrated identity rule used by the readouts (tools/r9/next/identity_calib.py;
 ledger D12-15). The reusable successor lives in STIT (stit.identity) with the same cases."""
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import identity_calib as C  # noqa: E402
 
 

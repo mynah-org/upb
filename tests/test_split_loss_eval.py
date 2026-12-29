@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/split_loss_eval.py (Neon Q6 discriminator).
+"""Pure tests for tools/prosody/split_loss_eval.py (Neon Q6 discriminator).
 
 No torch: the loss is faked through the aggregation layer's injected
 ``batch_loss_fn``, and CLI validation must fail closed before any torch import.
@@ -36,7 +36,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/split_loss_eval.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/split_loss_eval.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch", "from upbn", "import upbn")), line
 

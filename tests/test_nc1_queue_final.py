@@ -1,11 +1,11 @@
-"""experiments/nc1/queue_final.py: a waiting readout must not take an empty or foreign listing for "finished"."""
+"""tools/nc1/queue_final.py: a waiting readout must not take an empty or foreign listing for "finished"."""
 import importlib.util
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-spec_ = importlib.util.spec_from_file_location("queue_final", REPO / "experiments/nc1/queue_final.py")
+spec_ = importlib.util.spec_from_file_location("queue_final", REPO / "tools/nc1/queue_final.py")
 qf = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(qf)
 SPEC = {"tag": "ema", "entries": [{"id": "A-ZX"}, {"id": "A-PV"}]}
 

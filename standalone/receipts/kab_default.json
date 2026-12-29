@@ -8,4 +8,4 @@
  "speaker_disjoint_train_eval": "enforced by the trainer (train / dev speaker overlap is a hard error)",
  "labels": "regression/kab_acq/kab_g2p.py rule G2P (own code); spirantisation-flagged tokens are not scored by the probes",
  "not_verified_here": "the Common Voice release tarball hash (audio was fetched 2026-12-03, see data/kab_raw/fetch_audio.log)",
- "note": "Receipt of the DEFAULT donor set of the standalone launcher (the campaign's Kabyle manifests, identical on both workers on 2026-12-12 by these hashes). It replaces, for new runs, experiments/r9/v3/DONOR_RECEIPT.json, which has no manifest hash and is kept as the record copied into earlier runs."}
+ "note": "Receipt of the DEFAULT donor set of the standalone launcher (the campaign's Kabyle manifests, identical on both workers on 2026-12-12 by these hashes). It replaces, for new runs, tools/r9/v3/DONOR_RECEIPT.json, which has no manifest hash and is kept as the record copied into earlier runs."}

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "r9" / "next"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "r9" / "next"))
 import exposure_audit2 as ea  # noqa: E402
 import holdouts  # noqa: E402
 

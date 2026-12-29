@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-TOOL = Path(__file__).resolve().parents[1] / "experiments" / "r9" / "qredepend.py"
+TOOL = Path(__file__).resolve().parents[1] / "tools" / "r9" / "qredepend.py"
 
 
 def run(q, *args):

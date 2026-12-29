@@ -5,7 +5,7 @@ from pathlib import Path
 import unicodedata
 
 
-MODULE_PATH = Path(__file__).parents[1] / "experiments/prosody/compare_g1_ipa_frontends.py"
+MODULE_PATH = Path(__file__).parents[1] / "tools/prosody/compare_g1_ipa_frontends.py"
 SPEC = importlib.util.spec_from_file_location("compare_g1_ipa_frontends", MODULE_PATH)
 compare = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

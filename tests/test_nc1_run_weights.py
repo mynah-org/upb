@@ -1,4 +1,4 @@
-"""experiments/nc1/run.sh: raw and EMA generations never share a directory (UPB_GEN_WEIGHTS=ema <-> arm *-EMA)."""
+"""tools/nc1/run.sh: raw and EMA generations never share a directory (UPB_GEN_WEIGHTS=ema <-> arm *-EMA)."""
 import json
 import os
 import shutil
@@ -17,9 +17,9 @@ PANEL_SHA = "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711"  
 
 
 def tree(tmp_path):
-    (tmp_path / "experiments/nc1").mkdir(parents=True)
+    (tmp_path / "tools/nc1").mkdir(parents=True)
     (tmp_path / "standalone").mkdir()
-    shutil.copy(REPO / "experiments/nc1/run.sh", tmp_path / "experiments/nc1/run.sh")
+    shutil.copy(REPO / "tools/nc1/run.sh", tmp_path / "tools/nc1/run.sh")
     rt = tmp_path / "rt"
     (tmp_path / "standalone/env.sh").write_text(
         f'UPB_RUNTIME="{rt}"; UPB_LEDGER="{tmp_path}/a/b/L.json"; UPB_STAGE="{tmp_path}/stage"; UPB_PY=python3; UPB_REPO="{tmp_path}"\n'
@@ -31,7 +31,7 @@ def tree(tmp_path):
     (tmp_path / "standalone/run_generate.sh").write_text(stub)
     pan = tmp_path / "stage/regression/upb_native_r9/panels"; pan.mkdir(parents=True)
     (pan / "panel_test8.jsonl").write_text("x\n")
-    run_sh = tmp_path / "experiments/nc1/run.sh"       # the pinned hash of the preservation panel -> the stand-in panel's
+    run_sh = tmp_path / "tools/nc1/run.sh"       # the pinned hash of the preservation panel -> the stand-in panel's
     import hashlib
     run_sh.write_text(run_sh.read_text().replace(PANEL_SHA, hashlib.sha256(b"x\n").hexdigest()))
     (tmp_path / "standalone/run_score.sh").write_text('#!/usr/bin/env bash\ntouch "$1/scored"\n')
@@ -45,7 +45,7 @@ def run(tmp_path, step, args, weights=None, records=None):
     if weights is not None:
         env["UPB_GEN_WEIGHTS"] = weights
     res = tmp_path / f"res_{len(list(tmp_path.glob('res_*.json')))}.json"
-    p = subprocess.run([BASH, str(tmp_path / "experiments/nc1/run.sh"), step, str(res), *args], env=env, capture_output=True, text=True)
+    p = subprocess.run([BASH, str(tmp_path / "tools/nc1/run.sh"), step, str(res), *args], env=env, capture_output=True, text=True)
     return p.returncode, json.loads(res.read_text())
 
 
@@ -156,9 +156,9 @@ def test_entries_expand_the_home_prefix_and_refuse_another_variable(tmp_path):
     import sys
     spec = {"tag": "t", "entries": [{"id": "A", "step": "gen", "args": ["K0-EMA", "$HOME/x/ck.pt", "zx", "$HOME/p.jsonl"], "env": {"UPB_GEN_WEIGHTS": "ema"}, "gpu_h": 0.1}]}
     f = tmp_path / "s.json"; f.write_text(json.dumps(spec))
-    out = subprocess.run([sys.executable, str(REPO / "experiments/nc1/entries.py"), str(f)], capture_output=True, text=True)
+    out = subprocess.run([sys.executable, str(REPO / "tools/nc1/entries.py"), str(f)], capture_output=True, text=True)
     cmd = json.loads(out.stdout)[0]["command"]
     assert "$" not in cmd and os.path.expanduser("~") + "/x/ck.pt" in cmd and cmd.startswith("UPB_GEN_WEIGHTS=ema UPB_STAGE_ESTIMATE_H=0.1 ")
     spec["entries"][0]["args"][1] = "$STAGE/ck.pt"; f.write_text(json.dumps(spec))
-    out = subprocess.run([sys.executable, str(REPO / "experiments/nc1/entries.py"), str(f)], capture_output=True, text=True)
+    out = subprocess.run([sys.executable, str(REPO / "tools/nc1/entries.py"), str(f)], capture_output=True, text=True)
     assert out.returncode != 0 and "unexpanded" in out.stderr

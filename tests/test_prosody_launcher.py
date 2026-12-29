@@ -10,10 +10,10 @@ ROOT = Path(__file__).parents[1]
 
 def _sandbox(tmp_path: Path) -> tuple[Path, Path, Path, Path]:
     repo = tmp_path / "repo"
-    (repo / "experiments/prosody").mkdir(parents=True)
+    (repo / "tools/prosody").mkdir(parents=True)
     (repo / "standalone").mkdir()
     (repo / "upbn").mkdir()
-    shutil.copy(ROOT / "experiments/prosody/run_train.sh", repo / "experiments/prosody/run_train.sh")
+    shutil.copy(ROOT / "tools/prosody/run_train.sh", repo / "tools/prosody/run_train.sh")
     (repo / "upbn/core.py").write_text("# source\n")
     (repo / "runtime").mkdir()
     (repo / "runtime/cpe").mkdir(parents=True)
@@ -67,7 +67,7 @@ def _run(tmp_path: Path, steps: str | None):
         env.pop("UPB_PROSODY_STEPS", None)
     else:
         env["UPB_PROSODY_STEPS"] = steps
-    result = subprocess.run([str(repo / "experiments/prosody/run_train.sh"), str(run), "hybrid_v3",
+    result = subprocess.run([str(repo / "tools/prosody/run_train.sh"), str(run), "hybrid_v3",
                              str(train), str(dev), str(receipt), "none"], env=env,
                             text=True, capture_output=True)
     return result, run, Path(env["UPB_FAKE_ARGS"]), Path(env["UPB_FAKE_GATE"])

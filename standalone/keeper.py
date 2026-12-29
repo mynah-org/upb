@@ -10,10 +10,10 @@ It starts the queue worker when, and only when, ALL of this holds; otherwise it 
      /proc/locks, never taken: a probe that takes the lock can make a worker that is just starting refuse itself;
   4. no tmux session of the worker exists (a session without the lock is a worker starting or stopping: wait; after
      WAIT_LIMIT_S of that it is reported, not acted on);
-  5. no job of the lane is alive without its worker (experiments/r9/qlive.py: job lock, control group, process group
+  5. no job of the lane is alive without its worker (tools/r9/qlive.py: job lock, control group, process group
      of the last child) and the worker's last heartbeat does not say RUNNING;
   6. the queue file parses and no entry is RUNNING. An entry left RUNNING by a dead worker is an ORPHAN: this tool
-     never decides what happened to it (experiments/r9/qrecover.py and qstale.py do) and never starts beside it;
+     never decides what happened to it (tools/r9/qrecover.py and qstale.py do) and never starts beside it;
   7. the queue holds an entry the worker would admit now (queue_worker's own dependency pass and admission, on a
      copy, from the repository's directory as the worker runs; HELD is never admissible; the queue is not written);
   8. the disk has the free space the launchers require (the smaller of the runtime's and the queue's file systems);
@@ -63,7 +63,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "experiments" / "r9"))
+sys.path.insert(0, str(HERE.parent / "tools" / "r9"))
 import qlive  # noqa: E402
 import queue_worker as QW  # noqa: E402
 

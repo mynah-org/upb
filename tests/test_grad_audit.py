@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/grad_audit.py (no torch model, no GPU, no worker).
+"""Pure tests for tools/prosody/grad_audit.py (no torch model, no GPU, no worker).
 
 Run on the dev machine: python3 -m pytest -q tests/test_grad_audit.py
 The torch runner is smoke-validated by the coordinator on a worker, not here.
@@ -28,7 +28,7 @@ def test_module_imports_without_torch():
 
 
 def test_no_top_level_torch_import_in_source():
-    src = (REPO / "experiments/prosody/grad_audit.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/grad_audit.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import torch", "from torch")), line
 

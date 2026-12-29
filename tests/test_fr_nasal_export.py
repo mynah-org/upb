@@ -6,7 +6,7 @@ ROOT = Path(__file__).parents[1]
 
 def load():
     spec = importlib.util.spec_from_file_location(
-        "fr_nasal_export", ROOT / "experiments/prosody/fr_nasal_export.py")
+        "fr_nasal_export", ROOT / "tools/prosody/fr_nasal_export.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

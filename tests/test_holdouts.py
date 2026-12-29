@@ -1,10 +1,10 @@
-"""Tests of the holdout registry gate and of the plain-twin panel builder (experiments/r9/next)."""
+"""Tests of the holdout registry gate and of the plain-twin panel builder (tools/r9/next)."""
 import os
 import sys
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next"))
 import build_twin_panel as tw  # noqa: E402
 import holdouts as ho  # noqa: E402
 

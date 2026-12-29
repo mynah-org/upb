@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/dataset_registry.py.
+"""Pure tests for tools/prosody/dataset_registry.py.
 
 Synthetic fixtures only: no network, no workers, no torch, no model or
 audio loads. The tool is stdlib-only.
@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments" / "prosody" / "dataset_registry.py"
+SCRIPT = ROOT / "tools" / "prosody" / "dataset_registry.py"
 sys.path.insert(0, str(ROOT))
 
 _spec = importlib.util.spec_from_file_location("dataset_registry", SCRIPT)

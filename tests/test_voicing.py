@@ -6,7 +6,7 @@ import pytest
 
 np = pytest.importorskip("numpy")
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("voicing", ROOT / "experiments" / "r9" / "next" / "voicing.py")
+spec = importlib.util.spec_from_file_location("voicing", ROOT / "tools" / "r9" / "next" / "voicing.py")
 V = importlib.util.module_from_spec(spec); spec.loader.exec_module(V)
 SR = 16000
 RNG = np.random.default_rng(0)

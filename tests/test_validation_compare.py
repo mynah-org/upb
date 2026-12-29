@@ -1,10 +1,10 @@
-"""Tests of the validation comparison tools (experiments/r9/next/validation)."""
+"""Tests of the validation comparison tools (tools/r9/next/validation)."""
 import hashlib
 import json
 import os
 import sys
 
-V = os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next", "validation")
+V = os.path.join(os.path.dirname(__file__), "..", "tools", "r9", "next", "validation")
 sys.path.insert(0, V)
 import eos_dump_check as dc  # noqa: E402
 import iv_compare as ic  # noqa: E402

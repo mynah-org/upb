@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "r9" / "next"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "r9" / "next"))
 import eos_fit_adapter as fa  # noqa: E402
 
 IDX = [{"condition": "c", "filename": f"f{i}", "seed": 11, "language": "kab", "speaker": f"s{i}", "ipa": f"text {i}", "file": f"dump/{i}.npz"} for i in range(4)]

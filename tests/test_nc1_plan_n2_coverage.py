@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_the_plan_holds_every_ema_arm_with_a_z_panel_in_the_specifications():
-    plan = json.load(open(ROOT / "experiments" / "nc1" / "plan_n2.json"))["arms"]
+    plan = json.load(open(ROOT / "tools" / "nc1" / "plan_n2.json"))["arms"]
     specs = glob.glob(str(ROOT / "reviews" / "20261213_n2" / "specs" / "spec_*.json"))
     assert specs
     arms = set()

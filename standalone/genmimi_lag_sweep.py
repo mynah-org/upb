@@ -19,7 +19,7 @@ LAG CONVENTION (binding for every output of this tool):
   Edge frames with no partner are dropped, not padded.
 
 PROBE: one standardized ridge per broad class, one-vs-rest, exactly
-the repo sibling form (experiments/r9/next/residual_head_screen.py
+the repo sibling form (tools/r9/next/residual_head_screen.py
 class Ridge, lam=10.0 default): standardize by train mean/std (sd
 floor 1e-12 -> 1.0), solve (Xn^T Xn + lam I) w = Xn^T (y - mean_y) via
 np.linalg.solve with lstsq fallback. AUC is the tie-averaged rank AUC

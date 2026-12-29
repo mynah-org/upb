@@ -1,4 +1,4 @@
-"""Tensor tests of experiments/r9/next/intervene.py on random-weight encoders. Model code: run on a worker (CPU),
+"""Tensor tests of tools/r9/next/intervene.py on random-weight encoders. Model code: run on a worker (CPU),
 never on the laptop:  UPB_MODEL_TESTS=1 python -m pytest tests/test_intervene_torch.py"""
 import os
 import sys
@@ -10,7 +10,7 @@ if os.environ.get("UPB_MODEL_TESTS") != "1":
 torch = pytest.importorskip("torch")
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "r9", "next"))
 import intervene as iv  # noqa: E402
 from upbn import schema_v3 as v3  # noqa: E402
 from upbn.encoder import EncoderConfig, UPBEncoder  # noqa: E402

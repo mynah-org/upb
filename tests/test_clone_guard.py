@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "experiments" / "nc1"))
+sys.path.insert(0, str(REPO / "tools" / "nc1"))
 import clone_guard as cg  # noqa: E402
 import entry_preflight as pf  # noqa: E402
 
@@ -38,7 +38,7 @@ def gen_entry(ckpt=DONOR_CK, env_rev=None, pos_rev=None, eid="SA-G1AR4DONOR-GEN"
     rev = f" {pos_rev}" if pos_rev else ""
     return {
         "id": eid, "status": "PENDING",
-        "command": (f"{env}bash {HOME}/upb/experiments/nc1/run.sh gen "
+        "command": (f"{env}bash {HOME}/upb/tools/nc1/run.sh gen "
                     f"{{run_dir}}/results.json {arm} {ckpt} arv {HOME}/panel.jsonl{rev}"),
         "result_file": "{run_dir}/results.json",
         "depends": [], "allow_dependency_status": ["PASS"],
@@ -48,7 +48,7 @@ def gen_entry(ckpt=DONOR_CK, env_rev=None, pos_rev=None, eid="SA-G1AR4DONOR-GEN"
 def score_entry(eid, gen_id):
     return {
         "id": eid, "status": "PENDING",
-        "command": (f"bash {HOME}/upb/experiments/nc1/preserve_score.sh "
+        "command": (f"bash {HOME}/upb/tools/nc1/preserve_score.sh "
                     f"TAMIL1G1AR4DONOR-EMA@{HOME}/upb-runtime/exp/nc1/"
                     f"TAMIL1G1AR4DONOR-EMA/gen_arv > {{run_dir}}/preserve.log 2>&1"),
         "result_file": "{run_dir}/results.json",
@@ -146,7 +146,7 @@ def test_d2_preflight_refuses_conflicting_bundle_slots(tmp_path):
 # ---------------------------------------------------------------------------
 
 def test_d3_naive_replace_leaves_double_braces_guard_renders_worker_pass():
-    stored = ("bash $HOME/upb/experiments/nc1/preserve_score.sh A@G "
+    stored = ("bash $HOME/upb/tools/nc1/preserve_score.sh A@G "
               "> {run_dir}/preserve.log 2>&1; "
               "python3 -c 'import json,sys; json.dump({{\"status\":\"COMPLETE\"}},open(sys.argv[1],\"w\"))' "
               "{run_dir}/results.json")

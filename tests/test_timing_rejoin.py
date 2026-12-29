@@ -1,4 +1,4 @@
-"""Dataset timing re-join contract (reviews/20261223_mac_research/timing_rejoin.py).
+"""Dataset timing re-join contract (tools/mac_research/timing_rejoin.py).
 
 The reference harness is the executable form of DATASET_CONTRACT_DESIGN.md.
 These tests pin its fail-closed statuses so a future builder copying the

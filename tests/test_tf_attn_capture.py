@@ -1,4 +1,4 @@
-"""Pure CPU tests for the D4 attention capture in experiments/r9/next/tf_attn.py.
+"""Pure CPU tests for the D4 attention capture in tools/r9/next/tf_attn.py.
 
 No model, checkpoint or GPU: a mock SDPA function records its calls
 and returns a sentinel; the mock attention namespace is a plain
@@ -21,7 +21,7 @@ import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "tf_attn", _REPO / "experiments" / "r9" / "next" / "tf_attn.py")
+    "tf_attn", _REPO / "tools" / "r9" / "next" / "tf_attn.py")
 tf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tf)
 

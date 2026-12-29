@@ -1,4 +1,4 @@
-"""experiments/nc1/paired_weights.py: paired discordance of two generations of the same items."""
+"""tools/nc1/paired_weights.py: paired discordance of two generations of the same items."""
 import importlib.util
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("paired_weights", REPO / "experiments/nc1/paired_weights.py")
+spec = importlib.util.spec_from_file_location("paired_weights", REPO / "tools/nc1/paired_weights.py")
 pw = importlib.util.module_from_spec(spec); spec.loader.exec_module(pw)
 
 
@@ -45,7 +45,7 @@ def test_outcomes_follow_the_joint_table_definitions():
 
 
 def test_counts_equal_the_joint_table_on_the_same_rows_also_for_a_three_part_contrast():
-    jt_spec = importlib.util.spec_from_file_location("joint_table", REPO / "experiments/r9/next/joint_table.py")
+    jt_spec = importlib.util.spec_from_file_location("joint_table", REPO / "tools/r9/next/joint_table.py")
     jt = importlib.util.module_from_spec(jt_spec); jt_spec.loader.exec_module(jt)
     rows = [tok("a", 0, "q", 1.0, "q", pair="q|k"), tok("a", 1, "q", 1.0, "k", pair="q|k"), tok("a", 2, "q", -1.0, "q", pair="q|k"), tok("a", 3, "qː", 2.0, "q", pair="q|k"),
             tok("a", 4, "q", 2.0, None, op="del", pair="q|k"), tok("a", 5, "q", None, "q", pair="q|k"), tok("a", 6, "q", 3.0, None, op=None, pair="q|k"),

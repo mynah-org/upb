@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("audit_pool", Path(__file__).parents[1] / "experiments/r9/v2/audit_pool.py")
+spec = importlib.util.spec_from_file_location("audit_pool", Path(__file__).parents[1] / "tools/r9/v2/audit_pool.py")
 ap = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ap)
 

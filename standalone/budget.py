@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GPU-hour guard for standalone work: the campaign's guard (experiments/r9/v3/budget_guard.py, unchanged) fed with
+"""GPU-hour guard for standalone work: the campaign's guard (tools/r9/v3/budget_guard.py, unchanged) fed with
 BOTH kinds of queue on BOTH machines — campaign lanes and standalone queues — and the owner's authorisation file.
 
 usage: budget.py STAGE_ESTIMATE_H OUT.json          exit 0 = the stage fits under the ceiling; anything else = refuse
@@ -66,7 +66,7 @@ def main(a):
     env = os.environ
     rt = env["UPB_RUNTIME"]
     here = os.path.dirname(os.path.abspath(__file__))
-    spec = importlib.util.spec_from_file_location("budget_guard", os.path.join(os.path.dirname(here), "experiments", "r9", "v3", "budget_guard.py"))
+    spec = importlib.util.spec_from_file_location("budget_guard", os.path.join(os.path.dirname(here), "tools", "r9", "v3", "budget_guard.py"))
     g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
     work = os.path.join(rt, "guard"); os.makedirs(os.path.join(work, "peer"), exist_ok=True)
     local = []

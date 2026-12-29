@@ -1,4 +1,4 @@
-"""experiments/r9/next/encoder_context_probe.py: the tensor helpers (torch; run on a worker's CPU)."""
+"""tools/r9/next/encoder_context_probe.py: the tensor helpers (torch; run on a worker's CPU)."""
 import importlib.util
 from pathlib import Path
 
@@ -6,7 +6,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("encoder_context_probe", REPO / "experiments/r9/next/encoder_context_probe.py")
+spec = importlib.util.spec_from_file_location("encoder_context_probe", REPO / "tools/r9/next/encoder_context_probe.py")
 cp = importlib.util.module_from_spec(spec); spec.loader.exec_module(cp)
 
 

@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-GATE = Path(__file__).resolve().parents[1] / "experiments" / "r9" / "ops" / "serial_gate.py"
+GATE = Path(__file__).resolve().parents[1] / "tools" / "r9" / "ops" / "serial_gate.py"
 
 
 def run(order):

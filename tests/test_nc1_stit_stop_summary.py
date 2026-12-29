@@ -1,4 +1,4 @@
-"""experiments/nc1/stit_stop_summary.py: the stop table made from STIT's observations."""
+"""tools/nc1/stit_stop_summary.py: the stop table made from STIT's observations."""
 import importlib.util
 import json
 from pathlib import Path
@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("stit.paired")
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("stit_stop_summary", REPO / "experiments/nc1/stit_stop_summary.py")
+spec = importlib.util.spec_from_file_location("stit_stop_summary", REPO / "tools/nc1/stit_stop_summary.py")
 ss = importlib.util.module_from_spec(spec); spec.loader.exec_module(ss)
 
 

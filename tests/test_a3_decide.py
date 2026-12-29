@@ -1,6 +1,6 @@
 """Pure tests for the Track C A3 decision module (DESIGN_A3 sec.8).
 
-Covers experiments/prosody/a3_decide.py (pure stdlib) and the pure
+Covers tools/prosody/a3_decide.py (pure stdlib) and the pure
 cell-dir mapping helpers of reviews/20261222_a3impl/readout_a3.py
 (worker deps deferred inside main(), so the module imports on the dev
 machine). No torch, no GPU, no worker.
@@ -297,7 +297,7 @@ def test_readout_cell_dir_mapping_fail_closed():
 
 
 def test_a3_decide_is_pure_stdlib():
-    src = (REPO / "experiments/prosody/a3_decide.py").read_text(encoding="utf-8")
+    src = (REPO / "tools/prosody/a3_decide.py").read_text(encoding="utf-8")
     for line in src.splitlines():
         assert not line.startswith(("import numpy", "import torch",
                                     "from numpy", "from torch")), line

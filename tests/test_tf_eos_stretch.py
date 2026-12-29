@@ -1,5 +1,5 @@
 """Pure tests for the TF sec.66 pause/stretch helpers in
-experiments/r9/next/tf_eos.py (parse_tf_stretch_flags, stretch_plan,
+tools/r9/next/tf_eos.py (parse_tf_stretch_flags, stretch_plan,
 stretch_endpoint).
 
 Mutation targets: accepting a non-preregistered stretch cell
@@ -15,7 +15,7 @@ import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location(
-    "tf_eos", _REPO / "experiments" / "r9" / "next" / "tf_eos.py")
+    "tf_eos", _REPO / "tools" / "r9" / "next" / "tf_eos.py")
 tf = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tf)
 

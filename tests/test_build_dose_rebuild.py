@@ -1,4 +1,4 @@
-"""Deterministic rebuild of a dose build (experiments/s1/build_dose.py): the same command on the same source with
+"""Deterministic rebuild of a dose build (tools/s1/build_dose.py): the same command on the same source with
 the same code gives the same files and the same receipt; a changed seed or source does not. Pure: the 'audio' files
 are empty placeholders (the builder only checks that they exist). Needs a STIT with `stit.receipt` on the path."""
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 receipt = pytest.importorskip("stit.receipt", reason="needs STIT with stit.receipt (PYTHONPATH = its src)")
-BUILD = Path(__file__).resolve().parents[1] / "experiments" / "s1" / "build_dose.py"
+BUILD = Path(__file__).resolve().parents[1] / "tools" / "s1" / "build_dose.py"
 PH = ["pa", "ta", "ka", "ʃi", "ʒu", "ŋo", "ʁe", "sa", "mi", "nu", "lo", "be", "do", "fy"]
 
 
@@ -46,7 +46,7 @@ def test_the_same_command_rebuilds_the_same_subsets_and_the_same_receipt(tmp_pat
     assert a["status"] == "COMPLETE" and a["invocation"]["argv"][:4] == ["source.jsonl", "corpus_fr", "fr", "<OUT>"]      # no machine path in the receipt's command line
     assert a["sources"][0]["path"] == "source.jsonl" and json.loads((tmp_path / "a" / "REPORT.json").read_text())["source"] == "source.jsonl"
     assert receipt.check(tmp_path / "a" / "RECEIPT.json", sources_root=tmp_path)["status"] == "MATCH"
-    assert a["tool"]["name"] == "experiments/s1/build_dose.py" and len(a["tool"]["sha256"]) == 64
+    assert a["tool"]["name"] == "tools/s1/build_dose.py" and len(a["tool"]["sha256"]) == 64
     assert a["config"]["hours"] == [0.1, 0.2] and a["seeds"]["split_and_order"] == 20261212
     assert len(a["splits"]["eval_readers"]) == 16 and not set(a["splits"]["eval_readers"]) & set(a["splits"]["training_readers_in_order"])
     assert a["licences"] == [{"source": "synthetic", "licence": "none (test rows)"}]

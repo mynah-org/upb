@@ -1,6 +1,11 @@
 name: CI
 
 # CPU-only gate for the pure (no-torch) test set plus ledger consistency.
+# Local-research tests (depending on gitignored reviews//experiments/ artifacts)
+# are deliberately NOT in this list; they remain executable locally:
+# test_a2_readout_decide, test_build_a2, test_h1_eos_readout, test_acoustic_leg69,
+# test_timing_rejoin, test_nc1_entries_env, test_nc1_plan_n2_coverage,
+# test_nc1_verdicts (see AGENTS.md "Local-only research artifacts").
 # The file list is explicit by design: tests/ also holds torch/GPU suites that
 # belong on the workers (docs/testing.md). Regenerate the list with the static
 # filter documented in docs/testing.md, then re-run it locally before editing.
@@ -29,28 +34,28 @@ jobs:
       - run: pip install "pytest>=7" "numpy>=1.21" "soundfile>=0.12"
       - run: |
           python3 -m pytest -q \
-          tests/test_a2_readout_decide.py tests/test_a3_build_deltas.py tests/test_access_gate.py \
-          tests/test_acoustic_leg69.py tests/test_acquisition_cost.py tests/test_anchored_span.py \
+          tests/test_a3_build_deltas.py tests/test_access_gate.py \
+          tests/test_acquisition_cost.py tests/test_anchored_span.py \
           tests/test_audit_cap_waveforms.py tests/test_audit_ledger.py \
           tests/test_audit_mit_unsafe_rows.py tests/test_broker.py \
           tests/test_budget_fail_closed.py tests/test_budget_guard_dedup.py tests/test_budget_guard_refusals.py \
-          tests/test_build_a2.py tests/test_build_dose_rebuild.py \
+          tests/test_build_dose_rebuild.py \
           tests/test_build_trim_manifests.py tests/test_compare_g1_ipa_frontends.py \
           tests/test_completion_calib.py tests/test_eos_fit_adapter.py \
           tests/test_eos_label_dump.py tests/test_eos_offline_roc.py tests/test_eos_replay.py \
           tests/test_eos_temporal_stress.py tests/test_eval_contract_check.py \
           tests/test_exposure_audit2.py tests/test_exposure_replay.py \
           tests/test_family_manifest.py tests/test_filter_holdout.py tests/test_fr_nasal_export.py \
-          tests/test_gem_interval.py tests/test_genmimi_lag_sweep.py tests/test_h1_eos_readout.py tests/test_holdouts.py \
+          tests/test_gem_interval.py tests/test_genmimi_lag_sweep.py tests/test_holdouts.py \
           tests/test_identity.py tests/test_identity_calib.py tests/test_identity_summary.py \
           tests/test_gallery_coverage.py tests/test_iv_table.py tests/test_keeper.py tests/test_listening_gallery.py tests/test_listening_lab.py \
-          tests/test_nc1_audit_entries.py tests/test_nc1_entries_env.py \
+          tests/test_nc1_audit_entries.py \
           tests/test_nc1_entry_preflight.py tests/test_nc1_eos_trace_summary.py \
           tests/test_nc1_fetch.py tests/test_nc1_paired_recognition.py \
-          tests/test_nc1_paired_weights.py tests/test_nc1_plan_n2_coverage.py \
+          tests/test_nc1_paired_weights.py \
           tests/test_nc1_queue_final.py tests/test_nc1_run_weights.py \
           tests/test_nc1_stit_manifest.py tests/test_nc1_stit_stop_summary.py \
-          tests/test_nc1_verdicts.py tests/test_night5_entries.py tests/test_night6_entries.py \
+          tests/test_night5_entries.py tests/test_night6_entries.py \
           tests/test_ops_tools.py tests/test_paired_recognition_leak.py tests/test_pinned_tools.py \
           tests/test_pool_audit.py tests/test_prepublish_check.py \
           tests/test_prosody_causal_variants.py tests/test_prosody_launcher.py \
@@ -60,12 +65,12 @@ jobs:
           tests/test_reuse_table.py tests/test_rev7_exclusion_evidence.py \
           tests/test_s60_seed_glob.py tests/test_schema_v3.py tests/test_serial_gate.py \
           tests/test_stage0_audio.py tests/test_standalone_guards.py tests/test_stit_contract.py \
-          tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py tests/test_timing_rejoin.py \
+          tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py \
           tests/test_tonight_entries.py \
           tests/test_trim_sb.py tests/test_unk_drift.py tests/test_unshared_modifier.py \
           tests/test_upb_tts_trim.py tests/test_validation_compare.py tests/test_voicing.py \
           tests/test_xz_table.py
-      - name: Ledger consistency
-        run: |
-          python3 reviews/20261210_neon_r3_audit/build_ledger.py | tee /tmp/ledger.out
-          grep -q "ledger consistent" /tmp/ledger.out
+      # Ledger consistency is NOT run here: the ledger records are local-only
+      # research artifacts (AGENTS.md). The public gate tooling
+      # (tools/r9/v3/audit_ledger.py) is covered by tests/test_audit_ledger.py
+      # synthetic cases; the real-ledger consistency test runs locally.

@@ -1,4 +1,4 @@
-"""Tests of the shuffled-control audit and of the corrected maps (experiments/r9/next/shuffle_audit.py), on the real
+"""Tests of the shuffled-control audit and of the corrected maps (tools/r9/next/shuffle_audit.py), on the real
 feature schema (pure Python) and a small map shaped like the measured one (z -> ʁ, emphatics not covered)."""
 import os
 import sys
@@ -7,7 +7,7 @@ import pytest
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "experiments", "r9", "next"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "r9", "next"))
 import shuffle_audit as sa  # noqa: E402
 
 FEATS, LANE, CHARS = sa._schema()
@@ -83,7 +83,7 @@ def test_split_core():
 
 def test_check_extension_refuses_changed_or_empty_extensions():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("dsc", os.path.join(ROOT, "experiments", "r9", "next", "derive_shuffle_ckpt.py"))
+    spec = importlib.util.spec_from_file_location("dsc", os.path.join(ROOT, "tools", "r9", "next", "derive_shuffle_ckpt.py"))
     src = open(spec.origin, encoding="utf-8").read()
     ns: dict = {}
     exec(src[src.index("def check_extension"):src.index("def main")], ns)          # the pure function only: the module imports torch lazily but its sibling at import

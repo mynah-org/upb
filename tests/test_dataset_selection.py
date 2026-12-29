@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/dataset_selection.py (synthetic fixtures).
+"""Pure tests for tools/prosody/dataset_selection.py (synthetic fixtures).
 
 No torch, no model loads, no worker/network: the tool uses stdlib plus the
 sibling phonetic_coverage tool (stdlib + upbn.phonetics_v2 / upbn.schema_v3)
@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parents[1]
-SCRIPT = ROOT / "experiments" / "prosody" / "dataset_selection.py"
+SCRIPT = ROOT / "tools" / "prosody" / "dataset_selection.py"
 sys.path.insert(0, str(ROOT))
 
 _spec = importlib.util.spec_from_file_location("dataset_selection", SCRIPT)

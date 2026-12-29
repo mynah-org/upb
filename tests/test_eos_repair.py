@@ -1,4 +1,4 @@
-"""Pure tests for experiments/prosody/eos_repair.py (the gated D1 EOS repair tool).
+"""Pure tests for tools/prosody/eos_repair.py (the gated D1 EOS repair tool).
 
 Synthetic dumps/items/heads only.  Torch is used only inside the explicitly
 guarded end-to-end tests (head files, the fit-tool subprocess, export proof);
@@ -16,7 +16,7 @@ import pytest
 from experiments.prosody import eos_repair as er
 
 REPO = Path(__file__).resolve().parents[1]
-SCRIPT = REPO / "experiments/prosody/eos_repair.py"
+SCRIPT = REPO / "tools/prosody/eos_repair.py"
 FPS = 12.5
 
 
