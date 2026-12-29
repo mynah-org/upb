@@ -62,7 +62,8 @@ import os as _os
 CTRL = {"on": _os.environ.get("UPB_CTRL") == "1",
         "hangover": int(_os.environ.get("UPB_CTRL_HANGOVER", "12")),
         "min_active": int(_os.environ.get("UPB_CTRL_MIN_ACTIVE", "8")),
-        "min_frames": int(_os.environ.get("UPB_CTRL_MIN_FRAMES", "16"))}
+        "min_frames": int(_os.environ.get("UPB_CTRL_MIN_FRAMES", "16")),
+        "eos_veto": float(_os.environ["UPB_CTRL_EOS_VETO"]) if _os.environ.get("UPB_CTRL_EOS_VETO") else None}
 PLAN = {"conditions": {}, "baseline": {}, "content": {}, "tables": {}}
 
 
@@ -274,7 +275,11 @@ def make_generate(diag_dir: Path, index: dict):
                             _seg = _pcm[_f * _spf:(_f + 1) * _spf]
                             _rms = float(np.sqrt(np.mean(_seg ** 2))) if len(_seg) else 0.0
                             ctrl["rms"].append(_rms)
-                            _p90 = float(np.percentile(ctrl["rms"], 90)) if ctrl["rms"] else 0.0
+                            _arr = np.asarray(ctrl["rms"])
+                            _med = float(np.median(_arr)) if len(_arr) else 0.0
+                            # winsorized causal p90: transient loud bursts (clicks) must not
+                            # inflate the activity threshold for the rest of the utterance
+                            _p90 = float(np.percentile(np.minimum(_arr, 3.0 * _med) if _med > 0 else _arr, 90)) if len(_arr) else 0.0
                             if ctrl["act_state"] and _rms < 0.05 * _p90: ctrl["act_state"] = False
                             elif not ctrl["act_state"] and _rms > 0.12 * _p90: ctrl["act_state"] = True
                             if ctrl["act_state"]:
@@ -284,7 +289,11 @@ def make_generate(diag_dir: Path, index: dict):
                         ctrl["chunk"] = []
                     _t = len(trace) - 1
                     if (ctrl["active_seen"] >= CTRL["min_active"] and _t >= CTRL["min_frames"]
-                            and ctrl["silence_run"] >= CTRL["hangover"]):
+                            and ctrl["silence_run"] >= CTRL["hangover"]
+                            and not (CTRL["eos_veto"] is not None and eos_val <= CTRL["eos_veto"])):
+                        # eos veto: a deeply negative native EOS logit is positive evidence the
+                        # content is NOT complete (it10446-class genuine long pauses: eos -13);
+                        # the silence stop must not override it. Replay-selected 2026-12-29.
                         ctrl["reason"] = "controller_silence"; ctrl["stop"] = True
                 kept.append(latent[0].detach().cpu())
                 x_lat = latent[:, None, :].to(dtype).expand(R, 1, -1).contiguous()

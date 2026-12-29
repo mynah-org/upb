@@ -27,7 +27,7 @@ def entry(eid, tag, eager):
             "hypothesis": "S0 gate (iii) in-situ: SDPA vs eager softmax attention fidelity on 3 items",
             "status": "PENDING"}
 out = []
-for eid, tag, eager in (("SA-N28-GATE3SDPA", "sdpa", 0), ("SA-N28-GATE3EAGER", "eager", 1)):
+for eid, tag, eager in (("SA-N28-GATE3SDPA2", "sdpa", 0), ("SA-N28-GATE3EAGER2", "eager", 1)):
     e = entry(eid, tag, eager)
     assert "{run_dir}" in e["command"] and "{{run_dir}}" not in e["command"]
     verify_entry_before_queue(e, CK, bundle_encoder_path=ENC, repo_dir="/home/gabriele/upb", home="/home/gabriele")

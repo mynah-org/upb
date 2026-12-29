@@ -11,7 +11,7 @@ EVAL = "$HOME/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_u
 CK = "/home/gabriele/upb-runtime/exp/nc1/SEQSTEP5D3AAR-S23/train/checkpoint_003000.pt"
 ENC = "/home/gabriele/upb-runtime/pinned/eval_0e369e685f9c7307e12294c1d6da089375565402_upbn_e58f996bf14dcca6486fed1dcf2f507a47853f05/upbn/encoder.py"
 def entry(eid, tag, ctrl, seed):
-    out = f"/home/gabriele/upb-runtime/exp/nc1/N28CTRL94/{tag}"
+    out = f"/home/gabriele/upb-runtime/exp/nc1/N28CTRL94/{tag}{seed}"   # per-seed dirs: evaluator refuses overwriting results.json
     cmd = (f"HF_HOME=$HOME/upb-runtime/hf-cache UPB_CTRL={ctrl} /home/gabriele/mynah-s2s/.venv-v2/bin/python "
            f"/home/gabriele/upb-runtime/staging-night28/controller_gen.py {EVAL} {out}/diag "
            f"--checkpoint {CK} --model-dir $HOME/fable-upb-staging/regression/upb_native/english24l "
@@ -32,7 +32,7 @@ def entry(eid, tag, ctrl, seed):
 out = []
 for tag, ctrl in (("off", 0), ("on", 1)):
     for seed in (11, 29):
-        e = entry(f"SA-N28-CTRL94{tag.upper()}-S{seed}", tag, ctrl, seed)
+        e = entry(f"SA-N28-CTRL94{tag.upper()}-S{seed}-R3", tag, ctrl, seed)
         assert "{run_dir}" in e["command"] and "{{run_dir}}" not in e["command"]
         verify_entry_before_queue(e, CK, bundle_encoder_path=ENC, repo_dir="/home/gabriele/upb", home="/home/gabriele")
         print("verified", e["id"], file=sys.stderr)

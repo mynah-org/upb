@@ -38,8 +38,8 @@ rule, the threshold or the noise draw.
 
 usage: eos_factorial_gen.py EVALUATOR.py DIAG_DIR [evaluator options...]
 """
-import os as _os
 from __future__ import annotations
+import os as _os
 
 import hashlib
 import importlib.util
