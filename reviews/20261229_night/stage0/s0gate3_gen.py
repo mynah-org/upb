@@ -333,7 +333,9 @@ def main() -> int:
         def _eager(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False, **kw):
             assert dropout_p == 0.0, "eager gate-iii clone assumes eval (p=0)"
             d = q.shape[-1]
-            scores = (q.float() @ k.float().transpose(-2, -1)) / (d ** 0.5)
+            # pocket KV caches are NaN-pre-filled; masked slots carry NaN k/v and
+            # 0 * NaN = NaN poisons w @ v in a naive eager clone (flash SDPA is immune).
+            scores = (q.float() @ _t.nan_to_num(k.float()).transpose(-2, -1)) / (d ** 0.5)
             if is_causal:
                 L, S = q.shape[-2], k.shape[-2]
                 cm = _t.ones(L, S, dtype=_t.bool, device=q.device).triu(1)
@@ -345,7 +347,7 @@ def main() -> int:
                 else:
                     scores = scores + m.float()
             w = _t.softmax(scores, dim=-1)
-            return (w @ v.float()).to(q.dtype)
+            return (w @ _t.nan_to_num(v.float())).to(q.dtype)
         _F.scaled_dot_product_attention = _eager
         print("UPB_ATTN_EAGER: SDPA replaced by explicit fp32 softmax attention", flush=True)
     return int(ev.main() or 0)
