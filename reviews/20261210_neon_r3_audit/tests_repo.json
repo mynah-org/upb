@@ -2,7 +2,7 @@
  "schema": "upb-audit-test-evidence/2",
  "status": "COMPLETE",
  "where": "repo",
- "git_commit": "34e316e2394df136f1d073a6eaa71c2f15862fcc",
+ "git_commit": "507c9e67910fcffc3bb5cdfd972d7c4bd41158bf",
  "tree_digest": "a37e57e11ad6a92873b2ab3e03678623abd469a66d9d7b7036c513625774e2c8",
  "tested_paths": [
   "scripts/queue_worker.py",
