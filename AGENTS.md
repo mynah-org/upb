@@ -382,3 +382,17 @@ leave `STATE.md` so that another agent can continue from it.
    force-add ignored research files. Never rewrite public history without explicit owner authorization.
    Before every public push, verify the staged diff (including renames and generated docs) against this
    boundary.
+
+## Local storage policy (binding, 2026-12-29)
+- Never copy entire historical review trees into new reviewer bundles; inline only the relevant evidence
+  (bundle size limits in the Neon runbook above already enforce this).
+- Keep a single canonical copy of large immutable artifacts; verify duplicates by size **and** SHA-256
+  before any deduplication, and record canonical locations in a cleanup receipt.
+- Clean disposable generated artifacts (caches, duplicate exports, regenerable archives) only after
+  verification, with a receipt (path, size, SHA-256, classification, recovery path).
+- Preserve scientific evidence and reproducibility: unique dumps, raw audio and historical evidence are
+  never deleted for age or size alone — propose removal/archival in a manifest and get owner approval.
+  Prefer lossless compression; never lossy conversion.
+- Internal research artifacts stay local-only and gitignored (see above). **Never run broad
+  `git clean` (or any recursive delete) over `experiments/` or `reviews/`** — ignored files are the
+  research record. Backups live outside the repo; verify their checksums before trusting them.
