@@ -2175,6 +2175,26 @@ add("S74-27", "Gate-(iii) eager-attention clone NaN-poisoned by pocket NaN-pre-f
     "Scope: instrument defect found by the gate itself, fixed, evidence preserved (EAGER2 FAILED runs retained). Strict pre-registered <1e-3 full-trajectory criterion FAILS as written on en/yo-z; per-step fidelity and decision identity hold — recorded both ways, criterion not retroactively weakened. In-situ attention probe validated for per-step readout.",
     "reviews/20261229_night/stage0/TRACKA_RECEIPT.md", [], [], [])
 
+add("S74-29", "C0-to-A0 control-arm gain is unexplained: identical-recipe control improved p90 trail 6.26s->3.10s and caps 10->4 on the CTC-filtered pool (2026-12-29)",
+    "measurement", "HIGH", "trainer",
+    "PILOT_RECEIPT (C0, unfiltered pool, 500-step control): trail median/p90 0.52/6.26s, capped 10/188. C2 readout (A0, progress weights 0 on the CTC-filtered D1-clean pool): p90 3.10s, capped 4/188. A0 received no progress/ending supervision, so neither the C2 loss nor TF fit explains the gain; candidate causes are D1-clean target-end trimming in the pool build, CTC-alignment subset selection, or pool composition.",
+    "CONFIRMED", [],
+    "Scope: numbers MEASURED from both receipts; cause UNRESOLVED. Preregistered LAN falsifier H3 (reviews/20261229_c3/LAN_PLAN.md step 5): matched trimmed-vs-untrimmed control from D3A3000-EMA; paired CIs including 0 kill the trimming attribution and redirect M1 v2 design to pool filtering. Largest overlooked lead in the C2 shootout (flagged by Helium XHigh adjudication, coordinator-verified against receipts).",
+    "reviews/20261229_c3/helium/HELIUM_RECONCILIATION.md", [], [], [])
+
+add("S74-30", "Within-item progress AUC is mathematically degenerate (saturated at 1.0); pooled cross-item PR-AUC replaces it (2026-12-29)",
+    "measurement", "MEDIUM", "measurement",
+    "C2 free-running readout: AUC 1.0 for head, clock, and every comparator. Cause: within one item, remaining-content fraction and elapsed-time clock are both monotone suffix functions, so rank separation is perfect by construction regardless of predictive value; only MAE discriminates (head 0.039 vs clock 0.144). Forensic audit (reviews/20261229_c3/C2_FORENSIC.md) adds: forced-CTC labels make ground-truth progress saturate by construction, so omissions/repetitions are undetectable in that metric.",
+    "CONFIRMED", [],
+    "Scope: measurement-practice correction. Future progress readouts report MAE and pooled cross-item PR-AUC with lag error (t_stop - t_complete), stratified by speech/pause/tail; within-item AUC is retired as evidence. Kill (i) verdict (representation present) rests on MAE only.",
+    "reviews/20261229_c3/C2_FORENSIC.md", [], [], [])
+
+add("S74-31", "C2 supervision pool hard-drops unaligned rows instead of masking them, biasing phonetic coverage (2026-12-29)",
+    "entry design", "MEDIUM", "data",
+    "C2 pool build retained 2541/4000 donor rows (reject_unmapped ~1.4k) and 2782/3021 replay rows; unaligned rows were excluded outright rather than admitted with progress_mask=False. Arabic audit shows the dropped mass concentrates in exactly the hard structures (emphatics, gemination, dialectal spellings) most needing supervision, and the torture battery contains zero Arabic items to catch the resulting blind spot.",
+    "CONFIRMED", [],
+    "Scope: CONFIRMED as built. Fix adopted for r12 pool semantics (mask-not-drop, Helium reconciliation section 5): unaligned rows stay in-pool for flow/EOS training with progress/ending loss masked. Historical C2 arms are NOT rerun for this alone; the fix rides the next preregistered mechanism (M1 v2 / H3 control).",
+    "reviews/20261229_c3/ARABIC_AUDIT.md", [], [], [])
 
 
 

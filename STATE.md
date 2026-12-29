@@ -2075,4 +2075,16 @@ evidence v11 COMPLETE 107 passed, 28/28 mutations). Next mechanism
 needs its own preregistration: M1 v2 on-manifold EOS supervision
 or head-as-controller-signal variant. DGX1 queue empty, keeper HEALTHY.
 
+Mac-only C3 preparation COMPLETE (2026-12-29, no SSH/GPU): controller
++ replay implemented and Neon-fixed (6 blocking items closed; 132
+tests pass incl. objective3/anchors/budget-fresh), Helium XHigh
+historical adjudication reconciled, C2 forensic + Arabic audits,
+M1 v2 prereg, LAN plan written (`reviews/20261229_c3/`). Ledger
+497 findings (S74-29 C0→A0 unexplained control gain/H3, S74-30
+within-item AUC degenerate, S74-31 pool mask-not-drop). NOT verified:
+controller on real audio (SYNTHETIC-ONLY), keeper live renewal,
+8add09fc CI outcome, dgx2 r11 deployment. Budget 233.566/380 GPU-h
+unchanged. Next LAN window starts at LAN_PLAN.md step 0 (r12
+registration + redeploy), then Gate-0 capture audit.
+
 

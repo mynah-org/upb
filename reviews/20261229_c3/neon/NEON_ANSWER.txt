@@ -1,0 +1,121 @@
+Confirmed: `===== END OF INPUT =====` marker received; **4** FILE sections received (`reviews/20261229_c3/controller.py`, `reviews/20261229_c3/replay.py`, `tests/test_c3_controller.py`, `upbn/objective3.py (C2 head training block)`).
+
+**Evidence discipline:** Findings below distinguish **code-verified facts** (directly proven from the 4 files) from **serving/data hypotheses** (expected behavior on real UPB speech/CFG=2 serving given the measured context, not yet measured on real audio). `reviews/20261229_night/stage0/controller_gen.py` was not in the bundle, so Track A v1 parity claims are checked mathematically and against the stated spec.
+
+---
+
+### 1. Invariants (`controller.py`)
+
+- **CONFIRMED (Code fact) — Bounded termination for valid integer `frame_index`:** In `StreamingController.step()`, `t = max(int(signals.frame_index), self._seen); self._seen = t + 1` ensures `t` strictly increases by at least 1 per call, and `if t >= cfg.max_frames - 1:` terminates with `State.FAILED, TerminationReason.FAILED_BOUNDED`. Once `_terminal` is set, further `step()` calls return `_terminal` unchanged.
+- **CONFIRMED (Code fact) — `uncertain` never labeled success:** `_success_reason()` returns `None` immediately if `self.uncertain` is `True`, and no code path ever resets `self.uncertain` back to `False`.
+- **CONFIRMED (Code fact) — Recovery is bounded and counted:** `_update_recovery()` increments `self.recovery_attempts` on each window entry/rollover up to `cfg.max_recovery_attempts` and returns `FAILED_UNCERTAIN_END` upon exhaustion; resuming speech (`_active_now`) clears `_recovery_active` without resetting `recovery_attempts`.
+- **RISK (Code fact — Fail-closed violation on out-of-range `progress_remaining`):** In `StreamingController.step()`, `prog = min(1.0, max(0.0, float(prog)))` silently clamps arbitrary finite values to `[0, 1]`. Because `upbn/objective3.py` applies `torch.sigmoid(...)` to `progress_heads["progress"]` while `progress_heads["ending"]` is a raw logit, accidentally passing an un-sigmoided progress logit (e.g., `-3.0`) silently clamps to `0.0` and triggers a false `COMPLETE_*` stop instead of failing closed (`FAILED_NUMERICAL` or `uncertain`). Allow at most tiny float tolerance (e.g. `[-1e-4, 1 + 1e-4]`) and fail closed outside it.
+- **RISK (Code fact — Fail-closed violation on missing `eos_logit` / `ending_logit`):** Only missing `progress_remaining` latches `uncertain`.
+  - In Preset F (`use_eos=True, eos_veto=-8.0`), if `eos_logit is None`, `eos_vetoed` evaluates to `False`, silently disabling the EOS veto and still allowing `COMPLETE_FULL`.
+  - In Presets E/F (`use_ending=True`), if `ending_logit is None` on every frame (as actually happens in `test_premature_native_eos_progress_high`), it silently degrades to Preset D and still emits `COMPLETE_PROGRESS_RMS` / `COMPLETE_FULL`.
+  - Missing enabled signals should either fail closed or be explicitly tracked/reflected in the termination reason (never `COMPLETE_FULL` when `ending` or `eos` was absent).
+- **RISK (Code fact — Unhandled exceptions on invalid finite/None inputs):**
+  - `lin = 10.0 ** (rms_db / 20.0)` in `_update_rms()` raises `OverflowError` for large finite `rms_db` (e.g. `>= 6165.0`) instead of returning `FAILED_NUMERICAL`.
+  - `int(signals.frame_index)` raises `ValueError`/`OverflowError` if a non-finite float is passed as `frame_index`, and `rms_db=None` bypasses the `val is not None` check and crashes on `float(signals.rms_db)`.
+  - `ControllerConfig.__post_init__()` does not validate `jump_eps` (could be `<0` or `NaN`), `jump_sustain` (could be `<=0`), `ending_threshold` (`NaN`), `eos_veto` (`NaN`, which silently disables `<= eos_veto`), or `rms_enter_ratio`/`rms_exit_ratio` (`NaN`, `<0`, or `exit > enter`).
+- **RISK (Code fact — Silent 60s hang in Preset F / low-`active_frames` edge case):** `_update_recovery()` only enters recovery when `incomplete or self.uncertain`. Two failure modes bypass recovery and hang in silence until `max_frames` (`FAILED_BOUNDED`):
+  1. **Preset F with broken native EOS (Hypothesis grounded in measured context):** Measured context states native EOS stays `< -4 to -13` on long silences. When `_progress_complete()` is `True`, `eos_logit <= -8.0` (`eos_veto`), and `ending_logit` fails to trigger, `hangover_met` is blocked AND recovery never triggers (`incomplete` and `uncertain` are both `False`), hanging silently for up to 60s (`max_frames=750`).
+  2. **Short noise click (`0 < active_frames < min_active`) with complete progress:** `FAILED_STALLED` requires `active_frames == 0`, `_success_reason` requires `active_frames >= min_active`, and recovery requires `incomplete or uncertain` -> hangs to `FAILED_BOUNDED`.
+- **RISK (Code fact — Misleading state while `uncertain`):** In `_state()`, `if cfg.use_progress and self._progress_complete():` runs without checking `self.uncertain`, so after a regression latch, if `prog` later reaches `<= eps`, the controller reports `State.CONTENT_COMPLETE` / `State.FINALIZING` even though it is latched `uncertain` and cannot succeed.
+
+---
+
+### 2. Preset Semantics (A–F & Track A Parity)
+
+- **RISK (Code fact — Preset A `_update_eos` countdown collapse & sticky expiry):**
+  - `_update_eos()` sets `self._eos_cd = cfg.eos_countdown` and then immediately runs `if self._eos_cd > 0: self._eos_cd -= 1` on the **same frame**. Consequently:
+    - `eos_countdown = 0` and `eos_countdown = 1` behave identically (both stop on the crossing frame `t_cross`).
+    - `eos_countdown = 5` stops at `t_cross + 4` (4 frames after crossing), not `t_cross + 5`.
+  - Once `_eos_cd` hits `0`, it stays `0` permanently:
+    - In Preset F, a single early premature EOS spike arms and exhausts `_eos_cd` to `0` permanently; later, once `_progress_complete()` is `True`, a single 1-frame EOS blip `> eos_threshold` immediately fires `eos_vote` with **zero** countdown.
+    - In Preset A if `min_frames > 0` is overridden, an early EOS expiry before `min_frames` still returns `True` on `t == min_frames` even if `eos_logit` dropped to `-10.0`.
+  - Dead state: `self._eos_expired_ever` is assigned in `_update_eos()` and never read.
+- **QUESTION (Verification needed against `controller_gen.py`):** Did Track A's native-EOS rule decrement on the crossing frame (`cd=5 -> t_cross+4`, matching `test_native_a_countdown_exact`), or generate `eos_countdown` additional frames after crossing (`t_cross+5`)? Also confirm whether Track A's `min_frames=16` used `t >= 16` (17th frame, 0-indexed) or `frames_generated >= 16` (`t >= 15`).
+- **RISK (Code fact — Preset B `-48 dBFS` floor breaks Track A v1 fidelity on normal-to-soft speech):**
+  - `controller.py` claims: *"The floor is below the Track-A ratio thresholds whenever normal speech sets the p90, so preset B behaviour on speech-led sequences is unchanged."*
+  - Mathematically, `floor_lin = 10**(-48/20) = 0.003981`.
+    - Exit threshold: `0.05 * p90 < floor_lin` whenever `p90 < -21.98 dBFS` (`-48 - 20*log10(0.05)`).
+    - Enter threshold: `0.12 * p90 < floor_lin` whenever `p90 < -29.58 dBFS` (`-48 - 20*log10(0.12)`).
+  - Thus for any speaker/prompt with speech p90 below `-22 dBFS` (very common in real TTS / broadcast-level speech), Preset B exits speech earlier than Track A v1; below `-29.6 dBFS`, both enter and exit clamp to `-48 dBFS` and **hysteresis completely collapses**.
+  - On leading silence (`> 50` frames before speech), Preset B also diverges from Track A v1 by terminating with `FAILED_STALLED` (`active_frames == 0 and silence_run > pause_budget`).
+- **RISK (Code fact — Winsorized causal p90 collapse & 512-frame ring):**
+  - The 512-frame ring (`40.96 s` at 12.5 fps) matches unbounded history up to 40.96s, and bounds memory/CPU cleanly (`O(512 log 512)` per frame).
+  - However, in `_winsorized_p90()`, `cap = 3.0 * median` collapses whenever >50% of buffered frames are silent (e.g., 20f speech + 21f pause, well before 512 frames, or across a 41s window in long speech): `median` drops to silence (`-70 dBFS`), capping every speech frame at `-60.46 dBFS`, collapsing `p90` to `-60.46 dBFS`, and leaving only the `-48 dBFS` floor (with zero hysteresis). If real Mimi codec silence noise exceeds `-48 dBFS`, it will falsely reactivate `_rms_active` and reset `silence_run`.
+
+---
+
+### 3. Progress Veto, Regression Latch & Frame-Index Bound
+
+- **RISK (Code fact + Serving hypothesis — Branch 2 of `_success_reason` bypasses `progress_sustain`):**
+  - `if hangover_met and prog is not None and prog <= cfg.veto_eps: return _progress_reason(cfg)` stops on a **single frame** where `prog <= veto_eps` once `silence_run >= 12` (confirmed in `test_quiet_final_consonant_progress_veto`, which stops at `t=49` with `_progress_run == 1`, not `3`).
+  - Given measured C2 head MAE of `0.039`, a single-frame downward noise dip during a `>= 0.96 s` internal pause near the end of an utterance will immediately cut remaining speech without sustain filtering, and still emit `COMPLETE_PROGRESS_RMS` / `COMPLETE_FULL`.
+  - Also, if a config sets `veto_eps < progress_eps`, Branch 1 (`_progress_complete() and hangover_met`) fires even when `prog > veto_eps`.
+- **RISK (Serving hypothesis grounded in code — Unsmoothed `_progress_min` causes false-positive `uncertain` latches):**
+  - `_update_progress()` lowers `self._progress_min` immediately on any single frame (`prog < self._progress_min`) without smoothing or warm-up.
+  - Under real head noise (MAE 0.039) or cold-start instability on frames `0..3` before speech locks in, a single downward glitch (e.g., `0.30` during `0.50` speech) permanently lowers `_progress_min`; the next 5 normal frames (`> 0.30 + 0.15`) latch `self.uncertain = True` irreversibly, forcing `FAILED_UNCERTAIN_END` (8s trail) or `FAILED_BOUNDED` (60s) on a healthy utterance.
+- **RISK (Scientific/design fact — Fractional `progress_eps` / `veto_eps = 0.05` scales linearly with utterance length):**
+  - `progress_remaining` is a fraction in `[0, 1]`, not remaining seconds. At `0.05`:
+    - On a 2s utterance (25f): `0.05` = 1.25f (0.10s) remaining.
+    - On a 16s utterance (200f): `0.05` = 10f (0.80s) remaining — even with a **zero-error oracle** progress head, Preset C cuts the last 7 frames (560 ms) of speech (`t=192`), and Presets D/E/F release the RMS veto 0.80s before speech ends.
+- **CONFIRMED (Code fact — Controller hard bound handles stuck caller `frame_index`) / RISK (Bug in `replay.py`):**
+  - `StreamingController.step()` is robust to stuck/decreasing integer `frame_index`.
+  - **Bug in `replay.py`:** `stop_frame = max(int(sig.frame_index), fed - 1)` does **not** track the controller's internal `_seen`! If `frame_index` jumps forward once (e.g., `10`) and then stalls or drops (e.g., `5` or `10`), the controller advances `t = 11`, while `replay.py` computes `stop_frame = max(5, 1) = 5` (or `10`) and can produce a **negative** `served_trail_frames` (`5 - 10 = -5`). `StreamingController` should expose its effective frame index on `StepResult` (or `last_frame`), and `replay.py` should read it directly.
+
+---
+
+### 4. Replay Harness Causality & Input Equivalence (`replay.py`)
+
+- **CONFIRMED (Code fact) — Causal execution:** `coerce_signals()` transforms inputs strictly elementwise, and `replay()` feeds frames sequentially into a fresh `StreamingController`, stopping immediately when `result.should_stop` is `True`. No future signal values influence earlier steps.
+- **RISK (Code fact — Duplicate module execution / class identity break):** `replay.py` unconditionally executes `controller.py` under `sys.modules["c3_controller"]`. Any caller that imports `controller.py` via a normal path gets a distinct set of `FrameSignals`, `State`, `TerminationReason`, and `ControllerConfig` classes — causing `isinstance(item, FrameSignals)` in `coerce_signals()` to raise `TypeError` and `result.reason == TerminationReason.COMPLETE_*` to evaluate to `False`. (`tests/test_c3_controller.py` had to work around this via `sys.modules["c3_controller"]`.)
+- **RISK (Code fact — Input form edge-case discrepancies in `coerce_signals`):**
+  - Dict-of-sequences ignores `"frame_index"` if supplied (always uses `0..n-1`), whereas list-of-dicts and `list[FrameSignals]` preserve `frame_index`.
+  - Both dict forms crash with `TypeError` (`float(None)` / `int(None)`) if `"rms_db"` (or `"frame_index"` in list-of-dicts) is present with value `None` (e.g. from JSON), instead of defaulting or failing closed.
+  - Unknown/misspelled keys (e.g. `"eos_logits"`, `"prog"`) are silently ignored; a dict-of-sequences with only misspelled keys silently replays 0 frames (`terminated=False`).
+
+---
+
+### 5. Tests & Mutation Survival (`tests/test_c3_controller.py`)
+
+- **CONFIRMED (Code fact):** Core happy paths and several exact stop frames are pinned (`test_tracka_b_fidelity_exact` -> `31`, `test_native_a_countdown_exact` -> `12`, `test_quiet_final_consonant_progress_veto` -> `B:41 / D:49`, `test_babble_after_completion_ending_confirms_E_only` -> `82`, `test_progress_only_c_ignores_rms` -> `60`, `test_clock_tracker_same_code_path` -> `41`, `test_hard_bound_respected` -> `bound - 1`). Deleting the progress veto or removing `uncertain` suppression is caught.
+- **RISK (Code fact — Surviving mutations / untested invariants):** The following mutations **all survive** the current test suite:
+  1. **Deleting `max(int(signals.frame_index), self._seen)`** (reverting to raw `signals.frame_index`): no test uses stuck, negative, or non-monotonic `frame_index`.
+  2. **Deleting `eos_vote` in Preset F** (`eos_vote = False`): no test ever triggers `eos_vote` or verifies stale-expiry suppression.
+  3. **Changing `rms_floor_db` anywhere in `(-70, -46)`** (e.g. `-65 dBFS`): `LOUD=-20`, `QUIET=-50`, `SIL=-70` never isolate the `-48 dBFS` boundary.
+  4. **Resetting `self.recovery_attempts = 0` when speech resumes during `State.RECOVERY`:** no test resumes speech mid-recovery.
+  5. **Changing `recovery_window` from `25` to `1` or `45`:** `test_missing_final_word_uncertain_end` does not assert the exact stop frame (`130`).
+  6. **Changing `jump_sustain` to `1` or `19`, or `jump_eps` to `0.05` or `0.30`:** no negative test checks that short (`< jump_sustain`) or small (`< jump_eps`) fluctuations do *not* latch `uncertain`.
+  7. **Clearing `self.uncertain` when `progress_remaining` becomes non-`None` again:** `test_missing_progress_no_success` keeps `progress=None` for the entire sequence.
+  8. **Removing the `3 * median` winsorization cap in `_winsorized_p90`:** no test includes a loud single-frame spike/click outlier.
+  9. **Skipping NaN/`-inf` checks on unused signals:** `test_nan_and_inf_failed_numerical` only injects NaN/inf into *used* signals for each preset.
+  10. **Breaking replay prefix-invariance causality, `ClockTracker.signals()`, or `ClockTracker(reference_seconds=...)`:** none are tested.
+- **RISK (Code fact — Fragile IEEE-754 boundary in `build()`):** `test_progress_only_c_ignores_rms` and `test_clock_tracker_same_code_path` depend on `1.0 - 57/60 == 0.050000000000000044 > 0.05` (exact rational is `0.05 <= 0.05`). Pinning behavior on a 1-ULP float artifact makes tests brittle to benign refactors.
+
+---
+
+### 6. Serving-Integration Risks (`controller.py` + `upbn/objective3.py`)
+
+- **RISK (Code fact — `z_cond` vs `z_guided` and logit-vs-probability contract underspecified):**
+  - `upbn/objective3.py` trains `progress_heads["progress"]` (with `torch.sigmoid`) and `progress_heads["ending"]` (raw logit) on `z[pm].float()` / `z[em].float()` (**`z_cond`**, `keep_text=True`), whereas `guided_loss` trains `_eos_loss` on `z_guided = _nz + guided_cfg * (z - _nz)`.
+  - `FrameSignals` docstring does not state that `progress_remaining` and `ending_logit` **must** come from `z_cond.float()` (not `z_guided`, not BF16), that `progress_remaining` must be post-`sigmoid` while `ending_logit` is pre-`sigmoid`, or whether `eos_logit` under CFG=2 is `z_guided` vs `z_cond`. Combined with silent `[0, 1]` clamping of `progress_remaining`, this is a high-impact wiring hazard.
+- **RISK (Code fact — Inclusive vs exclusive `stop_frame` & post-decode timing contract):**
+  - `progress_remaining` has frame-start semantics (`z_cond` before frame `t` audio), whereas `rms_db` is decoded audio **of** frame `t` (available only after flow sampling + Mimi decode of frame `t`). `replay.py` (`served_trail_frames = stop_frame - last_active_frame`) treats `stop_frame` as **emitted/inclusive**. `FrameSignals`/`step()` should document this exact loop order (compute `z_t` heads -> sample & decode frame `t` -> call `step()` -> emit frame `t` and break if `should_stop`, or specify whether `FAILED_*` suppresses emitting frame `t`).
+- **RISK (Serving performance — GPU-CPU sync points):** Controller CPU cost is negligible (~50 µs/frame vs 80 ms frame period), but calling `.item()` separately on 3 GPU scalars per frame adds 3 unnecessary CUDA syncs. The serving wrapper should pack `(eos, progress, ending)` into one tiny tensor and transfer once per frame alongside decoded audio.
+- **QUESTION (Experimental validity for `ClockTracker` control):** In offline replay and serving controls, ensure `ClockTracker.reference_frames` is computed strictly causally (e.g. from text length / prior speaking rate, matching C2's free-running baseline), never from oracle ground-truth duration, and remember that C2's `MAE 0.039` was measured with circular same-pipeline CTC labels—real serving thresholds (`progress_eps`, `veto_eps`, `jump_eps`) must be calibrated on independent adjudicated cuts/trails (not assumed optimal from synthetic tests).
+
+---
+
+### Verdict: **ACCEPT WITH FIXES**
+
+The pure-stdlib, deterministic, bounded-memory design is clean and well-structured for matched A–F + clock ablation, but the following **blocking items** must be fixed before running authoritative replay evaluations or wiring into serving:
+
+1. **Fix `replay.py` `stop_frame` tracking and module-loading identity:** Expose effective `frame_index` from `StreamingController` (instead of `max(sig.frame_index, fed - 1)`), avoid duplicate `exec_module` class instances for `c3_controller`, handle `None` values for `rms_db`/`frame_index` cleanly, and reject unknown keys in `coerce_signals()`.
+2. **Enforce strict fail-closed signal validation in `controller.py`:** Fail closed (rather than silently clamping) on out-of-range `progress_remaining` (outside `[0, 1]` beyond tiny float eps); guard `10.0 ** (rms_db / 20.0)` against `OverflowError` and non-finite `frame_index`; validate all `ControllerConfig` fields (`jump_eps`, `jump_sustain`, `ending_threshold`, `eos_veto`, `rms_enter_ratio`, `rms_exit_ratio`); handle missing enabled `eos_logit`/`ending_logit` explicitly rather than silently disabling `eos_veto` or reporting `COMPLETE_FULL`.
+3. **Fix `_update_eos` countdown & Preset F silent-hang edge case:** Resolve the `eos_countdown=0` vs `1` collapse and sticky `_eos_cd == 0` reuse in Preset F (verify exact `t_cross + N` vs `t_cross + N - 1` parity against `controller_gen.py`); decide how Preset F handles `progress_complete + eos_vetoed + silent` (avoiding 60s silent `FAILED_BOUNDED` hangs).
+4. **Reconcile Preset B `-48 dBFS` floor / `FAILED_STALLED` deviation:** Either lower the floor (e.g. `-60 dBFS` or disable in pure Track A v1 replication mode) and gate `FAILED_STALLED` so Preset B genuinely replicates Track A v1 on normal-to-soft speech (`p90 < -22 dBFS`), or document Preset B as `Track A v1 + floor/stall guard` and keep an exact Track A v1 control.
+5. **Document the exact serving contract on `FrameSignals`:** Specify `z_cond.float()` (post-sigmoid for `progress_remaining`, raw logit for `ending_logit`), CFG=2 `eos_logit` source, and post-decode inclusive `stop_frame` loop semantics; evaluate whether `progress_sustain` should also gate Branch 2 (`hangover_met and prog <= veto_eps`) and whether `_progress_min` needs a short warm-up/smoothing guard before real-audio serving.
+6. **Close the mutation-surviving test gaps:** Add unit tests pinning stuck/jumping `frame_index` (both `controller` and `replay`), Preset F `eos_vote` + stale-expiry non-trigger, mid-recovery speech resumption (`recovery_attempts` retained), exact recovery stop frame, transient `prog=None` latching, `jump_sustain`/`jump_eps` non-false-positive bounds, `NaN`/`-inf` on unused signals, `3 * median` winsorization with a spike outlier, `replay` prefix-invariance causality, and `ClockTracker.signals()`/`reference_seconds`.

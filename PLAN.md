@@ -2400,3 +2400,35 @@ only — M1 v2 on-manifold EOS supervision, or a head-wired bounded
 controller variant — each with frozen falsifiers before training.
 Receipts: C2POOL_RECEIPT, C2_ARMS_RECEIPT, C2_READOUT_RECEIPT;
 ledger S74-28, G11-01.
+
+### 13.47 Mac-only C3 preparation: progress head given a controller design, not yet stop authority on real audio
+
+Five Mac subagent workstreams completed and coordinator-verified
+(2026-12-29, zero SSH/GPU): C3 streaming controller + replay harness
+(`reviews/20261229_c3/controller.py`, `replay.py`; presets A–F plus
+matched clock control; hard bound, fail-closed uncertainty, bounded
+recovery), C2 forensic audit, M1 v2 preregistration, Arabic/temporal
+audit, upstream synthesis. Helium XHigh historical adjudication and
+Neon High implementation review both completed and reconciled against
+source (`reviews/20261229_c3/helium/HELIUM_RECONCILIATION.md`,
+`neon/NEON_RECONCILIATION.md`); all six Neon blocking items fixed
+(fail-closed signal validation, EOS re-arm, preset-F recovery entry,
+−60 dBFS floor documented as a Track-A deviation, serving contract,
+12 added pinning tests; suite 35/35 in `test_c3_controller.py`).
+Helium's simplification is adopted: LAN priority is **C3-min**
+(progress gate + short RMS hangover) after a Gate-0 CPU audit of the
+C2CAP-S12 captures decides z_cond vs z_guided readout; ending/EOS
+votes are ablation-only until C3-min is measured. Two ledger
+corrections from the forensic pass: within-item AUC is degenerate
+(S74-30; MAE carries the representation verdict) and the C2 pool
+hard-dropped unaligned rows (S74-31; r12 adopts mask-not-drop). The
+largest unexplained result in the shootout is now a preregistered
+LAN experiment: control arm A0 improved p90 trail 6.26→3.10 s and
+caps 10→4 with no progress loss (S74-29, falsifier H3).
+Next LAN window is dependency-ordered in
+`reviews/20261229_c3/LAN_PLAN.md` (r12 registration + redeploy →
+Gate 0 → offline replay → live smoke with OFF parity → held-out
+validation; H3 control and M1 v2 stages B+E in parallel; Arabic
+A/B DESIGN-ONLY pending provenance and a human emphatic gate).
+Budget unchanged: 233.566/380 GPU-h (146.434 remaining). Nothing in
+this window ran on a worker; C3 is CPU-VERIFIED/SYNTHETIC-ONLY.
