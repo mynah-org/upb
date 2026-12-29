@@ -24,7 +24,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "dc07f646905d3a6d2b8818eb84754838cdbc16fe",
-  "repo_tree_digest": "93354ee15e3d86d9a762a99346ed5be4ba24977b6e187865bf9139d0d85082f7"
+  "repo_tree_digest": "19efda3eb2b6c2c067c553458d2120779b974ffe9dab6c4f664635450cf1619f"
  },
  "revisions": {
   "r4": {
@@ -12911,6 +12911,26 @@
    "blocks": [],
    "verification": "Scope: v2 rewrite (reviews/20261229_arch/g50_dp.py): skip arcs only into blank states, direct transitions only for distinct phones, geminate invariant, single Forward/Viterbi path measure (exact brute-force enumeration <1e-9), backtrace latch (non-OOV skips==0, OOV occupancy, per-word/window/mean floors, final-blank exit), one-time OOV entry penalty, rebuilt R1 with word back-edges, -inf fail-closed numerics, O(P) unconstrained track. Controller Tier-2 gating fixed likewise (authority pre-ingestion, failover disables Tier-2 failures, decoupled VAD counters, tail timeout, OOV bounds). 192-test suite green. PATCHED not VERIFIED: thresholds uncalibrated (LAN Stage 3), no trained emissions exist, Mimi lag unmeasured. Default inference path unchanged.",
    "patch": "reviews/20261229_mr2/MR2_RECONCILIATION.md",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "S74-37",
+   "source": "M-R2 serving integration is opt-in and OFF-parity by construction; Neon found 11 blocking defects (native-EOS preemption, verifier lookahead, unstepped drain yield, fail-open loader) all fixed pre-commit; Helium NO-GO on feature certification (2026-12-29)",
+   "source_ref": "entry design",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Prep window 2026-12-29 (reviews/20261229_prep/): serving_mr2.py mirrors the bridge loop with per-frame controller steps and receipts; mr2=None delegates to the bridge unchanged (bit-exact by construction). Neon XHigh implementation review (ACCEPT WITH FIXES, B1-B11): native EOS preempted the controller unstepped (now opt-in authority), whole-chunk verifier feeding leaked future frames (now per-frame in-step), numerical Drain yielded unstepped audio (now discarded), +inf EOS classified COMPLETE_NATIVE_EOS (finiteness now first), controller loader failed open (now fail-closed, canonical module name). Helium XHigh Track-C challenge: feature-based certification of unseen phones rejected as certification (marginal features != joint identity; one-bit twins outvoted), U* requires categorical-group redesign, emphasis scoring must be post-alignment on (k,k+1) pairs; two g50_dp.py bugs found and fixed (OOV occupancy without VAD, _word_llrs off-by-one) with regression tests.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Scope: CPU-verified only (205-test prep suite green incl. stubs-only serving tests). NOT verified: real pocket_tts/weights/Mimi chunk parity, CUDA-graph regime, trained G emissions or r_cap accuracy, Mimi intrinsic lag, STIT pin re-check on worker. Tiny-verifier bench is feasibility-only (gru64 cheapest contextual; zero accuracy claim). Default public inference path unchanged; overnight LAN runbook appended to LAN_PLAN (F0-F8).",
+   "patch": "reviews/20261229_prep/PREP_RECONCILIATION.md",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],

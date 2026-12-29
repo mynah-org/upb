@@ -1,0 +1,157 @@
+Confirmed: `END OF INPUT` marker present. **Inlined FILE count: 1** (`reviews/20261229_prep/PHONETIC_VERIFIER.md`). Read-only cross-checks performed locally against cited repo sources (no edits, no training, no GPU, no GO): [g50_dp.py](reviews/20261229_arch/g50_dp.py), [MR2_PROTOCOL.md](reviews/20261229_mr2/MR2_PROTOCOL.md), [MR2_RECONCILIATION.md](reviews/20261229_mr2/MR2_RECONCILIATION.md), [schema_v3.py](upbn/schema_v3.py), [phonetics_v2.py](upbn/phonetics_v2.py), [ARABIC_AUDIT.md](reviews/20261229_c3/ARABIC_AUDIT.md), [DONOR_ATLAS.md](docs/DONOR_ATLAS.md), [FINDINGS.md](FINDINGS.md), and [PLAN.md](PLAN.md#L2490-L2549).
+
+---
+
+### Evidence-class discipline & verified factual discrepancies
+
+- **MEASURED (local Python check):** `BASES_V2 = 106`, `EVENT_NAMES = 33`, `MODIFIER_NAMES = 33`, `FEATURE_DIM = 129`. Confirmed against §2.1.
+- **MEASURED (discrepancy #1 — host count scope):** [FINDINGS.md](FINDINGS.md#L284) reports effective hosts **1.0–1.8 per *pair* of consonant feature values** in the anchor's training texts (not per single feature value). On `kab` alone ([DONOR_ATLAS.md](docs/DONOR_ATLAS.md) Appendix A: `ðˤ=3245, tˤ=1137, zˤ=924, sˤ=346`, total 5,652), single-feature `pharyngealized` has `N_eff = 3.03` (entropy) / `2.50` (inverse-Simpson), while pairs collapse to **1.00–1.80**: `stop+ˤ = 1.00`, `dental+ˤ = 1.00`, `voiced+ˤ = 1.70 / 1.53`, `voiceless+ˤ = 1.72 / 1.56`, `sibilant+ˤ = 1.80 / 1.66` (all within **one** language).
+- **MEASURED (discrepancy #2 — `sˤ` calibration contradiction):** [DONOR_ATLAS.md](docs/DONOR_ATLAS.md) layer 3 lists `sˤ|s` validated (`.928` pooled), whereas [FINDINGS.md](FINDINGS.md#L293) and [PHONETIC_VERIFIER.md](reviews/20261229_prep/PHONETIC_VERIFIER.md#L120) state *"the `sˤ` probe fails on real speech"*. Must be reconciled before using `sˤ` as a cell.
+- **MEASURED (discrepancy #3 — live bugs found in [g50_dp.py](reviews/20261229_arch/g50_dp.py)):**
+  1. `_backtrace_counts` ([g50_dp.py](reviews/20261229_arch/g50_dp.py#L271-L274)) checks `if self.oov[k]: occupied.add(k)` **without checking `vad_active`**, contradicting [MR2_PROTOCOL.md](reviews/20261229_mr2/MR2_PROTOCOL.md#L29) (*"occupied ≥1 VAD-active subframe"*). An OOV slot can satisfy `oov_ok` on silence.
+  2. `_word_llrs` ([g50_dp.py](reviews/20261229_arch/g50_dp.py#L282-L292)) does **not** strip the initial pre-frame-0 state `path[0]` (unlike `timestamps()` at [L467](reviews/20261229_arch/g50_dp.py#L467)), shifting frame-to-LLR attribution by 1 subframe (and breaks on utterances >8192 frames where `_llr_frames` truncates at [L376](reviews/20261229_arch/g50_dp.py#L376)).
+  3. Docstring [L27](reviews/20261229_arch/g50_dp.py#L27) claims unconstrained track `O(P)`, while [L345](reviews/20261229_arch/g50_dp.py#L345) calls `sorted(...)` (`O(P log P)`). Minor; §2.2 caught the sort.
+
+---
+
+### (1) Is feature-based certification of an unseen phone combination sound? (overlaps §9 Q6)
+
+**Verdict: NO (HYPOTHESIS for certification; MEASURED evidence against marginal-feature sufficiency).** Marginal feature presence is strictly weaker than joint segmental identity:
+
+1. **Illusory conjunction / temporal mis-binding:** Independent feature heads can fire `alveolar + fricative + sibilant` on `[s]` and `pharyngealized` on a neighboring dark vowel or coarticulated consonant without instantiating a coherent `sˤ`. Marginals cannot verify binding of `(base, modifier)` to one segment.
+2. **Base-modifier decoupling is already measured on UPB's own audio (MEASURED):** In [FINDINGS.md](FINDINGS.md#L193-L213), held-out `zˤ` seed 2 achieved `marked=108/150` while `decoded z=41/150` (lost sibilant frication); at modifier strength 1.5 ([L307-L314](FINDINGS.md#L307-L314)), `decoded z` collapses to 4–36/150 while marking stays high, and swapping the core to voiceless kept marking (0.57) while outputting `s`. Modifier detection ≠ realized phone.
+3. **One-bit contrastivity:** Emphatic/plain twins differ in exactly one bit (`mod_pharyngealized`, verified locally). Without contrastive joint gating, 30+ agreeing bits outvote the decisive bit.
+
+**What `COMPLETE_PARTIAL_FEATURE_VERIFIED` would mean (§9 Q6):**
+- As drafted in §6, the label **contradicts its own definition** (*"feature-scored, identity UNVERIFIED pending promotion gate"*). Downstream consumers will inevitably treat `*_VERIFIED` as certified identity.
+- **Pre-promotion rename:** use `COMPLETE_PARTIAL_FEATURE_SCORED` (or `COMPLETE_PARTIAL_OOV_FEATDIAG`). Reserve `*_FEATURE_VERIFIED` strictly for *after* a promotion gate bounds twin-swap false-certification on held-out speakers/languages.
+- **`unverified_frac`:** Feature-scored slots **MUST continue counting in `unverified_frac`** before promotion. Any pre-promotion partial credit silently weakens the `0.25` failover boundary (forbidden by Rule 5). Post-promotion, log a separate diagnostic field `feature_scored_frac` without subtracting it from `oov_frac` until the protocol is explicitly re-gated.
+
+---
+
+### (2) The `U*` competitor problem for non-softmax feature emissions (overlaps §9 Q1, Q4)
+
+**Verdict: Option (3)'s proposed `U*` (§5.1a) is NOT coherent as written; all naive Option (2) `U*` definitions break `g50_dp.py` LLR semantics.**
+
+Ground truth in [g50_dp.py](reviews/20261229_arch/g50_dp.py#L242-L249) and [L369-L378](reviews/20261229_arch/g50_dp.py#L369-L378): `d_acc = (v_star - _v_star_prev) - (u_star - _u_star_prev)`. Under categorical softmax, `logp[k] <= max_a logp[a]`, so stay-frame `d_acc <= 0` strictly, `blank` competes inside the **same** simplex as phones, and `_check_logp` enforces `logsumexp <= 0.05`.
+
+What breaks in each variant:
+
+| Variant | What breaks in `g50_dp.py` |
+|---|---|
+| **(3) as proposed (§5.1a):** `V*` = `logp_base + Σ w_m ll_m`, `U*` = `logp_base` only | **Incomparable likelihood spaces.** `V*` pays 31 extra negative Bernoulli log-likelihood terms (`29–30` absent modifiers dominate `1–2` present) that `U*` never pays → **strictly negative bias** proportional to modifier entropy even on perfect speech. Destroys `latch_llr_min=-0.15` and silently shifts the `kappa_step`/`kappa_skip` trade-off. Also double-counts modifier evidence already implicit in `logp_base`. |
+| **(2a) Independent-bit `U*`:** `Σ_f max(ll_f(0), ll_f(1))` | Restores `d_acc <= 0` with no closed inventory, **but:** (i) **blank scale mismatch** (1 blank logit vs `F` summed Bernoullis; hiss can match `fricative+sibilant`); (ii) **incoherent competitor** (impossible bundles like `stop & fricative & vowel & uvular` over-penalize coarticulated frames); (iii) **redundant/hierarchical weighting** (`height_ge_*` in [schema_v3.py](upbn/schema_v3.py#L41) gives close vowels 6× active height bits vs open vowels' 0; simple segments duplicate `e1==e2`); (iv) **contrastive-bit dilution** (a 2-frame/40 ms stop with a 2-nat wrong `pharyngealized` bit averages only `-0.16` over `llr_window=25`, barely touching `latch_llr_min=-0.15`, invisible in `mean_llr`/`min_word_llr`). |
+| **(2b) Inventory-constrained `U*` over `I_seen` (§5.1b)** | Reintroduces the closed inventory, raises cost to `O(|I_seen|)`/frame, and creates a **fatal positive-LLR subsidy bug**: when an unusual/composed target `t ∉ I_seen` matches noisy/dark speech better than every seen phone, `d_acc = V*(t) - U*(I_seen) > 0`. Positive credit can **subsidize and mask a neighboring deletion** inside `llr_win`, `mean_llr`, and `min_word_llr`. |
+
+**Coherent formulations (pick one; do not mix):**
+- **For (3) (recommended if modifiers pass §6):** Keep `V_base*`, `U_base*`, and `blank` as a **pure `(106+1)`-way normalized softmax CTC DP** (unchanged `g50_dp.py` math, zero scale distortion, `d_acc <= 0`). Score modifiers/tones **decoupled, post-alignment**, on each slot's window `W_slot` as a separate binary decision — **never summed into `llr_win`, `mean_llr`, or `min_word_llr`**.
+- **For (2) (exact `U*` if defended):** Split into `P(blank | x)` vs `P(¬blank | x)` × **mutually-exclusive categorical softmax heads per orthogonal group** (`place`, `manner`, `height` ordinal/softmax, `backness`, `voicing`, `round`) so `U*(t) = max(log P(blank), log P(¬blank) + Σ_g max_c log P(g=c | ¬blank))`. That keeps `d_acc <= 0` and fixes blank/scale mismatch, **but** remains a factored product-of-experts (cannot rule out cross-group impossible combos without a phone table) and still needs per-slot contrastive-group floors.
+
+**§9 Q4 (global per-feature contrastive floors across base rates):** Raw probability thresholds cannot work across rare (`pharyngealized`) vs common (`voiced`) features. Use **base-rate-corrected Bayes-factor / LLR** `logit_m(x) - log(π_m / (1 - π_m))` calibrated globally on *balanced twin pairs* in dev pools at a fixed worst-host plain-twin false-certify ceiling α (Neyman-Pearson), never per language. **Open confound:** if `P(cue | plain)` itself shifts across languages (e.g., vowel-space F2 baselines between `kab` and `ar`), a constant global threshold still *behaves* like a per-language bias — verify worst-language FA explicitly.
+
+---
+
+### (3) Segment-aligned labeling under emphasis spread (overlaps §9 Q2)
+
+**Verdict: NO — no strictly segment-aligned 50 Hz labeling scheme can localize `pharyngealized` correctly where the cue sits on the following vowel (MEASURED, scope-limited).**
+
+- **MEASURED** ([FINDINGS.md](FINDINGS.md#L281)): On held-out `zˤ`, switching the modifier on shifts the **following vowel's** spectral center by **−158…−206 Hz** (to 870–897 Hz vs real 874 Hz). Scope limit ([L295](FINDINGS.md#L295)): one feature, Kabyle, no codec round-trip, no listener — says nothing about fast burst/stop cues.
+- **Why segment-aligned labels are defective by construction:** Consonant frames `C` (especially short stops `tˤ`, 1–2 subframes = 20–40 ms) receive `y=1` with weak acoustic cue, while following vowel frames `V` carrying the −158…−206 Hz cue receive `y=0`. The head is explicitly trained to ignore the primary cue.
+- **Why BOTH §5.2 mitigations fail against [g50_dp.py](reviews/20261229_arch/g50_dp.py):**
+  1. **Transition-only (blank between `C` and `V`):** **Broken in DP geometry.** For distinct adjacent phones (`C != V`), `_direct_ok` ([g50_dp.py](reviews/20261229_arch/g50_dp.py#L238-L240)) allows the direct odd→odd edge `2k+1 → 2k+3` with **zero blank frames**. Even when a blank frame exists, 20 ms at the burst/release misses the vowel steady state.
+  2. **Symmetric `±1` slot smearing:** Acoustically wrong (carryover ≠ anticipatory spread; word-final `Cˤ#` has no following vowel) and actively poisons plain-twin negatives in `C1 C2` clusters (`s` adjacent to `tˤ` gets labeled `pharyngealized=1`).
+- **Following-vowel scoring windows — causality and latency:**
+  - **Causality:** Remains strictly **online/causal** (no future audio beyond waiting for `V`).
+  - **Latency:** Breaks per-frame DP emission locality; slot `k` cannot be scored until phone `k+1` (the following vowel) is occupied and committed ([`_is_committed`](reviews/20261229_arch/g50_dp.py#L415-L421)). Expected added **slot-commit latency = ~4–10 subframes (80–200 ms)** for short vowels, **~200–350 ms** for long vowels `aː` (utterance-final `Cˤ#` has no following vowel → requires preceding-vowel fallback or explicit `INCONCLUSIVE`).
+  - **Architectural implication:** Run spread-modifier scoring as a **post-alignment listener on committed `(k, k+1)` pairs from `timestamps()`** — zero mutation to `g50_dp.py`'s frame emissions.
+
+---
+
+### (4) Host-confounding: can §7's linear probe separate feature learnability from host identity?
+
+**Verdict: NO — as drafted, §7 has unrunnable cells, hidden speaker leakage, label contamination, and asymmetric alignment.**
+
+**MEASURED pool blockers** ([DONOR_ATLAS.md](docs/DONOR_ATLAS.md) §3 & Appendix A; [ARABIC_AUDIT.md](reviews/20261229_c3/ARABIC_AUDIT.md)):
+- **`pharyngealized` (`sˤ+dˤ` ↔ `tˤ+ðˤ`):** **Does not exist on worker pools.** `dˤ` has **0 tokens** in Mixed23, **0** in `kab`, **0/6 texts** in `ARABIC_AUDIT.md` (and `ar` has no IPA manifest in the atlas; CV17 `ar` metadata has only **23 speakers**, undiacritised texts, 0/12 frontend provenance). `tˤ|t` in `kab` is **REJECTED** (initial `tˤ/t = 140/0`). `sˤ` has only 346 marked vs 8,590 plain (1:25) plus the `sˤ` probe contradiction above.
+- **`labialized` (`kʷ/gʷ/sʷ/zʷ`):** **Does not exist** in Mixed23/`kab`/`ta` (`kʷ=0`, `ɡʷ=0`); `sʷ=185` and `zʷ=3523` live solely in `sn` (**1 language, 0 speaker IDs**).
+- **`aspirated` (`pʰ/tʰ/kʰ`):** `xh`/`zu` are **one Bantu cluster with 0 identified speaker IDs** (random splits leak speakers), and **`hi` conflates breathy stops (`bʰ dʰ ɡʰ`) with `ʰ`** ([DONOR_ATLAS.md](docs/DONOR_ATLAS.md#L107-L108)).
+- **Hidden `kab` host-pair confound:** On `{sˤ, tˤ, ðˤ, zˤ}`, `(sˤ,zˤ)↔(tˤ,ðˤ)` confounds **sibilance**; `(sˤ,tˤ)↔(zˤ,ðˤ)` confounds **voicing**. Every 2-vs-2 split except `{tˤ,zˤ}↔{sˤ,ðˤ}` leaks a binary feature axis — and even `{tˤ,zˤ}↔{sˤ,ðˤ}` puts 57% of tokens (`ðˤ`) vs 6% (`sˤ`) across folds with zero cross-language test.
+- **Hidden alignment asymmetry in §7:** Aligning train hosts by exact seen phone while aligning held-out hosts by wildcard induces systematic train/test boundary drift.
+
+**Decisive split design (mandatory controls):**
+1. **Verified speaker-disjoint + word/lemma-disjoint splits** (speaker bootstrap; only pools with speaker IDs: `kab` 144, `ta` 39, MLS `fr/de/es/it`).
+2. **Orthogonalized host holdout:** `kab` **`{tˤ, zˤ} ↔ {sˤ, ðˤ}`** (balances voicing and sibilance) + leave-one-host-out, restricted to **medial `CV` matched on following vowel `/a, i, u/`** (drop `tˤ` initial 140/0). Cross-language test (`kab → ar`) held strictly until `ar` frontend provenance closes.
+3. **Symmetric plain-base alignment:** Strip modifiers (`ˤ`, `̃`) from targets when force-aligning **both** train and test hosts — eliminates wildcard asymmetry.
+4. **Host-shortcut negative control:** Score the trained modifier probe on **plain held-out twin vs plain train twin** (e.g., plain `z` vs `ð`). If `AUC > 0.65`, the probe learned base/place identity, not the modifier. Add a within-speaker, within-vowel paired difference check `x(Cˤ+V) − x(C+V)`.
+
+---
+
+### (5) Are kill thresholds (`AUROC < 0.80`, `recall@FA5% < 0.60`, RT drop `> 0.10`) right? (overlaps §9 Q5)
+
+**Verdict: NO — mis-calibrated for a linear probe, wrong operating direction for verification, and statistically underpowered without CIs.**
+
+1. **Type-II trap (linear log-mel ≠ paradigm):** Killing *all* feature certification because a single-frame **linear** logistic head on raw 50 Hz log-mel hits `AUROC = 0.77` rejects a hypothesis due to probe under-capacity (Rule 1). Conversely, passing `0.80` on a single-language probe proves nothing about DP certification.
+2. **Per-slot `FA ≤ 5%` compounds catastrophically:** If `FA=0.05` means "plain called modified" (false-certify), independent per-slot rates give `P(≥1 FA)` = **14.3% at `L=3`**, **22.6% at `L=5`**, **40.1% at `L=10`**. Meanwhile `recall@FA5% = 0.60` means **40% false rejection** on valid emphatics — unusable for gating.
+3. **No CIs on point thresholds (exact binomial 95% half-widths, *before* speaker clustering inflates SE):** at `recall=0.60 / FA=0.05`: `n=24` → `±0.196 / ±0.087`; `n=45` → `±0.143 / ±0.064`; `n=57` → `±0.127 / ±0.057`; `n=150` → `±0.078 / ±0.035`. Point thresholds `<0.80` / `<0.60` are noise-sensitive; use CI bands (`CI-hi < floor` = KILL, `CI-lo > floor` = PASS, else `INCONCLUSIVE`).
+4. **RT drop `> 0.10` tests clean→Mimi domain shift, not RT learnability:** Consistent with `FINDINGS.md:293` (`q` recogniser collapsed on RT despite intact acoustics). Primary falsifier MUST **train on Mimi-RT and test on Mimi-RT**; report clean→RT drop as diagnostic only.
+5. **Two-tier thresholds:**
+   - *Tier A (decide whether to test a small causal conv/GRU on RT):* contextual window + nonlinear CPU probe, RT-trained/RT-tested, speaker-cluster CIs: **KILL** if `AUROC CI-hi < 0.70`; **ADVANCE-TO-DIAGNOSTIC** if `AUROC CI-lo > 0.80`.
+   - *Tier B (Track-C refusal-only readiness, separate future gate):* plain-twin false-certify `CI-hi ≤ 0.05` (target `≤ 0.02`) at valid-emphatic recall `≥ 0.70`, plus DP twin-swap false-latch test.
+6. **§9 Q5 (segment vs frame):** **Segment/span classification (plain-base-aligned `[C, V_next]` window) IS valid and strictly preferred for Step 1** because the cue spans the following vowel and it avoids aligner circularity. Frame-level probing comes *only* after Step 1 passes.
+
+---
+
+### (6) Smallest decisive experiment I would actually run (cheaper than §7)
+
+**0 GPU-h, LAN CPU (`$STAGE/cpu.sh`), 3 cells only** (drops the unrunnable `dˤ`/`labialized` and contaminated `hi` cells, avoids full-corpus RT and emission-net training; reuse Stage-3's Mimi-RT cache if built in sequence):
+
+1. **Cells (all speaker-ID-verified; full-utterance Mimi-RT only on utterances carrying cell tokens):**
+   - *Positive ceiling:* `voiced` stops (`b|p`, `d|t`, `ɡ|k`, leave-one-place-out, `ta` 39 speakers or MLS `fr/de/it/es`).
+   - *Runnable multi-host composition benchmark:* `fr` `nasalized` vowels (`ɛ̃|ɛ ↔ ɔ̃|ɔ`, MLS speaker-disjoint; note `ã` is absent from `fr`).
+   - *Target risk cell:* `kab` `pharyngealized` (`{tˤ, zˤ} ↔ {sˤ, ðˤ}` + LOHO, 144 speakers, medial `CV` matched on following vowel `/a, i, u/`, after reconciling the `sˤ` discrepancy).
+2. **Alignment:** Plain-base forced alignment (strip `ˤ`/`̃` for **both** train and test — zero wildcard asymmetry).
+3. **3 matched frozen log-mel windows (train-RT→test-RT primary; clean→RT diagnostic):**
+   - `W0`: consonant slot `[t_start(C), t_end(C)]` pooled.
+   - `W1`: following-vowel `[t_start(V), t_start(V)+100 ms]` (speaker/vowel-mean residualized).
+   - `W2`: concatenated `[C, V_next]` + delta features, **linear AND 1-hidden-layer MLP** (nested speaker-disjoint CV — removes linear-only Type-II error).
+4. **Controls & pre-registered falsifiers:**
+   - **F1 (spread falsifier):** `W1 − W0` `AUROC CI-lo > 0` on `kab` → segment-aligned 50 Hz labeling is **falsified** (ban frame-aligned emphatic heads).
+   - **F2 (paradigm falsifier):** If RT-trained `W2` (MLP) hits `AUROC CI-hi < 0.70` (or `recall@FA5% CI-hi < 0.50`) on held-out `kab` hosts while clearing `voiced ≥ 0.90` and `fr nasalized ≥ 0.85` (pipeline sanity check) → **STOP**; feature-based emphatic certification is dead on Mimi-RT log-mel (stay on `(1)+(5)` + human gate).
+   - **F3 (shortcut falsifier):** `AUC(plain_held vs plain_train) > 0.65` or vowel-matched drop `> 0.15` → **INCONCLUSIVE-confounded** (host/vowel shortcut).
+
+---
+
+### (7) Risk to primary M-R2 ladder (Stages 0–3 / 0–5)
+
+From [PLAN.md](PLAN.md#L2543-L2545), M-R2 is: Stage 0 (Gate-0) → Stage 1 (C3-min smoke) → Stage 2 (`R_cap+` probe) → Stage 3 (`G-50Hz-v2` offline falsification) → Stage 4 (integrated M-R2) → Stage 5 (acquisition survival). **No trained verifier exists yet** ([MR2_PROTOCOL.md](reviews/20261229_mr2/MR2_PROTOCOL.md#L6)); budget is ~232–234 / 380 GPU-h (per `STATE.md` / `PLAN.md`).
+
+Parallel risks that **must not** delay Stages 0–3:
+1. **Shared DP/controller churn:** Touching [g50_dp.py](reviews/20261229_arch/g50_dp.py) or `aggregate_frame` for feature/UNK adapters before Stage 3 calibrates `kappa_skip`, `kappa_oov`, and `latch_llr_min` destabilizes the brute-force-verified baseline (note: fix the 2 tiny bugs found above — `vad_active` in `_backtrace_counts` and `path[0]` in `_word_llrs` — before Stage 3, *not* feature adapters).
+2. **Stage-3 emission-net scope creep (§9 Q7 tie-in):** Bundling a *trained* `P+2` UNK head into Stage 3 adds curriculum/calibration risk and delays the first real-audio baseline. **Containment:** run Option (5) first as a **zero-retrain post-hoc abstention gate** (entropy / max-prob floor on the existing `P+1` softmax).
+3. **Worker CPU / RT cache contention:** Stage 3 already builds the licence-clean Mimi-RT audio batch ([MR2_PROTOCOL.md](reviews/20261229_mr2/MR2_PROTOCOL.md#L88-L90)). Run the §6 Track-C probe as a **downstream consumer of Stage 3's RT cache**, not a parallel duplicate batch.
+4. **Arabic provenance distraction:** Resolving `ARABIC_AUDIT.md` (0/12 frontend provenance, stale `prompt_ipa`, human emphatic gate) is orthogonal to Stages 0–3 on calibrated languages.
+
+---
+
+### Remaining §9 questions (Q3, Q7, Q8)
+
+- **§9 Q3 (§3 subset):**
+  - **Exclude stress:** **CONFIRM.** 0 stress marks in Arabic `used_ipa` ([ARABIC_AUDIT.md](reviews/20261229_c3/ARABIC_AUDIT.md)) and 0 in 10/26 languages (`am, ha, kab, ko, lg, rw, sn, xh, yo, zu`, [DONOR_ATLAS.md](docs/DONOR_ATLAS.md) Appendix A).
+  - **`is_consonant` / `is_vowel`:** **Structural/derived, NOT scored dims** (redundant with `EVENT_NAMES`). Also flag [schema_v3.py](upbn/schema_v3.py#L153) (`voiced=1` forced on vowels) and [L232](upbn/schema_v3.py#L232) (`b̥` keeps `voiced=1` + `mod_devoiced=1`) — double-count traps if fed raw.
+  - **`two_phase`:** **Structural DP topology, NOT a frame bit.** A binary `two_phase` flag (and unordered `e1+e2` sum) cannot distinguish `t͡ʃ` from `ʃ͡t`; if ever used, expand into two ordered sub-states `(e1, e2)`.
+  - **`F-tone` (15 vs 10):** **NEITHER — use 0 (exclude/defer).** Only **1** Mixed23 language (`yo`) marks tone, **2 levels only (H/L, mid unmarked, no validated instrument)** ([DONOR_ATLAS.md](docs/DONOR_ATLAS.md#L114-L115)); `tone_mid_*` ([schema_v3.py](upbn/schema_v3.py#L293)) requires `len(tones) >= 3` (dead on `yo`); and 50 Hz log-mel smooths out F0 harmonics. Defer tone to a dedicated F0 extractor.
+  - **Length (`ː`):** Exclude from frame-level sigmoids (conflates vowel length and geminates in Arabic, [ARABIC_AUDIT.md](reviews/20261229_c3/ARABIC_AUDIT.md#L191-L194); double-counts duration modeled by CTC stays + geminate invariant).
+- **§9 Q7 (Option 5 trained UNK garbage-sink risk & guard):** **YES, severe risk.** Training `UNK` on babble/hiss re-creates the `GARBAGE/SIL` attractor M-R2 removed and lets noise satisfy OOV occupancy. **Guard (4 rules):** (1) **Never** train UNK on `VAD=0`/hiss/babble — keep VAD orthogonal; train UNK *only* on `VAD=1` held-out speech phones. (2) Start with an **untrained abstention gate** (max-prob/entropy on `P+1` softmax). (3) Fix [g50_dp.py](reviews/20261229_arch/g50_dp.py#L271-L274) so only `VAD=1` subframes satisfy OOV occupancy. (4) Cap clean-ref UNK rate (worst-language floor, e.g. `≤ 2%`), keep `kappa_oov`, include `abstain_frac` in the `0.25` failover budget.
+- **§9 Q8 (`P` for Option 1: attested segments vs 106 bases):** **False binary.** `106` bases is *not* Option (1) — it collapses `sˤ==s`, `kʼ==k`, `aː==a`, `pʰ==p`, destroying every contrast. And the 35.7–36.5% Arabic donor drop ([ARABIC_AUDIT.md](reviews/20261229_c3/ARABIC_AUDIT.md#L277-L281)) was a *label-pool censoring defect*, not an argument for stripping modifiers. Use **attested segments across the union of all audited training pools** with a min-support floor and explicit `OOV` handling (never silently drop unseen rows; emit reject-by-unit tallies). Reserve `106` bases strictly for Option (3) *if* modifier heads pass §6.
+
+---
+
+### Ranked Verdict (**NO GO** for implementation, training, DP edits, or serving changes)
+
+1. **M-R2 v1 (Option 1, `P+1` softmax + VAD) — HOLD AS PRIMARY & UNCHANGED** through Stages 0–3. Fix the two verified [g50_dp.py](reviews/20261229_arch/g50_dp.py) bugs (`vad_active` in `_backtrace_counts`, `path[0]` in `_word_llrs`) before Stage 3; keep `inventory_hash` union-pooled with reject-by-unit tallies.
+2. **Option (5) as *untrained* abstention gate — ACCEPT FIRST (post-Stage-3 baseline, zero retrain).** Defer *trained* `P+2` UNK until Stage 3 numbers exist and strictly orthogonalize it from VAD negatives.
+3. **Option (4a) revised §6 CPU probe (`W0/W1/W2`, 3 runnable cells, plain-base aligner, CI bands, shortcut control) — REVISE & QUEUE AFTER Stage-3 RT cache (0 GPU-h).** Reconcile the `sˤ` calibration contradiction first; drop unrunnable `dˤ`/`labialized` and contaminated `hi` cells.
+4. **Option (3) with *decoupled* post-alignment `(k, k+1)` modifier scoring — DEFER behind §6 F1–F3.** Reject mixing modifier Bernoullis into `V*−U*` (§5.1a); rename pre-promotion label to `COMPLETE_PARTIAL_FEATURE_SCORED` inside `unverified_frac`.
+5. **Option (2) pure-feature DP — REJECT as drafted.** Only reconsider if restructured as group-softmax + explicit blank factorized model, `F-tone=0`, `two_phase` sub-states, per-slot contrastive Bayes-factor floors, **and** §6 passes on Mimi-RT held-out hosts + cross-language (`kab → ar` post-provenance).
+
+**Authorization status: NO GO granted** for any training job, DP redesign, `g50_dp.py` edit, or M-R2 Stage 0–3 schedule change.

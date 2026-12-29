@@ -239,3 +239,87 @@ B+E only after H3 attribution. 7–9 CPU-first in parallel; 10 blocked.
 Total planned envelope ≈ 2.2–4.3 GPU-h (H3 happy path ≈0.85) — well
 inside the remaining 146.434 GPU-h; the rest stays unspent until
 evidence justifies it.
+
+## Overnight runbook 2026-12-29→30 (Track F append, Mac-prepared)
+
+Dependency-ordered; every step lists prerequisites, artifacts, kill
+criteria and the contingent next action so the GPU never idles with
+authorized work pending. Budget at Mac handoff: 233.566/380 GPU-h
+used, 146.434 remaining. DGX1 UPB-exclusive; DGX2 untouched.
+
+### F0 — Preflight (0 GPU-h, hard gate before any queue entry)
+- Worker health: `date -u`, queue state, budget guard
+  (`budget.py` reading via the corrected check_fresh contract),
+  disk ≥100 GB free, keeper liveness + heartbeat (renewed keeper;
+  a PENDING queue with no live worker is FAILED, never progress).
+- Redeploy this commit symmetrically (code only, never while a
+  process from the tree is RUNNING); record SHA-256 of every
+  deployed executable + environment fingerprint on dgx1.
+- **P1 config read (hard gate):** confirm on dgx1 which checkpoint
+  config actually carries the Stage-3 heads/`capped_remaining`
+  support before referencing D3b@3000-R1 anywhere; record the
+  inspected config hash. If absent → R_cap+ POC (F5) is the path,
+  not a probe of a nonexistent head.
+- Trainer r12 registration: hash-pin the registered trainer
+  revision on the worker (Mac objective3.py differs post-portability
+  fix); `verify_entry_before_queue` (clone_guard) on every entry:
+  checkpoint identity, env-vs-positional bundle conflict,
+  training-vs-bundle encoder hash. STIT pin re-verify:
+  `8b9631f3df872982909d914f60b2b949442844ff`.
+
+### F1 — Gate-0 C2 trajectory audit (CPU, 0 GPU-h)
+Runnable entry already prepared in the 5-Stage plan (step 1).
+Kill: labels leak future duration → C3 uses clock-replacement
+control only; progress claims downgraded per §13.46 audit.
+
+### F2 — C3-min real-trajectory replay + live smoke (~0.1–0.3 GPU-h)
+Offline replay on captured trajectories; then live inference smoke
+with OFF parity (wrapper `serving_mr2.py`, mr2=None bit-exact;
+ON receipts: termination_reason/source/completeness/trail).
+Kill: OFF parity breaks, or ON stops damage content vs native on
+the same seeds → controller stays diagnostic-only, go F3/F4.
+
+### F3 — H3 matched controls (L2-first pure trim contrast, ~0.85 GPU-h happy path)
+Same donor/replay rows, seeds, exposure, parent; arms = original
+targets vs terminal-clean vs validated acoustic-ending (per §13.48
+Stages 0–3). Kill per stage gates; no arm is promoted on EOS alone.
+
+### F4 — Historical RAW/EMA inventory (CPU, 0 GPU-h)
+Reconstruct alternative EMA outputs from existing raw checkpoint
+sequences where they exist (kernel: `reviews/20261229_ema/`);
+document where sequences are missing (then E-hist stays INCONCLUSIVE).
+
+### F5 — R_cap+ training POC (small, gated; only if F1/F2 justify)
+Trainer integration prepared Mac-side (`capped_remaining` label +
+fraction-divergence head); minimal backbone adaptation arm vs
+frozen-head arm, matched budget. Kill criteria pre-registered in
+PLAN §13.51; independent completion evaluation (not train AUC).
+
+### F6 — G emission calibration + verifier POC (CPU-first, then small GPU)
+Tiny verifier candidates benchmarked Mac-side
+(`reviews/20261229_prep/BENCH.md`: gru64 cheapest contextual,
+0 accuracy claim). Calibrate emissions on licence-clean Mimi-RT
+audio; DP = `g50_dp.py` v2 + Helium fixes. Kill: calibration
+cannot separate clean vs omission/babble controls at the
+pre-registered operating point.
+
+### F7 — Integrated M-R2 evaluation on the torture battery
+Only with F2+F5/F6 prerequisites green: native vs RMS-only vs
+C3-min vs M-R2 on held-out panel (308 items × 2 seeds × 2 arms =
+616 generations/arm). Release objectives unchanged (PLAN §13.51):
+zero frame-cap successes, zero successful outputs with terminal
+silence >2 s, p95 < ~0.8 s, no premature/omission/repetition
+regression. Raw and served metrics reported separately.
+
+### F8 — Track-C phonetic probe (0 GPU-h, after F6 RT cache)
+Helium-revised probe (see PHONETIC_VERIFIER.md addendum): W0/W1/W2
+windows, F1–F3 falsifiers. Downstream consumer of the F6 RT cache;
+never blocks F1–F7.
+
+### Standing rules for the night
+- One GPU job per machine via queue + keeper; adaptive waits via
+  completion events, no busy polling.
+- Failed/inconclusive stage → next independent authorized step in
+  this runbook; idle GPU requires a written blocker in STATE.md.
+- No HF publication; Dec-27 deliverables frozen; checkpoints
+  never overwritten.

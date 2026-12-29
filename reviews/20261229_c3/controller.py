@@ -747,6 +747,15 @@ class StreamingController:
                     if signals.ver_repeat:
                         return self._finish(State.FAILED, TerminationReason.FAILED_REPETITION, frame=t)
                     if not signals.ver_completed:
+                        # Never-latch silence timeout (fault-injection
+                        # finding 2026-12-29): speech stopped mid-utterance
+                        # and the verifier never latched. Budget exceeds
+                        # pause_budget so legitimate internal pauses (31f
+                        # tested) never trip it; failure stays explicit.
+                        neverlatch_sil = (self._ver_sil_run if signals.ver_vad_active is not None
+                                          else self.silence_run)
+                        if neverlatch_sil >= cfg.pause_budget + cfg.ver_tail_timeout_frames:
+                            return self._finish(State.FAILED, TerminationReason.FAILED_OMISSION, frame=t)
                         if signals.ver_llr_win < cfg.ver_llr_collapse_threshold:
                             self._ver_collapse_run += 1
                             if self._ver_collapse_run >= cfg.ver_llr_sustain:

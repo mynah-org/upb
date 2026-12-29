@@ -2126,4 +2126,4 @@ impulse lag, R_cap end accuracy, anything on real audio. Default
 inference unchanged. LAN_PLAN Step 6b is now the Stage 0–5 ladder.
 Budget unchanged 233.566/380 GPU-h.
 
-
+- 2026-12-29 prep window committed: opt-in M-R2 serving integration (Neon B1-B11 fixed), tiny-verifier bench, Helium Track-C NO-GO + 2 DP fixes, overnight runbook F0-F8 in LAN_PLAN. 205 Mac tests green, ledger 503. Next: LAN F0 preflight (keeper/budget/disk, P1 config read, r12) then Gate-0.

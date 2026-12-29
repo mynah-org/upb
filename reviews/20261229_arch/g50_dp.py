@@ -32,6 +32,16 @@ reviews/20261229_mr2/). Fixes vs v1 (each measured, not cosmetic):
 
 Emission indexing: logp[0] = blank, logp[1+P'] for phone id P'.
 Target expanded states 0..2L: even = blank, odd 2k+1 = phone k.
+
+Diagnostic timestamps (Track D, reviews/20261229_prep/TIMESTAMPS.md):
+``KnownTextDP.timestamps()`` derives per-phone / per-word / per-syllable
+segments from the CURRENT best Viterbi backtrace occupancy. Times are
+EMISSION-subframe indices at 50 Hz, not wall-clock times; decoder and
+verifier latency offsets are caller-side and are not modelled here.
+Segments are PROVISIONAL until the best path has exited the phone and
+its following blank state (see ``Timestamp``), after which they are
+COMMITTED. Boundary uncertainty is an uncalibrated entropy proxy over
+the forward posterior at the boundary frame (see ``_boundary_entropy``).
 """
 from __future__ import annotations
 
@@ -40,6 +50,9 @@ from collections import deque
 from dataclasses import dataclass
 
 NEG = -math.inf
+
+# Emission subframe rate: timestamps are indexed in these subframes.
+SUBFRAME_HZ = 50.0
 
 
 def _logsumexp(vals) -> float:
@@ -70,6 +83,102 @@ class VerifierState:
     min_word_llr: float | None  # worst per-word mean LLR (None w/o boundaries)
 
 
+@dataclass
+class Timestamp:
+    """One diagnostic per-phone segment from the current best backtrace.
+
+    Time base (latency honesty): ``start_sub``/``end_sub`` are 50 Hz
+    EMISSION-subframe indices (``end_sub`` exclusive) and
+    ``start_s``/``end_s`` are those indices divided by ``SUBFRAME_HZ``.
+    They are NOT wall-clock times: any frontend/decoder/verifier
+    latency offset must be applied by the caller; this DP does not
+    model or subtract it.
+
+    ``committed``: False (PROVISIONAL) while the best path is still in
+    this phone or in its following blank state; True (COMMITTED) once
+    the best path at some later frame has state > 2k+2 (phone k is
+    2k+1, following blank is 2k+2), i.e. it has exited both. Terminal
+    adaptation for the last phone (no state exists beyond the final
+    blank 2L): committed once the path reaches the final blank.
+    Provisional segments may revise as more frames arrive; committed
+    segments are the stable contract (see KnownTextDP.timestamps).
+
+    ``boundary_entropy``: the ONE boundary-uncertainty definition used
+    here — entropy (nats) of the forward posterior pi renormalized
+    over the states straddling this phone's end boundary
+    {2k+1, 2k+2, 2k+3} at the boundary frame (first frame after the
+    segment, or the last frame seen if the segment runs to the end).
+    PROXY ONLY: uncalibrated, not a probability and not in subframes;
+    it is only checked to be higher on ambiguous emissions than on
+    peaked ones. None when no posterior mass lands on the straddling
+    states at that frame.
+
+    ``gap_after_s`` / ``gap_kind``: silence after this phone up to the
+    next occupied phone. ``internal_pause`` when a next phone segment
+    exists and the gap is > 0 subframes; ``none`` when the next phone
+    follows immediately (gap 0) or has not been occupied yet;
+    ``terminal`` for the last target phone, where the gap is the
+    trailing silence observed after its segment up to the current
+    frame (0 while it is still running).
+    """
+
+    phone_idx: int
+    start_sub: int
+    end_sub: int              # exclusive
+    start_s: float            # start_sub / SUBFRAME_HZ (emission time)
+    end_s: float              # end_sub / SUBFRAME_HZ (emission time)
+    committed: bool
+    word_idx: int | None
+    syllable_idx: int | None
+    boundary_entropy: float | None
+    gap_after_s: float
+    gap_kind: str             # 'internal_pause' | 'terminal' | 'none'
+
+    @property
+    def duration_sub(self) -> int:
+        return self.end_sub - self.start_sub
+
+    @property
+    def duration_s(self) -> float:
+        return self.duration_sub / SUBFRAME_HZ
+
+
+@dataclass
+class RangeTimestamp:
+    """Aggregated diagnostic segment over a phone range (word/syllable).
+
+    Span is [first occupied phone start, last occupied phone end) in
+    50 Hz emission subframes, so it includes any blank subframes
+    between phones inside the range; the sum of the member phone
+    durations can therefore be smaller than ``duration_sub``.
+    ``committed`` requires every phone in the range to have a segment
+    and all of them to be committed. Ranges with no occupied phone
+    are omitted. ``boundary_entropy``/gap fields are those of the
+    range's last occupied phone. Same emission-time (not wall-clock)
+    time base as ``Timestamp``.
+    """
+
+    range_idx: int
+    start_phone: int          # inclusive target phone index
+    end_phone: int            # exclusive target phone index
+    start_sub: int
+    end_sub: int              # exclusive
+    start_s: float
+    end_s: float
+    committed: bool
+    boundary_entropy: float | None
+    gap_after_s: float
+    gap_kind: str             # 'internal_pause' | 'terminal' | 'none'
+
+    @property
+    def duration_sub(self) -> int:
+        return self.end_sub - self.start_sub
+
+    @property
+    def duration_s(self) -> float:
+        return self.duration_sub / SUBFRAME_HZ
+
+
 class KnownTextDP:
     """Acyclic known-text DP over expanded target (b, s1, b, ..., sL, b)."""
 
@@ -77,7 +186,7 @@ class KnownTextDP:
                  kappa_oov=1.0, kappa_rep=2.0, delta_rep=0.5,
                  latch_p=0.95, latch_end_gap=1.0, latch_llr_min=-0.15,
                  kappa_skip=4.0, llr_window=25, word_boundaries=None,
-                 repeat_sustain=4):
+                 repeat_sustain=4, syllable_boundaries=None):
         self.target = list(target)
         self.L = len(self.target)
         if self.L == 0:
@@ -110,6 +219,12 @@ class KnownTextDP:
             for i, s0 in enumerate(starts):
                 e0 = starts[i + 1] if i + 1 < len(starts) else self.L
                 self.word_ranges.append((s0, e0))
+        # Syllable ranges (Track D): same shapes as word ranges — either
+        # start indices (like word_boundaries) or explicit (start, end)
+        # phone-index ranges. None when absent; syllable output is then
+        # None (see syllable_timestamps). Diagnostic only: syllable
+        # ranges never enter the DP graph, scores or latch.
+        self.syllable_ranges = self._parse_syllable_boundaries(syllable_boundaries)
         # R1 entry edges (src, dst): word_end blank -> word_start phone;
         # without boundaries: final blank -> first phone (full restart).
         self._r1_entries = []
@@ -128,10 +243,15 @@ class KnownTextDP:
         self.U = [NEG] * (self.P + 1)
         self.U[0] = 0.0
         self._bp = []  # per-frame Viterbi backpointers: list of predecessor lists
+        # Per-frame forward posterior pi (Track D diagnostic only; like
+        # _bp this is retained for the whole utterance — a production
+        # variant would window it).
+        self._pi_frames = []
         self.completed = False
         self.frozen_llr_utt = None
         self._llr_hist = deque(maxlen=max(1, self.llr_window))
         self._llr_frames = []  # (vad_active, d_or_None, best_state) recent cap
+        self._llr_offset = 0   # frames dropped from _llr_frames front (Helium review)
         self._llr_sum_active = 0.0
         self._n_active = 0
         self._n_llr = 0
@@ -143,6 +263,37 @@ class KnownTextDP:
         self._n_skips_non_oov = 0
         self._n_skips_oov = 0
         self._min_word_llr = None
+
+    def _parse_syllable_boundaries(self, bounds):
+        """Normalize syllable_boundaries to [(start, end), ...] or None.
+
+        Accepts start indices (same convention as word_boundaries:
+        sorted unique in-range starts, each range ends at the next
+        start or L) or explicit (start, end) phone-index ranges
+        (validated fail-closed: in-range, non-empty, sorted,
+        non-overlapping). None/empty -> None (absent)."""
+        if not bounds:
+            return None
+        vals = list(bounds)
+        if isinstance(vals[0], (tuple, list)):
+            ranges = []
+            prev_end = 0
+            for r in vals:
+                if len(r) != 2:
+                    raise ValueError(f"syllable range must be (start, end), got {r!r}")
+                s0, e0 = int(r[0]), int(r[1])
+                if not (0 <= s0 < e0 <= self.L):
+                    raise ValueError(f"syllable range {(s0, e0)} outside [0,{self.L})")
+                if s0 < prev_end:
+                    raise ValueError("syllable ranges must be sorted and non-overlapping")
+                ranges.append((s0, e0))
+                prev_end = e0
+            return ranges
+        starts = sorted({int(w) for w in vals if 0 <= int(w) < self.L})
+        if not starts:
+            return None
+        return [(s0, starts[i + 1] if i + 1 < len(starts) else self.L)
+                for i, s0 in enumerate(starts)]
 
     # -- emission / transitions -------------------------------------------
     def _emit(self, logp, state):
@@ -199,12 +350,27 @@ class KnownTextDP:
                         n_skip_oov += 1
                     else:
                         n_skip_non += 1
-        for st in path:
-            if st % 2 == 1:
-                k = (st - 1) // 2
-                if self.oov[k]:
-                    occupied.add(k)
+        # OOV occupancy requires a VAD-active subframe on that phone state
+        # (MR2_PROTOCOL: "occupied >=1 VAD-active subframe"). path[0] is the
+        # pre-frame-0 state, so frame t <-> path[t+1] (Helium review fix).
+        for pos, st in enumerate(path):
+            frame = pos - 1
+            if frame < 0 or st % 2 == 0:
+                continue
+            k = (st - 1) // 2
+            if not self.oov[k]:
+                continue
+            ent = self._llr_at(frame)
+            if ent is not None and ent[0]:
+                occupied.add(k)
         return n_skip_non, n_skip_oov, occupied, path
+
+    def _llr_at(self, frame):
+        """_llr_frames entry for absolute frame index, honoring truncation."""
+        j = frame - self._llr_offset
+        if 0 <= j < len(self._llr_frames):
+            return self._llr_frames[j]
+        return None
 
     def _word_llrs(self, path):
         """Per-word mean LLR attributed by best-path state per frame."""
@@ -212,11 +378,15 @@ class KnownTextDP:
             return None
         sums = {}
         counts = {}
-        # path[t] is state AFTER frame t; _llr_frames aligned by frame order
-        for idx, st in enumerate(path):
-            if idx >= len(self._llr_frames):
-                break
-            vad, d, _bs = self._llr_frames[idx]
+        # path[0] is the pre-frame-0 state; path[t+1] is state after
+        # frame t (same convention as timestamps()). _llr_frames is
+        # indexed by absolute frame via _llr_at (Helium review fix).
+        for frame in range(len(path) - 1):
+            st = path[frame + 1]
+            ent = self._llr_at(frame)
+            if ent is None:
+                continue
+            vad, d, _bs = ent
             if not vad or d is None:
                 continue
             if st % 2 == 1:
@@ -311,6 +481,7 @@ class KnownTextDP:
             pi = [math.exp(v - m) if v != NEG else 0.0 for v in self.alpha]
             tot = sum(pi) or 1.0
             pi = [x / tot for x in pi]
+        self._pi_frames.append(list(pi))
         p_complete = pi[NS - 1] + (pi[NS - 2] if NS >= 2 else 0.0)
         u_aud = sum(pi[j] * ((j + 1) // 2) for j in range(NS))
         best_j = max(range(NS), key=lambda x: self.V[x])
@@ -330,6 +501,7 @@ class KnownTextDP:
             self._sil_run += 1
         self._llr_frames.append((vad, d_acc, best_j))
         if len(self._llr_frames) > 8192:
+            self._llr_offset += len(self._llr_frames) - 4096
             self._llr_frames = self._llr_frames[-4096:]
         self._v_star_prev = v_star
         self._u_star_prev = u_star
@@ -376,6 +548,160 @@ class KnownTextDP:
             n_skips_oov=self._n_skips_oov,
             min_word_llr=self._min_word_llr,
         )
+
+    # -- diagnostic timestamps (Track D) ------------------------------------
+    @staticmethod
+    def _range_idx(ranges, k):
+        if not ranges:
+            return None
+        for i, (s0, e0) in enumerate(ranges):
+            if s0 <= k < e0:
+                return i
+        return None
+
+    def _is_committed(self, k, end_sub, path):
+        """Best path exited phone k and its following blank (2k+2):
+        some later frame has state > 2k+2. Last phone: no state beyond
+        the final blank exists, so reaching the final blank commits."""
+        following_blank = 2 * k + 2
+        if k == self.L - 1:
+            return any(st >= following_blank for st in path[end_sub:])
+        return any(st > following_blank for st in path[end_sub:])
+
+    def _boundary_entropy(self, k, end_sub, n_frames):
+        """PROXY boundary uncertainty (nats, uncalibrated): entropy of
+        the forward posterior pi renormalized over the states
+        straddling the boundary after phone k, {2k+1, 2k+2, 2k+3},
+        evaluated at the boundary frame (first frame after the
+        segment; last frame seen if the segment runs to the end).
+        None if no pi mass falls on the straddling states there."""
+        if not self._pi_frames or n_frames <= 0:
+            return None
+        t = end_sub if end_sub < n_frames else n_frames - 1
+        if t < 0 or t >= len(self._pi_frames):
+            return None
+        pi = self._pi_frames[t]
+        states = [s for s in (2 * k + 1, 2 * k + 2, 2 * k + 3) if 0 <= s < self.NS]
+        tot = sum(pi[s] for s in states)
+        if tot <= 0.0:
+            return None
+        ent = 0.0
+        for s in states:
+            if pi[s] > 0.0:
+                q = pi[s] / tot
+                ent -= q * math.log(q)
+        return ent
+
+    def timestamps(self) -> list:
+        """Per-phone diagnostic segments from the CURRENT best backtrace.
+
+        Returns one ``Timestamp`` per OCCUPIED phone (occupancy runs of
+        phone state 2k+1 in the Viterbi path; phones the best path
+        skipped have no segment — diff phone_idx against the target to
+        find them), in phone order, with [start_sub, end_sub) in 50 Hz
+        emission-subframe indices plus seconds. Empty before the first
+        frame.
+
+        Provisional vs committed: a segment is PROVISIONAL (committed
+        False) while the best path is still in the phone or in its
+        following blank state, and COMMITTED once the path at some
+        later frame exceeds state 2k+2 (last phone: reaches the final
+        blank). Provisional segments may revise between calls as more
+        frames arrive; committed segments are the stable contract —
+        they do not change when later frames are fed (the DP does not
+        freeze/cache them, so a caller needing a hard guarantee should
+        retain the first committed observation).
+
+        Latency honesty: times are EMISSION-subframe time (50 Hz), not
+        wall-clock; decoder/verifier latency offsets are caller-side.
+        Boundary uncertainty (``boundary_entropy``) is an uncalibrated
+        proxy — see ``Timestamp``. Pause annotation: ``gap_after_s`` /
+        ``gap_kind`` distinguish internal pauses from terminal silence
+        (see ``Timestamp``).
+        """
+        if not self._bp:
+            return []
+        _, _, _, path = self._backtrace_counts()
+        if not path:
+            return []
+        # _backtrace_counts' path starts with the initial state before
+        # frame 0 (len == n_frames+1 normally); drop it so path[t] is
+        # the state after consuming frame t and indices are subframes.
+        if len(path) == len(self._bp) + 1:
+            path = path[1:]
+        n_frames = len(path)
+        # Occupancy runs per phone state; the constrained path is
+        # monotonic, so each phone forms one contiguous run (a repeat
+        # would be merged into a single first-start..last-end span).
+        runs = {}
+        order = []
+        for t, st in enumerate(path):
+            if st % 2 == 1:
+                k = (st - 1) // 2
+                if k not in runs:
+                    runs[k] = [t, t + 1]
+                    order.append(k)
+                else:
+                    runs[k][1] = t + 1
+        out = []
+        for pos, k in enumerate(order):
+            s0, e0 = runs[k]
+            if pos + 1 < len(order):
+                gap_sub = runs[order[pos + 1]][0] - e0
+                gap_kind = "internal_pause" if gap_sub > 0 else "none"
+                gap_after = gap_sub / SUBFRAME_HZ
+            elif k == self.L - 1:
+                gap_sub = max(0, n_frames - e0)
+                gap_kind = "terminal"
+                gap_after = gap_sub / SUBFRAME_HZ
+            else:
+                gap_kind = "none"
+                gap_after = 0.0
+            out.append(Timestamp(
+                phone_idx=k, start_sub=s0, end_sub=e0,
+                start_s=s0 / SUBFRAME_HZ, end_s=e0 / SUBFRAME_HZ,
+                committed=self._is_committed(k, e0, path),
+                word_idx=self._range_idx(self.word_ranges, k),
+                syllable_idx=self._range_idx(self.syllable_ranges, k),
+                boundary_entropy=self._boundary_entropy(k, e0, n_frames),
+                gap_after_s=gap_after, gap_kind=gap_kind,
+            ))
+        return out
+
+    def _aggregate_timestamps(self, ranges):
+        if not ranges:
+            return None
+        phones = {t.phone_idx: t for t in self.timestamps()}
+        out = []
+        for ri, (s0, e0) in enumerate(ranges):
+            present = [phones[k] for k in range(s0, e0) if k in phones]
+            if not present:
+                continue  # range with no occupied phone: omitted
+            last = present[-1]
+            committed = (len(present) == e0 - s0
+                         and all(t.committed for t in present))
+            out.append(RangeTimestamp(
+                range_idx=ri, start_phone=s0, end_phone=e0,
+                start_sub=present[0].start_sub, end_sub=last.end_sub,
+                start_s=present[0].start_sub / SUBFRAME_HZ,
+                end_s=last.end_sub / SUBFRAME_HZ,
+                committed=committed,
+                boundary_entropy=last.boundary_entropy,
+                gap_after_s=last.gap_after_s, gap_kind=last.gap_kind,
+            ))
+        return out
+
+    def word_timestamps(self):
+        """Per-word aggregated segments (``RangeTimestamp`` list), or
+        None when no word_boundaries were supplied. Ranges with no
+        occupied phone are omitted; see ``RangeTimestamp``."""
+        return self._aggregate_timestamps(self.word_ranges)
+
+    def syllable_timestamps(self):
+        """Per-syllable aggregated segments (``RangeTimestamp`` list),
+        or None when no syllable_boundaries were supplied. Ranges
+        with no occupied phone are omitted; see ``RangeTimestamp``."""
+        return self._aggregate_timestamps(self.syllable_ranges)
 
     def success_label(self) -> str:
         """Provenance-honest success label once latched. PARTIAL certifies

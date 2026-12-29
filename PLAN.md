@@ -2547,3 +2547,32 @@ M-R2 vs native/RMS/C3-min → acquisition survival). Ledger S74-36
 emissions). Default inference path unchanged; preset M2 opt-in.
 Budget unchanged 233.566/380 GPU-h.
 
+
+### 13.52 Final Mac-only overnight preparation (2026-12-29, Tracks A–F)
+
+M-R2 is now integrated opt-in serving code, not just a protocol:
+`runtime/cpe/neon_cpe/serving_mr2.py` (OFF delegates to the bridge
+bit-exact; ON mirrors the loop with per-frame controller steps,
+per-frame verifier feeding, receipts with termination
+reason/source/completeness). Neon XHigh reviewed the actual
+implementation: ACCEPT WITH FIXES, 11 blocking items (B1–B11) all
+fixed pre-commit and re-tested (native-EOS authority opt-in,
+verifier lookahead removed, unstepped drain yield removed,
+finiteness before EOS logic, fail-closed controller loader,
+2D-input and T==0 verifier guards, bench path sanitized).
+Tiny-verifier bench (Track B): gru64 cheapest contextual candidate
+(29,250 params, 1.44M MACs/s, 256 B/stream); feasibility only,
+zero accuracy claim. Track C (universal phonetic verifier):
+Helium XHigh NO GO for feature certification — marginal features
+do not certify joint phone identity; U* needs categorical-group
+redesign; emphasis scoring belongs post-alignment on (k,k+1)
+pairs; revised 0-GPU-h probe queued behind the Stage-3 RT cache.
+Helium also found two g50_dp.py bugs (OOV occupancy without VAD;
+_word_llrs off-by-one) — fixed with regression tests. Track D
+timestamps remain diagnostic-only until emission validation.
+Overnight LAN runbook F0–F8 appended to
+`reviews/20261229_c3/LAN_PLAN.md` (preflight hard gates incl. P1
+checkpoint-config read and r12 registration, Gate-0, C3-min smoke,
+H3, E-hist, R_cap+ POC, G calibration, integrated evaluation).
+Status: CPU-VERIFIED (stubs/synthetic), NOT empirically validated;
+default public inference unchanged; budget 233.566/380 GPU-h.
