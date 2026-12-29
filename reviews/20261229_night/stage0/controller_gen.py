@@ -264,7 +264,7 @@ def make_generate(diag_dir: Path, index: dict):
                         break
                     ctrl["chunk"].append(latent[0].detach())
                     if len(ctrl["chunk"]) >= 2:
-                        _ch = torch.stack(ctrl["chunk"], dim=1)  # [1,K,C] normalized
+                        _ch = torch.stack(ctrl["chunk"], dim=0).unsqueeze(0)  # [1,K,C] normalized
                         _raw = (_ch.float() * flow_lm.emb_std + flow_lm.emb_mean).to(dev, dtype)
                         _aud = mimi.decode_from_latent(_raw, ctrl["mstate"])
                         increment_steps(mimi, ctrl["mstate"], increment=_ratio * _raw.shape[1])

@@ -28,15 +28,15 @@ def entry(eid, tag, ctrl):
            f"json.dump({{\"status\":\"COMPLETE\" if r==0 else \"FAILED\",\"rc\":r,\"log\":sys.argv[1]}},open(sys.argv[3],\"w\"),indent=1)' "
            f"__RUN_DIR__/gen.log $rc __RUN_DIR__/results.json; exit $rc")
     # stored form: literal braces doubled for the worker's format pass; placeholder -> {{run_dir}}
-    cmd = cmd.replace("{", "{{").replace("}", "}}").replace("__RUN_DIR__", "{{run_dir}}")
+    cmd = cmd.replace("{", "{{").replace("}", "}}").replace("__RUN_DIR__", "{run_dir}")
     return {"id": eid, "command": cmd, "pass_statuses": ["COMPLETE"],
             "result_file": "{run_dir}/results.json", "timeout_s": 1800,
             "hypothesis": "Track A controller smoke (6 items): OFF=parity vs factorial baseline; ON=silence-hangover stop",
             "status": "PENDING"}
 out = []
-for eid, tag, ctrl in (("SA-N28-CTRL6OFF-B", "off", 0), ("SA-N28-CTRL6ON-B", "on", 1)):
+for eid, tag, ctrl in (("SA-N28-CTRL6OFF-D", "off", 0), ("SA-N28-CTRL6ON-D", "on", 1)):
     e = entry(eid, tag, ctrl)
-    assert '__RUN_DIR__' not in e["command"] and "{{run_dir}}" in e["command"] and '{{"status"' in e["command"]
+    assert "__RUN_DIR__" not in e["command"] and "{run_dir}" in e["command"] and "{{run_dir}}" not in e["command"]
     verify_entry_before_queue(e, CK, bundle_encoder_path=ENC, repo_dir="/home/gabriele/upb", home="/home/gabriele")
     print("verified", eid, file=sys.stderr)
     out.append(e)
