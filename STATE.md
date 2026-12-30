@@ -7,6 +7,50 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## Sessione autonoma 2026-12-30 (sera) — keeper fix, probe3 chiuso, H3 seed-29 negativo, G1-lite
+
+- **Budget:** 258.496/380 h usati (121.004 residui dopo riserva 0.5h;
+  `standalone/budget.py` 18:28Z). Coda DGX1 vuota, GPU idle con blocker
+  documentato sotto (nessun lavoro reviewed+preregistered pronto;
+  nessuna entry accodata per occupare la GPU).
+- **Keeper (S74-66, VERIFIED):** qadd sveglia il keeper a ogni append
+  (cbb93e58 + correzione CI c6183005, CI verde atteso); recovery
+  controllata dimostrata su DGX1 (dead-worker wake + SIGTERM-renew,
+  WAKE1/2/3 PASS, un worker, zero entry perse). Receipt:
+  `reviews/20261230_next/h3/KEEPER_RECEIPT.md`.
+- **Probe/EOS (S74-62/63):** probe2 INVALID (Helium+Neon: censura a
+  destra, leakage, label forzate; v1 L_FP era errore di segno gradiente).
+  Probe3 corretto (capture non censurate, label unconstrained-CTC +
+  splice gate PASS): prima run con grid τ solo-peak INVALIDATA dai
+  reviewer (artifact AUF=1.0); rerun a griglia esatta + probe3d
+  frozen-transfer: **head BCE-window ≡ native EOS con τ ritunato**
+  (−7.88 da A0, congelato: cut3/trail identici su L2/ABS, McNemar
+  discordanti 0–2); clock_ipa congelato decisamente peggiore (trail
+  32–35%). L_FP nessuna superiorità su BCE-window. Nessun KEEP gate
+  met; serving τ=−1 è lontano dall'ottimo di frontiera sulle complete
+  (τ≈−7.9: trail 0–1.5% vs 18–25%) — **non deployabile** senza anchor
+  umano F6 + shadow test live (Helium: CONDITIONALLY CONFIRMED offline).
+  Receipt: `PROBE3_RECEIPT.md` (sezione CORRECTION + addendum 3d).
+- **H3 seed-29 (S74-64):** replicazione owner-autorizzata eseguita
+  (s*=485 esatto; train+6 batterie PASS, retry EMA per bug naming
+  builder). Diff A0−L2: RAW frames −4.26pp CI[−10.6,+1.6], EMA +2.66pp
+  (segno opposto a seed23 −7.98pp). Aggregato **INCONCLUSIVE**: effetto
+  trimming NON replicato a seed 29; promozione a contratto permanente
+  bloccata (anche F6 aperto). Receipt `SEED29_RECEIPT.md`.
+- **P2 G1-lite (S74-65):** probe ridge XLSR→fv2 leave-one-phone-out:
+  cos 0.844 vs 0.563 baseline (32 telefoni) — feature composizionali
+  trasferiscono per inventario base; enfatiche/click non valutabili via
+  allineamento XLSR (G0 FAIL coerente). `p2/G1_RECEIPT.md`.
+- **Ledger:** 533 findings (S74-62…66 aggiunti, rebuild "consistent").
+- **Blocker / next (in ordine):** (1) anchor umano F6 (pack specificato in
+  `F6_CALIBRATION_RECEIPT.md`, serve verdict owner dopo listening);
+  (2) shadow test live τ-retuning vs τ=−1 (design + review prima di GPU);
+  (3) G1 completo (log-mel, host holdout, allineamento plain-base per
+  enfatiche/click); (4) H3 solo con F6 chiuso. Packs di listening e blind
+  keys intatti; nessuna promozione default-on; DGX2 mai toccato.
+- **NON verificato:** accordo labeler↔umano (F6), dinamica closed-loop,
+  ritenzione multi-lingua del trimming, scorer ortogonale mass su seed-29.
+
 ## Notte LAN 2026-12-28/29 — Stage −1/0 parziale, baseline batteria misurate, S0 in coda (§13.44)
 
 - **Ops dgx1:** redeploy `cf47c500→499618b4` hash-verified (una collisione
