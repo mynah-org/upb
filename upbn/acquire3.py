@@ -39,6 +39,7 @@ import copy
 import hashlib
 import json
 import math
+import numpy as np
 import os
 import random
 import sys
