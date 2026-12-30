@@ -2638,3 +2638,25 @@ default public inference unchanged; budget 233.566/380 GPU-h.
   FAILED_BOUNDED/NUMERICAL, served trail>2s rate >0.5%, or cut3 >2.5%.
   No threshold changes after seeing results; EOS remains unresolved until
   this readout passes.
+
+### 13.56 Overnight LAN 2026-12-30 — RMS12 eval PASS on A1/RCAP; absolute-floor arm fails; v2 relative floor
+
+- RMS12+VETO8 (hangover12, guided veto -8) passes the locked kill criteria
+  on A1 seeds 47/71 (gt2 0/616, cut3 1.30%, no FAILED_BOUNDED) and on RCAP
+  seeds 11/29 (gt2 0/616, cut3 2.11%). Neon XHigh review #2 confirms the
+  numbers but places **HOLD for default serving**: median-collapse on
+  non-zero silence floors, odd-frame stale veto release, max_frames<=60
+  bypass, unverified streaming parity; CTC "0/8 damaged" downgraded to
+  "0/8 missing sentence content" (2 rows clip 0.4-0.8s active tails).
+- Controller fixes landed in the eval harness (configurable absolute/
+  relative RMS floor, fresh-frame gating, try/finally capture cleanup).
+  The **absolute -60dB floor arm fails** the locked proxy gate
+  (cut3 3.41% > 2.5%) despite complete CTC transcripts on sampled cuts.
+- Measured Mimi silence RMS ~3e-4 (-70dB) motivates candidate **v2**:
+  hangover12 + guided veto -10 + relative floor 0.02xpeak (identical cuts
+  to no-floor in exact replay; enter threshold above silence noise by
+  construction). Locked v2 eval queued fresh seeds 83/97 (A1) plus
+  RCAP/D3A3000 cross-checkpoint, each with server-side paired readout.
+  Default-serving promotion still gated on the adversarial short/long-
+  pause panel on the real serving path; native EOS repair (Track C)
+  remains the open backbone problem.

@@ -2204,3 +2204,27 @@ Budget unchanged 233.566/380 GPU-h.
 - Receipt locali: `gate0/FR_SMOKE_TORTURE_RECEIPT.md`,
   `gate0/HELIUM4_RECONCILIATION.md`. Keeper expiry 05:10Z ancora da
   verificare al confine. DGX2 intatto; nessun claim EOS risolto.
+
+## Notte LAN 2026-12-30 (aggiornamento 03:35Z) — RMS12 PASS harness, floor arm FAIL, v2 in coda
+
+- **RMS12+VETO8 lockato A1 (616, seed 47/71): PASS** su kill criteria
+  (served gt2 0/616, cut3 proxy 1,30%, zero FAILED_BOUNDED). Sopravvivenza
+  RCAP (seed 11/29): gt2 0/616, cut3 2,11% (sotto kill; yo = OFF degenerato).
+- **Review Neon #2: HOLD per serving di default.** Difetti controller
+  eval: median-collapse su silenzi eps>0, veto release su frame dispari
+  stale, bypass max_frames<=60, parità streaming non verificata. Claim CTC
+  declassato (0/8 frasi mancanti; 2 righe perdono 0,4–0,8s di coda attiva).
+- **Fix applicati a `fr_gen.py`** (hash `2f930f07…`): floor RMS
+  configurabile assoluto/relativo, stop solo su frame appena decodificati,
+  try/finally sul hook capture. **Arm floor assoluto -60dB FALLISCE**
+  il gate lockato (cut3 3,41% > 2,5%) pur con trascrizioni CTC complete
+  sui nuovi cut en/xh campionati.
+- **Candidato v2 (replay CPU):** hangover12 + veto guidata -10 + floor
+  relativo 0,02×picco (sopra il rumore di silenzio Mimi ~3e-4, cut
+  identici al no-floor ovunque). Lockato v2 in coda: A1 seed 83/97
+  (baseline OFF nuovi), RCAP e D3A3000 seed 11/29, readout server-side.
+- Entry floor-arm RCAP/D3 pendenti cancellate prima del dispatch;
+  RCAP floor S11 (già in esecuzione) completa come dato singolo-seed.
+- NOT verified: v2 lockato (in corso), renewal keeper 05:10Z (coda copre
+  la finestra), pannello avversario short-utterance/pausa-lunga prima di
+  qualsiasi promozione a serving default. DGX2 intatto.
