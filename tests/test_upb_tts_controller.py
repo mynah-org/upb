@@ -1,0 +1,111 @@
+"""The opt-in serving silence controller (SilenceController): pure state-machine tests, no model.
+
+Synthetic frame sequences (80 ms RMS frames + guided EOS logit). Covers the
+failure modes identified in review: median collapse on long silences, leading
+hiss false-arming, transient peak inflation, sticky EOS veto, non-finite
+values, stale (non-fresh) frames, and the hangover design limit on pauses.
+"""
+import importlib.util
+import pathlib
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("upb_tts", pathlib.Path(__file__).resolve().parents[1] / "inference" / "upb_tts.py")
+tts = importlib.util.module_from_spec(spec); spec.loader.exec_module(tts)
+
+SPEECH, SILENCE, HISS = 0.10, 3e-4, 1e-3
+
+
+def feed_seq(ctrl, rms_seq, eos=-15.0, fresh=True):
+    """Feed frames; return index of first stop verdict or None."""
+    for i, r in enumerate(rms_seq):
+        v = ctrl.feed_frame(float(r), float(eos), fresh=fresh)
+        if v is not None:
+            return i, v
+    return None
+
+
+def test_stops_after_hangover_of_silence_following_speech():
+    c = tts.SilenceController()
+    seq = [SPEECH] * 30 + [SILENCE] * 20
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence"
+    # stop only once the 12-frame hangover is reached (speech 30 -> stop at >= 30+11)
+    assert hit[0] >= 41
+
+
+def test_no_stop_during_short_internal_pause():
+    c = tts.SilenceController()
+    seq = [SPEECH] * 20 + [SILENCE] * 10 + [SPEECH] * 20
+    assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_long_internal_pause_stops_by_design_limit():
+    # a >=0.96 s silent pause is indistinguishable from an ending for this
+    # controller; the behaviour is documented, not hidden.
+    c = tts.SilenceController()
+    seq = [SPEECH] * 20 + [SILENCE] * 18 + [SPEECH] * 10
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence" and hit[0] < 38
+
+
+def test_leading_hiss_never_arms_the_controller():
+    c = tts.SilenceController()
+    seq = [HISS] * 40 + [SILENCE] * 20
+    assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_low_level_noise_after_speech_does_not_reactivate():
+    # SNR ~28 dB rel. speech: winsorized-p90 of all frames would collapse and
+    # reactivate; the active-frame reference must keep these frames inactive.
+    c = tts.SilenceController()
+    seq = [SPEECH] * 12 + [4e-3] * 60
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence"
+
+
+def test_single_transient_does_not_raise_floor_against_quiet_tail():
+    c = tts.SilenceController()
+    seq = [0.05] * 20 + [1.0] + [0.05] * 20 + [0.008] * 8 + [0.05] * 10
+    assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_sticky_eos_veto_is_capped():
+    c = tts.SilenceController()  # veto -10, eos stuck at -15 below
+    seq = [SPEECH] * 30 + [SILENCE] * 60
+    hit = feed_seq(c, seq, eos=-15.0)
+    assert hit is not None and hit[1] == "controller_silence"
+    # first possible stop at silence_run>=12 is index 41; cap at 25 silent frames -> index 54
+    assert hit[0] == 54
+
+
+def test_veto_releases_when_eos_rises():
+    c = tts.SilenceController()
+    hit = None
+    seq = [SPEECH] * 30 + [SILENCE] * 20
+    for i, r in enumerate(seq):
+        eos = -15.0 if i < 45 else 0.0
+        v = c.feed_frame(r, eos)
+        if v is not None:
+            hit = (i, v)
+            break
+    assert hit is not None and hit[0] == 45
+
+
+def test_non_finite_input_fails_explicitly():
+    c = tts.SilenceController()
+    assert c.feed_frame(float("nan"), 0.0) == "failed_numerical"
+    c2 = tts.SilenceController()
+    assert c2.feed_frame(SPEECH, float("inf")) == "failed_numerical"
+
+
+def test_stale_frames_never_stop():
+    c = tts.SilenceController()
+    seq = [SPEECH] * 30 + [SILENCE] * 30
+    assert feed_seq(c, seq, eos=0.0, fresh=False) is None
+
+
+def test_preset_is_opt_in_and_sane():
+    assert tts.CTRL_PRESETS["rms12v2"]["hangover"] == 12
+    assert tts.CTRL_PRESETS["rms12v2"]["eos_veto"] == -10.0
+    assert tts.CTRL_PRESETS["rms12v2"]["floor_rel"] == 0.02

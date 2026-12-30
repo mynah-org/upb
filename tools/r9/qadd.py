@@ -9,6 +9,16 @@ import sys
 path = sys.argv[1]
 path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 new = json.load(sys.stdin)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "standalone"))
+from cmdrender import validate_command          # noqa: E402  (worker .format pass: refuse doomed entries at queue-add time)
+for _e in new:
+    if isinstance(_e, dict):
+        for _field in ("command", "result_file", "preflight", "source_identity"):
+            _v = _e.get(_field)
+            if isinstance(_v, str):
+                _problems = validate_command(_v)
+                if _problems:
+                    sys.exit(f"entry {_e.get('id')!r} field {_field!r} would die at worker dispatch: {'; '.join(_problems)}")
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     q = json.load(open(path))
