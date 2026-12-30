@@ -344,7 +344,10 @@ def decide(args, now=None, session=session_exists, held=None, free_gb=None, aliv
         hb, _herr = read_heartbeat(rt)                        # the lock is the truth; a missing/broken heartbeat only loses the refinement below
         entries, err = read_queue(args.queue)
         if err:
-            return "healthy", "a queue worker holds the worker lock", state, None
+            # Helium review 2026-12-30: a held lock with an unreadable queue is
+            # NOT healthy evidence (decide() previously short-circuited here and
+            # cleared KEEPER_ATTENTION). Fail closed into attention.
+            return "attention", f"worker lock held but the queue is unreadable: {err}", state, None
         pending = [x["id"] for x in entries if x.get("status") == "PENDING"]
         running = [x["id"] for x in entries if x.get("status") == "RUNNING"]
         verdict, vdetail = classify_liveness(now, hb, lock_held=True, pending_ids=pending, running_ids=running)
