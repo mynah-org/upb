@@ -2599,3 +2599,21 @@ default public inference unchanged; budget 233.566/380 GPU-h.
   pipeline healthy throughout). Fixed with unbuffered qwatch v2 + delivery
   smokes (initial lines, SIGKILL stream_ended) and keeper fail-closed on
   unreadable queue. Rules persisted in AGENTS (autonomous supervision).
+
+### 13.54 Overnight LAN 2026-12-30 — FR-head live smoke parity, locked torture queued
+
+- FR-wired live generation is now parity-clean: after fixing the FR head
+  device placement and gating FR authority off the evaluator's 60-frame
+  parity probe (`max_frames > 60`, same guard as the RMS controller), ON3
+  passes with parity frames [34,34] and latent diff 0.0, exactly like OFF.
+  All 12 smoke items stop via `controller_fr_progress` with latent prefixes
+  identical to OFF up to the stop. Completeness remains unverified by the
+  smoke itself.
+- Server-side OFF torture readout (RCAP vs D3A3000, 616/arm): cap rate
+  0.65% vs 3.08% and max trail 3.52s vs 5.52s favour RCAP, but paired
+  trail>2s is +1.22pp with CI including 0 — mixed, not an EOS improvement
+  claim.
+- Locked FR torture queued on DGX1 (A1, 308 items, seeds 11/29): OFF/ON
+  pairs plus a deterministic server-side readout entry, so scoring does not
+  depend on agent wake-up. Gate interpretation waits for that readout
+  (served trail, cut proxy, reasons by language); no threshold changes.

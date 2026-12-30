@@ -2167,3 +2167,20 @@ Budget unchanged 233.566/380 GPU-h.
 - **Disco DGX1:** 367G→947G liberi (snapshot evacuation nov rimossi,
   owner-authorized; TFATTN 123G conservato, decisione aperta).
 - Budget: 236.366/380 usati a 02:02Z.
+
+## Notte LAN 2026-12-30 — FR smoke ON3 parity PASS, torture FR in coda
+
+- **FR live wiring:** ON/ON2 falliti su device mismatch e poi su probe di
+  parità fermato da FR (frame 32 vs bridge 34; contratto fail-closed
+  corretto). Fix: stessa guardia `max_frames > 60` già presente per il
+  controller RMS. `fr_gen.py` sha256 `6ce03cfd…f7ab` (Mac=DGX1).
+- **ON3 PASS:** parità evaluator [34,34] diff 0.0 come OFF; 12/12 stop
+  `controller_fr_progress`, prefissi latenti identici a OFF fino allo stop.
+  Completeness resta **unverified**: smoke prova wiring/parità, non contenuto.
+- **Torture OFF server-side PASS:** RCAP cap 0,65% vs D3A3000 3,08%, max
+  trail 3,52 vs 5,52s; trail>2s paired +1,22pp CI [-0,52,+2,95]pp (misto).
+- **In coda DGX1:** FRTORTURE OFF/ON × seed 11/29 + readout server-side
+  `SA-N29-FRTORTUREOUT`. Receipt locale:
+  `reviews/20261229_c3/gate0/FR_SMOKE_TORTURE_RECEIPT.md`.
+- NOT verified: contenuto/cut della torture FR, renewal keeper ~05:10Z.
+  DGX2 intatto; deliverable 27/12 intatti; nessun claim EOS risolto.
