@@ -2710,17 +2710,28 @@ Authoritative detail lives in the receipts named below (local-only
   Serving τ=−1 is far from frontier-optimal on complete strata
   (τ≈−7.9: trail 0–1.5% vs 18–25%). Helium delta: CONDITIONALLY
   CONFIRMED offline. `PROBE3_RECEIPT.md` (CORRECTION + probe3d sections).
-- **P2 G1-lite (S74-65):** fv2 compositional features predictable from
-  frozen XLSR acoustics for unseen base phones (LOPO cos 0.844 vs 0.563).
+- **P2 G1-lite (S74-65) — the surviving positive direction, bounded:**
+  fv2 features predictable from frozen XLSR acoustics for unseen BASE
+  phones (LOPO cos 0.844 vs 0.563 global-mean, 0.813 centroid-NN; 32
+  phones). Explicitly NOT acoustic generalization in general: retrieval
+  top-1 is 0.219 (neighborhood-level only), emphatics/clicks unassessed
+  (XLSR alignment blind to them, G0 FAIL), no host holdout/twins. Full
+  G1 owed before any certification claim.
 
 ### 14.2 Invalidated / retracted (do not reuse as evidence)
 
 - Probe2 entirely (S74-62): right-censoring + leakage + forced labels.
   v1 L_FP collapse = gradient sign error (fixed; objective not falsified).
-- Probe3 first run (peaks-only τ grid → AUF artifact; "BCE-allpost
-  harmful" and "head decisively beats native" both retracted).
-- L_FP superiority over BCE-window: not shown (CIs cover 0); deprioritize
-  L_FP on simplicity, equivalence unproven.
+- Probe3 first run (peaks-only τ grid → AUF artifact: native/clock
+  AUF=1.0 contradicted their own operating points; "BCE-allpost harmful
+  trail 52–57%" and "head decisively beats native" both RETRACTED with
+  the exact-grid rerun). All first-run numbers are void.
+- L_FP superiority over BCE-window: not shown (CIs cover 0, cold K3/K4
+  and warm-from-BCE-win included); deprioritize L_FP on simplicity —
+  equivalence is NOT established (CIs wide).
+- H3 trimming as a general/permanent effect: seed-23 measurement stands
+  single-seed only; generalization and contract-promotion claims are
+  retracted until F6 certification + replication pass (§14.3).
 
 ### 14.3 Negative / inconclusive results
 
@@ -2742,19 +2753,42 @@ Authoritative detail lives in the receipts named below (local-only
 - H-D: H3 trimming is a real but seed-variable effect. Decided only with
   F6-certified detectors + more seeds (owner budget decision).
 
-### 14.5 Exact next actions (ordered; stop conditions)
+### 14.5 Candidate next actions + binding pre-execution gate
 
-1. Owner listening verdict on the four packs (unchanged; promotion gate
-   only, not a research blocker). Then: F6 human anchor pack (spec in
-   `F6_CALIBRATION_RECEIPT.md`) — double-annotated content ends,
-   stratified by language and final-phone manner.
-2. Design + independent review (Helium/Neon) of the live shadow test:
-   arms τ∈{−1, −7.9 frozen, −7.9+debounce} × frozen bce_win head,
-   pre-registered pause/quiet-final/incomplete gates. No GPU spend
-   before review passes; budget envelope from remaining 120.8 h.
-3. Full G1 protocol (FEASIBILITY.md §7) on CPU; reconcile `sˤ` cell.
-4. Only after 1–2: H3 contract decision (promote / restrict / drop) with
-   F6-certified endpoints; retention gates mandatory.
+**Owner listening gates promotion/release only. It is NOT a blocker for
+independent research** — Candidates A/B proceed on their own evidence;
+do not idle the research line pending the verdict.
+
+- **Candidate A — live threshold-retuning shadow test (cheapest
+  decisive).** Closed-loop, passive logging; arms τ∈{−1, −7.9 frozen,
+  −7.9+debounce} × frozen bce_win shadow. Panel adds internal pauses
+  ≥0.3–1.0 s, quiet finals, incomplete-prone prompts, >30 s, multiple
+  seeds/prompts. Pre-registered gates on ALL strata incl. incomplete:
+  pause false-stop, quiet-final clip, trail>2s, never_stop, worst-lang.
+- **Candidate B — full compositional acoustic verifier (G1→G2→G3,
+  CPU-first).** Full G1 host-transfer (kill: held-out-host AUROC <0.80;
+  plain-base alignment for emphatics/clicks; reconcile `sˤ` cell), then
+  G2 disjoint-DEV calibrated rehearsal, then G3 whole-path latency.
+  No 8–20 GPU-h training before G1–G3 pass; V-B factorized fv2 emission
+  redesign only after.
+- **Candidate C — F6 human anchor (parallel, owner-paced).** Blocks
+  promotion/certification, not research (spec in
+  `F6_CALIBRATION_RECEIPT.md`).
+- **Candidate D — H3 contract decision** only after A/B/C evidence +
+  retention gates; no silent promotion.
+
+**Pre-execution gate (binding; post-result review is not a substitute).**
+Before any run >1 GPU-h or >1 h CPU, recorded in the receipt: (1)
+independent mathematical review (Helium XHigh: formulation, metrics,
+kill/keep written pre-results); (2) independent implementation review
+(Neon/Helium reading actual code+tests: leakage, causality, censoring,
+grid sufficiency, denominators); (3) finite-difference gradient checks
+incl. boundary/extremes/parameter grads + sign-flip mutation must fail;
+(4) end-to-end smoke through the real path at tiny scale (entry →
+clone_guard → dispatch → readout files read; exit 0 ≠ pass), plus label
+audit gates (splice etc.) green BEFORE the full run. Unpassed = 
+PROVISIONAL regardless of results (probe2/probe3 lesson: never spend
+GPU discovering CPU-catchable defects).
 Rules unchanged: DGX1 only for UPB GPU; manifest-first private sync;
 clone_guard on every entry; no default-on promotion, no HF publication,
 no locked-gate edits without owner GO. Checkpoints: seed-29 arms and

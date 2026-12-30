@@ -54,7 +54,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   dopo riserva 0.5h); coda DGX1 vuota, nessun processo attivo; checkpoint
   seed-29 + capture CAPU presenti in `exp/nc1/`. Entry point per sessione
   fresca: `HANDOFF.md` (root) + `PLAN.md` §14. Nessun esperimento lanciato
-  dopo probe3d; GPU idle sui blocker documentati sopra.
+  dopo probe3d; GPU idle sui blocker documentati sopra. Rafforzamento
+  handoff (stessa data): ritrattazioni probe2/probe3/H3-seed29 esplicite,
+  G1-lite come direzione positiva superstite con caveat, candidati A
+  (shadow test rituning τ) e B (verifier composizionale G1→G3), gate
+  pre-esecuzione vincolante (review matematica+implementazione,
+  gradcheck, smoke E2E PRIMA di run costose), listening NON-blocker.
 
 ## Notte LAN 2026-12-28/29 — Stage −1/0 parziale, baseline batteria misurate, S0 in coda (§13.44)
 
