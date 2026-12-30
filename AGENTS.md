@@ -396,3 +396,16 @@ leave `STATE.md` so that another agent can continue from it.
 - Internal research artifacts stay local-only and gitignored (see above). **Never run broad
   `git clean` (or any recursive delete) over `experiments/` or `reviews/`** — ignored files are the
   research record. Backups live outside the repo; verify their checksums before trusting them.
+
+## Autonomous supervision (binding, 2026-12-30)
+- A Muse monitor showing "watching" is NOT evidence of wake-up delivery. Watchers must be unbuffered
+  end-to-end (remote `python3 -u` + flush, dedupe remote-side, NO downstream `awk`/pipe buffering;
+  wake_delay small) and must emit initial status lines plus a periodic BEAT. Verify delivery by an
+  explicit smoke (initial lines) and a stream_ended drill (kill the ssh client) before trusting a watch.
+- Server-side autonomy is the floor, not the agent: keeper + FIFO queue + deterministic readout entries
+  appended to the queue itself must progress the pipeline without any agent wake. A completed job must
+  never leave the pipeline waiting on the agent; if the queue empties with justified reviewed work
+  available, that is a session defect to fix immediately (pre-approved dependent entries in FIFO order).
+- States must stay distinguishable in receipts: running-with-progress, completed, failed-with-reason,
+  stalled, blocked-on-prerequisite, idle-with-admissible-work (defect), idle-awaiting-adjudication,
+  idle-no-safe-work. Keeper "healthy" requires a readable queue (fail closed to attention otherwise).
