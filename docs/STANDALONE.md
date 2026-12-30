@@ -198,6 +198,17 @@ A worked example of all six steps: block C1, `docs/NEXT_CYCLE.md` ("two-seed rea
 `reviews/20261213_c1_gate/` and `reviews/20261213_c1_four_seed/`.
 
 ## Keeper (restart of the queue worker without the development machine)
+
+`tools/r9/qadd.py` wakes the lane keeper immediately after a successful append
+when the queue has the standalone layout (`queues/<name>.json` + `worker/<name>/`):
+the keeper itself still decides under all its guards, so the wake only removes
+the up-to-10-minute cron-round latency when no worker is alive (measured
+2026-12-30: worker expired 13:20Z on an empty queue, entries queued 13:52Z;
+with the wake, start latency is seconds). Disable with `UPB_QADD_NO_WAKE=1`.
+Wake failure never fails the committed append. Regression-tested in
+`tests/test_qadd_wake.py`; controlled end-to-end recovery (dead-worker wake +
+expiring-worker SIGTERM-renew, single worker, no lost entries) receipted in the
+2026-12-30 next-phase research notes.
 **Status since 13 December 2026: LIVE on both workers** (cron line `*/10 * * * * /bin/bash $HOME/upb/standalone/keeper_cron.sh # upb-keeper-standalone`, the path written out in each crontab). Switching between dry run and live = adding or removing `--dry-run` after the script name in that line (keep a copy of the crontab first). What to check after a restart, and the sign of each failure: `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md` section 3; what was observed at the first restarts and after a reboot: `reviews/20261213_keeper/RECONCILIATION.md`, last section; recovery after a reboot, step by step, as done on 13 December: `STATE.md`, incident section (run `tools/r9/qrecover.py QUEUE REASON`, move a partial training directory aside, move the stale `heartbeat.json` aside; the keeper's next round starts the worker).
 `standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
 it ended and admissible work is pending, and does nothing on any doubt. It never edits the queue, never kills and
