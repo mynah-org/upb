@@ -2688,3 +2688,76 @@ default public inference unchanged; budget 233.566/380 GPU-h.
   end-aligned realized-progress supervision + H3 preprocessing contract;
   (4) fix queue entry creation for readout entries; (5) authoritative
   budget reconciliation from guard files (est. ~237-238/380 used).
+
+## 14. Handoff 2026-12-30 (evening autonomous session; start here)
+
+Authoritative detail lives in the receipts named below (local-only
+`reviews/20261230_next/` unless marked public) and in `STATE.md`'s
+2026-12-30 evening section; ledger ids S74-62…66. Budget at handoff:
+**258.681/380 used, 120.819 remaining** (after 0.5 h stage reserve,
+`standalone/budget.py` 18:39Z). DGX1 queue empty, no active processes.
+
+### 14.1 Verified findings (MEASURED + independent review)
+
+- **Keeper wake (S74-66, public `cbb93e58`/`c6183005`):** qadd wakes the
+  lane keeper on append; controlled dead-worker/expiring-worker recovery
+  demonstrated (single worker, no lost entries). `KEEPER_RECEIPT.md`.
+- **Frozen stop heads (S74-63):** on uncensored captures with validated
+  unconstrained-CTC labels (splice gate PASS), a frozen BCE-window linear
+  head is indistinguishable from native EOS at A0-calibrated frozen
+  τ*=−7.88 (identical cut3/trail on L2/ABS complete strata, McNemar
+  discordant 0–2); clock_ipa frozen is decisively worse (trail 32–35%).
+  Serving τ=−1 is far from frontier-optimal on complete strata
+  (τ≈−7.9: trail 0–1.5% vs 18–25%). Helium delta: CONDITIONALLY
+  CONFIRMED offline. `PROBE3_RECEIPT.md` (CORRECTION + probe3d sections).
+- **P2 G1-lite (S74-65):** fv2 compositional features predictable from
+  frozen XLSR acoustics for unseen base phones (LOPO cos 0.844 vs 0.563).
+
+### 14.2 Invalidated / retracted (do not reuse as evidence)
+
+- Probe2 entirely (S74-62): right-censoring + leakage + forced labels.
+  v1 L_FP collapse = gradient sign error (fixed; objective not falsified).
+- Probe3 first run (peaks-only τ grid → AUF artifact; "BCE-allpost
+  harmful" and "head decisively beats native" both retracted).
+- L_FP superiority over BCE-window: not shown (CIs cover 0); deprioritize
+  L_FP on simplicity, equivalence unproven.
+
+### 14.3 Negative / inconclusive results
+
+- **H3 seed-29 replication (S74-64):** trimming effect did not replicate
+  (RAW frames −4.26pp CI[−10.6,+1.6]; EMA +2.66pp opposite sign;
+  aggregate INCONCLUSIVE). H3 stays single-seed evidence; permanent
+  preprocessing contract blocked (also F6 open). `SEED29_RECEIPT.md`.
+
+### 14.4 Open hypotheses (undecided, with the deciding test)
+
+- H-A: native τ retuning (≈−7.9, maybe with debounce) is a safe serving
+  improvement. Decided by: F6 human anchor + live closed-loop shadow
+  test (pause/quiet-final strata, incomplete items, >30 s, new ckpts).
+- H-B: frozen head/native signal tracks content vs clock. Decided by the
+  same shadow test on rate-outlier + internal-pause strata (offline:
+  both track; pause n≈11/arm thin).
+- H-C: fv2 factorized emission beats closed-class for emphatics/clicks.
+  Decided by full G1 (log-mel probes, plain-base alignment, host holdout).
+- H-D: H3 trimming is a real but seed-variable effect. Decided only with
+  F6-certified detectors + more seeds (owner budget decision).
+
+### 14.5 Exact next actions (ordered; stop conditions)
+
+1. Owner listening verdict on the four packs (unchanged; promotion gate
+   only, not a research blocker). Then: F6 human anchor pack (spec in
+   `F6_CALIBRATION_RECEIPT.md`) — double-annotated content ends,
+   stratified by language and final-phone manner.
+2. Design + independent review (Helium/Neon) of the live shadow test:
+   arms τ∈{−1, −7.9 frozen, −7.9+debounce} × frozen bce_win head,
+   pre-registered pause/quiet-final/incomplete gates. No GPU spend
+   before review passes; budget envelope from remaining 120.8 h.
+3. Full G1 protocol (FEASIBILITY.md §7) on CPU; reconcile `sˤ` cell.
+4. Only after 1–2: H3 contract decision (promote / restrict / drop) with
+   F6-certified endpoints; retention gates mandatory.
+Rules unchanged: DGX1 only for UPB GPU; manifest-first private sync;
+clone_guard on every entry; no default-on promotion, no HF publication,
+no locked-gate edits without owner GO. Checkpoints: seed-29 arms and
+CAPU captures under DGX1 `exp/nc1/` (`N28C2A0-S29`, `N28L2-S29{,S485}`,
+`N28{A0,L2,ABS}CAP30U`); staging scripts `staging-next30/` (hashes in
+receipts). HANDOFF.md at repo root is the one-page entry point.

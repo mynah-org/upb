@@ -50,6 +50,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   keys intatti; nessuna promozione default-on; DGX2 mai toccato.
 - **NON verificato:** accordo labeler↔umano (F6), dinamica closed-loop,
   ritenzione multi-lingua del trimming, scorer ortogonale mass su seed-29.
+- **Handoff (2026-12-30 18:39Z):** budget **258.681/380** (120.819 residui
+  dopo riserva 0.5h); coda DGX1 vuota, nessun processo attivo; checkpoint
+  seed-29 + capture CAPU presenti in `exp/nc1/`. Entry point per sessione
+  fresca: `HANDOFF.md` (root) + `PLAN.md` §14. Nessun esperimento lanciato
+  dopo probe3d; GPU idle sui blocker documentati sopra.
 
 ## Notte LAN 2026-12-28/29 — Stage −1/0 parziale, baseline batteria misurate, S0 in coda (§13.44)
 
