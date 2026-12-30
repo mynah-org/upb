@@ -75,8 +75,57 @@ def test_sticky_eos_veto_is_capped():
     seq = [SPEECH] * 30 + [SILENCE] * 60
     hit = feed_seq(c, seq, eos=-15.0)
     assert hit is not None and hit[1] == "controller_silence"
-    # first possible stop at silence_run>=12 is index 41; cap at 25 silent frames -> index 54
-    assert hit[0] == 54
+    # first possible stop at silence_run>=12 is index 41; cap at 22 silent frames -> index 51 (1.76 s trail)
+    assert hit[0] == 51
+
+
+def test_veto_cap_under_bridge_fresh_cadence_stays_below_two_seconds():
+    # bridge cadence: fresh only on the 2nd frame of each decoded pair
+    for speech_len in (29, 30):
+        c = tts.SilenceController()
+        seq = [SPEECH] * speech_len + [SILENCE] * 60
+        hit = None
+        for i, r in enumerate(seq):
+            v = c.feed_frame(r, -15.0, fresh=(i % 2 == 1))
+            if v is not None:
+                hit = i
+                break
+        assert hit is not None
+        assert (hit - (speech_len - 1)) * 0.08 < 2.0
+
+
+def test_leading_silence_then_one_pop_cannot_arm_and_stop():
+    c = tts.SilenceController()
+    seq = [SILENCE] * 10 + [0.05] + [SILENCE] * 30
+    assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_long_leading_silence_then_short_word_still_stops_after_hangover():
+    c = tts.SilenceController()
+    seq = [SILENCE] * 60 + [SPEECH] * 20 + [SILENCE] * 20
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence" and hit[0] >= 80 + 11
+
+
+def test_suppress_stop_blocks_verdict_but_tracks_state():
+    c = tts.SilenceController()
+    seq = [SPEECH] * 30 + [SILENCE] * 20
+    for r in seq:
+        assert c.feed_frame(r, 0.0, suppress_stop=True) is None
+    assert c.feed_frame(SILENCE, 0.0) == "controller_silence"
+
+
+def test_invalid_parameters_fail_closed():
+    with pytest.raises(ValueError):
+        tts.SilenceController(hangover=0)
+    with pytest.raises(ValueError):
+        tts.SilenceController(eos_veto=float("nan"))
+    with pytest.raises(ValueError):
+        tts.SilenceController(veto_cap_silence=12)  # == hangover: veto silently dead
+
+
+def test_preset_cap_below_two_seconds_with_margin():
+    assert tts.CTRL_PRESETS["rms12v2"]["veto_cap_silence"] == 22
 
 
 def test_veto_releases_when_eos_rises():
@@ -103,6 +152,38 @@ def test_stale_frames_never_stop():
     c = tts.SilenceController()
     seq = [SPEECH] * 30 + [SILENCE] * 30
     assert feed_seq(c, seq, eos=0.0, fresh=False) is None
+
+
+def test_make_controller_contract():
+    # off by default; overrides without a controller fail closed (never silently ignored)
+    ctrl, disabled = tts._make_controller(None, 2.0)
+    assert ctrl is None and disabled is False
+    with pytest.raises(ValueError):
+        tts._make_controller(None, 2.0, ctrl_hangover=5)
+    with pytest.raises(ValueError):
+        tts._make_controller(None, 2.0, ctrl_eos_veto=-3.0)
+    with pytest.raises(ValueError):
+        tts._make_controller("nope", 2.0)
+    # cfg=1.0: veto disabled (unguided EOS), override rejected
+    ctrl, disabled = tts._make_controller("rms12v2", 1.0)
+    assert disabled is True and ctrl.eos_veto is None
+    with pytest.raises(ValueError):
+        tts._make_controller("rms12v2", 1.0, ctrl_eos_veto=-3.0)
+    # guided default: preset values; overrides apply; preset dict not mutated
+    ctrl, disabled = tts._make_controller("rms12v2", 2.0, ctrl_hangover=9)
+    assert disabled is False and ctrl.hangover == 9 and ctrl.eos_veto == -10.0
+    assert tts.CTRL_PRESETS["rms12v2"]["hangover"] == 12
+
+
+def test_make_controller_hangover_at_cap_rejected():
+    with pytest.raises(ValueError):
+        tts._make_controller("rms12v2", 2.0, ctrl_hangover=22)
+
+
+def test_negative_rms_fails_numerical_and_marks_failed():
+    c = tts.SilenceController()
+    assert c.feed_frame(-0.1, 0.0) == "failed_numerical"
+    assert c.failed is True and c.diagnostics["ctrl_failed"] is True
 
 
 def test_preset_is_opt_in_and_sane():

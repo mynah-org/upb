@@ -34,7 +34,7 @@ DEFAULTS = {"cfg": 2.0, "temp": 0.3, "eos_threshold": -1.0, "eos_countdown": 1, 
 # (exact-live replay + locked torture panels, 2026-12-30); see PLAN §13.56-13.57.
 CTRL_PRESETS = {
     "rms12v2": {"hangover": 12, "eos_veto": -10.0, "floor_rel": 0.02, "min_active": 8,
-                "veto_cap_silence": 25, "arm_peak_rms": 2e-3},
+                "veto_cap_silence": 22, "arm_peak_rms": 2e-3},
 }
 
 
@@ -52,11 +52,19 @@ class SilenceController:
     """
 
     def __init__(self, *, hangover: int = 12, eos_veto: float | None = -10.0, floor_rel: float = 0.02,
-                 min_active: int = 8, veto_cap_silence: int | None = 25, arm_peak_rms: float = 2e-3):
+                 min_active: int = 8, veto_cap_silence: int | None = 22, arm_peak_rms: float = 2e-3):
         import numpy as np
+        if int(hangover) < 1 or int(min_active) < 1 or float(floor_rel) < 0 or not np.isfinite(floor_rel) \
+                or float(arm_peak_rms) < 0 or not np.isfinite(arm_peak_rms):
+            raise ValueError("invalid SilenceController parameters: hangover>=1, min_active>=1, floor_rel>=0 finite, arm_peak_rms>=0 finite required")
+        if eos_veto is not None and not np.isfinite(eos_veto):
+            raise ValueError("eos_veto must be finite or None")
+        if veto_cap_silence is not None and int(veto_cap_silence) <= int(hangover):
+            raise ValueError("veto_cap_silence must exceed hangover (otherwise the veto is silently disabled)")
         self._np = np
         self.hangover, self.eos_veto, self.floor_rel = int(hangover), eos_veto, float(floor_rel)
-        self.min_active, self.veto_cap_silence, self.arm_peak_rms = int(min_active), veto_cap_silence, float(arm_peak_rms)
+        self.min_active, self.arm_peak_rms = int(min_active), float(arm_peak_rms)
+        self.veto_cap_silence = int(veto_cap_silence) if veto_cap_silence is not None else None
         self.hist: list[float] = []
         self.hist_act: list[float] = []
         self.act_state = False
@@ -67,13 +75,14 @@ class SilenceController:
         self.failed = False
         self.frames_fed = 0
 
-    def feed_frame(self, rms: float, eos_val: float, *, fresh: bool = True) -> str | None:
+    def feed_frame(self, rms: float, eos_val: float, *, fresh: bool = True, suppress_stop: bool = False) -> str | None:
         """Feed one 80 ms frame's RMS (and the guided EOS logit of that frame).
 
         Returns "controller_silence", "failed_numerical", or None (keep going).
-        Stop verdicts are issued only on fresh (just-decoded) frames."""
+        Stop verdicts are issued only on fresh (just-decoded) frames and never
+        while `suppress_stop` is set (a native EOS countdown is in flight)."""
         np = self._np
-        if not (np.isfinite(rms) and np.isfinite(eos_val)):
+        if not (np.isfinite(rms) and np.isfinite(eos_val)) or float(rms) < 0:
             self.failed = True
             return "failed_numerical"
         v = float(rms)
@@ -81,7 +90,7 @@ class SilenceController:
         self.frames_fed += 1
         self.peak_rms = max(self.peak_rms, v)
         arr = np.asarray(self.hist)
-        if len(self.hist_act) >= 8:
+        if len(self.hist_act) >= self.min_active:
             ref = float(np.percentile(np.asarray(self.hist_act), 90))
         else:
             med = float(np.median(arr))
@@ -90,17 +99,21 @@ class SilenceController:
             fl = self.floor_rel * float(np.percentile(np.asarray(self.hist_act), 95))
         else:
             fl = self.floor_rel * float(arr.max()) if len(arr) else 0.0
-        if self.act_state and v < max(0.05 * ref, fl):
+        armed = self.peak_rms >= self.arm_peak_rms
+        if not armed:
+            # leading silence/hiss: never count as speech (frame-1 entry-ratio tautology)
+            self.act_state = False
+        elif self.act_state and v < max(0.05 * ref, fl):
             self.act_state = False
         elif not self.act_state and v > max(0.12 * ref, fl):
             self.act_state = True
-        if self.act_state:
+        if self.act_state and armed:
             self.active_seen += 1
             self.silence_run = 0
             self.hist_act.append(v)
         else:
             self.silence_run += 1
-        if not fresh:
+        if not fresh or suppress_stop:
             return None
         if self.active_seen >= self.min_active and self.frames_fed >= 16 and self.silence_run >= self.hangover \
                 and self.peak_rms >= self.arm_peak_rms:
@@ -115,7 +128,34 @@ class SilenceController:
     def diagnostics(self) -> dict:
         return {"ctrl_active_frames": self.active_seen, "ctrl_silence_run": self.silence_run,
                 "ctrl_peak_rms": self.peak_rms, "ctrl_veto_blocked": self.veto_blocked,
-                "ctrl_frames_fed": self.frames_fed}
+                "ctrl_frames_fed": self.frames_fed, "ctrl_failed": self.failed}
+
+
+def _make_controller(controller, cfg, ctrl_hangover=None, ctrl_eos_veto=None):
+    """Build the opt-in serving controller (pure; unit-testable without a model).
+
+    Returns (SilenceController | None, veto_disabled). Fails closed: overrides
+    without a controller, and an EOS-veto override under cfg=1.0 (unguided EOS
+    logit), are ValueErrors instead of being silently ignored."""
+    if controller is None:
+        if ctrl_hangover is not None or ctrl_eos_veto is not None:
+            raise ValueError("ctrl_hangover/ctrl_eos_veto require a controller (e.g. 'rms12v2'); with controller=None they would be silently ignored")
+        return None, False
+    if controller not in CTRL_PRESETS:
+        raise ValueError(f"unknown controller {controller!r}; choices are None (off) or {sorted(CTRL_PRESETS)}")
+    preset = dict(CTRL_PRESETS[controller])
+    if ctrl_hangover is not None:
+        preset["hangover"] = int(ctrl_hangover)
+    if ctrl_eos_veto is not None:
+        preset["eos_veto"] = float(ctrl_eos_veto)
+    veto_disabled = False
+    if cfg == 1.0:
+        if ctrl_eos_veto is not None:
+            raise ValueError("ctrl_eos_veto override with cfg=1.0: the veto is calibrated on guided EOS only; remove the override")
+        # without CFG the EOS logit is the unguided branch; the -10 veto was calibrated on guided EOS
+        preset["eos_veto"] = None
+        veto_disabled = True
+    return SilenceController(**preset), veto_disabled
 
 
 class UPBTTS:
@@ -186,7 +226,8 @@ class UPBTTS:
                    eos_countdown: int = DEFAULTS["eos_countdown"], n_steps: int = 1, strict_ipa: bool = False,
                    boundary_events: list[str | None] | None = None,
                    boundary_known: list[bool] | None = None,
-                   controller: str | None = None, ctrl_hangover: int | None = None, ctrl_eos_veto: float | None = None):
+                   controller: str | None = None, ctrl_hangover: int | None = None, ctrl_eos_veto: float | None = None,
+                   return_latents: bool = False):
         """-> (float32 waveform at self.sr, info). `language` must be one of self.languages or None (null language)."""
         import numpy as np
         import torch
@@ -208,6 +249,8 @@ class UPBTTS:
             raise ValueError("boundary_events require a typed release")
         if boundary_mode == "none" and boundary_known is not None:
             raise ValueError("boundary_known requires a typed release")
+        # built before seeding: a rejected controller request must not clobber global RNG state
+        ctrl, ctrl_veto_disabled = _make_controller(controller, cfg, ctrl_hangover, ctrl_eos_veto)
         fl, mimi = self.flow, self.mimi
         decode = {"lsd": F.lsd_decode, "flow_matching": F.ot_decode, "drifting": F.drifting_decode, "pointwise": F.pointwise_decode}[fl.flow_type]
         dev, dtype = fl.bos_emb.device, fl.bos_emb.dtype
@@ -246,22 +289,10 @@ class UPBTTS:
             x_lat = fl.bos_emb.view(1, 1, -1).expand(R, 1, -1)
             first, countdown, kept, ended = True, -1, [], False
             stop_reason = None
-            ctrl = None
             ctrl_state = None
             ctrl_buf, ctrl_eos_buf = [], []
             ctrl_decode_s = 0.0
-            ctrl_veto_disabled = False
-            if controller is not None:
-                preset = dict(CTRL_PRESETS[controller])
-                if ctrl_hangover is not None:
-                    preset["hangover"] = int(ctrl_hangover)
-                if ctrl_eos_veto is not None:
-                    preset["eos_veto"] = float(ctrl_eos_veto)
-                if cfg == 1.0:
-                    # without CFG the EOS logit is the unguided branch; the -10 veto was calibrated on guided EOS
-                    preset["eos_veto"] = None
-                    ctrl_veto_disabled = True
-                ctrl = SilenceController(**preset)
+            ctrl_ratio = None
             for _ in range(max_frames):
                 inp = fl.input_linear(x_lat)
                 if first:
@@ -279,6 +310,7 @@ class UPBTTS:
                 latent = decode(partial(fl.flow_net, z), noise, n_steps)
                 eos_val = float(fl.out_eos(z).squeeze().item())
                 if ctrl is not None and not (np.isfinite(eos_val) and bool(torch.isfinite(latent).all())):
+                    ctrl.failed = True
                     stop_reason = "failed_numerical"
                     break
                 if eos_val > eos_threshold and countdown < 0:
@@ -299,23 +331,35 @@ class UPBTTS:
                     if len(ctrl_buf) >= 2:
                         _ct0 = time.perf_counter()
                         if ctrl_state is None:
-                            _ratio = int(round(mimi.encoder_frame_rate / mimi.frame_rate))
-                            ctrl_state = init_states(mimi, 1, (max_frames + 2) * _ratio)
-                        _chunk = torch.stack(ctrl_buf[:2], dim=0).float() * fl.emb_std.detach().float().cpu() + fl.emb_mean.detach().float().cpu()
+                            ctrl_ratio = int(round(mimi.encoder_frame_rate / mimi.frame_rate))
+                            ctrl_state = init_states(mimi, 1, (max_frames + 2) * ctrl_ratio)
+                            _emb_std_cpu = fl.emb_std.detach().float().cpu()
+                            _emb_mean_cpu = fl.emb_mean.detach().float().cpu()
+                            _spf = int(round(self.sr / mimi.frame_rate)) or 1920
+                        _chunk = torch.stack(ctrl_buf[:2], dim=0).float() * _emb_std_cpu + _emb_mean_cpu
                         _aud = mimi.decode_from_latent(_chunk[None].to(dev, next(mimi.parameters()).dtype), ctrl_state)[0, 0].detach().float().cpu().numpy()
+                        # advance the streaming state exactly as the validated fr_gen harness did;
+                        # without this the chunked RMS diverges from the locked-eval signal
+                        increment_steps(mimi, ctrl_state, increment=ctrl_ratio * 2)
                         ctrl_decode_s += time.perf_counter() - _ct0
-                        _half = len(_aud) // 2
                         _verdict = None
-                        for _j in range(2):
-                            _seg = _aud[_j * _half:(_j + 1) * _half] if _j == 0 else _aud[_half:]
-                            _rms = float(np.sqrt(np.mean(_seg.astype(np.float64) ** 2))) if len(_seg) else 0.0
-                            _verdict = ctrl.feed_frame(_rms, ctrl_eos_buf[_j], fresh=(_j == 1))
-                            if _verdict is not None:
-                                break
+                        if len(_aud) == 0 or not bool(np.isfinite(_aud).all()):
+                            ctrl.failed = True
+                            _verdict = "failed_numerical"
+                        else:
+                            for _j in range(2):
+                                _seg = _aud[_j * _spf:(_j + 1) * _spf]
+                                _rms = float(np.sqrt(np.mean(_seg.astype(np.float64) ** 2))) if len(_seg) else 0.0
+                                _verdict = ctrl.feed_frame(_rms, ctrl_eos_buf[_j], fresh=(_j == 1), suppress_stop=(countdown > 0))
+                                if _verdict is not None:
+                                    break
                         ctrl_buf, ctrl_eos_buf = ctrl_buf[2:], ctrl_eos_buf[2:]
+                        if _verdict == "failed_numerical":
+                            kept = kept[:-2]  # roll back the chunk whose decode failed; never decode non-finite latents
                         if _verdict is not None:
                             stop_reason = _verdict
                             break
+            del state, ctrl_state  # free KV caches before the one-shot final decode (peak memory)
             t_lm = time.perf_counter() - t0
             if kept:
                 lat = torch.stack(kept, dim=0).float() * fl.emb_std.detach().float().cpu() + fl.emb_mean.detach().float().cpu()
@@ -339,6 +383,8 @@ class UPBTTS:
             info.update(ctrl.diagnostics)
             info["ctrl_seconds_decode"] = ctrl_decode_s
             info["ctrl_veto_disabled"] = ctrl_veto_disabled
+        if return_latents:
+            info["kept_latents"] = list(kept)
         return wav, info
 
 
@@ -429,7 +475,7 @@ def main(argv=None) -> int:
     for k in ("cfg", "temp", "eos_threshold"):
         ap.add_argument("--" + k.replace("_", "-"), type=float, default=DEFAULTS[k])
     ap.add_argument("--seed", type=int, default=DEFAULTS["seed"]); ap.add_argument("--max-frames", type=int, default=DEFAULTS["max_frames"])
-    ap.add_argument("--controller", choices=["off", "rms12v2"], default="off", help="opt-in serving silence controller (default off = native EOS only, bit-identical to the unmodified bridge)")
+    ap.add_argument("--controller", choices=["off", *CTRL_PRESETS], default="off", help="opt-in serving silence controller (default off = native EOS only, bit-identical to the unmodified bridge)")
     ap.add_argument("--ctrl-hangover", type=int, default=None, help="override silence hangover in latent frames (preset rms12v2: 12)")
     ap.add_argument("--ctrl-eos-veto", type=float, default=None, help="override guided-EOS veto logit (preset rms12v2: -10)")
     ap.add_argument("--no-verify", action="store_true", help="do not compare the files with the hashes of RELEASE.json")
@@ -453,10 +499,14 @@ def main(argv=None) -> int:
     for w in info["warnings"]:
         print("warning: " + w, file=sys.stderr)
     if a.trim_end:
-        info["seconds_cut_at_the_end"] = round((len(wav) - len(trim_end(wav, tts.sr))) / tts.sr, 3); wav = trim_end(wav, tts.sr)
+        _trimmed = trim_end(wav, tts.sr)
+        info["seconds_cut_at_the_end"] = round((len(wav) - len(_trimmed)) / tts.sr, 3)
+        wav = _trimmed
+        info["duration_s"] = len(wav) / tts.sr
+        info["real_time_factor"] = (info["seconds_total"] / info["duration_s"]) if info["duration_s"] else None
     sf.write(a.out, wav, tts.sr, subtype="PCM_16")
     print(json.dumps({"out": a.out, "languages": tts.languages, **info}))
-    return 0
+    return 2 if info.get("termination_reason") == "failed_numerical" else 0
 
 
 if __name__ == "__main__":
