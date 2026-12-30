@@ -2291,3 +2291,9 @@ Budget unchanged 233.566/380 GPU-h.
   kill-line pre-registrate identiche al locked A1). Verdetto pendente.
 - **HOLD** invariato: default-on serving e promozione HF richiedono verdetto
   torture D3b + gate contenuto + GO owner esplicito. Ledger build: pendente.
+- **Bridge torture locked D3b@3000-R1: FAIL preregistrato** (cut3
+  28/616=4.55% > 2.5%; yo 11/de 6/xh 4). Served gt2 **0/616** (max trail
+  1.04s) vs native gt2 14.61% — il meccanismo trasferisce, il proxy cut
+  su D3b resta dominato da code OFF degeneri. FAIL conservato, soglie
+  intatte. Pack cieco sui 28 cut: `packs/pack_blind30b` (chiave locale).
+  Default-on resta HOLD; nessun pacchetto RC (gate non tutti passati).
