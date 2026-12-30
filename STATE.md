@@ -2359,3 +2359,65 @@ Next justified (all gated): owner listening verdicts (packs unchanged);
 V-A calibration on disjoint dev split + human labels; H3 F1–F6 then seed-29
 replication (5–12h); absorber higher-dose only as new preregistration;
 rms12v3 arm (active-frame reference) as separate preregistration.
+
+## 2026-12-30 next phase: structural completion + training contract (DGX1 only)
+
+Owner listening still pending = promotion gate only. Packs/blind keys
+untouched; DGX2 untouched; controller default-OFF. Budget guard
+2026-12-30T14:13Z: **252.961/380 used, 127.039 remaining** (COMPLETE).
+Queue empty at close (idle-no-safe-work: seed-29 replication is designed
+but gated on the trajectory read below — now satisfied in form, still
+needs owner budget GO in substance; see PREREGISTRATION.md).
+Details/receipts: `reviews/20261230_next/`.
+
+- **P0 contract v0.2** (`reviews/20261229_h3/preprocess_contract.py`, 36
+  tests): F1 post-speech-frame invariant under declared ceil policy;
+  F2 boundary-accurate kinds only corroborate (CTC spike never certifies
+  quiet finals; two-sided STIT; TAIL_NOISE_SUSPECT + true-terminal
+  invariant); F3 named verifier required, masked conservative route
+  needs detector/VAD agreement (disagreement abstains), both-sided end
+  bound, error-bound tightening on that route only; explicit boundary
+  abstention counted per language. Neon BLOCKING holes fixed with
+  regression tests (masked end-before-detectors fail-open example).
+  Not yet deployed as authoritative pool gate.
+- **Stats corrected** (Helium found one-sided TOST: true power at n=188
+  is 0.0, required n=1071 not 773; Neon added ci90/degenerate-input/
+  fail-closed fixes): `h3_stats.py` v2 + 8 tests. Ledger S74-54/55.
+- **Exact sampler replay**: s*=485 for seed23 (validated vs config pool
+  counts); but the **trajectory battery** (L2 EMA@100/250 saved-checkpoint
+  reads, 0 training) shows drift ≈0.22pp/15 steps — the 15-step offset
+  cannot explain +7.45pp. **Frames-matched rerun not justified, not
+  queued** (S74-56/60, TRAJECTORY_RECEIPT.md). Seed-29 preregistration
+  written (superiority claim; no ±2pp TOST at this panel size; training-
+  seed aggregation via v2 rules) — DESIGN ONLY.
+- **F6**: agreement study (STIT vs XLSR-mass within ±0.04s only 11.5%) —
+  reframed honestly per Neon: agreement ≠ calibration, **gate OPEN**
+  pending human anchor (192-row blind pack spec prepared). Orthogonal
+  rescore replicates H3 gap +7.98pp under both scorers; D1 trim clipped
+  0/96 mass-reference codas (S74-57).
+- **P1**: Helium XHigh ranking — L_FP objective worth a corrected probe;
+  representation present-but-not-extractable is the surviving diagnosis;
+  RMS12v2 stays diagnostic. L_FP probe run: INCONCLUSIVE (optimization
+  collapse; BCE-allpost replay observation is energy-label-bound
+  hypothesis). Phone-end-labeled frontier rerun specified, 0 GPU-h (S74-61).
+- **P2**: G0 measured — XLSR coverage fails on ar emphatics (36% rows),
+  xh clicks (81% rows), pt nasals; all length contrasts collapse;
+  fv2 feature table covers full D3b inventory (0 unknown). Calibrated
+  verifier viable only as offline per-language adjudicator; G1/G2 gates
+  specified, not run (FEASIBILITY.md + COVERAGE_G0.md).
+- **P3 closed**: D3b consumed `ar_donor/R1.jsonl` (hash tie-verified in
+  checkpoint; coordinator spot-check), 6,000 Arabic draws; training and
+  serving both `Cː`; token audit: serving-vs-training segment OOV 0.0%
+  all trained languages. Remaining Arabic questions (diacritization
+  quality, emphatic realization, exposure) are evaluator/listening-gated
+  (S74-58/59).
+- **Ledger**: 528 findings (S74-54..61), deployed DGX1; gates ABSORB12 +
+  C2PROG11 COMPLETE.
+- **Ops finding**: standalone worker 8h expiry ~13:20Z stalled the queue
+  (keeper renewal gap); restarted 13:56Z via `start_worker.sh`, all 6
+  eval entries PASS, nothing lost. Battery cost ≈1.05 GPU-h.
+
+Next justified (all gated): owner listening verdicts; seed-29 replication
+(5–12h, needs owner budget GO); human anchor labeling pack (owner);
+phone-end L_FP frontier probe (0 GPU-h, captures exist); G1/G2 verifier
+gates (0–0.1 GPU-h); contract v0.2 pool rebuild only after anchor.
