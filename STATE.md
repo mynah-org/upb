@@ -2184,3 +2184,23 @@ Budget unchanged 233.566/380 GPU-h.
   `reviews/20261229_c3/gate0/FR_SMOKE_TORTURE_RECEIPT.md`.
 - NOT verified: contenuto/cut della torture FR, renewal keeper ~05:10Z.
   DGX2 intatto; deliverable 27/12 intatti; nessun claim EOS risolto.
+
+## Notte LAN 2026-12-30 — FR lockato FALLITO (cut 18,5%), pivot RMS12+VETO8
+
+- **Torture FR lockata (616):** trail servita max 0,56s ma **cut3 18,51%**
+  (xh 51,7%, en 33,3%). Authority FR-head **falsificata** a tau=0,07.
+  Cut simili su train/test/never (21,7/20,0/17,3%): non è shift di item.
+- **Cause misurate:** xh 11/12 item esclusi dal training head (click CTC
+  unmapped); readout migliori (BCE/WD/asimmetrico/MLP, CV per item) non
+  salvano (cut 14,5–22,9%, stessi item en falliscono ovunque); cursore
+  attenzionale AUC 0,66 < kill 0,80. Backbone adaptation: HOLD (Helium #4).
+- **Candidato successivo (replay esatto algoritmo live):** hangover 12 +
+  veto EOS guidata -8, no floor. Dev cut3 0/188 (capture dev senza pause
+  lunghe: evidenza debole), diagnostico torture cut3 2,44%.
+- **In coda DGX1:** baseline OFF seed47/71 PASS; smoke RMS10/RMS12 PASS
+  (prefissi identici OFF47); torture lockata RMS12 ON47/ON71 + readout
+  server-side `SA-N29-RMS12OUT`. Kill: FAILED_BOUNDED>0, served gt2>0,5%,
+  cut3>2,5%.
+- Receipt locali: `gate0/FR_SMOKE_TORTURE_RECEIPT.md`,
+  `gate0/HELIUM4_RECONCILIATION.md`. Keeper expiry 05:10Z ancora da
+  verificare al confine. DGX2 intatto; nessun claim EOS risolto.

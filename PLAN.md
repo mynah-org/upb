@@ -2617,3 +2617,24 @@ default public inference unchanged; budget 233.566/380 GPU-h.
   pairs plus a deterministic server-side readout entry, so scoring does not
   depend on agent wake-up. Gate interpretation waits for that readout
   (served trail, cut proxy, reasons by language); no threshold changes.
+
+### 13.55 Overnight LAN 2026-12-30 — FR authority falsified; RMS12+veto8 locked eval
+
+- **Locked FR verdict (616):** served trail perfect (max 0.56s, gt2 0) but
+  cut3 18.51% — FR fractional-head stop authority at tau=0.07 is falsified.
+  Cuts are exposure-independent (train/test/never 21.7/20.0/17.3%).
+- **Root causes measured:** CTC unmapped dropout removed 11/12 xh training
+  items (clicks); regularized/asymmetric/MLP refits under item-grouped CV
+  do not rescue crossings (14.5–22.9%, same en items fail); attention
+  text-cursor AUC 0.66 at pause-vs-terminal decision frames (< 0.80 kill).
+  Helium XHigh (#4): HOLD backbone adaptation; fix readout/labels first.
+- **Next candidate:** Track-A RMS hangover=12 frames (0.96s) with guided-EOS
+  veto at -8, no absolute floor — selected by exact live-algorithm replay
+  on dev captures (cut3 0/188; dev captures contain no >=0.96s internal
+  pauses, so locked fresh-seed evidence is required). Live smokes RMS10/
+  RMS12 PASS with bit-identical prefixes vs native OFF47.
+- **Locked eval queued:** native OFF baselines seeds 47/71 PASS; RMS12 ON
+  seeds 47/71 + server-side paired readout. Kill criteria: any
+  FAILED_BOUNDED/NUMERICAL, served trail>2s rate >0.5%, or cut3 >2.5%.
+  No threshold changes after seeing results; EOS remains unresolved until
+  this readout passes.
