@@ -658,6 +658,7 @@ def main(argv=None) -> int:
 
         def _end_frame(row):
             import soundfile as _sf
+            import numpy as np
             _x, _sr = _sf.read(str(row["audio"]), dtype="float32", always_2d=True)
             _wav = trim_edges(convert_audio(torch.from_numpy(_x.T.copy()).mean(0, keepdim=True), _sr, 24000, 1).clamp(-1, 1), 24000)
             _mono = _wav[0].float().cpu().numpy()
