@@ -71,7 +71,7 @@ def test_single_transient_does_not_raise_floor_against_quiet_tail():
 
 
 def test_sticky_eos_veto_is_capped():
-    c = tts.SilenceController()  # veto -10, eos stuck at -15 below
+    c = tts.SilenceController(veto_cap_silence=22)  # explicit cap arm; the validated preset has none
     seq = [SPEECH] * 30 + [SILENCE] * 60
     hit = feed_seq(c, seq, eos=-15.0)
     assert hit is not None and hit[1] == "controller_silence"
@@ -82,7 +82,7 @@ def test_sticky_eos_veto_is_capped():
 def test_veto_cap_under_bridge_fresh_cadence_stays_below_two_seconds():
     # bridge cadence: fresh only on the 2nd frame of each decoded pair
     for speech_len in (29, 30):
-        c = tts.SilenceController()
+        c = tts.SilenceController(veto_cap_silence=22)
         seq = [SPEECH] * speech_len + [SILENCE] * 60
         hit = None
         for i, r in enumerate(seq):
@@ -95,9 +95,13 @@ def test_veto_cap_under_bridge_fresh_cadence_stays_below_two_seconds():
 
 
 def test_leading_silence_then_one_pop_cannot_arm_and_stop():
+    # fr_gen (validated) semantics have no arming gate: constant leading silence
+    # itself enters the active state (entry-ratio tautology), so a stop CAN fire.
+    # This inherited behavior is exactly why the preset must not drift from fr_gen.
     c = tts.SilenceController()
     seq = [SILENCE] * 10 + [0.05] + [SILENCE] * 30
-    assert feed_seq(c, seq, eos=0.0) is None
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence"
 
 
 def test_long_leading_silence_then_short_word_still_stops_after_hangover():
@@ -125,7 +129,9 @@ def test_invalid_parameters_fail_closed():
 
 
 def test_preset_cap_below_two_seconds_with_margin():
-    assert tts.CTRL_PRESETS["rms12v2"]["veto_cap_silence"] == 22
+    # validated fr_gen preset: no veto cap, min_frames=16 (frame-index gate)
+    assert tts.CTRL_PRESETS["rms12v2"]["veto_cap_silence"] is None
+    assert tts.CTRL_PRESETS["rms12v2"]["min_frames"] == 16
 
 
 def test_veto_releases_when_eos_rises():
@@ -175,15 +181,65 @@ def test_make_controller_contract():
     assert tts.CTRL_PRESETS["rms12v2"]["hangover"] == 12
 
 
-def test_make_controller_hangover_at_cap_rejected():
-    with pytest.raises(ValueError):
-        tts._make_controller("rms12v2", 2.0, ctrl_hangover=22)
+def test_make_controller_hangover_override_applies():
+    ctrl, _ = tts._make_controller("rms12v2", 2.0, ctrl_hangover=22)
+    assert ctrl.hangover == 22 and ctrl.veto_cap_silence is None
 
 
 def test_negative_rms_fails_numerical_and_marks_failed():
     c = tts.SilenceController()
     assert c.feed_frame(-0.1, 0.0) == "failed_numerical"
     assert c.failed is True and c.diagnostics["ctrl_failed"] is True
+
+
+def _frgen_reference(rms_seq, eos_seq, fresh_seq, *, hangover=12, eos_veto=-10.0,
+                    floor_rel=0.02, min_active=8, min_frames=16):
+    """Transcription of the fr_gen inline controller block (RMS_FLOOR_DB unset).
+
+    Stop-index oracle: SilenceController must make identical stop decisions on
+    identical frame streams (suppress_stop always False here)."""
+    import numpy as np
+    hist, act, active, silent = [], False, 0, 0
+    for i, (v, eos, fresh) in enumerate(zip(rms_seq, eos_seq, fresh_seq)):
+        hist.append(float(v))
+        arr = np.asarray(hist)
+        med = float(np.median(arr)) if len(arr) else 0.0
+        p90 = float(np.percentile(np.minimum(arr, 3.0 * med) if med > 0 else arr, 90)) if len(arr) else 0.0
+        floor = floor_rel * (max(hist) if hist else 0.0)
+        if act and v < max(0.05 * p90, floor):
+            act = False
+        elif not act and v > max(0.12 * p90, floor):
+            act = True
+        if act:
+            active += 1; silent = 0
+        else:
+            silent += 1
+        if fresh and active >= min_active and i >= min_frames and silent >= hangover \
+                and not (eos_veto is not None and eos <= eos_veto):
+            return i
+    return None
+
+
+def test_matches_frgen_inline_logic_on_random_streams():
+    import numpy as np
+    rng = np.random.default_rng(7)
+    for trial in range(60):
+        n = int(rng.integers(40, 220))
+        rms = np.empty(n); state = 0.1
+        for i in range(n):
+            if rng.random() < 0.08:
+                state = float(rng.choice([3e-4, 1e-3, 4e-3, 0.02, 0.05, 0.1, 0.3]))
+            rms[i] = state * float(rng.uniform(0.7, 1.3))
+        eos = np.where(rng.random(n) < 0.25, -15.0, rng.uniform(-4, 2, n))
+        for cadence in ("bridge", "allfresh"):
+            fresh = [(i % 2 == 1) if cadence == "bridge" else True for i in range(n)]
+            c = tts.SilenceController(**tts.CTRL_PRESETS["rms12v2"])
+            got = None
+            for i in range(n):
+                if c.feed_frame(float(rms[i]), float(eos[i]), fresh=fresh[i]) == "controller_silence":
+                    got = i; break
+            want = _frgen_reference(rms, eos, fresh)
+            assert got == want, (trial, cadence, got, want)
 
 
 def test_preset_is_opt_in_and_sane():

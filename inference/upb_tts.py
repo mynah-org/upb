@@ -33,37 +33,40 @@ DEFAULTS = {"cfg": 2.0, "temp": 0.3, "eos_threshold": -1.0, "eos_countdown": 1, 
 # modifies the native path when disabled (default). Validated offline
 # (exact-live replay + locked torture panels, 2026-12-30); see PLAN §13.56-13.57.
 CTRL_PRESETS = {
+    # Exact mirror of the fr_gen inline controller that produced the locked RMS12v2
+    # verdicts (UPB_CTRL_HANGOVER=12, UPB_CTRL_EOS_VETO=-10, UPB_CTRL_RMS_FLOOR_REL=0.02,
+    # defaults min_active=8/min_frames=16; no arming gate, no veto cap). Any deviation
+    # from the validated mechanism must be evaluated as its own arm, not assumed.
     "rms12v2": {"hangover": 12, "eos_veto": -10.0, "floor_rel": 0.02, "min_active": 8,
-                "veto_cap_silence": 22, "arm_peak_rms": 2e-3},
+                "min_frames": 16, "veto_cap_silence": None},
 }
 
 
 class SilenceController:
     """Causal acoustic-activity state machine (pure numpy; one instance per utterance).
 
-    Activity uses a winsorized running p90 reference, switching to the p90 of
-    active frames only once 8 active frames were seen (prevents median collapse
-    on long silences). The absolute floor is relative: floor_rel * p95(active RMS),
-    which sits above codec silence noise whenever real speech was heard but does
-    not clip quiet tails the way a fixed dB floor does. The controller arms only
-    after the peak RMS passes `arm_peak_rms` (leading hiss alone never arms it).
-    The EOS veto blocks stops while the guided EOS logit is at/below `eos_veto`,
-    but never beyond `veto_cap_silence` silent frames (bounded veto delay).
+    Semantics mirror the validated fr_gen inline controller exactly: activity
+    reference is the winsorized (3x median-capped) p90 of ALL frame RMS so far;
+    the floor is floor_rel * max(RMS so far); entry/exit ratios are 0.12/0.05
+    against max(ratio * ref, floor). The EOS veto blocks stops while the guided
+    EOS logit is at/below `eos_veto`; `veto_cap_silence` (None in the validated
+    preset) optionally bounds that block. Stop requires active_seen >=
+    min_active, frame index >= min_frames, and silence_run >= hangover, on a
+    fresh frame not suppressed by a native countdown.
     """
 
     def __init__(self, *, hangover: int = 12, eos_veto: float | None = -10.0, floor_rel: float = 0.02,
-                 min_active: int = 8, veto_cap_silence: int | None = 22, arm_peak_rms: float = 2e-3):
+                 min_active: int = 8, min_frames: int = 16, veto_cap_silence: int | None = None):
         import numpy as np
-        if int(hangover) < 1 or int(min_active) < 1 or float(floor_rel) < 0 or not np.isfinite(floor_rel) \
-                or float(arm_peak_rms) < 0 or not np.isfinite(arm_peak_rms):
-            raise ValueError("invalid SilenceController parameters: hangover>=1, min_active>=1, floor_rel>=0 finite, arm_peak_rms>=0 finite required")
+        if int(hangover) < 1 or int(min_active) < 1 or int(min_frames) < 0 or float(floor_rel) < 0 or not np.isfinite(floor_rel):
+            raise ValueError("invalid SilenceController parameters: hangover>=1, min_active>=1, min_frames>=0, floor_rel>=0 finite required")
         if eos_veto is not None and not np.isfinite(eos_veto):
             raise ValueError("eos_veto must be finite or None")
         if veto_cap_silence is not None and int(veto_cap_silence) <= int(hangover):
             raise ValueError("veto_cap_silence must exceed hangover (otherwise the veto is silently disabled)")
         self._np = np
         self.hangover, self.eos_veto, self.floor_rel = int(hangover), eos_veto, float(floor_rel)
-        self.min_active, self.arm_peak_rms = int(min_active), float(arm_peak_rms)
+        self.min_active, self.min_frames = int(min_active), int(min_frames)
         self.veto_cap_silence = int(veto_cap_silence) if veto_cap_silence is not None else None
         self.hist: list[float] = []
         self.hist_act: list[float] = []
@@ -90,24 +93,14 @@ class SilenceController:
         self.frames_fed += 1
         self.peak_rms = max(self.peak_rms, v)
         arr = np.asarray(self.hist)
-        if len(self.hist_act) >= self.min_active:
-            ref = float(np.percentile(np.asarray(self.hist_act), 90))
-        else:
-            med = float(np.median(arr))
-            ref = float(np.percentile(np.minimum(arr, 3.0 * med) if med > 0 else arr, 90))
-        if self.hist_act:
-            fl = self.floor_rel * float(np.percentile(np.asarray(self.hist_act), 95))
-        else:
-            fl = self.floor_rel * float(arr.max()) if len(arr) else 0.0
-        armed = self.peak_rms >= self.arm_peak_rms
-        if not armed:
-            # leading silence/hiss: never count as speech (frame-1 entry-ratio tautology)
-            self.act_state = False
-        elif self.act_state and v < max(0.05 * ref, fl):
+        med = float(np.median(arr)) if len(arr) else 0.0
+        ref = float(np.percentile(np.minimum(arr, 3.0 * med) if med > 0 else arr, 90)) if len(arr) else 0.0
+        fl = self.floor_rel * float(arr.max()) if len(arr) else 0.0
+        if self.act_state and v < max(0.05 * ref, fl):
             self.act_state = False
         elif not self.act_state and v > max(0.12 * ref, fl):
             self.act_state = True
-        if self.act_state and armed:
+        if self.act_state:
             self.active_seen += 1
             self.silence_run = 0
             self.hist_act.append(v)
@@ -115,8 +108,7 @@ class SilenceController:
             self.silence_run += 1
         if not fresh or suppress_stop:
             return None
-        if self.active_seen >= self.min_active and self.frames_fed >= 16 and self.silence_run >= self.hangover \
-                and self.peak_rms >= self.arm_peak_rms:
+        if self.active_seen >= self.min_active and self.frames_fed - 1 >= self.min_frames and self.silence_run >= self.hangover:
             if self.eos_veto is not None and float(eos_val) <= self.eos_veto:
                 if self.veto_cap_silence is None or self.silence_run < self.veto_cap_silence:
                     self.veto_blocked += 1
@@ -326,18 +318,16 @@ class UPBTTS:
                 kept.append(latent[0].detach().cpu())
                 x_lat = latent[:, None, :].to(dtype).expand(R, 1, -1).contiguous()
                 if ctrl is not None:
-                    ctrl_buf.append(kept[-1])
+                    ctrl_buf.append(latent[0].detach())  # GPU normalized latent, as fr_gen feeds the chunk decode
                     ctrl_eos_buf.append(eos_val)
                     if len(ctrl_buf) >= 2:
                         _ct0 = time.perf_counter()
                         if ctrl_state is None:
                             ctrl_ratio = int(round(mimi.encoder_frame_rate / mimi.frame_rate))
                             ctrl_state = init_states(mimi, 1, (max_frames + 2) * ctrl_ratio)
-                            _emb_std_cpu = fl.emb_std.detach().float().cpu()
-                            _emb_mean_cpu = fl.emb_mean.detach().float().cpu()
-                            _spf = int(round(self.sr / mimi.frame_rate)) or 1920
-                        _chunk = torch.stack(ctrl_buf[:2], dim=0).float() * _emb_std_cpu + _emb_mean_cpu
-                        _aud = mimi.decode_from_latent(_chunk[None].to(dev, next(mimi.parameters()).dtype), ctrl_state)[0, 0].detach().float().cpu().numpy()
+                            _spf = int(round(getattr(mimi, "sample_rate", self.sr) / mimi.frame_rate)) or 1920
+                        _chunk = (torch.stack(ctrl_buf[:2], dim=0).float() * fl.emb_std.detach() + fl.emb_mean.detach()).to(dev, next(mimi.parameters()).dtype)
+                        _aud = mimi.decode_from_latent(_chunk[None], ctrl_state)[0, 0].detach().float().cpu().numpy()
                         # advance the streaming state exactly as the validated fr_gen harness did;
                         # without this the chunked RMS diverges from the locked-eval signal
                         increment_steps(mimi, ctrl_state, increment=ctrl_ratio * 2)
@@ -349,7 +339,7 @@ class UPBTTS:
                         else:
                             for _j in range(2):
                                 _seg = _aud[_j * _spf:(_j + 1) * _spf]
-                                _rms = float(np.sqrt(np.mean(_seg.astype(np.float64) ** 2))) if len(_seg) else 0.0
+                                _rms = float(np.sqrt(np.mean(_seg ** 2))) if len(_seg) else 0.0  # float32 mean, exactly as fr_gen
                                 _verdict = ctrl.feed_frame(_rms, ctrl_eos_buf[_j], fresh=(_j == 1), suppress_stop=(countdown > 0))
                                 if _verdict is not None:
                                     break
