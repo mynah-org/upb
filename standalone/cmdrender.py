@@ -90,7 +90,15 @@ def validate_command(cmd, allowed=None):
     ``allowed`` defaults to the full worker ctx; empty list = valid."""
     if not isinstance(cmd, str):
         return [f"command is not a string ({type(cmd).__name__})"]
-    return _problems(cmd, WORKER_CTX_FIELDS if allowed is None else set(allowed))
+    allowed_set = WORKER_CTX_FIELDS if allowed is None else set(allowed)
+    problems = _problems(cmd, allowed_set)
+    if problems:
+        return problems
+    try:  # catch invalid format specs/conversions ({run_dir:d}, {run_dir!z}) the field scan cannot see
+        cmd.format(**{k: "" for k in allowed_set})
+    except Exception as exc:  # noqa: BLE001 - any format-pass failure is a dispatch failure
+        return [f"worker format pass would fail: {type(exc).__name__}: {exc}"]
+    return []
 
 
 def render_command(template, run_dir, extra_ctx=None):

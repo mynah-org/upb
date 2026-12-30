@@ -46,3 +46,26 @@ def test_batch_refusal_is_atomic(tmp_path):
     p, q = run_qadd(tmp_path, [entry(OK_CMD, "GOOD"), entry(FAIL_CMD, "BAD")])
     assert p.returncode != 0
     assert q == []
+
+
+def test_env_and_expect_fields_are_validated_recursively(tmp_path):
+    e = entry(OK_CMD, "E1")
+    e["env"] = {"X": "{bogus}"}
+    p, q = run_qadd(tmp_path, [e])
+    assert p.returncode != 0 and q == []
+    e2 = entry(OK_CMD, "E2")
+    e2["expect"] = {"stages": [{"glob": "{run_dir}/wav/*.wav", "count": 2}, {"name": "{unknown}"}]}
+    p, q = run_qadd(tmp_path, [e2])
+    assert p.returncode != 0 and q == []
+
+
+def test_bad_format_spec_is_refused(tmp_path):
+    p, q = run_qadd(tmp_path, [entry("python3 x.py {run_dir:d}", "S1")])
+    assert p.returncode != 0 and q == []
+
+
+def test_non_string_env_is_refused(tmp_path):
+    e = entry(OK_CMD, "E3")
+    e["env"] = {"X": 3}
+    p, q = run_qadd(tmp_path, [e])
+    assert p.returncode != 0 and q == []
