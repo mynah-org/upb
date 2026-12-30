@@ -49,25 +49,55 @@ def test_long_internal_pause_stops_by_design_limit():
     assert hit is not None and hit[1] == "controller_silence" and hit[0] < 38
 
 
-def test_leading_hiss_never_arms_the_controller():
+def test_leading_hiss_arms_on_frame_zero_but_small_drop_never_stops():
+    # KNOWN LIMITATION (pinned): frame 0 always enters the active state
+    # (v > max(0.12*v, floor) is a tautology), so hiss DOES arm the controller;
+    # this sequence merely never stops because the drop stays above 0.05*ref.
     c = tts.SilenceController()
     seq = [HISS] * 40 + [SILENCE] * 20
     assert feed_seq(c, seq, eos=0.0) is None
+    assert c.active_seen >= 40
 
 
-def test_low_level_noise_after_speech_does_not_reactivate():
-    # SNR ~28 dB rel. speech: winsorized-p90 of all frames would collapse and
-    # reactivate; the active-frame reference must keep these frames inactive.
+def test_known_limitation_leading_hiss_then_digital_silence_stops():
     c = tts.SilenceController()
-    seq = [SPEECH] * 12 + [4e-3] * 60
+    seq = [HISS] * 10 + [0.0] * 20
     hit = feed_seq(c, seq, eos=0.0)
     assert hit is not None and hit[1] == "controller_silence"
 
 
-def test_single_transient_does_not_raise_floor_against_quiet_tail():
+def test_low_level_noise_stops_one_frame_before_median_collapse_boundary():
+    # KNOWN LIMITATION (pinned, Helium review 2026-12-30): with 12 speech frames
+    # the stop fires at frame 23, one frame before low frames become the median
+    # majority and the winsorized-p90 reference collapses. See the 11-frame pin.
+    c = tts.SilenceController()
+    seq = [SPEECH] * 12 + [4e-3] * 60
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence" and hit[0] == 23
+
+
+def test_known_limitation_median_collapse_reactivates_on_low_majority():
+    # 11 speech frames: at frame 22 low frames (11) tie/exceed speech in hist,
+    # med collapses to 4e-3, entry threshold falls below the noise -> the noise
+    # reactivates act_state forever and the controller never stops.
+    c = tts.SilenceController()
+    seq = [SPEECH] * 11 + [4e-3] * 60
+    assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_transient_floor_eight_quiet_frames_do_not_stop():
+    # KNOWN LIMITATION (pinned): the 1.0 click sets floor=0.02*max=0.02, so the
+    # 0.008 tail IS classified inactive; only the 12-frame hangover saves it.
     c = tts.SilenceController()
     seq = [0.05] * 20 + [1.0] + [0.05] * 20 + [0.008] * 8 + [0.05] * 10
     assert feed_seq(c, seq, eos=0.0) is None
+
+
+def test_known_limitation_transient_floor_false_stop_at_hangover():
+    c = tts.SilenceController()
+    seq = [0.05] * 20 + [1.0] + [0.05] * 20 + [0.008] * 12 + [0.05] * 5
+    hit = feed_seq(c, seq, eos=0.0)
+    assert hit is not None and hit[1] == "controller_silence"
 
 
 def test_sticky_eos_veto_is_capped():
@@ -94,7 +124,7 @@ def test_veto_cap_under_bridge_fresh_cadence_stays_below_two_seconds():
         assert (hit - (speech_len - 1)) * 0.08 < 2.0
 
 
-def test_leading_silence_then_one_pop_cannot_arm_and_stop():
+def test_leading_silence_then_one_pop_can_arm_and_stop_by_tautology():
     # fr_gen (validated) semantics have no arming gate: constant leading silence
     # itself enters the active state (entry-ratio tautology), so a stop CAN fire.
     # This inherited behavior is exactly why the preset must not drift from fr_gen.
@@ -128,10 +158,13 @@ def test_invalid_parameters_fail_closed():
         tts.SilenceController(veto_cap_silence=12)  # == hangover: veto silently dead
 
 
-def test_preset_cap_below_two_seconds_with_margin():
-    # validated fr_gen preset: no veto cap, min_frames=16 (frame-index gate)
+def test_preset_has_no_veto_cap_sticky_veto_never_stops():
+    # validated fr_gen preset: no veto cap -- a permanently vetoed silent tail
+    # runs to max_frames by design (pinned limitation; cap is opt-in per call).
     assert tts.CTRL_PRESETS["rms12v2"]["veto_cap_silence"] is None
     assert tts.CTRL_PRESETS["rms12v2"]["min_frames"] == 16
+    c = tts.SilenceController()
+    assert feed_seq(c, [SPEECH] * 30 + [SILENCE] * 60, eos=-15.0) is None
 
 
 def test_veto_releases_when_eos_rises():
@@ -246,3 +279,32 @@ def test_preset_is_opt_in_and_sane():
     assert tts.CTRL_PRESETS["rms12v2"]["hangover"] == 12
     assert tts.CTRL_PRESETS["rms12v2"]["eos_veto"] == -10.0
     assert tts.CTRL_PRESETS["rms12v2"]["floor_rel"] == 0.02
+
+
+def test_failed_latches_forever():
+    c = tts.SilenceController()
+    assert c.feed_frame(float("nan"), 0.0) == "failed_numerical"
+    assert c.feed_frame(SPEECH, 0.0) == "failed_numerical"
+
+
+def test_min_frames_is_frame_index_gate_when_hangover_small():
+    # hangover=8: silence_run>=8 first at index 15, but the 0-based index gate
+    # (>=16) holds the stop to index 16 -- distinguishes index vs frames_fed.
+    c = tts.SilenceController(hangover=8)
+    hit = feed_seq(c, [SPEECH] * 8 + [SILENCE] * 20, eos=0.0)
+    assert hit is not None and hit[0] == 16
+
+
+def test_make_controller_cfg0_and_cap_override_and_strict_ints():
+    ctrl, disabled = tts._make_controller("rms12v2", 0.0)
+    assert disabled is True and ctrl.eos_veto is None  # cfg=0 is pure unconditional branch
+    with pytest.raises(ValueError):
+        tts._make_controller(None, 2.0, ctrl_veto_cap_silence=22)
+    ctrl, disabled = tts._make_controller("rms12v2", 2.0, ctrl_veto_cap_silence=22)
+    assert ctrl.veto_cap_silence == 22 and disabled is False
+    with pytest.raises(ValueError):
+        tts._make_controller("rms12v2", 2.0, ctrl_veto_cap_silence=12)  # <= hangover
+    with pytest.raises(ValueError):
+        tts.SilenceController(hangover=12.9)
+    with pytest.raises(ValueError):
+        tts.SilenceController(hangover=True)

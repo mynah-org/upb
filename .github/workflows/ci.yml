@@ -59,7 +59,7 @@ jobs:
           tests/test_ops_tools.py tests/test_paired_recognition_leak.py tests/test_pinned_tools.py \
           tests/test_pool_audit.py tests/test_prepublish_check.py \
           tests/test_prosody_causal_variants.py tests/test_prosody_launcher.py \
-          tests/test_prosody_manifest.py tests/test_prune_manifest.py tests/test_qdryrun_render.py tests/test_qredepend.py \
+          tests/test_prosody_manifest.py tests/test_prune_manifest.py tests/test_qdryrun_render.py tests/test_qredepend.py tests/test_qwatch.py tests/test_queue_dispatch_render.py \
           tests/test_queue_safeguards_v3.py tests/test_queue_worker_dependencies.py \
           tests/test_relational_entries.py tests/test_relational_shuffle.py \
           tests/test_reuse_table.py tests/test_rev7_exclusion_evidence.py \
@@ -68,7 +68,7 @@ jobs:
           tests/test_storage_lifecycle.py tests/test_tf_eos_v3.py \
           tests/test_tonight_entries.py \
           tests/test_trim_sb.py tests/test_unk_drift.py tests/test_unshared_modifier.py \
-          tests/test_upb_tts_trim.py tests/test_validation_compare.py tests/test_voicing.py \
+          tests/test_upb_tts_controller.py tests/test_upb_tts_trim.py tests/test_validation_compare.py tests/test_voicing.py \
           tests/test_xz_table.py
       # Ledger consistency is NOT run here: the ledger records are local-only
       # research artifacts (AGENTS.md). The public gate tooling
