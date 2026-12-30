@@ -2576,3 +2576,26 @@ checkpoint-config read and r12 registration, Gate-0, C3-min smoke,
 H3, E-hist, R_cap+ POC, G calibration, integrated evaluation).
 Status: CPU-VERIFIED (stubs/synthetic), NOT empirically validated;
 default public inference unchanged; budget 233.566/380 GPU-h.
+
+### 13.53 Overnight LAN 2026-12-29/30 — Gate-0 H1 fired, R_cap+ POC, H3 trimming credited, monitor fix
+
+- **Gate-0 v2** (CPU, C2CAP-S12): fractional progress head separates pauses
+  (pause-FT 0 grounded, dip 0) and beats causal clock pause-vs-terminal
+  (paired ΔPR-AUC CI [+0.0026,+0.0355]) but windowed completion recall caps
+  at 94% (τ=0.07) → **H1 fired permanently** (Helium adjudication): C3-min
+  stop authority denied; dev replay retained as baseline-to-beat.
+- **R_cap+ POC** (capped k=12 label, A1-matched, r11): battery ≈ A1 (all CIs
+  include 0 vs A1), better than A0 only on trail>5s; torture OFF caps
+  0.65% vs D3A3000 3.08%. Capped audit: terminal MAE .0139 vs frac .0322,
+  pooled PR-AUC .956 vs clock .892, windowed recall still ≤94%.
+- **M1 v2 head-level**: FR fine-tuning improves held-out FR MAE and dev
+  replay (C@τ0.05 complete .952, cut 0) — rank-1 candidate is FR-heads
+  wired into the controller on a powered locked panel (Helium), gated on
+  live-smoke OFF parity.
+- **H3 Stage-2**: L2 (A0 rows, untrimmed audio) vs A0: +7.45pp trail>2s
+  (108% of verified C0→A0 gap) → terminal trimming credited; preprocessing
+  contract direction supported.
+- **Autonomy P0**: agent wake starved by downstream awk buffering (server
+  pipeline healthy throughout). Fixed with unbuffered qwatch v2 + delivery
+  smokes (initial lines, SIGKILL stream_ended) and keeper fail-closed on
+  unreadable queue. Rules persisted in AGENTS (autonomous supervision).

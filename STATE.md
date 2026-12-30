@@ -2149,3 +2149,21 @@ Budget unchanged 233.566/380 GPU-h.
   500 step). Keeper renewal a cavallo scadenza: UNVERIFIED finché il
   worker non scade con lavoro pendente (atteso ~05:10Z).
 - DGX2 non toccato (Pocket Duplex).
+
+## Notte LAN 2026-12-30 — readout intermedi e fix autonomia
+
+- **RCAP batteria** (native, head diagnostiche): vs A0 trail>5s −2,66pp
+  (CI esclude 0), vs A1 tutto inconclusivo; flow +1,09%. **Torture OFF**
+  (616/arm): RCAP cap 0,65% vs D3A3000 3,08%, max trail 3,52 vs 5,52s.
+- **RCAPCAP audit capped:** PR-AUC .956 vs clock .892; MAE terminale
+  .0139 (frac .0322); recall finestrato max .940 → H1 resta fired.
+- **H3 Stage-2 L2:** trimming accreditato (vedi ledger locale S74-40).
+- **M1v2 head-level:** FR fine-tune migliora MAE held-out (.045→.034 frac;
+  capped .254→.048); replay FR C@τ.05 complete .952 cut 0 (dev).
+- **Fix monitor (P0):** causa = buffering awk downstream; qwatch v2
+  unbuffered + smoke SIGKILL/stream_ended verdi; keeper fail-closed su
+  coda illeggibile (69c3fed0). Dettagli: receipt locale MONITOR_RECEIPT.md.
+  Renewal keeper ~05:11Z: verifica in corso stanotte (entry in coda).
+- **Disco DGX1:** 367G→947G liberi (snapshot evacuation nov rimossi,
+  owner-authorized; TFATTN 123G conservato, decisione aperta).
+- Budget: 236.366/380 usati a 02:02Z.
