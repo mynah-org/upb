@@ -2264,3 +2264,30 @@ Budget unchanged 233.566/380 GPU-h.
 - Receipt locali: `gate0/RMS12_VERDICT_RECEIPT.md`,
   `gate0/HELIUM4_RECONCILIATION.md`, `gate0/neon2/NEON_RECONCILIATION.md`,
   JSON readout in `gate0/`.
+
+## Mattina LAN 2026-12-30 — integrazione bridge + pack (07:30Z)
+
+- **Bridge RMS12v2 opt-in integrato** in `inference/upb_tts.py` (default OFF).
+  SMOKE3: OFF latenti/wav esatti vs bridge pristine (4 item A1). Review Neon
+  (neon3) HOLD con 3 blocking verificati: `increment_steps` mancante nel
+  decode Mimi a chunk (root cause, fr_gen:301), `ctrl_failed` morto,
+  test synthesize assenti (helper-level aggiunti; mock-model completi aperti).
+- **Port semantica fr_gen esatta** (commit 31848195): SMOKE4 aveva ON 5/7
+  (stop 2–4 frame prima sui casi quiet-tail); dopo il port **SMOKE5 ON/OFF
+  esatti 7/7** vs readout locked fr_gen (A1). RMS trace vs one-shot = 0.0.
+- **Budget guard autoritativo: 244.969/380 usati, 135.03 rimanenti** (06:19Z,
+  file merged+peer; +~0.25h mattutini non ancora nel sync 03:02Z).
+- **Pack comparativo Dec27 rigenerato** su D3b@3000-R1 via bridge (REGEN96C:
+  ON 28 stop controller, 898 frame di coda rimossi; OFF vs render Dec27
+  49/96 byte-esatti — divergenza numerica evaluator, braccio boff/bon è il
+  contrasto pulito same-engine). Pack locale
+  `reviews/20261230_morning/packs/pack_cmp30` (288 righe, SHA verificati,
+  screenshot ispezionata). Originali 27/12 intatti.
+- **Pack cieco cut-case** (8 coppie OFF/ON, frame ON identici al locked):
+  reference/prompt withheld per licenza non receipted (mls23clean,
+  registry licence_exact=null). Chiave locale-only in
+  `reviews/20261230_morning/blind8b/blind_key.json` — ascolto umano pendente.
+- **IN CORSO:** SA-N30-BRIDGETORTURE locked su D3b (308×2 seed×2 bracci,
+  kill-line pre-registrate identiche al locked A1). Verdetto pendente.
+- **HOLD** invariato: default-on serving e promozione HF richiedono verdetto
+  torture D3b + gate contenuto + GO owner esplicito. Ledger build: pendente.
