@@ -2228,3 +2228,39 @@ Budget unchanged 233.566/380 GPU-h.
 - NOT verified: v2 lockato (in corso), renewal keeper 05:10Z (coda copre
   la finestra), pannello avversario short-utterance/pausa-lunga prima di
   qualsiasi promozione a serving default. DGX2 intatto.
+
+## Notte LAN 2026-12-30 — RECAP FINALE (05:25Z)
+
+- **Keeper renewal VERIFICATO:** worker scaduto 05:10Z (entry in corso
+  completata PASS 05:10:34), keeper cron ha riavviato alle 05:20:01
+  (nuovo pid, scadenza 13:20Z) e dispatchato l'entry pendente. Gap idle
+  ~10 min (cadenza cron), nessun lavoro perso. Coda ora vuota, worker IDLE.
+- **FR-head (tau=0,07): FALSIFICATA** come autorità di stop (cut 18,51%).
+  Cause: dropout CTC unmapped su xh (11/12 item), readout refit non salva,
+  cursore attenzionale AUC 0,66. Backbone adaptation HOLD (Helium).
+- **Controller v2 (hangover12 + veto guidata -10 + floor relativo
+  0,02×picco + gating fresco):**
+  - A1 seed 83/97 PASS (cut 1,79%); seed 101/103 FAIL proxy (3,25%,
+    yo-degenerato; non-yo 1,08%); seed 105 cut 0,32%. Combinato A1:
+    served gt2 **0/1232**, zero FAILED_BOUNDED su A1.
+  - RCAP PASS (cut 2,11%); D3A3000 FAIL formale (cut 5,03% + 1 bounded
+    esplicito; adjudicazione CTC: contenuto completo, OFF degenerato).
+  - Pannello short avversario PASS (48 gen, zero hang, gt2 0).
+  - Adjudicazione CTC su ~25 righe cut campionate: contenuto ON completo
+    in tutte; i "cut" sono in stragrande maggioranza babble/ripetizioni
+    native che il controller tronca. Resta il caveat Neon: recognizer non
+    calibrato per yo/xh; 2 righe perdono code attive 0,4–0,8s.
+- **Stato:** HOLD per serving di default (Neon): integrazione nel bridge
+  di serving reale + strati avversari pausa-lunga/CFG mancanti. EOS nativo
+  NON riparato; Track C (prevenzione H3 + supervisione end-aligned) aperti.
+- **Budget:** ultima misura guard 236,366/380 a 02:02Z; tempo GPU da
+  timestamp di coda dalle 21:10Z = 3,744h su 58 entry (stima totale
+  ~237–238/380, ~142 rimanenti; riconciliazione autoritativa pendente —
+  le entry di eval non scrivono budget_guard).
+- **Bug operativi aperti:** entry readout create da JSON Mac falliscono
+  il dispatch worker (KeyError '"status"', WORKER_EXCEPTION) — i readout
+  sono stati ricalcolati deterministicamente su CPU; fix del pattern di
+  creazione entry da fare. DGX2 intatto; deliverable 27/12 intatti.
+- Receipt locali: `gate0/RMS12_VERDICT_RECEIPT.md`,
+  `gate0/HELIUM4_RECONCILIATION.md`, `gate0/neon2/NEON_RECONCILIATION.md`,
+  JSON readout in `gate0/`.

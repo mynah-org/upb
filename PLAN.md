@@ -2660,3 +2660,31 @@ default public inference unchanged; budget 233.566/380 GPU-h.
   Default-serving promotion still gated on the adversarial short/long-
   pause panel on the real serving path; native EOS repair (Track C)
   remains the open backbone problem.
+
+### 13.57 Overnight LAN 2026-12-30 — final ledger of the night
+
+- **Keeper renewal verified across a real expiry boundary:** worker
+  expired 05:10Z with an entry finishing PASS at 05:10:34 and work
+  pending; keeper cron restarted the worker at 05:20:01Z (new pid,
+  expiry 13:20Z) and dispatched the pending entry. ~10 min idle gap
+  (cron cadence), zero work lost. P0 monitoring failure class closed
+  for this path; entry-creation dispatch bug (Mac-JSON readout entries
+  failing with WORKER_EXCEPTION KeyError) remains as an operational
+  defect — readouts were recomputed deterministically on CPU.
+- **EOS outcome:** native EOS not repaired. FR fractional-head authority
+  falsified (18.51% cuts). Serving controller v2 (hangover12, guided
+  veto -10, relative RMS floor 0.02xpeak, fresh-frame gating) passes
+  locked gates on A1 seeds 83/97 and RCAP, fails the proxy gate on
+  A1 seeds 101/103 (yo-degeneracy-driven; non-yo 1.08%) and on D3A3000
+  (5.03% + 1 explicit bounded failure; CTC-adjudicated content complete).
+  Combined A1 v2: served trail>2s 0/1232 generations. Adversarial short
+  panel passes (no hangs). Promotion to default serving remains gated
+  on real-bridge integration plus long-pause/CFG strata (Neon HOLD).
+- **Next highest-value actions:** (1) integrate v2 logic into the real
+  serving bridge (controller.py preset lineage) with the relative floor
+  and fresh-frame gating, then locked eval on the serving path;
+  (2) register a content-based cut gate (CTC/PER adjudication) for future
+  panels instead of the OFF-agreement proxy; (3) Track C prevention:
+  end-aligned realized-progress supervision + H3 preprocessing contract;
+  (4) fix queue entry creation for readout entries; (5) authoritative
+  budget reconciliation from guard files (est. ~237-238/380 used).
