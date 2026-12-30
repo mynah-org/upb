@@ -63,6 +63,7 @@ MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_no
 ANCHOR_VEL_KEYS = ("anchor_vel_weight", "anchor_vel_null_prob")   # r8: absent from pre-r8 checkpoints, where both were off (0.0)
 GUIDED_DEFAULTS = {"guided_eos_weight": 0.0, "guided_cfg": 2.0}   # D3 (2026-12-28): absent from older checkpoints, where the pass was off
 C2_DEFAULTS = {"progress_weight": 0.0, "ending_weight": 0.0, "lr_progress_heads": 1e-3}   # C2 (2026-12-29): absent where the heads were off
+ABSORBER_DEFAULTS = {"absorber_eos": False}   # absorber EOS (2026-12-30): absent from older checkpoints, where Dirac EOS was used
 RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
                  "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
                  "freeze_modules", "steps", "batch_size", "donor_share", "contrast_batch", "twin_pairs", "twin_weight",
@@ -70,7 +71,7 @@ RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "repl
                  "anchor_vel_null_prob", "history_noise",
                  "flow_batch_multiplier", "text_dropout", "voice_dropout", "donor_voice_dropout", "lr_backbone",
                  "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "guided_eos_weight",
-                 "guided_cfg", "progress_weight", "ending_weight", "lr_progress_heads", "eval_every",
+                 "guided_cfg", "progress_weight", "ending_weight", "lr_progress_heads", "absorber_eos", "eval_every",
                  "seed", "eval_seed", "max_seconds", "prompt_seconds", "allow_existing_language")
 
 
@@ -153,6 +154,7 @@ def parse(argv=None) -> argparse.Namespace:
                    help="D3 (2026-12-28): weight of BCE on the serving guided EOS logit out_eos(z_null + cfg*(z_cond-z_null)); "
                         "0 = off (bit-identical to the pre-D3 objective). The unconditional pass runs under RNG restore. The "
                         "controlled arm pairs this with --eos-weight 0, i.e. EOS supervision moves entirely onto the guided logit.")
+    p.add_argument("--absorber-eos", action="store_true", help="absorber EOS placement: positives on every post-speech frame (needs per-row end_frame; default off = Dirac terminal slot)")
     p.add_argument("--guided-cfg", type=float, default=2.0,
                    help="CFG scale of the guided-EOS combination; serving default is 2.0")
     p.add_argument("--progress-weight", type=float, default=0.0,
@@ -411,6 +413,8 @@ def options_diff(stored: dict | None, a) -> dict:
             return GUIDED_DEFAULTS[k]
         if k in C2_DEFAULTS:
             return C2_DEFAULTS[k]
+        if k in ABSORBER_DEFAULTS:
+            return ABSORBER_DEFAULTS[k]
         return 0.0 if k in ANCHOR_VEL_KEYS else None
     return {k: (_stored(k), now[k]) for k in RESUME_LOCKED if _stored(k) != now[k]}
 
@@ -436,6 +440,8 @@ def main(argv=None) -> int:
         raise SystemExit("--progress-weight must be finite and >= 0 (0 = off)")
     if not math.isfinite(a.ending_weight) or a.ending_weight < 0:
         raise SystemExit("--ending-weight must be finite and >= 0 (0 = off)")
+    if a.absorber_eos and a.guided_eos_weight > 0:
+        raise SystemExit("--absorber-eos v1 forbids --guided-eos-weight > 0 (guided pass stays Dirac by design)")
     if not math.isfinite(a.lr_progress_heads) or a.lr_progress_heads <= 0:
         raise SystemExit("--lr-progress-heads must be finite and > 0")
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
@@ -645,6 +651,42 @@ def main(argv=None) -> int:
 
     for it in donor + donor_dev + replay + replay_dev:
         it["pack"] = pack_of(it["ipa"], it.get("language"))
+    if a.absorber_eos:
+        # end_frame per TRAIN row from the exact cache audio path (convert + trim_edges
+        # as in cache_audio_rows), 20 ms energy detector; fail closed on any miss.
+        from train_cpe_distill import trim_edges
+
+        def _end_frame(row):
+            import soundfile as _sf
+            _x, _sr = _sf.read(str(row["audio"]), dtype="float32", always_2d=True)
+            _wav = trim_edges(convert_audio(torch.from_numpy(_x.T.copy()).mean(0, keepdim=True), _sr, 24000, 1).clamp(-1, 1), 24000)
+            _mono = _wav[0].float().cpu().numpy()
+            _hop = 480  # 20 ms @ 24 kHz
+            _n = int(_mono.shape[0]) // _hop
+            if _n == 0:
+                return None
+            _seg = _mono[: _n * _hop].reshape(_n, _hop)
+            _rms = np.sqrt(((_seg.astype(np.float64)) ** 2).mean(axis=1))
+            _thr = max(8e-4, 0.015 * float(_rms.max()))
+            _act = np.nonzero(_rms > _thr)[0]
+            if len(_act) == 0:
+                return None
+            _end_s = float(_act[-1] + 1) * _hop / 24000.0
+            _nn = int(row["latents"].shape[0])
+            return max(1, min(_nn, int(math.ceil(_end_s * 12.5 - 1e-9))))
+
+        _miss = 0
+        for _it in donor + replay:
+            _ef = _end_frame(_it)
+            if _ef is None:
+                _miss += 1
+            else:
+                _it["end_frame"] = _ef
+        if _miss:
+            raise SystemExit(f"--absorber-eos: end_frame coverage gate failed: {_miss} train rows without a detector end (fail-closed)")
+        _ks = [int(_it["latents"].shape[0]) - int(_it["end_frame"]) + 1 for _it in donor + replay]
+        print(f"absorber_eos: end_frame coverage {len(_ks)}/{len(_ks)} rows; "
+              f"K median {int(np.median(_ks))}, K==1 {float(np.mean([k == 1 for k in _ks])):.3f}, K>=3 {float(np.mean([k >= 3 for k in _ks])):.3f}", flush=True)
     contrast_rows = []
     for i, it in enumerate(donor):
         text, n = twin_text(it["ipa"], pairs, seg_cfg)
@@ -915,6 +957,7 @@ def main(argv=None) -> int:
                                  voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
                                  history_noise=a.history_noise, voice_dropout_rows=vd_rows,
                                  guided_weight=a.guided_eos_weight, guided_cfg=a.guided_cfg,
+                                 absorber_eos=a.absorber_eos,
                                  progress_heads=progress_heads, progress_weight=a.progress_weight,
                                  ending_weight=a.ending_weight,
                                  anchor=({**teacher, "rows": anchor_rows} if use_anchor else None))

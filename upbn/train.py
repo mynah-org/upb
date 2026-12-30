@@ -191,6 +191,7 @@ def collate(items: list[dict], device: torch.device) -> dict:
     seg_ids = torch.zeros(b, l_max, dtype=torch.long)
     seg_mask = torch.zeros(b, l_max, dtype=torch.bool)
     prog = torch.zeros(b, t_max); prog_m = torch.zeros(b, t_max, dtype=torch.bool)
+    endf = torch.full((b,), -1, dtype=torch.long)
     done = torch.zeros(b, t_max); done_m = torch.zeros(b, t_max, dtype=torch.bool)
     for i, x in enumerate(items):
         n, m, k = int(x["latents"].shape[0]), int(x["voice"].shape[0]), int(x["pack"]["features"].shape[0])
@@ -211,13 +212,19 @@ def collate(items: list[dict], device: torch.device) -> dict:
                 kk = min(int(arr.shape[0]), n)
                 if kk > 0:
                     dst[i, :kk], dstm[i, :kk] = arr[:kk], True
+        if x.get("end_frame") is not None:  # absorber EOS: first purely post-speech latent frame
+            ef = int(x["end_frame"])
+            if not (1 <= ef <= n):
+                raise ValueError(f"end_frame {ef} outside [1, {n}] for row {i}")
+            endf[i] = ef
     pack = {"features": feats.to(device), "seg_ids": seg_ids.to(device), "seg_mask": seg_mask.to(device),
             "lengths": torch.tensor([int(x["pack"]["features"].shape[0]) for x in items]),
             "lang_ids": torch.tensor([int(x["pack"]["lang_id"]) for x in items], device=device)}
     return {"latents": lat.to(device), "mask": mask.to(device), "voice": voice.to(device),
             "voice_frames": torch.tensor([int(x["voice"].shape[0]) for x in items]), "pack": pack,
             "progress_remaining": prog.to(device), "progress_mask": prog_m.to(device),
-            "acoustic_done": done.to(device), "ending_mask": done_m.to(device)}
+            "acoustic_done": done.to(device), "ending_mask": done_m.to(device),
+            "end_frames": endf.to(device)}
 
 
 def assemble(fl, normalized, text_emb, text_lens, voice, voice_frames, keep_text, keep_voice):

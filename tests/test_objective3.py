@@ -960,3 +960,64 @@ def test_c2_collate_slices_labels_and_excludes_eos_slot():
             assert not bool(pm[i].any())                   # unaligned row: nothing supervised
         else:
             assert int(pm[i].sum()) == n
+
+
+# --- absorber EOS placement (2026-12-30 preregistration) ------------------------------------------------------
+def test_absorber_eos_loss_matches_manual_oracle():
+    """Hand-loop oracle: text-kept row positives are slots e..n at weight 1/K
+    (sum 1), the dropped row keeps the Dirac terminal slot, denominator is
+    shifted.sum() (speech negatives keep Dirac weight)."""
+    torch.manual_seed(3)
+    fl = SimpleNamespace(out_eos=nn.Linear(D, 1))
+    z = torch.randn(2, 7, D)
+    mask = torch.zeros(2, 7, dtype=torch.bool); mask[0, :4] = True; mask[1, :5] = True
+    loss, logits = O._eos_loss(fl, z, mask, end_frames=torch.tensor([2, 4]),
+                               keep_text=torch.tensor([True, False]))
+    # manual oracle
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    is_eos = ~mask; is_eos[:, 0] = False
+    w = torch.ones(2, 7)
+    is_eos[0, 2:5] = True; w[0, 2:5] = 1.0 / 3.0
+    import torch.nn.functional as F
+    expected = ((is_eos * w * F.softplus(-logits) + (~is_eos) * F.softplus(logits)) * shifted).sum() / shifted.sum()
+    assert abs(float(loss) - float(expected)) < 1e-7
+    assert float(w[0, 2:5].sum()) == 1.0
+
+
+def test_absorber_requires_keep_text_and_batch_end_frames():
+    fl = SimpleNamespace(out_eos=nn.Linear(D, 1))
+    z = torch.randn(1, 5, D); mask = torch.ones(1, 5, dtype=torch.bool)
+    with pytest.raises(ValueError, match="keep_text"):
+        O._eos_loss(fl, z, mask, end_frames=torch.tensor([3]))
+    model, enc, batch = world()
+    batch = {k: v for k, v in batch.items() if k != "end_frames"}
+    with pytest.raises(ValueError, match="end_frames"):
+        O.native_loss3(model, enc, batch, assemble=assemble, absorber_eos=True)
+
+
+def test_absorber_collate_and_k1_equals_dirac():
+    """end_frame == n everywhere (K=1) must reproduce the Dirac eos term exactly."""
+    model, enc, batch = world()
+    ns = batch["mask"].sum(1)
+    batch2 = dict(batch); batch2["end_frames"] = ns.clone()
+    torch.manual_seed(11)
+    l0, m0 = O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.0, voice_dropout=0.0)
+    torch.manual_seed(11)
+    l1, m1 = O.native_loss3(model, enc, batch2, assemble=assemble, text_dropout=0.0, voice_dropout=0.0,
+                            absorber_eos=True)
+    assert abs(m0["eos"] - m1["eos"]) < 1e-7
+    # and a genuine K=2 placement must move the eos term
+    batch3 = dict(batch); batch3["end_frames"] = (ns - 1).clamp_min(1)
+    torch.manual_seed(11)
+    _, m2 = O.native_loss3(model, enc, batch3, assemble=assemble, text_dropout=0.0, voice_dropout=0.0,
+                           absorber_eos=True)
+    assert abs(m2["eos"] - m0["eos"]) > 1e-5
+
+
+def test_collate_rejects_out_of_range_end_frame():
+    model, enc, batch = world()
+    items = [{"latents": torch.randn(4, C), "voice": torch.randn(2, C),
+              "pack": {"features": torch.randn(3, 8), "seg_ids": torch.zeros(3, dtype=torch.long), "lang_id": 0},
+              "end_frame": 9}]
+    with pytest.raises(ValueError, match="end_frame"):
+        collate(items, torch.device("cpu"))

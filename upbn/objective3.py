@@ -93,19 +93,39 @@ def _backbone_z(fl, x: torch.Tensor, prefix: torch.Tensor, T_audio: int) -> torc
     return out.gather(1, idx[:, :, None].expand(-1, -1, out.shape[-1]))
 
 
-def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor, end_frames=None, keep_text=None) -> tuple[torch.Tensor, torch.Tensor]:
     shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
     is_eos = ~mask
     is_eos[:, 0] = False
+    w = torch.ones_like(z.new_zeros(z.shape[:2]))
+    if end_frames is not None:
+        # Absorber placement (2026-12-30 preregistration): on text-kept rows with a
+        # valid end_frame e (1 <= e <= n), every post-speech slot e..n is a positive
+        # with weight 1/K (K = n-e+1, so sum of positive weights per row stays 1,
+        # matching the Dirac terminal slot); the denominator stays shifted.sum()
+        # so speech negatives keep exactly their Dirac weight. Rows without text
+        # or with an invalid/missing end keep the Dirac slot (eos_null safety).
+        if keep_text is None:
+            raise ValueError("absorber _eos_loss requires keep_text")
+        n = mask.sum(dim=1)
+        e = end_frames.to(mask.device).long()
+        valid = keep_text.to(mask.device).bool() & (e >= 1) & (e <= n)
+        if bool(valid.any()):
+            K = (n - e + 1).clamp_min(1).to(z.dtype)
+            t_idx = torch.arange(mask.shape[1], device=mask.device)[None, :]
+            pos = (t_idx >= e[:, None]) & (t_idx <= n[:, None]) & valid[:, None]
+            is_eos = is_eos | pos
+            is_eos[:, 0] = False
+            w = torch.where(pos, (1.0 / K)[:, None], w)
     logits = fl.out_eos(z).squeeze(-1)
-    loss = ((is_eos * F.softplus(-logits) + (~is_eos) * F.softplus(logits)) * shifted).sum() / shifted.sum().clamp_min(1)
+    loss = ((is_eos * w * F.softplus(-logits) + (~is_eos) * F.softplus(logits)) * shifted).sum() / shifted.sum().clamp_min(1)
     return loss, logits
 
 
 def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
                  force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None,
                  guided_weight=0.0, guided_cfg=2.0, progress_heads=None, progress_weight=0.0,
-                 ending_weight=0.0):
+                 ending_weight=0.0, absorber_eos=False):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
     anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w} plus the
@@ -198,7 +218,12 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     x, prefix = assemble(fl, history, text_emb, lens, voice, vframes, keep_text, keep_voice)
     z = _backbone_z(fl, x, prefix, T)
     mask = batch["mask"]
-    eos_loss, eos_logits = _eos_loss(fl, z, mask)
+    if absorber_eos:
+        if "end_frames" not in batch:
+            raise ValueError("absorber_eos requires batch['end_frames'] (fail-closed; see acquire3 coverage gate)")
+        eos_loss, eos_logits = _eos_loss(fl, z, mask, end_frames=batch["end_frames"], keep_text=keep_text)
+    else:
+        eos_loss, eos_logits = _eos_loss(fl, z, mask)
     sel_z, target = z[mask].float(), normalized[mask].float()
     if fbm > 1:
         sel_z, target = sel_z.repeat(fbm, 1), target.repeat(fbm, 1)
