@@ -2297,3 +2297,65 @@ Budget unchanged 233.566/380 GPU-h.
   su D3b resta dominato da code OFF degeneri. FAIL conservato, soglie
   intatte. Pack cieco sui 28 cut: `packs/pack_blind30b` (chiave locale).
   Default-on resta HOLD; nessun pacchetto RC (gate non tutti passati).
+
+## 2026-12-30 autonomous window (owner listening pending, DGX1 only)
+
+Owner listening remained a promotion gate, not a research blocker. Listening
+packs and blind keys untouched; DGX2 untouched; controller default-OFF.
+Budget authoritative guard 2026-12-30T12:57Z: **251.423/380h used, 128.577
+remaining** (COMPLETE; receipt in reviews/20261230_auto/ledger/). Queue
+empty at close: idle-no-safe-work (next items need owner listening, human
+labels, or preregistered fixes below). Keeper expires ~14:20Z, cron renews.
+
+- **Serving**: mock-model synthesize() suite (22 tests: streaming cadence,
+  increment ordering, CFG batching, cancellation/exceptions, isolation) +
+  Helium Tier-1 fixes (final/partial decode checks, atomic chunk rollback,
+  latch, cfg guards, exposed veto cap) — 49/49 DGX1 CPU, mutation killed,
+  commit 10c94ddd. GPU bench (3 attempts, 2 preserved failures): SMOKE5 7/7
+  post-Tier-1; ctrl decode median 0.832 ms/fed frame, +0.051s/utterance
+  median overhead, −0.206s when cutting. Receipts in
+  reviews/20261230_auto/serving/ (BENCH_RECEIPT.md).
+- **qwatch**: permanent lifecycle (bounded exit on terminal, --follow,
+  bounded retries) + dispatch-render regression tests; public CI 1096 passed.
+  Deployed and smoked on DGX1.
+- **Dec27 47/96**: resolved — complement of 49/96 byte-exact (29 length-diff
+  + 18 same-length), evaluator-vs-bridge numerics divergence, chain verified
+  (reviews/20261230_auto/dec27/).
+- **Ledger**: 520 findings (S74-41..53 + G12-01), deployed on DGX1 audit tree;
+  gates ABSORB12 and C2PROG11 both COMPLETE (dc07-stamped build from clean
+  worktree — tree-digest binding). Trainer revision r12 registered (v12/,
+  DIGEST12 f3eb6223): the C2PROG11/r11 gate refused the absorber train entry
+  fail-closed in seconds; nothing trained by that attempt.
+- **EOS reassessment** (Helium XHigh + Neon High, reconciled): RMS12v2 stays
+  diagnostic/interim; pause-vs-completion from RMS+scalar EOS is capped;
+  V-B spec killed (66-class head). Relabel diagnostic: end-aligned labels do
+  NOT rescue frozen Tier-1 (cut3 10.8–16.9%, Manski >8% all arms). V-A DP:
+  latch 0/12 corrected clean refs → killed at default calibration (LLR signal
+  real but uncalibrated; AUROC needs owner human labels). EOS dump: native
+  EOS crosses threshold only after trailing silence (logit@+1 p50 −9.16).
+- **Absorber EOS v1 NEGATIVE** (tested form only): TF gain +1.70 raw/+1.51 ema
+  (< +2.0 bar, CIs exclude 0, pause-max flat); FR composite worse both reads
+  (ema +1.6pp, raw +0.5pp, CIs include 0); premature-truncation guardrail
+  kills both reads (raw +7.45pp, ema +3.72pp, CIs exclude 0). Seed-29 NOT
+  unlocked. Receipt: reviews/20261230_auto/eos/ABSORBER_RECEIPT.md.
+  Code default-off (9a22c2a5 + np-import fixes eab5a89c/3a27bc36).
+- **Arabic Gate-0**: training pools MEASURED `Cː`-only for plain geminates
+  (14,608 colon / 0 doubled; R1 == written IPA) — SEC_D doubling assertion
+  contradicted (no counts in that receipt); Dec27 serving notation matched
+  training, so Arm-B "corrected" CC deviates from training notation (blind
+  pack outcome still valid for that variant; framing withdrawn). it training
+  mixed by consonant class; de/fr/es/pt vowel-length only. Receipt:
+  reviews/20261230_auto/arabic/GATE0_TALLY.md. Row-level D3b mix provenance
+  still not traced.
+- **H3**: training HOLD; contract fixes F1–F7 written
+  (reviews/20261230_auto/eos/H3_CONTRACT_FIXES.md); TRIM_MARGIN gating
+  verified already-correct in source. No H3 entry queued.
+- **Content-completion evaluator**: independent prototype delivered
+  (reviews/20261230_auto/completion/, 28 tests verified locally); abstains
+  fail-closed for yo/xh and uncalibrated languages; real-data use awaits
+  calibrated cells + human labels.
+
+Next justified (all gated): owner listening verdicts (packs unchanged);
+V-A calibration on disjoint dev split + human labels; H3 F1–F6 then seed-29
+replication (5–12h); absorber higher-dose only as new preregistration;
+rms12v3 arm (active-frame reference) as separate preregistration.
